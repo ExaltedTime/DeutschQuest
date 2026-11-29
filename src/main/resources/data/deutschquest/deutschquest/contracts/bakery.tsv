@@ -1,0 +1,8 @@
+# Let's Do Bakery: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Bäckermeister Roggen|minecraft:butcher
+croissant|B2|Croissants zum Frühstück|Das Café bestellt acht Croissants für den Frühstückstisch. Sie sollten außen knusprig und innen weich sein. Bitte liefern Sie die Ware möglichst warm, am besten direkt nach dem Backen.|deliver:bakery:croissant:8|item:minecraft:emerald:4,xp:35
+kuchen|B2|Erdbeerkuchen für die Feier|Für die Geburtstagsfeier bestellen wir sechs Stücke Erdbeerkuchen. Die Früchte sollten frisch sein, und der Teig darf nicht trocken wirken. Bitte achten Sie auf eine saubere Verpackung.|deliver:bakery:strawberry_cake_slice:6|item:minecraft:emerald:4,xp:40
+donut|B2|Donuts für das Schulfest|Das Schulfest braucht zwölf Donuts. Bitte beachten Sie, dass einige Kinder Allergien haben und die Zutaten daher genau gekennzeichnet sein müssen. Frische Ware wird bevorzugt.|deliver:bakery:donut:12|item:minecraft:emerald:5,xp:40
+backstube|B2|Eine Backstube einrichten|Die neue Bäckerei braucht eine Backstation und einen Brotkasten. Bauen Sie beides in der Nähe des Bäckermeisters auf; die Abnahme erfolgt vor Ort.|build:bakery:baker_station:1:12;build:bakery:breadbox:1:12|item:minecraft:bread:10,xp:45
+apfelkuchen|C1|Apfeltorte nach altem Rezept|Eine ältere Kundin wünscht ihren Apfelkuchen genau wie früher. Wir bestellen vier Stücke Apfelkuchen mit mürbem Teig. Er sollte nicht zu süß sein, und die Äpfel sollen noch Biss haben.|deliver:bakery:apple_pie_slice:4|item:minecraft:emerald:5,xp:50

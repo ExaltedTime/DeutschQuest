@@ -1,0 +1,438 @@
+# General (non-Minecraft) vocabulary, A2 to C1.
+# mc_id | article | German | plural | English (alternatives with /) | category | example (target word in [[ ]]) | example translation | level
+# ================================================================= ALLTAG (daily life)
+|die|Wohnung|Wohnungen|apartment/flat|alltag|Die [[Wohnung]] hat drei Zimmer.|The apartment has three rooms.|A1
+|das|Zimmer|Zimmer|room|alltag|Mein [[Zimmer]] ist klein.|My room is small.|A1
+|die|Küche|Küchen|kitchen|alltag|Wir kochen in der [[Küche]].|We cook in the kitchen.|A1
+|der|Kühlschrank|Kühlschränke|refrigerator/fridge|alltag|Die Milch steht im [[Kühlschrank]].|The milk is in the fridge.|A2
+|die|Miete|Mieten|rent|alltag|Die [[Miete]] ist sehr hoch.|The rent is very high.|A2
+|der|Vermieter|Vermieter|landlord|alltag|Der [[Vermieter]] repariert die Heizung.|The landlord repairs the heating.|B1
+|die|Heizung|Heizungen|heating|alltag|Die [[Heizung]] funktioniert nicht.|The heating is not working.|A2
+|der|Nachbar|Nachbarn|neighbor|alltag|Mein [[Nachbar]] ist sehr nett.|My neighbor is very nice.|A2
+|der|Termin|Termine|appointment|alltag|Ich habe morgen einen [[Termin]] beim Arzt.|I have an appointment at the doctor's tomorrow.|A2
+|die|Rechnung|Rechnungen|bill/invoice|alltag|Die [[Rechnung]] kommt per Post.|The bill comes by mail.|A2
+|das|Konto|Konten|bank account|alltag|Ich habe ein [[Konto]] bei der Sparkasse.|I have an account at the savings bank.|A2
+|das|Gehalt|Gehälter|salary|alltag|Das [[Gehalt]] wird am Monatsende bezahlt.|The salary is paid at the end of the month.|B1
+|der|Lebenslauf|Lebensläufe|CV/résumé|alltag|Ich schicke meinen [[Lebenslauf]] mit der Bewerbung.|I am sending my CV with the application.|B1
+|die|Bewerbung|Bewerbungen|job application|alltag|Die [[Bewerbung]] muss bis Freitag da sein.|The application has to be there by Friday.|B1
+|das|Vorstellungsgespräch|Vorstellungsgespräche|job interview|alltag|Morgen habe ich ein [[Vorstellungsgespräch]].|Tomorrow I have a job interview.|B1
+|der|Arbeitgeber|Arbeitgeber|employer|alltag|Mein [[Arbeitgeber]] bietet flexible Arbeitszeiten an.|My employer offers flexible working hours.|B1
+|der|Arbeitnehmer|Arbeitnehmer|employee (in law)|alltag|Jeder [[Arbeitnehmer]] hat Anspruch auf Urlaub.|Every employee is entitled to vacation.|B2
+|der|Vertrag|Verträge|contract|alltag|Ich unterschreibe den [[Vertrag]] morgen.|I will sign the contract tomorrow.|B1
+|die|Besprechung|Besprechungen|business meeting|alltag|Die [[Besprechung]] beginnt um neun Uhr.|The meeting starts at nine o'clock.|B1
+|die|Verspätung|Verspätungen|delay|alltag|Der Zug hat zehn Minuten [[Verspätung]].|The train is ten minutes late.|A2
+|der|Bahnhof|Bahnhöfe|train station|alltag|Wir treffen uns am [[Bahnhof]].|We meet at the train station.|A1
+|das|Gleis|Gleise|railway track/train platform|alltag|Der Zug fährt von [[Gleis]] fünf ab.|The train leaves from platform five.|A2
+|die|Fahrkarte|Fahrkarten|ticket (transport)|alltag|Ich kaufe eine [[Fahrkarte]] am Automaten.|I buy a ticket at the machine.|A1
+|der|Flughafen|Flughäfen|airport|alltag|Der [[Flughafen]] liegt außerhalb der Stadt.|The airport is outside the city.|A2
+|das|Gepäck||luggage|alltag|Mein [[Gepäck]] ist sehr schwer.|My luggage is very heavy.|A2
+|der|Ausweis|Ausweise|ID card|alltag|Bitte zeigen Sie Ihren [[Ausweis]].|Please show your ID.|A2
+|die|Reise|Reisen|trip/journey|alltag|Die [[Reise]] dauert drei Tage.|The trip takes three days.|A2
+|der|Urlaub|Urlaube|vacation/holiday|alltag|Im [[Urlaub]] fahren wir ans Meer.|On vacation we go to the sea.|A2
+|die|Erfahrung|Erfahrungen|experience|alltag|Ich habe viel [[Erfahrung]] mit diesem Programm.|I have a lot of experience with this program.|B1
+|das|Krankenhaus|Krankenhäuser|hospital|alltag|Er liegt im [[Krankenhaus]].|He is in the hospital.|A2
+|der|Arzt|Ärzte|doctor (male)|alltag|Der [[Arzt]] untersucht den Patienten.|The doctor examines the patient.|A1
+|die|Apotheke|Apotheken|pharmacy|alltag|Die [[Apotheke]] hat bis 20 Uhr geöffnet.|The pharmacy is open until 8 p.m.|A2
+|das|Rezept|Rezepte|recipe/prescription|alltag|Der Arzt schreibt mir ein [[Rezept]].|The doctor writes me a prescription.|A2
+|die|Gesundheit||health|alltag|Die [[Gesundheit]] ist das Wichtigste.|Health is the most important thing.|A2
+|der|Schmerz|Schmerzen|pain|alltag|Ich habe starke [[Schmerzen]] im Rücken.|I have severe pain in my back.|A2
+|das|Medikament|Medikamente|medication|alltag|Dieses [[Medikament]] muss man dreimal täglich nehmen.|You have to take this medication three times a day.|B1
+|die|Versicherung|Versicherungen|insurance|alltag|Die [[Versicherung]] zahlt den Schaden.|The insurance pays for the damage.|B1
+|der|Einkauf|Einkäufe|purchase/shopping (items)|alltag|Ich trage den [[Einkauf]] nach Hause.|I carry the shopping home.|A2
+|das|Angebot|Angebote|offer|alltag|Das [[Angebot]] gilt nur diese Woche.|The offer is only valid this week.|B1
+|der|Preis|Preise|price|alltag|Der [[Preis]] ist zu hoch.|The price is too high.|A1
+|die|Quittung|Quittungen|receipt|alltag|Bitte geben Sie mir eine [[Quittung]].|Please give me a receipt.|A2
+|der|Umzug|Umzüge|move (relocation)|alltag|Der [[Umzug]] ist am Samstag.|The move is on Saturday.|B1
+|das|Wetter||weather|alltag|Das [[Wetter]] ist heute schön.|The weather is nice today.|A1
+|der|Verkehr||traffic|alltag|Der [[Verkehr]] ist am Morgen sehr stark.|The traffic is very heavy in the morning.|A2
+|der|Stau|Staus|traffic jam|alltag|Wir standen eine Stunde im [[Stau]].|We stood in a traffic jam for an hour.|A2
+|die|Haltestelle|Haltestellen|stop (bus/tram)|alltag|Die nächste [[Haltestelle]] ist in der Mitte.|The next stop is in the middle.|A2
+|das|Gebäude|Gebäude|building|alltag|Das [[Gebäude]] ist hundert Jahre alt.|The building is a hundred years old.|A2
+|die|Straße|Straßen|street|alltag|Die [[Straße]] ist gesperrt.|The street is closed.|A1
+|der|Ausflug|Ausflüge|excursion/day trip|alltag|Am Sonntag machen wir einen [[Ausflug]].|On Sunday we are going on an excursion.|A2
+|die|Veranstaltung|Veranstaltungen|event|alltag|Die [[Veranstaltung]] findet im Rathaus statt.|The event takes place at the town hall.|B1
+|die|Einladung|Einladungen|invitation|alltag|Vielen Dank für die [[Einladung]].|Thank you very much for the invitation.|A2
+|das|Geschenk|Geschenke|gift|alltag|Das [[Geschenk]] ist für meine Mutter.|The gift is for my mother.|A1
+|die|Feier|Feiern|celebration/party|alltag|Die [[Feier]] dauert bis Mitternacht.|The party lasts until midnight.|A2
+|der|Lärm||noise (din)|alltag|Der [[Lärm]] stört mich bei der Arbeit.|The noise disturbs me at work.|B1
+|der|Schlüssel|Schlüssel|key|alltag|Ich habe meinen [[Schlüssel]] verloren.|I have lost my key.|A1
+|die|Tasche|Taschen|bag|alltag|Meine [[Tasche]] ist leer.|My bag is empty.|A1
+|das|Handy|Handys|mobile phone|alltag|Mein [[Handy]] ist kaputt.|My mobile phone is broken.|A1
+|die|Nachricht|Nachrichten|message/news item|alltag|Ich habe eine [[Nachricht]] bekommen.|I received a message.|A2
+|der|Brief|Briefe|letter|alltag|Ich schreibe einen [[Brief]].|I am writing a letter.|A1
+|die|Adresse|Adressen|address|alltag|Wie ist Ihre [[Adresse]]?|What is your address?|A1
+|die|Heimat||homeland/home region|alltag|Ich vermisse meine [[Heimat]].|I miss my homeland.|B1
+# ================================================================= GESELLSCHAFT (society, politics, economy)
+|die|Regierung|Regierungen|government|gesellschaft|Die [[Regierung]] plant neue Gesetze.|The government is planning new laws.|B1
+|der|Bürger|Bürger|citizen|gesellschaft|Jeder [[Bürger]] darf wählen.|Every citizen may vote.|B1
+|die|Wahl|Wahlen|election|gesellschaft|Die [[Wahl]] findet im September statt.|The election takes place in September.|B1
+|die|Partei|Parteien|political party|gesellschaft|Welche [[Partei]] hast du gewählt?|Which party did you vote for?|B1
+|das|Gesetz|Gesetze|law (statute)|gesellschaft|Das neue [[Gesetz]] tritt im Januar in Kraft.|The new law comes into force in January.|B1
+|das|Recht|Rechte|right/law (as a field)|gesellschaft|Jeder hat das [[Recht]] auf Bildung.|Everyone has the right to education.|B1
+|die|Politik||politics/policy|gesellschaft|Er interessiert sich nicht für [[Politik]].|He is not interested in politics.|B1
+|die|Wirtschaft||economy|gesellschaft|Die [[Wirtschaft]] wächst langsam.|The economy is growing slowly.|B1
+|der|Arbeitsmarkt|Arbeitsmärkte|labor market|gesellschaft|Der [[Arbeitsmarkt]] braucht mehr Fachkräfte.|The labor market needs more skilled workers.|B2
+|die|Steuer|Steuern|tax|gesellschaft|Die [[Steuern]] sind in diesem Jahr gestiegen.|Taxes have risen this year.|B1
+|die|Armut||poverty|gesellschaft|Die [[Armut]] nimmt in vielen Städten zu.|Poverty is increasing in many cities.|B2
+|der|Reichtum|Reichtümer|wealth|gesellschaft|Ihr [[Reichtum]] macht sie nicht glücklich.|Her wealth does not make her happy.|B2
+|die|Gleichberechtigung||equal rights|gesellschaft|Die [[Gleichberechtigung]] ist noch nicht erreicht.|Equal rights have not yet been achieved.|B2
+|die|Integration||integration|gesellschaft|Sprache ist der Schlüssel zur [[Integration]].|Language is the key to integration.|B2
+|die|Minderheit|Minderheiten|minority|gesellschaft|Die [[Minderheit]] wurde lange ignoriert.|The minority was ignored for a long time.|B2
+|die|Mehrheit|Mehrheiten|majority|gesellschaft|Die [[Mehrheit]] stimmte dagegen.|The majority voted against it.|B1
+|die|Demokratie|Demokratien|democracy|gesellschaft|In einer [[Demokratie]] darf man frei seine Meinung sagen.|In a democracy you may freely express your opinion.|B1
+|die|Verfassung|Verfassungen|constitution|gesellschaft|Die [[Verfassung]] schützt die Grundrechte.|The constitution protects fundamental rights.|B2
+|das|Gericht|Gerichte|court of law|gesellschaft|Der Fall wird vor [[Gericht]] verhandelt.|The case is being heard in court.|B2
+|der|Richter|Richter|judge|gesellschaft|Der [[Richter]] verkündet das Urteil.|The judge announces the verdict.|B2
+|der|Beweis|Beweise|proof/evidence|gesellschaft|Es gibt keinen [[Beweis]] dafür.|There is no proof of it.|B1
+|die|Straftat|Straftaten|criminal offence|gesellschaft|Die [[Straftat]] wurde nie aufgeklärt.|The criminal offence was never solved.|C1
+|die|Verhandlung|Verhandlungen|negotiation|gesellschaft|Die [[Verhandlungen]] dauern schon Wochen.|The negotiations have been going on for weeks.|B2
+|die|Umfrage|Umfragen|survey/poll|gesellschaft|Laut einer [[Umfrage]] sind die meisten zufrieden.|According to a survey most people are satisfied.|B1
+|die|Öffentlichkeit||the public|gesellschaft|Die [[Öffentlichkeit]] wurde nicht informiert.|The public was not informed.|B2
+|die|Medien||media|gesellschaft|Die [[Medien]] berichten ausführlich darüber.|The media report on it in detail.|B1
+|die|Zeitung|Zeitungen|newspaper|gesellschaft|Er liest jeden Morgen die [[Zeitung]].|He reads the newspaper every morning.|A2
+|der|Bericht|Berichte|report|gesellschaft|Ich muss noch einen [[Bericht]] schreiben.|I still have to write a report.|B1
+|die|Meinung|Meinungen|opinion|gesellschaft|Ich habe eine andere [[Meinung]].|I have a different opinion.|A2
+|die|Bevölkerung||population|gesellschaft|Die [[Bevölkerung]] wächst jedes Jahr.|The population grows every year.|B1
+|die|Generation|Generationen|generation|gesellschaft|Die junge [[Generation]] denkt anders.|The younger generation thinks differently.|B2
+|die|Rente|Renten|pension|gesellschaft|Mit 67 geht er in [[Rente]].|He retires at 67.|B2
+|die|Arbeitslosigkeit||unemployment|gesellschaft|Die [[Arbeitslosigkeit]] ist leicht gesunken.|Unemployment has fallen slightly.|B2
+|die|Bildung||education (formation)|gesellschaft|[[Bildung]] ist der Schlüssel zum Erfolg.|Education is the key to success.|B1
+|das|Studium|Studien|university studies|gesellschaft|Nach dem [[Studium]] suche ich eine Stelle.|After my studies I am looking for a job.|B1
+|der|Abschluss|Abschlüsse|degree/qualification|gesellschaft|Mit diesem [[Abschluss]] findest du leicht Arbeit.|With this degree you will easily find work.|B1
+|das|Stipendium|Stipendien|scholarship|gesellschaft|Sie hat ein [[Stipendium]] bekommen.|She received a scholarship.|B2
+|die|Forschung|Forschungen|research|gesellschaft|Die [[Forschung]] braucht mehr Geld.|Research needs more money.|B2
+|die|Fachkraft|Fachkräfte|skilled worker|gesellschaft|Es fehlen [[Fachkräfte]] in der Pflege.|Skilled workers are lacking in care.|B2
+|die|Gewerkschaft|Gewerkschaften|trade union|gesellschaft|Die [[Gewerkschaft]] fordert höhere Löhne.|The union demands higher wages.|B2
+|der|Streik|Streiks|strike|gesellschaft|Der [[Streik]] legt den Verkehr lahm.|The strike paralyzes traffic.|B2
+|die|Inflation||inflation|gesellschaft|Die [[Inflation]] trifft vor allem arme Haushalte.|Inflation mainly affects poor households.|B2
+|der|Verbraucher|Verbraucher|consumer|gesellschaft|Die [[Verbraucher]] kaufen weniger.|Consumers are buying less.|B2
+|der|Gewinn|Gewinne|profit|gesellschaft|Das Unternehmen hat einen hohen [[Gewinn]] gemacht.|The company made a high profit.|B2
+|der|Verlust|Verluste|loss|gesellschaft|Der [[Verlust]] war nicht zu vermeiden.|The loss was unavoidable.|B2
+|die|Investition|Investitionen|investment|gesellschaft|Die [[Investition]] hat sich gelohnt.|The investment paid off.|B2
+|das|Unternehmen|Unternehmen|company/enterprise|gesellschaft|Das [[Unternehmen]] hat 200 Mitarbeiter.|The company has 200 employees.|B1
+|der|Konzern|Konzerne|corporation|gesellschaft|Der [[Konzern]] will Stellen abbauen.|The corporation wants to cut jobs.|C1
+|der|Wettbewerb|Wettbewerbe|competition (contest/market)|gesellschaft|Der [[Wettbewerb]] zwingt Firmen zu besseren Produkten.|Competition forces firms to make better products.|B2
+|die|Konkurrenz||rivals/competitors|gesellschaft|Die [[Konkurrenz]] schläft nicht.|The competition never sleeps.|B2
+|die|Nachfrage|Nachfragen|demand|gesellschaft|Die [[Nachfrage]] nach Wohnungen steigt.|The demand for apartments is rising.|C1
+|das|Defizit|Defizite|deficit|gesellschaft|Der Staat hat ein hohes [[Defizit]].|The state has a high deficit.|C1
+|der|Haushalt|Haushalte|household/budget|gesellschaft|Der [[Haushalt]] für nächstes Jahr wurde beschlossen.|The budget for next year was approved.|C1
+|die|Zuständigkeit|Zuständigkeiten|jurisdiction/competence|gesellschaft|Das fällt nicht in meine [[Zuständigkeit]].|That does not fall within my remit.|C1
+|das|Gutachten|Gutachten|expert report|gesellschaft|Ein [[Gutachten]] soll die Ursache klären.|An expert report is to clarify the cause.|C1
+|die|Auflage|Auflagen|official condition/stipulation|gesellschaft|Die [[Auflagen]] für den Umbau sind streng.|The requirements for the conversion are strict.|C1
+|die|Vorgabe|Vorgaben|guideline/specification|gesellschaft|Wir halten uns an die [[Vorgaben]] der Behörde.|We stick to the authority's guidelines.|C1
+|der|Missstand|Missstände|grievance/abuse|gesellschaft|Die Zeitung deckte einen [[Missstand]] auf.|The newspaper uncovered a grievance.|C1
+|die|Maßnahme|Maßnahmen|measure|gesellschaft|Die [[Maßnahmen]] zeigen erste Wirkung.|The measures are showing first effects.|B2
+|der|Anspruch|Ansprüche|claim/entitlement|gesellschaft|Sie hat [[Anspruch]] auf Elternzeit.|She is entitled to parental leave.|B2
+|die|Verpflichtung|Verpflichtungen|obligation|gesellschaft|Er hat eine [[Verpflichtung]] gegenüber seiner Familie.|He has an obligation toward his family.|B2
+# ================================================================= WISSENSCHAFT & UMWELT
+|der|Klimawandel||climate change|wissenschaft|Der [[Klimawandel]] betrifft alle Länder.|Climate change affects all countries.|B1
+|die|Umwelt||environment|wissenschaft|Wir müssen die [[Umwelt]] schützen.|We have to protect the environment.|B1
+|die|Energie|Energien|energy|wissenschaft|Erneuerbare [[Energien]] werden wichtiger.|Renewable energies are becoming more important.|B1
+|die|Verschmutzung|Verschmutzungen|pollution|wissenschaft|Die [[Verschmutzung]] der Meere nimmt zu.|The pollution of the seas is increasing.|B2
+|der|Müll||garbage/trash|wissenschaft|Der [[Müll]] wird am Dienstag abgeholt.|The garbage is collected on Tuesday.|A2
+|der|Rohstoff|Rohstoffe|raw material|wissenschaft|Das Land exportiert wichtige [[Rohstoffe]].|The country exports important raw materials.|B2
+|die|Technik|Techniken|technology/technique|wissenschaft|Die moderne [[Technik]] erleichtert vieles.|Modern technology makes many things easier.|B1
+|die|Erfindung|Erfindungen|invention|wissenschaft|Das Rad war eine wichtige [[Erfindung]].|The wheel was an important invention.|B1
+|das|Experiment|Experimente|experiment|wissenschaft|Das [[Experiment]] hat funktioniert.|The experiment worked.|B1
+|die|Theorie|Theorien|theory|wissenschaft|Die [[Theorie]] wurde nie bewiesen.|The theory was never proven.|B1
+|die|Untersuchung|Untersuchungen|investigation/examination|wissenschaft|Die [[Untersuchung]] dauert noch an.|The investigation is still ongoing.|B2
+|die|Studie|Studien|study (scientific)|wissenschaft|Eine neue [[Studie]] zeigt interessante Ergebnisse.|A new study shows interesting results.|B2
+|die|These|Thesen|thesis (claim)|wissenschaft|Er stellt eine mutige [[These]] auf.|He puts forward a bold thesis.|C1
+|die|Analyse|Analysen|analysis|wissenschaft|Die [[Analyse]] ergab ein klares Bild.|The analysis gave a clear picture.|B2
+|die|Statistik|Statistiken|statistics|wissenschaft|Die [[Statistik]] zeigt einen deutlichen Trend.|The statistics show a clear trend.|B2
+|die|Ursache|Ursachen|cause|wissenschaft|Die [[Ursache]] des Fehlers ist noch unklar.|The cause of the error is still unclear.|B1
+|die|Folge|Folgen|consequence|wissenschaft|Das hatte schlimme [[Folgen]].|That had bad consequences.|B1
+|die|Wirkung|Wirkungen|effect (impact)|wissenschaft|Die [[Wirkung]] des Medikaments setzt schnell ein.|The effect of the medication sets in quickly.|B2
+|der|Fortschritt|Fortschritte|progress|wissenschaft|Du hast große [[Fortschritte]] gemacht.|You have made great progress.|B1
+|die|Gefahr|Gefahren|danger (a)|wissenschaft|Es besteht keine [[Gefahr]].|There is no danger.|B1
+|das|Risiko|Risiken|risk|wissenschaft|Das [[Risiko]] ist zu hoch.|The risk is too high.|B1
+|die|Lösung|Lösungen|solution|wissenschaft|Wir suchen eine [[Lösung]] für das Problem.|We are looking for a solution to the problem.|A2
+|das|Verfahren|Verfahren|procedure/process|wissenschaft|Das [[Verfahren]] ist sehr aufwendig.|The procedure is very laborious.|C1
+|die|Methode|Methoden|method|wissenschaft|Diese [[Methode]] hat sich bewährt.|This method has proven itself.|B1
+|die|Daten||data|wissenschaft|Die [[Daten]] müssen noch ausgewertet werden.|The data still have to be evaluated.|B1
+|das|Gerät|Geräte|device/appliance|wissenschaft|Dieses [[Gerät]] ist sehr einfach zu bedienen.|This device is very easy to operate.|A2
+|der|Strom||electricity|wissenschaft|Der [[Strom]] ist ausgefallen.|The power has gone out.|A2
+|die|Nachhaltigkeit||sustainability|wissenschaft|[[Nachhaltigkeit]] spielt eine immer größere Rolle.|Sustainability plays an ever greater role.|B2
+|die|Artenvielfalt||biodiversity|wissenschaft|Die [[Artenvielfalt]] ist bedroht.|Biodiversity is under threat.|C1
+|die|Dürre|Dürren|drought|wissenschaft|Die [[Dürre]] zerstörte die Ernte.|The drought destroyed the harvest.|B2
+|die|Überschwemmung|Überschwemmungen|flood|wissenschaft|Die [[Überschwemmung]] richtete großen Schaden an.|The flood caused great damage.|B2
+|das|Gewitter|Gewitter|thunderstorm|wissenschaft|Heute Abend gibt es ein [[Gewitter]].|There will be a thunderstorm this evening.|A2
+|der|Zusammenhang|Zusammenhänge|context/connection|wissenschaft|Es gibt einen [[Zusammenhang]] zwischen beiden Faktoren.|There is a connection between the two factors.|B2
+|die|Tragweite||significance/scope|wissenschaft|Er erkannte die [[Tragweite]] der Entscheidung nicht.|He did not recognize the significance of the decision.|C1
+|das|Ausmaß|Ausmaße|extent/magnitude|wissenschaft|Das [[Ausmaß]] des Schadens ist noch unbekannt.|The extent of the damage is still unknown.|C1
+|die|Tendenz|Tendenzen|tendency/trend|wissenschaft|Es gibt eine steigende [[Tendenz]].|There is a rising trend.|C1
+# ================================================================= ABSTRAKTES & GEFÜHLE
+|die|Freude|Freuden|joy|gefuehle|Die [[Freude]] war riesengroß.|The joy was enormous.|A2
+|die|Angst|Ängste|fear|gefuehle|Ich habe [[Angst]] vor Spinnen.|I am afraid of spiders.|A2
+|die|Sorge|Sorgen|worry|gefuehle|Mach dir keine [[Sorgen]].|Don't worry.|A2
+|die|Wut||rage|gefuehle|Seine [[Wut]] war nicht zu übersehen.|His rage was impossible to overlook.|B1
+|die|Trauer||grief|gefuehle|Die [[Trauer]] um ihn war groß.|The grief for him was great.|B1
+|die|Enttäuschung|Enttäuschungen|disappointment|gefuehle|Das Ergebnis war eine große [[Enttäuschung]].|The result was a big disappointment.|B1
+|der|Stolz||pride|gefuehle|Voller [[Stolz]] zeigte er sein Zeugnis.|Full of pride he showed his certificate.|B1
+|die|Eifersucht||jealousy|gefuehle|[[Eifersucht]] zerstört viele Beziehungen.|Jealousy destroys many relationships.|B2
+|die|Hoffnung|Hoffnungen|hope|gefuehle|Wir haben noch [[Hoffnung]].|We still have hope.|A2
+|das|Vertrauen||trust|gefuehle|Ohne [[Vertrauen]] funktioniert keine Partnerschaft.|Without trust no partnership works.|B1
+|die|Einsamkeit||loneliness|gefuehle|Die [[Einsamkeit]] macht viele Menschen krank.|Loneliness makes many people ill.|B2
+|die|Geduld||patience|gefuehle|Du brauchst viel [[Geduld]].|You need a lot of patience.|B1
+|der|Mut||courage|gefuehle|Es erfordert [[Mut]], die Wahrheit zu sagen.|It takes courage to tell the truth.|B1
+|die|Überraschung|Überraschungen|surprise|gefuehle|Das war eine schöne [[Überraschung]].|That was a nice surprise.|A2
+|die|Erleichterung||relief|gefuehle|Mit [[Erleichterung]] hörte sie die Nachricht.|She heard the news with relief.|B2
+|die|Gewohnheit|Gewohnheiten|habit|gefuehle|Rauchen ist eine schlechte [[Gewohnheit]].|Smoking is a bad habit.|B1
+|die|Absicht|Absichten|intention|gefuehle|Das war keine böse [[Absicht]].|That was no evil intention.|B2
+|der|Eindruck|Eindrücke|impression|gefuehle|Er machte einen guten [[Eindruck]].|He made a good impression.|B1
+|der|Einfluss|Einflüsse|influence|gefuehle|Die Freunde haben großen [[Einfluss]] auf ihn.|His friends have great influence on him.|B2
+|die|Entscheidung|Entscheidungen|decision|gefuehle|Die [[Entscheidung]] fiel mir nicht leicht.|The decision was not easy for me.|B1
+|die|Möglichkeit|Möglichkeiten|possibility|gefuehle|Es gibt mehrere [[Möglichkeiten]].|There are several possibilities.|B1
+|die|Fähigkeit|Fähigkeiten|ability|gefuehle|Sie hat die [[Fähigkeit]], Menschen zu motivieren.|She has the ability to motivate people.|B2
+|die|Beziehung|Beziehungen|relationship|gefuehle|Unsere [[Beziehung]] ist sehr eng.|Our relationship is very close.|B1
+|das|Verhältnis|Verhältnisse|ratio/relation|gefuehle|Das [[Verhältnis]] von Preis und Leistung stimmt.|The ratio of price to performance is right.|B2
+|die|Voraussetzung|Voraussetzungen|prerequisite|gefuehle|Gute Deutschkenntnisse sind eine [[Voraussetzung]].|Good German skills are a prerequisite.|B2
+|die|Verantwortung||responsibility (burden)|gefuehle|Er übernimmt die [[Verantwortung]] für das Projekt.|He takes responsibility for the project.|B1
+|die|Herausforderung|Herausforderungen|challenge|gefuehle|Der neue Job ist eine große [[Herausforderung]].|The new job is a big challenge.|B2
+|die|Bedingung|Bedingungen|condition|gefuehle|Unter einer [[Bedingung]] helfe ich dir.|On one condition I will help you.|B2
+|die|Auseinandersetzung|Auseinandersetzungen|dispute/debate|gefuehle|Es kam zu einer heftigen [[Auseinandersetzung]].|A fierce dispute arose.|C1
+|die|Haltung|Haltungen|attitude/stance|gefuehle|Seine [[Haltung]] zu diesem Thema ist klar.|His stance on this topic is clear.|C1
+|die|Sichtweise|Sichtweisen|viewpoint|gefuehle|Jeder hat eine andere [[Sichtweise]].|Everyone has a different viewpoint.|C1
+|der|Grundsatz|Grundsätze|principle|gefuehle|Ehrlichkeit ist ein wichtiger [[Grundsatz]].|Honesty is an important principle.|C1
+|der|Einwand|Einwände|objection|gefuehle|Haben Sie einen [[Einwand]]?|Do you have an objection?|C1
+|die|Absage|Absagen|refusal/cancellation|gefuehle|Ich habe eine [[Absage]] bekommen.|I received a rejection.|B2
+|die|Zusage|Zusagen|confirmation/acceptance|gefuehle|Die [[Zusage]] kam schon am nächsten Tag.|The acceptance came the very next day.|B2
+|die|Bilanz|Bilanzen|balance/overall result|gefuehle|Die [[Bilanz]] des Jahres ist positiv.|The overall result of the year is positive.|C1
+|der|Engpass|Engpässe|bottleneck|gefuehle|Es gibt einen [[Engpass]] bei den Lieferungen.|There is a bottleneck in the deliveries.|C1
+|die|Lücke|Lücken|gap|gefuehle|Der Text hat viele [[Lücken]].|The text has many gaps.|B2
+|der|Zwiespalt|Zwiespälte|dilemma/inner conflict|gefuehle|Sie steckt in einem [[Zwiespalt]].|She is caught in an inner conflict.|C1
+|der|Rückschlag|Rückschläge|setback|gefuehle|Der [[Rückschlag]] hat ihn nicht entmutigt.|The setback did not discourage him.|C1
+|das|Vorhaben|Vorhaben|undertaking/intention|gefuehle|Das [[Vorhaben]] scheiterte am Geld.|The undertaking failed because of money.|C1
+|der|Verzicht||renunciation/going without|gefuehle|Der [[Verzicht]] auf Fleisch fällt ihm leicht.|Going without meat is easy for him.|C1
+# ================================================================= ADJEKTIVE (feelings, character, abstract)
+||traurig||sad|adjektive|Ich bin heute sehr [[traurig]].|I am very sad today.|A2
+||wütend||angry/furious|adjektive|Er war [[wütend]] auf seinen Bruder.|He was angry with his brother.|A2
+||ängstlich||anxious/timid|adjektive|Das Kind ist sehr [[ängstlich]].|The child is very timid.|B1
+||nervös||nervous|adjektive|Vor der Prüfung bin ich immer [[nervös]].|Before the exam I am always nervous.|A2
+||aufgeregt||excited/agitated|adjektive|Die Kinder sind [[aufgeregt]].|The children are excited.|A2
+||enttäuscht||disappointed|adjektive|Sie war von dem Film [[enttäuscht]].|She was disappointed with the film.|B1
+||erleichtert||relieved|adjektive|Wir waren [[erleichtert]], dass alles gut ging.|We were relieved that everything went well.|B1
+||stolz||proud|adjektive|Ich bin [[stolz]] auf dich.|I am proud of you.|A2
+||eifersüchtig||jealous|adjektive|Er ist [[eifersüchtig]] auf seinen Kollegen.|He is jealous of his colleague.|B1
+||einsam||lonely|adjektive|In der großen Stadt fühlte sie sich [[einsam]].|In the big city she felt lonely.|B1
+||freundlich||friendly|adjektive|Die Nachbarin ist sehr [[freundlich]].|The neighbor is very friendly.|A1
+||höflich||polite|adjektive|Er ist immer [[höflich]].|He is always polite.|A2
+||ehrlich||honest|adjektive|Sei bitte [[ehrlich]] zu mir.|Please be honest with me.|A2
+||zuverlässig||reliable|adjektive|Sie ist eine [[zuverlässige]] Kollegin.|She is a reliable colleague.|B1
+||geduldig||patient|adjektive|Der Lehrer ist sehr [[geduldig]].|The teacher is very patient.|B1
+||ungeduldig||impatient|adjektive|Warum bist du so [[ungeduldig]]?|Why are you so impatient?|B1
+||neugierig||curious|adjektive|Kinder sind von Natur aus [[neugierig]].|Children are curious by nature.|B1
+||bescheiden||modest|adjektive|Trotz seines Erfolgs blieb er [[bescheiden]].|Despite his success he remained modest.|B1
+||selbstbewusst||self-confident|adjektive|Sie tritt sehr [[selbstbewusst]] auf.|She presents herself very self-confidently.|B2
+||hilfsbereit||helpful/willing to help|adjektive|Die Leute hier sind sehr [[hilfsbereit]].|The people here are very helpful.|B1
+||rücksichtsvoll||considerate|adjektive|Sei bitte [[rücksichtsvoll]] gegenüber den Nachbarn.|Please be considerate toward the neighbors.|B2
+||faul||lazy|adjektive|Er ist zu [[faul]] zum Aufräumen.|He is too lazy to tidy up.|A2
+||fleißig||diligent|adjektive|Die Schülerin ist sehr [[fleißig]].|The pupil is very diligent.|A2
+||großzügig||generous|adjektive|Er ist ein [[großzügiger]] Mensch.|He is a generous person.|B1
+||sparsam||thrifty|adjektive|Wir müssen [[sparsam]] mit dem Wasser umgehen.|We have to be economical with water.|B1
+||launisch||moody|adjektive|Mein Chef ist heute wieder [[launisch]].|My boss is moody again today.|B2
+||gelassen||calm/composed|adjektive|Sie blieb auch in der Krise [[gelassen]].|She stayed composed even in the crisis.|B2
+||anspruchsvoll||demanding/sophisticated|adjektive|Das ist eine [[anspruchsvolle]] Aufgabe.|That is a demanding task.|B2
+||verantwortungsbewusst||conscientious|adjektive|Er geht sehr [[verantwortungsbewusst]] mit Daten um.|He handles data very conscientiously.|C1
+||tolerant||tolerant|adjektive|Eine offene Gesellschaft muss [[tolerant]] sein.|An open society must be tolerant.|B2
+||engagiert||committed/dedicated|adjektive|Sie ist politisch sehr [[engagiert]].|She is very politically active.|B2
+||ehrgeizig||ambitious|adjektive|Er ist jung und [[ehrgeizig]].|He is young and ambitious.|B2
+||skeptisch||skeptical|adjektive|Ich bin dem Plan gegenüber [[skeptisch]].|I am skeptical about the plan.|B2
+||vorsichtig||cautious|adjektive|Fahr bitte [[vorsichtig]].|Please drive carefully.|A2
+||mutig||brave|adjektive|Das war eine [[mutige]] Entscheidung.|That was a brave decision.|B1
+||schüchtern||shy|adjektive|Das Mädchen ist sehr [[schüchtern]].|The girl is very shy.|A2
+||aufrichtig||sincere|adjektive|Das ist mein [[aufrichtiger]] Dank.|That is my sincere thanks.|C1
+||nachhaltig||sustainable|adjektive|Wir brauchen eine [[nachhaltige]] Lösung.|We need a sustainable solution.|B2
+||eindeutig||clear-cut/unambiguous|adjektive|Das Ergebnis ist [[eindeutig]].|The result is unambiguous.|B2
+||vorübergehend||temporary|adjektive|Die Straße ist [[vorübergehend]] gesperrt.|The street is temporarily closed.|B2
+||angemessen||appropriate|adjektive|Der Preis ist [[angemessen]].|The price is appropriate.|B2
+||zahlreich||numerous|adjektive|Es kamen [[zahlreiche]] Gäste.|Numerous guests came.|B2
+||erheblich||considerable|adjektive|Es gibt [[erhebliche]] Unterschiede.|There are considerable differences.|B2
+||ausreichend||adequate|adjektive|Wir haben [[ausreichend]] Zeit.|We have adequate time.|B2
+||hinreichend||sufficient|adjektive|Der Verdacht ist nicht [[hinreichend]] begründet.|The suspicion is not sufficiently substantiated.|C1
+||unabhängig||independent|adjektive|Sie möchte finanziell [[unabhängig]] sein.|She wants to be financially independent.|B1
+||verantwortlich||answerable/in charge|adjektive|Wer ist dafür [[verantwortlich]]?|Who is in charge of that?|B1
+||beträchtlich||substantial|adjektive|Das ist ein [[beträchtlicher]] Unterschied.|That is a substantial difference.|C1
+||wesentlich||essential/substantial|adjektive|Das ist ein [[wesentlicher]] Punkt.|That is an essential point.|B2
+||grundlegend||fundamental|adjektive|Wir brauchen eine [[grundlegende]] Reform.|We need a fundamental reform.|C1
+||umstritten||controversial|adjektive|Das Projekt ist sehr [[umstritten]].|The project is very controversial.|B2
+||fragwürdig||questionable|adjektive|Seine Methoden sind [[fragwürdig]].|His methods are questionable.|C1
+||zweifelhaft||doubtful|adjektive|Der Erfolg ist [[zweifelhaft]].|Success is doubtful.|C1
+||unumgänglich||unavoidable|adjektive|Eine Änderung ist [[unumgänglich]].|A change is unavoidable.|C1
+||selbstverständlich||self-evident/of course|adjektive|Das ist doch [[selbstverständlich]].|That goes without saying.|B2
+||vorläufig||provisional|adjektive|Das ist nur eine [[vorläufige]] Lösung.|That is only a provisional solution.|B2
+||umfassend||comprehensive|adjektive|Wir bieten eine [[umfassende]] Beratung an.|We offer comprehensive advice.|B2
+||offensichtlich||obvious|adjektive|Der Fehler war [[offensichtlich]].|The mistake was obvious.|B2
+||vermeintlich||supposed/alleged|adjektive|Der [[vermeintliche]] Täter war unschuldig.|The supposed perpetrator was innocent.|C1
+||bisherig||previous/hitherto|adjektive|Die [[bisherigen]] Erfahrungen sind positiv.|The experiences so far are positive.|B2
+||gegenwärtig||present/current|adjektive|Die [[gegenwärtige]] Lage ist schwierig.|The present situation is difficult.|C1
+||künftig||future/coming|adjektive|Wir müssen [[künftige]] Probleme vermeiden.|We have to avoid future problems.|B2
+||ehemalig||former|adjektive|Mein [[ehemaliger]] Chef hat angerufen.|My former boss called.|B1
+||geringfügig||minor/slight|adjektive|Es gab nur [[geringfügige]] Änderungen.|There were only minor changes.|C1
+||erforderlich||necessary/required|adjektive|Dafür ist eine Genehmigung [[erforderlich]].|A permit is required for that.|B2
+# ================================================================= VERBEN (A2 to C1)
+||besuchen||to visit|verben|Ich [[besuche]] morgen meine Großeltern.|I am visiting my grandparents tomorrow.|A1
+||bestellen||to order|verben|Wir [[bestellen]] zwei Pizzen.|We order two pizzas.|A2
+||bezahlen||to pay|verben|Ich möchte bitte [[bezahlen]].|I would like to pay, please.|A2
+||einladen||to invite|verben|Er [[lädt]] uns zum Essen [[ein]].|He invites us to dinner.|A2
+||erklären||to explain|verben|Kannst du mir das [[erklären]]?|Can you explain that to me?|A2
+||erzählen||to tell (a story)|verben|Sie [[erzählt]] eine lustige Geschichte.|She tells a funny story.|A2
+||vergessen||to forget|verben|Ich habe das Passwort [[vergessen]].|I have forgotten the password.|A2
+||warten||to wait|verben|Wir [[warten]] schon eine halbe Stunde.|We have been waiting for half an hour.|A1
+||anrufen||to phone/call|verben|Ich [[rufe]] dich morgen [[an]].|I will call you tomorrow.|A2
+||mitbringen||to bring along|verben|Kannst du Brot [[mitbringen]]?|Can you bring some bread?|A2
+||umziehen||to move house|verben|Wir [[ziehen]] nächsten Monat [[um]].|We are moving next month.|A2
+||kochen||to cook|verben|Er [[kocht]] jeden Abend für die Familie.|He cooks for the family every evening.|A1
+||putzen||to clean|verben|Am Samstag [[putzen]] wir die Wohnung.|On Saturday we clean the apartment.|A2
+||reparieren||to repair|verben|Er [[repariert]] sein Fahrrad selbst.|He repairs his bicycle himself.|A2
+||vermissen||to miss (someone)|verben|Ich [[vermisse]] meine Familie.|I miss my family.|A2
+||treffen||to meet|verben|Wir [[treffen]] uns um acht Uhr.|We meet at eight o'clock.|A1
+||gewinnen||to win|verben|Unsere Mannschaft hat das Spiel [[gewonnen]].|Our team won the game.|A2
+||verlieren||to lose|verben|Ich [[verliere]] ständig meinen Schlüssel.|I keep losing my key.|A2
+||bleiben||to stay|verben|Ich [[bleibe]] heute zu Hause.|I am staying at home today.|A1
+||sich entscheiden||to decide (oneself)|verben|Ich kann mich nicht [[entscheiden]].|I cannot decide.|B1
+||sich beschweren||to complain|verben|Er [[beschwert]] sich ständig über das Essen.|He is constantly complaining about the food.|B1
+||sich bewerben||to apply (for a job)|verben|Ich [[bewerbe]] mich um eine Stelle.|I am applying for a position.|B1
+||sich erinnern||to remember (recall)|verben|Ich kann mich nicht daran [[erinnern]].|I cannot remember it.|B1
+||sich vorstellen||to imagine/introduce oneself|verben|Ich kann mir das nicht [[vorstellen]].|I cannot imagine that.|B1
+||vermeiden||to avoid|verben|Wir wollen Fehler [[vermeiden]].|We want to avoid mistakes.|B1
+||verbessern||to improve|verben|Ich möchte mein Deutsch [[verbessern]].|I want to improve my German.|B1
+||vergleichen||to compare|verben|Man sollte die Preise [[vergleichen]].|You should compare the prices.|B1
+||behaupten||to claim/assert|verben|Er [[behauptet]], er habe nichts gewusst.|He claims he knew nothing.|B2
+||bedeuten||to mean (signify)|verben|Was [[bedeutet]] dieses Wort?|What does this word mean?|A2
+||erwarten||to expect|verben|Wir [[erwarten]] Gäste.|We are expecting guests.|B1
+||entwickeln||to develop|verben|Die Firma [[entwickelt]] neue Software.|The company develops new software.|B1
+||unterstützen||to support|verben|Meine Eltern [[unterstützen]] mich finanziell.|My parents support me financially.|B1
+||verhandeln||to negotiate|verben|Wir [[verhandeln]] über den Preis.|We are negotiating the price.|B2
+||überzeugen||to convince|verben|Er hat mich mit seinen Argumenten [[überzeugt]].|He convinced me with his arguments.|B1
+||organisieren||to organize|verben|Sie [[organisiert]] die Konferenz.|She organizes the conference.|B1
+||vorschlagen||to suggest/propose|verben|Ich [[schlage]] vor, wir machen eine Pause.|I suggest we take a break.|B1
+||zustimmen||to agree (with)|verben|Ich kann dir nur [[zustimmen]].|I can only agree with you.|B1
+||ablehnen||to reject/decline|verben|Er hat das Angebot [[abgelehnt]].|He rejected the offer.|B1
+||erreichen||to reach/achieve|verben|Wir haben unser Ziel [[erreicht]].|We have achieved our goal.|B1
+||beweisen||to prove|verben|Er konnte seine Unschuld [[beweisen]].|He could prove his innocence.|B1
+||betreffen||to concern/affect|verben|Das [[betrifft]] uns alle.|That concerns us all.|B2
+||ausgeben||to spend (money)|verben|Er [[gibt]] zu viel Geld [[aus]].|He spends too much money.|B1
+||sparen||to save (money)|verben|Wir [[sparen]] für ein Haus.|We are saving for a house.|A2
+||verzichten||to do without|verben|Er [[verzichtet]] auf Süßigkeiten.|He is doing without sweets.|B2
+||bewältigen||to cope with/manage|verben|Sie [[bewältigt]] die Aufgabe problemlos.|She manages the task without problems.|B2
+||beeinflussen||to influence|verben|Werbung [[beeinflusst]] unsere Entscheidungen.|Advertising influences our decisions.|B2
+||erwägen||to consider (weigh up)|verben|Wir [[erwägen]], das Haus zu verkaufen.|We are considering selling the house.|C1
+||voraussetzen||to presuppose|verben|Der Job [[setzt]] gute Sprachkenntnisse [[voraus]].|The job presupposes good language skills.|B2
+||fördern||to promote/support|verben|Die Stadt [[fördert]] junge Künstler.|The city promotes young artists.|B2
+||berücksichtigen||to take into account|verben|Wir müssen alle Faktoren [[berücksichtigen]].|We have to take all factors into account.|B2
+||verdeutlichen||to illustrate/make clear|verben|Das Beispiel [[verdeutlicht]] das Problem.|The example makes the problem clear.|B2
+||widersprechen||to contradict|verben|Ich muss Ihnen leider [[widersprechen]].|Unfortunately I have to contradict you.|B2
+||umsetzen||to implement|verben|Wir wollen den Plan schnell [[umsetzen]].|We want to implement the plan quickly.|B2
+||vorbeugen||to prevent (take precautions)|verben|Sport [[beugt]] vielen Krankheiten [[vor]].|Exercise prevents many illnesses.|B2
+||bemängeln||to find fault with|verben|Der Kunde [[bemängelt]] die Qualität.|The customer finds fault with the quality.|C1
+||anstreben||to strive for|verben|Wir [[streben]] eine Lösung [[an]].|We are striving for a solution.|C1
+||einschränken||to restrict|verben|Die Regierung [[schränkt]] die Freiheit [[ein]].|The government restricts freedom.|B2
+||hervorheben||to emphasize/highlight|verben|Er [[hebt]] die Vorteile [[hervor]].|He emphasizes the advantages.|B2
+||belegen||to substantiate/document|verben|Das lässt sich durch Zahlen [[belegen]].|That can be substantiated by figures.|B2
+||erörtern||to discuss in depth|verben|Wir [[erörtern]] die Frage ausführlich.|We discuss the question in depth.|C1
+||beschwichtigen||to appease|verben|Er versuchte, die Menge zu [[beschwichtigen]].|He tried to appease the crowd.|C1
+||beanstanden||to object to/complain about (a defect)|verben|Der Kunde [[beanstandet]] die Lieferung.|The customer complains about the delivery.|C1
+||bekräftigen||to reaffirm|verben|Der Minister [[bekräftigte]] seine Zusage.|The minister reaffirmed his promise.|C1
+||erübrigen||to make unnecessary|verben|Das [[erübrigt]] weitere Fragen.|That makes further questions unnecessary.|C1
+||unterbreiten||to submit (a proposal)|verben|Wir [[unterbreiten]] Ihnen ein Angebot.|We submit an offer to you.|C1
+||vorantreiben||to push forward|verben|Er [[treibt]] das Projekt entschlossen [[voran]].|He pushes the project forward resolutely.|C1
+||einräumen||to concede|verben|Sie [[räumte]] ihren Fehler [[ein]].|She conceded her mistake.|C1
+||anprangern||to denounce|verben|Die Zeitung [[prangert]] die Missstände [[an]].|The newspaper denounces the abuses.|C1
+||verschleiern||to veil/obscure|verben|Die Firma versucht, die Verluste zu [[verschleiern]].|The company tries to obscure the losses.|C1
+||überfordern||to overburden|verben|Die Aufgabe [[überfordert]] mich.|The task overburdens me.|C1
+||vereiteln||to thwart|verben|Die Polizei konnte den Anschlag [[vereiteln]].|The police were able to thwart the attack.|C1
+||gewährleisten||to guarantee/ensure|verben|Wir [[gewährleisten]] höchste Qualität.|We guarantee the highest quality.|C1
+||abwägen||to weigh up|verben|Man muss Vor- und Nachteile [[abwägen]].|You have to weigh up pros and cons.|C1
+||hinterfragen||to question critically|verben|Man sollte Informationen kritisch [[hinterfragen]].|One should critically question information.|C1
+||bewirken||to bring about|verben|Kleine Schritte können viel [[bewirken]].|Small steps can bring about a lot.|C1
+||durchsetzen||to enforce/push through|verben|Sie konnte ihre Idee [[durchsetzen]].|She was able to push her idea through.|B2
+||anfechten||to contest/challenge (legally)|verben|Er will das Urteil [[anfechten]].|He wants to contest the verdict.|C1
+# ================================================================= KONNEKTOREN (connectors and adverbs)
+||außerdem||besides/moreover|konnektoren|Es ist billig, und [[außerdem]] schmeckt es gut.|It is cheap, and besides, it tastes good.|A2
+||deshalb||therefore/that is why|konnektoren|Es regnet, [[deshalb]] bleiben wir zu Hause.|It is raining, that is why we stay at home.|A2
+||trotzdem||nevertheless|konnektoren|Es regnet, aber wir gehen [[trotzdem]] spazieren.|It is raining but we go for a walk nevertheless.|A2
+||dennoch||all the same/yet|konnektoren|Er war krank, kam [[dennoch]] zur Arbeit.|He was ill, yet came to work all the same.|B1
+||allerdings||however/admittedly|konnektoren|Das Essen war gut, [[allerdings]] etwas teuer.|The food was good, albeit a bit expensive.|B1
+||jedoch||yet/but (formal)|konnektoren|Der Plan ist gut, [[jedoch]] schwer umzusetzen.|The plan is good, yet hard to implement.|B1
+||folglich||consequently|konnektoren|Er hat nicht gelernt, [[folglich]] fiel er durch.|He did not study, consequently he failed.|B2
+||somit||thus/hence|konnektoren|Die Frist ist abgelaufen, [[somit]] ist der Antrag ungültig.|The deadline has expired, thus the application is invalid.|B2
+||demnach||accordingly/according to this|konnektoren|[[Demnach]] ist die Lage ernst.|According to this the situation is serious.|C1
+||andernfalls||otherwise (or else)|konnektoren|Beeil dich, [[andernfalls]] verpasst du den Zug.|Hurry up, otherwise you will miss the train.|B2
+||ansonsten||apart from that/otherwise|konnektoren|[[Ansonsten]] gibt es nichts Neues.|Apart from that there is nothing new.|B2
+||hingegen||whereas/by contrast|konnektoren|Er ist laut, sie [[hingegen]] ist sehr ruhig.|He is loud, whereas she is very quiet.|B2
+||dagegen||on the contrary/against it|konnektoren|Ich bin dafür, mein Bruder ist [[dagegen]].|I am for it, my brother is against it.|A2
+||einerseits||on the one hand|konnektoren|[[Einerseits]] möchte ich helfen, andererseits habe ich keine Zeit.|On the one hand I would like to help, on the other I have no time.|B1
+||nämlich||namely/you see|konnektoren|Ich komme später, ich habe [[nämlich]] noch einen Termin.|I will come later, I have another appointment, you see.|B1
+||zumal||especially since|konnektoren|Ich bleibe zu Hause, [[zumal]] das Wetter schlecht ist.|I am staying at home, especially since the weather is bad.|C1
+||sofern||provided that|konnektoren|Wir kommen, [[sofern]] das Wetter mitspielt.|We will come provided the weather cooperates.|B2
+||soweit||as far as|konnektoren|[[Soweit]] ich weiß, ist er verreist.|As far as I know he is away.|B2
+||insofern||in this respect/insofar|konnektoren|Er hat [[insofern]] recht, als die Kosten steigen.|He is right insofar as the costs are rising.|C1
+||inwiefern||to what extent|konnektoren|Ich frage mich, [[inwiefern]] das stimmt.|I wonder to what extent that is true.|C1
+||indem||by (doing)|konnektoren|Man lernt eine Sprache, [[indem]] man sie spricht.|You learn a language by speaking it.|B2
+||sodass||so that/with the result that|konnektoren|Er sprach leise, [[sodass]] niemand ihn verstand.|He spoke quietly so that nobody understood him.|B2
+||obgleich||although (formal)|konnektoren|[[Obgleich]] er müde war, arbeitete er weiter.|Although he was tired, he kept working.|C1
+||falls||in case/if|konnektoren|Ruf mich an, [[falls]] etwas passiert.|Call me in case something happens.|B1
+||solange||as long as|konnektoren|[[Solange]] du hier bist, bin ich glücklich.|As long as you are here I am happy.|B1
+||sobald||as soon as|konnektoren|Ich rufe an, [[sobald]] ich angekommen bin.|I will call as soon as I have arrived.|B1
+||seitdem||since then/since|konnektoren|[[Seitdem]] ich hier wohne, bin ich glücklich.|Since I have lived here I have been happy.|B1
+||bislang||so far/until now|konnektoren|Das Wetter war [[bislang]] schön.|The weather has been nice so far.|B2
+||neuerdings||lately/recently|konnektoren|Er fährt [[neuerdings]] mit dem Fahrrad zur Arbeit.|Lately he cycles to work.|B2
+||keineswegs||by no means|konnektoren|Das ist [[keineswegs]] sicher.|That is by no means certain.|C1
+||schließlich||finally/after all|konnektoren|Er hat es [[schließlich]] doch geschafft.|He finally managed it after all.|B1
+||letztendlich||ultimately|konnektoren|[[Letztendlich]] zählt nur das Ergebnis.|Ultimately only the result counts.|B2
+||grundsätzlich||basically/in principle|konnektoren|Ich bin [[grundsätzlich]] einverstanden.|I basically agree.|B2
+||ausschließlich||exclusively|konnektoren|Das Angebot gilt [[ausschließlich]] für Studenten.|The offer applies exclusively to students.|B2
+||insbesondere||in particular|konnektoren|Ich mag Obst, [[insbesondere]] Äpfel.|I like fruit, in particular apples.|B2
+||beziehungsweise||respectively/or rather|konnektoren|Er ist 30 [[beziehungsweise]] 31 Jahre alt.|He is 30 or rather 31 years old.|B2
+||gegebenenfalls||if applicable/if necessary|konnektoren|Bringen Sie [[gegebenenfalls]] weitere Unterlagen mit.|If necessary bring further documents.|C1
+||nichtsdestotrotz||notwithstanding|konnektoren|[[Nichtsdestotrotz]] bleibt die Frage offen.|Notwithstanding, the question remains open.|C1
+||ohnehin||anyway/in any case|konnektoren|Ich muss [[ohnehin]] in die Stadt.|I have to go into town anyway.|B2
+||allmählich||gradually|konnektoren|Es wird [[allmählich]] Zeit zu gehen.|It is gradually becoming time to go.|B1
+||zunehmend||increasingly|konnektoren|Das Problem wird [[zunehmend]] ernster.|The problem is becoming increasingly serious.|C1
+# ================================================================= AUSDRÜCKE (fixed phrases, noun-verb collocations, idioms)
+||in Betracht ziehen||to take into consideration|ausdruecke|Wir [[ziehen]] auch andere Lösungen in Betracht.|We are also taking other solutions into consideration.|B2
+||zur Verfügung stellen||to make available|ausdruecke|Die Firma [[stellt]] uns einen Laptop zur Verfügung.|The company makes a laptop available to us.|B2
+||in Kraft treten||to come into force|ausdruecke|Das Gesetz [[tritt]] im Januar in Kraft.|The law comes into force in January.|B2
+||Rücksicht nehmen||to show consideration|ausdruecke|Man muss auf andere [[Rücksicht nehmen]].|One has to show consideration for others.|B2
+||Bescheid geben||to let someone know|ausdruecke|Bitte [[geben]] Sie mir rechtzeitig Bescheid.|Please let me know in good time.|B1
+||Stellung nehmen||to comment/take a position|ausdruecke|Die Ministerin [[nimmt]] zu den Vorwürfen Stellung.|The minister comments on the accusations.|C1
+||zur Sprache bringen||to bring up (a topic)|ausdruecke|Er [[brachte]] das Problem zur Sprache.|He brought the problem up.|C1
+||in Frage stellen||to call into question|ausdruecke|Die Studie [[stellt]] bisherige Annahmen in Frage.|The study calls previous assumptions into question.|C1
+||Wert legen auf||to attach importance to|ausdruecke|Ich [[lege]] großen Wert auf Pünktlichkeit.|I attach great importance to punctuality.|B2
+||Abschied nehmen||to say goodbye (farewell)|ausdruecke|Wir mussten von unseren Freunden [[Abschied nehmen]].|We had to say our farewells to our friends.|B2
+||eine Entscheidung treffen||to make a decision|ausdruecke|Ich muss heute eine [[Entscheidung treffen]].|I have to make a decision today.|B1
+||Bezug nehmen auf||to refer to|ausdruecke|Ich [[nehme]] Bezug auf Ihr Schreiben vom 5. Mai.|I refer to your letter of May 5.|C1
+||zum Ausdruck bringen||to express|ausdruecke|Er [[brachte]] seine Dankbarkeit zum Ausdruck.|He expressed his gratitude.|C1
+||unter Beweis stellen||to demonstrate (prove oneself)|ausdruecke|Sie [[stellte]] ihr Können unter Beweis.|She demonstrated her skill.|C1
+||zur Rechenschaft ziehen||to hold accountable|ausdruecke|Man muss die Verantwortlichen zur Rechenschaft [[ziehen]].|The responsible people must be held accountable.|C1
+||ins Leben rufen||to found/launch|ausdruecke|Sie [[riefen]] eine neue Stiftung ins Leben.|They launched a new foundation.|C1
+||in Anspruch nehmen||to avail oneself of|ausdruecke|Wir [[nehmen]] Ihre Hilfe gern in Anspruch.|We gladly avail ourselves of your help.|C1
+||Gebrauch machen von||to make use of|ausdruecke|Er [[macht]] von seinem Recht Gebrauch.|He makes use of his right.|C1
+||auf dem Laufenden halten||to keep up to date|ausdruecke|Bitte [[halten]] Sie mich auf dem Laufenden.|Please keep me up to date.|B2
+||Schritt halten mit||to keep pace with|ausdruecke|Es ist schwer, mit der Technik [[Schritt zu halten]].|It is hard to keep pace with technology.|C1
+||sich Gedanken machen||to give thought to|ausdruecke|Ich [[mache]] mir [[Gedanken]] über meine Zukunft.|I am giving thought to my future.|B1
+||Das kommt darauf an.||it depends|ausdruecke|[[Das kommt darauf an]], wie das Wetter wird.|It depends on what the weather is like.|B1
+||Es lohnt sich.||it is worth it|ausdruecke|[[Es lohnt sich]], früh aufzustehen.|It is worth getting up early.|B1
+||Das leuchtet mir ein.||that makes sense to me|ausdruecke|[[Das leuchtet mir ein]], danke für die Erklärung.|That makes sense to me, thanks for the explanation.|B2
+||meiner Ansicht nach||in my view|ausdruecke|[[Meiner Ansicht nach]] ist das keine gute Idee.|In my view that is not a good idea.|B1
+||Das spielt keine Rolle.||that does not matter|ausdruecke|[[Das spielt keine Rolle]], wer es war.|It does not matter who it was.|B1
+||auf keinen Fall||under no circumstances|ausdruecke|Das darfst du [[auf keinen Fall]] vergessen.|You must under no circumstances forget that.|B1
+||Das ist mir Wurst.||I don't care (colloquial)|ausdruecke|Ob wir Pizza oder Pasta essen, [[das ist mir Wurst]].|Whether we eat pizza or pasta, I don't care.|B2
+||jemandem die Daumen drücken||to keep one's fingers crossed|ausdruecke|Ich [[drücke]] dir für die Prüfung die Daumen.|I am keeping my fingers crossed for your exam.|B2
+||ins Fettnäpfchen treten||to put one's foot in it|ausdruecke|Mit dieser Bemerkung ist er ins [[Fettnäpfchen getreten]].|With that remark he put his foot in it.|C1
+||auf dem Holzweg sein||to be barking up the wrong tree|ausdruecke|Da bist du völlig [[auf dem Holzweg]].|You are completely barking up the wrong tree there.|C1
+||den Nagel auf den Kopf treffen||to hit the nail on the head|ausdruecke|Mit deiner Analyse hast du [[den Nagel auf den Kopf getroffen]].|With your analysis you hit the nail on the head.|C1
+||um den heißen Brei herumreden||to beat around the bush|ausdruecke|[[Rede]] nicht [[um den heißen Brei herum]]!|Don't beat around the bush!|C1
+||Da liegt der Hund begraben.||that is the crux of the matter|ausdruecke|Hier ist das Problem: [[Da liegt der Hund begraben]].|Here is the problem: that is the crux of the matter.|C1
+||zwei Fliegen mit einer Klappe schlagen||to kill two birds with one stone|ausdruecke|So können wir [[zwei Fliegen mit einer Klappe schlagen]].|That way we can kill two birds with one stone.|C1
+||Das ist nicht mein Bier.||that is not my business|ausdruecke|Streit im Büro? [[Das ist nicht mein Bier]].|Argument in the office? That is not my business.|C1
+||die Flinte ins Korn werfen||to throw in the towel|ausdruecke|Du darfst jetzt nicht [[die Flinte ins Korn werfen]].|You must not throw in the towel now.|C1
+||unter vier Augen||in private (one to one)|ausdruecke|Können wir das [[unter vier Augen]] besprechen?|Can we discuss that in private?|B2
+||Hals- und Beinbruch||break a leg|ausdruecke|[[Hals- und Beinbruch]] für deinen Auftritt!|Break a leg for your performance!|B2
+||etwas auf die leichte Schulter nehmen||to take something lightly|ausdruecke|Du solltest die Sache nicht [[auf die leichte Schulter nehmen]].|You should not take the matter lightly.|C1
+||über den Tellerrand blicken||to look beyond one's own nose|ausdruecke|Man sollte manchmal [[über den Tellerrand blicken]].|One should sometimes look beyond one's own nose.|C1
+||den Kopf in den Sand stecken||to bury one's head in the sand|ausdruecke|Wer Probleme ignoriert, [[steckt den Kopf in den Sand]].|Whoever ignores problems buries their head in the sand.|C1
+||ein Auge zudrücken||to turn a blind eye|ausdruecke|Der Lehrer hat diesmal [[ein Auge zugedrückt]].|The teacher turned a blind eye this time.|C1
+||am Ball bleiben||to stay on the ball|ausdruecke|Wenn du Deutsch lernst, musst du [[am Ball bleiben]].|If you learn German you have to stay on the ball.|B2
+||sich ins Zeug legen||to put one's back into it|ausdruecke|Er [[legt]] sich für das Projekt richtig [[ins Zeug]].|He is really putting his back into the project.|C1

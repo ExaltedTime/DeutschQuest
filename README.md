@@ -1,0 +1,76 @@
+# DeutschQuest
+
+A Minecraft **Forge 1.20.1** mod that teaches advanced German (B2 to C1) *inside* normal play. There is no study mode to open: questions come out of
+the things you already do (opening a dungeon chest, haggling with a villager, fishing, fighting a boss, travelling by waystone, walking into a
+village or a stronghold), and being wrong has in-world consequences (a tutoring monster appears, a chest gives half its loot, a waystone refuses the trip).
+
+* Questions **pause the game** in single-player (a client screen, like the Esc menu) and are graded on the server.
+* **~4,200 words, ~620 grammar and practice items, ~800 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
+* **99 vanilla quests** for FTB Quests in seven chapters, plus quest chains that are added automatically for every supported mod you install.
+* **Death costs real work:** without a revive token you become a ghost until you report a finished real task (the author's English presentations).
+* Questions are **hard by default** (passages vanish before the question, five options with matched distractors, typed answers sooner).
+
+> Status: playable and tested on a real Forge 1.20.1 (47.4.29) dedicated server with a scripted client. The client side (pausing screen, key, Jade
+> tooltip) has not been exercised in a graphical client yet. See [docs/TESTING.md](docs/TESTING.md) for exactly what was and was not verified.
+
+## Requirements
+
+| | |
+|---|---|
+| Minecraft | Java Edition 1.20.1 |
+| Loader | Forge 47.4 or newer (`[47,)`) |
+| Java | 17 (to run), 17 or newer (to build) |
+| Optional | FTB Quests + FTB Library + FTB Teams + Architectury (quest book), Waystones + Balm, Jade |
+
+The mod is **server side** except for the pausing question screen, the K key and the optional German labels. Without it on the client, questions and the
+menu fall back to chat with numbered buttons, so it also works on a server whose players have no client mod.
+
+## Install
+
+1. Install Forge 1.20.1 and put `deutschquest-<version>.jar` in `mods/`.
+2. Optional: add FTB Quests (with FTB Library, FTB Teams, Architectury API) for the quest book; Waystones and Jade for their integrations.
+3. Start the game. On first start the mod writes `config/deutschquest/` (settings, a README for your own content) and, if FTB Quests is present,
+   the quest chapters into `config/ftbquests/quests/`.
+4. In game: you receive a paper item, the **Aufgabenstempel**. Right-click it, or press **K**, for the menu (tasks, focus timer, progress, settings).
+
+Players never need a command. The chat commands that exist (`/deutsch …`, `/aufgabe`, `/fokus`) are operator tools.
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [docs/FEATURES.md](docs/FEATURES.md) | Every gameplay feature: what triggers a question, what a right/wrong answer does, the learning system |
+| [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `settings.json`, the in-game menu, key bindings, operator commands, per-player options |
+| [docs/CONTENT.md](docs/CONTENT.md) | Data formats (vocabulary, grammar, practice, story entries, quests, gates, structures) and how to add your own content |
+| [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | FTB Quests, Waystones, Jade, loot modifier, Corail Tombstone and the mods that were checked but not integrated |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code tour: every class, the question lifecycle, networking, persistence, startup order |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Building, the ForgeGradle 7 notes, running a real test server, regenerating data, adding an integration |
+| [docs/TESTING.md](docs/TESTING.md) | The test setup, the test hooks, what was verified, known gaps |
+| [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) | Why things are the way they are: decisions, dead ends, bugs found and fixed |
+| [CHANGELOG.md](CHANGELOG.md) | Version history |
+
+## Repository layout
+
+```
+src/main/java/dev/deutschquest/        mod code (see docs/ARCHITECTURE.md)
+src/main/java/dev/deutschquest/client/ client-only code (question screen, key, labels)
+src/main/java/dev/deutschquest/compat/ optional integrations (Waystones, Jade)
+src/main/resources/data/deutschquest/  all content: vocabulary, grammar, story entries, quest source data, structures, worldgen, loot tables
+src/main/resources/ftbquests/          generated quest parts, installed into FTB Quests at startup
+tools/                                 generators for quests, structures and the test scripts (see tools/README.md)
+docs/                                  documentation
+```
+
+## Build
+
+```bash
+./gradlew build
+```
+
+The jar is `build/libs/deutschquest-<version>.jar`. The first build downloads the compile-only jars of the optional integrations (Waystones, Balm, Jade) into
+`compile-libs/` and verifies their SHA-512 hashes; nothing from them is bundled. Details in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Credits and licenses
+
+Code: MIT (see [LICENSE](LICENSE)). The bundled **data keeps the licenses of its sources** (Ding dictionary GPL-2.0-or-later, Wiktionary data CC BY-SA,
+Tatoeba CC BY 2.0 FR, German laws public domain); see [NOTICE.md](NOTICE.md). If you redistribute the jar, keep those notices.

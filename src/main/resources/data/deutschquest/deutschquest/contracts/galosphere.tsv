@@ -1,0 +1,8 @@
+# Galosphere: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Salzsieder Weiß|minecraft:fisherman
+salz|B2|Rosa Salz für die Küche|Die Köchin bestellt Rosa Salz zum Würzen. Salz war früher kostbar und wurde mit Gold aufgewogen. Wir brauchen zwölf Scherben und erwarten, dass sie sauber und frei von Erde sind.|deliver:galosphere:pink_salt_shard:12|item:minecraft:emerald:4,xp:40
+allurit|B2|Allurit für den Schmied|Der Schmied bestellt vier Allurit-Splitter, aus denen er Werkzeuge fertigen will. Behandeln Sie sie behutsam; Risse mindern die Qualität erheblich.|deliver:galosphere:allurite_shard:4|item:minecraft:emerald:5,xp:45
+flechte|B2|Flechtenpilze für die Apotheke|Die Apotheke braucht Flechtenpilze für Salben. Sie wachsen in Höhlen und sind lichtempfindlich. Bitte bringen Sie sechs Stück und lagern Sie sie dunkel.|deliver:galosphere:lichen_cordyceps:6|item:minecraft:emerald:4,xp:40
+schrein|B2|Der Rosa-Salz-Schrein|Es soll einen Schrein aus Salz geben, den noch kaum jemand gesehen hat. Bitte besuchen Sie ihn und berichten Sie mir, wie er aussieht. Achten Sie darauf, nichts zu beschädigen.|visit:structure:galosphere:pink_salt_shrine|item:minecraft:emerald:5,xp:50
+ruinen|C1|Die vergessenen Ruinen|Archäologen interessieren sich für alte Ruinen im Gebirge. Bitte besuchen Sie sie, dokumentieren Sie die Lage und kehren Sie zu mir zurück. Beschädigen Sie nichts, denn der Befund ist wichtiger als der Fund.|visit:structure:galosphere:forgotten_ruins|item:minecraft:diamond:1,xp:60

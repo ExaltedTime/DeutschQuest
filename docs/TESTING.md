@@ -1,0 +1,67 @@
+# Testing
+
+DeutschQuest has no JUnit suite. It is tested by running a **real Forge 1.20.1 server** and driving it with scripted clients and server-side test hooks. This file lists the setup, the hooks, what was
+verified and what was not. Be sceptical about anything in the "not verified" list.
+
+## Setup
+
+See [DEVELOPMENT.md](DEVELOPMENT.md#running-a-real-test-server). In short: Forge installer, the reobfuscated jar in `mods/`, `online-mode=false`, port `25570`, `-Ddq.test=true`, console through a FIFO.
+
+### Bot scripts (`tools/test/`)
+
+[mineflayer](https://github.com/PrismarineJS/mineflayer) bots join as a vanilla 1.20.1 client (`npm install` in `tools/test`, then `node <script>.js`). `Tester` is an operator, `Tester2`/`Tester3` are not.
+A vanilla bot gets the **chat fallback** of every question and menu, which makes the whole logic observable as text.
+
+| Script | What it checks |
+|---|---|
+| `fg.js` | Welcome message, the stamp item with its NBT, `/deutsch quiz` offers options, a wrong answer spawns a tutoring monster |
+| `menu.js` | Non-operators get "unknown command" for `/deutsch quiz`, `/deutsch runde`, `/aufgabe`; no buttons in the welcome message; the stamp menu: main → progress → back → settings → set range |
+| `struct.js` | `/place` and `/locate` for the three custom ruins |
+| `box2.js` | Locates a natural Lesehalle and prints, for points around it, whether the player is "inside" by the start box and by the pieces (needs the test command `/dqbox`) |
+| `vs.js` | `/loot give` for 17 vanilla chest tables (a Fundstück book should drop from each mapped one); places an igloo and checks a structure entry fires |
+| `hard.js` | Hard mode: the passage is shown alone with one button, then the question without it, with five options |
+| `voc.js` | Vocabulary choices have five options of the same article; typed questions ask for the article |
+| `pun.js` | Repeated wrong answers each spawn a monster |
+
+The scripts are small and not robust (fixed sleeps, regex on chat text); they are an aid, not a framework.
+
+### Server-side test hooks (only with `-Ddq.test=true`)
+
+* `/dqtestway` – with Waystones loaded: creates a **fake player** (`FakePlayerFactory`), and runs two teleports to the first known waystone, answering the question right and wrong through
+  `Quiz.testAnswer`, logging the results with the prefix `[test]`.
+* `/dqbox <structure>` – prints the structure start's bounding box and whether the player is inside it and inside one of its pieces (`Lore.insideStructure`).
+* `QuestCheck` – at server start, checks that every item, entity, biome, structure, dimension and advancement id in the active quest groups exists.
+* `-Ddeutschquest.selftest=true` – at server start, spawns every tutoring-monster candidate once and logs `SELFTEST … N ok, M failed`.
+
+## Verified (real Forge 47.4.29 server, reobfuscated jar)
+
+* The mod loads alone: 4,224 words, 623 grammar and practice items, plugin loaded through `ServiceLoader`, no errors in the log. A vanilla-protocol client can join.
+* **Questions:** welcome message, stamp item, `/deutsch quiz` and a round, typed and numbered answers, wrong answers spawn monsters (in a 12-question run, each of the 9 wrong answers produced a monster message; the other 3 were right), all 16 monster candidates spawn.
+* **Menu:** every transition of the stamp menu through the chat fallback; non-operators cannot use operator commands.
+* **Hard mode:** reading phase, five options, same-article vocabulary distractors, typed article questions. A simulation of the option padding on all 804 story entries: the right answer is the longest option 21 % of the time, down from 86 %.
+* **Structures:** `/place` and `/locate` for the three ruins; the entry trigger uses pieces (a natural Lesehalle was probed at 9 points).
+* **Vanilla structure content:** 24 entries load; the book loot modifier produced the matching book from all 16 mapped chest tables in a 12-roll test; a structure entry fired next to a placed structure.
+* **FTB Quests:** the installer writes the chapters from nothing, FTB loads `7 chapters, 99 quests` without errors; a script confirmed the quest graph (one root, every quest reachable, no dependency on a mod quest);
+  `QuestCheck` found 0 unknown ids among 202.
+* **Waystones** (Waystones 14.1.21 + Balm 7.3.44) with a simulated player: the question is asked, a right answer teleports, a wrong one does not, and there is no second question.
+* **Fishing:** the SRG field name resolves in production (`Fishing questions: bite detection ready`).
+* A fresh clone of this repository builds (`./gradlew build`).
+
+## Not verified
+
+* **Any graphical client.** The pausing `QuestionScreen`, the K key, key rebinding, German tooltips, the crosshair label, Jade's tooltip and the FTB Quests GUI have never been looked at in a real client in the Forge
+  version. (The pausing behaviour was verified in the earlier Fabric version in a real client.)
+* **Real multiplayer** with several clients; the behaviour of the stamp and menu for a ghost on a real client.
+* **A real bite while fishing**, a real chest opening, a real trade, a boss fight, a portal and a bed through the Forge build. These flows use the same code as the Fabric version, where they were exercised, but
+  they were not re-run after the port (only the chat logic of the quiz was).
+* **Waystones through its GUI**, warp stones and scrolls.
+* **Corail Tombstone, Right Click Harvest** and the rest of the planned core mod list together with DeutschQuest.
+* **Content mods on Forge.** Story entries and quest chains were written against the Fabric builds' ids; none of the content mods was run together with this build.
+* **German language quality.** No native speaker has reviewed the texts, questions or distractors.
+* **Performance** with a large pack, and long-running worlds.
+
+## Reproducing the figures
+
+* Right-answer-is-longest audit: read each `lore/*.tsv` line (fields: `options` = field 7, `answer` = field 6) and compare the longest option with the answer; the padding rule is in `Quiz.padOptions`.
+* Quest graph: parse `parts.json`, extract `id: "…"` and `dependencies: […]` of each quest, check that the dependencies exist, that the vanilla groups have one root and that every quest becomes reachable by
+  repeatedly unlocking quests whose dependencies are done.

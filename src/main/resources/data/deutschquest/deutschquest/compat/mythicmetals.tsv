@@ -1,0 +1,327 @@
+# German names for mythicmetals (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+mythicmetals:adamantite_anvil|der|Adamantitamboss||Adamantite Anvil|mods|||A1
+mythicmetals:adamantite_block|der|Adamantitblock||Block of Adamantite|mods|||A1
+mythicmetals:adamantite_boots|der|Adamantitstiefel||Adamantite Boots|mods|||A1
+mythicmetals:adamantite_chestplate|der|Adamantitharnisch||Adamantite Chestplate|mods|||A1
+mythicmetals:adamantite_dust|der|Adamantitstaub||Adamantite Dust|mods|||A1
+mythicmetals:adamantite_helmet|der|Adamantithelm||Adamantite Helmet|mods|||A1
+mythicmetals:adamantite_hoe|die|Adamantithacke||Adamantite Hoe|mods|||A1
+mythicmetals:adamantite_ingot|der|Adamantitbarren||Adamantite Ingot|mods|||A1
+mythicmetals:adamantite_leggings|der|Adamantitbeinschutz||Adamantite Leggings|mods|||A1
+mythicmetals:adamantite_nugget|der|Adamantitklumpen||Adamantite Nugget|mods|||A1
+mythicmetals:adamantite_pickaxe|die|Adamantitspitzhacke||Adamantite Pickaxe|mods|||A1
+mythicmetals:adamantite_shovel|die|Adamantitschaufel||Adamantite Shovel|mods|||A1
+mythicmetals:adamantite_sword|das|Adamantitschwert||Adamantite Sword|mods|||A1
+mythicmetals:aquarium_anvil|der|Aquariziumamboss||Aquarium Anvil|mods|||A1
+mythicmetals:aquarium_block|der|Aquariziumblock||Block of Aquarium|mods|||A1
+mythicmetals:aquarium_boots|der|Aquariziumstiefel||Aquarium Boots|mods|||A1
+mythicmetals:aquarium_chestplate|der|Aquariziumharnisch||Aquarium Chestplate|mods|||A1
+mythicmetals:aquarium_dust|der|Aquariziumstaub||Aquarium Dust|mods|||A1
+mythicmetals:aquarium_glass|das|Aquariziumglas||Aquarium Glass|mods|||A1
+mythicmetals:aquarium_helmet|der|Aquariziumhelm||Aquarium Helmet|mods|||A1
+mythicmetals:aquarium_hoe|die|Aquariziumhacke||Aquarium Hoe|mods|||A1
+mythicmetals:aquarium_ingot|der|Aquariziumbarren||Aquarium Ingot|mods|||A1
+mythicmetals:aquarium_leggings|der|Aquariziumbeinschutz||Aquarium Leggings|mods|||A1
+mythicmetals:aquarium_nugget|der|Aquariziumklumpen||Aquarium Nugget|mods|||A1
+mythicmetals:aquarium_pearl|die|Aquarizium-Perle||Aquarium Pearl|mods|||A1
+mythicmetals:aquarium_pickaxe|die|Aquariziumspitzhacke||Aquarium Pickaxe|mods|||A1
+mythicmetals:aquarium_shovel|die|Aquariziumschaufel||Aquarium Shovel|mods|||A1
+mythicmetals:aquarium_steward|der|Aquariziumhüter||Aquarium Steward|mods|||A1
+mythicmetals:aquarium_sword|das|Aquariziumschwert||Aquarium Sword|mods|||A1
+mythicmetals:banglum_anvil|der|Penglumamboss||Banglum Anvil|mods|||A1
+mythicmetals:banglum_block|der|Penglumblock||Block of Banglum|mods|||A1
+mythicmetals:banglum_boots|der|Penglumstiefel||Banglum Boots|mods|||A1
+mythicmetals:banglum_chestplate|der|Penglumharnisch||Banglum Chestplate|mods|||A1
+mythicmetals:banglum_dust|der|Penglumstaub||Banglum Dust|mods|||A1
+mythicmetals:banglum_helmet|der|Penglumhelm||Banglum Helmet|mods|||A1
+mythicmetals:banglum_hoe|die|Penglumhacke||Banglum Hoe|mods|||A1
+mythicmetals:banglum_ingot|der|Penglumbarren||Banglum Ingot|mods|||A1
+mythicmetals:banglum_leggings|der|Penglumbeinschutz||Banglum Leggings|mods|||A1
+mythicmetals:banglum_nugget|der|Penglumklumpen||Banglum Nugget|mods|||A1
+mythicmetals:banglum_pickaxe|die|Penglumspitzhacke||Banglum Pickaxe|mods|||A1
+mythicmetals:banglum_shovel|die|Penglumschaufel||Banglum Shovel|mods|||A1
+mythicmetals:banglum_sword|das|Penglumschwert||Banglum Sword|mods|||A1
+mythicmetals:bronze_anvil|der|Bronzeamboss||Bronze Anvil|mods|||A1
+mythicmetals:bronze_block|der|Bronzeblock||Block of Bronze|mods|||A1
+mythicmetals:bronze_boots|der|Bronzestiefel||Bronze Boots|mods|||A1
+mythicmetals:bronze_chestplate|der|Bronzeharnisch||Bronze Chestplate|mods|||A1
+mythicmetals:bronze_dust|der|Bronzestaub||Bronze Dust|mods|||A1
+mythicmetals:bronze_hoe|die|Bronzehacke||Bronze Hoe|mods|||A1
+mythicmetals:bronze_ingot|der|Bronzebarren||Bronze Ingot|mods|||A1
+mythicmetals:bronze_leggings|der|Bronzebeinschutz||Bronze Leggings|mods|||A1
+mythicmetals:bronze_nugget|der|Bronzeklumpen||Bronze Nugget|mods|||A1
+mythicmetals:bronze_pickaxe|die|Bronzespitzhacke||Bronze Pickaxe|mods|||A1
+mythicmetals:bronze_shovel|die|Bronzeschaufel||Bronze Shovel|mods|||A1
+mythicmetals:bronze_sword|das|Bronzeschwert||Bronze Sword|mods|||A1
+mythicmetals:carmot_anvil|der|Carmotamboss||Carmot Anvil|mods|||A1
+mythicmetals:carmot_block|der|Carmotblock||Block of Carmot|mods|||A1
+mythicmetals:carmot_boots|der|Carmotstiefel||Carmot Boots|mods|||A1
+mythicmetals:carmot_chestplate|der|Carmotharnisch||Carmot Chestplate|mods|||A1
+mythicmetals:carmot_dust|der|Carmotstaub||Carmot Dust|mods|||A1
+mythicmetals:carmot_helmet|der|Carmothelm||Carmot Helmet|mods|||A1
+mythicmetals:carmot_hoe|die|Carmothacke||Carmot Hoe|mods|||A1
+mythicmetals:carmot_ingot|der|Carmotbarren||Carmot Ingot|mods|||A1
+mythicmetals:carmot_leggings|der|Carmotbeinschutz||Carmot Leggings|mods|||A1
+mythicmetals:carmot_nugget|der|Carmotklumpen||Carmot Nugget|mods|||A1
+mythicmetals:carmot_pickaxe|die|Carmotspitzhacke||Carmot Pickaxe|mods|||A1
+mythicmetals:carmot_shovel|die|Carmotschaufel||Carmot Shovel|mods|||A1
+mythicmetals:carmot_staff|der|Carmotstab||Carmot Staff|mods|||A1
+mythicmetals:carmot_stone|der|Carmot-Stein||Carmot Stone|mods|||A1
+mythicmetals:carmot_sword|das|Carmotschwert||Carmot Sword|mods|||A1
+mythicmetals:celestium_anvil|der|Celestiumamboss||Celestium Anvil|mods|||A1
+mythicmetals:celestium_block|der|Celestiumblock||Block of Celestium|mods|||A1
+mythicmetals:celestium_boots|der|Celestiumstiefel||Celestium Boots|mods|||A1
+mythicmetals:celestium_chestplate|der|Celestiumharnisch||Celestium Chestplate|mods|||A1
+mythicmetals:celestium_dust|der|Celestiumstaub||Celestium Dust|mods|||A1
+mythicmetals:celestium_helmet|der|Celestiumhelm||Celestium Helmet|mods|||A1
+mythicmetals:celestium_hoe|die|Celestiumhacke||Celestium Hoe|mods|||A1
+mythicmetals:celestium_ingot|der|Celestiumbarren||Celestium Ingot|mods|||A1
+mythicmetals:celestium_leggings|der|Celestiumbeinschutz||Celestium Leggings|mods|||A1
+mythicmetals:celestium_nugget|der|Celestiumklumpen||Celestium Nugget|mods|||A1
+mythicmetals:celestium_pickaxe|die|Celestiumspitzhacke||Celestium Pickaxe|mods|||A1
+mythicmetals:celestium_shovel|die|Celestiumschaufel||Celestium Shovel|mods|||A1
+mythicmetals:celestium_sword|das|Celestiumschwert||Celestium Sword|mods|||A1
+mythicmetals:copper_boots|der|Kupferstiefel||Copper Boots|mods|||A1
+mythicmetals:copper_chestplate|der|Kupferharnisch||Copper Chestplate|mods|||A1
+mythicmetals:copper_dust|der|Kupferstaub||Copper Dust|mods|||A1
+mythicmetals:copper_helmet|der|Kupferhelm||Copper Helmet|mods|||A1
+mythicmetals:copper_hoe|die|Kupferhacke||Copper Hoe|mods|||A1
+mythicmetals:copper_leggings|der|Kupferbeinschutz||Copper Leggings|mods|||A1
+mythicmetals:copper_nugget|der|Kupferklumpen||Copper Nugget|mods|||A1
+mythicmetals:copper_pickaxe|die|Kupferspitzhacke||Copper Pickaxe|mods|||A1
+mythicmetals:copper_shovel|die|Kupferschaufel||Copper Shovel|mods|||A1
+mythicmetals:copper_sword|das|Kupferschwert||Copper Sword|mods|||A1
+mythicmetals:doge|der|Doge||The Dog|mods|||A1
+mythicmetals:durasteel_anvil|der|Durastahlamboss||Durasteel Anvil|mods|||A1
+mythicmetals:durasteel_block|der|Durastahlblock||Block of Durasteel|mods|||A1
+mythicmetals:durasteel_boots|der|Durastahlstiefel||Durasteel Boots|mods|||A1
+mythicmetals:durasteel_chestplate|der|Durastahlharnisch||Durasteel Chestplate|mods|||A1
+mythicmetals:durasteel_dust|der|Durastahlstaub||Durasteel Dust|mods|||A1
+mythicmetals:durasteel_engine|der|Durastahlmotor||Durasteel Engine|mods|||A1
+mythicmetals:durasteel_helmet|der|Durastahlhelm||Durasteel Helmet|mods|||A1
+mythicmetals:durasteel_hoe|die|Durastahlhacke||Durasteel Hoe|mods|||A1
+mythicmetals:durasteel_ingot|der|Durastahlbarren||Durasteel Ingot|mods|||A1
+mythicmetals:durasteel_leggings|der|Durastahlbeinschutz||Durasteel Leggings|mods|||A1
+mythicmetals:durasteel_nugget|der|Durastahlklumpen||Durasteel Nugget|mods|||A1
+mythicmetals:durasteel_pickaxe|die|Durastahlspitzhacke||Durasteel Pickaxe|mods|||A1
+mythicmetals:durasteel_shovel|die|Durastahlschaufel||Durasteel Shovel|mods|||A1
+mythicmetals:durasteel_sword|das|Durastahlschwert||Durasteel Sword|mods|||A1
+mythicmetals:gold_dust|der|Goldstaub||Gold Dust|mods|||A1
+mythicmetals:kyber_anvil|der|Kyberamboss||Kyber Anvil|mods|||A1
+mythicmetals:kyber_block|der|Kyberblock||Block of Kyber|mods|||A1
+mythicmetals:kyber_boots|der|Kyberstiefel||Kyber Boots|mods|||A1
+mythicmetals:kyber_chestplate|der|Kyberharnisch||Kyber Chestplate|mods|||A1
+mythicmetals:kyber_dust|der|Kyberstaub||Kyber Dust|mods|||A1
+mythicmetals:kyber_helmet|der|Kyberhelm||Kyber Helmet|mods|||A1
+mythicmetals:kyber_hoe|die|Kyberhacke||Kyber Hoe|mods|||A1
+mythicmetals:kyber_ingot|der|Kyberbarren||Kyber Ingot|mods|||A1
+mythicmetals:kyber_leggings|der|Kyberbeinschutz||Kyber Leggings|mods|||A1
+mythicmetals:kyber_nugget|der|Kyberklumpen||Kyber Nugget|mods|||A1
+mythicmetals:kyber_pickaxe|die|Kyberspitzhacke||Kyber Pickaxe|mods|||A1
+mythicmetals:kyber_shovel|die|Kyberschaufel||Kyber Shovel|mods|||A1
+mythicmetals:kyber_sword|das|Kyberschwert||Kyber Sword|mods|||A1
+mythicmetals:manganese_anvil|der|Manganamboss||Manganese Anvil|mods|||A1
+mythicmetals:manganese_block|der|Manganblock||Block of Manganese|mods|||A1
+mythicmetals:manganese_dust|der|Manganstaub||Manganese Dust|mods|||A1
+mythicmetals:manganese_ingot|der|Manganbarren||Manganese Ingot|mods|||A1
+mythicmetals:manganese_nugget|der|Manganklumpen||Manganese Nugget|mods|||A1
+mythicmetals:manganese_ore|der|Manganerz||Manganese Ore|mods|||A1
+mythicmetals:metallurgium_anvil|der|Metallurgiumamboss||Metallurgium Anvil|mods|||A1
+mythicmetals:metallurgium_block|der|Metallurgiumblock||Block of Metallurgium|mods|||A1
+mythicmetals:metallurgium_boots|der|Metallurgiumstiefel||Metallurgium Boots|mods|||A1
+mythicmetals:metallurgium_chestplate|der|Metallurgiumharnisch||Metallurgium Chestplate|mods|||A1
+mythicmetals:metallurgium_dust|der|Metallurgiumstaub||Metallurgium Dust|mods|||A1
+mythicmetals:metallurgium_helmet|der|Metallurgiumhelm||Metallurgium Helmet|mods|||A1
+mythicmetals:metallurgium_hoe|die|Metallurgiumhacke||Metallurgium Hoe|mods|||A1
+mythicmetals:metallurgium_ingot|der|Metallurgiumbarren||Metallurgium Ingot|mods|||A1
+mythicmetals:metallurgium_leggings|der|Metallurgiumbeinschutz||Metallurgium Leggings|mods|||A1
+mythicmetals:metallurgium_nugget|der|Metallurgiumklumpen||Metallurgium Nugget|mods|||A1
+mythicmetals:metallurgium_pickaxe|die|Metallurgiumspitzhacke||Metallurgium Pickaxe|mods|||A1
+mythicmetals:metallurgium_shovel|die|Metallurgiumschaufel||Metallurgium Shovel|mods|||A1
+mythicmetals:metallurgium_sword|das|Metallurgiumschwert||Metallurgium Sword|mods|||A1
+mythicmetals:midas_gold_anvil|der|Midasgoldamboss||Midas Gold Anvil|mods|||A1
+mythicmetals:midas_gold_block|der|Midasgoldblock||Block of Midas Gold|mods|||A1
+mythicmetals:midas_gold_boots|der|Midasgoldstiefel||Midas Gold Boots|mods|||A1
+mythicmetals:midas_gold_chestplate|der|Midasgoldharnisch||Midas Gold Chestplate|mods|||A1
+mythicmetals:midas_gold_dust|der|Midasgoldstaub||Midas Gold Dust|mods|||A1
+mythicmetals:midas_gold_ingot|der|Midasgoldbarren||Midas Gold Ingot|mods|||A1
+mythicmetals:midas_gold_leggings|der|Midasgoldbeinschutz||Midas Gold Leggings|mods|||A1
+mythicmetals:midas_gold_nugget|der|Midasgoldklumpen||Midas Gold Nugget|mods|||A1
+mythicmetals:midas_gold_ore|das|Midasgolderz||Midas Gold Ore|mods|||A1
+mythicmetals:midas_gold_sword|das|Midasgoldschwert||Midas Gold Sword|mods|||A1
+mythicmetals:morkite_block|der|Morkitblock||Block of Morkite|mods|||A1
+mythicmetals:mythril_anvil|der|Mythrilamboss||Mythril Anvil|mods|||A1
+mythicmetals:mythril_block|der|Mythrilblock||Block of Mythril|mods|||A1
+mythicmetals:mythril_boots|der|Mythrilstiefel||Mythril Boots|mods|||A1
+mythicmetals:mythril_chestplate|der|Mythrilharnisch||Mythril Chestplate|mods|||A1
+mythicmetals:mythril_drill|der|Mythrilbohrer||Mythril Drill|mods|||A1
+mythicmetals:mythril_dust|der|Mythrilstaub||Mythril Dust|mods|||A1
+mythicmetals:mythril_helmet|der|Mythrilhelm||Mythril Helmet|mods|||A1
+mythicmetals:mythril_hoe|die|Mythrilhacke||Mythril Hoe|mods|||A1
+mythicmetals:mythril_ingot|der|Mythrilbarren||Mythril Ingot|mods|||A1
+mythicmetals:mythril_leggings|der|Mythrilbeinschutz||Mythril Leggings|mods|||A1
+mythicmetals:mythril_nugget|der|Mythrilklumpen||Mythril Nugget|mods|||A1
+mythicmetals:mythril_pickaxe|die|Mythrilspitzhacke||Mythril Pickaxe|mods|||A1
+mythicmetals:mythril_shovel|die|Mythrilschaufel||Mythril Shovel|mods|||A1
+mythicmetals:mythril_sword|das|Mythrilschwert||Mythril Sword|mods|||A1
+mythicmetals:orichalcum_anvil|der|Orichalcumamboss||Orichalcum Anvil|mods|||A1
+mythicmetals:orichalcum_block|der|Orichalcumblock||Block of Orichalcum|mods|||A1
+mythicmetals:orichalcum_boots|der|Orichalcumstiefel||Orichalcum Boots|mods|||A1
+mythicmetals:orichalcum_chestplate|der|Orichalcumharnisch||Orichalcum Chestplate|mods|||A1
+mythicmetals:orichalcum_dust|der|Orichalcumstaub||Orichalcum Dust|mods|||A1
+mythicmetals:orichalcum_hammer|der|Orichalcumhammer||Orichalcum Hammer|mods|||A1
+mythicmetals:orichalcum_helmet|der|Orichalcumhelm||Orichalcum Helmet|mods|||A1
+mythicmetals:orichalcum_hoe|die|Orichalcumhacke||Orichalcum Hoe|mods|||A1
+mythicmetals:orichalcum_ingot|der|Orichalcumbarren||Orichalcum Ingot|mods|||A1
+mythicmetals:orichalcum_leggings|der|Orichalcumbeinschutz||Orichalcum Leggings|mods|||A1
+mythicmetals:orichalcum_nugget|der|Orichalcumklumpen||Orichalcum Nugget|mods|||A1
+mythicmetals:orichalcum_pickaxe|die|Orichalcumspitzhacke||Orichalcum Pickaxe|mods|||A1
+mythicmetals:orichalcum_shovel|die|Orichalcumschaufel||Orichalcum Shovel|mods|||A1
+mythicmetals:orichalcum_sword|das|Orichalcumschwert||Orichalcum Sword|mods|||A1
+mythicmetals:osmium_anvil|der|Osmiumamboss||Osmium Anvil|mods|||A1
+mythicmetals:osmium_block|der|Osmiumblock||Block of Osmium|mods|||A1
+mythicmetals:osmium_boots|der|Osmiumstiefel||Osmium Boots|mods|||A1
+mythicmetals:osmium_chestplate|der|Osmiumharnisch||Osmium Chestplate|mods|||A1
+mythicmetals:osmium_dust|der|Osmiumstaub||Osmium Dust|mods|||A1
+mythicmetals:osmium_helmet|der|Osmiumhelm||Osmium Helmet|mods|||A1
+mythicmetals:osmium_hoe|die|Osmiumhacke||Osmium Hoe|mods|||A1
+mythicmetals:osmium_ingot|der|Osmiumbarren||Osmium Ingot|mods|||A1
+mythicmetals:osmium_leggings|der|Osmiumbeinschutz||Osmium Leggings|mods|||A1
+mythicmetals:osmium_nugget|der|Osmiumklumpen||Osmium Nugget|mods|||A1
+mythicmetals:osmium_pickaxe|die|Osmiumspitzhacke||Osmium Pickaxe|mods|||A1
+mythicmetals:osmium_shovel|die|Osmiumschaufel||Osmium Shovel|mods|||A1
+mythicmetals:osmium_sword|das|Osmiumschwert||Osmium Sword|mods|||A1
+mythicmetals:palladium_anvil|der|Palladiumamboss||Palladium Anvil|mods|||A1
+mythicmetals:palladium_block|der|Palladiumblock||Block of Palladium|mods|||A1
+mythicmetals:palladium_boots|der|Palladiumstiefel||Palladium Boots|mods|||A1
+mythicmetals:palladium_chestplate|der|Palladiumharnisch||Palladium Chestplate|mods|||A1
+mythicmetals:palladium_dust|der|Palladiumstaub||Palladium Dust|mods|||A1
+mythicmetals:palladium_helmet|der|Palladiumhelm||Palladium Helmet|mods|||A1
+mythicmetals:palladium_hoe|die|Palladiumhacke||Palladium Hoe|mods|||A1
+mythicmetals:palladium_ingot|der|Palladiumbarren||Palladium Ingot|mods|||A1
+mythicmetals:palladium_leggings|der|Palladiumbeinschutz||Palladium Leggings|mods|||A1
+mythicmetals:palladium_nugget|der|Palladiumklumpen||Palladium Nugget|mods|||A1
+mythicmetals:palladium_pickaxe|die|Palladiumspitzhacke||Palladium Pickaxe|mods|||A1
+mythicmetals:palladium_shovel|die|Palladiumschaufel||Palladium Shovel|mods|||A1
+mythicmetals:palladium_sword|das|Palladiumschwert||Palladium Sword|mods|||A1
+mythicmetals:platinum_anvil|der|Platinamboss||Platinum Anvil|mods|||A1
+mythicmetals:platinum_block|der|Platinblock||Block of Platinum|mods|||A1
+mythicmetals:platinum_dust|der|Platinstaub||Platinum Dust|mods|||A1
+mythicmetals:platinum_ingot|der|Platinbarren||Platinum Ingot|mods|||A1
+mythicmetals:platinum_nugget|der|Platinklumpen||Platinum Nugget|mods|||A1
+mythicmetals:platinum_ore|der|Platinerz||Platinum Ore|mods|||A1
+mythicmetals:prometheum_anvil|der|Prometheumamboss||Prometheum Anvil|mods|||A1
+mythicmetals:prometheum_block|der|Prometheumblock||Block of Prometheum|mods|||A1
+mythicmetals:prometheum_boots|der|Prometheumstiefel||Prometheum Boots|mods|||A1
+mythicmetals:prometheum_bouquet|der|Prometheum-Strauß||Prometheum Bouquet|mods|||A1
+mythicmetals:prometheum_chestplate|der|Prometheumharnisch||Prometheum Chestplate|mods|||A1
+mythicmetals:prometheum_dust|der|Prometheumstaub||Prometheum Dust|mods|||A1
+mythicmetals:prometheum_helmet|der|Prometheumhelm||Prometheum Helmet|mods|||A1
+mythicmetals:prometheum_hoe|die|Prometheumhacke||Prometheum Hoe|mods|||A1
+mythicmetals:prometheum_ingot|der|Prometheumbarren||Prometheum Ingot|mods|||A1
+mythicmetals:prometheum_leggings|der|Prometheumbeinschutz||Prometheum Leggings|mods|||A1
+mythicmetals:prometheum_nugget|der|Prometheumklumpen||Prometheum Nugget|mods|||A1
+mythicmetals:prometheum_pickaxe|die|Prometheumspitzhacke||Prometheum Pickaxe|mods|||A1
+mythicmetals:prometheum_shovel|die|Prometheumschaufel||Prometheum Shovel|mods|||A1
+mythicmetals:prometheum_sword|das|Prometheumschwert||Prometheum Sword|mods|||A1
+mythicmetals:quadrillum_anvil|der|Quadrillumamboss||Quadrillum Anvil|mods|||A1
+mythicmetals:quadrillum_block|der|Quadrillumblock||Block of Quadrillum|mods|||A1
+mythicmetals:quadrillum_dust|der|Quadrillumstaub||Quadrillum Dust|mods|||A1
+mythicmetals:quadrillum_hoe|die|Quadrillumhacke||Quadrillum Hoe|mods|||A1
+mythicmetals:quadrillum_ingot|der|Quadrillumbarren||Quadrillum Ingot|mods|||A1
+mythicmetals:quadrillum_nugget|der|Quadrillumklumpen||Quadrillum Nugget|mods|||A1
+mythicmetals:quadrillum_pickaxe|die|Quadrillumspitzhacke||Quadrillum Pickaxe|mods|||A1
+mythicmetals:quadrillum_shovel|die|Quadrillumschaufel||Quadrillum Shovel|mods|||A1
+mythicmetals:quadrillum_sword|das|Quadrillumschwert||Quadrillum Sword|mods|||A1
+mythicmetals:raw_adamantite_block|der|Rohadamantitblock||Block of Raw Adamantite|mods|||A1
+mythicmetals:raw_aquarium_block|der|Rohaquariziumblock||Block of Raw Aquarium|mods|||A1
+mythicmetals:raw_banglum_block|der|Rohpenglumblock||Block of Raw Banglum|mods|||A1
+mythicmetals:raw_carmot_block|der|Rohcarmotblock||Block of Raw Carmot|mods|||A1
+mythicmetals:raw_kyber_block|der|Rohkyberblock||Block of Raw Kyber|mods|||A1
+mythicmetals:raw_manganese_block|der|Rohmanganblock||Block of Raw Manganese|mods|||A1
+mythicmetals:raw_midas_gold_block|der|Rohmidasgoldblock||Block of Raw Midas Gold|mods|||A1
+mythicmetals:raw_mythril_block|der|Rohmythrilblock||Block of Raw Mythril|mods|||A1
+mythicmetals:raw_orichalcum_block|der|Rohorichalcumblock||Block of Raw Orichalcum|mods|||A1
+mythicmetals:raw_osmium_block|der|Rohosmiumblock||Block of Raw Osmium|mods|||A1
+mythicmetals:raw_palladium_block|der|Rohpalladiumblock||Block of Raw Palladium|mods|||A1
+mythicmetals:raw_platinum_block|der|Rohplatinblock||Block of Raw Platinum|mods|||A1
+mythicmetals:raw_prometheum_block|der|Rohprometheumblock||Block of Raw Prometheum|mods|||A1
+mythicmetals:raw_quadrillum_block|der|Rohquadrillumblock||Block of Raw Quadrillum|mods|||A1
+mythicmetals:raw_runite_block|der|Rohrunitblock||Block of Raw Runite|mods|||A1
+mythicmetals:raw_silver_block|der|Rohsilberblock||Block of Raw Silver|mods|||A1
+mythicmetals:raw_stormyx_block|der|Rohstormyxblock||Block of Raw Stormyx|mods|||A1
+mythicmetals:raw_tin_block|der|Rohzinnblock||Block of Raw Tin|mods|||A1
+mythicmetals:runite_anvil|der|Runitamboss||Runite Anvil|mods|||A1
+mythicmetals:runite_arrow|der|Runitpfeil||Runite Arrow|mods|||A1
+mythicmetals:runite_block|der|Runitblock||Block of Runite|mods|||A1
+mythicmetals:runite_boots|der|Runitstiefel||Runite Boots|mods|||A1
+mythicmetals:runite_chestplate|der|Runitharnisch||Runite Chestplate|mods|||A1
+mythicmetals:runite_dust|der|Runitstaub||Runite Dust|mods|||A1
+mythicmetals:runite_helmet|der|Runithelm||Runite Helmet|mods|||A1
+mythicmetals:runite_hoe|die|Runithacke||Runite Hoe|mods|||A1
+mythicmetals:runite_ingot|der|Runitbarren||Runite Ingot|mods|||A1
+mythicmetals:runite_leggings|der|Runitbeinschutz||Runite Leggings|mods|||A1
+mythicmetals:runite_nugget|der|Runitklumpen||Runite Nugget|mods|||A1
+mythicmetals:runite_pickaxe|die|Runitspitzhacke||Runite Pickaxe|mods|||A1
+mythicmetals:runite_shovel|die|Runitschaufel||Runite Shovel|mods|||A1
+mythicmetals:runite_sword|das|Runitschwert||Runite Sword|mods|||A1
+mythicmetals:silver_anvil|der|Silberamboss||Silver Anvil|mods|||A1
+mythicmetals:silver_block|der|Silberblock||Block of Silver|mods|||A1
+mythicmetals:silver_boots|der|Silberstiefel||Silver Boots|mods|||A1
+mythicmetals:silver_chestplate|der|Silberharnisch||Silver Chestplate|mods|||A1
+mythicmetals:silver_dust|der|Silberstaub||Silver Dust|mods|||A1
+mythicmetals:silver_helmet|die|Silberkrone||Silver Crown|mods|||A1
+mythicmetals:silver_ingot|der|Silberbarren||Silver Ingot|mods|||A1
+mythicmetals:silver_leggings|der|Silberbeinschutz||Silver Leggings|mods|||A1
+mythicmetals:silver_nugget|der|Silberklumpen||Silver Nugget|mods|||A1
+mythicmetals:silver_ore|das|Silbererz||Silver Ore|mods|||A1
+mythicmetals:star_platinum_anvil|der|Sternplatinamboss||Star Platinum Anvil|mods|||A1
+mythicmetals:star_platinum_arrow|der|Sternplatinpfeil||Star Platinum Arrow|mods|||A1
+mythicmetals:star_platinum_block|der|Sternplatinblock||Block of Star Platinum|mods|||A1
+mythicmetals:star_platinum_boots|der|Sternplatinstiefel||Star Platinum Boots|mods|||A1
+mythicmetals:star_platinum_chestplate|der|Sternplatinharnisch||Star Platinum Chestplate|mods|||A1
+mythicmetals:star_platinum_dust|der|Sternplatinstaub||Star Platinum Dust|mods|||A1
+mythicmetals:star_platinum_helmet|der|Sternplatinhelm||Star Platinum Helmet|mods|||A1
+mythicmetals:star_platinum_hoe|die|Sternplatinhacke||Star Platinum Hoe|mods|||A1
+mythicmetals:star_platinum_leggings|der|Sternplatinbeinschutz||Star Platinum Leggings|mods|||A1
+mythicmetals:star_platinum_nugget|der|Sternplatinklumpen||Star Platinum Nugget|mods|||A1
+mythicmetals:star_platinum_pickaxe|die|Sternplatinspitzhacke||Star Platinum Pickaxe|mods|||A1
+mythicmetals:star_platinum_shovel|die|Sternplatinschaufel||Star Platinum Shovel|mods|||A1
+mythicmetals:star_platinum_sword|das|Sternplatinschwert||Star Platinum Sword|mods|||A1
+mythicmetals:star_platinum|das|Sternplatin||Star Platinum|mods|||A1
+mythicmetals:starrite_block|der|Sternritblock||Block of Starrite|mods|||A1
+mythicmetals:steel_anvil|der|Stahlamboss||Steel Anvil|mods|||A1
+mythicmetals:steel_block|der|Stahlblock||Block of Steel|mods|||A1
+mythicmetals:steel_boots|der|Stahlstiefel||Steel Boots|mods|||A1
+mythicmetals:steel_chestplate|der|Stahlharnisch||Steel Chestplate|mods|||A1
+mythicmetals:steel_dust|der|Stahlstaub||Steel Dust|mods|||A1
+mythicmetals:steel_helmet|der|Stahlhelm||Steel Helmet|mods|||A1
+mythicmetals:steel_hoe|die|Stahlhacke||Steel Hoe|mods|||A1
+mythicmetals:steel_ingot|der|Stahlbarren||Steel Ingot|mods|||A1
+mythicmetals:steel_leggings|der|Stahlbeinschutz||Steel Leggings|mods|||A1
+mythicmetals:steel_nugget|der|Stahlklumpen||Steel Nugget|mods|||A1
+mythicmetals:steel_pickaxe|die|Stahlspitzhacke||Steel Pickaxe|mods|||A1
+mythicmetals:steel_shovel|die|Stahlschaufel||Steel Shovel|mods|||A1
+mythicmetals:steel_sword|das|Stahlschwert||Steel Sword|mods|||A1
+mythicmetals:stormyx_anvil|der|Stormyxamboss||Stormyx Anvil|mods|||A1
+mythicmetals:stormyx_block|der|Stormyxblock||Block of Stormyx|mods|||A1
+mythicmetals:stormyx_boots|der|Stormyxstiefel||Stormyx Boots|mods|||A1
+mythicmetals:stormyx_chestplate|der|Stormyxharnisch||Stormyx Chestplate|mods|||A1
+mythicmetals:stormyx_dust|der|Stormyxstaub||Stormyx Dust|mods|||A1
+mythicmetals:stormyx_helmet|der|Stormyxhelm||Stormyx Helmet|mods|||A1
+mythicmetals:stormyx_hoe|die|Stormyxhacke||Stormyx Hoe|mods|||A1
+mythicmetals:stormyx_ingot|der|Stormyxbarren||Stormyx Ingot|mods|||A1
+mythicmetals:stormyx_leggings|der|Stormyxbeinschutz||Stormyx Leggings|mods|||A1
+mythicmetals:stormyx_nugget|der|Stormyxklumpen||Stormyx Nugget|mods|||A1
+mythicmetals:stormyx_pickaxe|die|Stormyxspitzhacke||Stormyx Pickaxe|mods|||A1
+mythicmetals:stormyx_shell|die|Stormyx-Schale||Stormyx Shell|mods|||A1
+mythicmetals:stormyx_shovel|die|Stormyxschaufel||Stormyx Shovel|mods|||A1
+mythicmetals:stormyx_sword|das|Stormyxschwert||Stormyx Sword|mods|||A1
+mythicmetals:tin_block|der|Zinnblock||Block of Tin|mods|||A1
+mythicmetals:tin_dust|der|Zinnstaub||Tin Dust|mods|||A1
+mythicmetals:tin_ingot|der|Zinnbarren||Tin Ingot|mods|||A1
+mythicmetals:tin_nugget|der|Zinnklumpen||Tin Nugget|mods|||A1
+mythicmetals:tin_ore|der|Zinnerz||Tin Ore|mods|||A1
+mythicmetals:unobtainium_block|der|Unerhaltbariumblock||Block of Unobtainium|mods|||A1
+mythicmetals:unobtainium|das|Unerhaltbarium||Unobtainium|mods|||A1

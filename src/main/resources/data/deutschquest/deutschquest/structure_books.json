@@ -1,0 +1,138 @@
+{
+ "chests/village/": {
+  "title": "Fundstück: Das Dorf",
+  "author": "Akademie",
+  "pages": [
+   "Das Dorf\n\nEin Dorf lebt vom Austausch: Wer Getreide anbaut, tauscht es gegen Werkzeug, und wer Werkzeug herstellt, braucht wiederum Brot. Die Häuser wurden so gebaut, dass jeder Beruf seinen festen Platz hat. Obwohl die Bewohner kaum sprechen, versteht man sofort, was sie anbieten.",
+   "Merksatz:\n\nNach „obwohl“ steht das Verb am Ende des Nebensatzes; danach folgt im Hauptsatz das Verb direkt an erster Stelle.\n\nAfter \"obwohl\" the verb goes to the end; the main clause then starts with the verb."
+  ]
+ },
+ "chests/abandoned_mineshaft": {
+  "title": "Fundstück: Das verlassene Bergwerk",
+  "author": "Akademie",
+  "pages": [
+   "Das verlassene Bergwerk\n\nDie Stollen wurden von Hand in den Fels getrieben, und die Holzstützen sind längst morsch. Wer hier arbeitete, musste ständig darauf achten, dass die Decke nicht einstürzt. Gefunden wurden in den Wagen oft Reste einer früheren Förderung.",
+   "Merksatz:\n\nDas Vorgangspassiv im Präteritum: wurde/wurden + Partizip II.\n\nPast passive: wurde/wurden + participle II."
+  ]
+ },
+ "chests/stronghold_": {
+  "title": "Fundstück: Die Festung der Tiefe",
+  "author": "Akademie",
+  "pages": [
+   "Die Festung der Tiefe\n\nHätte man diese Festung nicht so tief unter die Erde gebaut, wäre sie längst geplündert worden. Ihre Bibliothek soll Bücher enthalten, die niemand mehr lesen kann, und das Portal im Zentrum, so heißt es, führe an einen Ort jenseits der bekannten Welt.",
+   "Merksatz:\n\nDer Konjunktiv I in der indirekten Rede gibt weiter, was andere behaupten, ohne es zu bestätigen.\n\nSubjunctive I reports what others claim without confirming it."
+  ]
+ },
+ "chests/desert_pyramid": {
+  "title": "Fundstück: Der Tempel im Sand",
+  "author": "Akademie",
+  "pages": [
+   "Der Tempel im Sand\n\nWer die Pyramide betritt, sollte auf den Boden achten, denn unter einer unscheinbaren Platte verbirgt sich eine Falle. Der Schatz, der in der Mitte liegt, ist durch einen Mechanismus gesichert, dessen Funktion man erst nach genauer Beobachtung versteht.",
+   "Merksatz:\n\nDas Relativpronomen im Genitiv (dessen/deren) zeigt Besitz oder Zugehörigkeit.\n\nThe genitive relative pronoun (dessen/deren) shows possession."
+  ]
+ },
+ "chests/jungle_temple": {
+  "title": "Fundstück: Der Tempel im Dschungel",
+  "author": "Akademie",
+  "pages": [
+   "Der Tempel im Dschungel\n\nVon Moos überwuchert und von Wurzeln durchdrungen, scheint dieser Tempel zugleich verlassen und lebendig. Die Erbauer, durch ihre Rätsel berühmt geworden, verknüpften jeden Gang mit einem Hebel, dessen richtige Reihenfolge nur aus den Wandzeichen zu erschließen ist.",
+   "Merksatz:\n\nErweiterte Partizipien (Partizip II) verdichten Informationen; sie ersetzen oft einen Nebensatz.\n\nExtended participles condense information and often replace a clause."
+  ]
+ },
+ "chests/pillager_outpost": {
+  "title": "Fundstück: Der Außenposten der Plünderer",
+  "author": "Akademie",
+  "pages": [
+   "Der Außenposten der Plünderer\n\nDer Turm ist so angelegt, dass man jeden Annäherer früh bemerkt. Wer ihn angreifen will, muss entweder sehr schnell oder sehr leise vorgehen, und selbst dann bleibt es riskant. Man rät dazu, nicht allein aufzubrechen.",
+   "Merksatz:\n\n„Raten zu“ + Infinitiv mit zu gibt einen Ratschlag wieder.\n\n\"raten, … zu\" + infinitive expresses advice."
+  ]
+ },
+ "chests/woodland_mansion": {
+  "title": "Fundstück: Das Waldanwesen",
+  "author": "Akademie",
+  "pages": [
+   "Das Waldanwesen\n\nEs ist anzunehmen, dass dieses Haus einst einem Gelehrten gehörte, der sich der Welt verschloss. Seine Räume sind mit Büchern gefüllt, deren Titel keiner kennt, und in den Gängen herrscht eine Stille, die man kaum erträgt. Nach dem Betreten wird empfohlen, die Tür nicht zu schließen.",
+   "Merksatz:\n\n„sein“ + zu + Infinitiv kann „können“ oder „müssen“ im Passiv ausdrücken.\n\n\"sein + zu + infinitive\" can mean can/must in the passive."
+  ]
+ },
+ "chests/shipwreck": {
+  "title": "Fundstück: Das gestrandete Schiff",
+  "author": "Akademie",
+  "pages": [
+   "Das gestrandete Schiff\n\nDer Sturm hat das Schiff auf den Strand geworfen, wo es seit Jahren liegt. Die Fracht, die einst für ein fernes Reich bestimmt war, wurde nie abgeholt. Heute erinnern nur noch zerbrochene Masten an die Besatzung.",
+   "Merksatz:\n\nDas Perfekt wird mit haben/sein + Partizip II gebildet.\n\nThe perfect tense uses haben/sein + participle II."
+  ]
+ },
+ "chests/ruined_portal": {
+  "title": "Fundstück: Das zerstörte Portal",
+  "author": "Akademie",
+  "pages": [
+   "Das zerstörte Portal\n\nNur noch ein Teil des Rahmens steht, der einst in eine andere Welt führte. Würde man die fehlenden Blöcke ersetzen, könnte man das Portal wieder entzünden. Die Truhe daneben wurde vermutlich von Reisenden zurückgelassen.",
+   "Merksatz:\n\nIrreale Bedingungen werden mit „würde“ + Infinitiv oder mit dem Konjunktiv II gebildet.\n\nUnreal conditions use \"würde\" + infinitive or the subjunctive II."
+  ]
+ },
+ "chests/igloo_chest": {
+  "title": "Fundstück: Das Iglu",
+  "author": "Akademie",
+  "pages": [
+   "Das Iglu\n\nIm Schnee wirkt das Iglu klein, doch unter dem Teppich verbirgt sich eine Luke. Man sagt, dass die Bewohner im Keller Tränke brauten, weil es draußen zu kalt zum Forschen war. Ohne Wärme wäre das nicht möglich gewesen.",
+   "Merksatz:\n\nDer Konjunktiv II der Vergangenheit: wäre/hätte + Partizip II (+ sein/haben).\n\nPast subjunctive II: wäre/hätte + participle II."
+  ]
+ },
+ "chests/ancient_city": {
+  "title": "Fundstück: Die vergessene Stadt",
+  "author": "Akademie",
+  "pages": [
+   "Die vergessene Stadt\n\nTief unter der Erde liegt eine Stadt, in der seit Jahrhunderten kein Licht mehr scheint. Wer sich leise bewegt, kann ihre Hallen durchqueren; wer jedoch Lärm macht, weckt den Wächter. Offenbar war die Stille hier einst ein Gesetz.",
+   "Merksatz:\n\nSatzadverbien wie „offenbar“, „vermutlich“ oder „wahrscheinlich“ zeigen die Haltung des Sprechers.\n\nSentence adverbs like \"offenbar\" show the speaker's attitude."
+  ]
+ },
+ "chests/buried_treasure": {
+  "title": "Fundstück: Der vergrabene Schatz",
+  "author": "Akademie",
+  "pages": [
+   "Der vergrabene Schatz\n\nWer die Karte richtig deutet, findet am Strand eine Stelle, an der der Sand etwas dunkler ist. Darunter liegt eine Truhe, die niemand ohne Hinweis gefunden hätte. Anscheinend wollte jemand das Versteck für sich behalten.",
+   "Merksatz:\n\nKonjunktiv II Vergangenheit = hätte/wäre + Partizip II.\n\nPast subjunctive II = hätte/wäre + participle II."
+  ]
+ },
+ "chests/bastion_": {
+  "title": "Fundstück: Die Bastion",
+  "author": "Akademie",
+  "pages": [
+   "Die Bastion\n\nDie Piglins, die die Bastion bewohnen, handeln nur mit Gold. Wer ihre Gunst gewinnen will, trägt goldene Rüstung, andernfalls wird er angegriffen. Zeigt man ihnen einen Barren, tauschen sie ihn gegen nützliche Gegenstände.",
+   "Merksatz:\n\nKonditionalsätze ohne „wenn“ beginnen mit dem Verb an erster Stelle.\n\nConditional clauses without \"wenn\" start with the verb."
+  ]
+ },
+ "chests/nether_bridge": {
+  "title": "Fundstück: Die Netherfestung",
+  "author": "Akademie",
+  "pages": [
+   "Die Netherfestung\n\nDie Festung ragt aus dem Lavameer auf; ihre Brücken wirken fragil, sind jedoch erstaunlich stabil. Wer hier Feuerstäbe sammeln will, sollte sich vorher fragen, ob er der Hitze und den Wesen gewachsen ist. Gelingt das nicht, bleibt oft nur der Rückzug.",
+   "Merksatz:\n\nDas Passiv: werden + Partizip II; das Subjekt des Aktivsatzes entfällt.\n\nPassive: werden + participle II; the active subject is dropped."
+  ]
+ },
+ "chests/end_city_treasure": {
+  "title": "Fundstück: Die Stadt am Rand",
+  "author": "Akademie",
+  "pages": [
+   "Die Stadt am Rand\n\nWeit draußen im Nichts schweben Türme, die niemand je bewohnt zu haben scheint. Die Schiffe, die an ihren Pfeilern festgemacht sind, tragen Flügel, mit denen man gleiten kann. Man vermutet, dass die Stadt von Wesen erbaut wurde, die den Himmel beherrschen wollten.",
+   "Merksatz:\n\n„scheinen + zu + Infinitiv“ drückt eine Vermutung aus.\n\n\"scheinen + zu + infinitive\" expresses an assumption."
+  ]
+ },
+ "archaeology/trail_ruins": {
+  "title": "Fundstück: Die Pfadruinen",
+  "author": "Akademie",
+  "pages": [
+   "Die Pfadruinen\n\nUnter einer dünnen Schicht Erde liegen Reste einer alten Siedlung, in denen Archäologen Scherben und Werkzeuge fanden. Wer vorsichtig pinselt, entdeckt Muster, die auf eine verlorene Kultur hindeuten. Je mehr man gräbt, desto mehr erfährt man.",
+   "Merksatz:\n\n„je … desto“ + Komparativ drückt aus, dass zwei Dinge sich gleichzeitig steigern.\n\n\"je … desto\" + comparative says two things grow together."
+  ]
+ },
+ "chests/underwater_ruin": {
+  "title": "Fundstück: Ruinen im Meer",
+  "author": "Akademie",
+  "pages": [
+   "Ruinen im Meer\n\nUnter Wasser verfallen Mauern langsamer, als man annehmen würde, weil Salz und Kälte sie konservieren. Taucher berichten von Truhen, die noch verschlossen sind, und von Fischschwärmen, die zwischen den Säulen kreisen.",
+   "Merksatz:\n\nNach einem Komparativ steht „als“ oft mit Konjunktiv II, wenn die Erwartung nicht zutrifft.\n\nAfter a comparative, \"als\" often takes subjunctive II for a contrary expectation."
+  ]
+ }
+}

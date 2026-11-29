@@ -1,0 +1,24 @@
+# gradle / IDE
+.gradle
+build
+out
+bin
+.idea
+*.iml
+.classpath
+.project
+.settings
+.metadata
+*.launch
+*.ipr
+*.iws
+
+# local runs and downloaded libraries
+run
+run-data
+compile-libs
+tools/test/node_modules
+
+# python
+__pycache__
+*.pyc

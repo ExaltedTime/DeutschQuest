@@ -1,0 +1,30 @@
+# German names for naturalist mobs: translations checked against the Ding dictionary (German noun with this English meaning) and the Wiktionary noun table (gender). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+naturalist:alligator|der|Alligator||Alligator|mods|||A1
+naturalist:ant|die|Ameise||Ant|mods|||A1
+naturalist:bear|der|Bär||Bear|mods|||A1
+naturalist:bird|der|Vogel||Bird|mods|||A1
+naturalist:boar|das|Wildschwein||Boar|mods|||A1
+naturalist:butterfly|der|Schmetterling||Butterfly|mods|||A1
+naturalist:deer|der|Hirsch||Deer|mods|||A1
+naturalist:dragonfly|die|Libelle||Dragonfly|mods|||A1
+naturalist:duck|die|Ente||Duck|mods|||A1
+naturalist:elephant|der|Elefant||Elephant|mods|||A1
+naturalist:firefly|das|Glühwürmchen||Firefly|mods|||A1
+naturalist:giraffe|die|Giraffe||Giraffe|mods|||A1
+naturalist:hedgehog|der|Igel||Hedgehog|mods|||A1
+naturalist:hippo|das|Nilpferd||Hippopotamus|mods|||A1
+naturalist:jellyfish|die|Qualle||Jellyfish|mods|||A1
+naturalist:lion|der|Löwe||Lion|mods|||A1
+naturalist:lizard|die|Eidechse||Lizard|mods|||A1
+naturalist:mole|der|Maulwurf||Mole|mods|||A1
+naturalist:ostrich|der|Strauß||Ostrich|mods|||A1
+naturalist:rat|die|Ratte||Rat|mods|||A1
+naturalist:snail|die|Schnecke||Snail|mods|||A1
+naturalist:snake|die|Schlange||Snake|mods|||A1
+naturalist:tiger|der|Tiger||Tiger|mods|||A1
+naturalist:tortoise|die|Schildkröte||Tortoise|mods|||A1
+naturalist:turkey|der|Truthahn||Turkey|mods|||A1
+naturalist:vulture|der|Geier||Vulture|mods|||A1
+naturalist:whale|der|Wal||Whale|mods|||A1
+naturalist:zebra|das|Zebra||Zebra|mods|||A1

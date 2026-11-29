@@ -1,0 +1,7 @@
+# AdventureZ: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Jägerin Fell|minecraft:armorer
+hirsch|B2|Beobachtung: Der Hirsch|Für die Wildzählung brauchen wir eine Sichtung eines Hirsches. Bitte nähern Sie sich vorsichtig und halten Sie Abstand, besonders während der Brunft. Die Tiere sind dann unberechenbar.|near:adventurez:deer|item:minecraft:emerald:4,xp:35
+leguan|B2|Beobachtung: Der Leguan|Die Zoologin wünscht eine Beobachtung eines Leguans in freier Wildbahn. Tiere dieser Art sonnen sich lange. Bitte seien Sie leise und stören Sie sie nicht bei der Wärmeregulierung.|near:adventurez:iguana|item:minecraft:emerald:4,xp:35
+ork|B2|Ein Ork vor dem Dorf|Ein Ork bedroht die Straßen. Er kämpft mit roher Gewalt und ist leicht zu reizen. Bitte stellen Sie ihn und schützen Sie dabei die Wanderer. Planen Sie Ihr Vorgehen, bevor Sie sich ihm nähern.|kill:adventurez:orc:1|item:minecraft:emerald:5,xp:50
+nekromant|C1|Der Nekromant im Wald|Ein Nekromant beschwört im Wald Tote und gefährdet Reisende. Beseitigen Sie ihn und achten Sie darauf, dass die Beschworenen verschwinden, sobald er besiegt ist. Seien Sie vorsichtig; er hält sich meist im Hintergrund.|kill:adventurez:necromancer:1|item:minecraft:diamond:1,xp:65

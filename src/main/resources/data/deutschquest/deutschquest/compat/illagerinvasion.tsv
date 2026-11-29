@@ -1,0 +1,8 @@
+# German names for illagerinvasion mobs: translations checked against the Ding dictionary (German noun with this English meaning) and the Wiktionary noun table (gender). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+illagerinvasion:alchemist|der|Alchemist||Alchemist|mods|||A1
+illagerinvasion:archivist|der|Archivar||Archivist|mods|||A1
+illagerinvasion:inquisitor|der|Inquisitor||Inquisitor|mods|||A1
+illagerinvasion:marauder|der|Marodeur||Marauder|mods|||A1
+illagerinvasion:necromancer|der|Nekromant||Necromancer|mods|||A1
+illagerinvasion:sorcerer|der|Zauberer||Sorcerer|mods|||A1

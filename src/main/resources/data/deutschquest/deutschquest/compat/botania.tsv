@@ -1,0 +1,379 @@
+# German names for botania (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+botania:agricarnation|die|Agrarnelke||Agricarnation|mods|||A1
+botania:alchemy_catalyst|der|Alchemiekatalysator||Alchemy Catalyst|mods|||A1
+botania:alfheim_portal|das|Elfenportal-Herzstück||Elven Gateway Core|mods|||A1
+botania:apothecary_deepslate|die|Tiefenschiefer-Blütenapotheke||Deepslate Petal Apothecary|mods|||A1
+botania:apothecary_default|die|Blütenapotheke||Petal Apothecary|mods|||A1
+botania:apothecary_desert|die|Solit-Blütenapotheke||Solite Petal Apothecary|mods|||A1
+botania:apothecary_forest|die|Fuchsit-Blütenapotheke||Fuchsite Petal Apothecary|mods|||A1
+botania:apothecary_fungal|die|Myzelit-Blütenapotheke||Mycelite Petal Apothecary|mods|||A1
+botania:apothecary_livingrock|die|Lebestein-Blütenapotheke||Livingrock Petal Apothecary|mods|||A1
+botania:apothecary_mesa|die|Rosentalk-Blütenapotheke||Rosy Talc Petal Apothecary|mods|||A1
+botania:apothecary_mountain|die|Gneis-Blütenapotheke||Gneiss Petal Apothecary|mods|||A1
+botania:apothecary_plains|die|Talk-Blütenapotheke||Talc Petal Apothecary|mods|||A1
+botania:apothecary_swamp|die|Kataklasit-Blütenapotheke||Cataclasite Petal Apothecary|mods|||A1
+botania:apothecary_taiga|die|Lunit-Blütenapotheke||Lunite Petal Apothecary|mods|||A1
+botania:auto_crafting_halo|der|Manufaktur-Halo||Manufactory Halo|mods|||A1
+botania:avatar|der|Lebeholz-Avatar||Livingwood Avatar|mods|||A1
+botania:bauble_box|das|Schmuck-Etui||Trinket Case|mods|||A1
+botania:bellethorn|der|Tolldorn||Bellethorne|mods|||A1
+botania:bellows|der|Manastrom-Blasebalg||Manatide Bellows|mods|||A1
+botania:bifrost_pane|die|Bifrostscheibe||Bifrost Pane|mods|||A1
+botania:bifrost_perm|der|Bifrostblock||Bifrost Block|mods|||A1
+botania:black_hole_talisman|der|Schwarzloch-Talisman||Black Hole Talisman|mods|||A1
+botania:blaze_block|das|Lohengeflecht||Blaze Mesh|mods|||A1
+botania:blaze_quartz_pillar|die|Lohenquarzsäule||Pillar Blaze Quartz Block|mods|||A1
+botania:blaze_quartz_slab|die|Lohenquarzstufe||Blaze Quartz Slab|mods|||A1
+botania:blaze_quartz_stairs|die|Lohenuartztreppe||Blaze Quartz Stairs|mods|||A1
+botania:blaze_quartz|der|Lohenquarzblock||Block of Blaze Quartz|mods|||A1
+botania:blood_pendant|der|Verdorbenes-Blut-Anhänger||Tainted Blood Pendant|mods|||A1
+botania:bubbell|das|Blasenglöckchen||Bubbell|mods|||A1
+botania:cacophonium_block|der|Kakofonblock||Cacophonium Block|mods|||A1
+botania:cell_block|der|Zellblock||Cellular Block|mods|||A1
+botania:clip|die|Linsenklemme||Lens Clip|mods|||A1
+botania:cloud_pendant|das|Zirrus-Amulett||Cirrus Amulet|mods|||A1
+botania:conjuration_catalyst|der|Zauberkatalysator||Conjuration Catalyst|mods|||A1
+botania:corporea_block|der|Corporea-Block||Corporea Block|mods|||A1
+botania:corporea_brick_slab|die|Corporea-Ziegelstufe||Corporea Brick Slab|mods|||A1
+botania:corporea_brick_stairs|die|Corporea-Ziegeltreppe||Corporea Brick Stairs|mods|||A1
+botania:corporea_brick_wall|die|Corporea-Ziegelmauer||Corporea Brick Wall|mods|||A1
+botania:corporea_brick|der|Corporea-Ziegel||Corporea Brick|mods|||A1
+botania:corporea_crystal_cube|der|Corporea-Kristallwürfel||Corporea Crystal Cube|mods|||A1
+botania:corporea_funnel|der|Corporea-Trichter||Corporea Funnel|mods|||A1
+botania:corporea_index|der|Corporea-Index||Corporea Index|mods|||A1
+botania:corporea_interceptor|der|Corporea-Abfänger||Corporea Interceptor|mods|||A1
+botania:corporea_retainer|der|Corporea-Halter||Corporea Retainer|mods|||A1
+botania:corporea_slab|die|Corporea-Stufe||Corporea Slab|mods|||A1
+botania:corporea_spark_master|die|Corporea-Hauptfunke||Master Corporea Spark|mods|||A1
+botania:corporea_stairs|die|Corporea-Treppe||Corporea Stairs|mods|||A1
+botania:cosmetic_alien_antenna|die|Alien-Antenne||Alien Antenna|mods|||A1
+botania:cosmetic_botanist_emblem|das|Botaniker-Emblem||Botanist Emblem|mods|||A1
+botania:cosmetic_clock_eye|das|Uhrenauge||Clock Eye|mods|||A1
+botania:cosmetic_devil_tail|der|Teufelsschwanz||Devil Tail|mods|||A1
+botania:cosmetic_eyepatch|die|Augenklappe||Eyepatch|mods|||A1
+botania:cosmetic_groucho_glasses|die|Groucho-Brille||Groucho Glasses|mods|||A1
+botania:cosmetic_hyper_plus|das|Hyper-Plus||Hyper Plus|mods|||A1
+botania:cosmetic_kamui_eye|das|Kamui-Auge||Kamui Eye|mods|||A1
+botania:cosmetic_questgiver_mark|die|Questgeber-Marke||Questgiver Mark|mods|||A1
+botania:cosmetic_thinking_hand|die|Nachdenk-Hand||Thinking Hand|mods|||A1
+botania:cosmetic_tiny_potato_mask|die|Winzige-Kartoffel-Maske||Tiny Potato Mask|mods|||A1
+botania:cosmetic_unicorn_horn|das|Einhorn||Unicorn Horn|mods|||C1
+botania:cosmetic_witch_pin|der|Hexenanstecker||Witch Pin|mods|||A1
+botania:crafting_halo|der|Montage-Halo||Assembly Halo|mods|||A1
+botania:crystal_bow|der|Kristallbogen||Crystal Bow|mods|||A1
+botania:daffomill|die|Ostermühle||Daffomill|mods|||A1
+botania:dandelifeon|der|Lebenzahn||Dandelifeon|mods|||A1
+botania:dark_quartz_pillar|die|Rauchquarzsäule||Pillar Smokey Quartz Block|mods|||A1
+botania:dark_quartz_slab|die|Rauchquarzstufe||Smokey Quartz Slab|mods|||A1
+botania:dark_quartz_stairs|die|Rauchquarztreppe||Smokey Quartz Stairs|mods|||A1
+botania:dark_quartz|der|Rauchquarzblock||Block of Smokey Quartz|mods|||A1
+botania:daybloom_motif|das|Tagesblütenmotiv||Daybloom Motif|mods|||A1
+botania:detector_light_relay|der|Sensorbeleuchter||Detector Luminizer|mods|||A1
+botania:dice|der|Schicksalswürfel||Dice of Fate|mods|||A1
+botania:dragonstone_block|der|Drachensteinblock||Block of Dragonstone|mods|||A1
+botania:dragonstone|der|Drachenstein||Dragonstone|mods|||A1
+botania:dreadthorn|der|Schreckdorn||Dreadthorne|mods|||A1
+botania:dreamwood_fence|der|Traumholzzaun||Dreamwood Fence|mods|||A1
+botania:dreamwood_log|der|Traumholzstamm||Dreamwood Log|mods|||A1
+botania:dreamwood_planks_slab|die|Traumholzbretterstufe||Dreamwood Plank Slab|mods|||A1
+botania:dreamwood_planks_stairs|die|Traumholzbrettertreppe||Dreamwood Plank Stairs|mods|||A1
+botania:dreamwood_planks|der|Traumholzbretter||Dreamwood Planks|mods|||A1
+botania:dreamwood_slab|die|Traumholzstufe||Dreamwood Slab|mods|||A1
+botania:dreamwood_stairs|die|Traumholztreppe||Dreamwood Stairs|mods|||A1
+botania:dreamwood_twig|der|Traumholzzweig||Dreamwood Twig|mods|||A1
+botania:dreamwood_wall|die|Traumholzmauer||Dreamwood Wall|mods|||A1
+botania:dreamwood|das|Traumholz||Dreamwood|mods|||A1
+botania:elementium_block|der|Elementiumblock||Block of Elementium|mods|||A1
+botania:elementium_boots|der|Elementiumstiefel||Elementium Boots|mods|||A1
+botania:elementium_chestplate|der|Elementiumharnisch||Elementium Chestplate|mods|||A1
+botania:elementium_helmet|der|Elementiumhelm||Elementium Helmet|mods|||A1
+botania:elementium_hoe|die|Elementiumhacke||Elementium Hoe|mods|||A1
+botania:elementium_ingot|der|Elementiumbarren||Elementium Ingot|mods|||A1
+botania:elementium_leggings|der|Elementiumbeinschutz||Elementium Leggings|mods|||A1
+botania:elementium_nugget|der|Elementiumklumpen||Elementium Nugget|mods|||A1
+botania:elementium_pickaxe|die|Elementiumspitzhacke||Elementium Pickaxe|mods|||A1
+botania:elementium_shears|die|Elementiumschere||Elementium Shears|mods|||A1
+botania:elementium_shovel|die|Elementiumschaufel||Elementium Shovel|mods|||A1
+botania:elf_glass_pane|die|Elfenglasscheibe||Alfglass Pane|mods|||A1
+botania:elf_quartz_pillar|die|Elfenquarzsäule||Pillar Elven Quartz Block|mods|||A1
+botania:elf_quartz_slab|die|Elfenquarzstufe||Elven Quartz Slab|mods|||A1
+botania:elf_quartz_stairs|die|Elfenquarzstufe||Elven Quartz Stairs|mods|||A1
+botania:elf_quartz|der|Elfenquarzblock||Block of Elven Quartz|mods|||A1
+botania:elven_spreader|der|Elfen-Manaverbreiter||Elven Mana Spreader|mods|||A1
+botania:enchanter|der|Manaverzauberer||Mana Enchanter|mods|||A1
+botania:ender_air_bottle|die|Enderluft-Flasche||Ender Air Bottle|mods|||A1
+botania:ender_dagger|der|Seelendolch||Soulscribe|mods|||A1
+botania:ender_eye_block|der|Ender-Aufseher||Ender Overseer|mods|||A1
+botania:ender_hand|die|Enderhand||Hand of Ender|mods|||A1
+botania:endoflame|die|Endoflamme||Endoflame|mods|||A1
+botania:exoflame|die|Exoflamme||Exoflame|mods|||A1
+botania:fallen_kanade|die|Engelsblüte||Fallen Kanade|mods|||A1
+botania:fel_pumpkin|der|Gallkürbis||Fel Pumpkin|mods|||A1
+botania:fertilizer|der|Blumendünger||Floral Fertilizer|mods|||A1
+botania:flare_chakram|der|Loderchakram||Flare Chakram|mods|||A1
+botania:flask|die|Elfenglasflasche||Alfglass Flask|mods|||A1
+botania:flight_tiara|die|Flügel-Tiara||Flügel Tiara|mods|||A1
+botania:flower_bag|der|Blumenbeutel||Flower Pouch|mods|||A1
+botania:fork_light_relay|die|Beleuchtergabelung||Fork Luminizer|mods|||A1
+botania:gaia_ingot|der|Gaia-Seelenbarren||Gaia Spirit Ingot|mods|||A1
+botania:gaia_pylon|der|Gaiapylon||Gaia Pylon|mods|||A1
+botania:gaia_spreader|der|Gaia-Manaverbreiter||Gaia Mana Spreader|mods|||A1
+botania:ghost_rail|die|Geisterschiene||Spectral Rail|mods|||A1
+botania:grass_seeds|der|Weidesamen||Pasture Seeds|mods|||A1
+botania:heisei_dream|der|Friedenstraum||Heisei Dream|mods|||A1
+botania:hopperhock|die|Trichtermalve||Hopperhock|mods|||A1
+botania:hydroangeas_motif|das|Hydroangea-Motiv||Hydroangeas Motif|mods|||A1
+botania:ice_pendant|der|Schneeflockanhänger||Snowflake Pendant|mods|||A1
+botania:incense_plate|die|Räucherplatte||Incense Plate|mods|||A1
+botania:incense_stick|das|Räucherstäbchen||Incense Stick|mods|||A1
+botania:invisibility_cloak|der|Unsichtbarkeitsmantel||Invisibility Cloak|mods|||A1
+botania:jaded_amaranthus|der|Jaded-Amarant||Jaded Amaranthus|mods|||A1
+botania:knockback_belt|der|Tektonikgürtel||Tectonic Girdle|mods|||A1
+botania:lava_pendant|der|Pyroklastanhänger||Pyroclast Pendant|mods|||A1
+botania:lavender_quartz_pillar|die|Lavendelquarzsäule||Pillar Lavender Quartz Block|mods|||A1
+botania:lavender_quartz_slab|die|Lavendelquarzstufe||Lavender Quartz Slab|mods|||A1
+botania:lavender_quartz_stairs|die|Lavendelquarzstufe||Lavender Quartz Stairs|mods|||A1
+botania:lavender_quartz|der|Lavendelquarzblock||Block of Lavender Quartz|mods|||A1
+botania:lens_bounce|die|Abpralllinse||Bounce Lens|mods|||A1
+botania:lens_damage|die|Schadenslinse||Damaging Lens|mods|||A1
+botania:lens_efficiency|die|Effizienzlinse||Efficiency Lens|mods|||A1
+botania:lens_firework|die|Feierlinse||Celebratory Lens|mods|||A1
+botania:lens_fire|die|Zündellinse||Kindle Lens|mods|||A1
+botania:lens_flare|die|Leuchtsignallinse||Flare Lens|mods|||A1
+botania:lens_gravity|die|Schwerkraftlinse||Gravity Lens|mods|||A1
+botania:lens_influence|die|Einflusslinse||Influence Lens|mods|||A1
+botania:lens_light|die|Leuchtlinse||Flash Lens|mods|||A1
+botania:lens_magnet|die|Magnetisierungslinse||Magnetizing Lens|mods|||A1
+botania:lens_messenger|die|Kurierlinse||Messenger Lens|mods|||A1
+botania:lens_mine|die|Bohrlinse||Bore Lens|mods|||A1
+botania:lens_normal|die|Manalinse||Mana Lens|mods|||A1
+botania:lens_paint|die|Farbschleuderlinse||Paintslinger Lens|mods|||A1
+botania:lens_phantom|die|Phantomlinse||Phantom Lens|mods|||A1
+botania:lens_piston|die|Kraftlinse||Force Lens|mods|||A1
+botania:lens_power|die|Stärkelinse||Potency Lens|mods|||A1
+botania:lens_redirect|die|Umleitungslinse||Redirective Lens|mods|||A1
+botania:lens_speed|die|Geschwindigkeitslinse||Velocity Lens|mods|||A1
+botania:lens_storm|die|Sturmlinse||Storm Lens|mods|||A1
+botania:lens_time|die|Resistenzlinse||Resistance Lens|mods|||A1
+botania:lens_tripwire|die|Auslöserlinse||Tripwire Lens|mods|||A1
+botania:lens_warp|die|Verzerrungslinse||Warp Lens|mods|||A1
+botania:lens_weight|die|Gewichtslinse||Weight Lens|mods|||A1
+botania:life_essence|die|Gaia-Seele||Gaia Spirit|mods|||A1
+botania:light_launcher|der|Beleuchterstarter||Luminizer Launcher|mods|||A1
+botania:light_relay|der|Beleuchter||Luminizer|mods|||A1
+botania:living_root|die|Lebewurzel||Living Root|mods|||A1
+botania:livingrock_bricks_slab|die|Lebesteinziegelstufe||Livingrock Brick Slab|mods|||A1
+botania:livingrock_bricks_stairs|die|Lebesteinziegeltreppe||Livingrock Brick Stairs|mods|||A1
+botania:livingrock_bricks_wall|die|Lebesteinziegelmauer||Livingrock Brick Wall|mods|||A1
+botania:livingrock_bricks|der|Lebesteinziegel||Livingrock Bricks|mods|||A1
+botania:livingrock_slab|die|Lebesteinstufe||Livingrock Slab|mods|||A1
+botania:livingrock_slate|die|Lebesteinplatte||Livingrock Slate|mods|||A1
+botania:livingrock_stairs|die|Lebesteintreppe||Livingrock Stairs|mods|||A1
+botania:livingrock_wall|die|Lebesteinmauer||Livingrock Wall|mods|||A1
+botania:livingrock|der|Lebestein||Livingrock|mods|||A1
+botania:livingwood_bow|der|Lebeholzbogen||Livingwood Bow|mods|||A1
+botania:livingwood_fence|der|Lebeholzzaun||Livingwood Fence|mods|||A1
+botania:livingwood_log|der|Lebeholzstamm||Livingwood Log|mods|||A1
+botania:livingwood_planks_slab|die|Lebeholzbretterstufe||Livingwood Plank Slab|mods|||A1
+botania:livingwood_planks|der|Lebeholzbretter||Livingwood Planks|mods|||A1
+botania:livingwood_slab|die|Lebeholzstufe||Livingwood Slab|mods|||A1
+botania:livingwood_stairs|die|Lebeholztreppe||Livingwood Stairs|mods|||A1
+botania:livingwood_twig|der|Lebeholzzweig||Livingwood Twig|mods|||A1
+botania:livingwood_wall|die|Lebeholzmauer||Livingwood Wall|mods|||A1
+botania:livingwood|das|Lebeholz||Livingwood|mods|||A1
+botania:mana_bomb|der|Manasturm-Sprengsatz||Manastorm Charge|mods|||A1
+botania:mana_detector|der|Manasensor||Mana Detector|mods|||A1
+botania:mana_diamond_block|der|Manadiamantblock||Block of Mana Diamond|mods|||A1
+botania:mana_distributor|der|Manaaufteiler||Mana Splitter|mods|||A1
+botania:mana_flame|die|Mana-Flamme||Mana Flash|mods|||A1
+botania:mana_fluxfield|das|Mana-Flussfeld||Mana Fluxfield|mods|||A1
+botania:mana_glass_pane|die|Managlasscheibe||Managlass Pane|mods|||A1
+botania:mana_glass|das|Managlas||Managlass|mods|||A1
+botania:mana_gun|die|Mana-Blaster||Mana Blaster|mods|||A1
+botania:mana_mirror|der|Manaspiegel||Mana Mirror|mods|||A1
+botania:mana_pearl|die|Manaperle||Mana Pearl|mods|||A1
+botania:mana_pool|das|Manabecken||Mana Pool|mods|||A1
+botania:mana_pylon|der|Manapylon||Mana Pylon|mods|||A1
+botania:mana_quartz_pillar|die|Manaquarzsäule||Pillar Mana Quartz Block|mods|||A1
+botania:mana_quartz_slab|die|Manaquarzstufe||Mana Quartz Slab|mods|||A1
+botania:mana_quartz_stairs|die|Manaquarzstufe||Mana Quartz Stairs|mods|||A1
+botania:mana_quartz|der|Manaquarzblock||Block of Mana Quartz|mods|||A1
+botania:mana_spreader|der|Manaverbreiter||Mana Spreader|mods|||A1
+botania:mana_tablet|die|Manatafel||Mana Tablet|mods|||A1
+botania:mana_void|die|Manaleere||Mana Void|mods|||A1
+botania:manastar|der|Manastern||Manastar|mods|||A1
+botania:manasteel_block|der|Manastahlblock||Block of Manasteel|mods|||A1
+botania:manasteel_boots|der|Manastahlstiefel||Manasteel Boots|mods|||A1
+botania:manasteel_chestplate|der|Manastahlharnisch||Manasteel Chestplate|mods|||A1
+botania:manasteel_helmet|der|Manastahlhelm||Manasteel Helmet|mods|||A1
+botania:manasteel_hoe|die|Manastahlhacke||Manasteel Hoe|mods|||A1
+botania:manasteel_ingot|der|Manastahlbarren||Manasteel Ingot|mods|||A1
+botania:manasteel_leggings|der|Manastahlbeinschutz||Manasteel Leggings|mods|||A1
+botania:manasteel_nugget|der|Manastahlklumpen||Manasteel Nugget|mods|||A1
+botania:manasteel_pick|die|Manastahlspitzhacke||Manasteel Pickaxe|mods|||A1
+botania:manasteel_shears|die|Manastahlschere||Manasteel Shears|mods|||A1
+botania:manasteel_shovel|die|Manastahlschaufel||Manasteel Shovel|mods|||A1
+botania:manasteel_sword|das|Manastahlschwert||Manasteel Sword|mods|||A1
+botania:manaweave_boots|der|Managewebestiefel||Manaweave Boots|mods|||A1
+botania:manaweave_cloth|der|Managewebestoff||Manaweave Cloth|mods|||A1
+botania:manaweave_helmet|die|Managewebekapuze||Manaweave Cowl|mods|||A1
+botania:metamorphic_desert_bricks_slab|die|Solitziegelstufe||Solite Brick Slab|mods|||A1
+botania:metamorphic_desert_bricks_stairs|die|Solitziegeltreppe||Solite Brick Stairs|mods|||A1
+botania:metamorphic_desert_bricks_wall|die|Solitziegelmauer||Solite Brick Wall|mods|||A1
+botania:metamorphic_desert_bricks|der|Solitziegel||Solite Bricks|mods|||A1
+botania:metamorphic_desert_cobblestone_slab|die|Bruchsolitstufe||Cobbled Solite Slab|mods|||A1
+botania:metamorphic_desert_cobblestone_stairs|die|Bruchsolittreppe||Cobbled Solite Stairs|mods|||A1
+botania:metamorphic_desert_cobblestone_wall|die|Bruchsolitmauer||Cobbled Solite Wall|mods|||A1
+botania:metamorphic_desert_stone_slab|die|Solitstufe||Solite Slab|mods|||A1
+botania:metamorphic_desert_stone_stairs|die|Solittreppe||Solite Stairs|mods|||A1
+botania:metamorphic_forest_bricks_slab|die|Fuchsitziegelstufe||Fuchsite Brick Slab|mods|||A1
+botania:metamorphic_forest_bricks_stairs|die|Fuchsitziegeltreppe||Fuchsite Brick Stairs|mods|||A1
+botania:metamorphic_forest_bricks_wall|die|Fuchsitziegelmauer||Fuchsite Brick Wall|mods|||A1
+botania:metamorphic_forest_bricks|der|Fuchsitziegel||Fuchsite Bricks|mods|||A1
+botania:metamorphic_forest_cobblestone_slab|die|Bruchfuchsitstufe||Cobbled Fuchsite Slab|mods|||A1
+botania:metamorphic_forest_cobblestone_stairs|die|Bruchfuchsittreppe||Cobbled Fuchsite Stairs|mods|||A1
+botania:metamorphic_forest_cobblestone_wall|die|Bruchfuchsitmauer||Cobbled Fuchsite Wall|mods|||A1
+botania:metamorphic_forest_stone_slab|die|Fuchsitstufe||Fuchsite Slab|mods|||A1
+botania:metamorphic_forest_stone_stairs|die|Fuchsittreppe||Fuchsite Stairs|mods|||A1
+botania:metamorphic_forest_stone_wall|die|Fuchsitmauer||Fuchsite Wall|mods|||A1
+botania:metamorphic_fungal_bricks_slab|die|Myzelitziegelstufe||Mycelite Brick Slab|mods|||A1
+botania:metamorphic_fungal_bricks_stairs|die|Myzelitziegeltreppe||Mycelite Brick Stairs|mods|||A1
+botania:metamorphic_fungal_bricks_wall|die|Myzelitziegelmauer||Mycelite Brick Wall|mods|||A1
+botania:metamorphic_fungal_bricks|der|Myzelitziegel||Mycelite Bricks|mods|||A1
+botania:metamorphic_fungal_cobblestone_slab|die|Bruchmycelitstufe||Cobbled Mycelite Slab|mods|||A1
+botania:metamorphic_fungal_cobblestone_stairs|die|Bruchmycelittreppe||Cobbled Mycelite Stairs|mods|||A1
+botania:metamorphic_fungal_cobblestone_wall|die|Bruchmycelitmauer||Cobbled Mycelite Wall|mods|||A1
+botania:metamorphic_fungal_stone_slab|die|Myzelitstufe||Mycelite Slab|mods|||A1
+botania:metamorphic_fungal_stone_stairs|die|Myzelittreppe||Mycelite Stairs|mods|||A1
+botania:metamorphic_fungal_stone_wall|die|Myzelitmauer||Mycelite Wall|mods|||A1
+botania:metamorphic_mesa_bricks_slab|die|Rosentalkziegelstufe||Rosy Talc Brick Slab|mods|||A1
+botania:metamorphic_mesa_bricks_stairs|die|Rosentalkziegeltreppe||Rosy Talc Brick Stairs|mods|||A1
+botania:metamorphic_mesa_bricks_wall|die|Rosentalkziegelmauer||Rosy Talc Brick Wall|mods|||A1
+botania:metamorphic_mesa_bricks|der|Rosentalkziegel||Rosy Talc Bricks|mods|||A1
+botania:metamorphic_mesa_cobblestone_slab|die|Bruchrosentalkstufe||Cobbled Rosy Talc Slab|mods|||A1
+botania:metamorphic_mesa_cobblestone_stairs|die|Bruchrosentalktreppe||Cobbled Rosy Talc Stairs|mods|||A1
+botania:metamorphic_mesa_cobblestone_wall|die|Bruchrosentalkmauer||Cobbled Rosy Talc Wall|mods|||A1
+botania:metamorphic_mesa_cobblestone|der|Bruchrosentalk||Cobbled Rosy Talc|mods|||A1
+botania:metamorphic_mesa_stone_slab|die|Rosentalkstufe||Rosy Talc Slab|mods|||A1
+botania:metamorphic_mesa_stone_stairs|die|Rosentalktreppe||Rosy Talc Stairs|mods|||A1
+botania:metamorphic_mesa_stone_wall|die|Rosentalkmauer||Rosy Talc Wall|mods|||A1
+botania:metamorphic_mesa_stone|der|Rosentalk||Rosy Talc|mods|||A1
+botania:metamorphic_mountain_bricks_slab|die|Gneisziegelstufe||Gneiss Brick Slab|mods|||A1
+botania:metamorphic_mountain_bricks_stairs|die|Gneisziegeltreppe||Gneiss Brick Stairs|mods|||A1
+botania:metamorphic_mountain_bricks_wall|die|Gneisziegelmauer||Gneiss Brick Wall|mods|||A1
+botania:metamorphic_mountain_bricks|der|Gneisziegel||Gneiss Bricks|mods|||A1
+botania:metamorphic_mountain_cobblestone_slab|die|Bruchgneisstufe||Cobbled Gneiss Slab|mods|||A1
+botania:metamorphic_mountain_cobblestone_stairs|die|Bruchgneistreppe||Cobbled Gneiss Stairs|mods|||A1
+botania:metamorphic_mountain_cobblestone_wall|die|Bruchgneismauer||Cobbled Gneiss Wall|mods|||A1
+botania:metamorphic_mountain_cobblestone|der|Bruchgneis||Cobbled Gneiss|mods|||A1
+botania:metamorphic_mountain_stone_slab|die|Gneisstufe||Gneiss Slab|mods|||A1
+botania:metamorphic_mountain_stone_stairs|die|Gneistreppe||Gneiss Stairs|mods|||A1
+botania:metamorphic_mountain_stone_wall|die|Gneismauer||Gneiss Wall|mods|||A1
+botania:metamorphic_mountain_stone|der|Gneis||Gneiss|mods|||A1
+botania:metamorphic_plains_bricks_slab|die|Talkziegelstufe||Talc Brick Slab|mods|||A1
+botania:metamorphic_plains_bricks_stairs|die|Talkziegeltreppe||Talc Brick Stairs|mods|||A1
+botania:metamorphic_plains_bricks_wall|die|Talkziegelmauer||Talc Brick Wall|mods|||A1
+botania:metamorphic_plains_bricks|der|Talkziegel||Talc Bricks|mods|||A1
+botania:metamorphic_plains_cobblestone_slab|die|Bruchtalkstufe||Cobbled Talc Slab|mods|||A1
+botania:metamorphic_plains_cobblestone_stairs|die|Bruchtalktreppe||Cobbled Talc Stairs|mods|||A1
+botania:metamorphic_plains_cobblestone_wall|die|Bruchtalkmauer||Cobbled Talc Wall|mods|||A1
+botania:metamorphic_plains_cobblestone|der|Bruchtalk||Cobbled Talc|mods|||A1
+botania:metamorphic_plains_stone_slab|die|Talkstufe||Talc Slab|mods|||A1
+botania:metamorphic_plains_stone_stairs|die|Talktreppe||Talc Stairs|mods|||A1
+botania:metamorphic_plains_stone_wall|die|Talkmauer||Talc Wall|mods|||A1
+botania:metamorphic_plains_stone|der|Talk||Talc|mods|||C1
+botania:metamorphic_swamp_bricks_slab|die|Kataklasitziegelstufe||Cataclasite Brick Slab|mods|||A1
+botania:metamorphic_swamp_bricks_stairs|die|Kataklasitziegeltreppe||Cataclasite Brick Stairs|mods|||A1
+botania:metamorphic_swamp_bricks_wall|die|Kataklasitziegelmauer||Cataclasite Brick Wall|mods|||A1
+botania:metamorphic_swamp_bricks|der|Kataklasitziegel||Cataclasite Bricks|mods|||A1
+botania:metamorphic_swamp_cobblestone_slab|die|Bruchkataklasitstufe||Cobbled Cataclasite Slab|mods|||A1
+botania:metamorphic_swamp_cobblestone_stairs|die|Bruchkataklasittreppe||Cobbled Cataclasite Stairs|mods|||A1
+botania:metamorphic_swamp_cobblestone_wall|die|Bruchkataklasitmauer||Cobbled Cataclasite Wall|mods|||A1
+botania:metamorphic_swamp_stone_slab|die|Kataklasitstufe||Cataclasite Slab|mods|||A1
+botania:metamorphic_swamp_stone_stairs|die|Kataklasittreppe||Cataclasite Stairs|mods|||A1
+botania:metamorphic_swamp_stone_wall|die|Kataklasitmauer||Cataclasite Wall|mods|||A1
+botania:metamorphic_taiga_bricks_slab|die|Lunitziegelstufe||Lunite Brick Slab|mods|||A1
+botania:metamorphic_taiga_bricks_stairs|die|Lunitziegeltreppe||Lunite Brick Stairs|mods|||A1
+botania:metamorphic_taiga_bricks_wall|die|Lunitziegelmauer||Lunite Brick Wall|mods|||A1
+botania:metamorphic_taiga_bricks|der|Lunitziegel||Lunite Bricks|mods|||A1
+botania:metamorphic_taiga_cobblestone_slab|die|Bruchlunitstufe||Cobbled Lunite Slab|mods|||A1
+botania:metamorphic_taiga_cobblestone_stairs|die|Bruchlunittreppe||Cobbled Lunite Stairs|mods|||A1
+botania:metamorphic_taiga_cobblestone_wall|die|Bruchlunitmauer||Cobbled Lunite Wall|mods|||A1
+botania:metamorphic_taiga_stone_slab|die|Lunitstufe||Lunite Slab|mods|||A1
+botania:metamorphic_taiga_stone_stairs|die|Lunittreppe||Lunite Stairs|mods|||A1
+botania:metamorphic_taiga_stone_wall|die|Lunitmauer||Lunite Wall|mods|||A1
+botania:monocle|das|Manaseher-Monokel||Manaseer Monocle|mods|||A1
+botania:mycelium_seeds|die|Seuchenspore||Infestation Spores|mods|||A1
+botania:natura_pylon|der|Naturapylon||Natura Pylon|mods|||A1
+botania:nightshade_motif|das|Nachtschattenmotiv||Nightshade Motif|mods|||A1
+botania:obedience_stick|der|Blumengehorsamkeitsstock||Floral Obedience Stick|mods|||A1
+botania:orechid|die|Erchidee||Orechid|mods|||A1
+botania:pebble|der|Kieselstein||Pebble|mods|||A1
+botania:phantom_ink|die|Phantomtinte||Phantom Ink|mods|||A1
+botania:piston_relay|das|Kraftrelais||Force Relay|mods|||A1
+botania:pixie_dust|der|Feenstaub||Pixie Dust|mods|||A1
+botania:placeholder|der|Herstellungsplatzhalter||Crafting Placeholder|mods|||A1
+botania:pool_minecart|die|Manabeckenlore||Minecart with Mana Pool|mods|||A1
+botania:prism|das|Manaprisma||Mana Prism|mods|||A1
+botania:pump|die|Manapumpe||Mana Pump|mods|||A1
+botania:quartz_blaze|der|Lohenquarz||Blaze Quartz|mods|||A1
+botania:quartz_dark|der|Rauchquarz||Smokey Quartz|mods|||A1
+botania:quartz_elven|der|Elfenquarz||Elven Quartz|mods|||A1
+botania:quartz_lavender|der|Lavendelquarz||Lavender Quartz|mods|||A1
+botania:quartz_mana|der|Manaquarz||Mana Quartz|mods|||A1
+botania:quartz_red|der|Rotquarz||Redquartz|mods|||A1
+botania:quartz_sunny|der|Sonnenquarz||Sunny Quartz|mods|||A1
+botania:rannuncarpus|die|Rannawurzel||Rannuncarpus|mods|||A1
+botania:red_quartz_pillar|die|Rotquarzsäule||Pillar Redquartz Block|mods|||A1
+botania:red_quartz_slab|die|Rotquarzstufe||Redquartz Slab|mods|||A1
+botania:red_quartz_stairs|die|Rotquarzstufe||Redquartz Stairs|mods|||A1
+botania:red_quartz|der|Rotquarzblock||Block of Redquartz|mods|||A1
+botania:red_string_comparator|der|Rotfadenkomparator||Red Stringed Comparator|mods|||A1
+botania:red_string_container|der|Rotfadenbehälter||Red Stringed Container|mods|||A1
+botania:red_string_dispenser|der|Rotfadenwerfer||Red Stringed Dispenser|mods|||A1
+botania:red_string_interceptor|der|Rotfadenabfänger||Red Stringed Interceptor|mods|||A1
+botania:red_string|der|Rotfaden||Red String|mods|||A1
+botania:redstone_root|die|Redstone-Wurzel||Redstone Root|mods|||A1
+botania:redstone_spreader|der|Impuls-Manaverbreiter||Pulse Mana Spreader|mods|||A1
+botania:root|die|Lebewurzel||Living Root|mods|||A1
+botania:rune_mana|die|Manarune||Rune of Mana|mods|||A1
+botania:runic_altar|der|Runenaltar||Runic Altar|mods|||A1
+botania:sextant|der|Weltgestalter-Sextant||Worldshaper's Sextant|mods|||A1
+botania:shimmerrock_slab|die|Schillersteinstufe||Shimmerrock Slab|mods|||A1
+botania:shimmerrock_stairs|die|Schillersteintreppe||Shimmerrock Stairs|mods|||A1
+botania:shimmerrock|der|Schillerstein||Shimmerrock|mods|||A1
+botania:shimmerwood_planks_slab|die|Schillerholzbretterstufe||Shimmerwood Plank Slab|mods|||A1
+botania:shimmerwood_planks_stairs|die|Schillerholzbrettertreppe||Shimmerwood Plank Stairs|mods|||A1
+botania:shimmerwood_planks|der|Schillerholzbretter||Shimmerwood Planks|mods|||A1
+botania:slingshot|die|Lebeholzschleuder||Livingwood Slingshot|mods|||A1
+botania:spark_changer|der|Funken-Bastler||Spark Tinkerer|mods|||A1
+botania:spawner_claw|der|Lebensfüller||Life Imbuer|mods|||A1
+botania:spawner_mover|der|Lebensaggregator||Life Aggregator|mods|||A1
+botania:star_sword|das|Sternrufer||Starcaller|mods|||A1
+botania:sunny_quartz_pillar|die|Sonnenquarzsäule||Pillar Sunny Quartz Block|mods|||A1
+botania:sunny_quartz_slab|die|Sonnenquarzstufe||Sunny Quartz Slab|mods|||A1
+botania:sunny_quartz_stairs|die|Sonnenquarztreppe||Sunny Quartz Stairs|mods|||A1
+botania:sunny_quartz|der|Sonnenquarzblock||Block of Sunny Quartz|mods|||A1
+botania:super_cloud_pendant|das|Nimbus-Amulett||Nimbus Amulet|mods|||A1
+botania:super_lava_pendant|der|Karmesin-Anhänger||Crimson Pendant|mods|||A1
+botania:tangleberrie|die|Wirrbeere||Tangleberrie|mods|||A1
+botania:terra_axe|der|Terra-Stutzer||Terra Truncator|mods|||A1
+botania:terra_sword|die|Terraklinge||Terra Blade|mods|||A1
+botania:terraform_rod|die|Terrafirmarute||Rod of the Terra Firma|mods|||A1
+botania:terrasteel_block|der|Terrastahlblock||Block of Terrasteel|mods|||A1
+botania:terrasteel_boots|der|Terrastahlstiefel||Terrasteel Boots|mods|||A1
+botania:terrasteel_chestplate|der|Terrastahlharnisch||Terrasteel Chestplate|mods|||A1
+botania:terrasteel_helmet|der|Terrastahlhelm||Terrasteel Helmet|mods|||A1
+botania:terrasteel_ingot|der|Terrastahlbarren||Terrasteel Ingot|mods|||A1
+botania:terrasteel_leggings|der|Terrastahlbeinschutz||Terrasteel Leggings|mods|||A1
+botania:terrasteel_nugget|der|Terrastahlklumpen||Terrasteel Nugget|mods|||A1
+botania:thermalily|die|Thermalilie||Thermalily|mods|||A1
+botania:thorn_chakram|der|Dornenchakram||Thorn Chakram|mods|||A1
+botania:thunder_sword|das|Donnerrufer||Thundercaller|mods|||A1
+botania:tigerseye|das|Tigerauge||Tigerseye|mods|||A1
+botania:turntable|die|Verbreiter-Drehscheibe||Spreader Turntable|mods|||A1
+botania:vial|die|Managlasampulle||Managlass Vial|mods|||A1
+botania:vinculotus|der|Vinculotos||Vinculotus|mods|||A1
+botania:water_bowl|die|Wasserschüssel||Bowl of Water|mods|||A1
+botania:world_seed|der|Weltsamen||World Seed|mods|||A1

@@ -1,0 +1,334 @@
+# German names for betternether (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+betternether:acacia_bar_stool|der|Akazienbarhocker||Acacia Bar Stool|mods|||A1
+betternether:acacia_chair|der|Akazienstuhl||Acacia Chair|mods|||A1
+betternether:acacia_taburet|der|Akazienhocker||Acacia Stool|mods|||A1
+betternether:agave_leaf|das|Agavenblatt||Agave Leaf|mods|||A1
+betternether:agave_medicine|die|Agavenmedizin||Agave Medicine|mods|||A1
+betternether:agave|der|Agavensamen||Agave Seed|mods|||A1
+betternether:anchor_tree_bar_stool|der|Ankerbaumbarhocker||Anchor Tree Bar Stool|mods|||A1
+betternether:anchor_tree_bark|das|Ankerbaumholz||Anchor Tree Bark|mods|||A1
+betternether:anchor_tree_barrel|das|Ankerbaumfass||Anchor Tree Barrel|mods|||A1
+betternether:anchor_tree_button|der|Ankerbaumknopf||Anchor Tree Button|mods|||A1
+betternether:anchor_tree_chair|der|Ankerbaumstuhl||Anchor Tree Chair|mods|||A1
+betternether:anchor_tree_chest|die|Ankerbaumtruhe||Anchor Tree Chest|mods|||A1
+betternether:anchor_tree_crafting_table|die|Ankerbaumwerkbank||Anchor Tree Crafting Table|mods|||A1
+betternether:anchor_tree_fence|der|Ankerbaumzaun||Anchor Tree Fence|mods|||A1
+betternether:anchor_tree_ladder|der|Ankerbaumleiter||Anchor Tree Ladder|mods|||A1
+betternether:anchor_tree_log|der|Ankerbaumstamm||Anchor Tree Log|mods|||A1
+betternether:anchor_tree_planks|der|Ankerbaumbretter||Anchor Tree Planks|mods|||A1
+betternether:anchor_tree_plate|die|Ankerbaumdruckplatte||Anchor Tree Pressure Plate|mods|||A1
+betternether:anchor_tree_sapling|der|Ankerbaumsetzling||Anchor Tree Sapling|mods|||A1
+betternether:anchor_tree_slab|die|Ankerbaumstufe||Anchor Tree Slab|mods|||A1
+betternether:anchor_tree_stairs|die|Ankerbaumtreppe||Anchor Tree Stairs|mods|||A1
+betternether:anchor_tree_taburet|das|Ankerbaumtischchen||Anchor Tree Stool|mods|||A1
+betternether:anchor_tree_trapdoor|die|Ankerbaumfalltür||Anchor Tree Trapdoor|mods|||A1
+betternether:anchor_tree_vine|die|Ankerbaumranke||Anchor Tree Vine|mods|||A1
+betternether:bar_stool_cincinnasite|der|Cincinnasitbarhocker||Cincinnasite Bar Stool|mods|||A1
+betternether:barrel_cactus|der|Tonnenkaktus||Barrel Cactus|mods|||A1
+betternether:basalt_bricks_slab|die|Basaltziegelkstufe||Basalt Brick Slab|mods|||A1
+betternether:basalt_bricks_stairs|die|Basaltziegeltreppe||Basalt Brick Stairs|mods|||A1
+betternether:basalt_bricks_wall|die|Basaltziegelmauer||Basalt Brick Wall|mods|||A1
+betternether:basalt_bricks|der|Basaltziegel||Basalt Bricks|mods|||A1
+betternether:basalt_furnace|der|Basalt-Brennofen||Basalt Furnace|mods|||A1
+betternether:basalt_slab|die|Basaltstufe||Basalt Slab|mods|||A1
+betternether:birch_bar_stool|der|Birkenbarhocker||Birch Bar Stool|mods|||A1
+betternether:birch_chair|der|Birkenstuhl||Birch Chair|mods|||A1
+betternether:birch_taburet|der|Birkenhocker||Birch Stool|mods|||A1
+betternether:black_apple_seed|der|Dunkelapfelsamen||Black Apple Seed|mods|||A1
+betternether:black_apple|der|Dunkelapfelbusch||Black Apple Bush|mods|||A1
+betternether:black_apple|der|Dunkelapfel||Black Apple|mods|||A1
+betternether:black_bush|der|Dunkelbusch||Black Bush|mods|||A1
+betternether:black_vine|die|Dunkelranke||Black Vine|mods|||A1
+betternether:blackstone_furnace|der|Schwarzstein-Brennofen||Blackstone Furnace|mods|||A1
+betternether:blackstone_stalactite|der|Schwarztropfstein||Blackstone Stalactite|mods|||A1
+betternether:bone_button|der|Knochenknopf||Bone Button|mods|||A1
+betternether:bone_grass|das|Knochengras||Bone Grass|mods|||A1
+betternether:bone_plate|die|Knochendruckplatte||Bone Pressure Plate|mods|||A1
+betternether:bone_slab|die|Knochenstufe||Bone Slab|mods|||A1
+betternether:bone_stairs|die|Knochentreppe||Bone Stairs|mods|||A1
+betternether:bone_stalactite|der|Knochen-Tropfstein||Bone Stalactite|mods|||A1
+betternether:bone_wall|die|Knochenwand||Bone Wall|mods|||A1
+betternether:brick_pot|der|Nethersteintopf||Nether Brick Pot|mods|||A1
+betternether:chair_cincinnasite|der|Cincinnasitstuhl||Cincinnasite Chair|mods|||A1
+betternether:chest_of_drawers|die|Kommode||Chest of Drawers|mods|||C1
+betternether:cincinnasite_anvil|der|Cincinnasitamboss||Cincinnasite Anvil|mods|||A1
+betternether:cincinnasite_bars|das|Cincinnasitgitter||Cincinnasite Bars|mods|||A1
+betternether:cincinnasite_block|der|Cincinnasitblock||Cincinnasite Block|mods|||A1
+betternether:cincinnasite_boots|der|Cincinnasitstiefel||Cincinnasite Boots|mods|||A1
+betternether:cincinnasite_brick_plate|das|Cincinnasitziegelornament||Cincinnasite Brick Plate|mods|||A1
+betternether:cincinnasite_bricks_pillar|die|Cincinnasitziegelsäule||Cincinnasite Brick Pillar|mods|||A1
+betternether:cincinnasite_bricks|der|Cincinnasitziegel||Cincinnasite Bricks|mods|||A1
+betternether:cincinnasite_button|der|Cincinnasitknopf||Cincinnasite Button|mods|||A1
+betternether:cincinnasite_chain|die|Cincinnasitkette||Cincinnasite Chain|mods|||A1
+betternether:cincinnasite_chestplate|der|Cincinnasitharnisch||Cincinnasite Chestplate|mods|||A1
+betternether:cincinnasite_excavator_diamond|der|Cincinnasite-Diamentenbagger||Cincinnasite-Diamond Excavator|mods|||A1
+betternether:cincinnasite_excavator|der|Cincinnasitbagger||Cincinnasite Excavator|mods|||A1
+betternether:cincinnasite_forge|die|Cincinnasit-Schmiede||Cincinnasite Forge|mods|||A1
+betternether:cincinnasite_frame|der|Cincinnasitrahmen||Cincinnasite Frame|mods|||A1
+betternether:cincinnasite_hammer_diamond|der|Cincinnasit-Diamanthammer||Cincinnasite-Diamond Hammer|mods|||A1
+betternether:cincinnasite_hammer|der|Cincinnasithammer||Cincinnasite Hammer|mods|||A1
+betternether:cincinnasite_helmet|der|Cincinnasithelm||Cincinnasite Helmet|mods|||A1
+betternether:cincinnasite_hoe_diamond|die|Cincinnasite-Diamanthacke||Cincinnasite-Diamond Hoe|mods|||A1
+betternether:cincinnasite_hoe|die|Cincinnasithacke||Cincinnasite Hoe|mods|||A1
+betternether:cincinnasite_ingot|der|Cincinnasitbarren||Cincinnasite Ingot|mods|||A1
+betternether:cincinnasite_lantern|die|Cincinnasitlaterne||Cincinnasite Lantern|mods|||A1
+betternether:cincinnasite_leggings|die|Cincinnasithose||Cincinnasite Leggings|mods|||A1
+betternether:cincinnasite_pickaxe_diamond|die|Cincinnasit-Diamentenspitzhacke||Cincinnasite-Diamond Pickaxe|mods|||A1
+betternether:cincinnasite_pickaxe|die|Cincinnasitspitzhacke||Cincinnasite Pickaxe|mods|||A1
+betternether:cincinnasite_pillar|die|Cincinnasitsäule||Cincinnasite Pillar|mods|||A1
+betternether:cincinnasite_plate|die|Cincinnasitplatte||Cincinnasite Plate|mods|||A1
+betternether:cincinnasite_pot|der|Cincinnasit-Topf||Cincinnasite Pot|mods|||A1
+betternether:cincinnasite_shears|die|Cincinnasitschere||Cincinnasite Shears|mods|||A1
+betternether:cincinnasite_shovel_diamond|die|Cincinnasit-Diamantschaufel||Cincinnasite-Diamond Shovel|mods|||A1
+betternether:cincinnasite_shovel|die|Cincinnasitschaufel||Cincinnasite Shovel|mods|||A1
+betternether:cincinnasite_slab|die|Cincinnasitstufe||Cincinnasite Slab|mods|||A1
+betternether:cincinnasite_stairs|die|Cincinnasittreppe||Cincinnasite Stairs|mods|||A1
+betternether:cincinnasite_sword_diamond|das|Cincinnasit-Diamantenschwert||Cincinnasite-Diamond Sword|mods|||A1
+betternether:cincinnasite_sword|das|Cincinnasitschwert||Cincinnasite Sword|mods|||A1
+betternether:cincinnasite_tile_large|die|Cincinnasitfliese||Large Cincinnasite Tile|mods|||A1
+betternether:cincinnasite_tile_small|die|Cincinnasitkachel||Small Cincinnasite Tile|mods|||A1
+betternether:cincinnasite_wall|die|Cincinnasitmauer||Cincinnasite Wall|mods|||A1
+betternether:crimson_bar_stool|der|Karmesinbarhocker||Crimson Bar Stool|mods|||A1
+betternether:crimson_barrel|das|Karmesinfass||Crimson Barrel|mods|||A1
+betternether:crimson_chair|der|Karmesinstuhl||Crimson Chair|mods|||A1
+betternether:crimson_chest|die|Karmesintruhe||Crimson Chest|mods|||A1
+betternether:crimson_crafting_table|die|Karmesinwerkbank||Crimson Crafting Table|mods|||A1
+betternether:crimson_ladder|der|Karmesinleiter||Crimson Ladder|mods|||A1
+betternether:crimson_taburet|der|Karmesinhocker||Crimson Stool|mods|||A1
+betternether:dark_oak_bar_stool|der|Schwarzeichenbarhocker||Dark Oak Bar Stool|mods|||A1
+betternether:dark_oak_chair|der|Schwarzeichenstuhl||Dark Oak Chair|mods|||A1
+betternether:dark_oak_taburet|der|Schwarzeichenhocker||Dark Oak Stool|mods|||A1
+betternether:eye_seed|der|Augsamen||Eye Seed|mods|||A1
+betternether:eye_vine|die|Augranke||Eye Vine|mods|||A1
+betternether:eyeball|der|Augapfelblock||Eyeball Block|mods|||A1
+betternether:farmland|der|Ackerboden||Farmland|mods|||A1
+betternether:feather_fern|der|Federfarn||Feather Fern|mods|||A1
+betternether:firefly|das|Irrlicht||Firefly|mods|||A1
+betternether:flaming_ruby_boots|der|Feuerrubinstiefel||Fireruby Boots|mods|||A1
+betternether:flaming_ruby_chestplate|der|Feuerrubinharnisch||Fireruby Chestplate|mods|||A1
+betternether:flaming_ruby_helmet|der|Feuerrubinhelm||Fireruby Helmet|mods|||A1
+betternether:flaming_ruby_leggings|die|Feuerrubinhose||Fireruby Leggings|mods|||A1
+betternether:geyser|der|Geysir||Geyser|mods|||A1
+betternether:giant_mold|der|Riesenschimmel||Giant Mold|mods|||A1
+betternether:glowstone_pile|der|Glowstone-Haufen||Glowstone Pile|mods|||A1
+betternether:golden_vine|die|Goldranke||Golden Vine|mods|||A1
+betternether:gray_mold|der|Grauschimmel||Gray Mold|mods|||A1
+betternether:hook_mushroom|der|Hakenpilz||Hook Mushroom|mods|||A1
+betternether:ink_bush_seed|der|Tintenbuschsamen||Ink Bush Seed|mods|||A1
+betternether:ink_bush|der|Tintenbusch||Ink Bush|mods|||A1
+betternether:jellyfish_mushroom_sapling|der|Quallenpilzsetzling||Jellyfish Mushroom Sapling|mods|||A1
+betternether:jellyfish_mushroom|der|Quallenpilz||Jellyfish Mushroom|mods|||A1
+betternether:jungle_bar_stool|der|Tropenholzbarhocker||Jungle Bar Stool|mods|||A1
+betternether:jungle_chair|der|Tropenholzstuhl||Jungle Chair|mods|||A1
+betternether:jungle_grass|das|Dschungelgras||Jungle Grass|mods|||A1
+betternether:jungle_plant|die|Dschungelpflanze||Jungle Plant|mods|||A1
+betternether:jungle_skeleton|das|Dschungelskelett||Jungle Skeleton|mods|||A1
+betternether:jungle_taburet|der|Tropenholzhocker||Jungle Stool|mods|||A1
+betternether:lapis_pile|der|Lapis-Haufen||Lapis Pile|mods|||A1
+betternether:lucis_mushroom|der|Lucispilz||Lucis Mushroom|mods|||A1
+betternether:lumabus_seed|der|Lumabussamen||Lumabus Seed|mods|||A1
+betternether:lumabus_vine|die|Lumabusranke||Lumabus Vine|mods|||A1
+betternether:magma_flower|der|Magmablumensamen||Magma Flower Seed|mods|||A1
+betternether:moss_cover|die|Moosdecke||Moss Cover|mods|||A1
+betternether:mushroom_fir_bar_stool|der|Pilztannenbarhocker||Mushroom Fir Bar Stool|mods|||A1
+betternether:mushroom_fir_bark|das|Pilztannenholz||Mushroom Fir Wood|mods|||A1
+betternether:mushroom_fir_barrel|das|Pilztannenfass||Mushroom Fir Barrel|mods|||A1
+betternether:mushroom_fir_button|der|Pilztannenknopf||Mushroom Fir Button|mods|||A1
+betternether:mushroom_fir_chair|der|Pilztannenstuhl||Mushroom Fir Chair|mods|||A1
+betternether:mushroom_fir_chest|die|Pilztannentruhe||Mushroom Fir Chest|mods|||A1
+betternether:mushroom_fir_crafting_table|die|Pilztannenwerkbank||Mushroom Fir Crafting Table|mods|||A1
+betternether:mushroom_fir_fence|der|Pilztannenzaun||Mushroom Fir Fence|mods|||A1
+betternether:mushroom_fir_ladder|der|Pilztannenleiter||Mushroom Fir Ladder|mods|||A1
+betternether:mushroom_fir_log|der|Pilztannenstamm||Mushroom Fir Log|mods|||A1
+betternether:mushroom_fir_planks|der|Pilztannenbretter||Mushroom Fir Planks|mods|||A1
+betternether:mushroom_fir_plate|die|Pilztannenplatte||Mushroom Fir Plate|mods|||A1
+betternether:mushroom_fir_slab|die|Pilztannenstufe||Mushroom Fir Slab|mods|||A1
+betternether:mushroom_fir_stairs|die|Pilztannentreppe||Mushroom Fir Stairs|mods|||A1
+betternether:mushroom_fir_stem|der|Pilztannenstiel||Mushroom Fir Stem|mods|||A1
+betternether:mushroom_fir_taburet|der|Pilztannenhocker||Mushroom Fir Stool|mods|||A1
+betternether:mushroom_fir_trapdoor|die|Pilztannenfalltür||Mushroom Fir Trapdoor|mods|||A1
+betternether:mushroom_fir_trunk|der|Pilztannenstamm||Mushroom Fir Trunk|mods|||A1
+betternether:mushroom_grass|das|Pilzgras||Mushroom Grass|mods|||A1
+betternether:nether_brewing_stand|der|Nether-Braustand||Nether Brewing Stand|mods|||A1
+betternether:nether_brick_tile_slab|die|Nethersteinziegelstufe||Small Nether Brick Tile Slab|mods|||A1
+betternether:nether_brick_tile_small|der|Nethersteinziegel||Small Nether Brick Tile|mods|||A1
+betternether:nether_brick_tile_stairs|die|Nethersteinziegeltreppe||Small Nether Brick Tile Stairs|mods|||A1
+betternether:nether_cactus|der|Nethekaktus||Nether Cactus|mods|||A1
+betternether:nether_grass|das|Nethergras||Nether Grass|mods|||A1
+betternether:nether_mushroom_bar_stool|der|Pilzbarhocker||Mushroom Bar Stool|mods|||A1
+betternether:nether_mushroom_barrel|das|Pilzfass||Mushroom Barrel|mods|||A1
+betternether:nether_mushroom_button|der|Pilzknopf||Mushroom Button|mods|||A1
+betternether:nether_mushroom_chair|der|Pilzstuhl||Mushroom Chair|mods|||A1
+betternether:nether_mushroom_chest|die|Pilztruhe||Mushroom Chest|mods|||A1
+betternether:nether_mushroom_crafting_table|die|Pilzwerkbank||Mushroom Crafting Table|mods|||A1
+betternether:nether_mushroom_fence|der|Pilzzaun||Mushroom Fence|mods|||A1
+betternether:nether_mushroom_ladder|der|Pilzleiter||Mushroom Ladder|mods|||A1
+betternether:nether_mushroom_planks|der|Pilzbretter||Mushroom Planks|mods|||A1
+betternether:nether_mushroom_plate|die|Pilzplatte||Mushroom Plate|mods|||A1
+betternether:nether_mushroom_slab|die|Pilzstufe||Mushroom Slab|mods|||A1
+betternether:nether_mushroom_stairs|die|Pilztreppe||Mushroom Stairs|mods|||A1
+betternether:nether_mushroom_stem|der|Pilzstiel||Mushroom Stem|mods|||A1
+betternether:nether_mushroom_taburet|der|Pilzhocker||Mushroom Stool|mods|||A1
+betternether:nether_mushroom_trapdoor|die|Pilzfalltür||Mushroom Trapdoor|mods|||A1
+betternether:nether_reed_bar_stool|der|Schilfbarhocker||Reed Bar Stool|mods|||A1
+betternether:nether_reed_barrel|das|Schilffass||Reeds Barrel|mods|||A1
+betternether:nether_reed_button|der|Schilfknopf||Reeds Button|mods|||A1
+betternether:nether_reed_chair|der|Schilfstuhl||Reeds Chair|mods|||A1
+betternether:nether_reed_chest|die|Schilftruhe||Reeds Chest|mods|||A1
+betternether:nether_reed_crafting_table|die|Schilfwerkbank||Reeds Crafting Table|mods|||A1
+betternether:nether_reed_fence|der|Schilfzaun||Reeds Fence|mods|||A1
+betternether:nether_reed_ladder|der|Schilfleiter||Reeds Ladder|mods|||A1
+betternether:nether_reed_planks|der|Schilfblock||Reeds Block|mods|||A1
+betternether:nether_reed_plate|die|Schilfdruckplatte||Reeds Pressure Plate|mods|||A1
+betternether:nether_reed_roof_slab|die|Schilfschindelstufe||Reeds Roof Tile Slab|mods|||A1
+betternether:nether_reed_roof_stairs|die|Schilfschindeltreppe||Reeds Roof Tile Stairs|mods|||A1
+betternether:nether_reed_roof|die|Schilfschindel||Reeds Roof Tile|mods|||A1
+betternether:nether_reed_slab|die|Schilfstufe||Reeds Slab|mods|||A1
+betternether:nether_reed_stairs|die|Schilftreppe||Reeds Stairs|mods|||A1
+betternether:nether_reed_stem|das|Netherschilf||Nether Reed|mods|||A1
+betternether:nether_reed_taburet|der|Schilfhocker||Reeds Stool|mods|||A1
+betternether:nether_reed_trapdoor|die|Schilffalltür||Reeds Trapdoor|mods|||A1
+betternether:nether_ruby_block|der|Nether-Rubinblock||Nether Ruby Block|mods|||A1
+betternether:nether_ruby_boots|der|Nether-Rubinstiefel||Nether Ruby Boots|mods|||A1
+betternether:nether_ruby_chestplate|der|Nether-Rubinharnisch||Nether Ruby Chestplate|mods|||A1
+betternether:nether_ruby_excavator|der|Rubinbagger||Ruby Excavator|mods|||A1
+betternether:nether_ruby_hammer|der|Nether-Rubinhammer||Nether Ruby Hammer|mods|||A1
+betternether:nether_ruby_helmet|der|Nether-Rubinhelm||Nether Ruby Helmet|mods|||A1
+betternether:nether_ruby_hoe|die|Nether-Rubinhacke||Nether Ruby Hoe|mods|||A1
+betternether:nether_ruby_leggings|die|Nether-Rubinhose||Nether Ruby Leggings|mods|||A1
+betternether:nether_ruby_ore|der|Nether-Rubinerz||Nether Ruby Ore|mods|||A1
+betternether:nether_ruby_pickaxe|die|Nether-Rubinspitzhacke||Nether Ruby Pickaxe|mods|||A1
+betternether:nether_ruby_shovel|die|Nether-Rubinschaufel||Nether Ruby Shovel|mods|||A1
+betternether:nether_ruby_slab|die|Nether-Rubinstufe||Nether Ruby Slab|mods|||A1
+betternether:nether_ruby_stairs|die|Nether-Rubintreppe||Nether Ruby Stairs|mods|||A1
+betternether:nether_ruby_sword|das|Nether-Rubinschwert||Nether Ruby Sword|mods|||A1
+betternether:nether_ruby|der|Nether-Rubin||Nether Ruby|mods|||A1
+betternether:netherrack_furnace|der|Netherrack-Brennofen||Netherrack Furnace|mods|||A1
+betternether:netherrack_moss|das|Nethermoos||Nether Moss|mods|||A1
+betternether:oak_bar_stool|der|Eichenbarhocker||Oak Bar Stool|mods|||A1
+betternether:oak_chair|der|Eichenstuhl||Oak Chair|mods|||A1
+betternether:oak_taburet|der|Eichenhocker||Oak Stool|mods|||A1
+betternether:obsidian_bricks_slab|die|Obsidianziegelstufe||Obsidian Brick Slab|mods|||A1
+betternether:obsidian_bricks_stairs|die|Obsidianziegeltreppe||Obsidian Brick Stairs|mods|||A1
+betternether:obsidian_bricks|der|Obsidianziegel||Obsidian Bricks|mods|||A1
+betternether:obsidian_glass_pane|die|Obsidianglasscheibe||Obsidian Glass Pane|mods|||A1
+betternether:obsidian_glass|das|Obsidianglas||Obsidian Glass|mods|||A1
+betternether:obsidian_rod_tiles|das|Obsidianstäbchen||Thin Obsidian Tile|mods|||A1
+betternether:obsidian_tile_slab|die|Obsidianfliesenstufe||Obsidian Tile Slab|mods|||A1
+betternether:obsidian_tile_small|die|Obsidianfliese||Small Obsidian Tile|mods|||A1
+betternether:obsidian_tile_stairs|die|Obsidianfliesentreppe||Obsidian Tile Stairs|mods|||A1
+betternether:quartz_glass_pane|die|Quartzglasscheibe||Quartz Glass Pane|mods|||A1
+betternether:quartz_glass|das|Quartzglas||Quartz Glass|mods|||A1
+betternether:red_mold|der|Rotschimmel||Red Mold|mods|||A1
+betternether:roof_tile_cincinnasite_slab|die|Cincinnasitschindelstufe||Cincinnasite Roof Tile Slab|mods|||A1
+betternether:roof_tile_cincinnasite_stairs|die|Cincinnasitschindeltreppe||Cincinnasite Roof Tile Stairs|mods|||A1
+betternether:roof_tile_cincinnasite|die|Cincinnasitschindel||Cincinnasite Roof Tile|mods|||A1
+betternether:roof_tile_nether_bricks_slab|die|Nethersteinschindelstufe||Nether Bricks Roof Tile Slab|mods|||A1
+betternether:roof_tile_nether_bricks_stairs|die|Nethersteinschindeltreppe||Nether Bricks Roof Tile Stairs|mods|||A1
+betternether:roof_tile_nether_bricks|die|Nethersteinschindel||Nether Bricks Roof Tile|mods|||A1
+betternether:rubeus_bar_stool|der|Rubeusbarhocker||Rubeus Bar Stool|mods|||A1
+betternether:rubeus_bark|das|Rubeusholz||Rubeus Bark|mods|||A1
+betternether:rubeus_barrel|das|Rubeusfass||Rubeus Barrel|mods|||A1
+betternether:rubeus_button|der|Rubeusknopf||Rubeus Button|mods|||A1
+betternether:rubeus_chair|der|Rubeusstuhl||Rubeus Chair|mods|||A1
+betternether:rubeus_chest|die|Rubeustruhe||Rubeus Chest|mods|||A1
+betternether:rubeus_cone|der|Rubeuszapfen||Rubeus Cone|mods|||A1
+betternether:rubeus_crafting_table|die|Rubeuswerkbank||Rubeus Crafting Table|mods|||A1
+betternether:rubeus_fence|der|Rubeuszaun||Rubeus Fence|mods|||A1
+betternether:rubeus_ladder|der|Rubeusleiter||Rubeus Ladder|mods|||A1
+betternether:rubeus_log|der|Rubeusstamm||Rubeus Log|mods|||A1
+betternether:rubeus_planks|der|Rubeusbretter||Rubeus Planks|mods|||A1
+betternether:rubeus_plate|die|Rubeusdruckplatte||Rubeus Pressure Plate|mods|||A1
+betternether:rubeus_sapling|der|Rubeussetzling||Rubeus Sapling|mods|||A1
+betternether:rubeus_slab|die|Rubeusstufe||Rubeus Slab|mods|||A1
+betternether:rubeus_stairs|die|Rubeustreppe||Rubeus Stairs|mods|||A1
+betternether:rubeus_taburet|der|Rubeushocker||Rubeus Stool|mods|||A1
+betternether:rubeus_trapdoor|die|Rubeusfalltür||Rubeus Trapdoor|mods|||A1
+betternether:sepia_bone_grass|das|Sepiaknochengras||Sepian Bone Grass|mods|||A1
+betternether:sepia_mushroom_grass|das|Sepiapilzgras||Sepian Mushroom Grass|mods|||A1
+betternether:skull|der|Totenkopf||Skull|mods|||A1
+betternether:soul_grass|das|Seelengras||Soul Grass|mods|||A1
+betternether:soul_lily_sapling|der|Seelenliliensamen||Soul Lily Sapling|mods|||A1
+betternether:soul_lily|die|Seelenlilie||Soul Lily|mods|||A1
+betternether:soul_sandstone_slab|die|Seelensandsetinstufe||Soul Sandstone Slab|mods|||A1
+betternether:soul_sandstone_stairs|die|Seelensandsetintreppe||Soul Sandstone Stairs|mods|||A1
+betternether:soul_sandstone_wall|die|Seelensandsetinmauer||Soul Sandstone Wall|mods|||A1
+betternether:soul_vein|die|Seelenranke||Soul Vein|mods|||A1
+betternether:spruce_bar_stool|der|Fichtenbarhocker||Spruce Bar Stool|mods|||A1
+betternether:spruce_chair|der|Fichtenstuhl||Spruce Chair|mods|||A1
+betternether:spruce_taburet|der|Fichtenhocker||Spruce Stool|mods|||A1
+betternether:stalagnate_bar_stool|der|Stalagnatbarhocker||Stalagnate Bar Stool|mods|||A1
+betternether:stalagnate_bark|das|Stalagnatholz||Stalagnate Wood|mods|||A1
+betternether:stalagnate_barrel|das|Stalagnatfass||Stalagnate Barrel|mods|||A1
+betternether:stalagnate_bowl_mushroom|der|Pilzeintopf||Mushroom Stew|mods|||A1
+betternether:stalagnate_bowl_wart|die|Warzensuppe||Wart Soup|mods|||A1
+betternether:stalagnate_bowl|die|Stalagnatschüssel||Stalagnate Bowl|mods|||A1
+betternether:stalagnate_button|der|Stalagnatknopf||Stalagnate Button|mods|||A1
+betternether:stalagnate_chair|der|Stalagnatstuhl||Stalagnate Chair|mods|||A1
+betternether:stalagnate_chest|die|Stalagnattruhe||Stalagnate Chest|mods|||A1
+betternether:stalagnate_crafting_table|die|Stalagnatwerkbank||Stalagnate Crafting Table|mods|||A1
+betternether:stalagnate_fence|der|Stalagnatzaun||Stalagnate Fence|mods|||A1
+betternether:stalagnate_ladder|der|Stalagnatleiter||Stalagnate Ladder|mods|||A1
+betternether:stalagnate_log|der|Stalagnatstamm||Stalagnate Log|mods|||A1
+betternether:stalagnate_planks|der|Stalagnatbretter||Stalagnate Planks|mods|||A1
+betternether:stalagnate_plate|die|Stalagnatdruckplatte||Stalagnate Pressure Plate|mods|||A1
+betternether:stalagnate_roof_slab|die|Stalagnatschindelstufe||Stalagnate Roof Tile Slab|mods|||A1
+betternether:stalagnate_roof_stairs|die|Stalagnatschindeltreppe||Stalagnate Roof Tile Stairs|mods|||A1
+betternether:stalagnate_roof|die|Stalagnatschindel||Stalagnate Roof Tile|mods|||A1
+betternether:stalagnate_seed|der|Stalagnatsamen||Stalagnate Seed|mods|||A1
+betternether:stalagnate_slab|die|Stalagnatstufe||Stalagnate Slab|mods|||A1
+betternether:stalagnate_stairs|die|Stalagnattreppe||Stalagnate Stairs|mods|||A1
+betternether:stalagnate_stem|der|Stalagnatstiel||Stalagnate Stem|mods|||A1
+betternether:stalagnate_taburet|der|Stalagnathocker||Stalagnate Stool|mods|||A1
+betternether:swamp_grass|das|Sumpfgras||Swamp Grass|mods|||A1
+betternether:swampland_grass|das|Sumpflandgras||Swampland Grass|mods|||A1
+betternether:taburet_cincinnasite|der|Cincinnasithocker||Cincinnasite Stool|mods|||A1
+betternether:wall_moss|das|Wandmoos||Wall Moss|mods|||A1
+betternether:warped_bar_stool|der|Wirrbarhocker||Warped Bar Stool|mods|||A1
+betternether:warped_barrel|das|Wirrfass||Warped Barrel|mods|||A1
+betternether:warped_chair|der|Wirrstuhl||Warped Chair|mods|||A1
+betternether:warped_chest|die|Wirrtruhe||Warped Chest|mods|||A1
+betternether:warped_crafting_table|die|Wirrwerkbank||Warped Crafting Table|mods|||A1
+betternether:warped_ladder|der|Wirrleiter||Warped Ladder|mods|||A1
+betternether:warped_taburet|der|Wirrhocker||Warped Stool|mods|||A1
+betternether:wart_bar_stool|der|Warzenbarhocker||Wart Bar Stool|mods|||A1
+betternether:wart_bark|das|Warzenholz||Wart Wood|mods|||A1
+betternether:wart_barrel|das|Warzenfass||Wart Barrel|mods|||A1
+betternether:wart_button|der|Warzenknopf||Wart Button|mods|||A1
+betternether:wart_chair|der|Warzenstuhl||Wart Chair|mods|||A1
+betternether:wart_chest|die|Warzentruhe||Wart Chest|mods|||A1
+betternether:wart_crafting_table|die|Warzenwerkbank||Wart Crafting Table|mods|||A1
+betternether:wart_fence|der|Warzenzaun||Wart Fence|mods|||A1
+betternether:wart_ladder|der|Warzenleiter||Wart Ladder|mods|||A1
+betternether:wart_log|der|Warzenstamm||Wart Log|mods|||A1
+betternether:wart_planks|der|Warzenbretter||Wart Planks|mods|||A1
+betternether:wart_plate|die|Warzendruckplatte||Wart Pressure Plate|mods|||A1
+betternether:wart_roof_slab|die|Warzenschindelstufe||Wart Roof Tile Slab|mods|||A1
+betternether:wart_roof_stairs|die|Warzenschindeltreppe||Wart Roof Tile Stairs|mods|||A1
+betternether:wart_roof|die|Warzenschindel||Wart Roof Tile|mods|||A1
+betternether:wart_roots|die|Warzenwurzel||Wart Roots|mods|||A1
+betternether:wart_seed|der|Warzensamen||Wart Seed|mods|||A1
+betternether:wart_slab|die|Warzenstufe||Wart Slab|mods|||A1
+betternether:wart_taburet|der|Warzenhocker||Wart Stool|mods|||A1
+betternether:wart_trapdoor|die|Warzenfalltür||Wart Trapdoor|mods|||A1
+betternether:willow_bar_stool|der|Weidenbarhocker||Willow Bar Stool|mods|||A1
+betternether:willow_bark|das|Weidenholz||Willow Wood|mods|||A1
+betternether:willow_barrel|das|Weidenfass||Willow Barrel|mods|||A1
+betternether:willow_button|der|Weidenknopf||Willow Button|mods|||A1
+betternether:willow_chair|der|Weidenstuhl||Willow Chair|mods|||A1
+betternether:willow_chest|die|Weidentruhe||Willow Chest|mods|||A1
+betternether:willow_crafting_table|die|Weidenwerkbank||Willow Crafting Table|mods|||A1
+betternether:willow_fence|der|Weidenzaun||Willow Fence|mods|||A1
+betternether:willow_ladder|der|Weidenleiter||Willow Ladder|mods|||A1
+betternether:willow_log|der|Weidenstamm||Willow Log|mods|||A1
+betternether:willow_planks|der|Widenbretter||Willow Planks|mods|||A1
+betternether:willow_plate|die|Weidendruckplatte||Willow Pressure Plate|mods|||A1
+betternether:willow_roof_slab|die|Weidenschindelstufe||Willow Roof Tile Slab|mods|||A1
+betternether:willow_roof_stairs|die|Weidenschindeltreppe||Willow Roof Tile Stairs|mods|||A1
+betternether:willow_roof|die|Weidenschindel||Willow Roof Tile|mods|||A1
+betternether:willow_sapling|der|Weidensetzling||Willow Sapling|mods|||A1
+betternether:willow_slab|die|Weidenstufe||Willow Slab|mods|||A1
+betternether:willow_stairs|die|Weidentreppe||Willow Stairs|mods|||A1
+betternether:willow_taburet|der|Weidenhocker||Willow Stool|mods|||A1
+betternether:willow_trunk|der|Weidenbaumstamm||Willow Trunk|mods|||A1

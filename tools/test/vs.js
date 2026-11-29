@@ -1,0 +1,25 @@
+const mineflayer = require('mineflayer')
+const bot = mineflayer.createBot({ host: 'localhost', port: 25570, username: 'Tester', version: '1.20.1', auth: 'offline' })
+const msgs=[]; bot.on('message', m=>msgs.push(m.toString()))
+bot.on('kicked', r => console.log('KICKED', r)); bot.on('error', e => console.log('ERROR', e.message))
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+async function cmd(c,w=400){const i=msgs.length;bot.chat(c);await sleep(w);return msgs.slice(i).join(' | ')}
+bot.once('spawn', async()=>{
+  await sleep(4000)
+  await cmd('/gamemode creative',800)
+  for (const t of ['chests/village/village_plains_house','chests/simple_dungeon','chests/abandoned_mineshaft','chests/stronghold_library','chests/desert_pyramid','chests/shipwreck_treasure','chests/ruined_portal','chests/igloo_chest','chests/bastion_treasure','chests/end_city_treasure','chests/underwater_ruin_big','chests/nether_bridge','chests/woodland_mansion','chests/pillager_outpost','chests/ancient_city','chests/jungle_temple','chests/buried_treasure']) {
+    await cmd('/clear @s',200)
+    for (let k=0;k<12;k++) await cmd(`/loot give @s loot minecraft:${t}`,100)
+    await sleep(400)
+    const names=new Set(bot.inventory.items().filter(i=>i.name==='written_book').map(i=>JSON.stringify(i.nbt).match(/Fundst[^"\\]*/)?.[0]))
+    console.log(t.padEnd(36), names.size? [...names].join(' ; ') : '-')
+  }
+  await cmd('/clear @s',200)
+  await cmd('/gamemode survival',500)
+  const p = bot.entity.position.floored()
+  console.log(await cmd(`/place structure minecraft:igloo ${p.x+30} ${p.y} ${p.z}`,2500))
+  console.log(await cmd(`/tp @s ${p.x+31} ${p.y+1} ${p.z+1}`,3500))
+  await sleep(4000)
+  console.log('LORE?', msgs.slice(-8).join(' | ').replace(/\n/g,' ').slice(0,900))
+  process.exit(0)
+})

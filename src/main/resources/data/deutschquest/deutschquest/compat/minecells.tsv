@@ -1,0 +1,9 @@
+# German names for minecells (single-word names translated with the Ding dictionary, label only). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+minecells:cage|der|Käfig||Cage|mods|||A1
+minecells:concierge|der|Portier||Concierge|mods|||A1
+minecells:cudgel|der|Knüppel||Cudgel|mods|||A1
+minecells:nutcracker|der|Nussknacker||Nutcracker|mods|||A1
+minecells:rift|der|Riss||Rift|mods|||A1
+minecells:scorpion|der|Skorpion||Scorpion|mods|||A1
+minecells:sewage|das|Abwasser||Sewage|mods|||A1

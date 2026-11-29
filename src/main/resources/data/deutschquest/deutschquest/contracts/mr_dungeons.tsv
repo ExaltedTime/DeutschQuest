@@ -1,0 +1,9 @@
+# DeCubed Dungeons: work orders (German, B2/C1). Structure ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Kerkermeister Grau|minecraft:armorer
+kalt|B2|Der Kaltkerker|Der Kaltkerker liegt tief im Eis. Bergretter betonen, dass Kälte schleichend wirkt. Wir bitten Sie, den Kerker zu besuchen und zu beurteilen, ob er für Rettungsübungen taugt. Nehmen Sie warme Kleidung mit.|visit:structure:dungeons_plus:cold_dungeon|item:minecraft:emerald:4,xp:40
+tiefwasser|B2|Der Tiefwasserkerker|Im Tiefwasserkerker steht alles unter Wasser, und die Luft ist knapp. Wir planen eine Taucherübung. Bitte besuchen Sie den Kerker und prüfen Sie, ob die Zugänge sicher sind.|visit:structure:dungeons_plus:deepwater_dungeon|item:minecraft:emerald:4,xp:40
+grab|B2|Das staubige Grab|Das staubige Grab wurde seit Jahrhunderten nicht betreten. Archäologen betreten solche Orte mit Masken und Handschuhen. Bitte besuchen Sie das Grab und dokumentieren Sie, bevor Sie etwas bewegen.|visit:structure:dungeons_plus:dusty_tomb|item:minecraft:emerald:4,xp:40
+gefroren|B2|Der gefrorene Kerker|Im gefrorenen Kerker sind Gegenstände zu Eis erstarrt. Gefrorenes konserviert, was sonst verrotten würde. Wir bitten Sie, den Kerker aufzusuchen und zu beschreiben, was Sie dort vorfinden.|visit:structure:dungeons_plus:frozen_dungeon|item:minecraft:emerald:4,xp:40
+hexe|B2|Die Hexenhütte|Die Hexenhütte steht auf Pfählen im Sumpf. Auf dem Tisch liegen Kräuter und Flaschen. Besuchen Sie die Hütte, ohne etwas zu zerstören, und berichten Sie uns von Ihrem Eindruck.|visit:structure:dungeons_plus:witch_shack|item:minecraft:emerald:4,xp:40
+netz|B2|Der verwobene Kerker|Im verwobenen Kerker spannen sich Netze von Wand zu Wand. Wir möchten wissen, ob dort Spinnen leben. Bitte erkunden Sie den Ort und seien Sie vorsichtig; die Fäden sind zäher, als sie aussehen.|visit:structure:dungeons_plus:webbed_dungeon|item:minecraft:emerald:4,xp:40

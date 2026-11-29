@@ -1,0 +1,212 @@
+# German names for create-fabric (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+create:acacia_window_pane|die|Akazienholzfensterscheibe||Acacia Window Pane|mods|||A1
+create:acacia_window|das|Akazienholzfenster||Acacia Window|mods|||A1
+create:andesite_alloy_block|der|Andesitlegierungsblock||Block of Andesite Alloy|mods|||A1
+create:andesite_alloy|die|Andesitlegierung||Andesite Alloy|mods|||A1
+create:andesite_bars|das|Andesitgitter||Andesite Bars|mods|||A1
+create:andesite_casing|das|Andesitgehäuse||Andesite Casing|mods|||A1
+create:andesite_funnel|die|Andesitschleuse||Andesite Funnel|mods|||A1
+create:andesite_ladder|der|Andesitleiter||Andesite Ladder|mods|||A1
+create:andesite_pillar|die|Andesitsäule||Andesite Pillar|mods|||A1
+create:andesite_scaffolding|das|Andesitgerüst||Andesite Scaffolding|mods|||A1
+create:andesite_table_cloth|die|Andesit-Tischdecke||Andesite Table Cover|mods|||A1
+create:andesite_tunnel|der|Andesittunnel||Andesite Tunnel|mods|||A1
+create:asurine_pillar|die|Asurinsäule||Asurine Pillar|mods|||A1
+create:asurine|der|Asurin||Asurine|mods|||A1
+create:bamboo_window_pane|die|Bambusholzfensterscheibe||Bamboo Window Pane|mods|||A1
+create:bamboo_window|das|Bambusholzfenster||Bamboo Window|mods|||A1
+create:bar_of_chocolate|die|Schokoladentafel||Bar of Chocolate|mods|||A1
+create:basin|das|Becken||Basin|mods|||C1
+create:belt_connector|das|Förderband||Mechanical Belt|mods|||A1
+create:belt|das|Förderband||Belt|mods|||A1
+create:birch_window_pane|die|Birkenholzfensterscheibe||Birch Window Pane|mods|||A1
+create:birch_window|das|Birkenholzfenster||Birch Window|mods|||A1
+create:blaze_burner|der|Lohenbrenner||Blaze Burner|mods|||A1
+create:blaze_cake_base|die|Lohenkuchenbasis||Blaze Cake Base|mods|||A1
+create:blaze_cake|der|Lohenkuchen||Blaze Cake|mods|||A1
+create:brass_bars|das|Messinggitter||Brass Bars|mods|||A1
+create:brass_belt_funnel|die|Messingschleuse||Brass Belt Funnel|mods|||A1
+create:brass_casing|der|Messingrahmen||Brass Casing|mods|||A1
+create:brass_funnel|die|Messingschleuse||Brass Funnel|mods|||A1
+create:brass_ingot|der|Messingbarren||Brass Ingot|mods|||A1
+create:brass_ladder|der|Messingleiter||Brass Ladder|mods|||A1
+create:brass_nugget|der|Messingklumpen||Brass Nugget|mods|||A1
+create:brass_scaffolding|das|Messinggerüst||Brass Scaffolding|mods|||A1
+create:brass_sheet|das|Messingblech||Brass Sheet|mods|||A1
+create:brass_table_cloth|die|Messing-Tischdecke||Brass Table Cover|mods|||A1
+create:brass_tunnel|der|Messingtunnel||Brass Tunnel|mods|||A1
+create:calcite_pillar|die|Kalzitsäule||Calcite Pillar|mods|||A1
+create:cardboard_block|der|Kartonblock||Block of Cardboard|mods|||A1
+create:cardboard_boots|der|Kartonstiefel||Cardboard Boots|mods|||A1
+create:cardboard_chestplate|die|Kartonbrustplatte||Cardboard Chestplate|mods|||A1
+create:cardboard_helmet|der|Kartonhelm||Cardboard Helmet|mods|||A1
+create:cardboard_leggings|der|Kartonbeinschutz||Cardboard Leggings|mods|||A1
+create:cardboard_sword|das|Kartonschwert||Cardboard Sword|mods|||A1
+create:cardboard|der|Karton||Cardboard|mods|||A1
+create:cart_assembler|der|Lorenmonteur||Cart Assembler|mods|||A1
+create:chain_conveyor|der|Kettenförderer||Chain Conveyor|mods|||A1
+create:cherry_window_pane|die|Kirschholzfensterscheibe||Cherry Window Pane|mods|||A1
+create:cherry_window|das|Kirschholzfenster||Cherry Window|mods|||A1
+create:chocolate|die|Schokolade||Chocolate|mods|||A1
+create:chute|der|Schacht||Chute|mods|||C1
+create:cinder_flour|das|Aschenmehl||Cinder Flour|mods|||A1
+create:clipboard|das|Klemmbrett||Clipboard|mods|||A1
+create:clockwork_bearing|das|Uhrwerk-Lager||Clockwork Bearing|mods|||A1
+create:clutch|die|Kupplung||Clutch|mods|||C1
+create:cogwheel|das|Zahnrad||Cogwheel|mods|||A1
+create:contraption_controls|die|Vorrichtungs-Steuerung||Contraption Controls|mods|||A1
+create:controller_rail|die|Steuerungsschiene||Controller Rail|mods|||A1
+create:controls|die|Zugsteuerung||Train Controls|mods|||A1
+create:copper_backtank|der|Kupfer-Rückentank||Copper Backtank|mods|||A1
+create:copper_bars|das|Kupfergitter||Copper Bars|mods|||A1
+create:copper_casing|der|Kupferrahmen||Copper Casing|mods|||A1
+create:copper_diving_boots|der|Kupfer-Tauchstiefel||Copper Diving Boots|mods|||A1
+create:copper_diving_helmet|der|Kupfer-Tauchhelm||Copper Diving Helmet|mods|||A1
+create:copper_ladder|der|Kupferleiter||Copper Ladder|mods|||A1
+create:copper_nugget|der|Kupferklumpen||Copper Nugget|mods|||A1
+create:copper_scaffolding|das|Kupfergerüst||Copper Scaffolding|mods|||A1
+create:copper_sheet|das|Kupferblech||Copper Sheet|mods|||A1
+create:copper_shingle_slab|die|Kupferschindelstufe||Copper Shingle Slab|mods|||A1
+create:copper_shingle_stairs|die|Kupferschindeltreppe||Copper Shingle Stairs|mods|||A1
+create:copper_table_cloth|die|Kupfer-Tischdecke||Copper Table Cover|mods|||A1
+create:copper_tile_slab|die|Kupferfliesenstufe||Copper Tile Slab|mods|||A1
+create:copper_tile_stairs|die|Kupferfliesentreppe||Copper Tile Stairs|mods|||A1
+create:copycat_bars|das|Copycat-Gitter||Copycat Bars|mods|||A1
+create:copycat_base|die|Copycat-Basis||Copycat Base|mods|||A1
+create:copycat_step|die|Copycat-Stufe||Copycat Step|mods|||A1
+create:crafting_blueprint|die|Herstellungsblaupause||Crafting Blueprint|mods|||A1
+create:crimsite_pillar|die|Karmesitsäule||Crimsite Pillar|mods|||A1
+create:crimson_window_pane|die|Karmesinfensterscheibe||Crimson Window Pane|mods|||A1
+create:crimson_window|das|Karmesinfenster||Crimson Window|mods|||A1
+create:cuckoo_clock|die|Kuckucksuhr||Cuckoo Clock|mods|||A1
+create:dark_oak_window_pane|die|Schwarzeichenholzfensterscheibe||Dark Oak Window Pane|mods|||A1
+create:dark_oak_window|das|Schwarzeichenholzfenster||Dark Oak Window|mods|||A1
+create:deepslate_pillar|die|Tiefenschiefer-Säule||Deepslate Pillar|mods|||A1
+create:deepslate_zinc_ore|das|Tiefenschiefer-Zinkerz||Deepslate Zinc Ore|mods|||A1
+create:deployer|das|Einsatzgerät||Deployer|mods|||A1
+create:depot|das|Depot||Depot|mods|||C1
+create:desk_bell|die|Tischglocke||Desk Bell|mods|||A1
+create:diorite_pillar|die|Dioritsäule||Diorite Pillar|mods|||A1
+create:display_board|die|Anzeigetafel||Display Board|mods|||A1
+create:display_link|der|Anzeige-Link||Display Link|mods|||A1
+create:dough|der|Teig||Dough|mods|||C1
+create:dripstone_pillar|die|Tropfsteinsäule||Dripstone Pillar|mods|||A1
+create:electron_tube|die|Elektronenröhre||Electron Tube|mods|||A1
+create:elevator_contact|der|Aufzugskontakt||Elevator Contact|mods|||A1
+create:experience_nugget|der|Erfahrungsklumpen||Nugget of Experience|mods|||A1
+create:factory_gauge|die|Fabrikanzeige||Factory Gauge|mods|||A1
+create:fluid_tank|der|Flüssigkeitstank||Fluid Tank|mods|||A1
+create:fluid_valve|das|Flüssigkeitsventil||Fluid Valve|mods|||A1
+create:gantry_shaft|die|Portalkranachse||Gantry Shaft|mods|||A1
+create:gearbox|das|Getriebe||Gearbox|mods|||A1
+create:gearshift|die|Gangschaltung||Gearshift|mods|||A1
+create:glass_fluid_pipe|das|Glasrohr||Glass Fluid Pipe|mods|||A1
+create:goggles|die|Ingenieursbrille||Engineer's Goggles|mods|||A1
+create:golden_sheet|das|Goldblech||Golden Sheet|mods|||A1
+create:granite_pillar|die|Granitsäule||Granite Pillar|mods|||A1
+create:hand_crank|die|Handkurbel||Hand Crank|mods|||A1
+create:haunted_bell|die|Spukglocke||Haunted Bell|mods|||A1
+create:honeyed_apple|der|Honigapfel||Honeyed Apple|mods|||A1
+create:honey|der|Honig||Honey|mods|||C1
+create:industrial_iron_block|der|Industrieeisenblock||Block of Industrial Iron|mods|||A1
+create:industrial_iron_window_pane|die|Industrieeisenfensterscheibe||Industrial Iron Window Pane|mods|||A1
+create:industrial_iron_window|das|Industrieeisenfenster||Industrial Iron Window|mods|||A1
+create:iron_sheet|das|Eisenblech||Iron Sheet|mods|||A1
+create:item_drain|der|Abfluss||Item Drain|mods|||C1
+create:item_hatch|die|Gegenstandsluke||Item Hatch|mods|||A1
+create:item_vault|der|Gegenstandstresor||Item Vault|mods|||A1
+create:jungle_window_pane|die|Tropenholzfensterscheibe||Jungle Window Pane|mods|||A1
+create:jungle_window|das|Tropenholzfenster||Jungle Window|mods|||A1
+create:lectern_controller|das|Fernsteuerungspult||Lectern Controller|mods|||A1
+create:limestone_pillar|die|Kalksteinsäule||Limestone Pillar|mods|||A1
+create:limestone|der|Kalkstein||Limestone|mods|||A1
+create:linear_chassis|das|Schubgerüst||Linear Chassis|mods|||A1
+create:linked_controller|die|Fernsteuerung||Linked Controller|mods|||C1
+create:mangrove_window_pane|die|Mangrovenfensterscheibe||Mangrove Window Pane|mods|||A1
+create:mangrove_window|das|Mangrovenfenster||Mangrove Window|mods|||A1
+create:metal_bracket|die|Metallhalterung||Metal Bracket|mods|||A1
+create:metal_girder|der|Metallträger||Metal Girder|mods|||A1
+create:millstone|der|Mahlstein||Millstone|mods|||A1
+create:minecart_anchor|der|Lorenanker||Minecart Anchor|mods|||A1
+create:minecart_coupling|die|Lorenkupplung||Minecart Coupling|mods|||A1
+create:netherite_backtank|der|Netherit-Rückentank||Netherite Backtank|mods|||A1
+create:netherite_diving_helmet|der|Netherit-Tauchhelm||Netherite Diving Helmet|mods|||A1
+create:nixie_tube|die|Nixie-Röhre||Nixie Tube|mods|||A1
+create:nozzle|die|Düse||Nozzle|mods|||A1
+create:oak_window_pane|die|Eichenfensterscheibe||Oak Window Pane|mods|||A1
+create:oak_window|das|Eichenfenster||Oak Window|mods|||A1
+create:ochrum_pillar|die|Ockrum-Säule||Ochrum Pillar|mods|||A1
+create:packager|der|Verpacker||Packager|mods|||A1
+create:piston_extension_pole|die|Kolbenverlängerungsstange||Piston Extension Pole|mods|||A1
+create:placard|der|Aushang||Placard|mods|||A1
+create:potato_cannon|die|Kartoffelkanone||Potato Cannon|mods|||A1
+create:precision_mechanism|das|Präzisionsgetriebe||Precision Mechanism|mods|||A1
+create:propeller|der|Propeller||Propeller|mods|||C1
+create:pulley_magnet|der|Rollenmagnet||Pulley Magnet|mods|||A1
+create:pulp|der|Zellstoff||Pulp|mods|||A1
+create:radial_chassis|das|Drehgerüst||Radial Chassis|mods|||A1
+create:railway_casing|der|Zugrahmen||Train Casing|mods|||A1
+create:raw_zinc_block|der|Rohzinkblock||Block of Raw Zinc|mods|||A1
+create:redstone_contact|der|Redstone-Kontakt||Redstone Contact|mods|||A1
+create:redstone_link|die|Redstone-Verbindung||Redstone Link|mods|||A1
+create:redstone_requester|der|Redstone-Anfrager||Redstone Requester|mods|||A1
+create:refined_radiance_casing|das|Glanzgehäuse||Radiant Casing|mods|||A1
+create:repackager|der|Umpacker||Re-Packager|mods|||A1
+create:rope_pulley|der|Flaschenzug||Rope Pulley|mods|||A1
+create:rope|das|Seil||Rope|mods|||B2
+create:rose_quartz_block|der|Rosenquarzblock||Block of Rose Quartz|mods|||A1
+create:rose_quartz_lamp|die|Rosenquarzlampe||Rose Quartz Lamp|mods|||A1
+create:rose_quartz|der|Rosenquarz||Rose Quartz|mods|||A1
+create:rotation_speed_controller|der|Rotationsgeschwindigkeitsregler||Rotation Speed Controller|mods|||A1
+create:sail_frame|der|Windmühlen-Segelrahmen||Windmill Sail Frame|mods|||A1
+create:sand_paper|das|Schmirgelpapier||Sand Paper|mods|||A1
+create:schedule|der|Zugfahrplan||Train Schedule|mods|||A1
+create:schematic_table|der|Bauplantisch||Schematic Table|mods|||A1
+create:schematicannon|die|Bauplankanone||Schematicannon|mods|||A1
+create:schematic|der|Bauplan||Schematic|mods|||A1
+create:scorchia_pillar|die|Scorchia-Säule||Scorchia Pillar|mods|||A1
+create:scoria_pillar|die|Schlackensäule||Scoria Pillar|mods|||A1
+create:scoria|die|Schlacke||Scoria|mods|||A1
+create:shadow_steel_casing|das|Schattengehäuse||Shadow Casing|mods|||A1
+create:shadow_steel|der|Schattenstahl||Shadow Steel|mods|||A1
+create:shaft|die|Welle||Shaft|mods|||C1
+create:shopping_list|die|Einkaufsliste||Shopping List|mods|||A1
+create:spout|der|Ausguss||Spout|mods|||A1
+create:spruce_window_pane|die|Fichtenfensterscheibe||Spruce Window Pane|mods|||A1
+create:spruce_window|das|Fichtenfenster||Spruce Window|mods|||A1
+create:steam_engine|die|Dampfmaschine||Steam Engine|mods|||A1
+create:steam_whistle_extension|die|Dampfpfeifenerweiterung||Steam Whistle Extension|mods|||A1
+create:steam_whistle|die|Dampfpfeife||Steam Whistle|mods|||A1
+create:sticker|der|Ankleber||Sticker|mods|||A1
+create:stock_link|die|Lagerverbindung||Stock Link|mods|||A1
+create:stock_ticker|der|Lagerticker||Stock Ticker|mods|||A1
+create:stockpile_switch|der|Schwellwert-Schalter||Threshold Switch|mods|||A1
+create:super_glue|der|Sekundenkleber||Super Glue|mods|||A1
+create:sweet_roll|die|Rosinenschnecke||Sweet Roll|mods|||A1
+create:tiled_glass_pane|die|Glasfliesenscheibe||Tiled Glass Pane|mods|||A1
+create:track_observer|der|Zugbeobachter||Train Observer|mods|||A1
+create:track_signal|das|Zugsignal||Train Signal|mods|||A1
+create:track_station|der|Bahnhof||Train Station|mods|||B2
+create:track|das|Gleis||Train Track|mods|||C1
+create:train_door|die|Zugtür||Train Door|mods|||A1
+create:train_trapdoor|die|Zugfalltür||Train Trapdoor|mods|||A1
+create:transmitter|der|Sender||Transmitter|mods|||B2
+create:tree_fertilizer|der|Baumdünger||Tree Fertilizer|mods|||A1
+create:tuff_pillar|die|Tuffstein-Säule||Tuff Pillar|mods|||A1
+create:turntable|der|Drehtisch||Turntable|mods|||A1
+create:veridium_pillar|die|Veridium-Säule||Veridium Pillar|mods|||A1
+create:wand_of_symmetry|der|Symmetriestab||Wand Of Symmetry|mods|||A1
+create:warped_window_pane|die|Wirrfensterscheibe||Warped Window Pane|mods|||A1
+create:warped_window|das|Wirrfenster||Warped Window|mods|||A1
+create:water_wheel|das|Wasserrad||Water Wheel|mods|||A1
+create:wheat_flour|das|Weizenmehl||Wheat Flour|mods|||A1
+create:whisk|der|Rührstab||Whisk|mods|||A1
+create:white_sail|das|Windmühlen-Segel||Windmill Sail|mods|||A1
+create:windmill_bearing|das|Windmühlenlager||Windmill Bearing|mods|||A1
+create:wooden_bracket|die|Holzhalterung||Wooden Bracket|mods|||A1
+create:wrench|der|Schraubenschlüssel||Wrench|mods|||A1
+create:zinc_block|der|Zinkblock||Block of Zinc|mods|||A1
+create:zinc_ingot|der|Zinkbarren||Zinc Ingot|mods|||A1
+create:zinc_nugget|der|Zinkklumpen||Zinc Nugget|mods|||A1
+create:zinc_ore|das|Zinkerz||Zinc Ore|mods|||A1

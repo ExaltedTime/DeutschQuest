@@ -1,0 +1,34 @@
+# Changelog
+
+## 2.5.0
+* Crosshair label is off by default when Jade is installed (Jade shows the German name); `G` still toggles it.
+* The near-death emergency question has a configurable cooldown, default 15 minutes (`emergencyCooldownSeconds`).
+* Structure story entries fire only inside or within four blocks of the structure's pieces (not in the padded bounding box).
+* Tutoring monsters: no cap on the number at once; a wider spawn-spot search; Waystones and haggling questions now punish wrong answers too.
+* The built-in plugin is registered through `ServiceLoader` (it was not loaded on Forge before).
+* Repository documentation, `NOTICE.md`, generators and test scripts added; the build downloads the compile-only integration jars by itself.
+
+## 2.4.0
+* Hard questions (default): the passage disappears before the question, five options with matched distractors, vocabulary distractors of the same word class and article, typed answers sooner, no three-way article question.
+  Per-player switch in the menu.
+
+## 2.3.0
+* Story entries for 24 vanilla structures and a global loot modifier that adds a "Fundstück" book to their chests (`structureBooks`, `structureBookChance`).
+
+## 2.2.0
+* 99 vanilla quests in seven chapters; quests for other mods are written only for installed mods; every quest has an icon.
+* The in-game menu (key **K** or the stamp: tasks, focus, progress, settings) replaces chat buttons; chat commands became operator tools.
+
+## 2.1.0
+* Waystones integration (a right answer or no trip) and Jade integration (German name in the tooltip).
+
+## 2.0.0 – Forge port
+* Rebuilt for Forge 1.20.1 (47.4): events, networking (`SimpleChannel`), commands, client screen.
+* FTB Quests replaces JustQuests; `QuestInstaller` writes the chapters into `config/ftbquests/quests`.
+* Three custom ruins (Lesehalle, Wortturm, Sprachbrunnen) with books and loot.
+
+## 1.x – Fabric (not in this repository)
+* 1.0–1.6: vocabulary and grammar with spaced repetition, minigames, gates, task tracker and focus timer, loot-chest / trade / fishing questions, boss, portal and near-death moments, the pausing screen,
+  tutoring monsters, real-life practice (situations, texts, law), 3,000+ dictionary-checked words, German names for about 18 mods.
+* Later 1.x: story entries for 35 mods, villager "work orders".
+* 1.8: JustQuests quests, the Aufgabenstempel, three custom ruins.

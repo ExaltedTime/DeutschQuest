@@ -1,0 +1,6 @@
+# Ecologics: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Küstenwächter Meer|minecraft:fisherman
+pinguin|B2|Beobachtung: Der Pinguin|Für die Brutkontrolle brauchen wir eine Sichtung eines Pinguins. Bitte halten Sie Abstand und stören Sie die Kolonie nicht. Beobachten Sie, wie sich Paare beim Brüten abwechseln.|near:ecologics:penguin|item:minecraft:cod:8,xp:35
+kamel|B2|Beobachtung: Das Kamel|Die Zoologin wünscht eine Sichtung eines Kamels in der Wüste. Bitte nehmen Sie ausreichend Wasser mit und folgen Sie den Tieren nicht zu dicht. Notieren Sie, ob sie in einer Gruppe unterwegs sind.|near:ecologics:camel|item:minecraft:emerald:4,xp:35
+eichhoernchen|B2|Beobachtung: Das Eichhörnchen|Die Försterei interessiert sich für die Verbreitung von Eichhörnchen. Bitte beobachten Sie eines von ihnen im Wald und achten Sie darauf, wohin es seine Nüsse vergräbt. Stören Sie das Tier nicht.|near:ecologics:squirrel|item:minecraft:emerald:3,xp:30

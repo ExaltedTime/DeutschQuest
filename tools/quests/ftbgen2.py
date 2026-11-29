@@ -1,0 +1,80 @@
+import os, sys, json, hashlib, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import quest_common as genq, vanilla
+OUT=os.path.join(genq.ROOT,'src/main/resources/ftbquests/parts.json')
+def hid(*a): return hashlib.sha1('|'.join(a).encode()).hexdigest()[:16].upper()
+def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')+'"'
+ANCHOR={'alltag':'weizen','natur':'wald','abenteuer':'dorf','tiefe':'tiefe_kohle','himmel':'portal','werkstatt':'schreibtisch'}
+CHICON={k:i for k,_,i in vanilla.CH}
+def task(t, tid):
+    k=t[0]
+    if k=='item': return f'{{ id: "{tid}", type: "item", item: "{t[1]}", count: {t[2]}L'+(', consume_items: true' if t[3] else '')+' }'
+    if k=='kill': return f'{{ id: "{tid}", type: "kill", entity: "{t[1]}", value: {t[2]}L }}'
+    if k=='biome': return f'{{ id: "{tid}", type: "biome", biome: "{t[1]}" }}'
+    if k=='struct': return f'{{ id: "{tid}", type: "structure", structure: "{t[1]}" }}'
+    if k=='dim': return f'{{ id: "{tid}", type: "dimension", dimension: "{t[1]}" }}'
+    if k=='adv': return f'{{ id: "{tid}", type: "advancement", advancement: "{t[1]}" }}'
+    if k=='check': return f'{{ id: "{tid}", type: "checkmark", title: {q("Erledigt")} }}'
+def reward(r, rid):
+    if r[0]=='xp': return f'{{ id: "{rid}", type: "xp", xp: {r[1]} }}'
+    return f'{{ id: "{rid}", type: "item", item: {{ id: "{r[1]}", Count: 1b }}, count: {r[2]} }}'
+def icon_for(tasks, chap):
+    for t in tasks:
+        if t[0]=='item': return t[1]
+    return CHICON[chap]
+def quest(qid, title, text, tasks, rewards, deps, chap, mod, key):
+    icon=icon_for(tasks, chap)
+    ts=', '.join(task(t, hid(mod,key,'t',str(i))) for i,t in enumerate(tasks))
+    rs=', '.join(reward(r, hid(mod,key,'r',str(i))) for i,r in enumerate(rewards))
+    desc=', '.join(q(x) for x in text.split('\n'))
+    d=(f'dependencies: [{", ".join(q(x) for x in deps)}], ' if deps else '')
+    return (f'{{ id: "{qid}", title: {q(title)}, icon: "{icon}", x: @X@d, y: @Y@d, description: [{desc}], {d}tasks: [{ts}], rewards: [{rs}] }}')
+def conv_obj(o):
+    p=o.split(':'); k=p[0]
+    if k in('deliver','have'): return ('item',f'{p[1]}:{p[2]}',int(p[3]),k=='deliver')
+    if k=='build': return ('item',f'{p[1]}:{p[2]}',int(p[3]),False)
+    if k=='kill': return ('kill',f'{p[1]}:{p[2]}',int(p[3]))
+    if k=='visit': return {'biome':'biome','structure':'struct','dimension':'dim','advancement':'adv'}[p[1]],f'{p[2]}:{p[3]}'
+    return ('check',)
+def conv_rew(r):
+    k=r.split(':')
+    if k[0]=='xp': return ('xp',int(k[1]))
+    if k[0]=='item': return ('item',f'{k[1]}:{k[2]}',int(k[3]) if len(k)>3 else 1)
+    return None
+def main():
+    groups=[]; total=0
+    for chap,title,icon in vanilla.CH:
+        qs=[]
+        for (qid,t,text,tasks,rews,needs) in vanilla.V[chap]:
+            # a needs entry is a quest id in any chapter
+            deps=[hid('minecraft',n) for n in needs]
+            full=text+'\n\n— '+vanilla.SIGN[chap]
+            qs.append(quest(hid('minecraft',qid),t,full,tasks,rews,deps,chap,'minecraft',qid))
+        groups.append({'chapter':chap,'mod':'minecraft','quests':qs}); total+=len(qs)
+    for mod in genq.MODORDER:
+        if mod=='minecraft': continue
+        fn=f'{genq.SRC}/{mod}.tsv'
+        if not os.path.exists(fn): continue
+        chap=genq.CAT[mod][0]
+        qs=[]; last=hid('minecraft',ANCHOR[chap])
+        for line in open(fn,encoding='utf-8'):
+            if line.startswith('#') or line.startswith('@') or not line.strip(): continue
+            f=line.rstrip('\n').split('|')
+            qid=hid(mod,f[0])
+            tasks=[conv_obj(o) for o in f[4].split(';')]
+            rews=[x for x in (conv_rew(r) for r in f[5].split(',')) if x]
+            qs.append(quest(qid,f[2],genq.clean(f[3],chap),tasks,rews,[last],chap,mod,f[0]))
+            last=qid
+        groups.append({'chapter':chap,'mod':mod,'quests':qs}); total+=len(qs)
+    # Akademie structures: always present
+    ex=[]
+    for sid,t,d,xp in [('lesehalle','Die verlassene Lesehalle','Irgendwo in der Welt steht noch die alte Lesehalle der Akademie. Finden Sie sie und lesen Sie das Buch auf dem Lesepult.',40),
+                       ('brunnen','Der Sprachbrunnen','Ein Brunnen mit einem Lesepult wartet draußen in der Welt. Suchen Sie ihn auf und prägen Sie sich die Regel zum Passiv ein.',40),
+                       ('wortturm','Der Wortturm','Ein schmaler Turm birgt ein Buch über den Nominalstil. Der Aufstieg lohnt sich; oben liegt eine Belohnung.',70)]:
+        ex.append(quest(hid('akademie',sid),t,d+'\n\n— '+vanilla.SIGN['ankommen'],[('struct','deutschquest:'+sid)],[('xp',xp),('item','minecraft:emerald',3)],[hid('minecraft','werkbank')],'ankommen','akademie',sid))
+    groups.append({'chapter':'ankommen','mod':'deutschquest','quests':ex}); total+=3
+    data={'chapters':[{'key':k,'title':t,'icon':i} for k,t,i in vanilla.CH],'groups':groups}
+    os.makedirs(os.path.dirname(OUT),exist_ok=True)
+    json.dump(data,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
+    print('quests',total,'groups',len(groups))
+main()

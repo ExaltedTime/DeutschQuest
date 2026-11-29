@@ -1,0 +1,153 @@
+# Features
+
+This document describes what DeutschQuest does in game. For the numbers behind each knob see [CONFIGURATION.md](CONFIGURATION.md); for how it is built see
+[ARCHITECTURE.md](ARCHITECTURE.md).
+
+Contents: [Question screen](#the-question-screen) · [Questions inside normal play](#questions-inside-normal-play) · [Moments](#moments-of-a-playthrough) ·
+[Minigames and bonus questions](#minigames-and-bonus-questions) · [Consequences](#consequences) · [Real work and the death lock](#real-work-and-the-death-lock) ·
+[Learning system](#the-learning-system) · [Question types and difficulty](#question-types-and-difficulty) · [Story entries](#story-entries-fundstücke) ·
+[Structures](#structures-and-books) · [Quests](#quests) · [Client extras](#client-extras) · [Progress gates](#progress-gates)
+
+## The question screen
+
+Every graded question and every menu is shown in one client screen (`QuestionScreen`):
+
+* Answer buttons (1 to 5, also keys **1**–**9**) or a text box with *Antworten*; *Hinweis* (hint) for typed questions; *Überspringen* (skip).
+* The game is **paused** while it is open (single-player: the integrated server stops ticking, exactly like the Esc menu). **Esc does not close it.**
+* Real-time minigames keep their own timers (see below).
+* Without the mod on the client, or on a dedicated server whose players do not have it, the same question appears in chat with clickable numbered buttons
+  (`/deutsch wahl N`, `/deutsch pick N`) and typed answers go into chat (start a message with `!` for normal chat while a question is open).
+
+## Questions inside normal play
+
+| Where | Trigger | Right | Almost | Wrong |
+|---|---|---|---|---|
+| **Loot chests** (dungeons, strongholds, bastions, shipwrecks, …) | Opening a chest that has a loot table. Chests you placed have none and stay normal. Sneak-open skips the question. | Full loot and a bonus | – | About half the loot and a tutoring monster |
+| **Villagers and wandering traders** | Opening the trade window (once per merchant per ten minutes) | Ten minutes of Hero of the Village | Five minutes of a small one | Normal prices and a tutoring monster |
+| **Fishing** | A fish bites | Reel it in, 40 % chance of an extra treasure roll | Reel it in normally | The fish escapes (sometimes junk instead) |
+| **Waystones** (needs Waystones + Balm) | Choosing a waystone or using a warp item; discovering a new waystone | The trip is free (no XP, no cooldown); new waystone: 15 XP | No trip | No trip and a tutoring monster |
+| **Village lecterns** | Right-clicking a lectern with an empty hand | 20 XP and 4–8 lapis | 8 XP | – |
+| **Crops and ores** | A bonus question after harvesting or mining (chance and cooldown are configurable) | The drop is doubled | – | – |
+| **Bed** | Going to sleep at night | You may sleep | – | You cannot sleep until you answer the riddle |
+
+Notes:
+
+* Questions that come from a world event (chest, trade, …) are *callback questions*: they cannot be hinted, and skipping them counts as wrong.
+* Creative and spectator players, ghosts, and players in a hard focus session are never asked.
+
+## Moments of a playthrough
+
+| Moment | What happens |
+|---|---|
+| **Boss fights** | Any hostile mob with at least `bossHealth` max health (default 100; vanilla or modded): a question at two thirds and again at one third of its health. Right = you recover and the boss is dazed; wrong = reinforcements (a tutoring monster). |
+| **Near death** (two hearts or less) | An *emergency call* scenario question. Right = regeneration and absorption. Cooldown `emergencyCooldownSeconds` (default 15 minutes). |
+| **Dimension change** | A border-control question on arrival. Right = a minute of head start (fire resistance in the Nether, slow falling in the End, speed and night vision elsewhere, also in modded dimensions). Wrong = a tutoring monster. |
+| **Waking up** | A weather report that matches the real weather (clear / rain / thunder / snow), then a comprehension question. Right = 12 XP and three minutes of speed. |
+
+## Minigames and bonus questions
+
+Minigames pop up by themselves every 7 to 14 minutes (`minigameMinMinutes`, `minigameMaxMinutes`):
+
+* **Artikel-Tore:** coloured gates (der = blue, die = red, das = green) appear; run through the one with the right article.
+* **Wortjagd:** chickens carry words as name tags; kill the one that matches the English meaning.
+* **Satzbau:** put the pieces of a real sentence into order.
+* **Siegesrede:** killing a boss starts a victory-speech minigame.
+* Finding a new modded item can ask about the German name of that item (*discovery question*).
+
+Minigames are real-time and keep running while their screen is open. They are started by operators with `/deutsch minispiel`.
+
+## Consequences
+
+**Tutoring monsters (Nachhilfe-Monster).** A wrong answer to a normal quiz question, a chest, a Waystones or haggling question, a boss riddle, a
+portal question or a story entry summons a hostile mob 2 to 10 blocks from you. It wears the word you missed as a glowing name tag. Killing it
+shows the word again and gives 8 XP; otherwise it despawns after `punishSeconds` (default 90). There is **no cap** on how many can be waiting.
+
+* The pool is discovered at server start: every hostile ground mob of every installed mod, sorted into mild / medium / strong tiers by max health
+  (`punishMaxHealth` caps it; creepers, bosses, flyers, water mobs, explosive or very strong mobs and the `punishBlocklist` are excluded).
+  Consecutive wrong answers escalate the tier (1st: mild, 2nd: medium, 3rd and later: strong on level *hart*).
+* On Peaceful, or if no standing spot is found, you get a short Slowness + Weakness instead.
+* Per player (`/deutsch strafe`, or menu > Einstellungen): `aus`, `mild`, `normal` (default), `hart`. Not applied to bonus questions, minigames or the sleep riddle.
+
+**Other consequences:** half loot from a chest, no waystone trip, a fish that escapes, normal merchant prices, no sleep.
+
+## Real work and the death lock
+
+* **Death costs real work.** If you die with no revive token you become a **ghost** (spectator) until you report a finished real task. The mod tells you
+  where your items are. `startLives` (default 0) is the number of tokens a new player starts with.
+* **Tasks.** The default task list is *English presentations (0/10)*. Reporting one (menu: "Ich habe wirklich etwas fertiggestellt") ticks it off, gives one
+  revive token and revives a ghost. It is an **honour system with a 10-minute cooldown** between two reports.
+* **Focus sessions** (pomodoro): menu or `/fokus start [work] [break]`. A boss bar counts down. *Hard* focus (`/fokus hart`) locks block use, item use and
+  attacks until the session ends. Focus minutes unlock gates and feed the daily statistics.
+* **Strict mode** (`/deutsch strikt`): after a play-time budget the world slows down until you do focused work.
+* **Daily goal:** reaching it (default 20 correct answers a day) gives 30 minutes of Haste and Luck; streaks of days give diamonds.
+
+The menu (key **K**, or right-click the stamp) is the only thing players need; it works while you are a ghost.
+
+## The learning system
+
+* **Spaced repetition** with six Leitner boxes. Intervals in minutes: box 2 = 10, box 3 = 60, box 4 = 1 day, box 5 = 3 days, box 6 = 7 days. A correct answer
+  moves a card up one box; a wrong answer moves it back to box 1. "Almost" (hint used, one typo, forgotten article) does not promote.
+* **Study range:** B2 to C1 by default (menu > Einstellungen: B2 to C1, B2 only, C1 only; `/deutsch niveau a b` for operators).
+* **Discovery.** Words join your deck the first time you meet the item, block, mob or biome; the German name appears in item tooltips. Words from other
+  levels are shown as labels but not added to the deck.
+* There are no level exams in this version. `DeutschQuestEvents.EXAM_PASSED` exists in the API but nothing fires it yet (see DESIGN_NOTES).
+* **Word of the day** and the daily goal appear in the greeting.
+
+## Question types and difficulty
+
+Vocabulary kinds: `MC_TO_DE`, `MC_TO_EN`, `ARTICLE`, `TYPE_TO_DE`, `TYPE_TO_EN`, `CLOZE`. Grammar kinds: `G_MC` (choice), `G_TYPE` (typed).
+Practice topics (all in the study deck): *artikel* and other grammar topics, *szenario* (45 everyday situations), *text* (reading comprehension in real formats),
+*gesetz* (gap-fills from the real BGB and Grundgesetz), *umformung* (rewrite a sentence), *fehler* (error correction), *synonym* (synonyms and opposites),
+and *chronik* (the story entries).
+
+**Hard questions** (default; per player; menu > Einstellungen > Fragen):
+
+1. **Read, then answer.** For choice questions that come with a passage (story entries, structure texts, reading comprehension) the passage is shown
+   alone first with a *Weiter zur Frage* button. When you press it the passage disappears and only the question and options remain.
+2. **No length or wording tells.** An audit of the 804 story-entry questions showed the right answer was the longest option 86 % of the time (chance
+   with five options is 20 %). Short wrong options are replaced by answers of related questions of the same topic that share words with the passage, so
+   there are five options and the right one is the longest roughly one time in five.
+3. **Better word distractors.** Vocabulary choices have five options of the same word class, with the same article for nouns, similar length and level.
+4. **Typed sooner.** Words reach typed forms one box earlier, and the three-way *der/die/das* question is replaced by typing the whole word with its article.
+
+Switching to *normal* restores four options, visible passages and the article question.
+
+## Story entries (Fundstücke)
+
+Short German texts (B2 to C1) tied to events: killing a mob, obtaining an item, entering a dimension, biome or structure, earning an advancement, or coming
+within 14 blocks of an animal. Each entry opens the question screen with the text, a comprehension question and a reward (`xp:`, `item:`, `effect:`).
+Every find is written into a **journal book** (one per mod) so you can read it again, and joins the review deck (topic *chronik*).
+
+* ~800 entries: 24 for vanilla structures, 3 for the mod's own ruins, the rest for 35 content mods. A mod's entries are loaded only if the mod is installed.
+* Structure entries fire only when you stand in, or within about four blocks of, one of the structure's pieces (the game's padded bounding box is not used).
+
+## Structures and books
+
+* **Three hand-built ruins** generate in the overworld: the *Lesehalle* (lectern with a book, a chest), the *Wortturm* (a tall tower with a book at the top and loot) and
+  the *Sprachbrunnen* (a fountain with a lectern about the passive). Each has a story entry and a quest.
+* **Books in vanilla chests.** A global loot modifier adds a written book "Fundstück: …" (the structure's text plus a *Merksatz* page) with
+  `structureBookChance` (default 35 %) to the chests of villages, mineshafts, strongholds, pyramids, temples, outposts, mansions, shipwrecks, ruined portals, igloos,
+  bastions, nether fortresses, end cities, ancient cities, buried treasure, ocean ruins and trail-ruin archaeology. No new item is added.
+
+## Quests
+
+With FTB Quests installed the mod writes seven chapters into `config/ftbquests/quests` (see [INTEGRATIONS.md](INTEGRATIONS.md)):
+
+1. Ankommen (13 vanilla) 2. Alltag und Genuss (14) 3. Natur und Landschaft (14) 4. Abenteuer und Gefahr (16) 5. Tiefe und Geheimnis (12)
+6. Feuer, Himmel und Ende (13) 7. Werkstatt und Wissen (14), plus three quests for the Akademie structures.
+
+The vanilla tree has a single root ("Brot für das Erntedankfest") and every quest can be reached in vanilla Minecraft, ending with the Ender Dragon and elytra.
+For every supported mod you install, its quest chain is added to the matching chapter on the next start. Each quest is a short German letter from a member
+of the *Akademie der Erkenntnis*.
+
+## Client extras
+
+* **German tooltips:** every item with a known word gets its German name (gender-coloured article, English meaning) in its tooltip (key **H** toggles).
+* **Crosshair label:** the German name of the block or mob you look at (key **G** toggles). Off by default when Jade is installed.
+* **Menu key:** **K**.
+* **Jade:** the German name is added to Jade's block and mob tooltip.
+
+## Progress gates
+
+Gates lock parts of the game (blocks, mobs, dimensions, item-on-block actions; modded ids too) until the player has done the real work they require today:
+focus minutes, the daily goal, or minigame wins. (An older design also had level exams; they are not part of this version.) Gates are data driven (`gates/*.json`, see [CONTENT.md](CONTENT.md)); none ship enabled.

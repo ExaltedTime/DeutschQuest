@@ -1,0 +1,224 @@
+# German names for ad-astra (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+ad_astra:aeronos_cap|die|Aeronos-Kappe||Aeronos Cap|mods|||A1
+ad_astra:aeronos_door|die|Aeronos-Tür||Aeronos Door|mods|||A1
+ad_astra:aeronos_fence|der|Aeronos-Zaun||Aeronos Fence|mods|||A1
+ad_astra:aeronos_mushroom|der|Aeronos-Pilz||Aeronos Mushroom|mods|||A1
+ad_astra:aeronos_slab|die|Aeronos-Platte||Aeronos Slab|mods|||A1
+ad_astra:aeronos_stairs|die|Aeronos-Treppe||Aeronos Stairs|mods|||A1
+ad_astra:aeronos_stem|der|Aeronos-Vorbau||Aeronos Stem|mods|||A1
+ad_astra:aeronos_trapdoor|die|Aeronos-Falltür||Aeronos Trapdoor|mods|||A1
+ad_astra:airlock|die|Luftschleuse||Airlock|mods|||A1
+ad_astra:cable_duct|der|Kabelkanal||Cable Duct|mods|||A1
+ad_astra:calorite_block|der|Kalorienblock||Calorite Block|mods|||A1
+ad_astra:calorite_engine|der|Kalorienmotor||Calorite Engine|mods|||A1
+ad_astra:calorite_factory_block|der|Calorit-Fabrikblock||Calorite Factory Block|mods|||A1
+ad_astra:calorite_ingot|der|Kaloritbarren||Calorite Ingot|mods|||A1
+ad_astra:calorite_pillar|die|Kaloriensäule||Calorite Pillar|mods|||A1
+ad_astra:calorite_plateblock|der|Kalorit-Plattenblock||Calorite Plateblock|mods|||A1
+ad_astra:calorite_plate|die|Kaloritplatte||Calorite Plate|mods|||A1
+ad_astra:calorite_plating_pressure_plate|die|Kalorit-Beschichtungsdruckplatte||Calorite Plating Pressure Plate|mods|||A1
+ad_astra:calorite_plating_slab|die|Kalorit-Beschichtungsplatte||Calorite Plating Slab|mods|||A1
+ad_astra:calorite_plating|die|Kaloritbeschichtung||Calorite Plating|mods|||A1
+ad_astra:calorite_sliding_door|die|Calorite-Schiebetür||Calorite Sliding Door|mods|||A1
+ad_astra:calorite_tank|der|Kalorientank||Calorite Tank|mods|||A1
+ad_astra:cheese_block|der|Käseblock||Cheese Block|mods|||A1
+ad_astra:cheese|der|Käse||Cheese|mods|||B2
+ad_astra:coal_generator|der|Kohlegenerator||Coal Generator|mods|||A1
+ad_astra:compressor|der|Kompressor||Compressor|mods|||A1
+ad_astra:conglomerate|das|Konglomerat||Conglomerate|mods|||A1
+ad_astra:cryo_freezer|der|Kryo-Gefrierschrank||Cryo Freezer|mods|||A1
+ad_astra:cryo_fuel|der|Kryo-Kraftstoff||Cryo Fuel|mods|||A1
+ad_astra:cyan_flag|die|Cyan-Flagge||Cyan Flag|mods|||A1
+ad_astra:cyan_industrial_lamp|die|Cyan-Industrielampe||Cyan Industrial Lamp|mods|||A1
+ad_astra:deepslate_calorite_ore|das|Deepslate-Kalorit-Erz||Deepslate Calorite Ore|mods|||A1
+ad_astra:deepslate_ostrum_ore|das|Tiefschiefer-Ostrum-Erz||Deepslate Ostrum Ore|mods|||A1
+ad_astra:desh_cable|das|Desh-Kabel||Desh Cable|mods|||A1
+ad_astra:desh_pillar|die|Desh-Säule||Desh Pillar|mods|||A1
+ad_astra:desh_plate|die|Desh-Platte||Desh Plate|mods|||A1
+ad_astra:desh_plating_button|der|Desh-Beschichtungsknopf||Desh Plating Button|mods|||A1
+ad_astra:desh_plating_slab|die|Desh-Beschichtungsplatte||Desh Plating Slab|mods|||A1
+ad_astra:desh_plating_stairs|die|Desh-Plating-Treppe||Desh Plating Stairs|mods|||A1
+ad_astra:desh_plating|die|Desh-Beschichtung||Desh Plating|mods|||A1
+ad_astra:desh_sliding_door|die|Desh-Schiebetür||Desh Sliding Door|mods|||A1
+ad_astra:earth_globe|die|Erdkugel||Earth Globe|mods|||A1
+ad_astra:energizer|der|Energiespender||Energizer|mods|||A1
+ad_astra:engine_frame|der|Motorrahmen||Engine Frame|mods|||A1
+ad_astra:etrium_block|der|Etrium-Block||Etrium Block|mods|||A1
+ad_astra:etrium_factory_block|der|Etrium-Fabrikblock||Etrium Factory Block|mods|||A1
+ad_astra:etrium_ingot|der|Etrium-Barren||Etrium Ingot|mods|||A1
+ad_astra:etrium_plateblock|der|Etrium-Plattenblock||Etrium Plateblock|mods|||A1
+ad_astra:etrium_plate|die|Etrium-Platte||Etrium Plate|mods|||A1
+ad_astra:etrium_rod|der|Etrium-Stab||Etrium Rod|mods|||A1
+ad_astra:fan|der|Lüfter||Fan|mods|||A1
+ad_astra:fluid_pipe_duct|der|Flüssigkeitsrohrkanal||Fluid Pipe Duct|mods|||A1
+ad_astra:fuel_refinery|die|Kraftstoffraffinerie||Fuel Refinery|mods|||A1
+ad_astra:fuel|der|Kraftstoff||Fuel|mods|||A1
+ad_astra:gas_tank|der|Gasbehälter||Gas Tank|mods|||A1
+ad_astra:glacian_button|der|Gletscherknopf||Glacian Button|mods|||A1
+ad_astra:glacian_fence|der|Gletscherzaun||Glacian Fence|mods|||A1
+ad_astra:glacian_fur|das|Gletscherfell||Glacian Fur|mods|||A1
+ad_astra:glacian_log|das|Gletscherprotokoll||Glacian Log|mods|||A1
+ad_astra:glacian_planks|der|Gletscherbretter||Glacian Planks|mods|||A1
+ad_astra:glacian_pressure_plate|die|Glacian-Druckplatte||Glacian Pressure Plate|mods|||A1
+ad_astra:glacian_slab|die|Gletscherplatte||Glacian Slab|mods|||A1
+ad_astra:glacian_stairs|die|Gletschertreppe||Glacian Stairs|mods|||A1
+ad_astra:glacian_trapdoor|die|Gletscher-Falltür||Glacian Trapdoor|mods|||A1
+ad_astra:glacio_cobblestone_stairs|die|Glacio-Kopfsteinpflastertreppe||Glacio Cobblestone Stairs|mods|||A1
+ad_astra:glacio_cobblestone|das|Glacio-Kopfsteinpflaster||Glacio Cobblestone|mods|||A1
+ad_astra:glacio_copper_ore|das|Glacio-Kupfererz||Glacio Copper Ore|mods|||A1
+ad_astra:glacio_globe|der|Glacio-Globus||Glacio Globe|mods|||A1
+ad_astra:glacio_ice_shard_ore|das|Glacio-Eissplitter-Erz||Glacio Ice Shard Ore|mods|||A1
+ad_astra:glacio_iron_ore|das|Glacio-Eisenerz||Glacio Iron Ore|mods|||A1
+ad_astra:glacio_pillar|die|Glacio-Säule||Glacio Pillar|mods|||A1
+ad_astra:glacio_stone_brick_stairs|die|Glacio-Stein-Backstein-Treppe||Glacio Stone Brick Stairs|mods|||A1
+ad_astra:glacio_stone_bricks|der|Glacio-Steinziegel||Glacio Stone Bricks|mods|||A1
+ad_astra:glacio_stone_slab|die|Glacio-Steinplatte||Glacio Stone Slab|mods|||A1
+ad_astra:glacio_stone_stairs|die|Glacio-Steintreppe||Glacio Stone Stairs|mods|||A1
+ad_astra:glacio_stone|der|Glacio-Stein||Glacio Stone|mods|||A1
+ad_astra:hydrogen|der|Wasserstoff||Hydrogen|mods|||C1
+ad_astra:ice_shard|die|Eisscholle||Ice Shard|mods|||A1
+ad_astra:iron_factory_block|der|Eisenfabrikblock||Iron Factory Block|mods|||A1
+ad_astra:iron_panel|die|Eisenplatte||Iron Panel|mods|||A1
+ad_astra:iron_plateblock|der|Eisenplattenblock||Iron Plateblock|mods|||A1
+ad_astra:iron_plate|die|Eisenplatte||Iron Plate|mods|||A1
+ad_astra:iron_plating_slab|die|Eisenplattierungsplatte||Iron Plating Slab|mods|||A1
+ad_astra:iron_plating|die|Eisenbeschichtung||Iron Plating|mods|||A1
+ad_astra:iron_rod|die|Eisenstange||Iron Rod|mods|||A1
+ad_astra:jet_suit_boots|der|Jet-Anzug-Stiefel||Jet Suit Boots|mods|||A1
+ad_astra:jet_suit_helmet|der|Jet-Anzug-Helm||Jet Suit Helmet|mods|||A1
+ad_astra:jet_suit_pants|die|Jet-Anzughose||Jet Suit Pants|mods|||A1
+ad_astra:jet_suit|der|Jet-Anzug||Jet Suit|mods|||A1
+ad_astra:lander|der|Lander||Lander|mods|||A1
+ad_astra:launch_pad|die|Startrampe||Launch Pad|mods|||A1
+ad_astra:lime_flag|die|Limettenflagge||Lime Flag|mods|||A1
+ad_astra:magenta_flag|die|Magenta-Flagge||Magenta Flag|mods|||A1
+ad_astra:mars_cobblestone_slab|die|Mars-Kopfsteinpflasterplatte||Mars Cobblestone Slab|mods|||A1
+ad_astra:mars_cobblestone_stairs|die|Mars-Kopfsteinpflastertreppe||Mars Cobblestone Stairs|mods|||A1
+ad_astra:mars_cobblestone|das|Mars-Kopfsteinpflaster||Mars Cobblestone|mods|||A1
+ad_astra:mars_diamond_ore|der|Mars-Diamantenerz||Mars Diamond Ore|mods|||A1
+ad_astra:mars_globe|der|Mars-Globus||Mars Globe|mods|||A1
+ad_astra:mars_ice_shard_ore|das|Mars-Eissplitter-Erz||Mars Ice Shard Ore|mods|||A1
+ad_astra:mars_iron_ore|das|Mars-Eisenerz||Mars Iron Ore|mods|||A1
+ad_astra:mars_ostrum_ore|das|Mars-Ostrum-Erz||Mars Ostrum Ore|mods|||A1
+ad_astra:mars_pillar|die|Marssäule||Mars Pillar|mods|||A1
+ad_astra:mars_sand|der|Marssand||Mars Sand|mods|||A1
+ad_astra:mars_stone_brick_slab|die|Marsstein-Ziegelplatte||Mars Stone Brick Slab|mods|||A1
+ad_astra:mars_stone_brick_stairs|die|Mars-Stein-Backstein-Treppe||Mars Stone Brick Stairs|mods|||A1
+ad_astra:mars_stone_brick_wall|die|Mars-Steinmauer||Mars Stone Brick Wall|mods|||A1
+ad_astra:mars_stone_slab|die|Mars-Steinplatte||Mars Stone Slab|mods|||A1
+ad_astra:mars_stone_stairs|die|Mars-Steintreppe||Mars Stone Stairs|mods|||A1
+ad_astra:mars_stone|der|Marsstein||Mars Stone|mods|||A1
+ad_astra:mercury_cobblestone_slab|die|Quecksilber-Kopfsteinpflasterplatte||Mercury Cobblestone Slab|mods|||A1
+ad_astra:mercury_cobblestone_stairs|die|Mercury-Kopfsteinpflastertreppe||Mercury Cobblestone Stairs|mods|||A1
+ad_astra:mercury_cobblestone|das|Quecksilber-Kopfsteinpflaster||Mercury Cobblestone|mods|||A1
+ad_astra:mercury_globe|der|Merkur-Globus||Mercury Globe|mods|||A1
+ad_astra:mercury_iron_ore|das|Quecksilber-Eisenerz||Mercury Iron Ore|mods|||A1
+ad_astra:mercury_pillar|die|Merkursäule||Mercury Pillar|mods|||A1
+ad_astra:mercury_stone_brick_slab|die|Quecksilberstein-Ziegelplatte||Mercury Stone Brick Slab|mods|||A1
+ad_astra:mercury_stone_brick_wall|die|Quecksilbersteinmauer||Mercury Stone Brick Wall|mods|||A1
+ad_astra:mercury_stone_bricks|der|Quecksilberstein-Ziegel||Mercury Stone Bricks|mods|||A1
+ad_astra:mercury_stone_slab|die|Quecksilbersteinplatte||Mercury Stone Slab|mods|||A1
+ad_astra:mercury_stone_stairs|die|Quecksilbersteintreppe||Mercury Stone Stairs|mods|||A1
+ad_astra:mercury_stone|der|Merkurstein||Mercury Stone|mods|||A1
+ad_astra:moon_cheese_ore|das|Mondkäse-Erz||Moon Cheese Ore|mods|||A1
+ad_astra:moon_cobblestone_slab|die|Mond-Kopfsteinpflasterplatte||Moon Cobblestone Slab|mods|||A1
+ad_astra:moon_cobblestone_stairs|die|Mond-Kopfsteinpflastertreppe||Moon Cobblestone Stairs|mods|||A1
+ad_astra:moon_cobblestone|das|Mond-Kopfsteinpflaster||Moon Cobblestone|mods|||A1
+ad_astra:moon_deepslate|der|Mondtiefschiefer||Moon Deepslate|mods|||A1
+ad_astra:moon_globe|die|Mondkugel||Moon Globe|mods|||A1
+ad_astra:moon_ice_shard_ore|das|Mondeissplitter-Erz||Moon Ice Shard Ore|mods|||A1
+ad_astra:moon_iron_ore|das|Mondeisenerz||Moon Iron Ore|mods|||A1
+ad_astra:moon_pillar|die|Mondsäule||Moon Pillar|mods|||A1
+ad_astra:moon_sand|der|Mondsand||Moon Sand|mods|||A1
+ad_astra:moon_stone_brick_slab|die|Mondstein-Ziegelplatte||Moon Stone Brick Slab|mods|||A1
+ad_astra:moon_stone_brick_stairs|die|Mondstein-Backsteintreppe||Moon Stone Brick Stairs|mods|||A1
+ad_astra:moon_stone_brick_wall|die|Mondsteinmauer||Moon Stone Brick Wall|mods|||A1
+ad_astra:moon_stone_slab|die|Mondsteinplatte||Moon Stone Slab|mods|||A1
+ad_astra:moon_stone_stairs|die|Mondsteintreppe||Moon Stone Stairs|mods|||A1
+ad_astra:moon_stone|der|Mondstein||Moon Stone|mods|||A1
+ad_astra:nasa_workbench|die|NASA-Werkbank||Nasa Workbench|mods|||A1
+ad_astra:netherite_space_boots|der|Netherit-Weltraumstiefel||Netherite Space Boots|mods|||A1
+ad_astra:netherite_space_helmet|der|Netherit-Weltraumhelm||Netherite Space Helmet|mods|||A1
+ad_astra:netherite_space_pants|die|Netherit-Weltraumhose||Netherite Space Pants|mods|||A1
+ad_astra:netherite_space_suit|der|Netherit-Raumanzug||Netherite Space Suit|mods|||A1
+ad_astra:ostrum_block|der|Ostrum-Block||Ostrum Block|mods|||A1
+ad_astra:ostrum_engine|der|Ostrum-Motor||Ostrum Engine|mods|||A1
+ad_astra:ostrum_factory_block|der|Ostrum-Fabrikblock||Ostrum Factory Block|mods|||A1
+ad_astra:ostrum_ingot|der|Ostrum-Barren||Ostrum Ingot|mods|||A1
+ad_astra:ostrum_pillar|die|Ostrum-Säule||Ostrum Pillar|mods|||A1
+ad_astra:ostrum_plateblock|der|Ostrum-Plattenblock||Ostrum Plateblock|mods|||A1
+ad_astra:ostrum_plate|die|Ostrumplatte||Ostrum Plate|mods|||A1
+ad_astra:ostrum_plating_button|der|Ostrum-Plattierungsknopf||Ostrum Plating Button|mods|||A1
+ad_astra:ostrum_plating_pressure_plate|die|Ostrum-Beschichtungsdruckplatte||Ostrum Plating Pressure Plate|mods|||A1
+ad_astra:ostrum_plating_slab|die|Ostrum-Beschichtungsplatte||Ostrum Plating Slab|mods|||A1
+ad_astra:ostrum_plating_stairs|die|Ostrum-Beschichtungstreppe||Ostrum Plating Stairs|mods|||A1
+ad_astra:ostrum_plating|der|Ostrum-Überzug||Ostrum Plating|mods|||A1
+ad_astra:ostrum_sliding_door|die|Ostrum-Schiebetür||Ostrum Sliding Door|mods|||A1
+ad_astra:ostrum_tank|der|Ostrum-Panzer||Ostrum Tank|mods|||A1
+ad_astra:oxygen_distributor|der|Sauerstoffverteiler||Oxygen Distributor|mods|||A1
+ad_astra:oxygen_gear|die|Sauerstoffausrüstung||Oxygen Gear|mods|||A1
+ad_astra:oxygen_loader|der|Sauerstofflader||Oxygen Loader|mods|||A1
+ad_astra:oxygen_sensor|der|Sauerstoffsensor||Oxygen Sensor|mods|||A1
+ad_astra:oxygen|der|Sauerstoff||Oxygen|mods|||B2
+ad_astra:permafrost_brick_slab|die|Permafrost-Ziegelplatte||Permafrost Brick Slab|mods|||A1
+ad_astra:permafrost_brick_wall|die|Permafrost-Ziegelmauer||Permafrost Brick Wall|mods|||A1
+ad_astra:permafrost_pillar|die|Permafrostsäule||Permafrost Pillar|mods|||A1
+ad_astra:permafrost|der|Permafrost||Permafrost|mods|||A1
+ad_astra:raw_calorite_block|der|Rohkaloritblock||Raw Calorite Block|mods|||A1
+ad_astra:rocket_fin|die|Raketenflosse||Rocket Fin|mods|||A1
+ad_astra:rocket_nose_cone|der|Raketennasenkegel||Rocket Nose Cone|mods|||A1
+ad_astra:sky_stone|der|Himmelsstein||Sky Stone|mods|||A1
+ad_astra:solar_panel|der|Sonnenkollektor||Solar Panel|mods|||A1
+ad_astra:space_boots|der|Weltraumstiefel||Space Boots|mods|||A1
+ad_astra:space_helmet|der|Weltraumhelm||Space Helmet|mods|||A1
+ad_astra:space_painting|die|Raummalerei||Space Painting|mods|||A1
+ad_astra:space_pants|die|Weltraumhose||Space Pants|mods|||A1
+ad_astra:space_suit|der|Raumanzug||Space Suit|mods|||A1
+ad_astra:steel_block|der|Stahlblock||Steel Block|mods|||A1
+ad_astra:steel_cable|das|Stahlkabel||Steel Cable|mods|||A1
+ad_astra:steel_door|die|Stahltür||Steel Door|mods|||A1
+ad_astra:steel_engine|der|Stahlmotor||Steel Engine|mods|||A1
+ad_astra:steel_factory_block|der|Stahlfabrikblock||Steel Factory Block|mods|||A1
+ad_astra:steel_ingot|der|Stahlbarren||Steel Ingot|mods|||A1
+ad_astra:steel_panel|die|Stahlplatte||Steel Panel|mods|||A1
+ad_astra:steel_pillar|die|Stahlsäule||Steel Pillar|mods|||A1
+ad_astra:steel_plateblock|der|Stahlplattenblock||Steel Plateblock|mods|||A1
+ad_astra:steel_plate|die|Stahlplatte||Steel Plate|mods|||A1
+ad_astra:steel_plating_slab|die|Stahlplattierungsplatte||Steel Plating Slab|mods|||A1
+ad_astra:steel_plating|die|Stahlbeschichtung||Steel Plating|mods|||A1
+ad_astra:steel_rod|die|Stahlstange||Steel Rod|mods|||A1
+ad_astra:steel_tank|der|Stahltank||Steel Tank|mods|||A1
+ad_astra:steel_trapdoor|die|Stahlfalltür||Steel Trapdoor|mods|||A1
+ad_astra:strophar_cap|die|Strophar-Kappe||Strophar Cap|mods|||A1
+ad_astra:strophar_door|die|Strophar-Tür||Strophar Door|mods|||A1
+ad_astra:strophar_fence|der|Strophar-Zaun||Strophar Fence|mods|||A1
+ad_astra:strophar_mushroom|der|Strophar-Pilz||Strophar Mushroom|mods|||A1
+ad_astra:strophar_slab|die|Strophar-Platte||Strophar Slab|mods|||A1
+ad_astra:strophar_stairs|die|Strophar-Treppe||Strophar Stairs|mods|||A1
+ad_astra:strophar_stem|der|Strophar-Stiel||Strophar Stem|mods|||A1
+ad_astra:strophar_trapdoor|die|Strophar-Falltür||Strophar Trapdoor|mods|||A1
+ad_astra:vent|das|Entlüften||Vent|mods|||A1
+ad_astra:venus_calorite_ore|das|Venuskalorit-Erz||Venus Calorite Ore|mods|||A1
+ad_astra:venus_cobblestone_slab|die|Venus-Kopfsteinpflasterplatte||Venus Cobblestone Slab|mods|||A1
+ad_astra:venus_cobblestone_stairs|die|Venus-Kopfsteinpflastertreppe||Venus Cobblestone Stairs|mods|||A1
+ad_astra:venus_cobblestone|das|Venus-Kopfsteinpflaster||Venus Cobblestone|mods|||A1
+ad_astra:venus_diamond_ore|der|Venus-Diamantenerz||Venus Diamond Ore|mods|||A1
+ad_astra:venus_globe|der|Venus-Globus||Venus Globe|mods|||A1
+ad_astra:venus_gold_ore|das|Venus-Golderz||Venus Gold Ore|mods|||A1
+ad_astra:venus_pillar|die|Venussäule||Venus Pillar|mods|||A1
+ad_astra:venus_sandstone_brick_slab|die|Venus-Sandstein-Ziegelplatte||Venus Sandstone Brick Slab|mods|||A1
+ad_astra:venus_sandstone_brick_stairs|die|Venus-Sandstein-Backsteintreppe||Venus Sandstone Brick Stairs|mods|||A1
+ad_astra:venus_sandstone_bricks|der|Venus-Sandstein-Ziegel||Venus Sandstone Bricks|mods|||A1
+ad_astra:venus_sandstone|der|Venussandstein||Venus Sandstone|mods|||A1
+ad_astra:venus_sand|der|Venussand||Venus Sand|mods|||A1
+ad_astra:venus_stone_brick_slab|die|Venus-Stein-Ziegelplatte||Venus Stone Brick Slab|mods|||A1
+ad_astra:venus_stone_brick_stairs|die|Venus-Stein-Backsteintreppe||Venus Stone Brick Stairs|mods|||A1
+ad_astra:venus_stone_brick_wall|die|Venus-Steinmauer||Venus Stone Brick Wall|mods|||A1
+ad_astra:venus_stone_slab|die|Venus-Steinplatte||Venus Stone Slab|mods|||A1
+ad_astra:venus_stone_stairs|die|Venussteintreppe||Venus Stone Stairs|mods|||A1
+ad_astra:venus_stone|der|Venusstein||Venus Stone|mods|||A1
+ad_astra:water_pump|die|Wasserpumpe||Water Pump|mods|||A1
+ad_astra:wheel|das|Rad||Wheel|mods|||B2
+ad_astra:wrench|der|Schlüssel||Wrench|mods|||B2
+ad_astra:zip_gun|die|Zip-Pistole||Zip Gun|mods|||A1

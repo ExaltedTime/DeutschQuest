@@ -1,0 +1,8 @@
+# Let's Do Candlelight: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Küchenchef Rosmarin|minecraft:butcher
+bolognese|B2|Pasta Bolognese für den Mittagstisch|Für den Mittagstisch bestellen wir vier Portionen Pasta Bolognese. Die Soße sollte lange köcheln, damit sich das Aroma entfaltet. Bitte liefern Sie die Gerichte heiß und mit frischem Käse.|deliver:candlelight:pasta_bolognese:4|item:minecraft:emerald:4,xp:40
+suppe|B2|Pilzsuppe für den Abend|Für das Abendmenü brauchen wir sechs Portionen Pilzsuppe. Achten Sie auf frische Pilze und eine cremige Konsistenz. Servieren Sie bitte mit Brot und etwas Petersilie.|deliver:candlelight:mushroom_soup:6|item:minecraft:emerald:4,xp:40
+salat|B2|Gemischter Salat|Als Vorspeise bestellen wir vier Portionen Salat. Das Dressing soll erst kurz vor dem Servieren zugegeben werden, damit die Blätter knackig bleiben. Bitte achten Sie auf saubere Teller.|deliver:candlelight:lettuce_salad:4|item:minecraft:emerald:3,xp:35
+tischdecken|B2|Der gedeckte Tisch|Für das festliche Essen brauchen wir einen Tisch mit zwei Stühlen. Bitte bauen Sie ihn in der Nähe des Küchenchefs auf. Achten Sie auf ausreichend Platz und darauf, dass die Möbel stabil stehen.|build:candlelight:acacia_table:1:12;build:candlelight:acacia_chair:2:12|item:minecraft:cooked_beef:6,xp:40
+liebesbrief|C1|Ein persönlicher Brief|Ein Gast möchte seiner Partnerin einen Brief schreiben und bittet das Restaurant um Hilfe. Bitte weisen Sie nach, dass Sie selbst einen Brief verfasst haben, damit wir sicher sind, dass Sie das richtige Gespür für Worte haben.|visit:advancement:candlelight:main/write_letter|item:minecraft:emerald:5,xp:50

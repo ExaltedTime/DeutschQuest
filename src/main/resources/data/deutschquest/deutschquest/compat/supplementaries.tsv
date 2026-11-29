@@ -1,0 +1,74 @@
+# German names for supplementaries (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+supplementaries:ash_bricks_slab|die|Ascheklotzfliese||Ash Brick Slab|mods|||A1
+supplementaries:ash_bricks_stairs|die|Ascheklotztreppe||Ash Brick Stairs|mods|||A1
+supplementaries:ash_bricks_wall|die|Ascheklotzwand||Ash Brick Wall|mods|||A1
+supplementaries:ash_brick|der|Ascheklotz||Ash Brick|mods|||A1
+supplementaries:ash|die|Asche||Ash|mods|||B2
+supplementaries:bamboo_spikes|die|Bambusfalle||Bamboo Spikes|mods|||A1
+supplementaries:bellows|der|Blasebalg||Bellows|mods|||A1
+supplementaries:blackboard|die|Tafel||Blackboard|mods|||C1
+supplementaries:blackstone_lamp|die|Schwarzsteinplattenlampe||Blackstone Lamp|mods|||A1
+supplementaries:blackstone_tile_slab|die|Schwarzsteinplattenfliese||Blackstone Tile Slab|mods|||A1
+supplementaries:blackstone_tile_stairs|die|Schwarzsteinplattentreppe||Blackstone Tile Stairs|mods|||A1
+supplementaries:blackstone_tile_wall|die|Schwarzsteinplattenwand||Blackstone Tile Wall|mods|||A1
+supplementaries:blackstone_tile|die|Schwarzsteinplatte||Blackstone Tiles|mods|||A1
+supplementaries:blaze_rod|die|Lohnenrute||Blaze Rod|mods|||A1
+supplementaries:bomb_projectile|die|Bombe||Bomb|mods|||B2
+supplementaries:bomb|die|Bombe||Bomb|mods|||B2
+supplementaries:bubble_block|der|Bläschenblock||Bubble Block|mods|||A1
+supplementaries:cage|der|Mobkäfig||Cage|mods|||A1
+supplementaries:candle_holder|der|Kerzenständer||Candle Holder|mods|||A1
+supplementaries:checker_block|der|Karoblock||Checker Block|mods|||A1
+supplementaries:checker_slab|die|Karofliese||Checker Slab|mods|||A1
+supplementaries:clock_block|der|Uhrblock||Clock Block|mods|||A1
+supplementaries:cog_block|der|Zahnradblock||Cog Block|mods|||A1
+supplementaries:crank|die|Kurbel||Crank|mods|||A1
+supplementaries:daub_frame|der|Lehmgeflechtsrahmen||Wattle and Daub Frame|mods|||A1
+supplementaries:daub|der|Lehm||Daub|mods|||C1
+supplementaries:deepslate_lamp|die|Tiefenschieferlampe||Deepslate Lamp|mods|||A1
+supplementaries:doormat|der|Fußabtreter||Doormat|mods|||A1
+supplementaries:end_stone_lamp|die|Endsteinlampe||End Stone Lamp|mods|||A1
+supplementaries:faucet|der|Wasserhahn||Faucet|mods|||C1
+supplementaries:feather_block|der|Federblock||Feather Block|mods|||A1
+supplementaries:flax_block|der|Flachsballen||Flax Bale|mods|||A1
+supplementaries:flax_seeds|der|Flachssamen||Flax Seeds|mods|||A1
+supplementaries:flax|der|Flachs||Flax|mods|||A1
+supplementaries:flint_block|der|Feuersteinblock||Block of Flint|mods|||A1
+supplementaries:flower_box|der|Blumenkübel||Flower Box|mods|||A1
+supplementaries:flute|die|Flöte||Flute|mods|||C1
+supplementaries:fodder|das|Futter||Fodder|mods|||C1
+supplementaries:globe|der|Globus||Globe|mods|||C1
+supplementaries:goblet|der|Kelch||Goblet|mods|||C1
+supplementaries:hourglass|die|Sanduhr||Hourglass|mods|||A1
+supplementaries:iron_gate|das|Eisentor||Iron Gate|mods|||A1
+supplementaries:item_shelf|das|Regal||Item Shelf|mods|||C1
+supplementaries:jar|das|Gefäß||Jar|mods|||C1
+supplementaries:key|der|Schlüssel||Key|mods|||B2
+supplementaries:lock_block|der|Schlossblock||Lock Block|mods|||A1
+supplementaries:netherite_trapdoor|die|Netheritfalltür||Netherite Trapdoor|mods|||A1
+supplementaries:pancake|der|Pfannkuchen||Pancake|mods|||A1
+supplementaries:planter|die|Vase||Planter|mods|||C1
+supplementaries:present|das|Geschenk||Present|mods|||B2
+supplementaries:pulley_block|der|Flaschenzug||Pulley Block|mods|||A1
+supplementaries:rope_arrow|der|Seilpfeil||Rope Arrow|mods|||A1
+supplementaries:rope|das|Seil||Rope|mods|||B2
+supplementaries:sack|der|Sack||Sack|mods|||B2
+supplementaries:safe|der|Tresor||Safe|mods|||A1
+supplementaries:sign_post|der|Wegweiser||Sign Post|mods|||C1
+supplementaries:slingshot|die|Steinschleuder||Slingshot|mods|||A1
+supplementaries:soap_block|der|Seifenblock||Soap Block|mods|||A1
+supplementaries:soap|die|Seife||Soap|mods|||C1
+supplementaries:speaker_block|der|Lautsprecher||Speaker Block|mods|||B2
+supplementaries:statue|die|Statue||Statue|mods|||A1
+supplementaries:stick|der|Stock||Stick|mods|||B2
+supplementaries:stone_lamp|die|Steinlampe||Stone Lamp|mods|||A1
+supplementaries:stone_tile_slab|die|Steinplattenfliese||Stone Tile Slab|mods|||A1
+supplementaries:stone_tile_stairs|die|Steinplattentreppe||Stone Tile Stairs|mods|||A1
+supplementaries:stone_tile_wall|die|Steinplattenwand||Stone Tile Wall|mods|||A1
+supplementaries:stone_tile|die|Steinplatte||Stone Tiles|mods|||A1
+supplementaries:timber_frame|der|Holzrahmen||Timber Frame|mods|||A1
+supplementaries:turn_table|die|Drehscheibe||Turn Table|mods|||A1
+supplementaries:urn|die|Urne||Urn|mods|||C1
+supplementaries:wind_vane|der|Wetterhahn||Wind Vane|mods|||A1
+supplementaries:wrench|die|Zange||Wrench|mods|||C1

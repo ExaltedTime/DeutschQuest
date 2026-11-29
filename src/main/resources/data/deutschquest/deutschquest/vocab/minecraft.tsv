@@ -1,0 +1,303 @@
+# mc_id | article | German | plural | English (alternatives with /) | category | example (target word in [[ ]]) | example translation | level (A1-C1)
+# article: der/die/das for nouns, empty for verbs/adjectives/phrases
+# ---------------------------------------------------------------- BLÖCKE (blocks)
+minecraft:stone|der|Stein|Steine|stone|bloecke|Der [[Stein]] ist hart.|The stone is hard.|A1
+minecraft:dirt|die|Erde||dirt/earth/soil|bloecke|Die [[Erde]] ist braun.|The soil is brown.|A1
+minecraft:grass_block|das|Gras||grass|bloecke|Das [[Gras]] ist grün.|The grass is green.|A1
+minecraft:sand|der|Sand||sand|bloecke|Der [[Sand]] ist warm.|The sand is warm.|A1
+minecraft:gravel|der|Kies||gravel|bloecke|Der [[Kies]] fällt nach unten.|The gravel falls down.|A1
+minecraft:oak_log|der|Baumstamm|Baumstämme|log/tree trunk|bloecke|Der [[Baumstamm]] ist dick.|The log is thick.|A1
+minecraft:oak_planks|das|Holzbrett|Holzbretter|wooden plank/plank|bloecke|Das [[Holzbrett]] liegt auf dem Boden.|The plank is lying on the floor.|A1
+minecraft:glass|das|Glas|Gläser|glass|bloecke|Das [[Glas]] ist durchsichtig.|The glass is transparent.|A1
+minecraft:cobblestone|der|Bruchstein|Bruchsteine|cobblestone|bloecke|Der [[Bruchstein]] liegt im Weg.|The cobblestone is in the way.|A2
+minecraft:obsidian|der|Obsidian|Obsidiane|obsidian|bloecke|Der [[Obsidian]] ist sehr hart.|The obsidian is very hard.|A2
+minecraft:bricks|der|Ziegel|Ziegel|brick|bloecke|Der [[Ziegel]] ist rot.|The brick is red.|A1
+minecraft:ice|das|Eis||ice|bloecke|Das [[Eis]] ist glatt.|The ice is slippery.|A1
+minecraft:snow_block|der|Schnee||snow|bloecke|Der [[Schnee]] ist kalt.|The snow is cold.|A1
+minecraft:clay_ball|der|Lehm||clay|bloecke|Der [[Lehm]] ist nass.|The clay is wet.|A2
+minecraft:red_bed|das|Bett|Betten|bed|bloecke|Ich schlafe im [[Bett]].|I sleep in the bed.|A1
+minecraft:oak_door|die|Tür|Türen|door|bloecke|Die [[Tür]] ist offen.|The door is open.|A1
+minecraft:ladder|die|Leiter|Leitern|ladder|bloecke|Die [[Leiter]] ist lang.|The ladder is long.|A1
+minecraft:chest|die|Truhe|Truhen|chest|bloecke|Die [[Truhe]] ist voll.|The chest is full.|A1
+minecraft:crafting_table|die|Werkbank|Werkbänke|crafting table/workbench|bloecke|Ich baue eine [[Werkbank]].|I am building a crafting table.|A1
+minecraft:furnace|der|Ofen|Öfen|furnace/oven|bloecke|Der [[Ofen]] ist heiß.|The furnace is hot.|A1
+minecraft:torch|die|Fackel|Fackeln|torch|bloecke|Die [[Fackel]] macht es hell.|The torch makes it bright.|A1
+minecraft:bookshelf|das|Bücherregal|Bücherregale|bookshelf|bloecke|Das [[Bücherregal]] ist voll.|The bookshelf is full.|A1
+minecraft:oak_sign|das|Schild|Schilder|sign|bloecke|Das [[Schild]] hängt an der Wand.|The sign hangs on the wall.|A1
+minecraft:oak_sapling|der|Setzling|Setzlinge|sapling|bloecke|Der [[Setzling]] wird ein Baum.|The sapling becomes a tree.|A2
+minecraft:oak_leaves|das|Blatt|Blätter|leaf|bloecke|Das [[Blatt]] ist grün.|The leaf is green.|A2
+minecraft:pumpkin|der|Kürbis|Kürbisse|pumpkin|bloecke|Der [[Kürbis]] ist orange.|The pumpkin is orange.|A1
+minecraft:cactus|der|Kaktus|Kakteen|cactus|bloecke|Der [[Kaktus]] ist grün.|The cactus is green.|A2
+minecraft:white_wool|die|Wolle||wool|bloecke|Die [[Wolle]] ist weich.|The wool is soft.|A1
+minecraft:poppy|die|Blume|Blumen|flower|bloecke|Die [[Blume]] ist rot.|The flower is red.|A1
+minecraft:red_mushroom|der|Pilz|Pilze|mushroom|bloecke|Der [[Pilz]] wächst im Dunkeln.|The mushroom grows in the dark.|A2
+# ---------------------------------------------------------------- WERKZEUGE & ITEMS
+minecraft:iron_sword|das|Schwert|Schwerter|sword|werkzeuge|Das [[Schwert]] ist scharf.|The sword is sharp.|A1
+minecraft:iron_pickaxe|die|Spitzhacke|Spitzhacken|pickaxe|werkzeuge|Ich brauche eine [[Spitzhacke]].|I need a pickaxe.|A2
+minecraft:iron_axe|die|Axt|Äxte|axe|werkzeuge|Die [[Axt]] ist scharf.|The axe is sharp.|A1
+minecraft:iron_shovel|die|Schaufel|Schaufeln|shovel|werkzeuge|Die [[Schaufel]] liegt im Sand.|The shovel is lying in the sand.|A1
+minecraft:iron_hoe|die|Hacke|Hacken|hoe|werkzeuge|Ich arbeite mit der [[Hacke]].|I work with the hoe.|A2
+minecraft:bow|der|Bogen|Bögen|bow|werkzeuge|Der [[Bogen]] ist stark.|The bow is strong.|A2
+minecraft:arrow|der|Pfeil|Pfeile|arrow|werkzeuge|Der [[Pfeil]] ist schnell.|The arrow is fast.|A2
+minecraft:shield|der|Schild|Schilde|shield|werkzeuge|Der [[Schild]] schützt mich.|The shield protects me.|A2
+minecraft:iron_helmet|der|Helm|Helme|helmet|werkzeuge|Der [[Helm]] schützt den Kopf.|The helmet protects the head.|A2
+minecraft:bucket|der|Eimer|Eimer|bucket|werkzeuge|Der [[Eimer]] ist leer.|The bucket is empty.|A2
+minecraft:stick|der|Stock|Stöcke|stick|werkzeuge|Der [[Stock]] ist kurz.|The stick is short.|A1
+minecraft:string|der|Faden|Fäden|string/thread|werkzeuge|Der [[Faden]] ist dünn.|The string is thin.|A2
+minecraft:feather|die|Feder|Federn|feather|werkzeuge|Die [[Feder]] ist leicht.|The feather is light.|A1
+minecraft:bone|der|Knochen|Knochen|bone|werkzeuge|Der [[Knochen]] ist weiß.|The bone is white.|A2
+minecraft:egg|das|Ei|Eier|egg|werkzeuge|Das [[Ei]] ist rund.|The egg is round.|A1
+minecraft:leather|das|Leder||leather|werkzeuge|Das [[Leder]] ist braun.|The leather is brown.|A2
+minecraft:paper|das|Papier|Papiere|paper|werkzeuge|Das [[Papier]] ist dünn.|The paper is thin.|A1
+minecraft:book|das|Buch|Bücher|book|werkzeuge|Ich lese ein [[Buch]].|I am reading a book.|A1
+minecraft:map|die|Karte|Karten|map|werkzeuge|Die [[Karte]] zeigt den Weg.|The map shows the way.|A1
+minecraft:compass|der|Kompass|Kompasse|compass|werkzeuge|Der [[Kompass]] zeigt nach Norden.|The compass points north.|A2
+minecraft:clock|die|Uhr|Uhren|clock/watch|werkzeuge|Die [[Uhr]] zeigt die Zeit.|The clock shows the time.|A1
+minecraft:glass_bottle|die|Flasche|Flaschen|bottle|werkzeuge|Die [[Flasche]] ist leer.|The bottle is empty.|A2
+minecraft:snowball|der|Schneeball|Schneebälle|snowball|werkzeuge|Der [[Schneeball]] ist kalt.|The snowball is cold.|A1
+minecraft:coal|die|Kohle||coal|werkzeuge|Die [[Kohle]] brennt lange.|The coal burns for a long time.|A1
+minecraft:iron_ingot|der|Eisenbarren|Eisenbarren|iron ingot|werkzeuge|Ich brauche einen [[Eisenbarren]].|I need an iron ingot.|A2
+minecraft:gold_ingot|der|Goldbarren|Goldbarren|gold ingot|werkzeuge|Der [[Goldbarren]] glänzt.|The gold ingot shines.|A2
+minecraft:diamond|der|Diamant|Diamanten|diamond|werkzeuge|Ich habe einen [[Diamanten]] gefunden.|I found a diamond.|A1
+minecraft:emerald|der|Smaragd|Smaragde|emerald|werkzeuge|Der Dorfbewohner möchte einen [[Smaragd]].|The villager wants an emerald.|A2
+minecraft:water_bucket|das|Wasser||water|werkzeuge|Das [[Wasser]] ist nass.|The water is wet.|A1
+minecraft:lava_bucket|die|Lava||lava|werkzeuge|Die [[Lava]] ist sehr heiß.|The lava is very hot.|A2
+# ---------------------------------------------------------------- ESSEN (food)
+minecraft:apple|der|Apfel|Äpfel|apple|essen|Ich esse einen [[Apfel]].|I am eating an apple.|A1
+minecraft:bread|das|Brot|Brote|bread|essen|Das [[Brot]] ist frisch.|The bread is fresh.|A1
+minecraft:cooked_beef|das|Steak|Steaks|steak|essen|Das [[Steak]] schmeckt gut.|The steak tastes good.|A1
+minecraft:cooked_chicken|das|Hähnchen|Hähnchen|chicken (meat)|essen|Das [[Hähnchen]] ist lecker.|The chicken is delicious.|A1
+minecraft:cooked_porkchop|das|Kotelett|Koteletts|pork chop|essen|Das [[Kotelett]] ist heiß.|The pork chop is hot.|A1
+minecraft:cod|der|Fisch|Fische|fish|essen|Der [[Fisch]] schwimmt im Wasser.|The fish swims in the water.|A1
+minecraft:milk_bucket|die|Milch||milk|essen|Die [[Milch]] ist weiß.|The milk is white.|A1
+minecraft:cake|der|Kuchen|Kuchen|cake|essen|Der [[Kuchen]] ist süß.|The cake is sweet.|A1
+minecraft:cookie|der|Keks|Kekse|cookie|essen|Ich möchte einen [[Keks]].|I would like a cookie.|A1
+minecraft:melon_slice|die|Melone|Melonen|melon|essen|Die [[Melone]] ist saftig.|The melon is juicy.|A1
+minecraft:sweet_berries|die|Beere|Beeren|berry|essen|Die [[Beere]] ist rot.|The berry is red.|A2
+minecraft:honey_bottle|der|Honig||honey|essen|Der [[Honig]] ist süß.|The honey is sweet.|A2
+minecraft:sugar|der|Zucker||sugar|essen|Der [[Zucker]] ist weiß.|The sugar is white.|A1
+minecraft:pumpkin_pie|der|Kürbiskuchen|Kürbiskuchen|pumpkin pie|essen|Der [[Kürbiskuchen]] ist lecker.|The pumpkin pie is delicious.|A2
+minecraft:mushroom_stew|der|Eintopf|Eintöpfe|stew|essen|Der [[Eintopf]] ist heiß.|The stew is hot.|A2
+minecraft:wheat|der|Weizen||wheat|essen|Der [[Weizen]] wächst auf dem Feld.|The wheat grows in the field.|A2
+minecraft:sugar_cane|das|Zuckerrohr||sugar cane|essen|Das [[Zuckerrohr]] wächst am Wasser.|The sugar cane grows by the water.|A2
+minecraft:carrot|die|Karotte|Karotten|carrot|essen|Die [[Karotte]] ist orange.|The carrot is orange.|A1
+minecraft:potato|die|Kartoffel|Kartoffeln|potato|essen|Die [[Kartoffel]] ist braun.|The potato is brown.|A1
+# ---------------------------------------------------------------- TIERE (animals)
+minecraft:cow|die|Kuh|Kühe|cow|tiere|Die [[Kuh]] gibt Milch.|The cow gives milk.|A1
+minecraft:pig|das|Schwein|Schweine|pig|tiere|Das [[Schwein]] ist rosa.|The pig is pink.|A1
+minecraft:sheep|das|Schaf|Schafe|sheep|tiere|Das [[Schaf]] hat weiße Wolle.|The sheep has white wool.|A1
+minecraft:chicken|das|Huhn|Hühner|chicken/hen|tiere|Das [[Huhn]] legt ein Ei.|The hen lays an egg.|A1
+minecraft:horse|das|Pferd|Pferde|horse|tiere|Das [[Pferd]] ist schnell.|The horse is fast.|A1
+minecraft:wolf|der|Wolf|Wölfe|wolf|tiere|Der [[Wolf]] ist mein Freund.|The wolf is my friend.|A1
+minecraft:cat|die|Katze|Katzen|cat|tiere|Die [[Katze]] schläft.|The cat is sleeping.|A1
+minecraft:fox|der|Fuchs|Füchse|fox|tiere|Der [[Fuchs]] ist schlau.|The fox is clever.|A1
+minecraft:bee|die|Biene|Bienen|bee|tiere|Die [[Biene]] macht Honig.|The bee makes honey.|A1
+minecraft:rabbit|das|Kaninchen|Kaninchen|rabbit|tiere|Das [[Kaninchen]] ist klein.|The rabbit is small.|A1
+minecraft:bat|die|Fledermaus|Fledermäuse|bat|tiere|Die [[Fledermaus]] fliegt nachts.|The bat flies at night.|A2
+minecraft:squid|der|Tintenfisch|Tintenfische|squid|tiere|Der [[Tintenfisch]] schwimmt.|The squid swims.|A2
+minecraft:dolphin|der|Delfin|Delfine|dolphin|tiere|Der [[Delfin]] ist klug.|The dolphin is smart.|A2
+minecraft:turtle|die|Schildkröte|Schildkröten|turtle|tiere|Die [[Schildkröte]] ist langsam.|The turtle is slow.|A2
+minecraft:parrot|der|Papagei|Papageien|parrot|tiere|Der [[Papagei]] spricht.|The parrot talks.|A2
+minecraft:panda|der|Panda|Pandas|panda|tiere|Der [[Panda]] isst Bambus.|The panda eats bamboo.|A1
+minecraft:llama|das|Lama|Lamas|llama|tiere|Das [[Lama]] spuckt.|The llama spits.|A2
+minecraft:polar_bear|der|Eisbär|Eisbären|polar bear|tiere|Der [[Eisbär]] lebt im Schnee.|The polar bear lives in the snow.|A2
+minecraft:frog|der|Frosch|Frösche|frog|tiere|Der [[Frosch]] springt.|The frog jumps.|A1
+minecraft:axolotl|der|Axolotl|Axolotl|axolotl|tiere|Der [[Axolotl]] ist rosa.|The axolotl is pink.|A2
+minecraft:goat|die|Ziege|Ziegen|goat|tiere|Die [[Ziege]] springt hoch.|The goat jumps high.|A2
+minecraft:salmon|der|Lachs|Lachse|salmon|tiere|Der [[Lachs]] schwimmt im Fluss.|The salmon swims in the river.|A2
+minecraft:silverfish|das|Silberfischchen|Silberfischchen|silverfish|tiere|Das [[Silberfischchen]] ist klein.|The silverfish is small.|A2
+# ---------------------------------------------------------------- MONSTER
+minecraft:zombie|der|Zombie|Zombies|zombie|monster|Der [[Zombie]] ist gefährlich.|The zombie is dangerous.|A2
+minecraft:skeleton|das|Skelett|Skelette|skeleton|monster|Das [[Skelett]] hat einen Bogen.|The skeleton has a bow.|A2
+minecraft:creeper|der|Creeper|Creeper|creeper|monster|Der [[Creeper]] explodiert.|The creeper explodes.|A2
+minecraft:spider|die|Spinne|Spinnen|spider|monster|Die [[Spinne]] ist groß.|The spider is big.|A2
+minecraft:enderman|der|Enderman|Endermen|enderman|monster|Der [[Enderman]] ist sehr groß.|The enderman is very tall.|A2
+minecraft:slime|der|Schleim|Schleime|slime|monster|Der [[Schleim]] springt.|The slime jumps.|A2
+minecraft:witch|die|Hexe|Hexen|witch|monster|Die [[Hexe]] wirft einen Trank.|The witch throws a potion.|A2
+minecraft:drowned|der|Ertrunkene|Ertrunkenen|drowned|monster|Der [[Ertrunkene]] lebt im Wasser.|The drowned lives in the water.|A2
+minecraft:phantom|das|Phantom|Phantome|phantom|monster|Das [[Phantom]] kommt nachts.|The phantom comes at night.|A2
+minecraft:ender_dragon|der|Enderdrache|Enderdrachen|ender dragon|monster|Der [[Enderdrache]] ist sehr gefährlich.|The ender dragon is very dangerous.|A2
+minecraft:pillager|der|Plünderer|Plünderer|pillager|monster|Der [[Plünderer]] hat eine Armbrust.|The pillager has a crossbow.|A2
+minecraft:villager|der|Dorfbewohner|Dorfbewohner|villager|monster|Der [[Dorfbewohner]] verkauft Brot.|The villager sells bread.|A1
+minecraft:iron_golem|der|Eisengolem|Eisengolems|iron golem|monster|Der [[Eisengolem]] ist stark.|The iron golem is strong.|A2
+# ---------------------------------------------------------------- NATUR (world)
+|der|Baum|Bäume|tree|natur|Der [[Baum]] ist hoch.|The tree is tall.|A1
+|der|Berg|Berge|mountain|natur|Der [[Berg]] ist steil.|The mountain is steep.|A1
+|der|Fluss|Flüsse|river|natur|Der [[Fluss]] ist breit.|The river is wide.|A1
+|das|Meer|Meere|sea/ocean|natur|Das [[Meer]] ist tief.|The sea is deep.|A1
+|der|See|Seen|lake|natur|Der [[See]] ist klar.|The lake is clear.|A2
+|die|Höhle|Höhlen|cave|natur|Die [[Höhle]] ist dunkel.|The cave is dark.|A2
+|der|Wald|Wälder|forest|natur|Der [[Wald]] ist still.|The forest is quiet.|A1
+|die|Wüste|Wüsten|desert|natur|Die [[Wüste]] ist heiß.|The desert is hot.|A2
+|die|Sonne|Sonnen|sun|natur|Die [[Sonne]] scheint.|The sun is shining.|A1
+|der|Mond|Monde|moon|natur|Der [[Mond]] ist hell.|The moon is bright.|A1
+|der|Stern|Sterne|star|natur|Der [[Stern]] leuchtet.|The star is glowing.|A2
+|die|Nacht|Nächte|night|natur|Die [[Nacht]] ist gefährlich.|The night is dangerous.|A1
+|der|Tag|Tage|day|natur|Der [[Tag]] ist lang.|The day is long.|A1
+|der|Regen||rain|natur|Der [[Regen]] ist kalt.|The rain is cold.|A1
+|das|Feuer|Feuer|fire|natur|Das [[Feuer]] ist heiß.|The fire is hot.|A1
+|der|Himmel||sky/heaven|natur|Der [[Himmel]] ist blau.|The sky is blue.|A1
+|die|Wolke|Wolken|cloud|natur|Die [[Wolke]] ist weiß.|The cloud is white.|A2
+|der|Blitz|Blitze|lightning|natur|Der [[Blitz]] ist laut.|The lightning is loud.|A2
+|das|Dorf|Dörfer|village|natur|Das [[Dorf]] ist klein.|The village is small.|A1
+|die|Burg|Burgen|castle|natur|Die [[Burg]] ist alt.|The castle is old.|A2
+|das|Haus|Häuser|house|natur|Das [[Haus]] ist neu.|The house is new.|A1
+|die|Brücke|Brücken|bridge|natur|Die [[Brücke]] ist lang.|The bridge is long.|A2
+|die|Welt|Welten|world|natur|Die [[Welt]] ist groß.|The world is big.|A1
+|die|Insel|Inseln|island|natur|Die [[Insel]] ist klein.|The island is small.|A2
+# ---------------------------------------------------------------- FARBEN (colors)
+minecraft:red_dye||rot||red|farben|Der Apfel ist [[rot]].|The apple is red.|A1
+minecraft:blue_dye||blau||blue|farben|Das Meer ist [[blau]].|The sea is blue.|A1
+minecraft:green_dye||grün||green|farben|Das Gras ist [[grün]].|The grass is green.|A1
+minecraft:yellow_dye||gelb||yellow|farben|Die Sonne ist [[gelb]].|The sun is yellow.|A1
+minecraft:black_dye||schwarz||black|farben|Die Nacht ist [[schwarz]].|The night is black.|A1
+minecraft:white_dye||weiß||white|farben|Der Schnee ist [[weiß]].|The snow is white.|A1
+minecraft:brown_dye||braun||brown|farben|Die Erde ist [[braun]].|The soil is brown.|A1
+minecraft:gray_dye||grau||gray/grey|farben|Der Stein ist [[grau]].|The stone is gray.|A1
+minecraft:orange_dye||orange||orange|farben|Der Kürbis ist [[orange]].|The pumpkin is orange.|A1
+minecraft:purple_dye||lila||purple|farben|Die Blume ist [[lila]].|The flower is purple.|A1
+minecraft:pink_dye||rosa||pink|farben|Das Schwein ist [[rosa]].|The pig is pink.|A1
+# ---------------------------------------------------------------- ZAHLEN (numbers)
+||eins||one|zahlen|Ich habe [[eins]] Schwert.|I have one sword.|A1
+||zwei||two|zahlen|Ich habe [[zwei]] Äpfel.|I have two apples.|A1
+||drei||three|zahlen|Es gibt [[drei]] Türen.|There are three doors.|A1
+||vier||four|zahlen|Ich brauche [[vier]] Holzbretter.|I need four planks.|A1
+||fünf||five|zahlen|Ich sehe [[fünf]] Schafe.|I see five sheep.|A1
+||sechs||six|zahlen|Die Truhe hat [[sechs]] Diamanten.|The chest has six diamonds.|A1
+||sieben||seven|zahlen|Die Woche hat [[sieben]] Tage.|The week has seven days.|A1
+||acht||eight|zahlen|Die Spinne hat [[acht]] Beine.|The spider has eight legs.|A1
+||neun||nine|zahlen|Ich habe [[neun]] Fackeln.|I have nine torches.|A1
+||zehn||ten|zahlen|Ich habe [[zehn]] Präsentationen.|I have ten presentations.|A1
+||elf||eleven|zahlen|Das Team hat [[elf]] Spieler.|The team has eleven players.|A1
+||zwölf||twelve|zahlen|Das Jahr hat [[zwölf]] Monate.|The year has twelve months.|A1
+||zwanzig||twenty|zahlen|Ich bin [[zwanzig]] Minuten hier.|I have been here for twenty minutes.|A1
+||hundert||hundred|zahlen|Das Dorf hat [[hundert]] Häuser.|The village has a hundred houses.|A1
+||tausend||thousand|zahlen|Die Burg ist [[tausend]] Jahre alt.|The castle is a thousand years old.|A1
+# ---------------------------------------------------------------- VERBEN (verbs, infinitive)
+||bauen||to build|verben|Ich [[baue]] ein Haus.|I am building a house. (bauen)|A1
+||graben||to dig|verben|Er [[gräbt]] ein Loch.|He is digging a hole. (graben)|A1
+||laufen||to run/to walk|verben|Wir [[laufen]] durch den Wald.|We run through the forest. (laufen)|A1
+||springen||to jump|verben|Der Frosch [[springt]] hoch.|The frog jumps high. (springen)|A1
+||schlafen||to sleep|verben|Ich [[schlafe]] in der Nacht.|I sleep at night. (schlafen)|A1
+||essen||to eat|verben|Wir [[essen]] Brot.|We eat bread. (essen)|A1
+||trinken||to drink|verben|Ich [[trinke]] Milch.|I drink milk. (trinken)|A1
+||kämpfen||to fight|verben|Der Ritter [[kämpft]] gegen den Drachen.|The knight fights against the dragon. (kämpfen)|A2
+||suchen||to search/to look for|verben|Ich [[suche]] Diamanten.|I am looking for diamonds. (suchen)|A1
+||finden||to find|verben|Ich [[finde]] eine Höhle.|I find a cave. (finden)|A1
+||sammeln||to collect|verben|Wir [[sammeln]] Holz.|We collect wood. (sammeln)|A2
+||arbeiten||to work|verben|Ich [[arbeite]] heute viel.|I work a lot today. (arbeiten)|A1
+||lernen||to learn|verben|Ich [[lerne]] Deutsch.|I am learning German. (lernen)|A1
+||sprechen||to speak|verben|Sie [[spricht]] sehr gut Englisch.|She speaks English very well. (sprechen)|A1
+||verstehen||to understand|verben|Ich [[verstehe]] das Wort.|I understand the word. (verstehen)|A1
+||schreiben||to write|verben|Er [[schreibt]] einen Satz.|He writes a sentence. (schreiben)|A1
+||lesen||to read|verben|Sie [[liest]] ein Buch.|She reads a book. (lesen)|A1
+||kaufen||to buy|verben|Ich [[kaufe]] Brot.|I buy bread. (kaufen)|A1
+||verkaufen||to sell|verben|Der Dorfbewohner [[verkauft]] Äpfel.|The villager sells apples. (verkaufen)|A2
+||öffnen||to open|verben|Ich [[öffne]] die Truhe.|I open the chest. (öffnen)|A1
+||schließen||to close|verben|Er [[schließt]] die Tür.|He closes the door. (schließen)|A1
+||sehen||to see|verben|Ich [[sehe]] einen Creeper.|I see a creeper. (sehen)|A1
+||hören||to hear|verben|Ich [[höre]] ein Geräusch.|I hear a noise. (hören)|A1
+||schwimmen||to swim|verben|Der Fisch [[schwimmt]] im See.|The fish swims in the lake. (schwimmen)|A1
+||fliegen||to fly|verben|Die Fledermaus [[fliegt]] nachts.|The bat flies at night. (fliegen)|A2
+||brauchen||to need|verben|Ich [[brauche]] Eisen.|I need iron. (brauchen)|A1
+||helfen||to help|verben|Der Golem [[hilft]] dem Dorf.|The golem helps the village. (helfen)|A1
+||geben||to give|verben|Die Kuh [[gibt]] Milch.|The cow gives milk. (geben)|A1
+||nehmen||to take|verben|Ich [[nehme]] den Diamanten.|I take the diamond. (nehmen)|A1
+||machen||to make/to do|verben|Was [[machst]] du?|What are you doing? (machen)|A1
+||gehen||to go|verben|Wir [[gehen]] nach Hause.|We go home. (gehen)|A1
+||kommen||to come|verben|Die Nacht [[kommt]].|The night is coming. (kommen)|A1
+||wohnen||to live (reside)|verben|Ich [[wohne]] in einem Dorf.|I live in a village. (wohnen)|A1
+||spielen||to play|verben|Wir [[spielen]] Minecraft.|We play Minecraft. (spielen)|A1
+||fragen||to ask|verben|Ich [[frage]] den Lehrer.|I ask the teacher. (fragen)|A1
+||antworten||to answer|verben|Er [[antwortet]] richtig.|He answers correctly. (antworten)|A1
+||präsentieren||to present|verben|Ich [[präsentiere]] morgen.|I am presenting tomorrow. (präsentieren)|B1
+||üben||to practice|verben|Wir [[üben]] jeden Tag.|We practice every day. (üben)|A2
+||vorbereiten||to prepare|verben|Ich [[bereite]] die Folien vor.|I am preparing the slides. (vorbereiten)|A2
+||anfangen||to begin/to start|verben|Wir [[fangen]] jetzt [[an]].|We are starting now. (anfangen)|A1
+||aufhören||to stop/to quit|verben|Ich [[höre]] um fünf [[auf]].|I stop at five. (aufhören)|A2
+# ---------------------------------------------------------------- ADJEKTIVE
+||groß||big/tall|adjektive|Der Berg ist [[groß]].|The mountain is big.|A1
+||klein||small|adjektive|Das Dorf ist [[klein]].|The village is small.|A1
+||schnell||fast/quick|adjektive|Das Pferd ist [[schnell]].|The horse is fast.|A1
+||langsam||slow|adjektive|Die Schildkröte ist [[langsam]].|The turtle is slow.|A1
+||gut||good|adjektive|Das Brot ist [[gut]].|The bread is good.|A1
+||schlecht||bad|adjektive|Das Wetter ist [[schlecht]].|The weather is bad.|A1
+||alt||old|adjektive|Die Burg ist [[alt]].|The castle is old.|A1
+||neu||new|adjektive|Das Haus ist [[neu]].|The house is new.|A1
+||schwer||heavy/difficult|adjektive|Die Aufgabe ist [[schwer]].|The task is difficult.|A1
+||leicht||light/easy|adjektive|Die Feder ist [[leicht]].|The feather is light.|A1
+||heiß||hot|adjektive|Die Lava ist [[heiß]].|The lava is hot.|A1
+||kalt||cold|adjektive|Das Eis ist [[kalt]].|The ice is cold.|A1
+||dunkel||dark|adjektive|Die Höhle ist [[dunkel]].|The cave is dark.|A1
+||hell||bright/light|adjektive|Der Mond ist [[hell]].|The moon is bright.|A1
+||gefährlich||dangerous|adjektive|Der Creeper ist [[gefährlich]].|The creeper is dangerous.|A2
+||müde||tired|adjektive|Ich bin [[müde]].|I am tired.|A1
+||hungrig||hungry|adjektive|Ich bin [[hungrig]].|I am hungry.|A1
+||glücklich||happy|adjektive|Der Spieler ist [[glücklich]].|The player is happy.|A1
+||stark||strong|adjektive|Der Golem ist [[stark]].|The golem is strong.|A1
+||schwach||weak|adjektive|Das Skelett ist [[schwach]].|The skeleton is weak.|A1
+||viel||much/a lot|adjektive|Ich habe [[viel]] Arbeit.|I have a lot of work.|A1
+||wenig||little/few|adjektive|Ich habe [[wenig]] Zeit.|I have little time.|A1
+||richtig||correct/right|adjektive|Die Antwort ist [[richtig]].|The answer is correct.|A1
+||falsch||wrong/false|adjektive|Die Antwort ist [[falsch]].|The answer is wrong.|A1
+||wichtig||important|adjektive|Die Präsentation ist [[wichtig]].|The presentation is important.|A1
+||fertig||finished/done/ready|adjektive|Ich bin [[fertig]].|I am done.|A1
+# ---------------------------------------------------------------- PHRASEN (phrases)
+||Hallo||hello|phrasen|[[Hallo]], wie geht es dir?|Hello, how are you?|A1
+||Guten Morgen||good morning|phrasen|[[Guten Morgen]], Steve!|Good morning, Steve!|A1
+||Guten Tag||good day/hello|phrasen|[[Guten Tag]], Herr Müller.|Good day, Mr. Müller.|A1
+||Guten Abend||good evening|phrasen|[[Guten Abend]], liebe Gäste.|Good evening, dear guests.|A1
+||Gute Nacht||good night|phrasen|[[Gute Nacht]], schlaf gut.|Good night, sleep well.|A1
+||Tschüss||bye|phrasen|[[Tschüss]], bis morgen!|Bye, see you tomorrow!|A1
+||Auf Wiedersehen||goodbye|phrasen|[[Auf Wiedersehen]], und danke.|Goodbye, and thanks.|A1
+||Bis später||see you later|phrasen|[[Bis später]], ich muss arbeiten.|See you later, I have to work.|A1
+||Bitte||please/you're welcome|phrasen|Ein Brot, [[bitte]].|A bread, please.|A1
+||Danke||thanks/thank you|phrasen|[[Danke]] für deine Hilfe.|Thanks for your help.|A1
+||Entschuldigung||sorry/excuse me|phrasen|[[Entschuldigung]], wo ist die Höhle?|Excuse me, where is the cave?|A1
+||Ja||yes|phrasen|[[Ja]], das stimmt.|Yes, that is right.|A1
+||Nein||no|phrasen|[[Nein]], danke.|No, thank you.|A1
+||Wie geht's?||how are you?|phrasen|Hallo Alex, [[wie geht's]]?|Hi Alex, how are you?|A1
+||Gut, danke||fine, thanks|phrasen|Mir geht es [[gut, danke]].|I am fine, thanks.|A1
+||Ich verstehe nicht||I don't understand|phrasen|[[Ich verstehe nicht]], bitte langsamer.|I don't understand, slower please.|A1
+||Wie viel kostet das?||how much is that?|phrasen|[[Wie viel kostet das]] Brot?|How much does the bread cost?|A1
+||Wo ist die Toilette?||where is the toilet?|phrasen|Entschuldigung, [[wo ist die Toilette]]?|Excuse me, where is the toilet?|A1
+||Ich heiße Steve||my name is Steve|phrasen|Hallo, [[ich heiße Steve]].|Hello, my name is Steve.|A1
+||Ich komme aus Polen||I come from Poland|phrasen|[[Ich komme aus Polen]].|I come from Poland.|A1
+||Sprechen Sie Englisch?||do you speak English?|phrasen|Entschuldigung, [[sprechen Sie Englisch]]?|Excuse me, do you speak English?|A1
+||Ich lerne Deutsch||I am learning German|phrasen|[[Ich lerne Deutsch]] seit einem Monat.|I have been learning German for a month.|A1
+||Kein Problem||no problem|phrasen|[[Kein Problem]], ich helfe dir.|No problem, I will help you.|A1
+||Viel Glück||good luck|phrasen|[[Viel Glück]] bei der Präsentation!|Good luck with the presentation!|A1
+||Prost||cheers|phrasen|[[Prost]], auf das Leben!|Cheers, to life!|A1
+||Willkommen||welcome|phrasen|[[Willkommen]] in meinem Dorf.|Welcome to my village.|A1
+||Genau||exactly|phrasen|[[Genau]], das ist richtig.|Exactly, that is right.|A1
+# ---------------------------------------------------------------- ARBEIT & UNI (work and study)
+|die|Präsentation|Präsentationen|presentation|arbeit|Die [[Präsentation]] ist morgen.|The presentation is tomorrow.|A1
+|die|Folie|Folien|slide|arbeit|Die erste [[Folie]] ist fertig.|The first slide is finished.|A2
+|der|Vortrag|Vorträge|talk/lecture|arbeit|Der [[Vortrag]] dauert zehn Minuten.|The talk lasts ten minutes.|B1
+|die|Aufgabe|Aufgaben|task/assignment|arbeit|Die [[Aufgabe]] ist schwer.|The task is difficult.|A1
+|die|Frist|Fristen|deadline|arbeit|Die [[Frist]] ist am Freitag.|The deadline is on Friday.|B1
+|die|Pause|Pausen|break|arbeit|Ich mache eine [[Pause]].|I am taking a break.|A1
+|die|Arbeit|Arbeiten|work/paper|arbeit|Die [[Arbeit]] macht Spaß.|The work is fun.|A1
+|das|Ziel|Ziele|goal/target|arbeit|Das [[Ziel]] ist klar.|The goal is clear.|A2
+|der|Plan|Pläne|plan|arbeit|Ich habe einen [[Plan]].|I have a plan.|A1
+|die|Idee|Ideen|idea|arbeit|Das ist eine gute [[Idee]].|That is a good idea.|A1
+|das|Thema|Themen|topic|arbeit|Das [[Thema]] ist interessant.|The topic is interesting.|A1
+|die|Sprache|Sprachen|language|arbeit|Deutsch ist eine schöne [[Sprache]].|German is a beautiful language.|A1
+|das|Wort|Wörter|word|arbeit|Das [[Wort]] ist neu.|The word is new.|A1
+|der|Satz|Sätze|sentence|arbeit|Der [[Satz]] ist kurz.|The sentence is short.|A1
+|die|Frage|Fragen|question|arbeit|Ich habe eine [[Frage]].|I have a question.|A1
+|die|Antwort|Antworten|answer|arbeit|Die [[Antwort]] ist richtig.|The answer is correct.|A1
+|die|Zeit||time|arbeit|Ich habe keine [[Zeit]].|I have no time.|A1
+|die|Woche|Wochen|week|arbeit|Die [[Woche]] hat sieben Tage.|The week has seven days.|A1
+|der|Computer|Computer|computer|arbeit|Der [[Computer]] ist an.|The computer is on.|A1
+|der|Bildschirm|Bildschirme|screen|arbeit|Der [[Bildschirm]] ist hell.|The screen is bright.|A1
+|die|Tastatur|Tastaturen|keyboard|arbeit|Die [[Tastatur]] ist neu.|The keyboard is new.|A1
+|das|Ergebnis|Ergebnisse|result|arbeit|Das [[Ergebnis]] ist gut.|The result is good.|A2
+|die|Prüfung|Prüfungen|exam|arbeit|Die [[Prüfung]] ist schwer.|The exam is difficult.|A2
+|der|Kurs|Kurse|course|arbeit|Der [[Kurs]] beginnt um acht.|The course starts at eight.|A1
+|die|Universität|Universitäten|university|arbeit|Die [[Universität]] ist groß.|The university is big.|A2
+|der|Lehrer|Lehrer|teacher (male)|arbeit|Der [[Lehrer]] erklärt das Wort.|The teacher explains the word.|A1
+|die|Lehrerin|Lehrerinnen|teacher (female)|arbeit|Die [[Lehrerin]] ist freundlich.|The teacher is friendly.|A1
+|der|Fehler|Fehler|mistake/error|arbeit|Ein [[Fehler]] ist okay.|A mistake is okay.|A2
+|die|Übung|Übungen|exercise/practice|arbeit|Die [[Übung]] ist leicht.|The exercise is easy.|A2
+|der|Erfolg|Erfolge|success|arbeit|Der [[Erfolg]] kommt mit Übung.|Success comes with practice.|A2

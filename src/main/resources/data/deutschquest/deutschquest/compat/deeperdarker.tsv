@@ -1,0 +1,73 @@
+# German names for deeperdarker (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+deeperdarker:cobbled_gloomslate_slab|die|Bruchdüsterschieferstufe||Cobbled Gloomslate Slab|mods|||A1
+deeperdarker:cobbled_gloomslate_stairs|die|Bruchdüsterschiefertreppe||Cobbled Gloomslate Stairs|mods|||A1
+deeperdarker:cobbled_gloomslate_wall|die|Bruchdüsterschiefermauer||Cobbled Gloomslate Wall|mods|||A1
+deeperdarker:cobbled_gloomslate|der|Bruchdüsterschiefer||Cobbled Gloomslate|mods|||A1
+deeperdarker:cobbled_sculk_stone_slab|die|Bruchsculkgesteinsstufe||Cobbled Sculk Stone Slab|mods|||A1
+deeperdarker:cobbled_sculk_stone_stairs|die|Bruchsculkgesteinstreppe||Cobbled Sculk Stone Stairs|mods|||A1
+deeperdarker:cobbled_sculk_stone_wall|die|Bruchsculkgesteinswand||Cobbled Sculk Stone Wall|mods|||A1
+deeperdarker:cobbled_sculk_stone|das|Bruchsculkgestein||Cobbled Sculk Stone|mods|||A1
+deeperdarker:echo_boat|das|Echoholzboot||Echo Boat|mods|||A1
+deeperdarker:echo_button|der|Echoholzknopf||Echo Button|mods|||A1
+deeperdarker:echo_door|die|Echoholztür||Echo Door|mods|||A1
+deeperdarker:echo_fence|der|Echoholzzaun||Echo Fence|mods|||A1
+deeperdarker:echo_leaves|das|Echolaub||Echo Leaves|mods|||A1
+deeperdarker:echo_log|der|Echostamm||Echo Log|mods|||A1
+deeperdarker:echo_planks|der|Echoholzbretter||Echo Planks|mods|||A1
+deeperdarker:echo_pressure_plate|die|Echoholzdruckplatte||Echo Pressure Plate|mods|||A1
+deeperdarker:echo_slab|die|Echoholzstufe||Echo Slab|mods|||A1
+deeperdarker:echo_soil|der|Echoboden||Echo Soil|mods|||A1
+deeperdarker:echo_stairs|die|Echoholztreppe||Echo Stairs|mods|||A1
+deeperdarker:echo_trapdoor|die|Echoholzfalltür||Echo Trapdoor|mods|||A1
+deeperdarker:echo_wood|das|Echoholz||Echo Wood|mods|||A1
+deeperdarker:gloomslate_brick_slab|die|Düsterschieferziegelstufe||Gloomslate Brick Slab|mods|||A1
+deeperdarker:gloomslate_brick_stairs|die|Düsterschieferziegeltreppe||Gloomslate Brick Stairs|mods|||A1
+deeperdarker:gloomslate_brick_wall|die|Düsterschieferziegelmauer||Gloomslate Brick Wall|mods|||A1
+deeperdarker:gloomslate_bricks|der|Düsterschieferziegel||Gloomslate Bricks|mods|||A1
+deeperdarker:gloomslate_coal_ore|die|Finsterschiffer-Steinkohle||Gloomslate Coal Ore|mods|||A1
+deeperdarker:gloomslate_copper_ore|das|Finsterschiffer-Kupfererz||Gloomslate Copper Ore|mods|||A1
+deeperdarker:gloomslate_gold_ore|das|Finsterschiffer-Golderz||Gloomslate Gold Ore|mods|||A1
+deeperdarker:gloomslate_iron_ore|das|Finsterschiffer-Eisenerz||Gloomslate Iron Ore|mods|||A1
+deeperdarker:gloomslate_redstone_ore|das|Finsterschiffer-Redstone-Erz||Gloomslate Redstone Ore|mods|||A1
+deeperdarker:gloomslate_slab|die|Finsterschieferstufe||Gloomslate Slab|mods|||A1
+deeperdarker:gloomslate_stairs|die|Finsterschiefertreppe||Gloomslate Stairs|mods|||A1
+deeperdarker:gloomslate_tile_slab|die|Düsterschieferfliesenstufe||Gloomslate Tile Slab|mods|||A1
+deeperdarker:gloomslate_tile_stairs|die|Düsterschieferfliesentreppe||Gloomslate Tile Stairs|mods|||A1
+deeperdarker:gloomslate_tile_wall|die|Düsterschieferfliesenmauer||Gloomslate Tile Wall|mods|||A1
+deeperdarker:gloomslate_wall|die|Düsterschiefermauer||Gloomslate Wall|mods|||A1
+deeperdarker:gloomslate|der|Finsterschiffer||Gloomslate|mods|||A1
+deeperdarker:sculk_bone|der|Sculkknochen||Sculk Bone|mods|||A1
+deeperdarker:sculk_gleam|der|Sculkglanz||Sculk Gleam|mods|||A1
+deeperdarker:sculk_leech|der|Sculk-Egel||Sculk Leech|mods|||A1
+deeperdarker:sculk_snapper|der|Sculk-Schnapper||Sculk Snapper|mods|||A1
+deeperdarker:sculk_stone_brick_slab|die|Sculkgesteinziegelstufe||Sculk Stone Brick Slab|mods|||A1
+deeperdarker:sculk_stone_brick_stairs|die|Sculkgesteinziegeltreppe||Sculk Stone Brick Stairs|mods|||A1
+deeperdarker:sculk_stone_brick_wall|die|Sculkgesteinziegelwand||Sculk Stone Brick Wall|mods|||A1
+deeperdarker:sculk_stone_bricks|der|Sculkgesteinziegel||Sculk Stone Bricks|mods|||A1
+deeperdarker:sculk_stone_coal_ore|die|Sculkgestein-Steinkohle||Sculk Stone Coal Ore|mods|||A1
+deeperdarker:sculk_stone_copper_ore|das|Sculkgestein-Kupfererz||Sculk Stone Copper Ore|mods|||A1
+deeperdarker:sculk_stone_gold_ore|das|Sculkgestein-Golderz||Sculk Stone Gold Ore|mods|||A1
+deeperdarker:sculk_stone_iron_ore|das|Sculkgestein-Eisenerz||Sculk Stone Iron Ore|mods|||A1
+deeperdarker:sculk_stone_redstone_ore|das|Sculkgestein-Redstone-erz||Sculk Stone Redstone Ore|mods|||A1
+deeperdarker:sculk_stone_slab|die|Sculkgesteinsstufe||Sculk Stone Slab|mods|||A1
+deeperdarker:sculk_stone_stairs|die|Sculkgesteinstreppe||Sculk Stone Stairs|mods|||A1
+deeperdarker:sculk_stone_tile_slab|die|Sculksteinfliesenstufe||Sculk Stone Tile Slab|mods|||A1
+deeperdarker:sculk_stone_tile_stairs|die|Sculksteinfliesentreppe||Sculk Stone Tile Stairs|mods|||A1
+deeperdarker:sculk_stone_tile_wall|die|Sculksteinfliesenmauer||Sculk Stone Tile Wall|mods|||A1
+deeperdarker:sculk_stone_wall|die|Sculkgesteinswand||Sculk Stone Wall|mods|||A1
+deeperdarker:sculk_stone|das|Sculkgestein||Sculk Stone|mods|||A1
+deeperdarker:sculk_tendrils_plant|die|Sculkrankenpflanze||Sculk Tendrils Plant|mods|||A1
+deeperdarker:sculk_transmitter|der|Sculksender||Sculk Transmitter|mods|||A1
+deeperdarker:sculk_vines_plant|die|Sculkrankenpflanze||Sculk Vines Plant|mods|||A1
+deeperdarker:soul_dust|der|Seelenstaub||Soul Dust|mods|||A1
+deeperdarker:stalker|der|Beobachter||Stalker|mods|||C1
+deeperdarker:warden_boots|der|Wärterstiefel||Warden Boots|mods|||A1
+deeperdarker:warden_carapace|der|Wärterpanzer||Warden Carapace|mods|||A1
+deeperdarker:warden_chestplate|der|Wärterharnisch||Warden Chestplate|mods|||A1
+deeperdarker:warden_helmet|der|Wärterhelm||Warden Helmet|mods|||A1
+deeperdarker:warden_hoe|die|Wärterhacke||Warden Hoe|mods|||A1
+deeperdarker:warden_leggings|der|Wärterbeinschutz||Warden Leggings|mods|||A1
+deeperdarker:warden_pickaxe|die|Wärterspitzhacke||Warden Pickaxe|mods|||A1
+deeperdarker:warden_shovel|die|Wärterschaufel||Warden Shovel|mods|||A1
+deeperdarker:warden_sword|das|Wärterschwert||Warden Sword|mods|||A1

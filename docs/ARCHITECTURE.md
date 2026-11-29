@@ -1,0 +1,135 @@
+# Architecture
+
+A code tour of `src/main/java/dev/deutschquest/` (about 7,000 lines). Mod id `deutschquest`, package `dev.deutschquest`, entry class `DeutschQuest`.
+
+## Design principles
+
+1. **The server owns the game.** Questions, grading, rewards and punishments run on the server thread. The client only shows a screen and sends the answer back.
+2. **No registry entries.** The mod adds no blocks, items or entities (the "stamp" is vanilla paper with an NBT flag; punishment monsters are vanilla and modded mobs).
+   The only registry entry is a global-loot-modifier codec, which Forge does not sync, so a client without the mod can still join.
+3. **Data, not code.** German content, quests, gates and structures are data files; Java loads and indexes them.
+4. **Optional everything.** FTB Quests, Waystones/Balm and Jade are compile-only dependencies, touched only when the mod is present.
+5. **Pure logic stays pure.** `Answers`, `Grammar`, `Vocab`, `Word`, `Levels`, `Catalog` contain no Minecraft classes.
+
+## Startup order
+
+| Step | Where | What |
+|---|---|---|
+| Mod construction | `DeutschQuest()` | Registers the loot-modifier codec (`DeferredRegister`), the `setup` listener, and the event handler objects `Events`, `Moments`, `Fishing` on the Forge bus |
+| `FMLCommonSetupEvent` | `DeutschQuest.setup` | `Settings.load` → `QuestInstaller.install` → `WaystonesCompat.init` (if Waystones and Balm are loaded) → `Vocab.ensureLoaded` → `Packs.loadExternal` → `Lore.load` → `Net.register` |
+| `FMLClientSetupEvent` | `DeutschQuestClient.ModBus` | Loads vocabulary on the client, wires the packet handlers to `QuestionScreen`, decides whether the crosshair label is on (off if Jade is installed) |
+| `RegisterCommandsEvent` | `DeutschQuest.onCommands` | `Commands.register`; test commands if `-Ddq.test` is set |
+| `ServerStartedEvent` | `DeutschQuest.onStarted` | `Fishing.selfCheck`, (`QuestCheck.run` in test mode), `Packs.validate`, `Lore.validate`, `Punish.discover` |
+
+`Packs.loadExternal` loads, in this order: content shipped by other mods (`data/<modid>/deutschquest/…`), the config folder, the compat name packs (`compat/index.txt`, only installed
+mods), and plugins found by `ServiceLoader` (`BuiltinPlugin` is one). `Platform` hides the loader-specific lookups (config dir, mod list, a mod's root path).
+
+## Question lifecycle
+
+```
+trigger (event, command, minigame)
+   └─> Quiz.ask / Quiz.next / Quiz.startRound
+         ├─ pick an Item (Word or GrammarItem): Leitner box + study range, or the given item
+         ├─ build(PlayerData, Item, box, fresh)  →  Question {kind, options, correct, hard, reading, callback, intro}
+         ├─ PENDING[uuid] = question
+         └─ send()  ──────────────►  Net.Question packet → QuestionScreen   (or chat lines + buttons if the client lacks the mod)
+                                                         │
+player answers ──► Net.Answer / chat / /deutsch pick ────┘
+   └─> Quiz.answer(player, text)
+         ├─ reading phase? show the question without the passage and return
+         ├─ grade (choice index, or Answers.check* for typed answers) → CORRECT | ALMOST | WRONG
+         └─> finish(): feedback text, deck update, rewards, Punish.onWrong / onCorrect, DeutschQuestEvents.ANSWERED
+               ├─ callback != null: hand the verdict to the caller (chest, trade, fishing, waystone, …)
+               └─ else afterQuestion(): next question of a round, combo, daily goal
+```
+
+`PENDING` holds at most one question per player. A *callback question* (`q.callback != null`) cannot be hinted; skipping it grades it as wrong.
+`Question.reading` is the hard-mode first phase (passage alone, one button).
+
+`Quiz.build` decides the question kind from the Leitner box (one box higher in hard mode, except for brand-new words): box 1 is a choice (German↔English), box 2 adds the article question and cloze, box 3 is mostly typed (plus article and cloze), box 4 and above are typed or cloze. In hard mode the article question is dropped.
+`distractors` and `padOptions` implement the hard-mode option rules (same word class/article/length; answers of related questions that share words with the passage).
+
+## Networking (`Net`)
+
+One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote version (`clientAcceptedVersions(v -> true)`), so the client part is optional.
+
+| Message | Direction | Content |
+|---|---|---|
+| `Question` | server → client | Text lines (as components), option strings, `canHint` |
+| `Hint` | server → client | One component shown at the bottom of the screen |
+| `Answer` | client → server | The typed text or option number |
+| `Action` | client → server | `0` hint, `1` skip, `2` open the menu, anything else cancels a dialog |
+
+`Net.dialog(player, lines, options, handler)` shows a choice dialog (the menu, settings) with the same screen and returns the 0-based index (or -1) to `handler`. Without the client it falls back to
+chat buttons (`/deutsch wahl N`). `Net.supportsScreen` asks `CHANNEL.isRemotePresent(connection)`, guarded against a missing connection (fake players in tests).
+
+## Persistence
+
+`DataStore` is a `SavedData` named `deutschquest` in the overworld's data storage: a map UUID → `PlayerData`. `PlayerData.toNbt/fromNbt` write every field; a new field must
+supply a default for old saves (see `hardQuestions`). `of(uuid)` marks the data dirty and rolls the day counters.
+
+## Event hooks (`Events`, `Moments`, `Fishing`)
+
+| Forge event | Handler | Purpose |
+|---|---|---|
+| `PlayerLoggedInEvent`, `PlayerLoggedOutEvent`, `PlayerEvent.Clone` + `PlayerRespawnEvent` | `Events` | Reset state, detach boss bars from the old player entity after respawn, call `Revive.onRespawn` |
+| `TickEvent.ServerTickEvent` (END) | `Events.onTick` | Once per second: `Punish.tick`, then for each player `everySecond` (focus, task bar, gates, revive, minigames, biome label, `Lore.tick`, `Moments.tick`, daily-goal bonus, inventory scan for word discovery, periodic pop-up quiz) |
+| `ServerChatEvent` | `Events.onChat` | A typed answer while a question is open (message cancelled; `!` prefix = normal chat) |
+| `PlayerSleepInBedEvent` | `Events` | Good-night riddle (`Minigames.allowSleep`) |
+| `BlockEvent.BreakEvent` | `Events` | Gates, word discovery, crop/ore bonus questions |
+| `AttackEntityEvent`, `LivingDeathEvent` | `Events` | Word discovery, `Lore.onKill`, boss victory speech, tutoring-monster kills |
+| `PlayerInteractEvent.EntityInteract` | `Events` | Teacher villager, `Trading.onUse`, entity gates, hard-focus lock |
+| `PlayerInteractEvent.RightClickBlock` | `Events` | `Chests.onUse`, `Moments.onLectern`, block/item gates |
+| `PlayerInteractEvent.RightClickItem` | `Events` | The stamp (`Stempel.use`), hard-focus lock |
+| `PlayerWakeUpEvent` | `Moments` | Weather report |
+| `TickEvent.ServerTickEvent` | `Fishing` | Reads the bobber's `biting` flag |
+
+The interact events are cancelled with `setCanceled(true)` + `setCancellationResult(FAIL | SUCCESS)` (`Events.deny`). Both hands fire the events; handlers
+only act on the main hand, and server side only (`!level.isClientSide`).
+
+**Fishing** reads `FishingHook.biting`, a private field. It is reached through `ObfuscationReflectionHelper.findField(FishingHook.class, "f_37099_")` (the SRG name, valid at runtime in
+production). `Fishing.selfCheck()` runs at server start and switches the feature off with a warning if the field cannot be found (a different Forge/mapping version).
+
+## Class reference
+
+| Class | Role |
+|---|---|
+| `DeutschQuest` | Mod entry point, startup order, `data(player)` accessor |
+| `Settings` | `settings.json` (public static fields, defaults, parser) |
+| `Platform` | Config dir, mod list, a mod's root path |
+| `Vocab`, `Word`, `Grammar`, `GrammarItem`, `Item`, `Catalog`, `Levels` | Content model and indexes (pure logic) |
+| `Packs` | Loads content from other mods, the config folder, compat packs and plugins; validates ids |
+| `Answers` | Answer checking: normalisation, one-typo tolerance, article rules, cloze (pure logic) |
+| `Quiz` | Question picking, building, sending, grading, rounds, rewards; the hard-mode rules |
+| `Net` | Channel, packets, dialogs, chat fallback |
+| `PlayerData`, `DataStore` | Per-player state and its saved-data holder |
+| `Events` | Most Forge event handlers; the per-second ticker; welcome message; teacher villager |
+| `Moments` | Boss riddles, near-death call, portal question, weather report, lecterns |
+| `Chests`, `Trading`, `Fishing` | The three "built into the action" hooks |
+| `Minigames` | Artikel-Tore, Wortjagd, Satzbau, bonus questions, sleep riddle, victory speech |
+| `Punish` | Tutoring monsters: discovery of the mob pool, spawning, tracking, escalation |
+| `Revive`, `Work`, `Stempel` | Death lock and ghosts; tasks, focus timer, strict mode; the paper stamp and the in-game menu |
+| `Gates` | Data-driven locks |
+| `Lore`, `Journal` | Story entries (triggers, polling, rewards) and the per-mod journal books |
+| `QuestInstaller`, `QuestCheck` | Writes FTB Quests chapters for installed mods; test-only id checker |
+| `StructureBooks` | Global loot modifier that adds Fundstück books |
+| `Commands` | `/deutsch`, `/aufgabe`, `/fokus` (operator tools and chat fallbacks) |
+| `Msg` | Chat text helpers (German with an English hover, buttons, titles) |
+| `Api`, `BuiltinPlugin`, `api/*` | The plugin API and event listeners for other mods |
+| `compat/WaystonesCompat` | Balm event handlers for Waystones |
+| `compat/JadeCompat` | Jade plugin (`@WailaPlugin`) |
+| `client/DeutschQuestClient` | Key bindings, tooltip hook, crosshair label, packet wiring |
+| `client/QuestionScreen` | The pausing screen |
+
+## Client code isolation
+
+Client classes live in `dev.deutschquest.client` and are registered with `@Mod.EventBusSubscriber(value = Dist.CLIENT)` (nested `ModBus` and `ForgeBus` classes), so a dedicated server never loads them.
+`Net` carries `clientQuestion`/`clientHint` hooks (plain static `Consumer`s) that the client sets in its setup event; the common code never references client classes.
+
+## Optional integrations
+
+* **Waystones** (`WaystonesCompat`): Balm's event bus (`Balm.getEvents().onEvent(WaystoneTeleportEvent.Pre.class, …)`). The handler cancels the `Pre` event, asks a question, and on a right answer calls
+  `WaystonesAPI.forceTeleport(context)` after zeroing the XP cost and cooldown. Cancelling makes Waystones print its own "cancelled" line.
+* **Jade** (`JadeCompat`): a `@WailaPlugin` class that Jade finds by annotation scan; it is never loaded without Jade.
+* **FTB Quests**: no code dependency; `QuestInstaller` writes SNBT files.
+* All three are compiled against jars in `compile-libs/` (compile-only, downloaded by Gradle, never shipped).

@@ -1,0 +1,316 @@
+# Grammar exercises. Fields (pipe separated):
+# level | topic | prompt (blank = ____, or a "which is correct?" prompt with options) | accepted answers (separated by /) | options (a/b/c, optional; the first answer must be one of them) | rule (German) | rule (English)
+# ======================================================================= ARTIKEL (articles, nominative / accusative)
+A1|artikel|Das ist ____ Apfel.|ein|ein/eine/einen|Nominativ maskulin: ein Apfel.|Nominative masculine: ein Apfel.
+A1|artikel|Ich sehe ____ Hund.|einen|ein/eine/einen|Akkusativ maskulin: einen Hund.|Accusative masculine: einen.
+A1|artikel|Ich habe ____ Katze.|eine|ein/eine/einen|Feminin bleibt im Akkusativ gleich: eine.|Feminine stays the same in the accusative: eine.
+A1|artikel|Er kauft ____ Buch.|ein|ein/eine/einen|Neutrum Akkusativ = Nominativ: ein Buch.|Neuter accusative = nominative: ein.
+A1|artikel|Wir essen ____ Brot.|das||Neutrum Akkusativ: das Brot.|Neuter accusative: das Brot.
+A1|artikel|Ich kenne ____ Mann dort.|den|der/den/dem|Akkusativ maskulin: den Mann.|Accusative masculine: den.
+A1|artikel|____ Kind spielt im Garten.|Das|Der/Die/Das|Kind ist Neutrum: das Kind.|Kind is neuter: das Kind.
+A1|artikel|Wir besuchen ____ Lehrerin.|die|die/der/den|Feminin Akkusativ: die Lehrerin.|Feminine accusative: die.
+# ======================================================================= KASUS (dative)
+A1|kasus|Ich gebe ____ Mann das Buch.|dem|dem/den/der|Dativ maskulin: dem Mann.|Dative masculine: dem.
+A1|kasus|Sie hilft ____ Kind.|dem|dem/das/den|helfen + Dativ: dem Kind.|helfen takes the dative: dem Kind.
+A1|kasus|Er schenkt ____ Frau Blumen.|der|der/die/den|Dativ feminin: der Frau.|Dative feminine: der.
+A2|kasus|Das Buch gehört ____ Lehrerin.|der|der/die/dem|gehören + Dativ: der Lehrerin.|gehören takes the dative.
+A2|kasus|Wir danken ____ Kindern.|den||Dativ Plural: den Kindern (+n).|Dative plural: den Kindern.
+A2|kasus|Ich frage ____ Lehrerin.|die|die/der/den|fragen + Akkusativ: die Lehrerin.|fragen takes the accusative.
+A2|kasus|Ich antworte ____ Lehrerin.|der|die/der/den|antworten + Dativ: der Lehrerin.|antworten takes the dative.
+B1|kasus|Der Lehrer gibt ____ Schüler ein Buch.|dem|dem/den/der|Schüler ist ein schwaches Nomen: dem Schüler (Dativ).|Schüler: dative singular is dem Schüler.
+# ======================================================================= PRÄPOSITIONEN
+A1|praeposition|Ich fahre ____ dem Bus.|mit|mit/für/durch|mit + Dativ.|mit takes the dative.
+A1|praeposition|Das Geschenk ist ____ dich.|für|für/mit/bei|für + Akkusativ.|für takes the accusative.
+A2|praeposition|Wir gehen ____ den Park.|durch|durch/bei/aus|durch + Akkusativ.|durch takes the accusative.
+A2|praeposition|Er wohnt ____ seiner Tante.|bei|bei/zu/nach|bei + Dativ: wo? (Person).|bei + dative.
+A2|praeposition|Ich komme ____ Deutschland.|aus|aus/von/nach|aus + Land/Stadt: Herkunft.|aus for origin.
+A2|praeposition|Sie arbeitet ____ drei Jahren hier.|seit|seit/vor/nach|seit + Dativ: Dauer bis jetzt.|seit: duration up to now.
+A2|praeposition|Das Bild hängt ____ der Wand.|an|an/auf/in|Wechselpräposition + Dativ (wo?): an der Wand.|two-way preposition + dative (where?).
+A2|praeposition|Ich lege das Buch auf ____ Tisch.|den|den/dem/der|Wechselpräposition + Akkusativ (wohin?): auf den Tisch.|two-way preposition + accusative (where to?).
+A2|praeposition|Das Buch liegt auf ____ Tisch.|dem|den/dem/der|Wechselpräposition + Dativ (wo?): auf dem Tisch.|two-way preposition + dative (where?).
+A2|praeposition|Wir fahren ____ Berlin.|nach|nach/in/zu|nach + Stadt ohne Artikel.|nach with cities.
+A2|praeposition|____ Montag gehe ich schwimmen.|Am||am + Wochentag.|am + weekday.
+A2|praeposition|____ Juli fahren wir weg.|Im||im + Monat.|im + month.
+A2|praeposition|Wir treffen uns ____ acht Uhr.|um||um + Uhrzeit.|um + clock time.
+A2|praeposition|____ dem Essen gehe ich spazieren.|Nach|Nach/Vor/Bei|nach + Dativ: zeitlich danach.|nach + dative: afterwards.
+B1|praeposition|Wegen ____ Regens bleiben wir zu Hause.|des|des/dem/den|wegen + Genitiv: des Regens.|wegen + genitive.
+B1|praeposition|Trotz ____ Kälte gehen wir spazieren.|der|der/die/dem|trotz + Genitiv: der Kälte.|trotz + genitive.
+B1|praeposition|Während ____ Sommers war es heiß.|des|des/dem/den|während + Genitiv.|während + genitive.
+B2|praeposition|Infolge ____ Unwetters fielen die Flüge aus.|des|des/dem/den|infolge + Genitiv.|infolge + genitive.
+B2|praeposition|Aufgrund ____ hohen Kosten wurde das Projekt gestoppt.|der|der/den/dem|aufgrund + Genitiv: der hohen Kosten.|aufgrund + genitive.
+B2|praeposition|Angesichts ____ Lage müssen wir sofort handeln.|der|der/die/dem|angesichts + Genitiv.|angesichts + genitive.
+C1|praeposition|Hinsichtlich ____ Kosten gibt es keine Probleme.|der|der/den/die|hinsichtlich + Genitiv.|hinsichtlich + genitive.
+C1|praeposition|Mittels ____ Verfahrens wurde die Probe untersucht.|eines|eines/einem/einen|mittels + Genitiv (formell).|mittels + genitive (formal).
+C1|praeposition|Entgegen ____ Erwartung kam niemand.|der|der/die/dem|entgegen + Dativ: der Erwartung.|entgegen + dative.
+# ======================================================================= PERSONALPRONOMEN & POSSESSIV
+A1|pronomen|Das ist ____ Buch. (ich)|mein||Possessivartikel: mein Buch.|possessive: mein.
+A1|pronomen|Er liebt ____ Frau. (er)|seine||seine Frau (er → sein-).|seine Frau.
+A1|pronomen|Sie besucht ____ Eltern. (sie, Singular)|ihre||ihre Eltern.|ihre Eltern.
+A1|pronomen|Wir lieben ____ Haus. (wir)|unser||unser Haus.|unser Haus.
+A2|pronomen|Ich gebe ____ das Buch. (du)|dir|dir/dich/du|Dativ: dir.|dative: dir.
+A2|pronomen|Er hilft ____. (ich)|mir|mir/mich/ich|helfen + Dativ: mir.|helfen + dative: mir.
+A2|pronomen|Ich sehe ____. (er)|ihn|ihn/ihm/er|Akkusativ: ihn.|accusative: ihn.
+A2|pronomen|Das Buch gehört ____. (sie, Singular)|ihr|ihr/sie/ihm|gehören + Dativ: ihr.|gehören + dative: ihr.
+A2|pronomen|Kommst du mit ____ ins Kino? (wir)|uns|uns/wir/unser|mit + Dativ: uns.|mit + dative: uns.
+A2|pronomen|Ich liebe ____. (du)|dich|dich/dir/du|Akkusativ: dich.|accusative: dich.
+# ======================================================================= PLURAL
+A1|plural|das Kind → die ____|Kinder||Plural von Kind: Kinder.|plural of Kind.
+A1|plural|das Buch → die ____|Bücher||Plural mit Umlaut: Bücher.|umlaut plural.
+A1|plural|die Katze → die ____|Katzen||Feminin auf -e: -n.|feminine -e nouns add -n.
+A1|plural|der Apfel → die ____|Äpfel||Umlaut: Äpfel.|umlaut plural.
+A1|plural|das Foto → die ____|Fotos||Fremdwörter: -s.|loanwords take -s.
+A1|plural|der Lehrer → die ____|Lehrer||Nomen auf -er: kein Plural-Suffix.|nouns in -er: no suffix.
+A1|plural|die Stadt → die ____|Städte||Plural: Städte.|plural: Städte.
+A1|plural|das Haus → die ____|Häuser||Plural: Häuser.|plural: Häuser.
+A1|plural|der Mann → die ____|Männer||Plural: Männer.|plural: Männer.
+A1|plural|die Frau → die ____|Frauen||Feminin: -en.|feminine: -en.
+A2|plural|das Problem → die ____|Probleme||Plural: -e.|plural: Probleme.
+A2|plural|die Mutter → die ____|Mütter||Umlaut: Mütter.|umlaut: Mütter.
+A2|plural|der Garten → die ____|Gärten||Umlaut: Gärten.|umlaut: Gärten.
+A2|plural|das Auto → die ____|Autos||Plural mit -s.|plural with -s.
+# ======================================================================= PRÄSENS (stem-changing verbs)
+A1|praesens|Er ____ mit dem Bus. (fahren)|fährt||fahren: a → ä (er/sie/es).|fahren: a → ä.
+A1|praesens|Du ____ gut Deutsch. (sprechen)|sprichst||sprechen: e → i.|sprechen: e → i.
+A1|praesens|Sie ____ ein Buch. (lesen)|liest||lesen: e → ie.|lesen: e → ie.
+A1|praesens|Ich ____ einen Apfel. (essen)|esse||ich: Stamm ohne Wechsel: esse.|ich: no stem change.
+A1|praesens|Er ____ lange. (schlafen)|schläft||schlafen: a → ä.|schlafen: a → ä.
+A1|praesens|Du ____ den Bus. (nehmen)|nimmst||nehmen: e → i, Konsonant ändert sich.|nehmen: nimmst.
+A1|praesens|Er ____ mir ein Buch. (geben)|gibt||geben: e → i.|geben: e → i.
+A1|praesens|Du ____ müde. (werden)|wirst||werden: du wirst.|werden: du wirst.
+A2|praesens|Er ____ das nicht. (wissen)|weiß||wissen: ich/er weiß.|wissen: er weiß.
+A2|praesens|Du ____ sehr schnell. (laufen)|läufst||laufen: au → äu.|laufen: au → äu.
+A2|praesens|Sie ____ ihre Freunde. (treffen)|trifft||treffen: e → i.|treffen: e → i.
+# ======================================================================= MODALVERBEN
+A1|modal|Ich (können) ____ dir helfen.|kann||können: ich kann.|können: ich kann.
+A1|modal|Er (müssen) ____ früh aufstehen.|muss||müssen: er muss.|müssen: er muss.
+A1|modal|Wir (wollen) ____ ins Kino gehen.|wollen||wollen: wir wollen.|wollen: wir wollen.
+A1|modal|Du (dürfen) ____ hier nicht rauchen.|darfst||dürfen: du darfst.|dürfen: du darfst.
+A1|modal|Ihr (sollen) ____ leise sein.|sollt||sollen: ihr sollt.|sollen: ihr sollt.
+A1|modal|Meine Schwester (wollen) ____ Ärztin werden.|will||wollen: sie will.|wollen: sie will.
+A2|modal|Welcher Satz ist richtig?|Ich muss heute arbeiten.|Ich muss heute arbeiten./Ich muss arbeiten heute./Ich heute muss arbeiten.|Modalverb auf Position 2, Infinitiv am Ende.|Modal on position 2, infinitive at the end.
+A2|modal|Ich habe das nicht ____ . (können, Perfekt)|gekonnt/können||Perfekt von können: gekonnt (oder Ersatzinfinitiv).|perfect of können.
+# ======================================================================= TRENNBARE VERBEN
+A2|trennbar|Der Zug kommt um acht Uhr ____. (ankommen)|an||ankommen: er kommt ... an.|ankommen: the prefix goes to the end.
+A2|trennbar|Ich ____ jeden Morgen um sechs Uhr auf. (aufstehen)|stehe||aufstehen: ich stehe ... auf.|aufstehen: ich stehe auf.
+A2|trennbar|Sie ruft ihre Mutter jeden Tag ____. (anrufen)|an||anrufen: sie ruft ... an.|anrufen: sie ruft an.
+A2|trennbar|Kannst du bitte das Licht ____? (ausmachen)|ausmachen||Im Infinitiv bleibt das Verb zusammen.|In the infinitive the verb stays together.
+A2|trennbar|Hast du schon ____? (aufräumen, Partizip)|aufgeräumt||trennbar: auf + ge + räumt → aufgeräumt.|separable: ge goes in the middle.
+A2|trennbar|Er hat mich gestern ____. (anrufen, Partizip)|angerufen||an + ge + rufen → angerufen.|an + ge + rufen.
+A2|trennbar|Wir ____ morgen früh ab. (abfahren)|fahren||abfahren: wir fahren ... ab.|abfahren.
+B1|trennbar|Er hat mir den Plan ____. (vorstellen, Partizip)|vorgestellt||vor + ge + stellt → vorgestellt.|vor + ge + stellt.
+B1|trennbar|Welcher Satz ist richtig?|Ich rufe dich morgen an.|Ich rufe dich morgen an./Ich anrufe dich morgen./Ich rufe an dich morgen.|Trennbares Präfix am Satzende.|The separable prefix goes to the end.
+# ======================================================================= PERFEKT
+A2|perfekt|Gestern ____ ich ins Kino gegangen.|bin|bin/habe/war|Bewegung → sein: ich bin gegangen.|Movement verbs take sein.
+A2|perfekt|Er ____ das Buch gelesen.|hat|hat/ist/wird|lesen → haben: er hat gelesen.|lesen takes haben.
+A2|perfekt|Wir ____ nach Berlin gefahren.|sind|sind/haben/waren|fahren (Ortswechsel) → sein.|change of place → sein.
+A2|perfekt|Sie hat gestern lange ____. (schlafen)|geschlafen||schlafen → geschlafen.|geschlafen.
+A2|perfekt|Ich habe einen Kuchen ____. (backen)|gebacken||backen → gebacken.|gebacken.
+A2|perfekt|Er ist früh ____. (aufstehen)|aufgestanden||aufstehen → aufgestanden (sein).|aufgestanden.
+A2|perfekt|Hast du das ____? (verstehen)|verstanden||verstehen: kein ge-.|no ge- with ver-.
+A2|perfekt|Wir haben ihn zum Essen ____. (einladen)|eingeladen||ein + ge + laden.|eingeladen.
+A2|perfekt|Ich habe mein Handy ____. (vergessen)|vergessen||vergessen: kein ge-.|no ge- with ver-.
+A2|perfekt|Er hat den Zug ____. (verpassen)|verpasst||verpassen → verpasst.|verpasst.
+A2|perfekt|Wir haben viel ____. (lachen)|gelacht||lachen → gelacht.|gelacht.
+B1|perfekt|Er ____ gestern spät nach Hause gekommen.|ist|ist/hat/wird|kommen → sein.|kommen takes sein.
+B1|perfekt|Sie ____ in der Stadt geblieben.|ist|ist/hat/war|bleiben → sein.|bleiben takes sein.
+# ======================================================================= PRÄTERITUM
+A2|praeteritum|Gestern ____ es den ganzen Tag. (regnen)|regnete||regnen → regnete.|regnete.
+A2|praeteritum|Er ____ nach Hause. (gehen)|ging||gehen → ging.|ging.
+A2|praeteritum|Ich ____ keine Zeit. (haben)|hatte||haben → hatte.|hatte.
+A2|praeteritum|Sie ____ sehr müde. (sein)|war||sein → war.|war.
+A2|praeteritum|Wir ____ einen Film. (sehen)|sahen||sehen → sahen.|sahen.
+A2|praeteritum|Er ____ mir das Buch. (geben)|gab||geben → gab.|gab.
+A2|praeteritum|Als Kind ____ ich gern Fußball. (spielen)|spielte||regelmäßig: spielte.|regular: spielte.
+B1|praeteritum|Sie ____ den ganzen Abend. (singen)|sang||singen → sang.|sang.
+B1|praeteritum|Ich ____ das nicht. (wissen)|wusste||wissen → wusste.|wusste.
+B1|praeteritum|Wir ____ zu Hause bleiben. (müssen)|mussten||müssen → mussten.|mussten.
+B1|praeteritum|Sie ____ ihm nicht helfen. (können)|konnte||können → konnte.|konnte.
+B1|praeteritum|Er ____ den Brief. (schreiben)|schrieb||schreiben → schrieb.|schrieb.
+B1|praeteritum|Sie ____ nach Hause. (fahren)|fuhr||fahren → fuhr.|fuhr.
+B1|praeteritum|Ich ____ ihm. (helfen)|half||helfen → half.|half.
+B1|praeteritum|Er ____ Wasser. (trinken)|trank||trinken → trank.|trank.
+B1|praeteritum|Der Hund ____ weg. (rennen)|rannte||rennen → rannte.|rannte.
+B1|praeteritum|Er ____ das Fenster. (schließen)|schloss||schließen → schloss.|schloss.
+B1|praeteritum|Ich ____ den Mann. (kennen)|kannte||kennen → kannte.|kannte.
+B1|praeteritum|Sie ____ eine E-Mail. (bekommen)|bekam||bekommen → bekam.|bekam.
+# ======================================================================= PLUSQUAMPERFEKT
+B1|zeitform|Nachdem er gegessen ____, ging er spazieren.|hatte|hatte/war/wurde|Plusquamperfekt: hatte + Partizip.|past perfect: hatte + participle.
+B1|zeitform|Ich ____ schon gegangen, als du angerufen hast.|war|war/hatte/bin|Plusquamperfekt mit sein: war gegangen.|past perfect with sein.
+B1|zeitform|Als ich ankam, ____ der Film schon begonnen.|hatte|hatte/war/wurde|beginnen → hatte begonnen.|hatte begonnen.
+B2|zeitform|Sie ____ schon oft in Berlin gewesen, bevor sie dort wohnte.|war|war/hatte/ist|sein → war gewesen.|war gewesen.
+# ======================================================================= FUTUR & VERMUTUNG
+A2|futur|Morgen ____ ich meine Oma besuchen.|werde|werde/wurde/habe|Futur I: werden + Infinitiv.|future: werden + infinitive.
+B2|futur|Er ____ jetzt wohl zu Hause sein.|wird|wird/hat/ist|Futur I drückt Vermutung aus.|Future I expresses a guess.
+B2|futur|Sie ____ den Bus verpasst haben.|wird|wird/ist/hat|Futur II: Vermutung über Vergangenes.|Future II: a guess about the past.
+C1|vermutung|Er ____ krank gewesen sein. (Vermutung, sehr wahrscheinlich)|muss|muss/soll/kann|müssen + Perfekt-Infinitiv: Schlussfolgerung.|müssen + perfect infinitive: strong inference.
+C1|vermutung|Er ____ sehr reich sein. (man sagt)|soll|soll/muss/darf|sollen = es heißt, dass ...|sollen = it is said that.
+C1|vermutung|Sie ____ den Bus verpasst haben. (möglicherweise)|dürfte|dürfte/wird/soll|dürfte = wahrscheinlich.|dürfte = probably.
+# ======================================================================= IMPERATIV
+A2|imperativ|____ bitte die Tür zu! (zumachen, du)|Mach|Mach/Machst/Machen|Imperativ du: Stamm, trennbar → Mach ... zu.|imperative du: stem.
+A2|imperativ|____ mir bitte! (helfen, du)|Hilf||helfen: e → i auch im Imperativ.|helfen: Hilf!
+A2|imperativ|____ Sie bitte Platz! (nehmen)|Nehmen||Höflichkeitsform: Nehmen Sie ...|polite imperative.
+A2|imperativ|____ leise! (sein, ihr)|Seid||sein: Seid!|sein: seid.
+A2|imperativ|____ doch nicht so laut! (sprechen, du)|Sprich||sprechen: Sprich!|sprechen: sprich.
+# ======================================================================= NEGATION
+A1|negation|Ich habe ____ Hunger.|keinen|keinen/nicht/kein|kein- verneint Nomen: keinen Hunger.|kein- negates nouns.
+A1|negation|Ich komme heute ____.|nicht|nicht/kein/keine|nicht verneint das Verb.|nicht negates the verb.
+A1|negation|Das ist ____ Auto, das ist ein Fahrrad.|kein|kein/nicht/keine|Neutrum: kein Auto.|kein Auto.
+A2|negation|Er ist ____ Lehrer, sondern Arzt.|kein|kein/nicht/keine|nicht ... sondern / kein ... sondern.|kein ... sondern.
+# ======================================================================= ADJEKTIVENDUNGEN
+A2|adjektivendung|Ich habe einen groß____ Hund.|en|e/en/er/es|Akkusativ maskulin nach ein-: -en.|accusative masculine after ein-: -en.
+A2|adjektivendung|Das ist ein gut____ Buch.|es|e/en/es/er|Neutrum nach ein-: -es.|neuter after ein-: -es.
+A2|adjektivendung|Die klein____ Katze schläft.|e|e/en/er/es|Nominativ feminin nach der: -e.|nominative feminine after die: -e.
+A2|adjektivendung|Ich sehe die klein____ Kinder.|en|e/en/er/es|Plural nach der Artikel: -en.|plural after the article: -en.
+A2|adjektivendung|Mit dem neu____ Auto fahre ich.|en|e/en/er/es|Dativ nach dem: -en.|dative after dem: -en.
+A2|adjektivendung|Das ist eine interessant____ Idee.|e|e/en/er/es|Feminin Nominativ nach eine: -e.|feminine nominative after eine: -e.
+B1|adjektivendung|Er hat kein____ Zeit.|e|e/en/er/es|kein- im Feminin: keine.|kein- in feminine: keine.
+B1|adjektivendung|Ich suche einen ruhig____ Platz.|en|e/en/er/es|Akkusativ maskulin: -en.|accusative masculine: -en.
+B1|adjektivendung|Sie trägt ein rot____ Kleid.|es|e/en/er/es|Neutrum nach ein-: -es.|neuter after ein-: -es.
+B1|adjektivendung|Wir wohnen in einem alt____ Haus.|en|e/en/er/es|Dativ nach einem: -en.|dative after einem: -en.
+B2|adjektivendung|Trotz des schlecht____ Wetters gingen wir raus.|en|e/en/er/es|Genitiv nach des: -en.|genitive after des: -en.
+B2|adjektivendung|Die Kinder spielen mit ihren neu____ Spielzeugen.|en|e/en/er/es|Dativ Plural: -en.|dative plural: -en.
+B2|adjektivendung|Er ist ein Mann mit groß____ Erfahrung.|er|e/en/er/es|Dativ feminin nach mit + groß: -er.|dative feminine: -er.
+# ======================================================================= KOMPARATIV / SUPERLATIV
+A2|komparativ|Mein Bruder ist ____ als ich. (groß)|größer||Komparativ mit Umlaut: größer.|comparative with umlaut.
+A2|komparativ|Das ist der ____ Berg der Welt. (hoch)|höchste||hoch → höchste (hoh- im Superlativ).|hoch → höchste.
+A2|komparativ|Er läuft ____ als sein Freund. (schnell)|schneller||schnell → schneller.|schneller.
+A2|komparativ|Deutsch ist nicht so ____ wie Chinesisch. (schwer)|schwer||so ... wie + Grundform.|so ... wie + positive.
+A2|komparativ|Das ist die ____ Lösung. (gut)|beste||gut → besser → beste.|gut → beste.
+A2|komparativ|Ich esse ____ Schokolade. (gern, Superlativ)|am liebsten||gern → lieber → am liebsten.|gern → am liebsten.
+A2|komparativ|Sie hat ____ Geld als ich. (viel)|mehr||viel → mehr.|viel → mehr.
+B1|komparativ|Je mehr du übst, ____ besser wirst du.|desto/umso||je ... desto/umso + Komparativ.|je ... desto + comparative.
+# ======================================================================= REFLEXIVE VERBEN
+B1|reflexiv|Ich freue ____ auf das Wochenende.|mich|mich/mir/sich|sich freuen: ich freue mich.|sich freuen: mich.
+B1|reflexiv|Er interessiert ____ für Politik.|sich|sich/ihn/ihm|er → sich.|er → sich.
+B1|reflexiv|Wir treffen ____ um acht Uhr.|uns|uns/wir/euch|wir → uns.|wir → uns.
+B1|reflexiv|Hast du ____ schon umgezogen?|dich|dich/dir/sich|du → dich (Akkusativ).|du → dich.
+B1|reflexiv|Ich wasche ____ die Hände.|mir|mir/mich/sich|Mit Akkusativobjekt (die Hände): Dativ mir.|with an accusative object: dative mir.
+B1|reflexiv|Sie kauft ____ ein neues Kleid.|sich|sich/ihr/ihn|Dativ reflexiv: sich.|dative reflexive: sich.
+B1|reflexiv|Ihr müsst ____ entscheiden.|euch|euch/sich/uns|ihr → euch.|ihr → euch.
+# ======================================================================= VERBEN MIT PRÄPOSITIONEN
+B1|verbpraep|Ich warte ____ den Bus.|auf|auf/für/an|warten auf + Akkusativ.|warten auf + accusative.
+B1|verbpraep|Er denkt oft ____ seine Familie.|an|an/auf/über|denken an + Akkusativ.|denken an + accusative.
+B1|verbpraep|Sie interessiert sich ____ Kunst.|für|für/an/auf|sich interessieren für + Akkusativ.|sich interessieren für.
+B1|verbpraep|Wir sprechen ____ das Thema.|über|über/von/an|sprechen über + Akkusativ.|sprechen über.
+B1|verbpraep|Ich habe dein Geschenk bekommen und freue mich sehr ____ das Geschenk.|über|über/auf/für|sich freuen über (Gegenwart/Vergangenes).|sich freuen über: something present.
+B1|verbpraep|Ich freue mich schon ____ die Ferien.|auf|auf/über/für|sich freuen auf (Zukunft).|sich freuen auf: something in the future.
+B1|verbpraep|Er hat sich ____ seinen Chef geärgert.|über|über/auf/an|sich ärgern über.|sich ärgern über.
+B1|verbpraep|Das hängt ____ dem Wetter ab.|von|von/an/mit|abhängen von + Dativ.|abhängen von.
+B1|verbpraep|Ich verlasse mich ____ dich.|auf|auf/an/für|sich verlassen auf + Akkusativ.|sich verlassen auf.
+B1|verbpraep|Sie beschwert sich ____ den Lärm.|über|über/für/an|sich beschweren über.|sich beschweren über.
+B1|verbpraep|Wir bewerben uns ____ eine Stelle.|um|um/für/auf|sich bewerben um.|sich bewerben um.
+B1|verbpraep|Er leidet ____ einer Krankheit.|an|an/von/unter|leiden an + Dativ.|leiden an.
+B1|verbpraep|Das Buch besteht ____ zehn Kapiteln.|aus|aus/von/in|bestehen aus + Dativ.|bestehen aus.
+B1|verbpraep|Ich gratuliere dir ____ Geburtstag.|zum|zum/für/an|gratulieren zu: zum Geburtstag.|gratulieren zu.
+B1|verbpraep|Sie träumt ____ einem Haus am Meer.|von|von/über/an|träumen von + Dativ.|träumen von.
+B1|verbpraep|Er entschuldigt sich ____ seinen Fehler.|für|für/über/an|sich entschuldigen für.|sich entschuldigen für.
+B2|verbpraep|Wir einigen uns ____ einen Preis.|auf|auf/über/an|sich einigen auf + Akkusativ.|sich einigen auf.
+B2|verbpraep|Es kommt ____ die Umstände an.|auf|auf/an/von|ankommen auf + Akkusativ.|ankommen auf.
+B2|verbpraep|Er rechnet ____ einer Beförderung.|mit|mit/auf/an|rechnen mit + Dativ.|rechnen mit.
+B2|verbpraep|Das führt ____ Problemen.|zu|zu/an/auf|führen zu + Dativ.|führen zu.
+B2|verbpraep|Er zweifelt ____ dem Erfolg.|an|an/über/auf|zweifeln an + Dativ.|zweifeln an.
+B2|verbpraep|Sie verzichtet ____ den Urlaub.|auf|auf/für/an|verzichten auf + Akkusativ.|verzichten auf.
+B2|verbpraep|Wir haben uns ____ die Regeln gehalten.|an|an/auf/mit|sich halten an + Akkusativ.|sich halten an.
+B2|verbpraep|Er hat mich ____ meiner Meinung gefragt.|nach|nach/über/um|fragen nach + Dativ.|fragen nach.
+C1|verbpraep|Die Studie beruht ____ umfangreichen Daten.|auf|auf/an/aus|beruhen auf + Dativ.|beruhen auf.
+C1|verbpraep|Die Verantwortlichen setzen sich ____ den Datenschutz ein.|für|für/an/auf|sich einsetzen für + Akkusativ.|sich einsetzen für.
+C1|verbpraep|Das Ergebnis lässt sich ____ mehrere Faktoren zurückführen.|auf|auf/an/zu|zurückführen auf + Akkusativ.|zurückführen auf.
+C1|verbpraep|Die Politiker streiten ____ die Steuerreform.|über|über/um/für|streiten über/um/wegen + Akkusativ.|streiten über.
+# ======================================================================= GENITIV
+B1|genitiv|Das ist das Auto ____ Lehrers.|des|des/dem/der|Genitiv maskulin: des + Nomen auf -s.|genitive masculine: des ...s.
+B1|genitiv|Das Haus ____ Frau ist groß.|der|der/die/des|Genitiv feminin: der.|genitive feminine: der.
+B1|genitiv|Die Meinung ____ Kinder ist wichtig.|der|der/den/die|Genitiv Plural: der.|genitive plural: der.
+B1|genitiv|Das ist das Buch meines Bruder____.|s|s/es/n|Genitiv maskulin: -s.|genitive masculine: -s.
+B2|genitiv|Die Farbe des Auto____ ist rot.|s|s/es/n|Genitiv neutrum: -s (oder -es).|genitive neuter: -s.
+B2|ndeklination|Ich kenne den Student____.|en|en/s/e|n-Deklination: den Studenten.|weak noun: den Studenten.
+B2|ndeklination|Der Name des Student____ ist Max.|en|en/s/e|n-Deklination: des Studenten.|weak noun: des Studenten.
+B2|ndeklination|Das Haus des Nachbar____ ist neu.|n|n/s/en|n-Deklination: des Nachbarn.|weak noun: des Nachbarn.
+B2|ndeklination|Wir gratulieren dem Kolleg____.|en|en/n/e|n-Deklination: dem Kollegen.|weak noun: dem Kollegen.
+# ======================================================================= NEBENSÄTZE & WORTSTELLUNG
+A2|nebensatz|Welcher Satz ist richtig?|Ich bleibe zu Hause, weil ich krank bin.|Ich bleibe zu Hause, weil ich krank bin./Ich bleibe zu Hause, weil ich bin krank./Ich bleibe zu Hause, weil bin ich krank.|Nebensatz: Verb am Ende.|Subordinate clause: verb at the end.
+A2|nebensatz|Welcher Satz ist richtig?|Er sagt, dass er keine Zeit hat.|Er sagt, dass er keine Zeit hat./Er sagt, dass er hat keine Zeit./Er sagt, dass hat er keine Zeit.|dass-Satz: Verb am Ende.|dass-clause: verb at the end.
+A2|nebensatz|Ich weiß nicht, ____ er kommt.|ob|ob/dass/weil|ob bei Ja/Nein-Fragen in indirekter Frage.|ob for yes/no questions.
+A2|wortstellung|Welcher Satz ist richtig?|Morgen gehe ich ins Kino.|Morgen gehe ich ins Kino./Morgen ich gehe ins Kino./Morgen ich ins Kino gehe.|Verb auf Position 2.|Verb in position 2.
+A2|wortstellung|Welcher Satz ist richtig?|Ich habe gestern einen Film gesehen.|Ich habe gestern einen Film gesehen./Ich habe gesehen gestern einen Film./Ich gestern habe einen Film gesehen.|Partizip am Ende.|Participle at the end.
+B1|nebensatz|Welcher Satz ist richtig?|Obwohl es regnet, gehen wir spazieren.|Obwohl es regnet, gehen wir spazieren./Obwohl es regnet, wir gehen spazieren./Obwohl regnet es, gehen wir spazieren.|Nach dem Nebensatz folgt das Verb des Hauptsatzes.|After the subordinate clause the main verb comes first.
+B1|nebensatz|Welcher Satz ist richtig?|Wenn ich Zeit habe, komme ich.|Wenn ich Zeit habe, komme ich./Wenn ich Zeit habe, ich komme./Wenn ich habe Zeit, komme ich.|Inversion im Hauptsatz nach Nebensatz.|Inversion in the main clause.
+B1|nebensatz|Welcher Satz ist richtig?|Es regnet. Deshalb bleiben wir zu Hause.|Es regnet. Deshalb bleiben wir zu Hause./Es regnet. Deshalb wir bleiben zu Hause./Es regnet. Deshalb bleiben zu Hause wir.|deshalb steht auf Position 1, das Verb auf 2.|deshalb in position 1, verb in position 2.
+B1|nebensatz|Ich lerne Deutsch, ____ in Deutschland zu arbeiten.|um|um/damit/dass|um ... zu bei gleichem Subjekt.|um ... zu with the same subject.
+B1|nebensatz|Ich lerne viel, ____ ich die Prüfung bestehe.|damit|um/damit/dass|damit bei verschiedenen Subjekten oder mit Nebensatz.|damit with its own subject.
+B1|nebensatz|Welcher Satz ist richtig?|Ich glaube, dass er morgen kommt.|Ich glaube, dass er morgen kommt./Ich glaube, dass er kommt morgen./Ich glaube, dass kommt er morgen.|Verb am Ende des dass-Satzes.|Verb at the end.
+# ======================================================================= RELATIVSÄTZE
+B1|relativ|Der Mann, ____ dort steht, ist mein Lehrer.|der|der/den/dem|Relativpronomen Nominativ maskulin: der.|relative pronoun nominative masculine.
+B1|relativ|Die Frau, ____ ich gestern getroffen habe, ist Ärztin.|die|die/der/den|Akkusativ feminin: die.|accusative feminine: die.
+B1|relativ|Das Buch, ____ auf dem Tisch liegt, ist neu.|das|das/dem/den|Nominativ neutrum: das.|nominative neuter: das.
+B1|relativ|Der Film, ____ ich gestern gesehen habe, war gut.|den|den/der/dem|Akkusativ maskulin: den.|accusative masculine: den.
+B2|relativ|Das ist der Student, ____ ich geholfen habe.|dem|dem/den/der|helfen + Dativ → dem.|helfen + dative → dem.
+B2|relativ|Die Kinder, mit ____ ich spiele, sind nett.|denen|denen/die/den|Dativ Plural: denen.|dative plural: denen.
+B2|relativ|Die Firma, bei ____ ich arbeite, ist groß.|der|der/die/dem|bei + Dativ feminin: der.|bei + dative feminine: der.
+B2|relativ|Der Mann, ____ Auto dort steht, ist Arzt.|dessen|dessen/deren/dem|Genitiv maskulin/neutrum: dessen.|genitive masculine/neuter: dessen.
+B2|relativ|Die Frau, ____ Sohn Arzt ist, wohnt hier.|deren|deren/dessen/der|Genitiv feminin: deren.|genitive feminine: deren.
+B2|relativ|Alles, ____ er sagt, ist wahr.|was|was/das/dass|Nach alles/nichts/etwas: was.|after alles/nichts/etwas: was.
+B2|relativ|Das ist das Beste, ____ ich je gegessen habe.|was|was/das/dass|Nach Superlativ (Neutrum): was.|after a superlative: was.
+C1|relativ|Die Menschen, auf ____ Hilfe wir angewiesen sind, wohnen weit weg.|deren|deren/dessen/denen|Genitiv Plural: deren.|genitive plural: deren.
+C1|relativ|Das Thema, über ____ wir gesprochen haben, ist wichtig.|das|das/dem/den|über + Akkusativ: das.|über + accusative: das.
+# ======================================================================= KONNEKTOREN
+B1|konnektor|Ich bin müde, ____ ich bis spät gearbeitet habe.|weil|weil/obwohl/damit/dass|weil: Grund.|weil: reason.
+B1|konnektor|____ er krank war, kam er zur Arbeit.|Obwohl|Obwohl/Weil/Damit/Dass|obwohl: Gegensatz.|obwohl: contrast.
+B1|konnektor|Es regnet. ____ nehmen wir einen Schirm mit.|Deshalb/Darum/Deswegen|Deshalb/Obwohl/Weil/Dass|deshalb: Folge.|deshalb: consequence.
+B1|konnektor|Er ist reich, ____ ist er nicht glücklich.|trotzdem/dennoch||trotzdem/dennoch: Gegensatz im Hauptsatz.|trotzdem/dennoch: contrast.
+B1|konnektor|Ich esse nichts, ____ ich keinen Hunger habe.|weil/da|weil/obwohl/damit|weil/da: Grund.|weil/da: reason.
+B2|konnektor|Er arbeitet nicht nur viel, ____ auch gut.|sondern||nicht nur ..., sondern auch ...|nicht nur ... sondern auch.
+B2|konnektor|Sowohl mein Bruder ____ auch meine Schwester sprechen Deutsch.|als||sowohl ... als auch.|sowohl ... als auch.
+B2|konnektor|Weder er ____ sie wusste Bescheid.|noch||weder ... noch.|weder ... noch.
+B2|konnektor|Entweder du kommst mit, ____ du bleibst hier.|oder||entweder ... oder.|entweder ... oder.
+B2|konnektor|____ er sich beeilte, verpasste er den Zug.|Obwohl/Obgleich||Obwohl/obgleich: Gegensatz.|obwohl/obgleich: contrast.
+B2|konnektor|Er kam zu spät, ____ der Bus Verspätung hatte.|da/weil||da/weil: Grund.|da/weil: reason.
+B2|konnektor|Je länger ich warte, ____ ungeduldiger werde ich.|desto/umso||je ... desto/umso.|je ... desto.
+B2|konnektor|Ich helfe dir, ____ du mich darum bittest.|sofern/falls/wenn||sofern/falls: Bedingung.|sofern/falls: condition.
+B2|konnektor|Man lernt eine Sprache, ____ man sie spricht.|indem||indem: Mittel/Art und Weise.|indem: by + -ing.
+C1|konnektor|Wir fahren morgen, es ____ denn, es regnet stark.|sei||es sei denn, (dass) = außer wenn.|es sei denn = unless.
+# ======================================================================= KONJUNKTIV II
+B1|konjunktiv2|Wenn ich mehr Zeit ____, würde ich reisen. (haben)|hätte||haben → hätte.|haben → hätte.
+B1|konjunktiv2|Wenn ich reich ____, würde ich ein Haus kaufen. (sein)|wäre||sein → wäre.|sein → wäre.
+B1|konjunktiv2|An deiner Stelle ____ ich das nicht tun. (werden)|würde||würde + Infinitiv.|würde + infinitive.
+B1|konjunktiv2|Wenn es nicht regnen ____, könnten wir grillen. (werden)|würde||würde + Infinitiv im Nebensatz.|würde + infinitive.
+B1|konjunktiv2|Könnten Sie mir bitte ____? (helfen)|helfen||Höflichkeit: Könnten Sie ... helfen?|polite request.
+B2|konjunktiv2|Wenn ich das gewusst ____, hätte ich dir geholfen.|hätte||Irreal Vergangenheit: hätte + Partizip.|unreal past: hätte + participle.
+B2|konjunktiv2|Wenn du gestern gekommen ____, hätten wir zusammen gegessen.|wärst||kommen → wärst gekommen.|wärst gekommen.
+B2|konjunktiv2|Ich ____ gern mitgekommen, aber ich hatte keine Zeit. (sein)|wäre||wäre mitgekommen.|wäre mitgekommen.
+B2|konjunktiv2|Er tut so, als ____ er krank wäre.|ob||als ob + Konjunktiv II.|als ob + subjunctive II.
+B2|konjunktiv2|Hätte ich das gewusst, ____ ich anders entschieden.|hätte||Konditionalsatz ohne wenn: Inversion.|conditional without wenn: inversion.
+B2|konjunktiv2|Er ____ gern kommen, wenn er Zeit hätte. (kommen)|käme/würde||kommen → käme (oder würde kommen).|kommen → käme.
+B2|konjunktiv2|Wir ____ früher, wenn wir könnten. (gehen)|gingen/würden||gehen → gingen (oder würden gehen).|gehen → gingen.
+C1|konjunktiv2|Ohne deine Hilfe ____ ich es nie geschafft. (haben)|hätte||Ohne ... hätte ich ... geschafft.|ohne ... hätte ... geschafft.
+C1|konjunktiv2|Wäre er pünktlich gewesen, ____ er den Zug erreicht.|hätte||Inversion + hätte erreicht.|inversion + hätte erreicht.
+# ======================================================================= KONJUNKTIV I (indirekte Rede)
+C1|konjunktiv1|Er sagte, er ____ krank. (sein)|sei||sein → sei (Konjunktiv I).|sein → sei.
+C1|konjunktiv1|Sie sagt, sie ____ keine Zeit. (haben)|habe||haben → habe.|haben → habe.
+C1|konjunktiv1|Er meinte, er ____ morgen kommen. (werden)|werde||werden → werde.|werden → werde.
+C1|konjunktiv1|Der Minister sagte, die Lage ____ ernst. (sein)|sei||sein → sei.|sein → sei.
+C1|konjunktiv1|Sie behauptet, sie ____ das nicht gewusst. (haben)|habe||habe gewusst.|habe gewusst.
+C1|konjunktiv1|Die Zeitung berichtet, es ____ viele Verletzte gegeben. (haben)|habe||es habe gegeben.|es habe gegeben.
+C1|konjunktiv1|Sie sagten, sie ____ gern kommen. (kommen, Plural)|kämen||Plural gleich Indikativ → Konjunktiv II: kämen.|plural: subjunctive II kämen.
+C1|konjunktiv1|Er fragte, ob ich Zeit ____. (haben)|hätte/habe||ob + Konjunktiv I oder II: habe/hätte.|ob + subjunctive.
+# ======================================================================= PASSIV
+B1|passiv|Das Haus ____ 1990 gebaut.|wurde|wurde/wird/ist|Präteritum Passiv: wurde + Partizip.|past passive: wurde + participle.
+B1|passiv|Das Buch ____ von vielen Leuten gelesen.|wird|wird/wurde/hat|Präsens Passiv: wird + Partizip.|present passive.
+B1|passiv|Hier ____ Deutsch gesprochen.|wird|wird/wurde/ist|Vorgangspassiv: wird gesprochen.|passive: wird gesprochen.
+B1|passiv|Das Fenster ____ gestern repariert.|wurde|wurde/wird/hat|gestern → Präteritum: wurde.|gestern → wurde.
+B1|passiv|Der Brief muss noch ____ werden. (schreiben)|geschrieben||Passiv mit Modalverb: Partizip + werden.|modal passive: participle + werden.
+B2|passiv|Die Tür ____ geöffnet worden.|ist|ist/wird/wurde|Perfekt Passiv: ist ... worden.|perfect passive: ist ... worden.
+B2|passiv|Dieser Text muss übersetzt ____.|werden|werden/sein/worden|Passiv mit Modalverb: werden am Ende.|modal passive: werden at the end.
+B2|passiv|Das Problem ist leicht zu ____. (lösen)|lösen||sein + zu + Infinitiv = Passiv-Ersatz.|sein + zu + infinitive.
+C1|passiv|Die Aufgabe ____ sich leicht lösen.|lässt||sich lassen + Infinitiv = kann gelöst werden.|sich lassen + infinitive.
+C1|passiv|Es ____ viel getanzt. (Passiv, Präteritum)|wurde||unpersönliches Passiv: Es wurde getanzt.|impersonal passive.
+# ======================================================================= PARTIZIPIEN & NOMINALISIERUNG
+C1|partizip|Das ____ Kind darf man nicht wecken. (schlafen)|schlafende||Partizip I als Adjektiv: schlafende.|participle I as adjective.
+C1|partizip|Das ____ Fenster muss repariert werden. (zerbrechen)|zerbrochene||Partizip II als Adjektiv: zerbrochene.|participle II as adjective.
+C1|partizip|Der seit Jahren ____ Konflikt belastet die Region. (andauern)|andauernde||erweitertes Partizip I: andauernde.|extended participle I.
+C1|partizip|Die von der Regierung ____ Maßnahmen zeigen Wirkung. (beschließen)|beschlossenen||erweitertes Partizip II: beschlossenen.|extended participle II.
+C1|nominal|Nach dem ____ der Prüfung feierte er. (bestehen)|Bestehen||Nominalisierung: das Bestehen.|nominalization.
+C1|nominal|Er ist sehr gewissenhaft. → Seine ____ ist bekannt.|Gewissenhaftigkeit||-keit/-igkeit bildet Nomen.|-keit builds nouns.
+C1|nominal|entscheiden → die ____|Entscheidung||-ung bildet Nomen aus Verben.|-ung builds nouns from verbs.
+C1|nominal|verändern → die ____|Veränderung||-ung.|-ung.
+C1|nominal|Dass er sich verspätet hat, ärgert mich. → Seine ____ ärgert mich.|Verspätung||Nominalstil: Seine Verspätung.|nominal style.
+C1|nominal|analysieren → die ____|Analyse||-ieren → -e (Analyse).|-ieren → -e.

@@ -1,0 +1,8 @@
+# Let's Do Vinery: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Winzer Reben|minecraft:farmer
+apfelsaft|B2|Apfelsaft für das Fest|Zum Herbstfest bestellen wir zwölf Flaschen naturtrüben Apfelsaft. Er sollte frisch gepresst sein und möglichst viel Fruchtfleisch enthalten. Bitte liefern Sie kühl, damit er nicht gärt.|deliver:vinery:apple_juice:12|item:minecraft:emerald:4,xp:35
+trauben|B2|Trauben für die Kelterei|Die Kelterei braucht reife rote Trauben. Wir bestellen acht Portionen. Bitte ernten Sie erst, wenn der Zuckergehalt hoch ist; unreife Trauben verderben den Geschmack.|deliver:vinery:red_grape:8|item:minecraft:emerald:4,xp:40
+presse|B2|Eine Presse für den Hof|Der Hof möchte einen Teil seines Obstes selbst verarbeiten. Dafür braucht er eine Apfelpresse und einen Korb daneben. Bauen Sie beide in der Nähe des Winzers auf; er prüft sie anschließend.|build:vinery:apple_press:1:12;build:vinery:basket:1:12|item:minecraft:emerald:5,xp:45
+kirschen|B2|Kirschen für die Konditorei|Die Konditorei bestellt sechs Kirschen für Torten. Sie müssen fest und frei von Druckstellen sein. Liefern Sie sie bitte am gleichen Tag, an dem Sie sie pflücken, sonst verlieren sie ihr Aroma.|deliver:vinery:cherry:6|item:minecraft:emerald:3,xp:30
+sommelier|C1|Der Nachweis des Sommeliers|Die Weingilde nimmt nur auf, wer Wein zu bewerten versteht. Bitte weisen Sie nach, dass Sie einen Wein geerntet haben. Das ist der erste Schritt zum Verständnis; weitere folgen später.|visit:advancement:vinery:main/the_noble_drop|item:minecraft:emerald:6,xp:55

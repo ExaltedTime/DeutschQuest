@@ -1,0 +1,8 @@
+# Let's Do Beachparty: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Strandwart Möwe|minecraft:fisherman
+muscheln|B2|Muscheln für die Dekoration|Für die Dekoration der Strandbar brauchen wir zehn Muscheln. Bitte sammeln Sie nur leere Schalen und lassen Sie lebende Tiere im Wasser. Reinigen Sie die Schalen vor der Lieferung.|deliver:beachparty:seashell:10|item:minecraft:emerald:3,xp:30
+kokosnuss|B2|Kokosnüsse für die Cocktails|Die Strandbar bestellt sechs Kokosnüsse. Sie sollen frisch sein und genug Wasser enthalten. Bitte transportieren Sie sie vorsichtig, damit die Schale nicht aufplatzt.|deliver:beachparty:coconut:6|item:minecraft:emerald:4,xp:35
+bar|B2|Eine kleine Strandbar|Für die Saison soll eine Bar am Strand entstehen. Sie braucht eine Theke und einen Sonnenschirm. Bauen Sie beides in der Nähe des Strandwarts auf; er prüft, ob alles sicher steht.|build:beachparty:palm_bar:1:12;build:beachparty:beach_parasol:1:12|item:minecraft:melon_slice:8,xp:40
+musik|B2|Musik für den Strand|Die Gäste wünschen sich Musik. Bitte stellen Sie ein Radio in die Nähe des Strandwarts, ohne die Nachbarn zu stören. Achten Sie auf angemessene Lautstärke.|build:beachparty:radio:1:12|item:minecraft:emerald:3,xp:30
+strand|B2|Ein Besuch am Strand|Der Strandwart möchte wissen, ob die Küste in gutem Zustand ist. Bitte begeben Sie sich dorthin und prüfen Sie den Strand. Eine genaue Beschreibung ist nicht nötig; es genügt, dass Sie dort waren.|visit:advancement:beachparty:main/welcome_to_the_beach|item:minecraft:emerald:3,xp:30

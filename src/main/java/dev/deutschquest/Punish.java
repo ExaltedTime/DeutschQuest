@@ -1,0 +1,274 @@
+package dev.deutschquest;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.UUID;
+import java.util.regex.Pattern;
+
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.FlyingMob;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.Level;
+
+/**
+ * A wrong answer summons a hostile "Nachhilfe-Monster" (tutoring monster) carrying the word you missed as its name.
+ * The pool of monsters is discovered automatically from every installed mod (all hostile ground mobs that pass the
+ * safety filters), so mobs from big content mods join in without any per-mod code.
+ * Defeating the monster shows you the missed word again.
+ */
+public final class Punish {
+    public static final String TAG = "dq_punish";
+    private static final Random RNG = new Random();
+    private static final Pattern DANGEROUS_NAME = Pattern.compile("boss|bomb|explo|kamikaze|nuke|tnt|creeper|wither|dragon|warden|titan|colossus|giant");
+
+    private record Candidate(EntityType<?> type, float health, String ns) {}
+
+    /** Candidates sorted into rough strength tiers: 0 mild, 1 medium, 2 strong. */
+    private static final List<List<Candidate>> TIERS = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+    private static final Map<UUID, Integer> WRONG_STREAK = new HashMap<>();
+    /** monster entity uuid to {owner player uuid, word id or label, spawn millis} */
+    private static final Map<UUID, Object[]> ACTIVE = new HashMap<>();
+
+    private Punish() {}
+
+    // ================================================================== discovery of monsters
+
+    /** Called once when the server has started: finds every suitable hostile mob, vanilla and modded. */
+    public static void discover(MinecraftServer server) {
+        for (List<Candidate> t : TIERS) {
+            t.clear();
+        }
+        ServerLevel world = server.overworld();
+        Map<String, Integer> perNs = new java.util.TreeMap<>();
+        int rejected = 0;
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+            try {
+                if (type.getCategory() != MobCategory.MONSTER || DANGEROUS_NAME.matcher(id.getPath()).find()
+                        || Settings.punishBlocklist.contains(id.toString())) {
+                    continue;
+                }
+                Entity e = type.create(world);
+                if (!(e instanceof Monster h) || e instanceof FlyingMob || e instanceof WaterAnimal) {
+                    if (e != null) {
+                        e.discard();
+                    }
+                    rejected++;
+                    continue;
+                }
+                float hp = h.getMaxHealth();
+                boolean hasDamage = h.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE);
+                float dmg = hasDamage ? (float) h.getAttributeValue(Attributes.ATTACK_DAMAGE) : 3f;
+                h.discard();
+                if (hp > Settings.punishMaxHealth || hp <= 0 || dmg > 12f) {
+                    rejected++;
+                    continue;
+                }
+                if (!Settings.punishModMobs && !id.getNamespace().equals("minecraft")) {
+                    continue;
+                }
+                int tier = hp <= 14 ? 0 : hp <= 26 ? 1 : 2;
+                TIERS.get(tier).add(new Candidate(type, hp, id.getNamespace()));
+                perNs.merge(id.getNamespace(), 1, Integer::sum);
+            } catch (RuntimeException ex) {
+                rejected++; // a mob that cannot even be created off-world is not a candidate
+            }
+        }
+        DeutschQuest.LOGGER.info("Punishment monsters: {} mild, {} medium, {} strong ({} rejected) from {}",
+                TIERS.get(0).size(), TIERS.get(1).size(), TIERS.get(2).size(), rejected, perNs);
+        if (Boolean.getBoolean("deutschquest.selftest")) {
+            selfTest(world);
+        }
+    }
+
+    /** Development aid: really spawn every candidate once to prove the spawning code works with it. */
+    private static void selfTest(ServerLevel world) {
+        int ok = 0;
+        List<String> failed = new ArrayList<>();
+        BlockPos at = world.getSharedSpawnPos().above(2);
+        for (List<Candidate> tier : TIERS) {
+            for (Candidate c : tier) {
+                try {
+                    Entity e = c.type().create(world);
+                    e.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+                    if (e instanceof Mob m) {
+                        m.setNoAi(true);
+                        m.setPersistenceRequired();
+                    }
+                    e.addTag(TAG);
+                    if (world.addFreshEntity(e)) {
+                        ok++;
+                    } else {
+                        failed.add(BuiltInRegistries.ENTITY_TYPE.getKey(c.type()).toString());
+                    }
+                    e.discard();
+                } catch (RuntimeException ex) {
+                    failed.add(BuiltInRegistries.ENTITY_TYPE.getKey(c.type()) + " (" + ex.getClass().getSimpleName() + ")");
+                }
+            }
+        }
+        DeutschQuest.LOGGER.info("SELFTEST punishment monsters spawned: {} ok, {} failed {}", ok, failed.size(), failed);
+    }
+
+    // ================================================================== punishing
+
+    public static void onCorrect(ServerPlayer p) {
+        WRONG_STREAK.remove(p.getUUID());
+    }
+
+    public static void forget(UUID id) {
+        WRONG_STREAK.remove(id);
+        ACTIVE.values().removeIf(a -> a[0].equals(id));
+    }
+
+    /** A question was answered wrong. {@code label} is shown as the monster's name (the word you missed). */
+    public static void onWrong(ServerPlayer p, PlayerData d, String label) {
+        int streak = WRONG_STREAK.merge(p.getUUID(), 1, Integer::sum);
+        int level = d.punishLevel < 0 ? Settings.punishLevel : d.punishLevel;   // 0 off, 1 mild, 2 normal, 3 hard
+        if (level <= 0 || d.ghost || p.isCreative() || p.isSpectator() || d.phase == 1 || Minigames.active(p.getUUID())) {
+            return;
+        }
+        ServerLevel world = p.serverLevel();
+        long mine = ACTIVE.values().stream().filter(a -> a[0].equals(p.getUUID())).count(); // no cap: every wrong answer summons one
+        int tier = Math.min(Math.min(streak - 1, level - 1), 2);
+        if (world.getDifficulty() == Difficulty.PEACEFUL || TIERS.get(0).isEmpty() && TIERS.get(1).isEmpty() && TIERS.get(2).isEmpty()) {
+            fallback(p, streak);
+            return;
+        }
+        Candidate c = pick(tier);
+        if (c == null || !spawn(p, world, c, label, mine == 0 && level >= 3 && streak >= 3 ? 1 : 0)) {
+            fallback(p, streak);
+        }
+    }
+
+    private static Candidate pick(int tier) {
+        for (int t = tier; t >= 0; t--) {
+            List<Candidate> list = TIERS.get(t);
+            if (list.isEmpty()) {
+                continue;
+            }
+            // mods first half of the time so their mobs actually show up
+            List<Candidate> modded = list.stream().filter(c -> !c.ns().equals("minecraft")).toList();
+            if (!modded.isEmpty() && RNG.nextBoolean()) {
+                return modded.get(RNG.nextInt(modded.size()));
+            }
+            return list.get(RNG.nextInt(list.size()));
+        }
+        return null;
+    }
+
+    private static boolean spawn(ServerPlayer p, ServerLevel world, Candidate c, String label, int extra) {
+        BlockPos at = findSpot(p, world);
+        if (at == null) {
+            return false;
+        }
+        for (int i = 0; i <= extra; i++) {
+            Entity e = c.type().create(world);
+            if (e == null) {
+                return false;
+            }
+            e.moveTo(at.getX() + 0.5 + i, at.getY(), at.getZ() + 0.5, RNG.nextFloat() * 360f, 0f);
+            e.setCustomName(Component.literal("Nachhilfe: " + label).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            e.setCustomNameVisible(true);
+            e.setGlowingTag(true);
+            e.addTag(TAG);
+            if (e instanceof Mob m) {
+                m.setPersistenceRequired();
+                m.setTarget(p);
+            }
+            if (!world.addFreshEntity(e)) {
+                return false;
+            }
+            ACTIVE.put(e.getUUID(), new Object[] {p.getUUID(), label, System.currentTimeMillis()});
+        }
+        String mobName = c.type().getDescription().getString();
+        p.sendSystemMessage(Msg.bi("✘ Falsch! Ein Nachhilfe-Monster (" + mobName + ") will dir das Wort beibringen: ",
+                "Wrong! A tutoring monster (" + mobName + ") will teach you the word: ", ChatFormatting.RED)
+                .append(Component.literal(label).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
+        Msg.sound(p, net.minecraft.sounds.SoundEvents.ELDER_GUARDIAN_CURSE, 1.0f);
+        return true;
+    }
+
+    private static BlockPos findSpot(ServerPlayer p, ServerLevel world) {
+        // first the usual ring around the player, then closer in, then (last resort) right next to them
+        double[][] rings = {{7, 10}, {5, 8}, {3, 5}, {2, 3}};
+        for (double[] ring : rings) {
+            for (int attempt = 0; attempt < 20; attempt++) {
+                double angle = RNG.nextDouble() * Math.PI * 2;
+                double dist = ring[0] + RNG.nextDouble() * (ring[1] - ring[0]);
+                BlockPos base = BlockPos.containing(p.getX() + Math.cos(angle) * dist, p.getY(), p.getZ() + Math.sin(angle) * dist);
+                for (int dy = 6; dy >= -8; dy--) {
+                    BlockPos b = base.above(dy);
+                    if (world.getBlockState(b.below()).isCollisionShapeFullBlock(world, b.below()) && world.getBlockState(b).isAir()
+                            && world.getBlockState(b.above()).isAir() && world.getFluidState(b).isEmpty()) {
+                        return b;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Peaceful difficulty or no spot: a harmless penalty instead. */
+    private static void fallback(ServerPlayer p, int streak) {
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100 + 40 * Math.min(streak, 4), 1));
+        p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
+        p.sendSystemMessage(Msg.bi("✘ Falsch: kurz geschwächt und langsam.", "Wrong: briefly weakened and slowed.", ChatFormatting.RED));
+    }
+
+    // ================================================================== lifecycle
+
+    /** Called every second: removes monsters that have been around for too long or whose owner left. */
+    public static void tick(MinecraftServer server) {
+        long now = System.currentTimeMillis();
+        ACTIVE.entrySet().removeIf(en -> {
+            Entity e = null;
+            for (ServerLevel w : server.getAllLevels()) {
+                e = w.getEntity(en.getKey());
+                if (e != null) {
+                    break;
+                }
+            }
+            boolean ownerOnline = server.getPlayerList().getPlayer((UUID) en.getValue()[0]) != null;
+            if (e == null || e.isRemoved()) {
+                return true;
+            }
+            if (!ownerOnline || now - (Long) en.getValue()[2] > Settings.punishSeconds * 1000L) {
+                e.discard();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    /** A punishment monster died. */
+    public static void onKilled(ServerPlayer killer, LivingEntity monster) {
+        Object[] a = ACTIVE.remove(monster.getUUID());
+        if (a == null) {
+            return;
+        }
+        killer.giveExperiencePoints(8);
+        killer.sendSystemMessage(Msg.bi("✔ Besiegt! Merk dir das Wort: ", "Defeated! Remember the word: ", ChatFormatting.GREEN)
+                .append(Component.literal((String) a[1]).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
+    }
+}

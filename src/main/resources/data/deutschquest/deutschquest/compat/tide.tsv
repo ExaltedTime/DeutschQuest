@@ -1,0 +1,109 @@
+# German names for tide (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+tide:abyss_angler|der|Abgrundangler||Abyss Angler|mods|||A1
+tide:alpha_fish|der|Alphafisch||Alpha Fish|mods|||A1
+tide:amber_rockfish|der|Bernsteinfelsfisch||Amber Rockfish|mods|||A1
+tide:amethyst_bobber|der|Amethystschwimmer||Amethyst Bobber|mods|||A1
+tide:anchovy|die|Sardelle||Anchovy|mods|||A1
+tide:angelfish|der|Kaiserfisch||Angelfish|mods|||A1
+tide:anglerfish|der|Anglerfisch||Angler Fish|mods|||A1
+tide:angling_table|der|Anglertisch||Angling Table|mods|||A1
+tide:apple_bobber|der|Apfelschwimmer||Apple Bobber|mods|||A1
+tide:aquathorn|der|Aquadornfisch||Aquathorn|mods|||A1
+tide:arapaima|der|Arapaima||Arapaima|mods|||A1
+tide:ash_perch|der|Aschbarsch||Ash Perch|mods|||A1
+tide:bait|der|Köder||Bait|mods|||B2
+tide:bedrock_bug|der|Grundgesteinskäfer||Bedrock Bug|mods|||A1
+tide:black_crappie|der|Schwarzflecken-Sonnenbarsch||Black Crappie|mods|||A1
+tide:blossom_bass|der|Blütenbarsch||Blossom Bass|mods|||A1
+tide:brook_trout|die|Bachforelle||Brook Trout|mods|||A1
+tide:bull_shark|der|Bullenhai||Bull Shark|mods|||A1
+tide:carp|der|Karpfen||Carp|mods|||C1
+tide:catfish|der|Wels||Catfish|mods|||A1
+tide:chorus_bobber|der|Chorusschwimmer||Chorus Bobber|mods|||A1
+tide:chorus_cod|der|Choruskabeljau||Chorus Cod|mods|||A1
+tide:coelacanth|der|Quastenflosser||Coelacanth|mods|||A1
+tide:crystal_fishing_rod|die|Kristallangel||Crystal Fishing Rod|mods|||A1
+tide:crystal_shrimp|die|Kristallgarnele||Crystal Shrimp|mods|||A1
+tide:darkness_eater|der|Dunkelheitsfresser||Darkness Eater|mods|||A1
+tide:deep_grouper|der|Tiefsee-Zackenbarsch||Deep Grouper|mods|||A1
+tide:diamond_bobber|der|Diamantenschwimmer||Diamond Bobber|mods|||A1
+tide:diamond_fishing_rod|die|Diamantangel||Diamond Fishing Rod|mods|||A1
+tide:dragon_fish|der|Drachenfisch||Dragon Fish|mods|||A1
+tide:dragonfin_boots|der|Drachenflossen-Stiefel||Dragonfin Boots|mods|||A1
+tide:dripstone_darter|der|Tropfsteinspringbarsch||Dripstone Darter|mods|||A1
+tide:duck_bobber|der|Entenschwimmer||Duck Bobber|mods|||A1
+tide:echo_bobber|der|Echoschwimmer||Echo Bobber|mods|||A1
+tide:echo_snapper|der|Echoschnapper||Echo Snapper|mods|||A1
+tide:elytrout|die|Elytrenzunge||Elytrout|mods|||A1
+tide:feather_bobber|der|Federschwimmer||Feather Bobber|mods|||A1
+tide:fish_display|der|Fischaushang||Fish Display|mods|||A1
+tide:fish_satchel|der|Fischbeutel||Fish Satchel|mods|||A1
+tide:fish_slice|die|Fischscheibe||Fish Slice|mods|||A1
+tide:fishing_bobber|der|Schwimmer||Fishing Bobber|mods|||C1
+tide:fishing_hook|der|Angelhaken||Fishing Hook|mods|||A1
+tide:fishing_journal|das|Angel-Logbuch||Fishing Journal|mods|||A1
+tide:fishing_line|die|Angelleine||Fishing Line|mods|||A1
+tide:flounder|die|Flunder||Flounder|mods|||A1
+tide:frostbite_flounder|die|Frostflunder||Frostbite Flounder|mods|||A1
+tide:gilded_minnow|die|Goldbarbe||Gilded Minnow|mods|||A1
+tide:glowfish|der|Leuchtfisch||Glowfish|mods|||A1
+tide:guppy|der|Guppy||Guppy|mods|||A1
+tide:heart_bobber|der|Herzschwimmer||Heart Bobber|mods|||A1
+tide:incandescent_larva|die|Glühlarve||Incandescent Larva|mods|||A1
+tide:inferno_guppy|der|Teufelsguppy||Inferno Guppy|mods|||A1
+tide:iron_bobber|der|Eisenschwimmer||Iron Bobber|mods|||A1
+tide:iron_fishing_rod|die|Eisenangel||Iron Fishing Rod|mods|||A1
+tide:judgment_fish|der|Richterfisch||Judgment Fish|mods|||A1
+tide:lapis_lanternfish|der|Lapis-Lanternenfisch||Lapis Lanternfish|mods|||A1
+tide:largemouth_bass|der|Forellenbarsch||Largemouth Bass|mods|||A1
+tide:lichen_bobber|der|Flechtenschwimmer||Lichen Bobber|mods|||A1
+tide:lucky_bait|der|Glücksköder||Lucky Bait|mods|||A1
+tide:luminescent_jellyfish|die|Leuchtqualle||Luminescent Jellyfish|mods|||A1
+tide:mackerel|die|Makrele||Mackerel|mods|||A1
+tide:magma_mackerel|die|Magma-Makrele||Magma Mackerel|mods|||A1
+tide:magma_mackerel|die|Magmamakrele||Magma Mackerel|mods|||A1
+tide:magnetic_bait|der|Magnetköder||Magnetic Bait|mods|||A1
+tide:manta_ray|der|Manta-Rochen||Manta Ray|mods|||A1
+tide:midas_fishing_rod|die|Midasangel||Midas Fishing Rod|mods|||A1
+tide:midas_fish|der|Midasfisch||Midas Fish|mods|||A1
+tide:mirage_catfish|der|Flimmerwels||Mirage Catfish|mods|||A1
+tide:mooneye|das|Mondauge||Mooneye|mods|||A1
+tide:nautilus_bobber|der|Nautilusschwimmer||Nautilus Bobber|mods|||A1
+tide:netherite_bobber|der|Netheritschwimmer||Netherite Bobber|mods|||A1
+tide:netherite_fishing_rod|die|Netheritangel||Netherite Fishing Rod|mods|||A1
+tide:obsidian_fragment|der|Obsidiansplitter||Obsidian Fragment|mods|||A1
+tide:obsidian_pike|der|Obsidianhecht||Obsidian Pike|mods|||A1
+tide:ocean_perch|der|Ozeanbarsch||Ocean Perch|mods|||A1
+tide:pearl_bobber|der|Perlenschwimmer||Pearl Bobber|mods|||A1
+tide:pike|der|Hecht||Pike|mods|||A1
+tide:pluto_snail|die|Plutoschnecke||Pluto Snail|mods|||A1
+tide:pocket_watch|die|Taschenuhr||Pocket Watch|mods|||A1
+tide:rainbow_trout|die|Regenbogenforelle||Rainbow Trout|mods|||A1
+tide:sailfish|der|Segelfisch||Sailfish|mods|||A1
+tide:sand_tiger_shark|der|Sandtigerhai||Sand Tiger Shark|mods|||A1
+tide:saturn_cuttlefish|die|Saturnsepia||Saturn Cuttlefish|mods|||A1
+tide:shadow_snapper|der|Schattenschnapper||Shadow Snapper|mods|||A1
+tide:shooting_starfish|die|Sternschnuppe||Shooting Starfish|mods|||A1
+tide:sleepy_carp|der|Schlummerkarpfen||Sleepy Carp|mods|||A1
+tide:smallmouth_bass|der|Kleinmaulbarsch||Smallmouth Bass|mods|||A1
+tide:snatcher_squid|der|Klammerkalmar||Snatcher Squid|mods|||A1
+tide:snook|der|Barsch||Snook|mods|||C1
+tide:soulscale|der|Seelenschupper||Soulscale|mods|||A1
+tide:soulscale|die|Seelenschuppe||Soulscale|mods|||A1
+tide:star_arrow|die|Sternschnuppe||Shooting Star|mods|||A1
+tide:starlight_bow|der|Sternenlichtbogen||Starlight Bow|mods|||A1
+tide:stone_fishing_rod|die|Steinangel||Stone Fishing Rod|mods|||A1
+tide:sun_emblem|der|Sonnenammonit||Sun Emblem|mods|||A1
+tide:sun_emblem|der|Sonnenkopffüßer||Sun Emblem|mods|||A1
+tide:swordfish|der|Schwertfisch||Swordfish|mods|||A1
+tide:tuna|der|Thunfisch||Tuna|mods|||C1
+tide:uranias_pisces|der|Uraniasfisch||Urania's Pisces|mods|||A1
+tide:vengeance|die|Rache||Vengeance|mods|||B2
+tide:void_hook|der|Leerangelhaken||Hook of the Depths|mods|||A1
+tide:voidseeker|der|Leerensucher||Voidseeker|mods|||A1
+tide:volcano_tuna|der|Vulkanthunfisch||Volcano Tuna|mods|||A1
+tide:walleye|der|Zander||Walleye|mods|||A1
+tide:warped_guppy|der|Wirrguppy||Warped Guppy|mods|||A1
+tide:white_crappie|der|Weißflecken-Sonnenbarsch||White Crappie|mods|||A1
+tide:wooden_crate|die|Holzkiste||Wooden Crate|mods|||A1

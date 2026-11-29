@@ -1,0 +1,91 @@
+# Configuration
+
+## settings.json
+
+Written with defaults on first start to `config/deutschquest/settings.json`. Edit and restart. A key that is missing keeps its default.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `startLives` | `0` | Revive tokens a new player starts with. With 0 the first death already needs a finished task. |
+| `deathLock` | `true` | Dying without a token makes you a ghost (spectator) until you report a finished task. |
+| `minigameMinMinutes` / `minigameMaxMinutes` | `7` / `14` | A minigame pops up after a random time in this range. |
+| `lootQuestionChance` | `0.25` | Chance that mining an ore, harvesting a crop or killing a mob asks a bonus question. |
+| `lootQuestionCooldownSeconds` | `90` | Minimum time between two bonus questions. |
+| `sleepChallenge` | `true` | A good-night riddle before you may sleep. |
+| `chestQuestions` | `true` | Loot chests ask a question. |
+| `tradeQuestions` | `true` | Villager and wandering-trader windows ask a question. |
+| `fishingQuestions` | `true` | A biting fish asks a question. (Switched off automatically if the bite flag cannot be read; see ARCHITECTURE.) |
+| `waystoneQuestions` | `true` | Waystones teleports need a right answer. |
+| `emergencyCooldownSeconds` | `900` | Minimum time between two near-death emergency questions. |
+| `structureBooks` | `true` | Vanilla structure chests may contain a Fundstück book. |
+| `structureBookChance` | `0.35` | Chance per generated chest. |
+| `bossHealth` | `100` | A hostile mob with at least this much max health counts as a boss (riddles at 2/3 and 1/3 health). |
+| `punishLevel` | `2` | Default for new players: 0 off, 1 mild only, 2 up to medium, 3 up to strong. |
+| `punishMaxHealth` | `40` | Mobs with more max health are never used as tutoring monsters. |
+| `punishSeconds` | `90` | Lifetime of a tutoring monster. |
+| `punishModMobs` | `true` | Use hostile mobs from other mods too. |
+| `punishBlocklist` | silverfish, endermite, vex, guardian, blaze, evoker | Mob ids never used. |
+
+## In-game menu
+
+Press **K** (rebindable in Controls > DeutschQuest) or right-click the **Aufgabenstempel** (a paper item with the NBT flag `dq_stamp`, given once per player).
+It works as a ghost and does not need cheats.
+
+| Entry | Effect |
+|---|---|
+| Ich habe wirklich etwas fertiggestellt | Ticks off the first open task, gives a revive token, revives a ghost (10-minute cooldown, honour system) |
+| Fokus 25 Minuten starten / Fokus beenden | Starts a 25/5 focus session or ends the running one |
+| Fortschritt anzeigen | Today's goal, level progress bars, streak, deck size, wins, focus minutes |
+| Einstellungen | Study range (B2–C1, B2, C1), tutoring-monster strength (aus / mild / normal / hart), question difficulty (normal / schwer) |
+
+## Key bindings
+
+| Key | Action |
+|---|---|
+| **K** | Open the DeutschQuest menu |
+| **G** | Toggle the German label under the crosshair (default off when Jade is installed) |
+| **H** | Toggle German item tooltips |
+| **J** | FTB Quests' own key opens the quest book (not ours) |
+
+## Operator commands
+
+Every command except the chat fallbacks needs permission level 2. Players are never expected to use them.
+
+| Command | Purpose |
+|---|---|
+| `/deutsch hilfe` | Command overview |
+| `/deutsch quiz [kategorie]`, `/deutsch runde [kategorie\|grammatik\|thema]` | Ask one question / five in a row |
+| `/deutsch minispiel [tor\|jagd\|satz]` | Start a minigame now |
+| `/deutsch niveau [von] [bis]` | Study range (A1–C1) |
+| `/deutsch strafe aus\|mild\|normal\|hart` | Tutoring-monster level for yourself |
+| `/deutsch leben [n]` | Show or set revive tokens |
+| `/deutsch stats`, `/deutsch liste`, `/deutsch kategorien`, `/deutsch wort`, `/deutsch lernen`, `/deutsch buch` | Statistics, word lists, learning aids |
+| `/deutsch auto`, `/deutsch ziel`, `/deutsch strikt`, `/deutsch leiste`, `/deutsch grammatikanteil` | Pop-up interval, daily goal, strict mode, task bar, share of grammar |
+| `/deutsch tore` | Show the progress gates |
+| `/deutsch lehrer` | Spawn the teacher villager "Herr Müller" (a five-question round when right-clicked) |
+| `/deutsch reset` | Clear your deck and streak |
+| `/aufgabe …`, `/task …` | Task list (add, done, delete) |
+| `/fokus …`, `/focus …` | Focus sessions (`start`, `hart`, `stopp`, `status`) |
+| `/dq` | Alias for `/deutsch` |
+
+Chat fallbacks usable by everyone (they only answer a question that is already open): `/deutsch wahl N`, `/deutsch pick N`, `/deutsch antwort <text>`,
+`/deutsch skip`, `/deutsch hinweis`, `/deutsch satz N`.
+
+Test-only commands (`/dqtestway`, `/dqbox`) exist only when the JVM property `-Ddq.test=true` is set. See [TESTING.md](TESTING.md).
+
+## Per-player data
+
+Saved in the world's `data/deutschquest.dat` (one `PlayerData` per UUID): deck cards (box, due time, right/wrong), tasks, streaks, daily counters, study range,
+punishment level, `hardQuestions`, found story entries, wins, lives, ghost flag, focus state, `stampGiven`. Nothing is stored outside the world and the config folder.
+
+## Your own content folder
+
+`config/deutschquest/` also contains `vocab/`, `grammar/` and `gates/` folders and a README written on first start. Files you put there are read at startup;
+the formats are in [CONTENT.md](CONTENT.md).
+
+## JVM properties (development)
+
+| Property | Effect |
+|---|---|
+| `-Ddq.test=true` | Registers the test commands and runs the quest id check at server start |
+| `-Ddeutschquest.selftest=true` | Spawns every tutoring-monster candidate once at start and logs how many worked |

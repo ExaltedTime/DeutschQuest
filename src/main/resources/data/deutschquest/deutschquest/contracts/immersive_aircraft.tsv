@@ -1,0 +1,6 @@
+# Immersive Aircraft: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Flugplatzleiterin Lilienthal|minecraft:toolsmith
+propeller|B2|Propeller für die Werkstatt|Die Werkstatt braucht zwei Propeller für ein neues Fluggerät. Bitte liefern Sie sie ohne Verformungen, denn schon kleine Unwuchten verursachen Vibrationen. Die Qualität wird vor dem Einbau geprüft.|deliver:immersive_aircraft:propeller:2|item:minecraft:emerald:5,xp:45
+motor|B2|Ein Motor für das Biplane|Für den Doppeldecker bestellen wir einen Motor. Er sollte zuverlässig laufen und nicht zu laut sein. Bitte beachten Sie, dass er sorgfältig verpackt werden muss, damit er auf dem Transport keinen Schaden nimmt.|deliver:immersive_aircraft:engine:1|item:minecraft:emerald:6,xp:50
+rumpf|C1|Der Rumpf eines Luftschiffs|Das neue Luftschiff braucht einen Rumpf. Er muss leicht, aber stabil sein, und die Nähte müssen dicht verarbeitet werden. Wir bestellen einen und prüfen ihn vor dem Einbau auf Risse.|deliver:immersive_aircraft:hull:1|item:minecraft:diamond:1,xp:60

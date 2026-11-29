@@ -1,0 +1,121 @@
+package dev.deutschquest;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+
+/**
+ * Tunable rules, read from config/deutschquest/settings.json (written with defaults on first start).
+ * Edit the file and restart to change them.
+ */
+public final class Settings {
+    /** Revive tokens a new player starts with. 0 = the first death already needs a finished presentation. */
+    public static int startLives = 0;
+    /** Dying turns you into a spectator until you have a revive token (earned by finishing a task). */
+    public static boolean deathLock = true;
+    /** A minigame pops up every so many minutes of play (random between min and max). */
+    public static int minigameMinMinutes = 7;
+    public static int minigameMaxMinutes = 14;
+    /** Chance (0..1) that mining an ore or killing a mob asks a bonus question. */
+    public static double lootQuestionChance = 0.25;
+    public static int lootQuestionCooldownSeconds = 90;
+    /** Going to bed needs a correct answer to a "good night" riddle. */
+    public static boolean sleepChallenge = true;
+    /** Opening a loot chest (dungeons, strongholds, ...) asks a question that decides the loot. */
+    public static boolean chestQuestions = true;
+    /** Opening a villager or wandering trader window starts a haggling question (a good answer gives a discount). */
+    public static boolean tradeQuestions = true;
+    /** A biting fish asks a question: right = extra treasure chance, wrong = the fish escapes. */
+    public static boolean fishingQuestions = true;
+    /** Waystones: a teleport asks a question instead of costing XP (right = free, wrong = the normal cost). */
+    public static boolean waystoneQuestions = true;
+    /** Vanilla structure chests sometimes hold a German book about that structure. */
+    public static boolean structureBooks = true;
+    /** After an emergency-call question (near death) the next one cannot come for this many seconds. */
+    public static int emergencyCooldownSeconds = 900;
+    public static double structureBookChance = 0.35;
+    /** A killed mob with at least this much max health triggers a victory-speech minigame. */
+    public static float bossHealth = 100f;
+
+    /** Punishment monsters after a wrong answer: 0 off, 1 mild only, 2 up to medium (default), 3 up to strong. */
+    public static int punishLevel = 2;
+    /** Monsters stronger than this (max health) are never used. */
+    public static float punishMaxHealth = 40f;
+    public static int punishSeconds = 90;
+    /** Use hostile mobs from installed mods too. */
+    public static boolean punishModMobs = true;
+    public static java.util.Set<String> punishBlocklist = new java.util.HashSet<>(java.util.List.of(
+            "minecraft:silverfish", "minecraft:endermite", "minecraft:vex", "minecraft:guardian", "minecraft:blaze", "minecraft:evoker"));
+
+    private Settings() {}
+
+    public static void load() {
+        Path file = Platform.configDir().resolve("deutschquest").resolve("settings.json");
+        try {
+            Files.createDirectories(file.getParent());
+            if (Files.exists(file)) {
+                try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+                    JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
+                    startLives = o.has("startLives") ? o.get("startLives").getAsInt() : startLives;
+                    deathLock = o.has("deathLock") ? o.get("deathLock").getAsBoolean() : deathLock;
+                    minigameMinMinutes = o.has("minigameMinMinutes") ? o.get("minigameMinMinutes").getAsInt() : minigameMinMinutes;
+                    minigameMaxMinutes = o.has("minigameMaxMinutes") ? o.get("minigameMaxMinutes").getAsInt() : minigameMaxMinutes;
+                    lootQuestionChance = o.has("lootQuestionChance") ? o.get("lootQuestionChance").getAsDouble() : lootQuestionChance;
+                    lootQuestionCooldownSeconds = o.has("lootQuestionCooldownSeconds") ? o.get("lootQuestionCooldownSeconds").getAsInt() : lootQuestionCooldownSeconds;
+                    sleepChallenge = o.has("sleepChallenge") ? o.get("sleepChallenge").getAsBoolean() : sleepChallenge;
+                    chestQuestions = o.has("chestQuestions") ? o.get("chestQuestions").getAsBoolean() : chestQuestions;
+                    tradeQuestions = o.has("tradeQuestions") ? o.get("tradeQuestions").getAsBoolean() : tradeQuestions;
+                    fishingQuestions = o.has("fishingQuestions") ? o.get("fishingQuestions").getAsBoolean() : fishingQuestions;
+                    waystoneQuestions = o.has("waystoneQuestions") ? o.get("waystoneQuestions").getAsBoolean() : waystoneQuestions;
+                    emergencyCooldownSeconds = o.has("emergencyCooldownSeconds") ? o.get("emergencyCooldownSeconds").getAsInt() : emergencyCooldownSeconds;
+                    structureBooks = o.has("structureBooks") ? o.get("structureBooks").getAsBoolean() : structureBooks;
+                    structureBookChance = o.has("structureBookChance") ? o.get("structureBookChance").getAsDouble() : structureBookChance;
+                    bossHealth = o.has("bossHealth") ? o.get("bossHealth").getAsFloat() : bossHealth;
+                    punishLevel = o.has("punishLevel") ? o.get("punishLevel").getAsInt() : punishLevel;
+                    punishMaxHealth = o.has("punishMaxHealth") ? o.get("punishMaxHealth").getAsFloat() : punishMaxHealth;
+                    punishSeconds = o.has("punishSeconds") ? o.get("punishSeconds").getAsInt() : punishSeconds;
+                    punishModMobs = o.has("punishModMobs") ? o.get("punishModMobs").getAsBoolean() : punishModMobs;
+                    if (o.has("punishBlocklist")) {
+                        punishBlocklist = new java.util.HashSet<>();
+                        o.getAsJsonArray("punishBlocklist").forEach(e -> punishBlocklist.add(e.getAsString()));
+                    }
+                }
+            } else {
+                Files.writeString(file, """
+                        {
+                          "startLives": 0,
+                          "deathLock": true,
+                          "minigameMinMinutes": 7,
+                          "minigameMaxMinutes": 14,
+                          "lootQuestionChance": 0.25,
+                          "lootQuestionCooldownSeconds": 90,
+                          "sleepChallenge": true,
+                          "chestQuestions": true,
+                          "tradeQuestions": true,
+                          "fishingQuestions": true,
+                          "waystoneQuestions": true,
+                          "emergencyCooldownSeconds": 900,
+                          "structureBooks": true,
+                          "structureBookChance": 0.35,
+                          "bossHealth": 100,
+                          "punishLevel": 2,
+                          "punishMaxHealth": 40,
+                          "punishSeconds": 90,
+                          "punishModMobs": true,
+                          "punishBlocklist": ["minecraft:silverfish", "minecraft:endermite", "minecraft:vex", "minecraft:guardian", "minecraft:blaze", "minecraft:evoker"]
+                        }
+                        """, StandardCharsets.UTF_8);
+            }
+        } catch (IOException | RuntimeException e) {
+            DeutschQuest.LOGGER.warn("Could not read settings.json, using defaults: {}", e.toString());
+        }
+        minigameMinMinutes = Math.max(1, minigameMinMinutes);
+        minigameMaxMinutes = Math.max(minigameMinMinutes, minigameMaxMinutes);
+    }
+}

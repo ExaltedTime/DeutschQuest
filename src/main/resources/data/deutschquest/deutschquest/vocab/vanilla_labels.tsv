@@ -1,0 +1,687 @@
+# German labels for vanilla items, blocks, mobs and biomes: names from Minecraft's own German language file (Mojang); gender derived from the head noun (Wiktionary noun table). Label only (level A1).
+# mc_id | article | German | plural | English | category | example | translation | level
+biome:minecraft:beach|der|Strand||Beach|mods|||A1
+biome:minecraft:birch_forest|der|Birkenwald||Birch Forest|mods|||A1
+biome:minecraft:cherry_grove|der|Kirschberghain||Cherry Grove|mods|||A1
+biome:minecraft:crimson_forest|der|Karmesinwald||Crimson Forest|mods|||A1
+biome:minecraft:deep_ocean|die|Tiefsee||Deep Ocean|mods|||A1
+biome:minecraft:desert|die|Wüste||Desert|mods|||A1
+biome:minecraft:end_barrens|das|End-Kargland||End Barrens|mods|||A1
+biome:minecraft:end_highlands|das|End-Hochland||End Highlands|mods|||A1
+biome:minecraft:end_midlands|das|End-Mittelland||End Midlands|mods|||A1
+biome:minecraft:flower_forest|der|Blumenwald||Flower Forest|mods|||A1
+biome:minecraft:forest|der|Wald||Forest|mods|||A1
+biome:minecraft:grove|der|Berghain||Grove|mods|||A1
+biome:minecraft:ice_spikes|die|Eiszapfentundra||Ice Spikes|mods|||A1
+biome:minecraft:mangrove_swamp|der|Mangrovensumpf||Mangrove Swamp|mods|||A1
+biome:minecraft:meadow|die|Alm||Meadow|mods|||A1
+biome:minecraft:mushroom_fields|das|Pilzland||Mushroom Fields|mods|||A1
+biome:minecraft:nether_wastes|das|Nether-Ödland||Nether Wastes|mods|||A1
+biome:minecraft:ocean|der|Ozean||Ocean|mods|||A1
+biome:minecraft:old_growth_birch_forest|der|Birken-Urwald||Old Growth Birch Forest|mods|||A1
+biome:minecraft:old_growth_pine_taiga|die|Kiefern-Urtaiga||Old Growth Pine Taiga|mods|||A1
+biome:minecraft:old_growth_spruce_taiga|die|Fichten-Urtaiga||Old Growth Spruce Taiga|mods|||A1
+biome:minecraft:plains|die|Ebene||Plains|mods|||A1
+biome:minecraft:river|der|Fluss||River|mods|||A1
+biome:minecraft:savanna_plateau|die|Savannenhochebene||Savanna Plateau|mods|||A1
+biome:minecraft:savanna|die|Savanne||Savanna|mods|||A1
+biome:minecraft:sunflower_plains|die|Sonnenblumenebene||Sunflower Plains|mods|||A1
+biome:minecraft:swamp|der|Sumpf||Swamp|mods|||A1
+biome:minecraft:taiga|die|Taiga||Taiga|mods|||A1
+biome:minecraft:warped_forest|der|Wirrwald||Warped Forest|mods|||A1
+minecraft:acacia_boat|das|Akazienholzboot||Acacia Boat|mods|||A1
+minecraft:acacia_button|der|Akazienholzknopf||Acacia Button|mods|||A1
+minecraft:acacia_door|die|Akazienholztür||Acacia Door|mods|||A1
+minecraft:acacia_fence|der|Akazienholzzaun||Acacia Fence|mods|||A1
+minecraft:acacia_leaves|das|Akazienlaub||Acacia Leaves|mods|||A1
+minecraft:acacia_log|der|Akazienstamm||Acacia Log|mods|||A1
+minecraft:acacia_planks|der|Akazienholzbretter||Acacia Planks|mods|||A1
+minecraft:acacia_pressure_plate|die|Akazienholzdruckplatte||Acacia Pressure Plate|mods|||A1
+minecraft:acacia_sapling|der|Akaziensetzling||Acacia Sapling|mods|||A1
+minecraft:acacia_slab|die|Akazienholzstufe||Acacia Slab|mods|||A1
+minecraft:acacia_stairs|die|Akazienholztreppe||Acacia Stairs|mods|||A1
+minecraft:acacia_trapdoor|die|Akazienholzfalltür||Acacia Trapdoor|mods|||A1
+minecraft:acacia_wood|das|Akazienholz||Acacia Wood|mods|||A1
+minecraft:activator_rail|die|Aktivierungsschiene||Activator Rail|mods|||A1
+minecraft:allay|der|Hilfsgeist||Allay|mods|||A1
+minecraft:amethyst_block|der|Amethystblock||Amethyst Block|mods|||A1
+minecraft:amethyst_cluster|der|Amethysthaufen||Amethyst Cluster|mods|||A1
+minecraft:amethyst_shard|die|Amethystscherbe||Amethyst Shard|mods|||A1
+minecraft:andesite_slab|die|Andesitstufe||Andesite Slab|mods|||A1
+minecraft:andesite_stairs|die|Andesittreppe||Andesite Stairs|mods|||A1
+minecraft:andesite_wall|die|Andesitmauer||Andesite Wall|mods|||A1
+minecraft:andesite|der|Andesit||Andesite|mods|||A1
+minecraft:angler_pottery_sherd|die|Angler-Töpferscherbe||Angler Pottery Sherd|mods|||A1
+minecraft:anvil|der|Amboss||Anvil|mods|||A1
+minecraft:archer_pottery_sherd|die|Schützen-Töpferscherbe||Archer Pottery Sherd|mods|||A1
+minecraft:area_effect_cloud|die|Partikelwolke||Area Effect Cloud|mods|||A1
+minecraft:armor_stand|der|Rüstungsständer||Armor Stand|mods|||A1
+minecraft:arms_up_pottery_sherd|die|Gebärden-Töpferscherbe||Arms Up Pottery Sherd|mods|||A1
+minecraft:attached_melon_stem|die|Melonenranke||Attached Melon Stem|mods|||A1
+minecraft:attached_pumpkin_stem|die|Kürbisranke||Attached Pumpkin Stem|mods|||A1
+minecraft:azalea_leaves|das|Azaleenlaub||Azalea Leaves|mods|||A1
+minecraft:azalea|die|Azalee||Azalea|mods|||A1
+minecraft:azure_bluet|das|Porzellansternchen||Azure Bluet|mods|||A1
+minecraft:baked_potato|die|Ofenkartoffel||Baked Potato|mods|||A1
+minecraft:bamboo_block|der|Bambusblock||Bamboo Block|mods|||A1
+minecraft:bamboo_button|der|Bambusknopf||Bamboo Button|mods|||A1
+minecraft:bamboo_chest_raft|das|Bambus-Truhenfloß||Bamboo Chest Raft|mods|||A1
+minecraft:bamboo_fence|der|Bambuszaun||Bamboo Fence|mods|||A1
+minecraft:bamboo_mosaic_slab|die|Bambusmosaikstufe||Bamboo Mosaic Slab|mods|||A1
+minecraft:bamboo_mosaic_stairs|die|Bambusmosaiktreppe||Bamboo Mosaic Stairs|mods|||A1
+minecraft:bamboo_planks|der|Bambusbretter||Bamboo Planks|mods|||A1
+minecraft:bamboo_pressure_plate|die|Bambusdruckplatte||Bamboo Pressure Plate|mods|||A1
+minecraft:bamboo_raft|das|Bambusfloß||Bamboo Raft|mods|||A1
+minecraft:bamboo_sapling|der|Bambussprössling||Bamboo Sapling|mods|||A1
+minecraft:bamboo_slab|die|Bambusstufe||Bamboo Slab|mods|||A1
+minecraft:bamboo_stairs|die|Bambustreppe||Bamboo Stairs|mods|||A1
+minecraft:bamboo_trapdoor|die|Bambusfalltür||Bamboo Trapdoor|mods|||A1
+minecraft:bamboo|der|Bambus||Bamboo|mods|||A1
+minecraft:barrel|das|Fass||Barrel|mods|||A1
+minecraft:barrier|die|Barriere||Barrier|mods|||A1
+minecraft:basalt|der|Basalt||Basalt|mods|||A1
+minecraft:beacon|das|Leuchtfeuer||Beacon|mods|||A1
+minecraft:bedrock|das|Grundgestein||Bedrock|mods|||A1
+minecraft:bee_nest|das|Bienennest||Bee Nest|mods|||A1
+minecraft:beehive|der|Bienenstock||Beehive|mods|||A1
+minecraft:beetroot_seeds|der|Rote-Bete-Samen||Beetroot Seeds|mods|||A1
+minecraft:beetroot_soup|der|Borschtsch||Beetroot Soup|mods|||A1
+minecraft:bell|die|Glocke||Bell|mods|||A1
+minecraft:birch_boat|das|Birkenholzboot||Birch Boat|mods|||A1
+minecraft:birch_button|der|Birkenholzknopf||Birch Button|mods|||A1
+minecraft:birch_door|die|Birkenholztür||Birch Door|mods|||A1
+minecraft:birch_fence|der|Birkenholzzaun||Birch Fence|mods|||A1
+minecraft:birch_leaves|das|Birkenlaub||Birch Leaves|mods|||A1
+minecraft:birch_log|der|Birkenstamm||Birch Log|mods|||A1
+minecraft:birch_planks|der|Birkenholzbretter||Birch Planks|mods|||A1
+minecraft:birch_pressure_plate|die|Birkenholzdruckplatte||Birch Pressure Plate|mods|||A1
+minecraft:birch_sapling|der|Birkensetzling||Birch Sapling|mods|||A1
+minecraft:birch_slab|die|Birkenholzstufe||Birch Slab|mods|||A1
+minecraft:birch_stairs|die|Birkenholztreppe||Birch Stairs|mods|||A1
+minecraft:birch_trapdoor|die|Birkenholzfalltür||Birch Trapdoor|mods|||A1
+minecraft:birch_wood|das|Birkenholz||Birch Wood|mods|||A1
+minecraft:blackstone_slab|die|Schwarzsteinstufe||Blackstone Slab|mods|||A1
+minecraft:blackstone_stairs|die|Schwarzsteintreppe||Blackstone Stairs|mods|||A1
+minecraft:blackstone_wall|die|Schwarzsteinmauer||Blackstone Wall|mods|||A1
+minecraft:blackstone|der|Schwarzstein||Blackstone|mods|||A1
+minecraft:blade_pottery_sherd|die|Klingen-Töpferscherbe||Blade Pottery Sherd|mods|||A1
+minecraft:blast_furnace|der|Schmelzofen||Blast Furnace|mods|||A1
+minecraft:blaze_powder|der|Lohenstaub||Blaze Powder|mods|||A1
+minecraft:blaze_rod|die|Lohenrute||Blaze Rod|mods|||A1
+minecraft:blaze|die|Lohe||Blaze|mods|||A1
+minecraft:block_display|der|Blockdarsteller||Block Display|mods|||A1
+minecraft:bone_block|der|Knochenblock||Bone Block|mods|||A1
+minecraft:bone_meal|das|Knochenmehl||Bone Meal|mods|||A1
+minecraft:bowl|die|Schüssel||Bowl|mods|||A1
+minecraft:brain_coral_block|der|Hirnkorallenblock||Brain Coral Block|mods|||A1
+minecraft:brain_coral_fan|der|Hirnkorallenfächer||Brain Coral Fan|mods|||A1
+minecraft:brain_coral_wall_fan|der|Hirnkorallenwandfächer||Brain Coral Wall Fan|mods|||A1
+minecraft:brain_coral|die|Hirnkoralle||Brain Coral|mods|||A1
+minecraft:brewer_pottery_sherd|die|Brauer-Töpferscherbe||Brewer Pottery Sherd|mods|||A1
+minecraft:brewing_stand|der|Braustand||Brewing Stand|mods|||A1
+minecraft:brick_slab|die|Ziegelstufe||Brick Slab|mods|||A1
+minecraft:brick_stairs|die|Ziegeltreppe||Brick Stairs|mods|||A1
+minecraft:brick_wall|die|Ziegelsteinmauer||Brick Wall|mods|||A1
+minecraft:brick|der|Ziegel||Brick|mods|||A1
+minecraft:brush|der|Pinsel||Brush|mods|||A1
+minecraft:bubble_column|die|Blasensäule||Bubble Column|mods|||A1
+minecraft:bubble_coral_block|der|Blasenkorallenblock||Bubble Coral Block|mods|||A1
+minecraft:bubble_coral_fan|der|Blasenkorallenfächer||Bubble Coral Fan|mods|||A1
+minecraft:bubble_coral_wall_fan|der|Blasenkorallenwandfächer||Bubble Coral Wall Fan|mods|||A1
+minecraft:bubble_coral|die|Blasenkoralle||Bubble Coral|mods|||A1
+minecraft:budding_amethyst|der|Amethystknospenblock||Budding Amethyst|mods|||A1
+minecraft:bundle|das|Bündel||Bundle|mods|||A1
+minecraft:burn_pottery_sherd|die|Flammen-Töpferscherbe||Burn Pottery Sherd|mods|||A1
+minecraft:calcite|der|Kalzit||Calcite|mods|||A1
+minecraft:camel|das|Dromedar||Camel|mods|||A1
+minecraft:campfire|das|Lagerfeuer||Campfire|mods|||A1
+minecraft:candle|die|Kerze||Candle|mods|||A1
+minecraft:carrot_on_a_stick|die|Karottenrute||Carrot On A Stick|mods|||A1
+minecraft:cartography_table|der|Kartentisch||Cartography Table|mods|||A1
+minecraft:cauldron|der|Kessel||Cauldron|mods|||A1
+minecraft:cave_spider|die|Höhlenspinne||Cave Spider|mods|||A1
+minecraft:cave_vines_plant|die|Höhlenrankenpflanze||Cave Vines Plant|mods|||A1
+minecraft:chain_command_block|der|Ketten-Befehlsblock||Chain Command Block|mods|||A1
+minecraft:chainmail_boots|der|Kettenstiefel||Chainmail Boots|mods|||A1
+minecraft:chainmail_chestplate|das|Kettenhemd||Chainmail Chestplate|mods|||A1
+minecraft:chainmail_helmet|die|Kettenhaube||Chainmail Helmet|mods|||A1
+minecraft:chainmail_leggings|die|Kettenhose||Chainmail Leggings|mods|||A1
+minecraft:chain|die|Kette||Chain|mods|||A1
+minecraft:charcoal|die|Holzkohle||Charcoal|mods|||A1
+minecraft:cherry_boat|das|Kirschholzboot||Cherry Boat|mods|||A1
+minecraft:cherry_button|der|Kirschholzknopf||Cherry Button|mods|||A1
+minecraft:cherry_door|die|Kirschholztür||Cherry Door|mods|||A1
+minecraft:cherry_fence|der|Kirschholzzaun||Cherry Fence|mods|||A1
+minecraft:cherry_leaves|das|Kirschlaub||Cherry Leaves|mods|||A1
+minecraft:cherry_log|der|Kirschstamm||Cherry Log|mods|||A1
+minecraft:cherry_planks|der|Kirschholzbretter||Cherry Planks|mods|||A1
+minecraft:cherry_pressure_plate|die|Kirschholzdruckplatte||Cherry Pressure Plate|mods|||A1
+minecraft:cherry_sapling|der|Kirschsetzling||Cherry Sapling|mods|||A1
+minecraft:cherry_slab|die|Kirschholzstufe||Cherry Slab|mods|||A1
+minecraft:cherry_stairs|die|Kirschholztreppe||Cherry Stairs|mods|||A1
+minecraft:cherry_trapdoor|die|Kirschholzfalltür||Cherry Trapdoor|mods|||A1
+minecraft:cherry_wood|das|Kirschholz||Cherry Wood|mods|||A1
+minecraft:chest_minecart|die|Güterlore||Chest Minecart|mods|||A1
+minecraft:chorus_flower|die|Chorusblüte||Chorus Flower|mods|||A1
+minecraft:chorus_fruit|die|Chorusfrucht||Chorus Fruit|mods|||A1
+minecraft:chorus_plant|die|Choruspflanze||Chorus Plant|mods|||A1
+minecraft:clay|der|Ton||Clay|mods|||A1
+minecraft:coal_block|der|Kohleblock||Coal Block|mods|||A1
+minecraft:coal_ore|die|Steinkohle||Coal Ore|mods|||A1
+minecraft:coast_armor_trim_smithing_template|die|Schmiedevorlage||Coast Armor Trim Smithing Template|mods|||A1
+minecraft:cobbled_deepslate_slab|die|Bruchtiefenschieferstufe||Cobbled Deepslate Slab|mods|||A1
+minecraft:cobbled_deepslate_stairs|die|Bruchtiefenschiefertreppe||Cobbled Deepslate Stairs|mods|||A1
+minecraft:cobbled_deepslate_wall|die|Bruchtiefenschiefermauer||Cobbled Deepslate Wall|mods|||A1
+minecraft:cobbled_deepslate|der|Bruchtiefenschiefer||Cobbled Deepslate|mods|||A1
+minecraft:cobblestone_slab|die|Bruchsteinstufe||Cobblestone Slab|mods|||A1
+minecraft:cobblestone_stairs|die|Bruchsteintreppe||Cobblestone Stairs|mods|||A1
+minecraft:cobblestone_wall|die|Bruchsteinmauer||Cobblestone Wall|mods|||A1
+minecraft:cobweb|das|Spinnennetz||Cobweb|mods|||A1
+minecraft:cocoa|der|Kakao||Cocoa|mods|||A1
+minecraft:command_block_minecart|die|Befehlsblocklore||Command Block Minecart|mods|||A1
+minecraft:command_block|der|Befehlsblock||Command Block|mods|||A1
+minecraft:comparator|der|Redstone-Komparator||Comparator|mods|||A1
+minecraft:composter|der|Komposter||Composter|mods|||A1
+minecraft:copper_block|der|Kupferblock||Copper Block|mods|||A1
+minecraft:copper_ingot|der|Kupferbarren||Copper Ingot|mods|||A1
+minecraft:copper_ore|das|Kupfererz||Copper Ore|mods|||A1
+minecraft:cornflower|die|Kornblume||Cornflower|mods|||A1
+minecraft:creeper_banner_pattern|die|Bannervorlage||Creeper Banner Pattern|mods|||A1
+minecraft:creeper_head|der|Creeperkopf||Creeper Head|mods|||A1
+minecraft:creeper_wall_head|der|Creeper-Wandkopf||Creeper Wall Head|mods|||A1
+minecraft:crimson_button|der|Karmesinknopf||Crimson Button|mods|||A1
+minecraft:crimson_fence|der|Karmesinzaun||Crimson Fence|mods|||A1
+minecraft:crimson_fungus|der|Karmesinpilz||Crimson Fungus|mods|||A1
+minecraft:crimson_planks|der|Karmesinbretter||Crimson Planks|mods|||A1
+minecraft:crimson_pressure_plate|die|Karmesindruckplatte||Crimson Pressure Plate|mods|||A1
+minecraft:crimson_slab|die|Karmesinstufe||Crimson Slab|mods|||A1
+minecraft:crimson_stairs|die|Karmesintreppe||Crimson Stairs|mods|||A1
+minecraft:crimson_stem|der|Karmesinstiel||Crimson Stem|mods|||A1
+minecraft:crimson_trapdoor|die|Karmesinfalltür||Crimson Trapdoor|mods|||A1
+minecraft:crossbow|die|Armbrust||Crossbow|mods|||A1
+minecraft:dandelion|der|Löwenzahn||Dandelion|mods|||A1
+minecraft:danger_pottery_sherd|die|Gefahren-Töpferscherbe||Danger Pottery Sherd|mods|||A1
+minecraft:dark_oak_boat|das|Schwarzeichenholzboot||Dark Oak Boat|mods|||A1
+minecraft:dark_oak_button|der|Schwarzeichenholzknopf||Dark Oak Button|mods|||A1
+minecraft:dark_oak_door|die|Schwarzeichenholztür||Dark Oak Door|mods|||A1
+minecraft:dark_oak_fence|der|Schwarzeichenholzzaun||Dark Oak Fence|mods|||A1
+minecraft:dark_oak_leaves|das|Schwarzeichenlaub||Dark Oak Leaves|mods|||A1
+minecraft:dark_oak_log|der|Schwarzeichenstamm||Dark Oak Log|mods|||A1
+minecraft:dark_oak_planks|der|Schwarzeichenholzbretter||Dark Oak Planks|mods|||A1
+minecraft:dark_oak_pressure_plate|die|Schwarzeichenholzdruckplatte||Dark Oak Pressure Plate|mods|||A1
+minecraft:dark_oak_sapling|der|Schwarzeichensetzling||Dark Oak Sapling|mods|||A1
+minecraft:dark_oak_slab|die|Schwarzeichenholzstufe||Dark Oak Slab|mods|||A1
+minecraft:dark_oak_stairs|die|Schwarzeichenholztreppe||Dark Oak Stairs|mods|||A1
+minecraft:dark_oak_trapdoor|die|Schwarzeichenholzfalltür||Dark Oak Trapdoor|mods|||A1
+minecraft:dark_oak_wood|das|Schwarzeichenholz||Dark Oak Wood|mods|||A1
+minecraft:daylight_detector|der|Tageslichtsensor||Daylight Detector|mods|||A1
+minecraft:debug_stick|der|Debug-Stab||Debug Stick|mods|||A1
+minecraft:deepslate_brick_slab|die|Tiefenschieferziegelstufe||Deepslate Brick Slab|mods|||A1
+minecraft:deepslate_brick_stairs|die|Tiefenschieferziegeltreppe||Deepslate Brick Stairs|mods|||A1
+minecraft:deepslate_brick_wall|die|Tiefenschieferziegelmauer||Deepslate Brick Wall|mods|||A1
+minecraft:deepslate_bricks|der|Tiefenschieferziegel||Deepslate Bricks|mods|||A1
+minecraft:deepslate_coal_ore|die|Tiefenschiefer-Steinkohle||Deepslate Coal Ore|mods|||A1
+minecraft:deepslate_copper_ore|das|Tiefenschiefer-Kupfererz||Deepslate Copper Ore|mods|||A1
+minecraft:deepslate_gold_ore|das|Tiefenschiefer-Golderz||Deepslate Gold Ore|mods|||A1
+minecraft:deepslate_iron_ore|das|Tiefenschiefer-Eisenerz||Deepslate Iron Ore|mods|||A1
+minecraft:deepslate_redstone_ore|das|Tiefenschiefer-Redstone-Erz||Deepslate Redstone Ore|mods|||A1
+minecraft:deepslate_tile_slab|die|Tiefenschieferfliesenstufe||Deepslate Tile Slab|mods|||A1
+minecraft:deepslate_tile_stairs|die|Tiefenschieferfliesentreppe||Deepslate Tile Stairs|mods|||A1
+minecraft:deepslate_tile_wall|die|Tiefenschieferfliesenmauer||Deepslate Tile Wall|mods|||A1
+minecraft:deepslate|der|Tiefenschiefer||Deepslate|mods|||A1
+minecraft:detector_rail|die|Sensorschiene||Detector Rail|mods|||A1
+minecraft:diamond_block|der|Diamantblock||Diamond Block|mods|||A1
+minecraft:diamond_boots|der|Diamantstiefel||Diamond Boots|mods|||A1
+minecraft:diamond_chestplate|der|Diamantharnisch||Diamond Chestplate|mods|||A1
+minecraft:diamond_helmet|der|Diamanthelm||Diamond Helmet|mods|||A1
+minecraft:diamond_hoe|die|Diamanthacke||Diamond Hoe|mods|||A1
+minecraft:diamond_leggings|der|Diamantbeinschutz||Diamond Leggings|mods|||A1
+minecraft:diamond_pickaxe|die|Diamantspitzhacke||Diamond Pickaxe|mods|||A1
+minecraft:diamond_shovel|die|Diamantschaufel||Diamond Shovel|mods|||A1
+minecraft:diamond_sword|das|Diamantschwert||Diamond Sword|mods|||A1
+minecraft:diorite_slab|die|Dioritstufe||Diorite Slab|mods|||A1
+minecraft:diorite_stairs|die|Diorittreppe||Diorite Stairs|mods|||A1
+minecraft:diorite_wall|die|Dioritmauer||Diorite Wall|mods|||A1
+minecraft:dirt_path|der|Trampelpfad||Dirt Path|mods|||A1
+minecraft:disc_fragment_5|das|Plattenbruchstück||Disc Fragment 5|mods|||A1
+minecraft:dispenser|der|Werfer||Dispenser|mods|||A1
+minecraft:donkey|der|Esel||Donkey|mods|||A1
+minecraft:dragon_breath|der|Drachenatem||Dragon Breath|mods|||A1
+minecraft:dragon_fireball|die|Drachen-Feuerkugel||Dragon Fireball|mods|||A1
+minecraft:dragon_head|der|Drachenkopf||Dragon Head|mods|||A1
+minecraft:dragon_wall_head|der|Drachen-Wandkopf||Dragon Wall Head|mods|||A1
+minecraft:dripstone_block|der|Tropfsteinblock||Dripstone Block|mods|||A1
+minecraft:dropper|der|Spender||Dropper|mods|||A1
+minecraft:dune_armor_trim_smithing_template|die|Schmiedevorlage||Dune Armor Trim Smithing Template|mods|||A1
+minecraft:echo_shard|die|Echoscherbe||Echo Shard|mods|||A1
+minecraft:elder_guardian|der|Großwächter||Elder Guardian|mods|||A1
+minecraft:emerald_block|der|Smaragdblock||Emerald Block|mods|||A1
+minecraft:enchanting_table|der|Zaubertisch||Enchanting Table|mods|||A1
+minecraft:end_crystal|der|Enderkristall||End Crystal|mods|||A1
+minecraft:end_gateway|das|Endtransitportal||End Gateway|mods|||A1
+minecraft:end_portal_frame|der|Endportalrahmen||End Portal Frame|mods|||A1
+minecraft:end_portal|das|Endportal||End Portal|mods|||A1
+minecraft:end_rod|der|Endstab||End Rod|mods|||A1
+minecraft:end_stone_brick_slab|die|Endsteinziegelstufe||End Stone Brick Slab|mods|||A1
+minecraft:end_stone_brick_stairs|die|Endsteinziegeltreppe||End Stone Brick Stairs|mods|||A1
+minecraft:end_stone_brick_wall|die|Endsteinziegelmauer||End Stone Brick Wall|mods|||A1
+minecraft:end_stone_bricks|der|Endsteinziegel||End Stone Bricks|mods|||A1
+minecraft:end_stone|der|Endstein||End Stone|mods|||A1
+minecraft:ender_chest|die|Endertruhe||Ender Chest|mods|||A1
+minecraft:ender_eye|das|Enderauge||Ender Eye|mods|||A1
+minecraft:evoker|der|Magier||Evoker|mods|||A1
+minecraft:experience_orb|die|Erfahrungskugel||Experience Orb|mods|||A1
+minecraft:explorer_pottery_sherd|die|Entdecker-Töpferscherbe||Explorer Pottery Sherd|mods|||A1
+minecraft:eye_armor_trim_smithing_template|die|Schmiedevorlage||Eye Armor Trim Smithing Template|mods|||A1
+minecraft:eye_of_ender|das|Enderauge||Eye Of Ender|mods|||A1
+minecraft:farmland|der|Ackerboden||Farmland|mods|||A1
+minecraft:fern|der|Farn||Fern|mods|||A1
+minecraft:filled_map|die|Karte||Filled Map|mods|||A1
+minecraft:fire_charge|die|Feuerkugel||Fire Charge|mods|||A1
+minecraft:fire_coral_block|der|Feuerkorallenblock||Fire Coral Block|mods|||A1
+minecraft:fire_coral_fan|der|Feuerkorallenfächer||Fire Coral Fan|mods|||A1
+minecraft:fire_coral_wall_fan|der|Feuerkorallenwandfächer||Fire Coral Wall Fan|mods|||A1
+minecraft:fire_coral|die|Feuerkoralle||Fire Coral|mods|||A1
+minecraft:fireball|die|Feuerkugel||Fireball|mods|||A1
+minecraft:firework_rocket|die|Feuerwerksrakete||Firework Rocket|mods|||A1
+minecraft:firework_star|der|Feuerwerksstern||Firework Star|mods|||A1
+minecraft:fire|das|Feuer||Fire|mods|||A1
+minecraft:fishing_bobber|der|Schwimmer||Fishing Bobber|mods|||A1
+minecraft:fishing_rod|die|Angel||Fishing Rod|mods|||A1
+minecraft:fletching_table|der|Bognertisch||Fletching Table|mods|||A1
+minecraft:flint_and_steel|das|Feuerzeug||Flint And Steel|mods|||A1
+minecraft:flint|der|Feuerstein||Flint|mods|||A1
+minecraft:flower_banner_pattern|die|Bannervorlage||Flower Banner Pattern|mods|||A1
+minecraft:flower_pot|der|Blumentopf||Flower Pot|mods|||A1
+minecraft:friend_pottery_sherd|die|Freundes-Töpferscherbe||Friend Pottery Sherd|mods|||A1
+minecraft:frogspawn|der|Froschlaich||Frogspawn|mods|||A1
+minecraft:furnace_minecart|die|Antriebslore||Furnace Minecart|mods|||A1
+minecraft:ghast_tear|die|Ghast-Träne||Ghast Tear|mods|||A1
+minecraft:ghast|die|Ghast||Ghast|mods|||A1
+minecraft:glass_pane|die|Glasscheibe||Glass Pane|mods|||A1
+minecraft:globe_banner_pattern|die|Bannervorlage||Globe Banner Pattern|mods|||A1
+minecraft:glow_berries|der|Leuchtbeeren||Glow Berries|mods|||A1
+minecraft:glow_ink_sac|der|Leuchttintenbeutel||Glow Ink Sac|mods|||A1
+minecraft:glow_item_frame|der|Leuchtrahmen||Glow Item Frame|mods|||A1
+minecraft:glow_lichen|die|Leuchtflechte||Glow Lichen|mods|||A1
+minecraft:glow_squid|der|Leuchttintenfisch||Glow Squid|mods|||A1
+minecraft:glowstone_dust|der|Leuchtsteinstaub||Glowstone Dust|mods|||A1
+minecraft:glowstone|der|Leuchtstein||Glowstone|mods|||A1
+minecraft:goat_horn|das|Bockshorn||Goat Horn|mods|||A1
+minecraft:gold_block|der|Goldblock||Gold Block|mods|||A1
+minecraft:gold_nugget|der|Goldklumpen||Gold Nugget|mods|||A1
+minecraft:gold_ore|das|Golderz||Gold Ore|mods|||A1
+minecraft:golden_boots|der|Goldstiefel||Golden Boots|mods|||A1
+minecraft:golden_chestplate|der|Goldharnisch||Golden Chestplate|mods|||A1
+minecraft:golden_helmet|der|Goldhelm||Golden Helmet|mods|||A1
+minecraft:golden_hoe|die|Goldhacke||Golden Hoe|mods|||A1
+minecraft:golden_leggings|der|Goldbeinschutz||Golden Leggings|mods|||A1
+minecraft:golden_pickaxe|die|Goldspitzhacke||Golden Pickaxe|mods|||A1
+minecraft:golden_shovel|die|Goldschaufel||Golden Shovel|mods|||A1
+minecraft:golden_sword|das|Goldschwert||Golden Sword|mods|||A1
+minecraft:granite_slab|die|Granitstufe||Granite Slab|mods|||A1
+minecraft:granite_stairs|die|Granittreppe||Granite Stairs|mods|||A1
+minecraft:granite_wall|die|Granitmauer||Granite Wall|mods|||A1
+minecraft:granite|der|Granit||Granite|mods|||A1
+minecraft:grass|das|Gras||Grass|mods|||A1
+minecraft:grindstone|der|Schleifstein||Grindstone|mods|||A1
+minecraft:guardian|der|Wächter||Guardian|mods|||A1
+minecraft:gunpowder|das|Schwarzpulver||Gunpowder|mods|||A1
+minecraft:hay_block|der|Strohballen||Hay Block|mods|||A1
+minecraft:heart_pottery_sherd|die|Herz-Töpferscherbe||Heart Pottery Sherd|mods|||A1
+minecraft:heartbreak_pottery_sherd|die|Herzschmerz-Töpferscherbe||Heartbreak Pottery Sherd|mods|||A1
+minecraft:heavy_weighted_pressure_plate|die|Grobwägeplatte||Heavy Weighted Pressure Plate|mods|||A1
+minecraft:honey_block|der|Honigblock||Honey Block|mods|||A1
+minecraft:honeycomb_block|der|Honigwabenblock||Honeycomb Block|mods|||A1
+minecraft:honeycomb|die|Honigwabe||Honeycomb|mods|||A1
+minecraft:hopper_minecart|die|Trichterlore||Hopper Minecart|mods|||A1
+minecraft:hopper|der|Trichter||Hopper|mods|||A1
+minecraft:horn_coral_block|der|Geweihkorallenblock||Horn Coral Block|mods|||A1
+minecraft:horn_coral_fan|der|Geweihkorallenfächer||Horn Coral Fan|mods|||A1
+minecraft:horn_coral_wall_fan|der|Geweihkorallenwandfächer||Horn Coral Wall Fan|mods|||A1
+minecraft:horn_coral|die|Geweihkoralle||Horn Coral|mods|||A1
+minecraft:host_armor_trim_smithing_template|die|Schmiedevorlage||Host Armor Trim Smithing Template|mods|||A1
+minecraft:howl_pottery_sherd|die|Geheul-Töpferscherbe||Howl Pottery Sherd|mods|||A1
+minecraft:husk|der|Wüstenzombie||Husk|mods|||A1
+minecraft:ink_sac|der|Tintenbeutel||Ink Sac|mods|||A1
+minecraft:interaction|das|Interaktionsobjekt||Interaction|mods|||A1
+minecraft:iron_bars|das|Eisengitter||Iron Bars|mods|||A1
+minecraft:iron_block|der|Eisenblock||Iron Block|mods|||A1
+minecraft:iron_boots|der|Eisenstiefel||Iron Boots|mods|||A1
+minecraft:iron_chestplate|der|Eisenharnisch||Iron Chestplate|mods|||A1
+minecraft:iron_door|die|Eisentür||Iron Door|mods|||A1
+minecraft:iron_leggings|der|Eisenbeinschutz||Iron Leggings|mods|||A1
+minecraft:iron_nugget|der|Eisenklumpen||Iron Nugget|mods|||A1
+minecraft:iron_ore|das|Eisenerz||Iron Ore|mods|||A1
+minecraft:iron_trapdoor|die|Eisenfalltür||Iron Trapdoor|mods|||A1
+minecraft:item_display|der|Gegenstandsdarsteller||Item Display|mods|||A1
+minecraft:item_frame|der|Rahmen||Item Frame|mods|||A1
+minecraft:item|der|Gegenstand||Item|mods|||A1
+minecraft:jack_o_lantern|die|Kürbislaterne||Jack O Lantern|mods|||A1
+minecraft:jigsaw|der|Verbundblock||Jigsaw|mods|||A1
+minecraft:jukebox|der|Plattenspieler||Jukebox|mods|||A1
+minecraft:jungle_boat|das|Tropenholzboot||Jungle Boat|mods|||A1
+minecraft:jungle_button|der|Tropenholzknopf||Jungle Button|mods|||A1
+minecraft:jungle_door|die|Tropenholztür||Jungle Door|mods|||A1
+minecraft:jungle_fence|der|Tropenholzzaun||Jungle Fence|mods|||A1
+minecraft:jungle_leaves|das|Tropenbaumlaub||Jungle Leaves|mods|||A1
+minecraft:jungle_log|der|Tropenbaumstamm||Jungle Log|mods|||A1
+minecraft:jungle_planks|der|Tropenholzbretter||Jungle Planks|mods|||A1
+minecraft:jungle_pressure_plate|die|Tropenholzdruckplatte||Jungle Pressure Plate|mods|||A1
+minecraft:jungle_sapling|der|Tropenbaumsetzling||Jungle Sapling|mods|||A1
+minecraft:jungle_slab|die|Tropenholzstufe||Jungle Slab|mods|||A1
+minecraft:jungle_stairs|die|Tropenholztreppe||Jungle Stairs|mods|||A1
+minecraft:jungle_trapdoor|die|Tropenholzfalltür||Jungle Trapdoor|mods|||A1
+minecraft:jungle_wood|das|Tropenholz||Jungle Wood|mods|||A1
+minecraft:kelp_plant|der|Seetangstängel||Kelp Plant|mods|||A1
+minecraft:kelp|der|Seetang||Kelp|mods|||A1
+minecraft:lantern|die|Laterne||Lantern|mods|||A1
+minecraft:lapis_block|der|Lapislazuliblock||Lapis Block|mods|||A1
+minecraft:lapis_lazuli|der|Lapislazuli||Lapis Lazuli|mods|||A1
+minecraft:lava_cauldron|der|Lavakessel||Lava Cauldron|mods|||A1
+minecraft:lava|die|Lava||Lava|mods|||A1
+minecraft:lead|die|Leine||Lead|mods|||A1
+minecraft:leash_knot|der|Leinenknoten||Leash Knot|mods|||A1
+minecraft:leather_boots|der|Lederstiefel||Leather Boots|mods|||A1
+minecraft:leather_chestplate|die|Lederjacke||Leather Chestplate|mods|||A1
+minecraft:leather_helmet|die|Lederkappe||Leather Helmet|mods|||A1
+minecraft:leather_leggings|die|Lederhose||Leather Leggings|mods|||A1
+minecraft:lectern|das|Lesepult||Lectern|mods|||A1
+minecraft:lever|der|Hebel||Lever|mods|||A1
+minecraft:light_weighted_pressure_plate|die|Feinwägeplatte||Light Weighted Pressure Plate|mods|||A1
+minecraft:lightning_bolt|der|Blitz||Lightning Bolt|mods|||A1
+minecraft:lightning_rod|der|Blitzableiter||Lightning Rod|mods|||A1
+minecraft:light|der|Lichtblock||Light|mods|||A1
+minecraft:lilac|der|Flieder||Lilac|mods|||A1
+minecraft:lily_of_the_valley|das|Maiglöckchen||Lily Of The Valley|mods|||A1
+minecraft:lily_pad|das|Seerosenblatt||Lily Pad|mods|||A1
+minecraft:lingering_potion|der|Verweiltrank||Lingering Potion|mods|||A1
+minecraft:llama_spit|die|Lamaspucke||Llama Spit|mods|||A1
+minecraft:lodestone|der|Leitstein||Lodestone|mods|||A1
+minecraft:loom|der|Webstuhl||Loom|mods|||A1
+minecraft:magma_block|der|Magmablock||Magma Block|mods|||A1
+minecraft:magma_cream|die|Magmacreme||Magma Cream|mods|||A1
+minecraft:magma_cube|der|Magmawürfel||Magma Cube|mods|||A1
+minecraft:mangrove_boat|das|Mangrovenholzboot||Mangrove Boat|mods|||A1
+minecraft:mangrove_button|der|Mangrovenholzknopf||Mangrove Button|mods|||A1
+minecraft:mangrove_door|die|Mangrovenholztür||Mangrove Door|mods|||A1
+minecraft:mangrove_fence|der|Mangrovenholzzaun||Mangrove Fence|mods|||A1
+minecraft:mangrove_leaves|das|Mangrovenlaub||Mangrove Leaves|mods|||A1
+minecraft:mangrove_log|der|Mangrovenstamm||Mangrove Log|mods|||A1
+minecraft:mangrove_planks|der|Mangrovenholzbretter||Mangrove Planks|mods|||A1
+minecraft:mangrove_pressure_plate|die|Mangrovenholzdruckplatte||Mangrove Pressure Plate|mods|||A1
+minecraft:mangrove_propagule|der|Mangroven-Keimling||Mangrove Propagule|mods|||A1
+minecraft:mangrove_slab|die|Mangrovenholzstufe||Mangrove Slab|mods|||A1
+minecraft:mangrove_stairs|die|Mangrovenholztreppe||Mangrove Stairs|mods|||A1
+minecraft:mangrove_trapdoor|die|Mangrovenholzfalltür||Mangrove Trapdoor|mods|||A1
+minecraft:mangrove_wood|das|Mangrovenholz||Mangrove Wood|mods|||A1
+minecraft:marker|der|Marker||Marker|mods|||A1
+minecraft:melon_stem|die|Melonenpflanze||Melon Stem|mods|||A1
+minecraft:melon|die|Melone||Melon|mods|||A1
+minecraft:minecart|die|Lore||Minecart|mods|||A1
+minecraft:miner_pottery_sherd|die|Bergarbeiter-Töpferscherbe||Miner Pottery Sherd|mods|||A1
+minecraft:mojang_banner_pattern|die|Bannervorlage||Mojang Banner Pattern|mods|||A1
+minecraft:moss_block|der|Moosblock||Moss Block|mods|||A1
+minecraft:moss_carpet|der|Moosteppich||Moss Carpet|mods|||A1
+minecraft:mourner_pottery_sherd|die|Wimmerer-Töpferscherbe||Mourner Pottery Sherd|mods|||A1
+minecraft:mud_brick_slab|die|Schlammziegelstufe||Mud Brick Slab|mods|||A1
+minecraft:mud_brick_stairs|die|Schlammziegeltreppe||Mud Brick Stairs|mods|||A1
+minecraft:mud_brick_wall|die|Schlammziegelmauer||Mud Brick Wall|mods|||A1
+minecraft:mud_bricks|der|Schlammziegel||Mud Bricks|mods|||A1
+minecraft:mud|der|Schlamm||Mud|mods|||A1
+minecraft:mule|das|Maultier||Mule|mods|||A1
+minecraft:mushroom_stem|der|Pilzstiel||Mushroom Stem|mods|||A1
+minecraft:music_disc_11|die|Schallplatte||Music Disc 11|mods|||A1
+minecraft:music_disc_13|die|Schallplatte||Music Disc 13|mods|||A1
+minecraft:music_disc_5|die|Schallplatte||Music Disc 5|mods|||A1
+minecraft:music_disc_blocks|die|Schallplatte||Music Disc Blocks|mods|||A1
+minecraft:music_disc_cat|die|Schallplatte||Music Disc Cat|mods|||A1
+minecraft:music_disc_chirp|die|Schallplatte||Music Disc Chirp|mods|||A1
+minecraft:music_disc_far|die|Schallplatte||Music Disc Far|mods|||A1
+minecraft:music_disc_mall|die|Schallplatte||Music Disc Mall|mods|||A1
+minecraft:music_disc_mellohi|die|Schallplatte||Music Disc Mellohi|mods|||A1
+minecraft:music_disc_otherside|die|Schallplatte||Music Disc Otherside|mods|||A1
+minecraft:music_disc_pigstep|die|Schallplatte||Music Disc Pigstep|mods|||A1
+minecraft:music_disc_relic|die|Schallplatte||Music Disc Relic|mods|||A1
+minecraft:music_disc_stal|die|Schallplatte||Music Disc Stal|mods|||A1
+minecraft:music_disc_strad|die|Schallplatte||Music Disc Strad|mods|||A1
+minecraft:music_disc_wait|die|Schallplatte||Music Disc Wait|mods|||A1
+minecraft:music_disc_ward|die|Schallplatte||Music Disc Ward|mods|||A1
+minecraft:mycelium|das|Myzel||Mycelium|mods|||A1
+minecraft:name_tag|das|Namensschild||Name Tag|mods|||A1
+minecraft:nautilus_shell|die|Nautilusschale||Nautilus Shell|mods|||A1
+minecraft:nether_brick_fence|der|Netherziegelzaun||Nether Brick Fence|mods|||A1
+minecraft:nether_brick_slab|die|Netherziegelstufe||Nether Brick Slab|mods|||A1
+minecraft:nether_brick_stairs|die|Netherziegeltreppe||Nether Brick Stairs|mods|||A1
+minecraft:nether_brick_wall|die|Netherziegelmauer||Nether Brick Wall|mods|||A1
+minecraft:nether_bricks|der|Netherziegel||Nether Bricks|mods|||A1
+minecraft:nether_brick|der|Netherziegel||Nether Brick|mods|||A1
+minecraft:nether_gold_ore|das|Nethergolderz||Nether Gold Ore|mods|||A1
+minecraft:nether_portal|das|Netherportal||Nether Portal|mods|||A1
+minecraft:nether_star|der|Netherstern||Nether Star|mods|||A1
+minecraft:nether_wart_block|der|Netherwarzenblock||Nether Wart Block|mods|||A1
+minecraft:netherite_block|der|Netheritblock||Netherite Block|mods|||A1
+minecraft:netherite_boots|der|Netheritstiefel||Netherite Boots|mods|||A1
+minecraft:netherite_chestplate|der|Netheritharnisch||Netherite Chestplate|mods|||A1
+minecraft:netherite_helmet|der|Netherithelm||Netherite Helmet|mods|||A1
+minecraft:netherite_hoe|die|Netherithacke||Netherite Hoe|mods|||A1
+minecraft:netherite_ingot|der|Netheritbarren||Netherite Ingot|mods|||A1
+minecraft:netherite_leggings|der|Netheritbeinschutz||Netherite Leggings|mods|||A1
+minecraft:netherite_pickaxe|die|Netheritspitzhacke||Netherite Pickaxe|mods|||A1
+minecraft:netherite_scrap|der|Netheritplatten||Netherite Scrap|mods|||A1
+minecraft:netherite_shovel|die|Netheritschaufel||Netherite Shovel|mods|||A1
+minecraft:netherite_sword|das|Netheritschwert||Netherite Sword|mods|||A1
+minecraft:netherite_upgrade_smithing_template|die|Schmiedevorlage||Netherite Upgrade Smithing Template|mods|||A1
+minecraft:netherrack|das|Netherrack||Netherrack|mods|||A1
+minecraft:note_block|der|Notenblock||Note Block|mods|||A1
+minecraft:oak_boat|das|Eichenholzboot||Oak Boat|mods|||A1
+minecraft:oak_button|der|Eichenholzknopf||Oak Button|mods|||A1
+minecraft:oak_fence|der|Eichenholzzaun||Oak Fence|mods|||A1
+minecraft:oak_pressure_plate|die|Eichenholzdruckplatte||Oak Pressure Plate|mods|||A1
+minecraft:oak_slab|die|Eichenholzstufe||Oak Slab|mods|||A1
+minecraft:oak_stairs|die|Eichenholztreppe||Oak Stairs|mods|||A1
+minecraft:oak_trapdoor|die|Eichenholzfalltür||Oak Trapdoor|mods|||A1
+minecraft:oak_wood|das|Eichenholz||Oak Wood|mods|||A1
+minecraft:observer|der|Beobachter||Observer|mods|||A1
+minecraft:ocelot|der|Ozelot||Ocelot|mods|||A1
+minecraft:oxeye_daisy|die|Margerite||Oxeye Daisy|mods|||A1
+minecraft:packed_ice|das|Packeis||Packed Ice|mods|||A1
+minecraft:painting|das|Gemälde||Painting|mods|||A1
+minecraft:peony|die|Pfingstrose||Peony|mods|||A1
+minecraft:phantom_membrane|die|Phantomhaut||Phantom Membrane|mods|||A1
+minecraft:piglin_banner_pattern|die|Bannervorlage||Piglin Banner Pattern|mods|||A1
+minecraft:piglin_brute|der|Piglin-Barbar||Piglin Brute|mods|||A1
+minecraft:piglin_head|der|Piglinkopf||Piglin Head|mods|||A1
+minecraft:piglin_wall_head|der|Piglin-Wandkopf||Piglin Wall Head|mods|||A1
+minecraft:piston_head|der|Kolbenkopf||Piston Head|mods|||A1
+minecraft:piston|der|Kolben||Piston|mods|||A1
+minecraft:pitcher_crop|der|Kannenpflanzentrieb||Pitcher Crop|mods|||A1
+minecraft:pitcher_plant|die|Kannenpflanze||Pitcher Plant|mods|||A1
+minecraft:pitcher_pod|die|Kannenpflanzenkapsel||Pitcher Pod|mods|||A1
+minecraft:player_head|der|Spielerkopf||Player Head|mods|||A1
+minecraft:player_wall_head|der|Spieler-Wandkopf||Player Wall Head|mods|||A1
+minecraft:player|der|Spieler||Player|mods|||A1
+minecraft:plenty_pottery_sherd|die|Reichtums-Töpferscherbe||Plenty Pottery Sherd|mods|||A1
+minecraft:potion|der|Trank||Potion|mods|||A1
+minecraft:powder_snow_cauldron|der|Pulverschneekessel||Powder Snow Cauldron|mods|||A1
+minecraft:powder_snow|der|Pulverschnee||Powder Snow|mods|||A1
+minecraft:powered_rail|die|Antriebsschiene||Powered Rail|mods|||A1
+minecraft:prismarine_brick_slab|die|Prismarinziegelstufe||Prismarine Brick Slab|mods|||A1
+minecraft:prismarine_brick_stairs|die|Prismarinziegeltreppe||Prismarine Brick Stairs|mods|||A1
+minecraft:prismarine_bricks|der|Prismarinziegel||Prismarine Bricks|mods|||A1
+minecraft:prismarine_shard|die|Prismarinscherbe||Prismarine Shard|mods|||A1
+minecraft:prismarine_slab|die|Prismarinstufe||Prismarine Slab|mods|||A1
+minecraft:prismarine_stairs|die|Prismarintreppe||Prismarine Stairs|mods|||A1
+minecraft:prismarine_wall|die|Prismarinmauer||Prismarine Wall|mods|||A1
+minecraft:prize_pottery_sherd|die|Juwelen-Töpferscherbe||Prize Pottery Sherd|mods|||A1
+minecraft:pufferfish|der|Kugelfisch||Pufferfish|mods|||A1
+minecraft:pumpkin_stem|die|Kürbispflanze||Pumpkin Stem|mods|||A1
+minecraft:purpur_block|der|Purpurblock||Purpur Block|mods|||A1
+minecraft:purpur_pillar|die|Purpursäule||Purpur Pillar|mods|||A1
+minecraft:purpur_slab|die|Purpurstufe||Purpur Slab|mods|||A1
+minecraft:purpur_stairs|die|Purpurtreppe||Purpur Stairs|mods|||A1
+minecraft:quartz_block|der|Quarzblock||Quartz Block|mods|||A1
+minecraft:quartz_bricks|der|Quarzziegel||Quartz Bricks|mods|||A1
+minecraft:quartz_pillar|die|Quarzsäule||Quartz Pillar|mods|||A1
+minecraft:quartz_slab|die|Quarzstufe||Quartz Slab|mods|||A1
+minecraft:quartz_stairs|die|Quarztreppe||Quartz Stairs|mods|||A1
+minecraft:quartz|der|Netherquarz||Quartz|mods|||A1
+minecraft:rabbit_foot|die|Hasenpfote||Rabbit Foot|mods|||A1
+minecraft:rabbit_hide|das|Kaninchenfell||Rabbit Hide|mods|||A1
+minecraft:rabbit_stew|das|Kaninchenragout||Rabbit Stew|mods|||A1
+minecraft:rail|die|Schiene||Rail|mods|||A1
+minecraft:raiser_armor_trim_smithing_template|die|Schmiedevorlage||Raiser Armor Trim Smithing Template|mods|||A1
+minecraft:ravager|der|Verwüster||Ravager|mods|||A1
+minecraft:raw_copper_block|der|Rohkupferblock||Raw Copper Block|mods|||A1
+minecraft:raw_copper|das|Rohkupfer||Raw Copper|mods|||A1
+minecraft:raw_gold_block|der|Rohgoldblock||Raw Gold Block|mods|||A1
+minecraft:raw_gold|das|Rohgold||Raw Gold|mods|||A1
+minecraft:raw_iron_block|der|Roheisenblock||Raw Iron Block|mods|||A1
+minecraft:raw_iron|das|Roheisen||Raw Iron|mods|||A1
+minecraft:recovery_compass|der|Bergungskompass||Recovery Compass|mods|||A1
+minecraft:redstone_block|der|Redstone-Block||Redstone Block|mods|||A1
+minecraft:redstone_lamp|die|Redstone-Lampe||Redstone Lamp|mods|||A1
+minecraft:redstone_ore|das|Redstone-Erz||Redstone Ore|mods|||A1
+minecraft:redstone_wire|die|Redstone-Leitung||Redstone Wire|mods|||A1
+minecraft:redstone|der|Redstone-Staub||Redstone|mods|||A1
+minecraft:repeater|der|Redstone-Verstärker||Repeater|mods|||A1
+minecraft:repeating_command_block|der|Wiederhol-Befehlsblock||Repeating Command Block|mods|||A1
+minecraft:respawn_anchor|der|Seelenanker||Respawn Anchor|mods|||A1
+minecraft:rib_armor_trim_smithing_template|die|Schmiedevorlage||Rib Armor Trim Smithing Template|mods|||A1
+minecraft:rooted_dirt|die|Wurzelerde||Rooted Dirt|mods|||A1
+minecraft:rose_bush|der|Rosenstrauch||Rose Bush|mods|||A1
+minecraft:saddle|der|Sattel||Saddle|mods|||A1
+minecraft:sandstone_slab|die|Sandsteinstufe||Sandstone Slab|mods|||A1
+minecraft:sandstone_stairs|die|Sandsteintreppe||Sandstone Stairs|mods|||A1
+minecraft:sandstone_wall|die|Sandsteinmauer||Sandstone Wall|mods|||A1
+minecraft:sandstone|der|Sandstein||Sandstone|mods|||A1
+minecraft:scaffolding|das|Gerüst||Scaffolding|mods|||A1
+minecraft:sculk_catalyst|der|Sculk-Katalysator||Sculk Catalyst|mods|||A1
+minecraft:sculk_sensor|der|Sculk-Sensor||Sculk Sensor|mods|||A1
+minecraft:sculk_vein|die|Sculk-Ader||Sculk Vein|mods|||A1
+minecraft:sea_lantern|die|Seelaterne||Sea Lantern|mods|||A1
+minecraft:sea_pickle|die|Meeresgurke||Sea Pickle|mods|||A1
+minecraft:seagrass|das|Seegras||Seagrass|mods|||A1
+minecraft:sentry_armor_trim_smithing_template|die|Schmiedevorlage||Sentry Armor Trim Smithing Template|mods|||A1
+minecraft:shaper_armor_trim_smithing_template|die|Schmiedevorlage||Shaper Armor Trim Smithing Template|mods|||A1
+minecraft:sheaf_pottery_sherd|die|Garben-Töpferscherbe||Sheaf Pottery Sherd|mods|||A1
+minecraft:shears|die|Schere||Shears|mods|||A1
+minecraft:shelter_pottery_sherd|die|Zufluchts-Töpferscherbe||Shelter Pottery Sherd|mods|||A1
+minecraft:shroomlight|das|Pilzlicht||Shroomlight|mods|||A1
+minecraft:shulker_bullet|das|Shulker-Geschoss||Shulker Bullet|mods|||A1
+minecraft:shulker_shell|die|Shulker-Schale||Shulker Shell|mods|||A1
+minecraft:silence_armor_trim_smithing_template|die|Schmiedevorlage||Silence Armor Trim Smithing Template|mods|||A1
+minecraft:skeleton_horse|das|Skelettpferd||Skeleton Horse|mods|||A1
+minecraft:skeleton_skull|der|Skelettschädel||Skeleton Skull|mods|||A1
+minecraft:skeleton_wall_skull|der|Skelett-Wandschädel||Skeleton Wall Skull|mods|||A1
+minecraft:skull_banner_pattern|die|Bannervorlage||Skull Banner Pattern|mods|||A1
+minecraft:skull_pottery_sherd|die|Totenkopf-Töpferscherbe||Skull Pottery Sherd|mods|||A1
+minecraft:slime_ball|der|Schleimball||Slime Ball|mods|||A1
+minecraft:slime_block|der|Schleimblock||Slime Block|mods|||A1
+minecraft:smithing_table|der|Schmiedetisch||Smithing Table|mods|||A1
+minecraft:smoker|der|Räucherofen||Smoker|mods|||A1
+minecraft:sniffer|der|Schnüffler||Sniffer|mods|||A1
+minecraft:snort_pottery_sherd|die|Schnaub-Töpferscherbe||Snort Pottery Sherd|mods|||A1
+minecraft:snout_armor_trim_smithing_template|die|Schmiedevorlage||Snout Armor Trim Smithing Template|mods|||A1
+minecraft:snow_golem|der|Schneegolem||Snow Golem|mods|||A1
+minecraft:snow|der|Schnee||Snow|mods|||A1
+minecraft:soul_campfire|das|Seelenlagerfeuer||Soul Campfire|mods|||A1
+minecraft:soul_fire|das|Seelenfeuer||Soul Fire|mods|||A1
+minecraft:soul_lantern|die|Seelenlaterne||Soul Lantern|mods|||A1
+minecraft:soul_sand|der|Seelensand||Soul Sand|mods|||A1
+minecraft:soul_soil|die|Seelenerde||Soul Soil|mods|||A1
+minecraft:spawner_minecart|die|Spawner-Lore||Spawner Minecart|mods|||A1
+minecraft:spectral_arrow|der|Spektralpfeil||Spectral Arrow|mods|||A1
+minecraft:spider_eye|das|Spinnenauge||Spider Eye|mods|||A1
+minecraft:spire_armor_trim_smithing_template|die|Schmiedevorlage||Spire Armor Trim Smithing Template|mods|||A1
+minecraft:splash_potion|der|Wurftrank||Splash Potion|mods|||A1
+minecraft:sponge|der|Schwamm||Sponge|mods|||A1
+minecraft:spore_blossom|die|Sporenblüte||Spore Blossom|mods|||A1
+minecraft:spruce_boat|das|Fichtenholzboot||Spruce Boat|mods|||A1
+minecraft:spruce_button|der|Fichtenholzknopf||Spruce Button|mods|||A1
+minecraft:spruce_door|die|Fichtenholztür||Spruce Door|mods|||A1
+minecraft:spruce_fence|der|Fichtenholzzaun||Spruce Fence|mods|||A1
+minecraft:spruce_log|der|Fichtenstamm||Spruce Log|mods|||A1
+minecraft:spruce_planks|der|Fichtenholzbretter||Spruce Planks|mods|||A1
+minecraft:spruce_pressure_plate|die|Fichtenholzdruckplatte||Spruce Pressure Plate|mods|||A1
+minecraft:spruce_sapling|der|Fichtensetzling||Spruce Sapling|mods|||A1
+minecraft:spruce_slab|die|Fichtenholzstufe||Spruce Slab|mods|||A1
+minecraft:spruce_stairs|die|Fichtenholztreppe||Spruce Stairs|mods|||A1
+minecraft:spruce_trapdoor|die|Fichtenholzfalltür||Spruce Trapdoor|mods|||A1
+minecraft:spruce_wood|das|Fichtenholz||Spruce Wood|mods|||A1
+minecraft:spyglass|das|Fernrohr||Spyglass|mods|||A1
+minecraft:stone_brick_slab|die|Steinziegelstufe||Stone Brick Slab|mods|||A1
+minecraft:stone_brick_stairs|die|Steinziegeltreppe||Stone Brick Stairs|mods|||A1
+minecraft:stone_brick_wall|die|Steinziegelmauer||Stone Brick Wall|mods|||A1
+minecraft:stone_bricks|der|Steinziegel||Stone Bricks|mods|||A1
+minecraft:stone_button|der|Steinknopf||Stone Button|mods|||A1
+minecraft:stone_hoe|die|Steinhacke||Stone Hoe|mods|||A1
+minecraft:stone_pickaxe|die|Steinspitzhacke||Stone Pickaxe|mods|||A1
+minecraft:stone_pressure_plate|die|Steindruckplatte||Stone Pressure Plate|mods|||A1
+minecraft:stone_shovel|die|Steinschaufel||Stone Shovel|mods|||A1
+minecraft:stone_slab|die|Steinstufe||Stone Slab|mods|||A1
+minecraft:stone_stairs|die|Steintreppe||Stone Stairs|mods|||A1
+minecraft:stone_sword|das|Steinschwert||Stone Sword|mods|||A1
+minecraft:stonecutter|die|Steinsäge||Stonecutter|mods|||A1
+minecraft:stray|der|Eiswanderer||Stray|mods|||A1
+minecraft:strider|der|Schreiter||Strider|mods|||A1
+minecraft:structure_block|der|Konstruktionsblock||Structure Block|mods|||A1
+minecraft:structure_void|die|Konstruktionsleere||Structure Void|mods|||A1
+minecraft:sunflower|die|Sonnenblume||Sunflower|mods|||A1
+minecraft:sweet_berry_bush|der|Süßbeerstrauch||Sweet Berry Bush|mods|||A1
+minecraft:tadpole|die|Kaulquappe||Tadpole|mods|||A1
+minecraft:target|der|Zielblock||Target|mods|||A1
+minecraft:terracotta|die|Keramik||Terracotta|mods|||A1
+minecraft:text_display|der|Textdarsteller||Text Display|mods|||A1
+minecraft:tide_armor_trim_smithing_template|die|Schmiedevorlage||Tide Armor Trim Smithing Template|mods|||A1
+minecraft:tnt_minecart|die|TNT-Lore||Tnt Minecart|mods|||A1
+minecraft:torchflower_crop|die|Fackellilienpflanze||Torchflower Crop|mods|||A1
+minecraft:torchflower_seeds|der|Fackelliliensamen||Torchflower Seeds|mods|||A1
+minecraft:torchflower|die|Fackellilie||Torchflower|mods|||A1
+minecraft:trapped_chest|die|Redstone-Truhe||Trapped Chest|mods|||A1
+minecraft:trident|der|Dreizack||Trident|mods|||A1
+minecraft:tripwire_hook|der|Haken||Tripwire Hook|mods|||A1
+minecraft:tripwire|der|Stolperdraht||Tripwire|mods|||A1
+minecraft:tropical_fish|der|Tropenfisch||Tropical Fish|mods|||A1
+minecraft:tube_coral_block|der|Orgelkorallenblock||Tube Coral Block|mods|||A1
+minecraft:tube_coral_fan|der|Orgelkorallenfächer||Tube Coral Fan|mods|||A1
+minecraft:tube_coral_wall_fan|der|Orgelkorallenwandfächer||Tube Coral Wall Fan|mods|||A1
+minecraft:tube_coral|die|Orgelkoralle||Tube Coral|mods|||A1
+minecraft:tuff|der|Tuffstein||Tuff|mods|||A1
+minecraft:turtle_helmet|der|Schildkrötenpanzer||Turtle Helmet|mods|||A1
+minecraft:twisting_vines_plant|die|Zwirbelrankenpflanze||Twisting Vines Plant|mods|||A1
+minecraft:vex_armor_trim_smithing_template|die|Schmiedevorlage||Vex Armor Trim Smithing Template|mods|||A1
+minecraft:vex|der|Plagegeist||Vex|mods|||A1
+minecraft:vindicator|der|Diener||Vindicator|mods|||A1
+minecraft:ward_armor_trim_smithing_template|die|Schmiedevorlage||Ward Armor Trim Smithing Template|mods|||A1
+minecraft:warden|der|Wärter||Warden|mods|||A1
+minecraft:warped_button|der|Wirrknopf||Warped Button|mods|||A1
+minecraft:warped_fence|der|Wirrzaun||Warped Fence|mods|||A1
+minecraft:warped_fungus_on_a_stick|die|Wirrpilzrute||Warped Fungus On A Stick|mods|||A1
+minecraft:warped_fungus|der|Wirrpilz||Warped Fungus|mods|||A1
+minecraft:warped_planks|der|Wirrbretter||Warped Planks|mods|||A1
+minecraft:warped_pressure_plate|die|Wirrdruckplatte||Warped Pressure Plate|mods|||A1
+minecraft:warped_slab|die|Wirrstufe||Warped Slab|mods|||A1
+minecraft:warped_stairs|die|Wirrtreppe||Warped Stairs|mods|||A1
+minecraft:warped_stem|der|Wirrstiel||Warped Stem|mods|||A1
+minecraft:warped_trapdoor|die|Wirrfalltür||Warped Trapdoor|mods|||A1
+minecraft:warped_wart_block|der|Wirrwarzenblock||Warped Wart Block|mods|||A1
+minecraft:water_cauldron|der|Wasserkessel||Water Cauldron|mods|||A1
+minecraft:water|das|Wasser||Water|mods|||A1
+minecraft:wayfinder_armor_trim_smithing_template|die|Schmiedevorlage||Wayfinder Armor Trim Smithing Template|mods|||A1
+minecraft:weeping_vines_plant|die|Trauerrankenpflanze||Weeping Vines Plant|mods|||A1
+minecraft:wild_armor_trim_smithing_template|die|Schmiedevorlage||Wild Armor Trim Smithing Template|mods|||A1
+minecraft:wither_rose|die|Wither-Rose||Wither Rose|mods|||A1
+minecraft:wither_skeleton_skull|der|Wither-Skelettschädel||Wither Skeleton Skull|mods|||A1
+minecraft:wither_skeleton_wall_skull|der|Wither-Skelett-Wandschädel||Wither Skeleton Wall Skull|mods|||A1
+minecraft:wither_skeleton|das|Wither-Skelett||Wither Skeleton|mods|||A1
+minecraft:wither_skull|der|Wither-Schädel||Wither Skull|mods|||A1
+minecraft:wooden_axe|die|Holzaxt||Wooden Axe|mods|||A1
+minecraft:wooden_hoe|die|Holzhacke||Wooden Hoe|mods|||A1
+minecraft:wooden_pickaxe|die|Holzspitzhacke||Wooden Pickaxe|mods|||A1
+minecraft:wooden_shovel|die|Holzschaufel||Wooden Shovel|mods|||A1
+minecraft:wooden_sword|das|Holzschwert||Wooden Sword|mods|||A1
+minecraft:zombie_head|der|Zombiekopf||Zombie Head|mods|||A1
+minecraft:zombie_horse|das|Zombiepferd||Zombie Horse|mods|||A1
+minecraft:zombie_villager|der|Zombiedorfbewohner||Zombie Villager|mods|||A1
+minecraft:zombie_wall_head|der|Zombie-Wandkopf||Zombie Wall Head|mods|||A1

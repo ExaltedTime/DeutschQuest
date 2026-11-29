@@ -1,0 +1,223 @@
+# German names for biomes-o-plenty (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+biomesoplenty:algal_end_stone|der|Algenendstein||Algal End Stone|mods|||A1
+biomesoplenty:barley|die|Gerste||Barley|mods|||A1
+biomesoplenty:blackstone_bulb|die|Schwarzsteinglühbirne||Blackstone Bulb|mods|||A1
+biomesoplenty:blood|das|Blut||Blood|mods|||B2
+biomesoplenty:bop_icon|das|BOP-Symbol||BOP Icon|mods|||A1
+biomesoplenty:bramble_leaves|das|Strauchlaub||Bramble Leaves|mods|||A1
+biomesoplenty:bramble|der|Strauch||Bramble|mods|||A1
+biomesoplenty:brimstone_brick_slab|die|Schwelfelziegelsteinstufe||Brimstone Brick Slab|mods|||A1
+biomesoplenty:brimstone_brick_stairs|die|Schwefelziegelsteintreppe||Brimstone Brick Stairs|mods|||A1
+biomesoplenty:brimstone_brick_wall|die|Schwefelziegelsteinmauer||Brimstone Brick Wall|mods|||A1
+biomesoplenty:brimstone_bricks|der|Schwefelziegelstein||Brimstone Bricks|mods|||A1
+biomesoplenty:brimstone_bud|die|Schwefelknospe||Brimstone Bud|mods|||A1
+biomesoplenty:brimstone_cluster|der|Schwefelhaufen||Brimstone Cluster|mods|||A1
+biomesoplenty:brimstone_fumarole|die|Schwefelfumarole||Brimstone Fumarole|mods|||A1
+biomesoplenty:brimstone|der|Schwefel||Brimstone|mods|||C1
+biomesoplenty:bush|der|Busch||Bush|mods|||C1
+biomesoplenty:cattail|der|Rohrkolben||Cattail|mods|||A1
+biomesoplenty:clover|der|Klee||Clover|mods|||A1
+biomesoplenty:cypress_leaves|das|Zypressenlaub||Cypress Leaves|mods|||A1
+biomesoplenty:cypress_sapling|der|Zypressensetzling||Cypress Sapling|mods|||A1
+biomesoplenty:dead_boat|das|Totholzboot||Dead Boat|mods|||A1
+biomesoplenty:dead_button|der|Totholzknopf||Dead Button|mods|||A1
+biomesoplenty:dead_door|die|Totholztür||Dead Door|mods|||A1
+biomesoplenty:dead_fence|der|Totholzzaun||Dead Fence|mods|||A1
+biomesoplenty:dead_leaves|das|Totlaub||Dead Leaves|mods|||A1
+biomesoplenty:dead_log|der|Totstamm||Dead Log|mods|||A1
+biomesoplenty:dead_planks|der|Totholzbretter||Dead Planks|mods|||A1
+biomesoplenty:dead_pressure_plate|die|Totholzdruckplatte||Dead Pressure Plate|mods|||A1
+biomesoplenty:dead_sapling|der|Totsetzling||Dead Sapling|mods|||A1
+biomesoplenty:dead_slab|die|Totholzstufe||Dead Slab|mods|||A1
+biomesoplenty:dead_stairs|die|Totholztreppe||Dead Stairs|mods|||A1
+biomesoplenty:dead_trapdoor|die|Totholzfalltür||Dead Trapdoor|mods|||A1
+biomesoplenty:dead_wood|das|Totholz||Dead Wood|mods|||A1
+biomesoplenty:desert_grass|das|Wüstengras||Desert Grass|mods|||A1
+biomesoplenty:dune_grass|das|Dünengras||Dune Grass|mods|||A1
+biomesoplenty:empyreal_boat|das|Empyrealholzboot||Empyreal Boat|mods|||A1
+biomesoplenty:empyreal_button|der|Empyrealholzknopf||Empyreal Button|mods|||A1
+biomesoplenty:empyreal_door|die|Empyrealholztür||Empyreal Door|mods|||A1
+biomesoplenty:empyreal_fence|der|Empyrealzzaun||Empyreal Fence|mods|||A1
+biomesoplenty:empyreal_leaves|das|Empyrealholzlaub||Empyreal Leaves|mods|||A1
+biomesoplenty:empyreal_log|der|Empyrealstamm||Empyreal Log|mods|||A1
+biomesoplenty:empyreal_planks|der|Empyrealholzbretter||Empyreal Planks|mods|||A1
+biomesoplenty:empyreal_pressure_plate|die|Empyrealholzdruckplatte||Empyreal Pressure Plate|mods|||A1
+biomesoplenty:empyreal_sapling|der|Empyrealsetzling||Empyreal Sapling|mods|||A1
+biomesoplenty:empyreal_slab|die|Empyrealholzstufe||Empyreal Slab|mods|||A1
+biomesoplenty:empyreal_stairs|die|Empyrealholztreppe||Empyreal Stairs|mods|||A1
+biomesoplenty:empyreal_trapdoor|die|Empyrealholzfalltür||Empyreal Trapdoor|mods|||A1
+biomesoplenty:empyreal_wood|das|Empyrealholz||Empyreal Wood|mods|||A1
+biomesoplenty:endbloom|die|Endblüte||Endbloom|mods|||A1
+biomesoplenty:fir_boat|das|Tannenholzboot||Fir Boat|mods|||A1
+biomesoplenty:fir_button|der|Tannenholzknopf||Fir Button|mods|||A1
+biomesoplenty:fir_door|die|Tannenholztür||Fir Door|mods|||A1
+biomesoplenty:fir_fence|der|Tannenholzzaun||Fir Fence|mods|||A1
+biomesoplenty:fir_log|der|Tannenstamm||Fir Log|mods|||A1
+biomesoplenty:fir_planks|der|Tannenholzbretter||Fir Planks|mods|||A1
+biomesoplenty:fir_pressure_plate|die|Tannenholzdruckplatte||Fir Pressure Plate|mods|||A1
+biomesoplenty:fir_sapling|der|Tannensetzling||Fir Sapling|mods|||A1
+biomesoplenty:fir_slab|die|Tannenholzstufe||Fir Slab|mods|||A1
+biomesoplenty:fir_stairs|die|Tannenholztreppe||Fir Stairs|mods|||A1
+biomesoplenty:fir_trapdoor|die|Tannenholzfalltür||Fir Trapdoor|mods|||A1
+biomesoplenty:fir_wood|das|Tannenholz||Fir Wood|mods|||A1
+biomesoplenty:flesh_tendons_strand|der|Fleischsehnenstrang||Flesh Tendons Strand|mods|||A1
+biomesoplenty:flesh|das|Fleisch||Flesh|mods|||B2
+biomesoplenty:glowflower|die|Glühblume||Glowflower|mods|||A1
+biomesoplenty:glowshroom_block|der|Leuchtpilzblock||Glowshroom Block|mods|||A1
+biomesoplenty:glowshroom|der|Leuchtpilz||Glowshroom|mods|||A1
+biomesoplenty:glowworm_silk_strand|der|Glühwürmchenseidenstrang||Glowworm Silk Strand|mods|||A1
+biomesoplenty:glowworm_silk|die|Glühwürmchenseide||Glowworm Silk|mods|||A1
+biomesoplenty:goldenrod|die|Goldrute||Goldenrod|mods|||A1
+biomesoplenty:hellbark_boat|das|Höllenrindenholzboot||Hellbark Boat|mods|||A1
+biomesoplenty:hellbark_button|der|Höllenrindenholzknopf||Hellbark Button|mods|||A1
+biomesoplenty:hellbark_door|die|Höllenrindenholztür||Hellbark Door|mods|||A1
+biomesoplenty:hellbark_fence|der|Höllenrindenholzzaun||Hellbark Fence|mods|||A1
+biomesoplenty:hellbark_leaves|das|Höllenrindenlaub||Hellbark Leaves|mods|||A1
+biomesoplenty:hellbark_log|der|Höllenrindenstamm||Hellbark Log|mods|||A1
+biomesoplenty:hellbark_planks|der|Höllenrindenholzbretter||Hellbark Planks|mods|||A1
+biomesoplenty:hellbark_pressure_plate|die|Höllenrindenholzdruckplatte||Hellbark Pressure Plate|mods|||A1
+biomesoplenty:hellbark_sapling|der|Höllenrindensetzling||Hellbark Sapling|mods|||A1
+biomesoplenty:hellbark_slab|die|Höllenrindenholzstufe||Hellbark Slab|mods|||A1
+biomesoplenty:hellbark_stairs|die|Höllenrindenholztreppe||Hellbark Stairs|mods|||A1
+biomesoplenty:hellbark_trapdoor|die|Höllenrindenholzfalltür||Hellbark Trapdoor|mods|||A1
+biomesoplenty:hellbark_wood|das|Höllenrindenholz||Hellbark Wood|mods|||A1
+biomesoplenty:jacaranda_boat|das|Jacarandaholzboot||Jacaranda Boat|mods|||A1
+biomesoplenty:jacaranda_button|der|Jacarandaholzknopf||Jacaranda Button|mods|||A1
+biomesoplenty:jacaranda_door|die|Jacarandaholztür||Jacaranda Door|mods|||A1
+biomesoplenty:jacaranda_fence|der|Jacarandaholzzaun||Jacaranda Fence|mods|||A1
+biomesoplenty:jacaranda_leaves|das|Jacarandalaub||Jacaranda Leaves|mods|||A1
+biomesoplenty:jacaranda_log|der|Jacarandastamm||Jacaranda Log|mods|||A1
+biomesoplenty:jacaranda_planks|der|Jacarandaholzbretter||Jacaranda Planks|mods|||A1
+biomesoplenty:jacaranda_pressure_plate|die|Jacarandaholzdruckplatte||Jacaranda Pressure Plate|mods|||A1
+biomesoplenty:jacaranda_sapling|der|Jacarandasetzling||Jacaranda Sapling|mods|||A1
+biomesoplenty:jacaranda_slab|die|Jacarandaholzstufe||Jacaranda Slab|mods|||A1
+biomesoplenty:jacaranda_stairs|die|Jacarandaholztreppe||Jacaranda Stairs|mods|||A1
+biomesoplenty:jacaranda_trapdoor|die|Jacarandaholzfalltür||Jacaranda Trapdoor|mods|||A1
+biomesoplenty:jacaranda_wood|das|Jacarandaholz||Jacaranda Wood|mods|||A1
+biomesoplenty:lumaloop_plant|die|Lumalooppflanze||Lumaloop Plant|mods|||A1
+biomesoplenty:lumaloop|der|Lumaloop||Lumaloop|mods|||A1
+biomesoplenty:magic_boat|das|Magieholzboot||Magic Boat|mods|||A1
+biomesoplenty:magic_button|der|Magieholzknopf||Magic Button|mods|||A1
+biomesoplenty:magic_door|die|Magieholztür||Magic Door|mods|||A1
+biomesoplenty:magic_fence|der|Magieholzzaun||Magic Fence|mods|||A1
+biomesoplenty:magic_leaves|das|Magielaub||Magic Leaves|mods|||A1
+biomesoplenty:magic_log|der|Magiestamm||Magic Log|mods|||A1
+biomesoplenty:magic_planks|der|Magieholzbretter||Magic Planks|mods|||A1
+biomesoplenty:magic_pressure_plate|die|Magieholzdruckplatte||Magic Pressure Plate|mods|||A1
+biomesoplenty:magic_sapling|der|Magiesetzling||Magic Sapling|mods|||A1
+biomesoplenty:magic_slab|die|Magieholzstufe||Magic Slab|mods|||A1
+biomesoplenty:magic_stairs|die|Magieholztreppe||Magic Stairs|mods|||A1
+biomesoplenty:magic_trapdoor|die|Magieholzfalltür||Magic Trapdoor|mods|||A1
+biomesoplenty:magic_wood|das|Magieholz||Magic Wood|mods|||A1
+biomesoplenty:mahogany_boat|das|Mahagoniholzboot||Mahogany Boat|mods|||A1
+biomesoplenty:mahogany_button|der|Mahagoniholzknopf||Mahogany Button|mods|||A1
+biomesoplenty:mahogany_door|die|Mahagoniholztür||Mahogany Door|mods|||A1
+biomesoplenty:mahogany_fence|der|Mahagoniholzzaun||Mahogany Fence|mods|||A1
+biomesoplenty:mahogany_leaves|das|Mahagonilaub||Mahogany Leaves|mods|||A1
+biomesoplenty:mahogany_log|der|Mahagonistamm||Mahogany Log|mods|||A1
+biomesoplenty:mahogany_planks|der|Mahagoniholzbretter||Mahogany Planks|mods|||A1
+biomesoplenty:mahogany_pressure_plate|die|Mahagoniholzdruckplatte||Mahogany Pressure Plate|mods|||A1
+biomesoplenty:mahogany_sapling|der|Mahagonisetzling||Mahogany Sapling|mods|||A1
+biomesoplenty:mahogany_slab|die|Mahagoniholzstufe||Mahogany Slab|mods|||A1
+biomesoplenty:mahogany_stairs|die|Mahagoniholztreppe||Mahogany Stairs|mods|||A1
+biomesoplenty:mahogany_trapdoor|die|Mahagoniholzfalltür||Mahogany Trapdoor|mods|||A1
+biomesoplenty:mahogany_wood|das|Mahagoniholz||Mahogany Wood|mods|||A1
+biomesoplenty:maple_boat|das|Ahornholzboot||Maple Boat|mods|||A1
+biomesoplenty:maple_button|der|Ahornholzknopf||Maple Button|mods|||A1
+biomesoplenty:maple_door|die|Ahornholztür||Maple Door|mods|||A1
+biomesoplenty:maple_fence|der|Ahornholzzaun||Maple Fence|mods|||A1
+biomesoplenty:maple_log|der|Ahornstamm||Maple Log|mods|||A1
+biomesoplenty:maple_planks|der|Ahornholzbretter||Maple Planks|mods|||A1
+biomesoplenty:maple_pressure_plate|die|Ahornholzdruckplatte||Maple Pressure Plate|mods|||A1
+biomesoplenty:maple_slab|die|Ahornholzstufe||Maple Slab|mods|||A1
+biomesoplenty:maple_stairs|die|Ahornholztreppe||Maple Stairs|mods|||A1
+biomesoplenty:maple_trapdoor|die|Ahornholzfalltür||Maple Trapdoor|mods|||A1
+biomesoplenty:maple_wood|das|Ahornholz||Maple Wood|mods|||A1
+biomesoplenty:music_disc_wanderer|die|Schallplatte||Music Disc|mods|||A1
+biomesoplenty:origin_grass_block|der|Ursprungsgrasblock||Origin Grass Block|mods|||A1
+biomesoplenty:origin_leaves|das|Ursprungslaub||Origin Leaves|mods|||A1
+biomesoplenty:origin_sapling|der|Ursprungssetzling||Origin Sapling|mods|||A1
+biomesoplenty:palm_boat|das|Palmenholzboot||Palm Boat|mods|||A1
+biomesoplenty:palm_button|der|Palmenholzknopf||Palm Button|mods|||A1
+biomesoplenty:palm_door|die|Palmenholztür||Palm Door|mods|||A1
+biomesoplenty:palm_fence|der|Palmenholzzaun||Palm Fence|mods|||A1
+biomesoplenty:palm_leaves|das|Palmenlaub||Palm Leaves|mods|||A1
+biomesoplenty:palm_log|der|Palmenstamm||Palm Log|mods|||A1
+biomesoplenty:palm_planks|der|Palmenholzbretter||Palm Planks|mods|||A1
+biomesoplenty:palm_pressure_plate|die|Palmenholzdruckplatte||Palm Pressure Plate|mods|||A1
+biomesoplenty:palm_sapling|der|Palmensetzling||Palm Sapling|mods|||A1
+biomesoplenty:palm_slab|die|Palmenholzstufe||Palm Slab|mods|||A1
+biomesoplenty:palm_stairs|die|Palmenholztreppe||Palm Stairs|mods|||A1
+biomesoplenty:palm_trapdoor|die|Palmenholzfalltür||Palm Trapdoor|mods|||A1
+biomesoplenty:palm_wood|das|Palmenholz||Palm Wood|mods|||A1
+biomesoplenty:pine_boat|das|Pinienholzboot||Pine Boat|mods|||A1
+biomesoplenty:pine_button|der|Pinienholzknopf||Pine Button|mods|||A1
+biomesoplenty:pine_door|die|Pinienholztür||Pine Door|mods|||A1
+biomesoplenty:pine_fence|der|Pinienholzzaun||Pine Fence|mods|||A1
+biomesoplenty:pine_log|der|Pinienstamm||Pine Log|mods|||A1
+biomesoplenty:pine_planks|der|Pinienholzbretter||Pine Planks|mods|||A1
+biomesoplenty:pine_pressure_plate|die|Pinienholzdruckplatte||Pine Pressure Plate|mods|||A1
+biomesoplenty:pine_sapling|der|Piniensetzling||Pine Sapling|mods|||A1
+biomesoplenty:pine_slab|die|Pinienholzstufe||Pine Slab|mods|||A1
+biomesoplenty:pine_stairs|die|Pinienholztreppe||Pine Stairs|mods|||A1
+biomesoplenty:pine_trapdoor|die|Pinienholzfalltür||Pine Trapdoor|mods|||A1
+biomesoplenty:pine_wood|das|Pinienholz||Pine Wood|mods|||A1
+biomesoplenty:pus_bubble|die|Eiterblase||Pus Bubble|mods|||A1
+biomesoplenty:rainbow_birch_leaves|das|Regenbogen-Birkenlaub||Rainbow Birch Leaves|mods|||A1
+biomesoplenty:rainbow_birch_sapling|der|Regenbogen-Birkensetzling||Rainbow Birch Sapling|mods|||A1
+biomesoplenty:redwood_boat|das|Mammutholzboot||Redwood Boat|mods|||A1
+biomesoplenty:redwood_button|der|Mammutbaumholzknopf||Redwood Button|mods|||A1
+biomesoplenty:redwood_door|die|Mammutbaumholztür||Redwood Door|mods|||A1
+biomesoplenty:redwood_fence|der|Mammutbaumholzzaun||Redwood Fence|mods|||A1
+biomesoplenty:redwood_leaves|das|Mammutbaumlaub||Redwood Leaves|mods|||A1
+biomesoplenty:redwood_log|der|Mammutbaumstamm||Redwood Log|mods|||A1
+biomesoplenty:redwood_planks|der|Mammutbaumstamm||Redwood Planks|mods|||A1
+biomesoplenty:redwood_pressure_plate|die|Mammutbaumholzdruckplatte||Redwood Pressure Plate|mods|||A1
+biomesoplenty:redwood_sapling|der|Mammutbaumsetzling||Redwood Sapling|mods|||A1
+biomesoplenty:redwood_slab|die|Mammutbaumholzstufe||Redwood Slab|mods|||A1
+biomesoplenty:redwood_stairs|die|Mammutbaumholztreppe||Redwood Stairs|mods|||A1
+biomesoplenty:redwood_trapdoor|die|Mammutbaumholzfalltür||Redwood Trapdoor|mods|||A1
+biomesoplenty:redwood_wood|das|Mammutbaumholz||Redwood Wood|mods|||A1
+biomesoplenty:reed|das|Schilf||Reed|mods|||A1
+biomesoplenty:rose_quartz_block|der|Rosenquarzblock||Block of Rose Quartz|mods|||A1
+biomesoplenty:rose_quartz_chunk|der|Rosenquarzbrocken||Rose Quartz Chunk|mods|||A1
+biomesoplenty:rose_quartz_cluster|der|Rosenquarzhaufen||Rose Quartz Cluster|mods|||A1
+biomesoplenty:rose|die|Rose||Rose|mods|||B2
+biomesoplenty:sea_oats|der|Seehafer||Sea Oats|mods|||A1
+biomesoplenty:snowblossom_leaves|das|Schneeblütenlaub||Snowblossom Leaves|mods|||A1
+biomesoplenty:snowblossom_sapling|der|Schneeblütensetzling||Snowblossom Sapling|mods|||A1
+biomesoplenty:toadstool_block|der|Fliegenpilzblock||Toadstool Block|mods|||A1
+biomesoplenty:toadstool|der|Fliegenpilz||Toadstool|mods|||A1
+biomesoplenty:tundra_shrub|der|Tundrastrauch||Tundra Shrub|mods|||A1
+biomesoplenty:umbran_boat|das|Umbranholzboot||Umbran Boat|mods|||A1
+biomesoplenty:umbran_button|der|Umbranholzknopf||Umbran Button|mods|||A1
+biomesoplenty:umbran_door|die|Umbranholztür||Umbran Door|mods|||A1
+biomesoplenty:umbran_fence|der|Umbranholzzaun||Umbran Fence|mods|||A1
+biomesoplenty:umbran_leaves|das|Umbranlaub||Umbran Leaves|mods|||A1
+biomesoplenty:umbran_log|der|Umbranstamm||Umbran Log|mods|||A1
+biomesoplenty:umbran_planks|der|Umbranholzbretter||Umbran Planks|mods|||A1
+biomesoplenty:umbran_pressure_plate|die|Umbranholzdruckplatte||Umbran Pressure Plate|mods|||A1
+biomesoplenty:umbran_sapling|der|Umbransetzling||Umbran Sapling|mods|||A1
+biomesoplenty:umbran_slab|die|Umbranholzstufe||Umbran Slab|mods|||A1
+biomesoplenty:umbran_stairs|die|Umbranholztreppe||Umbran Stairs|mods|||A1
+biomesoplenty:umbran_trapdoor|die|Umbranholzfalltür||Umbran Trapdoor|mods|||A1
+biomesoplenty:umbran_wood|das|Umbranholz||Umbran Wood|mods|||A1
+biomesoplenty:violet|das|Veilchen||Violet|mods|||A1
+biomesoplenty:watergrass|das|Wassergras||Watergrass|mods|||A1
+biomesoplenty:waterlily|die|Wasserlilie||Waterlily|mods|||A1
+biomesoplenty:webbing|das|Gewebe||Webbing|mods|||C1
+biomesoplenty:wildflower|die|Wildblume||Wildflower|mods|||A1
+biomesoplenty:willow_boat|das|Weidenholzboot||Willow Boat|mods|||A1
+biomesoplenty:willow_button|der|Weidenholzknopf||Willow Button|mods|||A1
+biomesoplenty:willow_door|die|Weidenholztür||Willow Door|mods|||A1
+biomesoplenty:willow_fence|der|Weidenholzzaun||Willow Fence|mods|||A1
+biomesoplenty:willow_leaves|das|Weidenlaub||Willow Leaves|mods|||A1
+biomesoplenty:willow_log|der|Weidenstamm||Willow Log|mods|||A1
+biomesoplenty:willow_planks|der|Weidenholzbretter||Willow Planks|mods|||A1
+biomesoplenty:willow_pressure_plate|die|Weidenholzdruckplatte||Willow Pressure Plate|mods|||A1
+biomesoplenty:willow_sapling|der|Weidensetzling||Willow Sapling|mods|||A1
+biomesoplenty:willow_slab|die|Weidenholzstufe||Willow Slab|mods|||A1
+biomesoplenty:willow_stairs|die|Weidenholztreppe||Willow Stairs|mods|||A1
+biomesoplenty:willow_trapdoor|die|Weidenholzfalltür||Willow Trapdoor|mods|||A1
+biomesoplenty:willow_wood|das|Weidenholz||Willow Wood|mods|||A1

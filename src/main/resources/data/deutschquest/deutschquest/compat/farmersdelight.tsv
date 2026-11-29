@@ -1,0 +1,81 @@
+# German names for farmers-delight-refabricated (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+farmersdelight:acacia_cabinet|der|Akazienholzküchenschrank||Acacia Cabinet|mods|||A1
+farmersdelight:apple_cider|der|Apfelwein||Apple Cider|mods|||A1
+farmersdelight:apple_pie_slice|das|Apfelkuchenstück||Slice of Apple Pie|mods|||A1
+farmersdelight:apple_pie|der|Apfelkuchen||Apple Pie|mods|||A1
+farmersdelight:bamboo_cabinet|der|Bambusküchenschrank||Bamboo Cabinet|mods|||A1
+farmersdelight:barbecue_stick|der|Barbecuespieß||Barbecue on a Stick|mods|||A1
+farmersdelight:beef_patty|die|Rindfleischbulette||Beef Patty|mods|||A1
+farmersdelight:beef_stew|der|Rindfleischeintopf||Beef Stew|mods|||A1
+farmersdelight:birch_cabinet|der|Birkenholzküchenschrank||Birch Cabinet|mods|||A1
+farmersdelight:bone_broth|die|Knochenbrühe||Bone Broth|mods|||A1
+farmersdelight:cabbage_leaf|das|Weißkohlblatt||Cabbage Leaf|mods|||A1
+farmersdelight:cabbage_seeds|der|Weißkohlsamen||Cabbage Seeds|mods|||A1
+farmersdelight:cabbages|die|Weißkohlpflanze||Cabbage|mods|||A1
+farmersdelight:cabbage|der|Weißkohl||Cabbage|mods|||A1
+farmersdelight:cake_slice|das|Kuchenstück||Slice of Cake|mods|||A1
+farmersdelight:canvas|der|Leinenstofffetzen||Canvas|mods|||A1
+farmersdelight:cherry_cabinet|der|Kirschholzküchenschrank||Cherry Cabinet|mods|||A1
+farmersdelight:chicken_soup|die|Hühnersuppe||Chicken Soup|mods|||A1
+farmersdelight:chocolate_pie_slice|das|Schokokuchenstück||Slice of Chocolate Pie|mods|||A1
+farmersdelight:chocolate_pie|der|Schokokuchen||Chocolate Pie|mods|||A1
+farmersdelight:cooking_pot|der|Kochtopf||Cooking Pot|mods|||A1
+farmersdelight:crimson_cabinet|der|Karmesinholzküchenschrank||Crimson Cabinet|mods|||A1
+farmersdelight:cutting_board|das|Schneidebrett||Cutting Board|mods|||A1
+farmersdelight:dark_oak_cabinet|der|Schwarzeichenholzküchenschrank||Dark Oak Cabinet|mods|||A1
+farmersdelight:diamond_knife|das|Diamantküchenmesser||Diamond Knife|mods|||A1
+farmersdelight:dog_food|das|Hundefutter||Dog Food|mods|||C1
+farmersdelight:fish_stew|der|Fischeintopf||Fish Stew|mods|||A1
+farmersdelight:flint_knife|das|Feuersteinküchenmesser||Flint Knife|mods|||A1
+farmersdelight:fried_egg|das|Spiegelei||Fried Egg|mods|||A1
+farmersdelight:fruit_salad|der|Fruchtsalat||Fruit Salad|mods|||A1
+farmersdelight:glow_berry_custard|der|Leuchtbeerenpudding||Glow Berry Custard|mods|||A1
+farmersdelight:golden_knife|das|Goldküchenmesser||Golden Knife|mods|||A1
+farmersdelight:hamburger|der|Hamburger||Hamburger|mods|||A1
+farmersdelight:ham|der|Schinken||Ham|mods|||A1
+farmersdelight:horse_feed|das|Pferdefutter||Horse Feed|mods|||A1
+farmersdelight:iron_knife|das|Eisenküchenmesser||Iron Knife|mods|||A1
+farmersdelight:jungle_cabinet|der|Tropenholzküchenschrank||Jungle Cabinet|mods|||A1
+farmersdelight:mangrove_cabinet|der|Mangrovenholzküchenschrank||Mangrove Cabinet|mods|||A1
+farmersdelight:melon_juice|der|Melonensaft||Melon Juice|mods|||A1
+farmersdelight:milk_bottle|die|Milchflasche||Milk Bottle|mods|||A1
+farmersdelight:minced_beef|das|Hackfleisch||Minced Beef|mods|||A1
+farmersdelight:netherite_knife|das|Netheritküchenmesser||Netherite Knife|mods|||A1
+farmersdelight:noodle_soup|die|Nudelsuppe||Noodle Soup|mods|||A1
+farmersdelight:oak_cabinet|der|Eichenholzküchenschrank||Oak Cabinet|mods|||A1
+farmersdelight:onions|die|Zwiebelpflanze||Onions|mods|||A1
+farmersdelight:pie_crust|die|Kuchenkruste||Pie Crust|mods|||A1
+farmersdelight:potato_crate|die|Kartoffelkiste||Potato Crate|mods|||A1
+farmersdelight:pumpkin_slice|die|Kürbisscheibe||Pumpkin Slice|mods|||A1
+farmersdelight:pumpkin_soup|die|Kürbissuppe||Pumpkin Soup|mods|||A1
+farmersdelight:rice_bag|der|Reissack||Bag of Rice|mods|||A1
+farmersdelight:rice_bale|das|Reisbündel||Rice Bale|mods|||A1
+farmersdelight:rice_panicles|die|Reispflanze||Rice Panicles|mods|||A1
+farmersdelight:rice_panicle|die|Reisrispe||Rice Panicle|mods|||A1
+farmersdelight:rice|die|Reispflanze||Rice Crops|mods|||A1
+farmersdelight:roast_chicken_block|das|Backhähnchen||Roast Chicken|mods|||A1
+farmersdelight:rope|das|Strohseil||Rope|mods|||A1
+farmersdelight:safety_net|das|Sicherheitsnetz||Safety Net|mods|||A1
+farmersdelight:sandy_shrub|der|Sandstrauch||Sandy Shrub|mods|||A1
+farmersdelight:shepherds_pie_block|der|Hirtenkuchen||Shepherd's Pie|mods|||A1
+farmersdelight:skillet|die|Bratpfanne||Skillet|mods|||A1
+farmersdelight:smoked_ham|der|Räucherschinken||Smoked Ham|mods|||A1
+farmersdelight:spruce_cabinet|der|Fichtenholzküchenschrank||Spruce Cabinet|mods|||A1
+farmersdelight:stove|der|Herd||Stove|mods|||C1
+farmersdelight:straw_bale|das|Strohbündel||Straw Bale|mods|||A1
+farmersdelight:straw|das|Stroh||Straw|mods|||C1
+farmersdelight:sweet_berry_cheesecake_slice|das|Süßbeerenkäsekuchenstück||Slice of Sweet Berry Cheesecake|mods|||A1
+farmersdelight:sweet_berry_cheesecake|der|Süßbeerenkäsekuchen||Sweet Berry Cheesecake|mods|||A1
+farmersdelight:tatami|der|Tatamiblock||Tatami Block|mods|||A1
+farmersdelight:tomato_sauce|die|Tomatensauce||Tomato Sauce|mods|||A1
+farmersdelight:tomato_seeds|der|Tomatensamen||Tomato Seeds|mods|||A1
+farmersdelight:tomatoes|die|Tomatenrebe||Tomato Vine|mods|||A1
+farmersdelight:tomato|die|Tomate||Tomato|mods|||C1
+farmersdelight:tree_bark|die|Baumrinde||Tree Bark|mods|||A1
+farmersdelight:vegetable_soup|die|Gemüsesuppe||Vegetable Soup|mods|||A1
+farmersdelight:warped_cabinet|der|Wirrholzküchenschrank||Warped Cabinet|mods|||A1
+farmersdelight:wheat_dough|der|Teigball||Wheat Dough|mods|||A1
+farmersdelight:wild_cabbages|der|Wildweißkohl||Wild Cabbage|mods|||A1
+farmersdelight:wild_tomatoes|der|Tomatenstrauch||Tomato Shrub|mods|||A1
+farmersdelight:wooden_basket|der|Korb||Basket|mods|||C1

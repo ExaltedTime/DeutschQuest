@@ -1,0 +1,104 @@
+# Advanced grammar (B2 and C1).
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+# ======================================================================= NOMEN + PRÄPOSITION
+B2|nomenpraep|Er hat Angst ____ der Prüfung.|vor|vor/an/für|die Angst vor + Dativ.|die Angst vor + dative.
+B2|nomenpraep|Sie zeigt großes Interesse ____ moderner Kunst.|an|an/für/auf|das Interesse an + Dativ.|das Interesse an + dative.
+B2|nomenpraep|Ich habe heute keine Lust ____ Streit.|auf|auf/an/für|die Lust auf + Akkusativ.|die Lust auf + accusative.
+B2|nomenpraep|Der Wunsch ____ Veränderung wächst.|nach|nach/auf/für|der Wunsch nach + Dativ.|der Wunsch nach + dative.
+B2|nomenpraep|Die Hoffnung ____ Frieden bleibt.|auf|auf/für/an|die Hoffnung auf + Akkusativ.|die Hoffnung auf + accusative.
+B2|nomenpraep|Wir haben Verständnis ____ deine Lage.|für|für/an/auf|das Verständnis für + Akkusativ.|das Verständnis für + accusative.
+B2|nomenpraep|Die Abhängigkeit ____ Öl ist groß.|von|von/an/auf|die Abhängigkeit von + Dativ.|die Abhängigkeit von + dative.
+B2|nomenpraep|Der Einfluss ____ die Jugend ist groß.|auf|auf/an/für|der Einfluss auf + Akkusativ.|der Einfluss auf + accusative.
+B2|nomenpraep|Die Reaktion ____ den Vorschlag war positiv.|auf|auf/an/über|die Reaktion auf + Akkusativ.|die Reaktion auf + accusative.
+B2|nomenpraep|Gute Noten sind eine wichtige Voraussetzung ____ das Studium.|für|für/zu/auf|die Voraussetzung für + Akkusativ.|die Voraussetzung für + accusative.
+C1|nomenpraep|Sein Beitrag ____ Diskussion war wertvoll.|zur|zur/für/an|der Beitrag zu + Dativ: zur.|der Beitrag zu + dative: zur.
+C1|nomenpraep|Der Zusammenhang ____ Stress und Krankheit ist belegt.|zwischen|zwischen/von/an|der Zusammenhang zwischen + Dativ.|der Zusammenhang zwischen.
+C1|nomenpraep|Die Verantwortung ____ die Mitarbeiter liegt beim Chef.|für|für/an/über|die Verantwortung für + Akkusativ.|die Verantwortung für + accusative.
+C1|nomenpraep|Er hat einen Anspruch ____ Schadensersatz.|auf|auf/an/für|der Anspruch auf + Akkusativ.|der Anspruch auf + accusative.
+C1|nomenpraep|Das Misstrauen ____ den Medien wächst.|gegenüber|gegenüber/auf/an|das Misstrauen gegenüber + Dativ.|das Misstrauen gegenüber + dative.
+# ======================================================================= FUNKTIONSVERBGEFÜGE
+B2|funktionsverb|Wir müssen heute eine Entscheidung ____. (Funktionsverb)|treffen|treffen/machen/geben|eine Entscheidung treffen.|eine Entscheidung treffen.
+B2|funktionsverb|Das Auto ____ uns zur Verfügung. (stehen)|steht||zur Verfügung stehen.|zur Verfügung stehen.
+B2|funktionsverb|Das Gesetz ____ am 1. Januar in Kraft. (treten)|tritt||in Kraft treten.|in Kraft treten.
+B2|funktionsverb|Die Firma ____ großen Wert auf Qualität. (legen)|legt||Wert legen auf + Akkusativ.|Wert legen auf.
+C1|funktionsverb|Er ____ scharfe Kritik an dem Plan. (üben)|übt||Kritik üben an + Dativ.|Kritik üben an.
+C1|funktionsverb|Wir ____ Bezug auf Ihr Schreiben vom Montag. (nehmen)|nehmen||Bezug nehmen auf + Akkusativ.|Bezug nehmen auf.
+C1|funktionsverb|Das Projekt ____ in Gefahr. (geraten)|gerät||in Gefahr geraten.|in Gefahr geraten.
+C1|funktionsverb|Die Idee ____ bei allen Anklang. (finden)|findet||Anklang finden.|Anklang finden.
+C1|funktionsverb|Der Zeuge ____ eine Aussage. (machen)|macht||eine Aussage machen.|eine Aussage machen.
+C1|funktionsverb|Die Regierung ____ den Entwurf zur Diskussion. (stellen)|stellt||zur Diskussion stellen.|zur Diskussion stellen.
+C1|funktionsverb|Diese Möglichkeit ____ nicht in Betracht. (kommen)|kommt||nicht in Betracht kommen.|nicht in Betracht kommen.
+# ======================================================================= PASSIV
+B2|passiv|Das Gesetz ____ vom Parlament verabschiedet worden.|ist|ist/wurde/hat|Perfekt Passiv: ist ... worden.|perfect passive: ist ... worden.
+B2|passiv|Die Ergebnisse ____ morgen veröffentlicht.|werden|werden/wurden/sind|Präsens Passiv mit Zukunftsbedeutung.|present passive with future meaning.
+B2|passiv|Der Fehler ____ sich leicht beheben.|lässt|lässt/kann/wird|sich lassen + Infinitiv ersetzt das Passiv.|sich lassen + infinitive replaces the passive.
+C1|passiv|Das Problem ist nicht zu ____. (übersehen)|übersehen||sein + zu + Infinitiv = Passiv mit Möglichkeit/Notwendigkeit.|sein + zu + infinitive.
+C1|passiv|Die Daten sind sorgfältig ____ worden. (prüfen)|geprüft||Perfekt Passiv: Partizip II + worden.|perfect passive: participle II + worden.
+C1|passiv|Es ____ davon ausgegangen, dass die Preise steigen. (werden, Präteritum)|wurde||unpersönliches Passiv: Es wurde davon ausgegangen.|impersonal passive.
+# ======================================================================= PARTIZIPIEN & NOMINALISIERUNG
+C1|partizip|Die ____ Preise belasten die Verbraucher. (steigen)|steigenden||Partizip I als Attribut: steigend + Endung.|participle I as attribute.
+C1|partizip|Die in der Studie ____ Daten sind veraltet. (verwenden)|verwendeten||erweitertes Partizip II: die verwendeten Daten.|extended participle II.
+C1|partizip|Der von allen ____ Vorschlag wurde angenommen. (unterstützen)|unterstützte||Partizip II als Attribut: der unterstützte Vorschlag.|participle II as attribute.
+C1|nominal|Wegen des ____ der Preise kaufen weniger Leute ein. (Anstieg)|Anstiegs||Genitiv maskulin: des Anstiegs.|genitive masculine: des Anstiegs.
+C1|nominal|Man kann das Problem nicht lösen. → Die ____ des Problems ist unmöglich.|Lösung||Nominalisierung mit -ung.|nominalization with -ung.
+C1|nominal|Er hat sich bemüht. → Seine ____ wurde belohnt. (sich bemühen)|Bemühung||-ung bildet Nomen aus Verben.|-ung builds nouns.
+C1|nominal|zuverlässig → die ____|Zuverlässigkeit||-keit / -igkeit bildet Nomen aus Adjektiven.|-keit builds nouns from adjectives.
+C1|wortbildung|unmöglich → die ____|Unmöglichkeit||-keit.|-keit.
+B2|wortbildung|Welches Wort passt? „Eine Person, die ein Unternehmen leitet.“|Unternehmer|Unternehmer/Unternehmen/Unternehmung|-er bezeichnet die handelnde Person.|-er marks the person who does something.
+B2|wortbildung|Welches Wort passt? „Der Zustand, frei zu sein.“|Freiheit|Freiheit/Freiung/Freier|-heit bildet abstrakte Nomen.|-heit builds abstract nouns.
+# ======================================================================= KONJUNKTIV II
+B2|konjunktiv2|Wenn ich du ____, würde ich das Angebot annehmen. (sein)|wäre||sein → wäre.|sein → wäre.
+B2|konjunktiv2|Ich ____ dir gern geholfen, wenn ich es gewusst hätte. (haben)|hätte||Irreal der Vergangenheit: hätte + Partizip.|unreal past: hätte + participle.
+C1|konjunktiv2|Er verhielt sich, als ____ nichts passiert.|wäre|wäre/ist/sei|als (ob) + Konjunktiv II: als wäre ...|als (ob) + subjunctive II.
+C1|konjunktiv2|Ohne die Hilfe der Nachbarn ____ das Haus abgebrannt. (sein)|wäre||Irreal der Vergangenheit mit sein: wäre abgebrannt.|unreal past with sein.
+C1|konjunktiv2|An deiner Stelle ____ ich das Angebot nicht ablehnen. (würden)|würde||würde + Infinitiv.|würde + infinitive.
+# ======================================================================= KONJUNKTIV I
+C1|konjunktiv1|Der Sprecher erklärte, man ____ alle Fragen beantworten. (werden)|werde|werde/würde/wird|indirekte Rede: werden → werde.|reported speech: werde.
+C1|konjunktiv1|Er sagte, sie ____ gestern in Berlin gewesen. (sein)|sei||Vergangenheit: sei gewesen.|past: sei gewesen.
+C1|konjunktiv1|Sie berichtete, die Kinder ____ gesund. (sein, Plural)|seien||seien (Plural).|seien (plural).
+C1|konjunktiv1|Der Zeuge gab an, er ____ nichts gesehen. (haben)|habe||habe gesehen.|habe gesehen.
+C1|konjunktiv1|Man behauptet, er ____ ein Vermögen geerbt. (haben)|habe||habe geerbt.|habe geerbt.
+C1|konjunktiv1|Sie sagten, sie ____ kein Geld. (haben, Plural)|hätten||Plural gleich Indikativ → Konjunktiv II: hätten.|plural = indicative → subjunctive II: hätten.
+# ======================================================================= KONNEKTOREN
+B2|konnektor|____ der hohen Kosten entschied sich die Stadt für den Bau.|Trotz|Trotz/Wegen/Dank|trotz + Genitiv: Gegensatz.|trotz + genitive: contrast.
+B2|konnektor|Die Kosten sind gestiegen; ____ müssen wir sparen.|deshalb/daher/folglich/deswegen|deshalb/obwohl/weil/dass|Adverbkonnektor: danach Verb auf Position 2.|adverbial connector: verb in position 2.
+C1|konnektor|Er ist erfahren, ____ fehlt ihm manchmal die Geduld.|allerdings/jedoch/aber||Gegensatz.|contrast.
+C1|konnektor|Das Projekt wurde gestoppt, ____ die Finanzierung fehlte.|da/weil/zumal||Grund.|reason.
+C1|konnektor|Er hat nicht nur das Geld verloren, ____ auch sein Ansehen.|sondern||nicht nur ..., sondern auch ...|nicht nur ... sondern auch.
+C1|konnektor|Er half ihr, ____ sie ihn darum bat.|ohne dass||ohne dass + Nebensatz (verschiedene Subjekte).|ohne dass + subordinate clause.
+C1|konnektor|Er sprach leise, ____ ihn niemand verstand.|sodass/so dass||sodass = Folge.|sodass = result.
+# ======================================================================= GENITIVPRÄPOSITIONEN (C1)
+C1|praeposition|____ finanzieller Mittel musste das Projekt eingestellt werden.|Mangels|Mangels/Trotz/Dank|mangels + Genitiv = aus Mangel an.|mangels + genitive = for lack of.
+C1|praeposition|____ des Jubiläums gab es ein großes Fest.|Anlässlich|Anlässlich/Wegen/Trotz|anlässlich + Genitiv.|anlässlich + genitive.
+C1|praeposition|____ der Hilfe vieler Freiwilliger konnte das Fest stattfinden.|Dank|Dank/Trotz/Wegen|dank + Genitiv (auch Dativ).|dank + genitive.
+C1|praeposition|____ dieser Daten lässt sich eine Prognose erstellen.|Anhand|Anhand/Trotz/Wegen|anhand + Genitiv.|anhand + genitive.
+C1|praeposition|____ des Gebäudes befindet sich ein Park.|Außerhalb|Außerhalb/Anstatt/Mangels|außerhalb + Genitiv.|außerhalb + genitive.
+C1|praeposition|____ aller Warnungen fuhr er weiter.|Ungeachtet|Ungeachtet/Dank/Mangels|ungeachtet + Genitiv.|ungeachtet + genitive.
+C1|praeposition|Die Entscheidung fiel ____ der Mehrheit.|zugunsten|zugunsten/trotz/anhand|zugunsten + Genitiv.|zugunsten + genitive.
+# ======================================================================= RELATIVSÄTZE (C1)
+C1|relativ|Die Ergebnisse, ____ er sich stützt, sind veraltet.|auf die|auf die/die/denen|Präposition + Relativpronomen: sich stützen auf + Akkusativ.|preposition + relative pronoun.
+C1|relativ|Das Problem, ____ Lösung schwierig ist, bleibt bestehen.|dessen|dessen/deren/das|Genitiv Neutrum: dessen.|genitive neuter: dessen.
+C1|relativ|Es gibt Fälle, ____ man besser schweigt.|in denen|in denen/in die/in dem|Plural, Dativ: in denen.|plural dative: in denen.
+C1|relativ|Er verlor seinen Job, ____ ihn sehr belastete.|was|was/das/dass|was bezieht sich auf den ganzen Satz.|was refers to the whole clause.
+# ======================================================================= ADJEKTIVENDUNGEN (B2/C1)
+B2|adjektivendung|Mit groß____ Interesse verfolgte sie die Debatte.|em|em/en/er/es|Dativ Neutrum ohne Artikel: -em.|dative neuter without article: -em.
+B2|adjektivendung|Trotz hoh____ Kosten wurde gebaut.|er|er/en/e|Genitiv Plural ohne Artikel: -er.|genitive plural without article: -er.
+C1|adjektivendung|Das Ergebnis der gründlich____ Untersuchung war eindeutig.|en|e/en/er|Genitiv feminin nach der: -en.|genitive feminine after der: -en.
+C1|adjektivendung|Er ist ein Mensch mit stark____ Überzeugungen.|en|en/e/er|Dativ Plural: -en.|dative plural: -en.
+# ======================================================================= WORTSTELLUNG & NEBENSÄTZE (B2/C1)
+B2|nebensatz|Welcher Satz ist richtig?|Er sagte, dass er die Prüfung bestanden hat.|Er sagte, dass er die Prüfung bestanden hat./Er sagte, dass er hat die Prüfung bestanden./Er sagte, dass hat er die Prüfung bestanden.|Nebensatz: konjugiertes Verb ganz am Ende.|subordinate clause: finite verb at the very end.
+B2|wortstellung|Welcher Satz ist richtig?|Gestern hat mir mein Chef eine neue Aufgabe gegeben.|Gestern hat mir mein Chef eine neue Aufgabe gegeben./Gestern mein Chef hat mir eine neue Aufgabe gegeben./Gestern hat mein Chef gegeben mir eine neue Aufgabe.|Verb auf Position 2, Partizip am Ende.|verb in position 2, participle at the end.
+C1|wortstellung|Welcher Satz ist richtig?|Hätte er rechtzeitig angerufen, wäre das nicht passiert.|Hätte er rechtzeitig angerufen, wäre das nicht passiert./Hätte er rechtzeitig angerufen, das wäre nicht passiert./Wenn hätte er rechtzeitig angerufen, wäre das nicht passiert.|Konditionalsatz ohne wenn: Verb auf Position 1.|conditional without wenn: verb first.
+C1|nebensatz|Welcher Satz ist richtig?|Während sie telefonierte, kochte er das Essen.|Während sie telefonierte, kochte er das Essen./Während sie telefonierte, er kochte das Essen./Während telefonierte sie, kochte er das Essen.|Nach dem vorangestellten Nebensatz steht das Verb des Hauptsatzes an erster Stelle.|after a fronted subordinate clause the main verb comes first.
+C1|wortstellung|Welcher Satz ist richtig?|Das Projekt, das lange geplant worden war, wurde plötzlich gestoppt.|Das Projekt, das lange geplant worden war, wurde plötzlich gestoppt./Das Projekt, das lange war geplant worden, wurde plötzlich gestoppt./Das Projekt, das lange geplant war worden, wurde plötzlich gestoppt.|Relativsatz: Verbblock am Ende (geplant worden war).|relative clause: verb cluster at the end.
+# ======================================================================= ZEITFORMEN (B2)
+B2|zeitform|Bevor er das Haus kaufte, ____ er lange gespart.|hatte|hatte/war/wurde|Plusquamperfekt: hatte + Partizip.|past perfect: hatte + participle.
+B2|futur|Bis nächstes Jahr ____ wir das Haus verkauft haben. (werden)|werden||Futur II: werden + Partizip + haben.|future perfect: werden + participle + haben.
+# ======================================================================= VERBEN + PRÄPOSITION (C1)
+C1|verbpraep|Die Redner setzen sich intensiv ____ den Reformen auseinander.|mit||sich auseinandersetzen mit + Dativ.|sich auseinandersetzen mit.
+C1|verbpraep|Er beschränkt sich ____ das Wesentliche.|auf||sich beschränken auf + Akkusativ.|sich beschränken auf.
+C1|verbpraep|Die Politik zielt ____ eine Senkung der Kosten ab.|auf||abzielen auf + Akkusativ.|abzielen auf.
+C1|verbpraep|Sie wies ____ die Risiken hin.|auf||hinweisen auf + Akkusativ.|hinweisen auf.
+C1|verbpraep|Das Gesetz verstößt ____ die Verfassung.|gegen||verstoßen gegen + Akkusativ.|verstoßen gegen.
+C1|verbpraep|Er schreckt nicht ____ Konflikten zurück.|vor||zurückschrecken vor + Dativ.|zurückschrecken vor.
+B2|verbpraep|Das hängt eng ____ der Bildung zusammen.|mit||zusammenhängen mit + Dativ.|zusammenhängen mit.

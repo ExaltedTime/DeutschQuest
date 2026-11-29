@@ -1,0 +1,8 @@
+# Let's Do HerbalBrews: work orders (German, B2/C1). Ids from the mod files.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Teemeisterin Minze|minecraft:farmer
+gruentee|B2|Grüner Tee für den Laden|Der Teeladen bestellt acht Portionen getrockneten grünen Tee. Bitte lagern Sie ihn dunkel und luftig, damit er sein Aroma behält. Feuchtigkeit würde ihn verderben.|deliver:herbalbrews:dried_green_tea:8|item:minecraft:emerald:4,xp:35
+lavendel|B2|Lavendelblüten für die Mischung|Für eine beruhigende Mischung brauchen wir zwölf Lavendelblüten. Sie sollten kurz vor dem Aufblühen geschnitten werden, weil sie dann das meiste Aroma besitzen. Trocknen Sie sie vor der Lieferung.|deliver:herbalbrews:lavender_blossom:12|item:minecraft:emerald:4,xp:35
+aufguss|B2|Kräuteraufguss für den Winter|Die Teemeisterin bestellt vier Portionen Kräuteraufguss für kalte Tage. Bitte prüfen Sie die Zutaten auf Reinheit und liefern Sie den Aufguss gut verpackt.|deliver:herbalbrews:herbal_infusion:4|item:minecraft:emerald:4,xp:40
+teestube|B2|Eine kleine Teestube|Für die Eröffnung braucht die Teestube einen Teekessel aus Kupfer und einen Kessel. Bauen Sie beides in der Nähe der Teemeisterin auf; sie prüft, ob alles bereit ist.|build:herbalbrews:copper_tea_kettle:1:12;build:herbalbrews:cauldron:1:12|item:minecraft:emerald:5,xp:45
+kaffee|B2|Der erste Kaffee|Jeder Lehrling muss beweisen, dass er mit Kaffee umgehen kann. Bitte zeigen Sie, dass Sie eine Tasse frisch gebrühten Kaffee getrunken haben. Mahlen Sie die Bohnen erst kurz vor dem Aufbrühen.|visit:advancement:herbalbrews:main/drink_coffee|item:minecraft:emerald:3,xp:30

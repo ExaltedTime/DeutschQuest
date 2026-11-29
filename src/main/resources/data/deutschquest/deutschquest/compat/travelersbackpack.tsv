@@ -1,0 +1,5 @@
+# German names for travelersbackpack (names from the mod's own German translation). See README for sources.
+# mc_id | article | German | plural | English | category | example | translation | level
+travelersbackpack:backpack_tank|der|Rucksacktank||Backpack Tank|mods|||A1
+travelersbackpack:hose_nozzle|die|Schlauchdüse||Hose Nozzle|mods|||A1
+travelersbackpack:hose|der|Schlauch||Hose|mods|||C1
