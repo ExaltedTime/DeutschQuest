@@ -22,7 +22,7 @@ import java.util.function.LongSupplier;
  * <p>Failures are <b>non-punitive</b>: a {@link Fallback} means "use a local exercise or offer a retry", never "the player was wrong".
  */
 public final class LlmGateway {
-    public enum Reason { DISABLED, NO_KEY, BUDGET, BUSY, RATE_LIMITED, TIMEOUT, SERVER_ERROR, AUTH, NETWORK, INVALID, CANCELLED }
+    public enum Reason { DISABLED, NO_KEY, BUDGET, PACED, BUSY, RATE_LIMITED, TIMEOUT, SERVER_ERROR, AUTH, NETWORK, INVALID, CANCELLED }
 
     public sealed interface Outcome permits Success, Fallback {}
     public record Success(Feedback feedback) implements Outcome {}
@@ -46,9 +46,16 @@ public final class LlmGateway {
     private final LongSupplier clock;
     private final Map<UUID, Long> pending = new ConcurrentHashMap<>();
     private final Map<UUID, Long> generation = new ConcurrentHashMap<>();
+    private final PlayPacer pacer;
     private final AtomicLong ids = new AtomicLong();
 
     public LlmGateway(LanguageProvider provider, QuotaLedger ledger, ResponseValidator validator, Config config, List<String> allowedTags, LongSupplier clock) {
+        this(provider, ledger, validator, config, allowedTags, clock, null);
+    }
+
+    /** @param pacer spreads the budget over play time; null = no pacing */
+    public LlmGateway(LanguageProvider provider, QuotaLedger ledger, ResponseValidator validator, Config config, List<String> allowedTags, LongSupplier clock, PlayPacer pacer) {
+        this.pacer = pacer;
         this.provider = provider;
         this.ledger = ledger;
         this.validator = validator;
@@ -66,6 +73,10 @@ public final class LlmGateway {
         return provider;
     }
 
+    public PlayPacer pacer() {
+        return pacer;
+    }
+
     public QuotaLedger.Status budget() {
         return ledger.status();
     }
@@ -74,8 +85,12 @@ public final class LlmGateway {
         return config.estimatedPromptTokens() + config.maxCompletionTokens();
     }
 
-    /** Starts an evaluation. At most one is pending per player. */
+    /** Starts an evaluation with high priority. At most one is pending per player. */
     public Handle evaluate(UUID player, EvalRequest request) {
+        return evaluate(player, request, PlayPacer.Priority.HIGH);
+    }
+
+    public Handle evaluate(UUID player, EvalRequest request, PlayPacer.Priority priority) {
         long gen = generation.getOrDefault(player, 0L);
         if (!config.enabled()) {
             return done(player, gen, new Fallback(Reason.DISABLED, "LLM feedback is switched off"));
@@ -83,8 +98,15 @@ public final class LlmGateway {
         if (pending.putIfAbsent(player, ids.incrementAndGet()) != null) {
             return done(player, gen, new Fallback(Reason.BUSY, "an evaluation is already running for this player"));
         }
+        if (pacer != null && !pacer.tryAcquire(estimatedTokens(), priority)) {
+            pending.remove(player);
+            return done(player, gen, new Fallback(Reason.PACED, "the budget is spread over play time; next call in about " + (pacer.millisUntilNext(estimatedTokens()) / 1000) + " s of play"));
+        }
         QuotaLedger.Reservation res = ledger.tryReserve(estimatedTokens());
         if (res == null) {
+            if (pacer != null) {
+                pacer.refund(estimatedTokens());
+            }
             pending.remove(player);
             boolean waiting = clock.getAsLong() < ledger.blockedUntilMillis();
             return done(player, gen, new Fallback(waiting ? Reason.RATE_LIMITED : Reason.BUDGET, waiting ? "the service asked us to wait" : "the daily or per-minute budget is used up"));
@@ -103,6 +125,9 @@ public final class LlmGateway {
             });
         } catch (RejectedExecutionException e) {
             ledger.cancel(res);
+            if (pacer != null) {
+                pacer.refund(estimatedTokens());
+            }
             pending.remove(player);
             return done(player, gen, new Fallback(Reason.BUSY, "too many evaluations queued"));
         }
@@ -177,7 +202,11 @@ public final class LlmGateway {
             LlmException f = failure != null ? failure : new LlmException(LlmException.Kind.TIMEOUT, "no time left");
             return new Fallback(reasonOf(f), f.getMessage());
         }
-        ledger.settle(current, raw.usage().totalTokens() > 0 ? raw.usage().totalTokens() : current.tokens());
+        int used = raw.usage().totalTokens() > 0 ? raw.usage().totalTokens() : current.tokens();
+        ledger.settle(current, used);
+        if (pacer != null && used < estimatedTokens()) {
+            pacer.refund(estimatedTokens() - used); // the estimate is conservative: unused tokens go back so the pace follows real usage
+        }
         if (generation.getOrDefault(player, 0L) != gen) {
             return new Fallback(Reason.CANCELLED, "the session was cancelled");
         }

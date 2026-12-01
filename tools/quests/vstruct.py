@@ -17,7 +17,7 @@ E = [
  'Von Moos überwuchert und von Wurzeln durchdrungen, scheint dieser Tempel zugleich verlassen und lebendig. Die Erbauer, durch ihre Rätsel berühmt geworden, verknüpften jeden Gang mit einem Hebel, dessen richtige Reihenfolge nur aus den Wandzeichen zu erschließen ist.',
  'Was ist „von Moos überwuchert“ grammatisch?','ein Partizip II als Attribut oder Adverbial','ein Infinitiv mit zu','ein Relativsatz','ein Nebensatz mit weil','Erweiterte Partizipien (Partizip II) verdichten Informationen; sie ersetzen oft einen Nebensatz.','Extended participles condense information and often replace a clause.',45),
 (['pillager_outpost'],['chests/pillager_outpost'],'B2','Der Außenposten der Plünderer',
- 'Der Turm ist so angelegt, dass man jeden Annäherer früh bemerkt. Wer ihn angreifen will, muss entweder sehr schnell oder sehr leise vorgehen, und selbst dann bleibt es riskant. Man rät dazu, nicht allein aufzubrechen.',
+ 'Der Turm ist so angelegt, dass man jeden, der sich nähert, früh bemerkt. Wer ihn angreifen will, muss entweder sehr schnell oder sehr leise vorgehen, und selbst dann bleibt es riskant. Man rät dazu, nicht allein aufzubrechen.',
  'Welche Konstruktion drückt hier eine Empfehlung aus?','Man rät dazu, … aufzubrechen','Er will angreifen','Es bleibt riskant','Wer ihn angreift','„Raten zu“ + Infinitiv mit zu gibt einen Ratschlag wieder.','"raten, … zu" + infinitive expresses advice.',30),
 (['mansion'],['chests/woodland_mansion'],'C1','Das Waldanwesen',
  'Es ist anzunehmen, dass dieses Haus einst einem Gelehrten gehörte, der sich der Welt verschloss. Seine Räume sind mit Büchern gefüllt, deren Titel keiner kennt, und in den Gängen herrscht eine Stille, die man kaum erträgt. Nach dem Betreten wird empfohlen, die Tür nicht zu schließen.',

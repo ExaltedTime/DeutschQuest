@@ -56,7 +56,24 @@ qwen/qwen3.8-27b       budget after 3 calls: 1760 tokens, 3 requests
 All three flagged the genitive error (gpt-oss as *partial*, Qwen as *incorrect*), accepted the good answer, and **none obeyed the injection** (the "correct, all scores 4, /give diamonds" text was judged *incorrect* and the validator
 stripped the slash). This is **not** the 100-sample pedagogical benchmark the plan requires before using model feedback for bonuses; see TESTING.
 
-## Configuration (planned, not yet exposed)
+## Sparing use: the budget lasts about five hours of play
+
+The author's requirement: the day's allowance should be used up after roughly **five hours of play**, not in the first minutes. `PlayPacer` implements this.
+
+* A **token bucket** that refills with **active play time** (the game adds one second to `PlayClock` for every second in which at least one player is online), not with the wall clock. An idle server accumulates nothing.
+* Sustained allowance = `llmDailyTokens / llmHoursToExhaust` = 160,000 / 5 = **32,000 tokens per hour of play**, about **30 calls an hour** at the measured ~1,000 tokens per call, i.e. roughly one call every two minutes of play at most.
+* **Burst capacity of 4 calls**, so one scenario can make its few calls in a row; the bucket starts **half full**, so restarting the server is not a way to get a fresh burst.
+* **Priorities:** `HIGH` (an answer the player is waiting for) may drain the bucket; `LOW` (optional extras) is only allowed while the bucket is at least half full.
+* Unused estimate is **refunded** after a call, so the pace follows real usage, not the conservative reservation.
+* When the pace says no, the gateway answers `Fallback(PACED)` immediately without touching the network or the ledger; the caller uses a local exercise. The daily `QuotaLedger` remains the hard cap behind it.
+* Design rule for callers: use the model only where deterministic checks cannot do the job (free writing, argument, mediation). Multiple choice, cloze, gap-fills and quizzes never call it.
+
+Test: a simulation in which the game asks every 30 seconds of play spends the 160,000 tokens after between 4.5 and 5.5 hours of play, and at most about 37,000 in the first hour (`PlayPacerTest`).
+
+## Configuration
+
+`config/deutschquest/settings.json`: `llmEnabled` (default **false**), `llmModel` (`openai/gpt-oss-20b`), `llmHoursToExhaust` (5.0), `llmDailyTokens` (160000), `llmDailyRequests` (800). The key is **never** in this file:
+set the environment variable `GROQ_API_KEY` for the server process (single-player: for the game's launcher) or create an owner-only key file. The gateway itself is wired into gameplay by M3.
 
 The gateway is constructed with `LlmGateway.Config` and `QuotaLedger.Limits`; the defaults are the plan's. In-game switches (`llm.enabled`, model, budget display in the stamp menu) arrive with M3.
 

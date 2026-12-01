@@ -17,6 +17,10 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `fishingQuestions` | `true` | A biting fish asks a question. (Switched off automatically if the bite flag cannot be read; see ARCHITECTURE.) |
 | `waystoneQuestions` | `true` | Waystones teleports need a right answer. |
 | `emergencyCooldownSeconds` | `900` | Minimum time between two near-death emergency questions. |
+| `llmEnabled` | `false` | Optional LLM feedback (Groq). Needs the key in the environment variable `GROQ_API_KEY`. Not used by gameplay until M3. |
+| `llmModel` | `openai/gpt-oss-20b` | Model for feedback. |
+| `llmHoursToExhaust` | `5.0` | The daily token allowance is spread over this many hours of active play. |
+| `llmDailyTokens` / `llmDailyRequests` | `160000` / `800` | Hard daily caps of the quota ledger. |
 | `adaptiveSelection` | `true` | Choose the next question with the adaptive model (weakness, review urgency, transfer gap, novelty) instead of at random. |
 | `structureBooks` | `true` | Vanilla structure chests may contain a Fundstück book. |
 | `structureBookChance` | `0.35` | Chance per generated chest. |

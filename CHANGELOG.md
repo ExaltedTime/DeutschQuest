@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2.6.0
+* **Sparing API use:** `PlayPacer` spreads the day's allowance over **active play time** so that it is used up after about five hours of play (32,000 tokens per hour of play, burst of 4, high/low priority, refunds). New settings `llmEnabled` (default false), `llmModel`, `llmHoursToExhaust`, `llmDailyTokens`, `llmDailyRequests`.
+* **German content checks without a native speaker:** `tools/check/languagetool_check.py` and `model_review.py`; results and limits in `docs/LANGUAGE_CHECKS.md`. About twenty wording fixes (a coined word, a wrong weekday date, awkward phrasing, one question rewritten).
 * **Adaptive learning engine (M2):** a skill model on top of the item-level spaced repetition (mastery, evidence, review after 1/3/7/14/30 days, difficulty band 70–85 %, task selection by weakness / urgency / transfer gap / novelty),
   a *Fähigkeiten und Trends* view in the menu, a versioned save with migration and a one-time backup of `deutschquest.dat`. Setting `adaptiveSelection`.
 * **LLM gateway (M1):** provider interface, Groq client with strict JSON-schema output, quota ledger, prompt fencing, response validator, bounded gateway with deadline, one retry and non-punitive fallbacks. Not used by gameplay yet.

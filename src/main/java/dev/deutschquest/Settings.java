@@ -39,6 +39,13 @@ public final class Settings {
     public static boolean structureBooks = true;
     /** Choose the next question by weakness, review urgency, transfer gap and novelty instead of at random. */
     public static boolean adaptiveSelection = true;
+    /** Optional LLM feedback (Groq). Off by default; needs the key in the environment variable GROQ_API_KEY of the server. */
+    public static boolean llmEnabled = false;
+    public static String llmModel = "openai/gpt-oss-20b";
+    /** The daily token allowance is spread over this many hours of active play. */
+    public static double llmHoursToExhaust = 5.0;
+    public static int llmDailyTokens = 160_000;
+    public static int llmDailyRequests = 800;
     /** After an emergency-call question (near death) the next one cannot come for this many seconds. */
     public static int emergencyCooldownSeconds = 900;
     public static double structureBookChance = 0.35;
@@ -77,6 +84,11 @@ public final class Settings {
                     waystoneQuestions = o.has("waystoneQuestions") ? o.get("waystoneQuestions").getAsBoolean() : waystoneQuestions;
                     emergencyCooldownSeconds = o.has("emergencyCooldownSeconds") ? o.get("emergencyCooldownSeconds").getAsInt() : emergencyCooldownSeconds;
                     adaptiveSelection = o.has("adaptiveSelection") ? o.get("adaptiveSelection").getAsBoolean() : adaptiveSelection;
+                    llmEnabled = o.has("llmEnabled") ? o.get("llmEnabled").getAsBoolean() : llmEnabled;
+                    llmModel = o.has("llmModel") ? o.get("llmModel").getAsString() : llmModel;
+                    llmHoursToExhaust = o.has("llmHoursToExhaust") ? Math.max(0.5, o.get("llmHoursToExhaust").getAsDouble()) : llmHoursToExhaust;
+                    llmDailyTokens = o.has("llmDailyTokens") ? o.get("llmDailyTokens").getAsInt() : llmDailyTokens;
+                    llmDailyRequests = o.has("llmDailyRequests") ? o.get("llmDailyRequests").getAsInt() : llmDailyRequests;
                     structureBooks = o.has("structureBooks") ? o.get("structureBooks").getAsBoolean() : structureBooks;
                     structureBookChance = o.has("structureBookChance") ? o.get("structureBookChance").getAsDouble() : structureBookChance;
                     bossHealth = o.has("bossHealth") ? o.get("bossHealth").getAsFloat() : bossHealth;
@@ -105,6 +117,11 @@ public final class Settings {
                           "waystoneQuestions": true,
                           "emergencyCooldownSeconds": 900,
                           "adaptiveSelection": true,
+                          "llmEnabled": false,
+                          "llmModel": "openai/gpt-oss-20b",
+                          "llmHoursToExhaust": 5.0,
+                          "llmDailyTokens": 160000,
+                          "llmDailyRequests": 800,
                           "structureBooks": true,
                           "structureBookChance": 0.35,
                           "bossHealth": 100,

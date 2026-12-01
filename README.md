@@ -50,6 +50,7 @@ Players never need a command. The chat commands that exist (`/deutsch …`, `/au
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M6 from the development plan: status, decisions, open questions |
 | [docs/LLM_GATEWAY.md](docs/LLM_GATEWAY.md) | The Groq gateway (not yet used by gameplay): design, security, measurements |
 | [docs/LEARNING_ENGINE.md](docs/LEARNING_ENGINE.md) | The adaptive skill model: mastery, scheduling, selection, dashboard, migration |
+| [docs/LANGUAGE_CHECKS.md](docs/LANGUAGE_CHECKS.md) | How the German is checked without a native speaker (LanguageTool, model review), results and limits |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
 ## Repository layout

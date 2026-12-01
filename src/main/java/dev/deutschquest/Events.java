@@ -112,6 +112,9 @@ public class Events {
         if (tickCounter % 20 != 0) {
             return;
         }
+        if (!server.getPlayerList().getPlayers().isEmpty()) {
+            dev.deutschquest.llm.PlayClock.add(1000);
+        }
         Punish.tick(server);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             try {
