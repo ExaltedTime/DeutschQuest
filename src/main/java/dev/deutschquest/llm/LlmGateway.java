@@ -1,0 +1,209 @@
+package dev.deutschquest.llm;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.LongSupplier;
+
+/**
+ * Orchestrates one evaluation: budget reservation, a bounded worker pool, a deadline, one retry of a transient 5xx, validation, and settlement of the
+ * real token usage. It never throws into the caller: every path ends in an {@link Outcome}. It never touches game state; the caller hops back onto the
+ * server thread, checks that the player, world and request id still match (see {@link Handle#generation}), and only then applies the result.
+ *
+ * <p>Failures are <b>non-punitive</b>: a {@link Fallback} means "use a local exercise or offer a retry", never "the player was wrong".
+ */
+public final class LlmGateway {
+    public enum Reason { DISABLED, NO_KEY, BUDGET, BUSY, RATE_LIMITED, TIMEOUT, SERVER_ERROR, AUTH, NETWORK, INVALID, CANCELLED }
+
+    public sealed interface Outcome permits Success, Fallback {}
+    public record Success(Feedback feedback) implements Outcome {}
+    public record Fallback(Reason reason, String detail) implements Outcome {}
+
+    public record Config(boolean enabled, Duration deadline, int workers, int queue, int maxCompletionTokens, int estimatedPromptTokens, boolean retryTransient) {
+        public static Config defaults() {
+            return new Config(true, Duration.ofSeconds(15), 2, 8, 900, 500, true);
+        }
+    }
+
+    /** What the caller needs to recognise a stale answer. */
+    public record Handle(UUID player, long generation, CompletableFuture<Outcome> result) {}
+
+    private final LanguageProvider provider;
+    private final QuotaLedger ledger;
+    private final ResponseValidator validator;
+    private final Config config;
+    private final List<String> allowedTags;
+    private final ThreadPoolExecutor pool;
+    private final LongSupplier clock;
+    private final Map<UUID, Long> pending = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> generation = new ConcurrentHashMap<>();
+    private final AtomicLong ids = new AtomicLong();
+
+    public LlmGateway(LanguageProvider provider, QuotaLedger ledger, ResponseValidator validator, Config config, List<String> allowedTags, LongSupplier clock) {
+        this.provider = provider;
+        this.ledger = ledger;
+        this.validator = validator;
+        this.config = config;
+        this.allowedTags = List.copyOf(allowedTags);
+        this.clock = clock;
+        this.pool = new ThreadPoolExecutor(config.workers(), config.workers(), 30, TimeUnit.SECONDS, new ArrayBlockingQueue<>(config.queue()), r -> {
+            Thread t = new Thread(r, "deutschquest-llm");
+            t.setDaemon(true);
+            return t;
+        });
+    }
+
+    public LanguageProvider provider() {
+        return provider;
+    }
+
+    public QuotaLedger.Status budget() {
+        return ledger.status();
+    }
+
+    public int estimatedTokens() {
+        return config.estimatedPromptTokens() + config.maxCompletionTokens();
+    }
+
+    /** Starts an evaluation. At most one is pending per player. */
+    public Handle evaluate(UUID player, EvalRequest request) {
+        long gen = generation.getOrDefault(player, 0L);
+        if (!config.enabled()) {
+            return done(player, gen, new Fallback(Reason.DISABLED, "LLM feedback is switched off"));
+        }
+        if (pending.putIfAbsent(player, ids.incrementAndGet()) != null) {
+            return done(player, gen, new Fallback(Reason.BUSY, "an evaluation is already running for this player"));
+        }
+        QuotaLedger.Reservation res = ledger.tryReserve(estimatedTokens());
+        if (res == null) {
+            pending.remove(player);
+            boolean waiting = clock.getAsLong() < ledger.blockedUntilMillis();
+            return done(player, gen, new Fallback(waiting ? Reason.RATE_LIMITED : Reason.BUDGET, waiting ? "the service asked us to wait" : "the daily or per-minute budget is used up"));
+        }
+        CompletableFuture<Outcome> out = new CompletableFuture<>();
+        try {
+            pool.execute(() -> {
+                try {
+                    out.complete(run(player, gen, request, res));
+                } catch (Throwable t) { // never let a bug escape as an exception into the game
+                    ledger.settle(res, res.tokens());
+                    out.complete(new Fallback(Reason.NETWORK, "internal error: " + t.getClass().getSimpleName()));
+                } finally {
+                    pending.remove(player);
+                }
+            });
+        } catch (RejectedExecutionException e) {
+            ledger.cancel(res);
+            pending.remove(player);
+            return done(player, gen, new Fallback(Reason.BUSY, "too many evaluations queued"));
+        }
+        return new Handle(player, gen, out);
+    }
+
+    /** A new generation: results of earlier evaluations of this player are recognised as stale ({@link #isStale}). Pending ones finish as CANCELLED. */
+    public void cancel(UUID player) {
+        generation.merge(player, 1L, Long::sum);
+    }
+
+    public boolean isStale(Handle h) {
+        return generation.getOrDefault(h.player(), 0L) != h.generation();
+    }
+
+    public void shutdown() {
+        pool.shutdownNow();
+    }
+
+    private Handle done(UUID p, long gen, Outcome o) {
+        return new Handle(p, gen, CompletableFuture.completedFuture(o));
+    }
+
+    private Outcome run(UUID player, long gen, EvalRequest request, QuotaLedger.Reservation res) {
+        List<Message> messages = PromptFactory.evaluation(request, allowedTags);
+        String schema = PromptFactory.schema(request.rubricDimensions());
+        long deadline = clock.getAsLong() + config.deadline().toMillis();
+        QuotaLedger.Reservation current = res;
+        RawResponse raw = null;
+        LlmException failure = null;
+        for (int attempt = 0; attempt < (config.retryTransient() ? 2 : 1); attempt++) {
+            if (attempt == 1) {
+                // retry a transient server error once, with jitter, only if time and budget remain
+                long wait = 200 + ThreadLocalRandom.current().nextLong(400);
+                if (clock.getAsLong() + wait + 1000 >= deadline) {
+                    break;
+                }
+                sleep(wait);
+                QuotaLedger.Reservation again = ledger.tryReserve(estimatedTokens());
+                if (again == null) {
+                    break;
+                }
+                current = again;
+            }
+            long left = Math.max(1, deadline - clock.getAsLong());
+            try {
+                raw = provider.chat(messages, PromptFactory.SCHEMA_NAME, schema, config.maxCompletionTokens()).orTimeout(left, TimeUnit.MILLISECONDS).get();
+                failure = null;
+                break;
+            } catch (java.util.concurrent.ExecutionException | java.util.concurrent.CancellationException e) {
+                failure = GroqProvider.unwrap(e);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                failure = new LlmException(LlmException.Kind.CANCELLED, "interrupted");
+            }
+            if (failure.kind() == LlmException.Kind.RATE_LIMITED) {
+                ledger.blockFor(failure.retryAfterMillis() > 0 ? failure.retryAfterMillis() : 30_000);
+                ledger.settle(current, 0);
+                break;
+            }
+            if (failure.kind() == LlmException.Kind.AUTH || failure.kind() == LlmException.Kind.BAD_REQUEST) {
+                ledger.settle(current, 0);
+                break;
+            }
+            if (!failure.transient5xx()) {
+                ledger.settle(current, current.tokens()); // unknown usage after a timeout: stay conservative
+                break;
+            }
+            ledger.settle(current, 0);
+        }
+        if (raw == null) {
+            LlmException f = failure != null ? failure : new LlmException(LlmException.Kind.TIMEOUT, "no time left");
+            return new Fallback(reasonOf(f), f.getMessage());
+        }
+        ledger.settle(current, raw.usage().totalTokens() > 0 ? raw.usage().totalTokens() : current.tokens());
+        if (generation.getOrDefault(player, 0L) != gen) {
+            return new Fallback(Reason.CANCELLED, "the session was cancelled");
+        }
+        ResponseValidator.Result r = validator.validate(raw.content(), request, raw.usage());
+        if (r instanceof ResponseValidator.Valid v) {
+            return new Success(v.feedback());
+        }
+        return new Fallback(Reason.INVALID, ((ResponseValidator.Invalid) r).reason());
+    }
+
+    private static Reason reasonOf(LlmException e) {
+        return switch (e.kind()) {
+            case RATE_LIMITED -> Reason.RATE_LIMITED;
+            case TIMEOUT -> Reason.TIMEOUT;
+            case SERVER_ERROR -> Reason.SERVER_ERROR;
+            case AUTH -> Reason.AUTH;
+            case CANCELLED -> Reason.CANCELLED;
+            case BAD_REQUEST, NETWORK -> Reason.NETWORK;
+        };
+    }
+
+    private static void sleep(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}
