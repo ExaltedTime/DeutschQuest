@@ -59,3 +59,17 @@ A scenario declares: `id`, `version`, `title`, CEFR target, skill tags, **facts*
 ## Storage report (Lagerbericht)
 
 Right-click a container with the Aufgabenstempel. `StorageReport` reads the item handler (or `Container`), picks the two least-stocked item types below 64 (German names via the vocabulary) and starts `lagerbericht.json` with those counts as overriding facts. Questions use `answerExpr`; text uses `{name:item1}` and `{c1}`. Rewards repeat once per real day (`repeat: daily`). Milestones are awarded as advancements (see `Milestones`) and feed the FTB chapter *Worte und Taten*.
+
+## Authoring your own scenarios (data packs)
+
+Drop a `*.json` file into `config/deutschquest/scenarios/` and restart the game or server. At start-up each file is parsed and run through the same `ScenarioValidator` as the shipped scenarios; a file that fails is skipped and the log names the reasons (`Scenario pack … rejected: …`). A pack cannot reuse an existing id.
+
+Shape (see `ernteplan.json` for a complete small example):
+
+* `id`, `title`, `cefr` (`A1`..`C1`), `intro` (shown in the menu), `skills` (tags from the skill taxonomy), `repeat` (`once` or `daily`).
+* `facts`: integers only. The model never invents facts; text may use `{fact}` placeholders.
+* `derived`: integer expressions over facts and decision variables (`+ - * / ( ) < <= > >= == != && ||`).
+* `stages`, in order: `read` (`text`, numeric `questions` with `answer` or `answerExpr`; `"audio": true` makes it a listening stage), `decide` (`variable`, `options`), `event` (`set` variables, `text`), `write` (`minWords`, `maxWords`, `xp`, `requiredFacts`, `rubric`, `fallback`, optional `challenges`), and a last `resolve` (`objective`, `xpSuccess`, `emeralds`).
+* Contract enforced by the validator: every expression evaluates on every combination of decisions, the objective can be both met and missed (otherwise there is no real decision), a `write` stage has a local fallback text, XP per stage ≤ 60, total XP ≤ 250, emeralds ≤ 12.
+
+Shipped scenarios: *Der Rat der Grenzstadt* (argumentation, mediation), *Der Lagerbericht* (formal letter from counted facts), *Der Funkspruch* (listening, Konjunktiv I), *Der Ernteplan* (agriculture: passive, nominalisation), *Die Expedition ins Gebirge* (exploration: purpose and concessive clauses, past tenses). The last two were checked with LanguageTool (only the false positive "Wie viele Stück"); they have not been played through by a person.

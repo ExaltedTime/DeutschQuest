@@ -49,7 +49,7 @@ public final class ScenarioService {
 
     public static void load() {
         SCENARIOS.clear();
-        for (String file : new String[] {"council", "lagerbericht", "funkspruch"}) {
+        for (String file : new String[] {"council", "lagerbericht", "funkspruch", "ernteplan", "expedition"}) {
             try (var in = ScenarioService.class.getResourceAsStream("/data/deutschquest/deutschquest/scenarios/" + file + ".json")) {
                 Scenario sc = Scenario.parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
                 List<String> problems = ScenarioValidator.validate(sc, LlmService.allowedTags());
@@ -62,7 +62,60 @@ public final class ScenarioService {
                 DeutschQuest.LOGGER.warn("Could not load scenario {}: {}", file, e.toString());
             }
         }
+        loadPacks();
         DeutschQuest.LOGGER.info("Scenarios loaded: {}", SCENARIOS.keySet());
+    }
+
+    /** Scenario data packs: every *.json in config/deutschquest/scenarios is parsed and run through the same validator as the shipped ones; a broken one is skipped with the reasons in the log. */
+    private static void loadPacks() {
+        java.nio.file.Path dir = Platform.configDir().resolve("deutschquest").resolve("scenarios");
+        if (!java.nio.file.Files.isDirectory(dir)) {
+            return;
+        }
+        try (var files = java.nio.file.Files.list(dir)) {
+            for (java.nio.file.Path f : files.filter(x -> x.getFileName().toString().endsWith(".json")).sorted().toList()) {
+                try {
+                    Scenario sc = Scenario.parse(java.nio.file.Files.readString(f, StandardCharsets.UTF_8));
+                    if (SCENARIOS.containsKey(sc.id)) {
+                        DeutschQuest.LOGGER.warn("Scenario pack {} skipped: the id {} is already taken", f.getFileName(), sc.id);
+                        continue;
+                    }
+                    List<String> problems = ScenarioValidator.validate(sc, LlmService.allowedTags());
+                    if (problems.isEmpty()) {
+                        SCENARIOS.put(sc.id, sc);
+                        DeutschQuest.LOGGER.info("Scenario pack loaded: {} ({})", sc.id, f.getFileName());
+                    } else {
+                        DeutschQuest.LOGGER.warn("Scenario pack {} rejected: {}", f.getFileName(), problems);
+                    }
+                } catch (Exception e) {
+                    DeutschQuest.LOGGER.warn("Scenario pack {} could not be read: {}", f.getFileName(), e.toString());
+                }
+            }
+        } catch (java.io.IOException e) {
+            DeutschQuest.LOGGER.warn("Scenario packs not readable: {}", e.toString());
+        }
+    }
+
+    /** Menu: every loaded scenario that can be started directly (not the storage report, which starts at a container). */
+    public static void menu(ServerPlayer p) {
+        PlayerData d = DeutschQuest.data(p);
+        List<Scenario> list = SCENARIOS.values().stream().filter(x -> !x.id.equals("lagerbericht")).sorted(java.util.Comparator.comparing(x -> x.title)).toList();
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal("Szenarien").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        lines.add(Component.literal("Längere Aufgaben aus dem Alltag: Sie lesen oder hören, entscheiden und schreiben. Der Lagerbericht beginnt an einer Kiste mit dem Aufgabenstempel.").withStyle(ChatFormatting.WHITE));
+        List<String> opts = new ArrayList<>();
+        for (Scenario sc : list) {
+            opts.add(sc.title + " (" + sc.cefr + ")" + (d.scenariosDone.contains(sc.id) ? " ✓" : ""));
+        }
+        opts.add("Zurück");
+        Net.dialog(p, lines, opts, idx -> {
+            if (idx >= 0 && idx < list.size()) {
+                Scenario sc = list.get(idx);
+                offer(p, sc, sc.id.equals("rat-der-grenzstadt") ? null : sc.intro.isEmpty() ? "Ein Szenario der Stufe " + sc.cefr + "." : sc.intro);
+            } else if (idx == list.size()) {
+                Stempel.use(p);
+            }
+        });
     }
 
     private static Scenario council() {
@@ -392,9 +445,14 @@ public final class ScenarioService {
         Map<String, Integer> v = s.variables();
         if (!isCouncil(s)) {
             if (!isStorage(s)) {
-                if (v.containsKey("boats")) {
-                    f.append("Die Einsatzleitung setzte ").append(v.get("boats")).append(" Rettungsboote ein; zusammen nehmen sie ").append(v.get("capacity")).append(" Personen auf.\n");
+                for (Scenario.Stage ds : s.scenario().stages) {
+                    if (ds.type() == Scenario.Type.DECIDE && s.stageIndex() > s.scenario().stageIndex(ds.id())) {
+                        int chosen = v.getOrDefault(ds.variable(), 0);
+                        ds.options().stream().filter(o -> o.value() == chosen).findFirst().ifPresent(o -> f.append("Entscheidung (").append(s.render(ds.promptDe())).append("): ").append(o.label()).append(".\n"));
+                    }
                 }
+                s.scenario().stages.stream().filter(x -> x.type() == Scenario.Type.EVENT && s.stageIndex() > s.scenario().stageIndex(x.id()))
+                        .forEach(x -> x.textDe().forEach(t -> f.append(t).append('\n')));
                 return f.toString();
             }
             f.append("Bestellt wurden ").append(v.get("order1")).append(" Stück von Artikel 1 und ").append(v.get("order2")).append(" Stück von Artikel 2.\n");
@@ -553,6 +611,10 @@ public final class ScenarioService {
         } else if (s.scenario().id.equals("funkspruch")) {
             lines.add(Component.literal("Der Funkspruch ist abgeschlossen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             lines.add(Component.literal("Die Leitstelle hat Ihren Bericht ins Logbuch aufgenommen. Die Möwe wird rechtzeitig erreicht.").withStyle(ChatFormatting.GREEN));
+        } else if (!isStorage(s)) {
+            lines.add(Component.literal(s.scenario().title + " ist abgeschlossen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            lines.add(Component.literal(o.objectiveMet() ? "Das Ziel wurde erreicht: Ihre Planung trägt." : "Das Ziel wurde verfehlt; die Planung hat nicht gereicht. Ihre Texte zählen trotzdem, und beim nächsten Mal helfen die Zahlen aus der Unterlage.")
+                    .withStyle(o.objectiveMet() ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
         } else {
             lines.add(Component.literal("Der Lagerbericht ist abgeschlossen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             lines.add(Component.literal(o.objectiveMet() ? "Die Anforderung deckt beide Fehlmengen. Die Verwaltung bestätigt den Eingang."

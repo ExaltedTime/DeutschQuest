@@ -24,7 +24,7 @@ the repository has got and records the decisions made while reading the plan. Th
 | **M3 First C1 quest** | **done; client screen untested** | `docs/SCENARIOS.md`. *Der Rat der Grenzstadt* end to end: facts, decisions, writing screen, two-dimensional rubric (language and reasoning, each 0–4), bounded rewards, transfer attempts in the learning model, deterministic state machine, offline fallback. Verified on a real server with the real API (strong, thin and injection answers). The multi-line writing screen and the lectern click have not been seen in a graphical client |
 | **M4 Content adapters** | done (2.8.0) | FTB Quests language objectives, registry-based item contexts, exploration and storage scenarios; optional mods absent/present tests |
 | **M5 Audio and diagnostics** | done in code (2.9.0), **audio untested on Windows**; unseen weekly diagnostics not done | Opt-in push-to-talk, Groq transcription (`whisper-large-v3-turbo`), **local** German TTS (Groq has none), unseen weekly diagnostics, progress export |
-| **M6 Expansion** | planned | Scenario data packs, authoring validators, more domains, accessibility, performance |
+| **M6 Expansion** | partly done (2.10.0): data packs, validator, two more domains. Not done: accessibility settings, multilingual UI, performance tuning, a human review of the new German text |
 
 ## Open questions
 

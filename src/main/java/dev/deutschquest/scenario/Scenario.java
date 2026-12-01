@@ -40,8 +40,10 @@ public final class Scenario {
     public final int version;
     /** "once" (rewards once) or "daily" (rewards once per real day; for scenarios built from the world's facts). */
     public final String repeat;
+    /** A short description for the scenario menu. */
+    public final String intro;
 
-    private Scenario(String id, String title, String cefr, List<String> skills, Map<String, Integer> facts, Map<String, String> derived, List<Stage> stages, int version, String repeat) {
+    private Scenario(String id, String title, String cefr, List<String> skills, Map<String, Integer> facts, Map<String, String> derived, List<Stage> stages, int version, String repeat, String intro) {
         this.id = id;
         this.title = title;
         this.cefr = cefr;
@@ -51,6 +53,7 @@ public final class Scenario {
         this.stages = stages;
         this.version = version;
         this.repeat = repeat;
+        this.intro = intro == null ? "" : intro;
     }
 
     public int stageIndex(String stageId) {
@@ -77,7 +80,7 @@ public final class Scenario {
             stages.add(stage(el.getAsJsonObject()));
         }
         return new Scenario(o.get("id").getAsString(), o.get("title").getAsString(), o.get("cefr").getAsString(), strings(o.getAsJsonArray("skills")), facts, derived, stages,
-                o.has("version") ? o.get("version").getAsInt() : 1, o.has("repeat") ? o.get("repeat").getAsString() : "once");
+                o.has("version") ? o.get("version").getAsInt() : 1, o.has("repeat") ? o.get("repeat").getAsString() : "once", o.has("intro") ? o.get("intro").getAsString() : "");
     }
 
     private static Stage stage(JsonObject s) {

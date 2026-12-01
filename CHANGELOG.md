@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.10.0
+* **Scenario data packs and more domains (M6).** Any validated `*.json` in `config/deutschquest/scenarios/` becomes a scenario (broken or duplicate packs are skipped with the reasons logged). New menu *Szenarien*. Two new C1 scenarios: *Der Ernteplan* (agriculture) and *Die Expedition ins Gebirge* (exploration). Generic resolve text and LLM facts (decisions and events) for any scenario. 135 unit tests.
+
 ## 2.9.0
 * **Speaking and listening (M5).** Listening exercise *Der Funkspruch* (spoken by the player's own computer; text shown only as a counted help), push-to-talk speech input in the writing screen (opt-in twice, bounded clips, transcript reviewed before submitting), gateway transcription path with the same budget and pacing, local German TTS (Windows System.Speech / macOS `say`), export and deletion of a player's learning data. See `docs/VOICE.md` for privacy and for what is **not yet verified** (the microphone, audible TTS and the new button on a real Windows client).
 * Language check tool now covers scenario files. 128 unit tests.

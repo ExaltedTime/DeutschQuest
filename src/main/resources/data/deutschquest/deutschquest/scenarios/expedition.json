@@ -1,0 +1,153 @@
+{
+ "id": "expedition",
+ "version": 1,
+ "repeat": "once",
+ "title": "Die Expedition ins Gebirge",
+ "cefr": "C1",
+ "intro": "Drei Forschende wollen ein Hochtal im Gebirge erreichen. Sie planen die Route, schreiben den Antrag an die Akademie und führen nach einem Schneesturm ein Tagebuch. Das dauert etwa zwölf Minuten.",
+ "skills": [
+  "grammar.tense",
+  "lexis.collocation",
+  "grammar.syntax.subordinate",
+  "discourse.register"
+ ],
+ "facts": {
+  "people": 3,
+  "per_day": 3,
+  "food": 60,
+  "limit": 80,
+  "days": 6,
+  "buy": 0,
+  "storm": 0
+ },
+ "derived": {
+  "need": "(days+storm)*people*per_day",
+  "carried": "food+buy",
+  "margin": "carried-need",
+  "fits": "carried<=limit"
+ },
+ "stages": [
+  {
+   "id": "lesen",
+   "type": "read",
+   "text": [
+    "Planungsunterlage: Die Expedition besteht aus {people} Personen. Jede Person braucht täglich {per_day} Rationen.",
+    "Im Lager liegen {food} Rationen. Jeder Träger darf zusammen höchstens {limit} Rationen mitnehmen, weil sonst der Aufstieg zu gefährlich wird.",
+    "Die Route lässt sich in vier, sechs oder acht Tagen schaffen; je länger sie dauert, desto weniger steil ist sie. Zusätzliche Rationen können im Dorf gekauft werden."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Rationen braucht die Gruppe bei {days} Tagen?",
+     "answerExpr": "need",
+     "hint": "Tage mal Personen mal Rationen je Tag."
+    },
+    {
+     "q": "Wie viele Rationen bleiben dann übrig, wenn nichts dazugekauft wird?",
+     "answerExpr": "margin",
+     "hint": "Vorrat minus Bedarf."
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "type": "decide",
+   "variable": "days",
+   "prompt": "Wie viele Tage soll die Route dauern?",
+   "options": [
+    {
+     "value": 4,
+     "label": "4 Tage (steil)"
+    },
+    {
+     "value": 6,
+     "label": "6 Tage"
+    },
+    {
+     "value": 8,
+     "label": "8 Tage (flach)"
+    }
+   ]
+  },
+  {
+   "id": "einkauf",
+   "type": "decide",
+   "variable": "buy",
+   "prompt": "Wie viele Rationen kaufen Sie im Dorf dazu?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine"
+    },
+    {
+     "value": 10,
+     "label": "10 Rationen"
+    },
+    {
+     "value": 20,
+     "label": "20 Rationen"
+    },
+    {
+     "value": 30,
+     "label": "30 Rationen"
+    }
+   ]
+  },
+  {
+   "id": "antrag",
+   "type": "write",
+   "minWords": 70,
+   "maxWords": 110,
+   "xp": 40,
+   "prompt": "Schreiben Sie in 70 bis 110 Wörtern den Antrag an die Akademie: Nennen Sie Ihre Route und die Zahl der Rationen, begründen Sie beides und erklären Sie, welche Gefahr Sie damit vermeiden wollen. Verwenden Sie dabei mindestens einen Finalsatz (damit, um … zu) und einen Konzessivsatz (obwohl).",
+   "requiredFacts": [
+    "60",
+    "80"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "evidence",
+    "alternatives"
+   ],
+   "fallback": "Ihr Antrag wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus der Unterlage und der förmliche Ton."
+  },
+  {
+   "id": "sturm",
+   "type": "event",
+   "set": {
+    "storm": 1
+   },
+   "text": [
+    "Eilmeldung: Ein Schneesturm hat die Gruppe am Pass festgehalten; die Reise dauert einen Tag länger als geplant.",
+    "Nun zeigt sich, ob die Vorräte reichen."
+   ]
+  },
+  {
+   "id": "tagebuch",
+   "type": "write",
+   "minWords": 50,
+   "maxWords": 90,
+   "xp": 30,
+   "prompt": "Schreiben Sie in 50 bis 90 Wörtern einen Tagebucheintrag über den Sturm. Erzählen Sie im Präteritum und verwenden Sie mindestens zweimal das Plusquamperfekt für Ereignisse, die vorher geschehen waren.",
+   "requiredFacts": [],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register"
+   ],
+   "fallback": "Ihr Tagebucheintrag wurde ohne Sprachmodell geprüft: Länge, Nebensätze und Verbindungswörter. Ob die Zeitformen stimmen, kann nur das Sprachmodell beurteilen."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "margin>=0 && fits",
+   "xpSuccess": 30,
+   "emeralds": 3
+  }
+ ]
+}

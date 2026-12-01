@@ -1,0 +1,160 @@
+{
+ "id": "ernteplan",
+ "version": 1,
+ "repeat": "once",
+ "title": "Der Ernteplan",
+ "cefr": "C1",
+ "intro": "Die Felder der Akademie sind abgeerntet. Sie planen, wie viel Weizen verkauft wird, begründen Ihre Entscheidung schriftlich, reagieren auf einen Hagelschaden und melden ihn sachlich. Das dauert etwa zehn Minuten.",
+ "skills": [
+  "grammar.passive",
+  "grammar.nominalisation",
+  "discourse.argumentation",
+  "grammar.syntax.subordinate"
+ ],
+ "facts": {
+  "fields": 6,
+  "yield": 16,
+  "need": 70,
+  "seed": 10,
+  "sell": 0,
+  "ration": 0,
+  "hail": 0
+ },
+ "derived": {
+  "total": "fields*yield-hail*20",
+  "required": "need+seed-ration",
+  "margin": "total-sell-required"
+ },
+ "stages": [
+  {
+   "id": "lesen",
+   "type": "read",
+   "text": [
+    "Erntebericht der Akademie: Auf {fields} Feldern wurden je {yield} Ladungen Weizen geerntet.",
+    "Für die kommende Woche werden {need} Ladungen zum Backen und Füttern gebraucht; außerdem müssen {seed} Ladungen als Saatgut für die nächste Aussaat zurückgelegt werden.",
+    "Ein Händler aus dem Nachbardorf bietet an, Weizen abzukaufen. Wie viel davon verkauft wird, entscheidet die Verwalterin."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Ladungen Weizen bringen die Felder insgesamt?",
+     "answerExpr": "total",
+     "hint": "Felder mal Ertrag je Feld."
+    },
+    {
+     "q": "Wie viele Ladungen müssen für die Woche und die Aussaat zurückgelegt werden?",
+     "answerExpr": "required",
+     "hint": "Wochenbedarf plus Saatgut."
+    },
+    {
+     "q": "Wie viele Ladungen bleiben danach noch übrig?",
+     "answerExpr": "margin",
+     "hint": "Gesamternte minus Rückstellung."
+    }
+   ]
+  },
+  {
+   "id": "verkauf",
+   "type": "decide",
+   "variable": "sell",
+   "prompt": "Wie viele Ladungen Weizen verkaufen Sie an den Händler?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine"
+    },
+    {
+     "value": 10,
+     "label": "10 Ladungen"
+    },
+    {
+     "value": 20,
+     "label": "20 Ladungen"
+    },
+    {
+     "value": 30,
+     "label": "30 Ladungen"
+    }
+   ]
+  },
+  {
+   "id": "begruendung",
+   "type": "write",
+   "minWords": 70,
+   "maxWords": 120,
+   "xp": 40,
+   "prompt": "Begründen Sie in 70 bis 120 Wörtern gegenüber der Verwalterin Ihre Verkaufsentscheidung. Nennen Sie die Zahlen aus dem Erntebericht und gehen Sie darauf ein, welches Risiko Sie bewusst eingehen oder vermeiden.",
+   "requiredFacts": [
+    "96",
+    "70"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "evidence",
+    "alternatives"
+   ],
+   "fallback": "Ihre Begründung wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Bericht und der Ton. Die Qualität Ihrer Argumente kann nur das Sprachmodell einschätzen."
+  },
+  {
+   "id": "hagel",
+   "type": "event",
+   "set": {
+    "hail": 1
+   },
+   "text": [
+    "Eilmeldung: Ein Hagelschauer hat in der Nacht einen Teil der Ernte vernichtet. Es sind 20 Ladungen weniger vorhanden, als gemeldet worden war.",
+    "Die Verwalterin bittet Sie, die Lage zu überprüfen."
+   ]
+  },
+  {
+   "id": "ration",
+   "type": "decide",
+   "variable": "ration",
+   "prompt": "Nach dem Hagel: Um wie viele Ladungen wird der Wochenbedarf gekürzt (Rationierung)?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Gar nicht"
+    },
+    {
+     "value": 5,
+     "label": "Um 5 Ladungen"
+    },
+    {
+     "value": 10,
+     "label": "Um 10 Ladungen"
+    }
+   ]
+  },
+  {
+   "id": "meldung",
+   "type": "write",
+   "minWords": 50,
+   "maxWords": 90,
+   "xp": 30,
+   "prompt": "Melden Sie der Verwaltung in 50 bis 90 Wörtern sachlich den Hagelschaden und die getroffenen Maßnahmen. Verwenden Sie mindestens zwei Passivformen und eine Nominalisierung, und nennen Sie die Zahl der verlorenen Ladungen.",
+   "requiredFacts": [
+    "20"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihre Meldung wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahl der Ladungen und der Ton. Passiv und Nominalisierung beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "margin>=0",
+   "xpSuccess": 30,
+   "emeralds": 3
+  }
+ ]
+}

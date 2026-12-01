@@ -91,6 +91,8 @@ public final class Stempel {
             options.add("Szenario fortsetzen: Der Rat der Grenzstadt");
             actions.add(() -> ScenarioService.resume(p));
         }
+        options.add("Szenarien");
+        actions.add(() -> ScenarioService.menu(p));
         options.add("Hörübung: Der Funkspruch");
         actions.add(() -> ScenarioService.offerListening(p));
         options.add("KI-Status und Budget");
