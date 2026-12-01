@@ -17,6 +17,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `fishingQuestions` | `true` | A biting fish asks a question. (Switched off automatically if the bite flag cannot be read; see ARCHITECTURE.) |
 | `waystoneQuestions` | `true` | Waystones teleports need a right answer. |
 | `emergencyCooldownSeconds` | `900` | Minimum time between two near-death emergency questions. |
+| `adaptiveSelection` | `true` | Choose the next question with the adaptive model (weakness, review urgency, transfer gap, novelty) instead of at random. |
 | `structureBooks` | `true` | Vanilla structure chests may contain a Fundstück book. |
 | `structureBookChance` | `0.35` | Chance per generated chest. |
 | `bossHealth` | `100` | A hostile mob with at least this much max health counts as a boss (riddles at 2/3 and 1/3 health). |
@@ -36,6 +37,7 @@ It works as a ghost and does not need cheats.
 | Ich habe wirklich etwas fertiggestellt | Ticks off the first open task, gives a revive token, revives a ghost (10-minute cooldown, honour system) |
 | Fokus 25 Minuten starten / Fokus beenden | Starts a 25/5 focus session or ends the running one |
 | Fortschritt anzeigen | Today's goal, level progress bars, streak, deck size, wins, focus minutes |
+| Fähigkeiten und Trends | Skills per category: recognition, production and transfer success, evidence, recent mistakes, level 1–5, trend (see LEARNING_ENGINE.md) |
 | Einstellungen | Study range (B2–C1, B2, C1), tutoring-monster strength (aus / mild / normal / hart), question difficulty (normal / schwer) |
 
 ## Key bindings

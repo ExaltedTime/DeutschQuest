@@ -22,7 +22,11 @@ public final class DataStore extends SavedData {
     /** Returns the player's data (creating it on first use) and marks the save dirty. */
     public PlayerData of(UUID id) {
         setDirty();
-        PlayerData d = players.computeIfAbsent(id, k -> new PlayerData());
+        PlayerData d = players.computeIfAbsent(id, k -> {
+            PlayerData fresh = new PlayerData();
+            fresh.owner = id;
+            return fresh;
+        });
         d.rollDay();
         return d;
     }
@@ -36,7 +40,9 @@ public final class DataStore extends SavedData {
         DataStore s = new DataStore();
         for (Tag el : nbt.getList("players", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) el;
-            s.players.put(c.getUUID("uuid"), PlayerData.fromNbt(c.getCompound("data")));
+            PlayerData pd = PlayerData.fromNbt(c.getCompound("data"));
+            pd.owner = c.getUUID("uuid");
+            s.players.put(pd.owner, pd);
         }
         return s;
     }

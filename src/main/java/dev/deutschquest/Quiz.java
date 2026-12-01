@@ -121,18 +121,18 @@ public final class Quiz {
                 .collect(Collectors.toList());
         List<dev.deutschquest.Item> due = inDeck.stream().filter(it -> d.cards.get(it.id()).due <= now).collect(Collectors.toList());
         if (!due.isEmpty()) {
-            return chooseMixed(due, d.grammarShare, lastId, true);
+            return chooseMixed(d, due, d.grammarShare, lastId, true);
         }
         List<dev.deutschquest.Item> fresh = Catalog.all().stream()
                 .filter(it -> !d.cards.containsKey(it.id()) && Catalog.matches(it, category) && (explicit || Levels.inRange(d, it)))
                 .collect(Collectors.toList());
         if (!fresh.isEmpty()) {
-            return chooseMixed(fresh, d.grammarShare, lastId, false);
+            return chooseMixed(d, fresh, d.grammarShare, lastId, false);
         }
         return inDeck.isEmpty() ? null : inDeck.get(0); // practice mode: soonest-due card
     }
 
-    private static dev.deutschquest.Item chooseMixed(List<dev.deutschquest.Item> list, int grammarShare, String lastId, boolean sorted) {
+    private static dev.deutschquest.Item chooseMixed(PlayerData d, List<dev.deutschquest.Item> list, int grammarShare, String lastId, boolean sorted) {
         List<dev.deutschquest.Item> gram = list.stream().filter(i -> i instanceof GrammarItem).collect(Collectors.toList());
         List<dev.deutschquest.Item> voc = list.stream().filter(i -> i instanceof Word).collect(Collectors.toList());
         List<dev.deutschquest.Item> from;
@@ -147,7 +147,7 @@ public final class Quiz {
         if (candidates.size() > 1) {
             candidates.removeIf(i -> i.id().equals(lastId));
         }
-        return candidates.get(RNG.nextInt(candidates.size()));
+        return LearningGlue.choose(d, candidates, System.currentTimeMillis());
     }
 
     private static Question build(PlayerData d, dev.deutschquest.Item it, int box, boolean fresh) {
@@ -650,6 +650,7 @@ public final class Quiz {
         } else if (v == Verdict.WRONG && q.callback == null) {
             Punish.onWrong(p, d, q.word != null ? q.word.full() : Grammar.TOPICS.get(q.gram.topic()) + ": " + q.gram.firstAnswer());
         }
+        LearningGlue.record(d, q, v, System.currentTimeMillis());
         DeutschQuestEvents.fireAnswered(p, q.item.id(), v.name(), false);
         if (q.callback != null) {
             q.callback.accept(v);

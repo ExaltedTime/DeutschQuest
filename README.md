@@ -47,6 +47,9 @@ Players never need a command. The chat commands that exist (`/deutsch …`, `/au
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Building, the ForgeGradle 7 notes, running a real test server, regenerating data, adding an integration |
 | [docs/TESTING.md](docs/TESTING.md) | The test setup, the test hooks, what was verified, known gaps |
 | [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) | Why things are the way they are: decisions, dead ends, bugs found and fixed |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M6 from the development plan: status, decisions, open questions |
+| [docs/LLM_GATEWAY.md](docs/LLM_GATEWAY.md) | The Groq gateway (not yet used by gameplay): design, security, measurements |
+| [docs/LEARNING_ENGINE.md](docs/LEARNING_ENGINE.md) | The adaptive skill model: mastery, scheduling, selection, dashboard, migration |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
 ## Repository layout

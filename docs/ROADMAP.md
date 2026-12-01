@@ -1,0 +1,42 @@
+# Roadmap: from vocabulary quizzes to a German-language RPG
+
+Source: the *DeutschQuest Development Plan* (PDF, 1 December 2026; milestones M0–M6, Groq integration, adaptive learning, B2/C1 progression, content-mod interoperability). This file tracks how far
+the repository has got and records the decisions made while reading the plan. The plan itself is a planning document; its numbers are starting values.
+
+## Decisions taken with the author
+
+| Question | Decision |
+|---|---|
+| Scope of this round | **Everything, M0–M6**, built in order and staged |
+| Conflicts between the plan and earlier decisions (monsters "can be capped", "no popup on every teleport", gentler failure, a *village* council) | **Current behaviour wins.** Uncapped tutoring monsters, Waystones need a right answer, punishments stay. The plan applies to the new LLM and scenario features only. (The council scenario will be re-skinned; villagers were dropped from the design.) |
+| API key and data | The author has a Groq key and agrees to sending answers and scenario text to Groq. The key is read from `GROQ_API_KEY` / an owner-only file on the server and is never shipped. Everything is built and tested against a fake provider first; real calls only through `LiveGroqTest` |
+| Voice | **Speaking and listening** are in scope. Operating system of the player's machine: **still to be answered** (it decides which German system voices exist for local text-to-speech) |
+
+## Status
+
+| Milestone | Status | Notes |
+|---|---|---|
+| **M0 Baseline** | partly done | The jar builds from a fresh clone; the loader (Forge 47.4.29), version and hooks are documented (`ARCHITECTURE.md`); an older save loads and is backed up. **Not verified:** GUI, combat and death behaviour in a graphical client (no client in the build environment). The test world is backed up by the migration backup |
+| **M1 Groq gateway** | **done, tested** | `docs/LLM_GATEWAY.md`. Async HTTP, configuration, secret handling, quota ledger, fake provider, schema validation, graceful offline mode, 429 and timeout tests; 46 unit tests; a live test against all three models |
+| **M2 Learning engine** | **done, live in game** | `docs/LEARNING_ENGINE.md`. Versioned skill model, migration with backup, spaced retrieval, dashboard, difficulty controller; existing content stays playable; 23 unit tests |
+| **M3 First C1 quest** | next | *Der Rat der Grenzstadt*: scenario facts, one dialogue screen with free text, two-dimensional rubric (language and reasoning, each 0–4), bounded rewards, later transfer task, deterministic state machine for the complication stage. Re-skinned from a village to the Akademie / a frontier settlement |
+| **M4 Content adapters** | planned | FTB Quests language objectives, registry-based item contexts, exploration and storage scenarios; optional mods absent/present tests |
+| **M5 Audio and diagnostics** | planned | Opt-in push-to-talk, Groq transcription (`whisper-large-v3-turbo`), **local** German TTS (Groq has none), unseen weekly diagnostics, progress export |
+| **M6 Expansion** | planned | Scenario data packs, authoring validators, more domains, accessibility, performance |
+
+## Open questions
+
+1. **Operating system** of the machine that runs Minecraft (Windows, macOS, Linux)? Local German text-to-speech depends on it (Windows SAPI/OneCore voices, macOS `say -v Anna`, Linux `espeak-ng`/Piper).
+2. **Which model should score free writing?** The plan says to benchmark `gpt-oss-120b`, `gpt-oss-20b` and `qwen3.8-27b` on a German test set. The pipeline works with all three; choosing needs the plan's 100 human-reviewed samples
+   (see below). Until then the default will be `openai/gpt-oss-20b` (fastest, cheapest), switchable.
+3. **Who reviews the 100 German samples?** The plan's acceptance gate (≥ 95 % acceptance of valid answers before model feedback may give bonus XP) needs a human who reads German well. I can draft candidate samples,
+   but I am not a substitute for a native speaker.
+4. **Quota per player:** the Groq allowance belongs to the account, not a player. On a server with several players the ledger is shared; should there be a per-player share?
+5. **Reward bounds:** which bonus-XP size and which items may a scenario give? (Proposed: LLM feedback gives only bounded XP and clues, never items; server-checked objectives give the real rewards.)
+
+## Principles carried over from the plan
+
+* One excellent C1 quest before many shallow generated quizzes.
+* The LLM supplements the offline mechanics; it never replaces them, never decides rewards, never costs a life, inventory or quest when it fails.
+* No paid fallback; a visible budget and service status in the stamp menu (planned in M3).
+* Speech-to-text measures recognised language, not pronunciation; text mode always stays fully functional.

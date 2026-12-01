@@ -74,6 +74,7 @@ public final class Stempel {
         boolean focusing = d.phase != 0;
         options.add(focusing ? "Fokus beenden" : "Ich arbeite jetzt: Fokus 25 Minuten starten");
         options.add("Fortschritt anzeigen");
+        options.add("Fähigkeiten und Trends");
         options.add("Einstellungen");
         options.add("Schließen");
         Net.dialog(p, lines, options, idx -> {
@@ -87,7 +88,8 @@ public final class Stempel {
                     }
                 }
                 case 2 -> progress(p);
-                case 3 -> settings(p);
+                case 3 -> skills(p);
+                case 4 -> settings(p);
                 default -> { }
             }
         });
@@ -106,6 +108,20 @@ public final class Stempel {
         lines.add(Component.literal("Wörter im Deck: " + d.cards.size() + " / " + Vocab.ALL.size() + " · fällig " + d.dueCount()
                 + " · richtig " + d.totalRight + " / falsch " + d.totalWrong).withStyle(ChatFormatting.GRAY));
         lines.add(Component.literal("Minispiele gewonnen: " + d.wins + " · Fokus heute: " + d.todayFocusMin + " Min").withStyle(ChatFormatting.GRAY));
+        Net.dialog(p, lines, List.of("Zurück", "Schließen"), idx -> {
+            if (idx == 0) {
+                use(p);
+            }
+        });
+    }
+
+    private static void skills(ServerPlayer p) {
+        PlayerData d = DeutschQuest.data(p);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal("Fähigkeiten und Trends").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        for (String l : dev.deutschquest.learning.Dashboard.lines(d.learning)) {
+            lines.add(Component.literal(l).withStyle(l.startsWith("   ") ? ChatFormatting.GRAY : l.startsWith("Das sind") ? ChatFormatting.DARK_GRAY : ChatFormatting.AQUA));
+        }
         Net.dialog(p, lines, List.of("Zurück", "Schließen"), idx -> {
             if (idx == 0) {
                 use(p);

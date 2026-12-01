@@ -1,6 +1,6 @@
 # Testing
 
-DeutschQuest has no JUnit suite. It is tested by running a **real Forge 1.20.1 server** and driving it with scripted clients and server-side test hooks. This file lists the setup, the hooks, what was
+DeutschQuest has a JUnit 5 suite for its plain-Java parts (`./gradlew test`: 46 tests for the LLM gateway, 23 for the learning engine) and is otherwise tested by running a **real Forge 1.20.1 server** and driving it with scripted clients and server-side test hooks. This file lists the setup, the hooks, what was
 verified and what was not. Be sceptical about anything in the "not verified" list.
 
 ## Setup
@@ -47,6 +47,12 @@ The scripts are small and not robust (fixed sleeps, regex on chat text); they ar
 * **Fishing:** the SRG field name resolves in production (`Fishing questions: bite detection ready`).
 * A fresh clone of this repository builds (`./gradlew build`).
 
+## Unit tests and the live API test
+
+`./gradlew test` runs 69 tests in `src/test/java/dev/deutschquest/{llm,learning}/`. They need no Minecraft. `LiveGroqTest` calls the real API with all three planned models and runs only when `GROQ_API_KEY` is set in the environment
+of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it writes `build/live-groq.txt`. In a real-server run the adaptive model was exercised through the chat fallback: an older save migrated with a backup, and after
+14 answers the skills view showed separate recognition/production rates, evidence and recent mistakes.
+
 ## Not verified
 
 * **Any graphical client.** The pausing `QuestionScreen`, the K key, key rebinding, German tooltips, the crosshair label, Jade's tooltip and the FTB Quests GUI have never been looked at in a real client in the Forge
@@ -57,6 +63,7 @@ The scripts are small and not robust (fixed sleeps, regex on chat text); they ar
 * **Waystones through its GUI**, warp stones and scrolls.
 * **Corail Tombstone, Right Click Harvest** and the rest of the planned core mod list together with DeutschQuest.
 * **Content mods on Forge.** Story entries and quest chains were written against the Fabric builds' ids; none of the content mods was run together with this build.
+* **LLM feedback quality.** The pipeline works with all three models, but nobody has measured false corrections or missed errors on human-reviewed German; the plan's 100-sample gate is open (ROADMAP).
 * **German language quality.** No native speaker has reviewed the texts, questions or distractors.
 * **Performance** with a large pack, and long-running worlds.
 

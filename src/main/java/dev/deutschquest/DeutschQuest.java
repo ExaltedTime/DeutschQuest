@@ -45,6 +45,7 @@ public class DeutschQuest {
 
     @SubscribeEvent
     public void onStarted(ServerStartedEvent e) {
+        backupBeforeLearningModel(e.getServer());
         Fishing.selfCheck();
         if (System.getProperty("dq.test") != null) {
             QuestCheck.run(e.getServer());
@@ -52,6 +53,20 @@ public class DeutschQuest {
         Packs.validate(e.getServer());
         Lore.validate(e.getServer());
         Punish.discover(e.getServer());
+    }
+
+    /** The saved data is migrated in memory when it is loaded; keep a copy of the file as it was before the adaptive model, once. */
+    private static void backupBeforeLearningModel(net.minecraft.server.MinecraftServer server) {
+        try {
+            java.nio.file.Path dat = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve("deutschquest.dat");
+            java.nio.file.Path bak = dat.resolveSibling("deutschquest.dat.bak-before-learning-model");
+            if (java.nio.file.Files.exists(dat) && !java.nio.file.Files.exists(bak)) {
+                java.nio.file.Files.copy(dat, bak);
+                LOGGER.info("Saved a backup of the player data before the adaptive learning model: {}", bak.getFileName());
+            }
+        } catch (java.io.IOException | RuntimeException ex) {
+            LOGGER.warn("Could not back up deutschquest.dat: {}", ex.toString());
+        }
     }
 
     @SubscribeEvent

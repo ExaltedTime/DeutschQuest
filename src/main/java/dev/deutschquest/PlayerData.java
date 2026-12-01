@@ -67,6 +67,10 @@ public final class PlayerData {
     public int punishLevel = -1;
     /** Hard questions: passages vanish before the question, more options with matched distractors, typed answers earlier. */
     public boolean hardQuestions = true;
+    /** Adaptive learning model (skills, mastery, difficulty). Saved as JSON; see learning/LearningData. */
+    public dev.deutschquest.learning.LearningData learning = new dev.deutschquest.learning.LearningData();
+    /** Set by DataStore so the model can keep per-player short-term state. */
+    public java.util.UUID owner = new java.util.UUID(0, 0);
     /** Modded items/mobs whose German name the player has already been asked about. */
     public final java.util.Set<String> seenMods = new java.util.HashSet<>();
     /** Story entries (Fundstücke) already read. */
@@ -253,6 +257,8 @@ public final class PlayerData {
         n.putLong("sleepOkUntil", sleepOkUntil);
         n.putInt("punishLevel", punishLevel);
         n.putBoolean("hardQuestions", hardQuestions);
+        n.putInt("learningVersion", dev.deutschquest.learning.LearningData.VERSION);
+        n.putString("learning", learning.toJson());
         ListTag seen = new ListTag();
         for (String x : seenMods) {
             seen.add(net.minecraft.nbt.StringTag.valueOf(x));
@@ -326,6 +332,8 @@ public final class PlayerData {
         d.sleepOkUntil = n.getLong("sleepOkUntil");
         d.punishLevel = n.contains("punishLevel") ? n.getInt("punishLevel") : -1;
         d.hardQuestions = !n.contains("hardQuestions") || n.getBoolean("hardQuestions");
+        // saves from before the adaptive model have no "learning": migrate the old deck into a cautious estimate (the deck itself is untouched)
+        d.learning = n.contains("learning") ? dev.deutschquest.learning.LearningData.fromJson(n.getString("learning")) : null;
         for (Tag el : n.getList("seenMods", Tag.TAG_STRING)) {
             d.seenMods.add(el.getAsString());
         }
@@ -333,6 +341,9 @@ public final class PlayerData {
         d.stampGiven = n.getBoolean("stampGiven");
         for (Tag el : n.getList("lore", Tag.TAG_STRING)) {
             d.lore.add(el.getAsString());
+        }
+        if (d.learning == null) {
+            d.learning = LearningGlue.migrate(d, System.currentTimeMillis());
         }
         return d;
     }

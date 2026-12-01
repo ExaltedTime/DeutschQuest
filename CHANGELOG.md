@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0
+* **Adaptive learning engine (M2):** a skill model on top of the item-level spaced repetition (mastery, evidence, review after 1/3/7/14/30 days, difficulty band 70–85 %, task selection by weakness / urgency / transfer gap / novelty),
+  a *Fähigkeiten und Trends* view in the menu, a versioned save with migration and a one-time backup of `deutschquest.dat`. Setting `adaptiveSelection`.
+* **LLM gateway (M1):** provider interface, Groq client with strict JSON-schema output, quota ledger, prompt fencing, response validator, bounded gateway with deadline, one retry and non-punitive fallbacks. Not used by gameplay yet.
+* JUnit 5 test suite (69 tests) and a live Groq test that runs only when `GROQ_API_KEY` is set.
+* `docs/ROADMAP.md`, `docs/LLM_GATEWAY.md`, `docs/LEARNING_ENGINE.md`.
+
 ## 2.5.0
 * Crosshair label is off by default when Jade is installed (Jade shows the German name); `G` still toggles it.
 * The near-death emergency question has a configurable cooldown, default 15 minutes (`emergencyCooldownSeconds`).

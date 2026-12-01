@@ -37,6 +37,8 @@ public final class Settings {
     public static boolean waystoneQuestions = true;
     /** Vanilla structure chests sometimes hold a German book about that structure. */
     public static boolean structureBooks = true;
+    /** Choose the next question by weakness, review urgency, transfer gap and novelty instead of at random. */
+    public static boolean adaptiveSelection = true;
     /** After an emergency-call question (near death) the next one cannot come for this many seconds. */
     public static int emergencyCooldownSeconds = 900;
     public static double structureBookChance = 0.35;
@@ -74,6 +76,7 @@ public final class Settings {
                     fishingQuestions = o.has("fishingQuestions") ? o.get("fishingQuestions").getAsBoolean() : fishingQuestions;
                     waystoneQuestions = o.has("waystoneQuestions") ? o.get("waystoneQuestions").getAsBoolean() : waystoneQuestions;
                     emergencyCooldownSeconds = o.has("emergencyCooldownSeconds") ? o.get("emergencyCooldownSeconds").getAsInt() : emergencyCooldownSeconds;
+                    adaptiveSelection = o.has("adaptiveSelection") ? o.get("adaptiveSelection").getAsBoolean() : adaptiveSelection;
                     structureBooks = o.has("structureBooks") ? o.get("structureBooks").getAsBoolean() : structureBooks;
                     structureBookChance = o.has("structureBookChance") ? o.get("structureBookChance").getAsDouble() : structureBookChance;
                     bossHealth = o.has("bossHealth") ? o.get("bossHealth").getAsFloat() : bossHealth;
@@ -101,6 +104,7 @@ public final class Settings {
                           "fishingQuestions": true,
                           "waystoneQuestions": true,
                           "emergencyCooldownSeconds": 900,
+                          "adaptiveSelection": true,
                           "structureBooks": true,
                           "structureBookChance": 0.35,
                           "bossHealth": 100,
