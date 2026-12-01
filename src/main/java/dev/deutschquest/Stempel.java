@@ -69,28 +69,49 @@ public final class Stempel {
         }
         lines.add(Msg.bi("Revive-Marken: " + d.lives + " · Serie: " + d.streak + " Tage · heute " + d.todayRight + "/" + d.dailyGoal,
                 "Revive tokens: " + d.lives + " · streak " + d.streak + " days · today " + d.todayRight + "/" + d.dailyGoal, ChatFormatting.GRAY));
-        List<String> options = new ArrayList<>();
-        options.add("Ich habe wirklich etwas fertiggestellt (Aufgabe abhaken)");
         boolean focusing = d.phase != 0;
+        List<String> options = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        options.add("Ich habe wirklich etwas fertiggestellt (Aufgabe abhaken)");
+        actions.add(() -> Work.markDone(p, d, 0));
         options.add(focusing ? "Fokus beenden" : "Ich arbeite jetzt: Fokus 25 Minuten starten");
+        actions.add(() -> {
+            if (focusing) {
+                Work.stopFocus(p, d);
+            } else {
+                Work.startFocus(p, d, 25, 5, false);
+            }
+        });
         options.add("Fortschritt anzeigen");
+        actions.add(() -> progress(p));
         options.add("Fähigkeiten und Trends");
+        actions.add(() -> skills(p));
+        if (ScenarioService.active(p)) {
+            options.add("Szenario fortsetzen: Der Rat der Grenzstadt");
+            actions.add(() -> ScenarioService.resume(p));
+        }
+        options.add("KI-Status und Budget");
+        actions.add(() -> status(p));
         options.add("Einstellungen");
+        actions.add(() -> settings(p));
         options.add("Schließen");
+        actions.add(() -> { });
         Net.dialog(p, lines, options, idx -> {
-            switch (idx) {
-                case 0 -> Work.markDone(p, d, 0);
-                case 1 -> {
-                    if (focusing) {
-                        Work.stopFocus(p, d);
-                    } else {
-                        Work.startFocus(p, d, 25, 5, false);
-                    }
-                }
-                case 2 -> progress(p);
-                case 3 -> skills(p);
-                case 4 -> settings(p);
-                default -> { }
+            if (idx >= 0 && idx < actions.size()) {
+                actions.get(idx).run();
+            }
+        });
+    }
+
+    private static void status(ServerPlayer p) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal("KI-Status").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        lines.add(Component.literal(LlmService.statusLine()).withStyle(ChatFormatting.WHITE));
+        lines.add(Component.literal("Das Sprachmodell wird sparsam genutzt: nur für längere Texte im Szenario, und das Tagesbudget ist so verteilt, dass es nach etwa "
+                + Settings.llmHoursToExhaust + " Stunden Spielzeit aufgebraucht wäre. Fällt der Dienst aus oder ist das Budget leer, prüft das Spiel lokal; nichts geht dadurch verloren.").withStyle(ChatFormatting.GRAY));
+        Net.dialog(p, lines, List.of("Zurück", "Schließen"), idx -> {
+            if (idx == 0) {
+                use(p);
             }
         });
     }

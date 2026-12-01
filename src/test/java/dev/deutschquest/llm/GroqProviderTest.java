@@ -114,6 +114,18 @@ class GroqProviderTest {
     }
 
     @Test
+    void aCutOffStrictJsonReplyIsRecognisedWithoutLeakingTheBody() {
+        status = 400;
+        reply = "{\"error\":{\"message\":\"Failed to generate JSON for the prompt: SECRET-PROMPT-TEXT\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\"}}";
+        LlmException e = failure(provider("m", "k"));
+        assertEquals(LlmException.Kind.OUTPUT_INVALID, e.kind());
+        assertFalse(e.getMessage().contains("SECRET-PROMPT-TEXT"));
+        status = 400;
+        reply = "{\"error\":{\"code\":\"something-else\"}}";
+        assertEquals(LlmException.Kind.BAD_REQUEST, failure(provider("m", "k")).kind());
+    }
+
+    @Test
     void aMissingKeyFailsBeforeAnyRequest() {
         LlmException e = failure(provider("m", ""));
         assertEquals(LlmException.Kind.AUTH, e.kind());

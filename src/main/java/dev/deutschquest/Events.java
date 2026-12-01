@@ -95,6 +95,10 @@ public class Events {
         Work.forget(id);
         Quiz.forget(id);
         Lore.forget(id);
+        ScenarioService.forget(id);
+        if (dev.deutschquest.LlmService.gateway() != null) {
+            dev.deutschquest.LlmService.gateway().cancel(id);
+        }
         Net.forget(id);
         Moments.forget(id);
         WELCOME_PENDING.remove(id);
@@ -240,6 +244,11 @@ public class Events {
             InteractionResult chest = Chests.onUse(csp, world, hit);
             if (chest != null) {
                 deny(e, chest);
+                return;
+            }
+            InteractionResult scenario = ScenarioService.onLectern(csp, world, hit.getBlockPos());
+            if (scenario != null) {
+                deny(e, scenario);
                 return;
             }
             InteractionResult lectern = Moments.onLectern(csp, world, hit.getBlockPos());

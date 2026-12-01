@@ -56,6 +56,11 @@ public final class Net {
         }
     }
 
+    /** Server -> client: open the multi-line writing screen. */
+    public record Write(String title, List<Component> lines, int minWords, int maxWords, String initial) {}
+    /** Client -> server: the written text (action 0) or "later" (action 1). */
+    public record Submit(int action, String text) {}
+
     public record Hint(Component text) {}
     /** Client -> server: the typed or chosen answer. */
     public record Answer(String text) {}
@@ -71,6 +76,20 @@ public final class Net {
     /** Set by the client code to open the screen. */
     public static java.util.function.Consumer<Question> clientQuestion = q -> {};
     public static java.util.function.Consumer<Hint> clientHint = h -> {};
+    public static java.util.function.Consumer<Write> clientWrite = w -> {};
+    private static final Map<UUID, java.util.function.Consumer<String>> TEXT_DIALOGS = new HashMap<>();
+    private static final Map<UUID, java.util.function.BiConsumer<Integer, String>> WRITERS = new HashMap<>();
+
+    /** Test aid: answers dialogs without a client. */
+    public interface TestDriver {
+        int choose(List<Component> lines, List<String> options);
+
+        String text(List<Component> lines);
+
+        String write(List<Component> lines, int min, int max);
+    }
+
+    public static volatile TestDriver testDriver;
 
     private Net() {}
 
@@ -78,6 +97,30 @@ public final class Net {
         int id = 0;
         CHANNEL.registerMessage(id++, Question.class, Question::encode, Question::decode,
                 (m, ctx) -> handle(ctx, () -> clientQuestion.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Write.class, (m, b) -> {
+            b.writeUtf(m.title(), 200);
+            b.writeVarInt(m.lines().size());
+            m.lines().forEach(b::writeComponent);
+            b.writeVarInt(m.minWords());
+            b.writeVarInt(m.maxWords());
+            b.writeUtf(m.initial(), 4000);
+        }, b -> {
+            String t = b.readUtf(200);
+            int n = b.readVarInt();
+            List<Component> l = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                l.add(b.readComponent());
+            }
+            return new Write(t, l, b.readVarInt(), b.readVarInt(), b.readUtf(4000));
+        }, (m, ctx) -> handle(ctx, () -> clientWrite.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Submit.class, (m, b) -> {
+            b.writeByte(m.action());
+            b.writeUtf(m.text(), 4000);
+        }, b -> new Submit(b.readByte(), b.readUtf(4000)), (m, ctx) -> {
+            ServerPlayer player = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> onSubmit(player, m.action(), m.text()));
+            ctx.get().setPacketHandled(true);
+        }, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, Hint.class, (m, b) -> b.writeComponent(m.text()), b -> new Hint(b.readComponent()),
                 (m, ctx) -> handle(ctx, () -> clientHint.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Answer.class, (m, b) -> b.writeUtf(m.text(), 512), b -> new Answer(b.readUtf(512)),
@@ -99,8 +142,51 @@ public final class Net {
         ctx.get().setPacketHandled(true);
     }
 
+    private static void onSubmit(ServerPlayer player, int action, String text) {
+        if (player == null) {
+            return;
+        }
+        java.util.function.BiConsumer<Integer, String> w = WRITERS.remove(player.getUUID());
+        if (w != null) {
+            w.accept(action, text);
+        }
+    }
+
+    /** Opens the writing screen; the handler gets (0, text) on submit or (1, text) for "later". False if the client has no screen. */
+    public static boolean write(ServerPlayer p, String title, List<Component> lines, int minWords, int maxWords, String initial, java.util.function.BiConsumer<Integer, String> handler) {
+        if (testDriver != null) {
+            handler.accept(0, testDriver.write(lines, minWords, maxWords));
+            return true;
+        }
+        if (!supportsScreen(p) || Quiz.hasPending(p.getUUID())) {
+            return false;
+        }
+        WRITERS.put(p.getUUID(), handler);
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Write(title, lines, minWords, maxWords, initial));
+        return true;
+    }
+
+    /** A typed-answer dialog (a number, a word): the handler gets the raw text, or null if cancelled. */
+    public static boolean textDialog(ServerPlayer p, List<Component> lines, java.util.function.Consumer<String> handler) {
+        if (testDriver != null) {
+            handler.accept(testDriver.text(lines));
+            return true;
+        }
+        if (!supportsScreen(p) || Quiz.hasPending(p.getUUID())) {
+            return false;
+        }
+        TEXT_DIALOGS.put(p.getUUID(), handler);
+        sendQuestion(p, lines, List.of(), false);
+        return true;
+    }
+
     private static void onAnswer(ServerPlayer player, String text) {
         if (player == null) {
+            return;
+        }
+        java.util.function.Consumer<String> td = TEXT_DIALOGS.remove(player.getUUID());
+        if (td != null) {
+            td.accept(text);
             return;
         }
         SCREEN.add(player.getUUID()); // only a client with the screen can send this
@@ -120,6 +206,11 @@ public final class Net {
 
     private static void onAction(ServerPlayer player, int action) {
         if (player == null) {
+            return;
+        }
+        java.util.function.Consumer<String> td = TEXT_DIALOGS.remove(player.getUUID());
+        if (td != null) {
+            td.accept(null);
             return;
         }
         IntConsumer dlg = DIALOGS.remove(player.getUUID());
@@ -148,6 +239,10 @@ public final class Net {
     public static boolean dialog(ServerPlayer p, List<Component> lines, List<String> options, IntConsumer handler) {
         if (Quiz.hasPending(p.getUUID())) {
             return false;
+        }
+        if (testDriver != null) {
+            handler.accept(testDriver.choose(lines, options));
+            return true;
         }
         if (!supportsScreen(p)) { // chat fallback: numbered buttons that run /deutsch wahl N
             CHAT_DIALOGS.put(p.getUUID(), handler);
@@ -180,6 +275,8 @@ public final class Net {
         DIALOGS.remove(id);
         CHAT_DIALOGS.remove(id);
         SCREEN.remove(id);
+        TEXT_DIALOGS.remove(id);
+        WRITERS.remove(id);
     }
 
     public static void sendQuestion(ServerPlayer p, List<Component> lines, List<String> options, boolean canHint) {

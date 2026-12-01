@@ -49,7 +49,7 @@ The scripts are small and not robust (fixed sleeps, regex on chat text); they ar
 
 ## Unit tests and the live API test
 
-`./gradlew test` runs 69 tests in `src/test/java/dev/deutschquest/{llm,learning}/`. They need no Minecraft. `LiveGroqTest` calls the real API with all three planned models and runs only when `GROQ_API_KEY` is set in the environment
+`./gradlew test` runs 98 tests in `src/test/java/dev/deutschquest/{llm,learning}/`. They need no Minecraft. `LiveGroqTest` calls the real API with all three planned models and runs only when `GROQ_API_KEY` is set in the environment
 of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it writes `build/live-groq.txt`. In a real-server run the adaptive model was exercised through the chat fallback: an older save migrated with a backup, and after
 14 answers the skills view showed separate recognition/production rates, evidence and recent mistakes.
 

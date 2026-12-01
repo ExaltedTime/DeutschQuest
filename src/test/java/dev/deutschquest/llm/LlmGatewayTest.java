@@ -83,6 +83,24 @@ class LlmGatewayTest {
     }
 
     @Test
+    void aCutOffReplyIsRetriedOnceWithMoreRoomForTheReasoning(@TempDir Path dir) throws Exception {
+        ScriptedProvider p = new ScriptedProvider().fail(new LlmException(LlmException.Kind.OUTPUT_INVALID, "json_validate_failed")).reply(goodJson(), 800);
+        LlmGateway g = gateway(p, QuotaLedger.Limits.defaults(), 8000, dir);
+        assertInstanceOf(Success.class, run(g, UUID.randomUUID()));
+        assertEquals(2, p.calls());
+        assertEquals(900, p.tokenCaps().get(0));
+        assertEquals(1800, p.tokenCaps().get(1), "the second try has twice the completion budget");
+    }
+
+    @Test
+    void aSecondCutOffReplyIsAFallbackAfterExactlyTwoCalls(@TempDir Path dir) throws Exception {
+        ScriptedProvider p = new ScriptedProvider().fail(new LlmException(LlmException.Kind.OUTPUT_INVALID, "json_validate_failed"));
+        LlmGateway g = gateway(p, QuotaLedger.Limits.defaults(), 8000, dir);
+        assertEquals(Reason.INVALID, ((Fallback) run(g, UUID.randomUUID())).reason());
+        assertEquals(2, p.calls());
+    }
+
+    @Test
     void aHangingCallHitsTheDeadline(@TempDir Path dir) throws Exception {
         LlmGateway g = gateway(new ScriptedProvider().hang(), QuotaLedger.Limits.defaults(), 300, dir);
         long t = System.nanoTime();

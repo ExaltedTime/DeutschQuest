@@ -323,6 +323,12 @@ public final class Lore {
      * Inside one of the structure's real pieces (or within a few blocks of one). The structure's overall bounding box is padded for
      * terrain blending (35 x 31 x 35 around an 11 x 7 x 11 ruin), so it must not be used to decide "you are here".
      */
+    /** True when the player stands in or next to a piece of the structure with this id (for example deutschquest:lesehalle). */
+    public static boolean insideStructure(ServerPlayer p, String structureId) {
+        var st = p.getServer().registryAccess().registryOrThrow(Registries.STRUCTURE).get(new ResourceLocation(structureId));
+        return st != null && insideStructure(p, st);
+    }
+
     static boolean insideStructure(ServerPlayer p, net.minecraft.world.level.levelgen.structure.Structure st) {
         var sm = p.serverLevel().structureManager();
         BlockPos pos = p.blockPosition();

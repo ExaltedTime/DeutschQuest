@@ -39,6 +39,7 @@ public class DeutschQuest {
         Vocab.ensureLoaded();
         Packs.loadExternal();
         Lore.load();
+        ScenarioService.load();
         Net.register();
         LOGGER.info("DeutschQuest loaded: {} vocabulary words, {} grammar exercises, {} gates", Vocab.ALL.size(), Grammar.ALL.size(), Gates.GATES.size());
     }
@@ -85,6 +86,16 @@ public class DeutschQuest {
                                     lvl.structureManager().getStructureAt(player.blockPosition(), st).isValid());
                         }
                         LOGGER.info("[test] at {} startBoxValid={} insideStructure={}", player.blockPosition(), lvl.structureManager().getStructureAt(player.blockPosition(), st).isValid(), Lore.insideStructure(player, st));
+                        return 1;
+                    })));
+            e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqscenario").requires(s -> s.hasPermission(2)).then(
+                    net.minecraft.commands.Commands.argument("profile", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                        String profile = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "profile");
+                        var srv = ctx.getSource().getServer();
+                        var fp = net.minecraftforge.common.util.FakePlayerFactory.get(srv.overworld(), new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(("dqs-" + profile).getBytes()), "Dq" + profile));
+                        Net.testDriver = new ScenarioTestDriver(profile);
+                        LOGGER.info("[test:{}] starting the council scenario with a fake player; llm {}", profile, LlmService.statusLine());
+                        ScenarioService.offer(fp);
                         return 1;
                     })));
             e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqtestway").requires(s -> s.hasPermission(2))

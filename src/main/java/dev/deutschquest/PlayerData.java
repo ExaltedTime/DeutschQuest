@@ -67,6 +67,9 @@ public final class PlayerData {
     public int punishLevel = -1;
     /** Hard questions: passages vanish before the question, more options with matched distractors, typed answers earlier. */
     public boolean hardQuestions = true;
+    /** A scenario run in progress (JSON, see scenario/ScenarioSession) and the scenarios completed. */
+    public String scenarioState = "";
+    public final java.util.Set<String> scenariosDone = new java.util.HashSet<>();
     /** Adaptive learning model (skills, mastery, difficulty). Saved as JSON; see learning/LearningData. */
     public dev.deutschquest.learning.LearningData learning = new dev.deutschquest.learning.LearningData();
     /** Set by DataStore so the model can keep per-player short-term state. */
@@ -257,6 +260,12 @@ public final class PlayerData {
         n.putLong("sleepOkUntil", sleepOkUntil);
         n.putInt("punishLevel", punishLevel);
         n.putBoolean("hardQuestions", hardQuestions);
+        n.putString("scenarioState", scenarioState);
+        ListTag doneList = new ListTag();
+        for (String x : scenariosDone) {
+            doneList.add(net.minecraft.nbt.StringTag.valueOf(x));
+        }
+        n.put("scenariosDone", doneList);
         n.putInt("learningVersion", dev.deutschquest.learning.LearningData.VERSION);
         n.putString("learning", learning.toJson());
         ListTag seen = new ListTag();
@@ -332,6 +341,10 @@ public final class PlayerData {
         d.sleepOkUntil = n.getLong("sleepOkUntil");
         d.punishLevel = n.contains("punishLevel") ? n.getInt("punishLevel") : -1;
         d.hardQuestions = !n.contains("hardQuestions") || n.getBoolean("hardQuestions");
+        d.scenarioState = n.getString("scenarioState");
+        for (Tag el : n.getList("scenariosDone", Tag.TAG_STRING)) {
+            d.scenariosDone.add(el.getAsString());
+        }
         // saves from before the adaptive model have no "learning": migrate the old deck into a cautious estimate (the deck itself is untouched)
         d.learning = n.contains("learning") ? dev.deutschquest.learning.LearningData.fromJson(n.getString("learning")) : null;
         for (Tag el : n.getList("seenMods", Tag.TAG_STRING)) {

@@ -170,10 +170,23 @@ public final class GroqProvider implements LanguageProvider {
             kind = LlmException.Kind.AUTH;
         } else if (s >= 500) {
             kind = LlmException.Kind.SERVER_ERROR;
+        } else if (s == 400 && "json_validate_failed".equals(errorCode(resp.body()))) {
+            kind = LlmException.Kind.OUTPUT_INVALID; // the model's strict JSON was cut off or did not fit the schema (often: reasoning used up the token cap)
         } else {
             kind = LlmException.Kind.BAD_REQUEST;
         }
         throw new CompletionExceptionHolder(new LlmException(kind, "HTTP " + s, retryAfter(resp)));
+    }
+
+    /** Only the short machine code of an error body (never its text, which may echo the prompt). */
+    static String errorCode(String body) {
+        try {
+            JsonObject e = JsonParser.parseString(body).getAsJsonObject().getAsJsonObject("error");
+            String c = e.has("code") ? e.get("code").getAsString() : "";
+            return c.matches("[a-z0-9_]{1,40}") ? c : "";
+        } catch (RuntimeException ex) {
+            return "";
+        }
     }
 
     /** Retry-After in seconds (possibly fractional) -> millis; 0 if absent or an HTTP date. */

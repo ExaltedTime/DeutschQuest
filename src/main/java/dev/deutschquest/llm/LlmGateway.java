@@ -30,7 +30,7 @@ public final class LlmGateway {
 
     public record Config(boolean enabled, Duration deadline, int workers, int queue, int maxCompletionTokens, int estimatedPromptTokens, boolean retryTransient) {
         public static Config defaults() {
-            return new Config(true, Duration.ofSeconds(15), 2, 8, 900, 500, true);
+            return new Config(true, Duration.ofSeconds(20), 2, 8, 1200, 500, true);
         }
     }
 
@@ -156,6 +156,7 @@ public final class LlmGateway {
         String schema = PromptFactory.schema(request.rubricDimensions());
         long deadline = clock.getAsLong() + config.deadline().toMillis();
         QuotaLedger.Reservation current = res;
+        int retryCap = config.maxCompletionTokens();
         RawResponse raw = null;
         LlmException failure = null;
         for (int attempt = 0; attempt < (config.retryTransient() ? 2 : 1); attempt++) {
@@ -173,8 +174,9 @@ public final class LlmGateway {
                 current = again;
             }
             long left = Math.max(1, deadline - clock.getAsLong());
+            int cap = attempt == 0 ? config.maxCompletionTokens() : retryCap;
             try {
-                raw = provider.chat(messages, PromptFactory.SCHEMA_NAME, schema, config.maxCompletionTokens()).orTimeout(left, TimeUnit.MILLISECONDS).get();
+                raw = provider.chat(messages, PromptFactory.SCHEMA_NAME, schema, cap).orTimeout(left, TimeUnit.MILLISECONDS).get();
                 failure = null;
                 break;
             } catch (java.util.concurrent.ExecutionException | java.util.concurrent.CancellationException e) {
@@ -191,6 +193,11 @@ public final class LlmGateway {
             if (failure.kind() == LlmException.Kind.AUTH || failure.kind() == LlmException.Kind.BAD_REQUEST) {
                 ledger.settle(current, 0);
                 break;
+            }
+            if (failure.kind() == LlmException.Kind.OUTPUT_INVALID) {
+                retryCap = config.maxCompletionTokens() * 2; // the reply was cut off: ask once more with room for the reasoning
+                ledger.settle(current, 0);
+                continue;
             }
             if (!failure.transient5xx()) {
                 ledger.settle(current, current.tokens()); // unknown usage after a timeout: stay conservative
@@ -225,6 +232,7 @@ public final class LlmGateway {
             case AUTH -> Reason.AUTH;
             case CANCELLED -> Reason.CANCELLED;
             case BAD_REQUEST, NETWORK -> Reason.NETWORK;
+            case OUTPUT_INVALID -> Reason.INVALID;
         };
     }
 

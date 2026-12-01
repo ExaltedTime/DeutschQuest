@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.0
+* **First C1 quest (M3): *Der Rat der Grenzstadt*.** A seven-stage scenario (briefing with local number checks, three decisions, a written proposal, a counter-argument chosen by the decisions, a road-closing event, a neutral summary, a deterministic resolution) started at the lectern in the Lesehalle or from the menu. Written answers are judged by the LLM when available and by a deterministic offline rubric otherwise; rewards are bounded; failures are never punished. New `WritingScreen` (multi-line, word counter, saves a draft), scenario data pack with a validator that plays every combination of decisions, `ScenarioService`, `LlmService`, KI-status in the menu.
+* The gateway retries a cut-off model reply once with a larger completion budget (found in live tests). 98 unit tests.
+
 ## 2.6.0
 * **Sparing API use:** `PlayPacer` spreads the day's allowance over **active play time** so that it is used up after about five hours of play (32,000 tokens per hour of play, burst of 4, high/low priority, refunds). New settings `llmEnabled` (default false), `llmModel`, `llmHoursToExhaust`, `llmDailyTokens`, `llmDailyRequests`.
 * **German content checks without a native speaker:** `tools/check/languagetool_check.py` and `model_review.py`; results and limits in `docs/LANGUAGE_CHECKS.md`. About twenty wording fixes (a coined word, a wrong weekday date, awkward phrasing, one question rewritten).

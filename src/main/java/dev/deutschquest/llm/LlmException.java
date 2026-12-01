@@ -2,7 +2,7 @@ package dev.deutschquest.llm;
 
 /** A failed provider call. {@code kind} tells the gateway whether retrying is sensible. */
 public class LlmException extends Exception {
-    public enum Kind { RATE_LIMITED, TIMEOUT, SERVER_ERROR, BAD_REQUEST, AUTH, NETWORK, CANCELLED }
+    public enum Kind { RATE_LIMITED, TIMEOUT, SERVER_ERROR, BAD_REQUEST, AUTH, NETWORK, CANCELLED, OUTPUT_INVALID }
 
     private final Kind kind;
     private final long retryAfterMillis;

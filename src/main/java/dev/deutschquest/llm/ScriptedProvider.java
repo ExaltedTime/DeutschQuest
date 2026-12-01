@@ -15,6 +15,7 @@ public final class ScriptedProvider implements LanguageProvider {
     private Supplier<CompletableFuture<RawResponse>> last;
     private final AtomicInteger calls = new AtomicInteger();
     private volatile List<Message> lastMessages = List.of();
+    private final java.util.concurrent.CopyOnWriteArrayList<Integer> tokenCaps = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     public ScriptedProvider reply(String content, int totalTokens) {
         return add(() -> CompletableFuture.completedFuture(new RawResponse(content, new Usage(totalTokens / 2, totalTokens - totalTokens / 2, totalTokens), "scripted")));
@@ -50,6 +51,11 @@ public final class ScriptedProvider implements LanguageProvider {
         return calls.get();
     }
 
+    /** The max_completion_tokens of every call, in order. */
+    public List<Integer> tokenCaps() {
+        return tokenCaps;
+    }
+
     public List<Message> lastMessages() {
         return lastMessages;
     }
@@ -57,6 +63,7 @@ public final class ScriptedProvider implements LanguageProvider {
     @Override
     public CompletableFuture<RawResponse> chat(List<Message> messages, String schemaName, String schemaJson, int maxCompletionTokens) {
         calls.incrementAndGet();
+        tokenCaps.add(maxCompletionTokens);
         lastMessages = List.copyOf(messages);
         Supplier<CompletableFuture<RawResponse>> s = steps.poll();
         if (s == null) {

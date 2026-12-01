@@ -1,0 +1,281 @@
+{
+ "id": "rat-der-grenzstadt",
+ "version": 1,
+ "title": "Der Rat der Grenzstadt",
+ "cefr": "C1",
+ "skills": [
+  "discourse.argumentation",
+  "grammar.syntax.subordinate",
+  "lexis.collocation",
+  "grammar.mood.subjunctive2",
+  "discourse.register"
+ ],
+ "facts": {
+  "stock": 60,
+  "need": 45,
+  "max_aid": 20,
+  "offer_units": 30,
+  "offer_price": 12,
+  "treasury": 10,
+  "aid": 0,
+  "import": 0,
+  "ration": 0
+ },
+ "derived": {
+  "food": "stock-aid+import",
+  "need_eff": "need-ration",
+  "margin": "stock-aid+import-need+ration"
+ },
+ "stages": [
+  {
+   "id": "briefing",
+   "type": "read",
+   "text": [
+    "Ratsprotokoll der Grenzstadt Eisenhain, Sitzung vom Mittwoch.",
+    "Punkt 1: Die Vorratskammer enthält derzeit 60 Nahrungseinheiten. Der Wochenbedarf der Siedlung beträgt 45 Einheiten.",
+    "Punkt 2: Die Nachbarsiedlung Birkenfurt, deren Ernte der Dürre zum Opfer gefallen ist, bittet um Hilfe. Eisenhain könnte höchstens 20 Einheiten abgeben.",
+    "Punkt 3: Ein durchreisender Händler bietet 30 Nahrungseinheiten für 12 Smaragde an. Die Stadtkasse verfügt jedoch nur über 10 Smaragde; der Händler verkauft anteilig.",
+    "Punkt 4: Rationierung ist möglich. Eine milde Rationierung senkt den Wochenbedarf um 5 Einheiten, eine strenge um 10.",
+    "Der Rat bittet Sie als Gutachterin oder Gutachter um eine begründete Empfehlung."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Einheiten bleiben nach Abzug des Wochenbedarfs übrig?",
+     "answer": 15,
+     "hint": "Rechnen Sie 60 minus 45."
+    },
+    {
+     "q": "Wie groß wäre die Lücke zum Wochenbedarf, wenn Eisenhain die höchstmöglichen 20 Einheiten abgäbe? (Zahl)",
+     "answer": 5,
+     "hint": "Nach der Hilfe blieben 40 Einheiten, gebraucht werden 45."
+    },
+    {
+     "q": "Wie viele Einheiten könnte die Stadt mit ihren 10 Smaragden beim Händler höchstens kaufen?",
+     "answer": 25,
+     "hint": "30 Einheiten kosten 12 Smaragde, also 0,4 Smaragde je Einheit."
+    }
+   ]
+  },
+  {
+   "id": "decide_aid",
+   "type": "decide",
+   "variable": "aid",
+   "prompt": "Wie viele Einheiten soll Eisenhain an Birkenfurt abgeben?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine Hilfe"
+    },
+    {
+     "value": 10,
+     "label": "10 Einheiten"
+    },
+    {
+     "value": 20,
+     "label": "20 Einheiten"
+    }
+   ]
+  },
+  {
+   "id": "decide_import",
+   "type": "decide",
+   "variable": "import",
+   "prompt": "Wie viel soll beim Händler zugekauft werden?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Nichts kaufen"
+    },
+    {
+     "value": 15,
+     "label": "15 Einheiten (6 Smaragde)"
+    },
+    {
+     "value": 25,
+     "label": "25 Einheiten (10 Smaragde)"
+    }
+   ]
+  },
+  {
+   "id": "decide_ration",
+   "type": "decide",
+   "variable": "ration",
+   "prompt": "Soll die Bevölkerung rationiert werden?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine Rationierung"
+    },
+    {
+     "value": 5,
+     "label": "Milde Rationierung (Bedarf minus 5)"
+    },
+    {
+     "value": 10,
+     "label": "Strenge Rationierung (Bedarf minus 10)"
+    }
+   ]
+  },
+  {
+   "id": "proposal",
+   "type": "write",
+   "minWords": 80,
+   "maxWords": 120,
+   "xp": 40,
+   "prompt": "Schreiben Sie in 80 bis 120 Wörtern Ihre Empfehlung an den Rat. Begründen Sie Ihre drei Entscheidungen (Hilfe, Zukauf, Rationierung) mit den Zahlen aus dem Protokoll und gehen Sie auf mindestens eine Alternative ein.",
+   "requiredFacts": [
+    "60",
+    "45",
+    "Birkenfurt"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "evidence",
+    "consistency",
+    "alternatives"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, Zahlen aus dem Protokoll und Ton. Eine inhaltliche Bewertung Ihrer Grammatik ist offline nicht möglich."
+  },
+  {
+   "id": "opposition",
+   "type": "write",
+   "minWords": 40,
+   "maxWords": 80,
+   "xp": 30,
+   "prompt": "Antworten Sie auf den Einwand in 40 bis 80 Wörtern. Räumen Sie zuerst ein, was daran berechtigt ist (Konzession), und entkräften Sie ihn dann mit einem Gegenargument.",
+   "challenges": [
+    {
+     "when": "aid>=20 && margin<10",
+     "text": "Ratsfrau Brandt wendet ein: „Wenn wir 20 Einheiten abgeben, bleibt uns beim kleinsten Rückschlag nichts mehr. Wollen Sie die eigene Bevölkerung gefährden, nur um Fremden zu helfen?“",
+     "keywords": [
+      "Rückschlag",
+      "Bevölkerung",
+      "Vorrat",
+      "Reserve"
+     ]
+    },
+    {
+     "when": "aid==0",
+     "text": "Der Bote aus Birkenfurt wendet ein: „Sie haben mehr, als Sie brauchen, und lassen uns trotzdem im Stich. Ist das Ihre Vorstellung von Nachbarschaft?“",
+     "keywords": [
+      "Nachbarn",
+      "Verantwortung",
+      "Hilfe",
+      "Überschuss"
+     ]
+    },
+    {
+     "when": "import>0",
+     "text": "Kassenwart Voss wendet ein: „Dieser Händler hat uns schon einmal Ware geliefert, die nicht gereicht hat. Wie können Sie sich auf ihn verlassen?“",
+     "keywords": [
+      "Händler",
+      "Risiko",
+      "Lieferung",
+      "Vertrauen"
+     ]
+    },
+    {
+     "when": "",
+     "text": "Der alte Müller wendet ein: „Ihr Vorschlag klingt vernünftig. Aber was geschieht, wenn eine Straße gesperrt wird und nichts mehr ankommt?“",
+     "keywords": [
+      "Straße",
+      "Plan",
+      "Reserve",
+      "Risiko"
+     ]
+    }
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "coherence",
+    "register",
+    "alternatives",
+    "responsiveness"
+   ],
+   "fallback": "Ihre Antwort wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, Ton und ob Sie die Begriffe des Einwands aufgreifen."
+  },
+  {
+   "id": "event_road",
+   "type": "event",
+   "set": {
+    "import": 0
+   },
+   "text": [
+    "Eilmeldung: Ein Erdrutsch hat die Handelsstraße verschüttet. Der Händler kann nicht durchkommen; ein Zukauf ist in dieser Woche unmöglich.",
+    "Der Rat bittet Sie, Ihre Entscheidungen zu überprüfen."
+   ]
+  },
+  {
+   "id": "adapt_aid",
+   "type": "decide",
+   "variable": "aid",
+   "prompt": "Wie viele Einheiten kann Eisenhain unter diesen Umständen abgeben?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine Hilfe"
+    },
+    {
+     "value": 10,
+     "label": "10 Einheiten"
+    },
+    {
+     "value": 20,
+     "label": "20 Einheiten"
+    }
+   ]
+  },
+  {
+   "id": "adapt_ration",
+   "type": "decide",
+   "variable": "ration",
+   "prompt": "Wie streng soll rationiert werden?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine Rationierung"
+    },
+    {
+     "value": 5,
+     "label": "Milde Rationierung (Bedarf minus 5)"
+    },
+    {
+     "value": 10,
+     "label": "Strenge Rationierung (Bedarf minus 10)"
+    }
+   ]
+  },
+  {
+   "id": "mediation",
+   "type": "write",
+   "minWords": 60,
+   "maxWords": 100,
+   "xp": 30,
+   "prompt": "Fassen Sie für eine unbeteiligte Bewohnerin in 60 bis 100 Wörtern neutral zusammen, welche beiden Standpunkte es gab (Ihren und den Einwand) und wie der Rat entschieden hat. Bewerten Sie nicht.",
+   "requiredFacts": [
+    "Birkenfurt"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihre Zusammenfassung wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter und Ton. Ob sie wirklich neutral ist, kann nur ein Mensch oder ein Sprachmodell beurteilen."
+  },
+  {
+   "id": "resolve",
+   "type": "resolve",
+   "objective": "margin>=0",
+   "xpSuccess": 40,
+   "emeralds": 6
+  }
+ ]
+}
