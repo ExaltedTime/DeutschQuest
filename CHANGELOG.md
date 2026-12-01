@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.0
+* **Speaking and listening (M5).** Listening exercise *Der Funkspruch* (spoken by the player's own computer; text shown only as a counted help), push-to-talk speech input in the writing screen (opt-in twice, bounded clips, transcript reviewed before submitting), gateway transcription path with the same budget and pacing, local German TTS (Windows System.Speech / macOS `say`), export and deletion of a player's learning data. See `docs/VOICE.md` for privacy and for what is **not yet verified** (the microphone, audible TTS and the new button on a real Windows client).
+* Language check tool now covers scenario files. 128 unit tests.
+
 ## 2.8.0
 * **Content adapters (M4).** *Lagerbericht*: right-click any container (chest, barrel, modded storage with an item handler) with the Aufgabenstempel; the game counts the contents, picks the two least-stocked items below 64, and starts a scenario built from those verified numbers (number questions computed from them, two order decisions, a formal requisition letter, deterministic resolution). Repeatable once per real day for rewards. Scenario engine gained `{variable}`/`{name:key}` placeholders, `answerExpr` and `repeat`.
 * **Milestone advancements** (`deutschquest:first_text`, `council_started`, `council_done`, `storage_done`, `secure_1`, `secure_5`) and a new FTB Quests chapter **Kapitel 8 · Worte und Taten** that uses them; other mods and datapacks can hook them too. Quest installer version 4.

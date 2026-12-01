@@ -18,7 +18,7 @@ final class ScenarioTestDriver implements Net.TestDriver {
     ScenarioTestDriver(String profile) {
         this.profile = profile;
         // aid, import, ration, then (after the road closes) aid, ration
-        this.decisions = profile.equals("storage") ? new int[] {48, 16} : profile.equals("weak") ? new int[] {20, 25, 0, 20, 0} : new int[] {10, 15, 5, 10, 5};
+        this.decisions = profile.equals("funk") ? new int[] {3} : profile.equals("storage") ? new int[] {48, 16} : profile.equals("weak") ? new int[] {20, 25, 0, 20, 0} : new int[] {10, 15, 5, 10, 5};
     }
 
     private static String plain(List<Component> lines) {
@@ -30,6 +30,8 @@ final class ScenarioTestDriver implements Net.TestDriver {
     @Override
     public int choose(List<Component> lines, List<String> options) {
         String t = plain(lines);
+        if (options.get(0).equals("Anhören")) return 0; // listening stage: play it once
+        if (options.get(0).equals("Noch einmal anhören")) return 1; // then go on to the questions
         if (options.size() == 1 || options.get(0).startsWith("Beginnen") || options.get(0).startsWith("Weiter")) {
             if (t.contains("Rückmeldung") || t.contains("Rat hat entschieden")) {
                 DeutschQuest.LOGGER.info("[test:{}] {}", profile, t);
@@ -53,6 +55,7 @@ final class ScenarioTestDriver implements Net.TestDriver {
         for (int ans : new int[] {15, 5, 25}) {
             // the questions are asked in order; answer from the fixed facts of the council scenario
         }
+        if (profile.equals("funk")) return t.contains("Stunden") ? "5" : t.contains("nicht verletzt") ? "11" : "3";
         if (profile.equals("storage")) return t.contains("Eisenbarren") ? "44" : "14";
         if (t.contains("nach Abzug")) return "15";
         if (t.contains("Lücke")) return "5";
@@ -66,6 +69,11 @@ final class ScenarioTestDriver implements Net.TestDriver {
         }
         int n = write++;
         DeutschQuest.LOGGER.info("[test:{}] writing {} ({}-{} words)", profile, n, min, max);
+        if (profile.equals("funk")) {
+            return "Die Leitstelle Nord der Küstenwache hat einen Notruf des Segelschiffs Möwe erhalten. An Bord befinden sich 14 Personen, von denen drei verletzt seien, und das Schiff treibt etwa 35 Seemeilen südlich der Insel. "
+                    + "Der Kapitän habe ausrichten lassen, er bleibe an Bord, solange noch jemand gerettet werden müsse. Da das Rettungsschiff sieben Seemeilen pro Stunde zurücklegt, wird es die Möwe nach fünf Stunden erreichen, sodass zunächst die Verletzten übergesetzt werden sollen. "
+                    + "Die Einsatzleitung setzt drei Rettungsboote ein, die jeweils sechs Personen aufnehmen; deshalb passen alle 14 Personen hinein. Die Leitstelle werde den Verlauf weiter protokollieren.";
+        }
         if (profile.equals("storage")) {
             return "Sehr geehrte Damen und Herren, bei der Zählung des Lagers hat sich gezeigt, dass von den Eisenbarren nur 20 Stück vorhanden sind, während von den Fackeln 50 Stück lagern. "
                     + "Da der Mindestbestand von 64 Stück unterschritten wird, bitte ich Sie höflich, 48 Eisenbarren und 16 Fackeln zu liefern, sodass beide Bestände wieder aufgefüllt sind. "

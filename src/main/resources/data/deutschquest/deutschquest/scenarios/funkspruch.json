@@ -1,0 +1,109 @@
+{
+ "id": "funkspruch",
+ "version": 1,
+ "repeat": "once",
+ "title": "Der Funkspruch",
+ "cefr": "C1",
+ "skills": [
+  "reading.comprehension",
+  "grammar.mood.subjunctive1",
+  "discourse.register",
+  "grammar.syntax.subordinate"
+ ],
+ "facts": {
+  "aboard": 14,
+  "injured": 3,
+  "distance": 35,
+  "speed": 7,
+  "boats": 1,
+  "seats": 6
+ },
+ "derived": {
+  "hours": "distance/speed",
+  "healthy": "aboard-injured",
+  "capacity": "boats*seats",
+  "needed": "(aboard+seats-1)/seats"
+ },
+ "stages": [
+  {
+   "id": "hoeren",
+   "type": "read",
+   "audio": true,
+   "text": [
+    "Hier ist die Küstenwache, Leitstelle Nord. Wir haben soeben einen Notruf des Segelschiffs Möwe erhalten.",
+    "An Bord befinden sich {aboard} Personen, von denen {injured} verletzt sind. Das Schiff ist leckgeschlagen und treibt etwa {distance} Seemeilen südlich der Insel.",
+    "Das Rettungsschiff läuft mit {speed} Seemeilen pro Stunde. Jedes seiner Rettungsboote kann {seats} Personen aufnehmen; wie viele Boote eingesetzt werden, entscheidet die Einsatzleitung.",
+    "Der Kapitän der Möwe lässt ausrichten, er bleibe an Bord, solange noch jemand gerettet werden müsse. Die Verletzten sollten zuerst übergesetzt werden."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Stunden braucht das Rettungsschiff bis zur Möwe?",
+     "answerExpr": "hours",
+     "hint": "Entfernung geteilt durch Geschwindigkeit."
+    },
+    {
+     "q": "Wie viele Personen an Bord sind nicht verletzt?",
+     "answerExpr": "healthy",
+     "hint": "Alle Personen minus Verletzte."
+    },
+    {
+     "q": "Wie viele Rettungsboote werden mindestens gebraucht, um alle Personen an Bord aufzunehmen?",
+     "answerExpr": "needed",
+     "hint": "Personen an Bord geteilt durch Plätze je Boot, aufgerundet."
+    }
+   ]
+  },
+  {
+   "id": "einsatz",
+   "type": "decide",
+   "variable": "boats",
+   "prompt": "Wie viele Rettungsboote setzt die Einsatzleitung ein? Jedes nimmt {seats} Personen auf; an Bord der Möwe sind {aboard} Personen.",
+   "options": [
+    {
+     "value": 1,
+     "label": "1 Boot"
+    },
+    {
+     "value": 2,
+     "label": "2 Boote"
+    },
+    {
+     "value": 3,
+     "label": "3 Boote"
+    },
+    {
+     "value": 4,
+     "label": "4 Boote"
+    }
+   ]
+  },
+  {
+   "id": "bericht",
+   "type": "write",
+   "minWords": 60,
+   "maxWords": 110,
+   "xp": 40,
+   "prompt": "Verfassen Sie für das Logbuch der Küstenwache einen Bericht über den Funkspruch. Geben Sie dabei die Aussage des Kapitäns in indirekter Rede wieder (Konjunktiv I), nennen Sie die Zahlen aus dem Funkspruch und beschreiben Sie, was als Nächstes geschehen soll.",
+   "requiredFacts": [
+    "{aboard}",
+    "{distance}"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "evidence"
+   ],
+   "fallback": "Ihr Bericht wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Funkspruch und der förmliche Ton. Den Konjunktiv I kann nur das Sprachmodell zuverlässig beurteilen."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "capacity>=aboard",
+   "xpSuccess": 30,
+   "emeralds": 2
+  }
+ ]
+}

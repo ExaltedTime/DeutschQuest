@@ -67,6 +67,8 @@ public final class PlayerData {
     public int punishLevel = -1;
     /** Hard questions: passages vanish before the question, more options with matched distractors, typed answers earlier. */
     public boolean hardQuestions = true;
+    /** The player allowed their recordings to be sent to the speech-to-text service (off until they turn it on). */
+    public boolean voiceConsent;
     /** A scenario run in progress (JSON, see scenario/ScenarioSession) and the scenarios completed. */
     public String scenarioState = "";
     public final java.util.Set<String> scenariosDone = new java.util.HashSet<>();
@@ -262,6 +264,7 @@ public final class PlayerData {
         n.putLong("sleepOkUntil", sleepOkUntil);
         n.putInt("punishLevel", punishLevel);
         n.putBoolean("hardQuestions", hardQuestions);
+        n.putBoolean("voiceConsent", voiceConsent);
         n.putString("scenarioState", scenarioState);
         ListTag doneList = new ListTag();
         for (String x : scenariosDone) {
@@ -346,6 +349,7 @@ public final class PlayerData {
         d.sleepOkUntil = n.getLong("sleepOkUntil");
         d.punishLevel = n.contains("punishLevel") ? n.getInt("punishLevel") : -1;
         d.hardQuestions = !n.contains("hardQuestions") || n.getBoolean("hardQuestions");
+        d.voiceConsent = n.getBoolean("voiceConsent");
         d.scenarioState = n.getString("scenarioState");
         CompoundTag rd = n.getCompound("scenarioRewardDay");
         for (String k : rd.getAllKeys()) {

@@ -51,7 +51,13 @@ public final class DeutschQuestClient {
             Vocab.ensureLoaded();
             showCrosshair = !net.minecraftforge.fml.ModList.get().isLoaded("jade");
             Net.clientQuestion = q -> Minecraft.getInstance().setScreen(new QuestionScreen(q.lines(), q.options(), q.canHint()));
-            Net.clientWrite = w -> Minecraft.getInstance().setScreen(new WritingScreen(w.title(), w.lines(), w.minWords(), w.maxWords(), w.initial()));
+            Net.clientWrite = w -> Minecraft.getInstance().setScreen(new WritingScreen(w.title(), w.lines(), w.minWords(), w.maxWords(), w.initial(), w.voice()));
+            Net.clientSpeak = m -> Tts.speak(m.text(), m.rate());
+            Net.clientTranscript = t -> {
+                if (Minecraft.getInstance().screen instanceof WritingScreen ws) {
+                    ws.onTranscript(t.text(), t.message());
+                }
+            };
             Net.clientHint = h -> {
                 if (Minecraft.getInstance().screen instanceof QuestionScreen qs) {
                     qs.setHint(h.text());

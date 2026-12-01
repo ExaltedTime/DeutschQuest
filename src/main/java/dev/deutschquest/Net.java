@@ -57,7 +57,13 @@ public final class Net {
     }
 
     /** Server -> client: open the multi-line writing screen. */
-    public record Write(String title, List<Component> lines, int minWords, int maxWords, String initial) {}
+    public record Write(String title, List<Component> lines, int minWords, int maxWords, String initial, boolean voice) {}
+    /** Server -> client: read this German text aloud with the computer's own voice (rate -10..10). */
+    public record Speak(String text, int rate) {}
+    /** Client -> server: one chunk of a recorded clip (WAV, 16 kHz mono), only while a writing screen is open and the player allowed voice upload. */
+    public record Voice(int seq, int total, byte[] data) {}
+    /** Server -> client: the transcript of the clip (text) or a short explanation why there is none. */
+    public record Transcript(String text, String message) {}
     /** Client -> server: the written text (action 0) or "later" (action 1). */
     public record Submit(int action, String text) {}
 
@@ -77,6 +83,8 @@ public final class Net {
     public static java.util.function.Consumer<Question> clientQuestion = q -> {};
     public static java.util.function.Consumer<Hint> clientHint = h -> {};
     public static java.util.function.Consumer<Write> clientWrite = w -> {};
+    public static java.util.function.Consumer<Speak> clientSpeak = m -> {};
+    public static java.util.function.Consumer<Transcript> clientTranscript = m -> {};
     private static final Map<UUID, java.util.function.Consumer<String>> TEXT_DIALOGS = new HashMap<>();
     private static final Map<UUID, java.util.function.BiConsumer<Integer, String>> WRITERS = new HashMap<>();
 
@@ -104,6 +112,7 @@ public final class Net {
             b.writeVarInt(m.minWords());
             b.writeVarInt(m.maxWords());
             b.writeUtf(m.initial(), 4000);
+            b.writeBoolean(m.voice());
         }, b -> {
             String t = b.readUtf(200);
             int n = b.readVarInt();
@@ -111,7 +120,7 @@ public final class Net {
             for (int i = 0; i < n; i++) {
                 l.add(b.readComponent());
             }
-            return new Write(t, l, b.readVarInt(), b.readVarInt(), b.readUtf(4000));
+            return new Write(t, l, b.readVarInt(), b.readVarInt(), b.readUtf(4000), b.readBoolean());
         }, (m, ctx) -> handle(ctx, () -> clientWrite.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Submit.class, (m, b) -> {
             b.writeByte(m.action());
@@ -135,6 +144,45 @@ public final class Net {
                     ctx.get().enqueueWork(() -> onAction(player, m.action()));
                     ctx.get().setPacketHandled(true);
                 }, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, Speak.class, (m, b) -> {
+            b.writeUtf(m.text(), 2000);
+            b.writeVarInt(m.rate());
+        }, b -> new Speak(b.readUtf(2000), b.readVarInt()), (m, ctx) -> handle(ctx, () -> clientSpeak.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Voice.class, (m, b) -> {
+            b.writeVarInt(m.seq());
+            b.writeVarInt(m.total());
+            b.writeByteArray(m.data());
+        }, b -> new Voice(b.readVarInt(), b.readVarInt(), b.readByteArray(dev.deutschquest.voice.ChunkAssembler.CHUNK)), (m, ctx) -> {
+            ServerPlayer player = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> VoiceService.onChunk(player, m.seq(), m.total(), m.data()));
+            ctx.get().setPacketHandled(true);
+        }, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, Transcript.class, (m, b) -> {
+            b.writeUtf(m.text(), 2000);
+            b.writeUtf(m.message(), 400);
+        }, b -> new Transcript(b.readUtf(2000), b.readUtf(400)), (m, ctx) -> handle(ctx, () -> clientTranscript.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    /** Asks the player's client to read a text aloud. In tests the text is only logged. */
+    public static void speak(ServerPlayer p, String text, int rate) {
+        if (testDriver != null) {
+            DeutschQuest.LOGGER.info("[test] speak: {}", text);
+            return;
+        }
+        if (supportsScreen(p)) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Speak(text, rate));
+        }
+    }
+
+    public static void sendTranscript(ServerPlayer p, String text, String message) {
+        if (supportsScreen(p)) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Transcript(text, message));
+        }
+    }
+
+    /** True while this player has a writing screen open (the only time a recording is accepted). */
+    public static boolean isWriting(UUID id) {
+        return WRITERS.containsKey(id);
     }
 
     private static void handle(Supplier<NetworkEvent.Context> ctx, Runnable r) {
@@ -162,7 +210,7 @@ public final class Net {
             return false;
         }
         WRITERS.put(p.getUUID(), handler);
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Write(title, lines, minWords, maxWords, initial));
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Write(title, lines, minWords, maxWords, initial, VoiceService.allowed(p)));
         return true;
     }
 

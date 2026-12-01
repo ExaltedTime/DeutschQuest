@@ -60,6 +60,8 @@ public final class ScenarioSession {
     public List<Evaluation> evaluations() { return List.copyOf(evaluations); }
     public String text(String stageId) { return texts.get(stageId); }
     public boolean assistedNumbers() { return assistedNumbers; }
+    /** The player used a help (read the transcript of a listening text): the stage then counts as assisted. */
+    public void assist() { assistedNumbers = true; }
 
     private void recompute() {
         for (Map.Entry<String, String> d : scenario.derived.entrySet()) {

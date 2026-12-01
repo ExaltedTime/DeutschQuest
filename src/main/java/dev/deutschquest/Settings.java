@@ -46,6 +46,8 @@ public final class Settings {
     public static double llmHoursToExhaust = 5.0;
     public static int llmDailyTokens = 160_000;
     public static int llmDailyRequests = 800;
+    /** Server-wide switch for speech-to-text. Off by default; each player must also opt in (menu > Einstellungen). */
+    public static boolean voiceUpload = false;
     /** After an emergency-call question (near death) the next one cannot come for this many seconds. */
     public static int emergencyCooldownSeconds = 900;
     public static double structureBookChance = 0.35;
@@ -89,6 +91,7 @@ public final class Settings {
                     llmHoursToExhaust = o.has("llmHoursToExhaust") ? Math.max(0.5, o.get("llmHoursToExhaust").getAsDouble()) : llmHoursToExhaust;
                     llmDailyTokens = o.has("llmDailyTokens") ? o.get("llmDailyTokens").getAsInt() : llmDailyTokens;
                     llmDailyRequests = o.has("llmDailyRequests") ? o.get("llmDailyRequests").getAsInt() : llmDailyRequests;
+                    voiceUpload = o.has("voiceUpload") ? o.get("voiceUpload").getAsBoolean() : voiceUpload;
                     structureBooks = o.has("structureBooks") ? o.get("structureBooks").getAsBoolean() : structureBooks;
                     structureBookChance = o.has("structureBookChance") ? o.get("structureBookChance").getAsDouble() : structureBookChance;
                     bossHealth = o.has("bossHealth") ? o.get("bossHealth").getAsFloat() : bossHealth;
@@ -122,6 +125,7 @@ public final class Settings {
                           "llmHoursToExhaust": 5.0,
                           "llmDailyTokens": 160000,
                           "llmDailyRequests": 800,
+                          "voiceUpload": false,
                           "structureBooks": true,
                           "structureBookChance": 0.35,
                           "bossHealth": 100,

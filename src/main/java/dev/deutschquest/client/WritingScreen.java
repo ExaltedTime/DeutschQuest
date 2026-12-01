@@ -23,13 +23,21 @@ public class WritingScreen extends Screen {
     private MultiLineEditBox box;
     private Button submit;
     private boolean sent;
+    private final boolean voice;
+    private final Mic mic = new Mic();
+    private Button micButton;
+    private String micStatus = "";
+    private boolean waiting;
+    private boolean wasRecording;
+    private long waitingSince;
 
-    public WritingScreen(String title, List<Component> lines, int min, int max, String initial) {
+    public WritingScreen(String title, List<Component> lines, int min, int max, String initial, boolean voice) {
         super(Component.literal(title));
         this.lines = lines;
         this.min = min;
         this.max = max;
         this.initial = initial == null ? "" : initial;
+        this.voice = voice;
     }
 
     @Override
@@ -65,7 +73,49 @@ public class WritingScreen extends Screen {
         addRenderableWidget(box);
         setInitialFocus(box);
         submit = addRenderableWidget(Button.builder(Component.literal("Abgeben"), b -> send(0)).bounds(width / 2 - w / 2, height - 36, w / 2 - 3, 20).build());
+        if (voice) {
+            micButton = addRenderableWidget(Button.builder(Component.literal("● Sprechen"), b -> toggleMic()).bounds(width / 2 + w / 2 - 110, height - 60, 110, 18).build());
+        }
         addRenderableWidget(Button.builder(Component.literal("Später weiterschreiben"), b -> send(1)).bounds(width / 2 + 3, height - 36, w / 2 - 3, 20).build());
+    }
+
+    private void toggleMic() {
+        if (waiting) {
+            return;
+        }
+        if (!mic.running()) {
+            String err = mic.start();
+            micStatus = err == null ? "" : err;
+            return;
+        }
+        micRunningStop();
+    }
+
+    private void micRunningStop() {
+        byte[] wav = mic.stop();
+        if (wav == null) {
+            micStatus = "Die Aufnahme war zu kurz.";
+            return;
+        }
+        int total = (wav.length + dev.deutschquest.voice.ChunkAssembler.CHUNK - 1) / dev.deutschquest.voice.ChunkAssembler.CHUNK;
+        for (int i = 0; i < total; i++) {
+            int from = i * dev.deutschquest.voice.ChunkAssembler.CHUNK;
+            Net.CHANNEL.sendToServer(new Net.Voice(i, total, java.util.Arrays.copyOfRange(wav, from, Math.min(wav.length, from + dev.deutschquest.voice.ChunkAssembler.CHUNK))));
+        }
+        waiting = true;
+        waitingSince = System.currentTimeMillis();
+        micStatus = "Wird erkannt …";
+    }
+
+    /** The server's transcript arrives here: it is appended to the text, where the player can read and correct it before submitting. */
+    public void onTranscript(String text, String message) {
+        waiting = false;
+        micStatus = message == null ? "" : message;
+        if (text != null && !text.isBlank() && box != null) {
+            String old = box.getValue();
+            box.setValue(old.isBlank() ? text : old.stripTrailing() + " " + text);
+            micStatus = "Erkannt. Bitte lesen und korrigieren, bevor Sie abgeben.";
+        }
     }
 
     private int words() {
@@ -88,13 +138,40 @@ public class WritingScreen extends Screen {
     @Override
     public void tick() {
         super.tick();
+        if (micButton != null) {
+            boolean now = mic.running();
+            if (now) {
+                micButton.setMessage(Component.literal("■ Stopp (" + mic.seconds() + " s)"));
+            } else if (waiting) {
+                micButton.setMessage(Component.literal("… erkenne"));
+            } else {
+                micButton.setMessage(Component.literal("● Sprechen"));
+            }
+            if (waiting && System.currentTimeMillis() - waitingSince > 45_000) {
+                waiting = false;
+                micStatus = "Keine Antwort erhalten. Tippen Sie den Text oder versuchen Sie es noch einmal.";
+            }
+            micButton.active = !waiting;
+            if (wasRecording && !now && !waiting) { // the clip ended by itself at the maximum length: send it as if the player had pressed stop
+                wasRecording = false;
+                micRunningStop();
+            }
+            wasRecording = now;
+        }
         if (submit != null) {
             submit.active = words() >= min && words() <= max + 20;
         }
     }
 
     @Override
+    public void removed() {
+        mic.cancel();
+        super.removed();
+    }
+
+    @Override
     public void onClose() {
+        mic.cancel();
         if (!sent) { // Esc: keep the draft
             sent = true;
             Net.CHANNEL.sendToServer(new Net.Submit(1, box == null ? "" : box.getValue()));
@@ -123,5 +200,14 @@ public class WritingScreen extends Screen {
         int n = words();
         int color = n >= min && n <= max + 20 ? 0xFF55FF55 : 0xFFFF5555;
         g.drawString(f, n + " Wörter (" + min + "–" + max + ")", width / 2 - w / 2, height - 48, color, true);
+        if (voice) {
+            if (mic.running()) {
+                int bar = (int) (mic.level() * 100);
+                g.fill(width / 2 - w / 2, height - 58, width / 2 - w / 2 + bar, height - 54, 0xFFFF5555);
+                g.drawString(f, "Aufnahme läuft …", width / 2 - w / 2, height - 70, 0xFFFF5555, true);
+            } else if (!micStatus.isEmpty()) {
+                g.drawString(f, micStatus, width / 2 - w / 2, height - 70, 0xFFFFFF55, true);
+            }
+        }
     }
 }

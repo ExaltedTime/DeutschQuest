@@ -20,6 +20,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `llmEnabled` | `false` | Optional LLM feedback (Groq). Needs the key in the environment variable `GROQ_API_KEY`. Not used by gameplay until M3. |
 | `llmModel` | `openai/gpt-oss-20b` | Model for feedback. |
 | `llmHoursToExhaust` | `5.0` | The daily token allowance is spread over this many hours of active play. |
+| `voiceUpload` | `false` | Allows speech-to-text in the writing screen (also needs `llmEnabled`); each player must opt in too. See VOICE.md. |
 | `llmDailyTokens` / `llmDailyRequests` | `160000` / `800` | Hard daily caps of the quota ledger. |
 | `adaptiveSelection` | `true` | Choose the next question with the adaptive model (weakness, review urgency, transfer gap, novelty) instead of at random. |
 | `structureBooks` | `true` | Vanilla structure chests may contain a Fundstück book. |

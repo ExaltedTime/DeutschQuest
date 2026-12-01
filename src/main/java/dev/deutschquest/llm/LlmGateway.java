@@ -134,6 +134,90 @@ public final class LlmGateway {
         return new Handle(player, gen, out);
     }
 
+    /** Result of a speech-to-text call: the text, or a non-punitive reason why there is none. */
+    public record Transcription(String text, Reason reason, String detail) {
+        public boolean ok() { return reason == null; }
+    }
+
+    private final java.util.Set<UUID> transcribing = ConcurrentHashMap.newKeySet();
+
+    /** Budget units for a clip: audio seconds are billed separately by the provider, but they spend the same play-time allowance (15 units per second, at least 100). */
+    public static int transcriptionCost(int seconds) {
+        return Math.max(100, seconds * 15);
+    }
+
+    /** Transcribes a short recorded clip. Same budget, pacing and failure rules as {@link #evaluate}; one clip per player at a time; no retry (the player can simply record again). */
+    public CompletableFuture<Transcription> transcribe(UUID player, byte[] wav, int seconds) {
+        if (!config.enabled()) {
+            return CompletableFuture.completedFuture(new Transcription("", Reason.DISABLED, "LLM features are switched off"));
+        }
+        if (!transcribing.add(player)) {
+            return CompletableFuture.completedFuture(new Transcription("", Reason.BUSY, "a recording is already being transcribed"));
+        }
+        int cost = transcriptionCost(seconds);
+        if (pacer != null && !pacer.tryAcquire(cost, PlayPacer.Priority.HIGH)) {
+            transcribing.remove(player);
+            return CompletableFuture.completedFuture(new Transcription("", Reason.PACED, "spread over play time"));
+        }
+        QuotaLedger.Reservation res = ledger.tryReserve(cost);
+        if (res == null) {
+            if (pacer != null) {
+                pacer.refund(cost);
+            }
+            transcribing.remove(player);
+            boolean waiting = clock.getAsLong() < ledger.blockedUntilMillis();
+            return CompletableFuture.completedFuture(new Transcription("", waiting ? Reason.RATE_LIMITED : Reason.BUDGET, "budget"));
+        }
+        CompletableFuture<Transcription> out = new CompletableFuture<>();
+        long gen = generation.getOrDefault(player, 0L);
+        try {
+            pool.execute(() -> {
+                try {
+                    RawResponse raw = provider.transcribe(wav, "clip.wav", "de").orTimeout(config.deadline().toMillis() * 2, TimeUnit.MILLISECONDS).get();
+                    ledger.settle(res, cost);
+                    if (generation.getOrDefault(player, 0L) != gen) {
+                        out.complete(new Transcription("", Reason.CANCELLED, "cancelled"));
+                    } else {
+                        out.complete(new Transcription(sanitize(raw.content()), null, ""));
+                    }
+                } catch (java.util.concurrent.ExecutionException | java.util.concurrent.CancellationException e) {
+                    LlmException f = GroqProvider.unwrap(e);
+                    if (f.kind() == LlmException.Kind.RATE_LIMITED) {
+                        ledger.blockFor(f.retryAfterMillis() > 0 ? f.retryAfterMillis() : 30_000);
+                    }
+                    ledger.settle(res, f.kind() == LlmException.Kind.TIMEOUT ? cost : 0);
+                    out.complete(new Transcription("", reasonOf(f), f.getMessage()));
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    ledger.settle(res, 0);
+                    out.complete(new Transcription("", Reason.CANCELLED, "interrupted"));
+                } catch (Throwable t) {
+                    ledger.settle(res, cost);
+                    out.complete(new Transcription("", Reason.NETWORK, "internal error: " + t.getClass().getSimpleName()));
+                } finally {
+                    transcribing.remove(player);
+                }
+            });
+        } catch (RejectedExecutionException e) {
+            ledger.cancel(res);
+            if (pacer != null) {
+                pacer.refund(cost);
+            }
+            transcribing.remove(player);
+            return CompletableFuture.completedFuture(new Transcription("", Reason.BUSY, "too many requests queued"));
+        }
+        return out;
+    }
+
+    /** A transcript is player text: no control or formatting characters, no leading slash, bounded length. */
+    static String sanitize(String t) {
+        String c = t == null ? "" : t.replaceAll("[\\p{Cntrl}\u00a7]", " ").replaceAll("\\s+", " ").strip();
+        while (c.startsWith("/")) {
+            c = c.substring(1).strip();
+        }
+        return c.length() > 1500 ? c.substring(0, 1500) : c;
+    }
+
     /** A new generation: results of earlier evaluations of this player are recognised as stale ({@link #isStale}). Pending ones finish as CANCELLED. */
     public void cancel(UUID player) {
         generation.merge(player, 1L, Long::sum);

@@ -56,3 +56,5 @@ Re-run both tools after changing content. A human reader with good German remain
 ## Budget note
 
 Checking, calibration, re-runs and the API tests used about 195,000 tokens of the Groq allowance today, spread over three models. The game itself will use far less (see the pacing in `LLM_GATEWAY.md`).
+
+Language-check note: LanguageTool flags "Wie viele Stück" (DE_AGREEMENT); Stück is an invariant measure word, so this is a false positive.

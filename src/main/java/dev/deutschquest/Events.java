@@ -95,6 +95,7 @@ public class Events {
         Work.forget(id);
         Quiz.forget(id);
         Lore.forget(id);
+        VoiceService.forget(id);
         ScenarioService.forget(id);
         if (dev.deutschquest.LlmService.gateway() != null) {
             dev.deutschquest.LlmService.gateway().cancel(id);

@@ -27,7 +27,8 @@ public final class Scenario {
                         int minWords, int maxWords, List<String> requiredFacts, List<Challenge> challenges, // WRITE
                         List<String> rubric, String fallbackDe, int xp, // WRITE: rubric dimensions, local feedback text, bounded XP
                         Map<String, Integer> set,                       // EVENT: variables to set
-                        String objective, int xpSuccess, int emeralds) {}
+                        String objective, int xpSuccess, int emeralds,
+                        boolean audio) {}                               // READ: the text is spoken (a listening exercise) instead of shown
 
     public final String id;
     public final String title;
@@ -110,7 +111,8 @@ public final class Scenario {
                 s.has("minWords") ? s.get("minWords").getAsInt() : 0, s.has("maxWords") ? s.get("maxWords").getAsInt() : 0,
                 s.has("requiredFacts") ? strings(s.getAsJsonArray("requiredFacts")) : List.of(), ch,
                 s.has("rubric") ? strings(s.getAsJsonArray("rubric")) : List.of(), str(s, "fallback"), s.has("xp") ? s.get("xp").getAsInt() : 0, set,
-                str(s, "objective"), s.has("xpSuccess") ? s.get("xpSuccess").getAsInt() : 0, s.has("emeralds") ? s.get("emeralds").getAsInt() : 0);
+                str(s, "objective"), s.has("xpSuccess") ? s.get("xpSuccess").getAsInt() : 0, s.has("emeralds") ? s.get("emeralds").getAsInt() : 0,
+                s.has("audio") && s.get("audio").getAsBoolean());
     }
 
     private static String str(JsonObject o, String k) {

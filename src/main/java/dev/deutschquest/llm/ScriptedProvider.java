@@ -72,6 +72,30 @@ public final class ScriptedProvider implements LanguageProvider {
         return s == null ? CompletableFuture.failedFuture(new LlmException(LlmException.Kind.NETWORK, "no script")) : s.get();
     }
 
+    private volatile Supplier<CompletableFuture<RawResponse>> transcript;
+    private final AtomicInteger transcribeCalls = new AtomicInteger();
+
+    /** Script the speech-to-text reply. */
+    public ScriptedProvider transcript(String text) {
+        transcript = () -> CompletableFuture.completedFuture(new RawResponse(text, Usage.NONE, "scripted-stt"));
+        return this;
+    }
+
+    public ScriptedProvider transcriptFails(LlmException e) {
+        transcript = () -> CompletableFuture.failedFuture(e);
+        return this;
+    }
+
+    public int transcribeCalls() {
+        return transcribeCalls.get();
+    }
+
+    @Override
+    public CompletableFuture<RawResponse> transcribe(byte[] audio, String filename, String languageHint) {
+        transcribeCalls.incrementAndGet();
+        return transcript == null ? CompletableFuture.failedFuture(new LlmException(LlmException.Kind.NETWORK, "no script")) : transcript.get();
+    }
+
     @Override
     public String name() {
         return "scripted";

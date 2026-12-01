@@ -32,6 +32,22 @@ def segments(only):
             if line.startswith('#') or not line.strip():
                 continue
             yield i, line.rstrip('\n').split('|')
+    if not only or 'scenarios' in only:
+        def walk(o, path):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ('text', 'q', 'hint', 'prompt', 'label', 'fallback', 'title') and isinstance(v, (str, list)):
+                        for j, t in enumerate(v if isinstance(v, list) else [v]):
+                            t = re.sub(r'\{[^}]*\}', '12', t)  # placeholders stand for numbers or item names
+                            yield f'{path}/{k}{j}', t
+                    else:
+                        yield from walk(v, path + '/' + k)
+            elif isinstance(o, list):
+                for j, v in enumerate(o):
+                    yield from walk(v, f'{path}[{j}]')
+        for f in sorted(glob.glob(DATA + '/scenarios/*.json')):
+            for loc, t in walk(json.load(open(f, encoding='utf-8')), ''):
+                yield 'scenarios', f'{os.path.basename(f)}:{loc}', t
     if not only or 'lore' in only:
         for f in sorted(glob.glob(DATA + '/lore/*.tsv')):
             for i, p in tsv(f):

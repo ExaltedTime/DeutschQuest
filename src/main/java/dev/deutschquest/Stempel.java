@@ -91,6 +91,8 @@ public final class Stempel {
             options.add("Szenario fortsetzen: Der Rat der Grenzstadt");
             actions.add(() -> ScenarioService.resume(p));
         }
+        options.add("Hörübung: Der Funkspruch");
+        actions.add(() -> ScenarioService.offerListening(p));
         options.add("KI-Status und Budget");
         actions.add(() -> status(p));
         options.add("Einstellungen");
@@ -160,22 +162,69 @@ public final class Stempel {
         lines.add(Component.literal("Lernbereich: " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax) + " · Strafmonster: "
                 + punNames[Math.max(0, Math.min(3, pun))]).withStyle(ChatFormatting.WHITE));
         lines.add(Component.literal("Fragen: " + (d.hardQuestions ? "schwer (Texte verschwinden, mehr Antworten, früher tippen)" : "normal")).withStyle(ChatFormatting.WHITE));
-        List<String> options = List.of("Lernbereich B2 bis C1", "Nur B2", "Nur C1", "Strafmonster: aus", "Strafmonster: mild", "Strafmonster: normal",
-                "Strafmonster: hart", d.hardQuestions ? "Fragen: auf normal stellen" : "Fragen: auf schwer stellen", "Zurück");
+        boolean voiceOffered = Settings.voiceUpload && Settings.llmEnabled;
+        if (voiceOffered) {
+            lines.add(Component.literal("Sprachaufnahme: " + (d.voiceConsent ? "erlaubt" : "aus") + " (nur beim Schreiben, nur auf Knopfdruck; die Aufnahme wird zur Texterkennung an den KI-Dienst gesendet und nicht gespeichert)")
+                    .withStyle(ChatFormatting.WHITE));
+        }
+        List<String> options = new ArrayList<>(List.of("Lernbereich B2 bis C1", "Nur B2", "Nur C1", "Strafmonster: aus", "Strafmonster: mild", "Strafmonster: normal",
+                "Strafmonster: hart", d.hardQuestions ? "Fragen: auf normal stellen" : "Fragen: auf schwer stellen"));
+        int voiceIdx = voiceOffered ? options.size() : -1;
+        if (voiceOffered) {
+            options.add(d.voiceConsent ? "Sprachaufnahme: ausschalten" : "Sprachaufnahme: erlauben");
+        }
+        int dataIdx = options.size();
+        options.add("Meine Lerndaten: exportieren oder löschen");
+        options.add("Zurück");
         Net.dialog(p, lines, options, idx -> {
-            switch (idx) {
-                case 0 -> setRange(d, "B2", "C1");
-                case 1 -> setRange(d, "B2", "B2");
-                case 2 -> setRange(d, "C1", "C1");
-                case 3, 4, 5, 6 -> d.punishLevel = idx - 3;
-                case 7 -> d.hardQuestions = !d.hardQuestions;
-                default -> {
-                    use(p);
-                    return;
+            if (idx == voiceIdx) {
+                d.voiceConsent = !d.voiceConsent;
+            } else if (idx == dataIdx) {
+                dataMenu(p);
+                return;
+            } else {
+                switch (idx) {
+                    case 0 -> setRange(d, "B2", "C1");
+                    case 1 -> setRange(d, "B2", "B2");
+                    case 2 -> setRange(d, "C1", "C1");
+                    case 3, 4, 5, 6 -> d.punishLevel = idx - 3;
+                    case 7 -> d.hardQuestions = !d.hardQuestions;
+                    default -> {
+                        use(p);
+                        return;
+                    }
                 }
             }
             p.sendSystemMessage(Msg.bi("Gespeichert.", "Saved.", ChatFormatting.GREEN));
             settings(p);
+        });
+    }
+
+    /** Export and deletion of the player's own learning data (the skill model and scenario progress). */
+    private static void dataMenu(ServerPlayer p) {
+        List<Component> lines = List.of(Component.literal("Meine Lerndaten").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+                Component.literal("Die Daten liegen nur in diesem Spielstand. Exportieren schreibt sie als lesbare Datei in den Ordner deutschquest-export im Spielordner. "
+                        + "Löschen setzt das Fähigkeitsmodell und den Szenariofortschritt zurück; Wortkarten, Erfahrung und Gegenstände bleiben.").withStyle(ChatFormatting.WHITE));
+        Net.dialog(p, lines, List.of("Exportieren", "Löschen …", "Zurück"), idx -> {
+            switch (idx) {
+                case 0 -> {
+                    String where = LearningExport.write(p);
+                    p.sendSystemMessage(where == null ? Msg.bi("Der Export ist fehlgeschlagen.", "Export failed.", ChatFormatting.RED)
+                            : Msg.bi("Exportiert: " + where, "Exported: " + where, ChatFormatting.GREEN));
+                    dataMenu(p);
+                }
+                case 1 -> Net.dialog(p, List.of(Component.literal("Wirklich löschen?").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
+                        Component.literal("Das Fähigkeitsmodell und der Szenariofortschritt werden zurückgesetzt. Das lässt sich nicht rückgängig machen.").withStyle(ChatFormatting.WHITE)),
+                        List.of("Nein, behalten", "Ja, löschen"), j -> {
+                            if (j == 1) {
+                                LearningExport.wipe(DeutschQuest.data(p));
+                                ScenarioService.forget(p.getUUID());
+                                p.sendSystemMessage(Msg.bi("Lerndaten gelöscht.", "Learning data deleted.", ChatFormatting.YELLOW));
+                            }
+                            settings(p);
+                        });
+                default -> settings(p);
+            }
         });
     }
 
