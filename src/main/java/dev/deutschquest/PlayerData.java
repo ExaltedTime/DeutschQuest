@@ -70,6 +70,8 @@ public final class PlayerData {
     /** A scenario run in progress (JSON, see scenario/ScenarioSession) and the scenarios completed. */
     public String scenarioState = "";
     public final java.util.Set<String> scenariosDone = new java.util.HashSet<>();
+    /** Scenarios that reward once per real day (built from the world's facts): scenario id to the date of the last reward. */
+    public final java.util.Map<String, String> scenarioRewardDay = new java.util.HashMap<>();
     /** Adaptive learning model (skills, mastery, difficulty). Saved as JSON; see learning/LearningData. */
     public dev.deutschquest.learning.LearningData learning = new dev.deutschquest.learning.LearningData();
     /** Set by DataStore so the model can keep per-player short-term state. */
@@ -266,6 +268,9 @@ public final class PlayerData {
             doneList.add(net.minecraft.nbt.StringTag.valueOf(x));
         }
         n.put("scenariosDone", doneList);
+        CompoundTag days = new CompoundTag();
+        scenarioRewardDay.forEach(days::putString);
+        n.put("scenarioRewardDay", days);
         n.putInt("learningVersion", dev.deutschquest.learning.LearningData.VERSION);
         n.putString("learning", learning.toJson());
         ListTag seen = new ListTag();
@@ -342,6 +347,10 @@ public final class PlayerData {
         d.punishLevel = n.contains("punishLevel") ? n.getInt("punishLevel") : -1;
         d.hardQuestions = !n.contains("hardQuestions") || n.getBoolean("hardQuestions");
         d.scenarioState = n.getString("scenarioState");
+        CompoundTag rd = n.getCompound("scenarioRewardDay");
+        for (String k : rd.getAllKeys()) {
+            d.scenarioRewardDay.put(k, rd.getString(k));
+        }
         for (Tag el : n.getList("scenariosDone", Tag.TAG_STRING)) {
             d.scenariosDone.add(el.getAsString());
         }

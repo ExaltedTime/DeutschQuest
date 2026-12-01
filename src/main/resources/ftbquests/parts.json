@@ -34,6 +34,11 @@
 "key": "werkstatt",
 "title": "Kapitel 7 · Werkstatt und Wissen",
 "icon": "minecraft:anvil"
+},
+{
+"key": "sprache",
+"title": "Kapitel 8 · Worte und Taten",
+"icon": "minecraft:writable_book"
 }
 ],
 "groups": [
@@ -173,6 +178,18 @@
 "{ id: \"16672E7B14B0247E\", title: \"Orientierung\", icon: \"minecraft:compass\", x: @X@d, y: @Y@d, description: [\"Kompass und Karte helfen beim Zurückfinden. Fertigen Sie beides an.\", \"\", \"— Die Werkmeisterin der Akademie\"], dependencies: [\"7D60C3A5B49C942F\"], tasks: [{ id: \"7DBB7CD80F2F0658\", type: \"item\", item: \"minecraft:compass\", count: 1L }, { id: \"0B3FA108D5F8ED25\", type: \"item\", item: \"minecraft:map\", count: 1L }], rewards: [{ id: \"D1524A0584459DB7\", type: \"item\", item: { id: \"minecraft:emerald\", Count: 1b }, count: 4 }, { id: \"65D9297A008A41B5\", type: \"xp\", xp: 40 }] }",
 "{ id: \"1FE7978007C293EA\", title: \"Der Braustand\", icon: \"minecraft:brewing_stand\", x: @X@d, y: @Y@d, description: [\"Tränke erfordern einen Braustand und Geduld. Stellen Sie einen auf.\", \"\", \"— Die Werkmeisterin der Akademie\"], dependencies: [\"DA475BCAC0F16411\"], tasks: [{ id: \"3D8DC70EC8A570FB\", type: \"item\", item: \"minecraft:brewing_stand\", count: 1L }], rewards: [{ id: \"DDF0EB746EC6FBDD\", type: \"item\", item: { id: \"minecraft:blaze_powder\", Count: 1b }, count: 4 }, { id: \"222B294D898F35EF\", type: \"xp\", xp: 70 }] }",
 "{ id: \"E9AE63B52487BF14\", title: \"Ein erster Trank\", icon: \"minecraft:anvil\", x: @X@d, y: @Y@d, description: [\"Brauen Sie einen Trank. Welcher es ist, bleibt Ihnen überlassen.\", \"\", \"— Die Werkmeisterin der Akademie\"], dependencies: [\"1FE7978007C293EA\"], tasks: [{ id: \"520D0CA8D7CCC971\", type: \"advancement\", advancement: \"minecraft:nether/brew_potion\" }], rewards: [{ id: \"8344D6B881951D55\", type: \"item\", item: { id: \"minecraft:glass_bottle\", Count: 1b }, count: 6 }, { id: \"D18981B86AC99A0F\", type: \"xp\", xp: 80 }] }"
+]
+},
+{
+"chapter": "sprache",
+"mod": "minecraft",
+"quests": [
+"{ id: \"126576C739F10050\", title: \"Der erste eigene Text\", icon: \"minecraft:writable_book\", x: @X@d, y: @Y@d, description: [\"Wer eine Sprache beherrschen will, muss sie nicht nur lesen, sondern auch schreiben. Verfassen Sie in einem der Szenarien der Akademie Ihren ersten eigenen Text; das Ratsprotokoll in der Lesehalle eignet sich dafür.\", \"\", \"— Die Rektorin der Akademie\"], dependencies: [\"A003EC2BA535EDDB\"], tasks: [{ id: \"C730AD954A5D4FEC\", type: \"advancement\", advancement: \"deutschquest:first_text\" }], rewards: [{ id: \"1B98EE5B933DE493\", type: \"item\", item: { id: \"minecraft:paper\", Count: 1b }, count: 8 }, { id: \"6C0167243CECD6B3\", type: \"xp\", xp: 30 }] }",
+"{ id: \"451ABE54B173DA24\", title: \"Das Ratsprotokoll\", icon: \"minecraft:writable_book\", x: @X@d, y: @Y@d, description: [\"In der Lesehalle der Akademie liegt auf dem Lesepult das Protokoll einer Ratssitzung in der Grenzstadt Eisenhain. Lesen Sie es und beginnen Sie das Gutachten, um das der Rat bittet.\", \"\", \"— Die Rektorin der Akademie\"], dependencies: [\"A003EC2BA535EDDB\"], tasks: [{ id: \"ADB0FCD1EE7B1257\", type: \"advancement\", advancement: \"deutschquest:council_started\" }], rewards: [{ id: \"AD11CC46CC600541\", type: \"item\", item: { id: \"minecraft:emerald\", Count: 1b }, count: 1 }, { id: \"3856408B05F512AA\", type: \"xp\", xp: 30 }] }",
+"{ id: \"0F75CFC697A5D850\", title: \"Der Rat der Grenzstadt\", icon: \"minecraft:writable_book\", x: @X@d, y: @Y@d, description: [\"Eisenhain hat Vorräte, die Nachbarn hungern, und eine Straße wird gesperrt. Führen Sie den Rat mit Zahlen, Argumenten und einer neutralen Zusammenfassung durch die Krise.\", \"\", \"— Die Rektorin der Akademie\"], dependencies: [\"451ABE54B173DA24\"], tasks: [{ id: \"02F2B49468C4C4C9\", type: \"advancement\", advancement: \"deutschquest:council_done\" }], rewards: [{ id: \"483B4A6F2D373B09\", type: \"item\", item: { id: \"minecraft:emerald\", Count: 1b }, count: 2 }, { id: \"5163885E3B824AE6\", type: \"xp\", xp: 80 }] }",
+"{ id: \"EA3A301F2057D0BF\", title: \"Der Lagerbericht\", icon: \"minecraft:writable_book\", x: @X@d, y: @Y@d, description: [\"Klicken Sie mit dem Aufgabenstempel auf eine Kiste: Das Spiel zählt den Inhalt, und Sie fordern die Fehlmengen in einem förmlichen Schreiben an. Die Zahlen sind verbürgt, nicht geschätzt.\", \"\", \"— Die Rektorin der Akademie\"], dependencies: [\"126576C739F10050\"], tasks: [{ id: \"6F70DB0457223B6D\", type: \"advancement\", advancement: \"deutschquest:storage_done\" }], rewards: [{ id: \"7F86D410801ECA23\", type: \"item\", item: { id: \"minecraft:chest\", Count: 1b }, count: 1 }, { id: \"32B37E48B1A7A0A7\", type: \"xp\", xp: 50 }] }",
+"{ id: \"76DB9F8A65528B1E\", title: \"Eine gefestigte Fähigkeit\", icon: \"minecraft:writable_book\", x: @X@d, y: @Y@d, description: [\"Eine Fähigkeit gilt als gefestigt, wenn Sie sie dreimal ohne Hilfe in zwei verschiedenen Zusammenhängen angewendet haben, einmal davon nach einer Pause. Beantworten Sie Fragen im Spiel, bis es so weit ist.\", \"\", \"— Die Rektorin der Akademie\"], dependencies: [\"A003EC2BA535EDDB\"], tasks: [{ id: \"DF9178D50A5C29DB\", type: \"advancement\", advancement: \"deutschquest:secure_1\" }], rewards: [{ id: \"8259ADAA58C7AEC2\", type: \"item\", item: { id: \"minecraft:experience_bottle\", Count: 1b }, count: 4 }, { id: \"D56D08A696EAAB3F\", type: \"xp\", xp: 60 }] }",
+"{ id: \"D420E704C5F4F672\", title: \"Fünf gefestigte Fähigkeiten\", icon: \"minecraft:writable_book\", x: @X@d, y: @Y@d, description: [\"Festigen Sie fünf Fähigkeiten, etwa Passiv, Nebensätze und Konjunktiv, und zeigen Sie damit, dass Ihr Deutsch breit trägt.\", \"\", \"— Die Rektorin der Akademie\"], dependencies: [\"76DB9F8A65528B1E\"], tasks: [{ id: \"787D933832B3FCA0\", type: \"advancement\", advancement: \"deutschquest:secure_5\" }], rewards: [{ id: \"7475AB95A32183ED\", type: \"item\", item: { id: \"minecraft:diamond\", Count: 1b }, count: 2 }, { id: \"D0375CD5DF54991C\", type: \"xp\", xp: 150 }] }"
 ]
 },
 {

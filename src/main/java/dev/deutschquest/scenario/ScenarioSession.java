@@ -32,10 +32,18 @@ public final class ScenarioSession {
     private final List<Evaluation> evaluations = new ArrayList<>();
     private boolean assistedNumbers;
     private boolean finished;
+    private final Map<String, String> names = new LinkedHashMap<>();
 
     public ScenarioSession(Scenario scenario) {
+        this(scenario, Map.of(), Map.of());
+    }
+
+    /** @param overrides facts read from the world (verified counts, ...) that replace the defaults; @param names display names for {name:key} placeholders */
+    public ScenarioSession(Scenario scenario, Map<String, Integer> overrides, Map<String, String> names) {
         this.scenario = scenario;
+        this.names.putAll(names);
         vars.putAll(scenario.facts);
+        vars.putAll(overrides);
         for (Scenario.Stage s : scenario.stages) {
             if (s.type() == Scenario.Type.DECIDE) vars.putIfAbsent(s.variable(), 0);
             if (s.type() == Scenario.Type.EVENT) s.set().keySet().forEach(k -> vars.putIfAbsent(k, 0));
@@ -89,6 +97,38 @@ public final class ScenarioSession {
         return null;
     }
 
+    /** Replaces {variable} and {name:key} placeholders with the run's values. Unknown placeholders stay visible, so authoring mistakes are noticed. */
+    public String render(String text) {
+        if (text == null || text.indexOf('{') < 0) {
+            return text;
+        }
+        StringBuilder out = new StringBuilder();
+        int i = 0;
+        while (i < text.length()) {
+            int a = text.indexOf('{', i);
+            int b = a < 0 ? -1 : text.indexOf('}', a);
+            if (a < 0 || b < 0) {
+                out.append(text, i, text.length());
+                break;
+            }
+            out.append(text, i, a);
+            String key = text.substring(a + 1, b);
+            String val = key.startsWith("name:") ? names.get(key.substring(5)) : vars.containsKey(key) ? String.valueOf(vars.get(key)) : null;
+            out.append(val != null ? val : "{" + key + "}");
+            i = b + 1;
+        }
+        return out.toString();
+    }
+
+    public Map<String, String> names() {
+        return Map.copyOf(names);
+    }
+
+    /** The correct answer of a numeric question for this run. */
+    public int answerOf(Scenario.Question q) {
+        return q.expr().isBlank() ? q.answer() : Expr.eval(q.expr(), vars);
+    }
+
     // ------------------------------------------------------------------ READ
 
     public Scenario.Question currentQuestion() {
@@ -105,7 +145,7 @@ public final class ScenarioSession {
     public Answer answerNumber(int value) {
         Scenario.Question q = currentQuestion();
         if (q == null) throw new IllegalStateException("no question");
-        if (Math.abs(value - q.answer()) <= q.tolerance()) {
+        if (Math.abs(value - answerOf(q)) <= q.tolerance()) {
             question++;
             wrongOnQuestion = 0;
             return Answer.CORRECT;
@@ -193,6 +233,9 @@ public final class ScenarioSession {
         JsonObject v = new JsonObject();
         vars.forEach(v::addProperty);
         o.add("vars", v);
+        JsonObject nm = new JsonObject();
+        names.forEach(nm::addProperty);
+        o.add("names", nm);
         JsonObject t = new JsonObject();
         texts.forEach(t::addProperty);
         o.add("texts", t);
@@ -210,12 +253,24 @@ public final class ScenarioSession {
         return o.toString();
     }
 
+    /** The scenario id stored in a saved run, or null. */
+    public static String peekId(String json) {
+        try {
+            return JsonParser.parseString(json).getAsJsonObject().get("id").getAsString();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     /** Restores a run; null if the scenario changed incompatibly (different id or version) or the data is damaged. */
     public static ScenarioSession fromJson(String json, Scenario scenario) {
         try {
             JsonObject o = JsonParser.parseString(json).getAsJsonObject();
             if (!o.get("id").getAsString().equals(scenario.id) || o.get("ver").getAsInt() != scenario.version) return null;
             ScenarioSession s = new ScenarioSession(scenario);
+            if (o.has("names")) {
+                o.getAsJsonObject("names").entrySet().forEach(e -> s.names.put(e.getKey(), e.getValue().getAsString()));
+            }
             s.stage = Math.max(0, Math.min(scenario.stages.size() - 1, o.get("stage").getAsInt()));
             s.question = o.get("q").getAsInt();
             s.wrongOnQuestion = o.get("wrong").getAsInt();

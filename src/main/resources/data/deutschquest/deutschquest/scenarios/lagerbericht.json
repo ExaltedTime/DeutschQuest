@@ -1,0 +1,135 @@
+{
+ "id": "lagerbericht",
+ "version": 1,
+ "repeat": "daily",
+ "title": "Der Lagerbericht",
+ "cefr": "C1",
+ "skills": [
+  "discourse.register",
+  "lexis.collocation",
+  "grammar.syntax.subordinate",
+  "grammar.passive",
+  "grammar.nominalisation"
+ ],
+ "facts": {
+  "c1": 20,
+  "c2": 50,
+  "target": 64,
+  "order1": 0,
+  "order2": 0
+ },
+ "derived": {
+  "short1": "(target-c1)*(c1<target)",
+  "short2": "(target-c2)*(c2<target)",
+  "gap1": "short1-order1",
+  "gap2": "short2-order2"
+ },
+ "stages": [
+  {
+   "id": "inventar",
+   "type": "read",
+   "text": [
+    "Lagerverzeichnis (vom Spiel aus dem Lager gelesen, nicht geschätzt):",
+    "Artikel 1: {name:item1} – Bestand {c1} Stück.",
+    "Artikel 2: {name:item2} – Bestand {c2} Stück.",
+    "Der Lagerverwalter verlangt von jedem Artikel einen Mindestbestand von {target} Stück. Fehlmengen sind schriftlich anzufordern."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Stück {name:item1} fehlen bis zum Mindestbestand?",
+     "answerExpr": "short1",
+     "hint": "Mindestbestand minus Bestand."
+    },
+    {
+     "q": "Wie viele Stück {name:item2} fehlen bis zum Mindestbestand?",
+     "answerExpr": "short2",
+     "hint": "Mindestbestand minus Bestand."
+    }
+   ]
+  },
+  {
+   "id": "bestellung1",
+   "type": "decide",
+   "variable": "order1",
+   "prompt": "Wie viele Stück {name:item1} sollen angefordert werden? (Fehlmenge: {short1})",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine"
+    },
+    {
+     "value": 16,
+     "label": "16 Stück"
+    },
+    {
+     "value": 32,
+     "label": "32 Stück"
+    },
+    {
+     "value": 48,
+     "label": "48 Stück"
+    },
+    {
+     "value": 64,
+     "label": "64 Stück"
+    }
+   ]
+  },
+  {
+   "id": "bestellung2",
+   "type": "decide",
+   "variable": "order2",
+   "prompt": "Wie viele Stück {name:item2} sollen angefordert werden? (Fehlmenge: {short2})",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keine"
+    },
+    {
+     "value": 16,
+     "label": "16 Stück"
+    },
+    {
+     "value": 32,
+     "label": "32 Stück"
+    },
+    {
+     "value": 48,
+     "label": "48 Stück"
+    },
+    {
+     "value": 64,
+     "label": "64 Stück"
+    }
+   ]
+  },
+  {
+   "id": "anforderung",
+   "type": "write",
+   "minWords": 60,
+   "maxWords": 100,
+   "xp": 30,
+   "prompt": "Verfassen Sie in 60 bis 100 Wörtern ein förmliches Anforderungsschreiben an die Verwaltung: Nennen Sie die beiden Artikel mit Bestand und Fehlmenge, begründen Sie Ihre Bestellmengen und bitten Sie höflich um Lieferung bis zum Wochenende.",
+   "requiredFacts": [
+    "{c1}",
+    "{c2}"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "evidence"
+   ],
+   "fallback": "Ihr Schreiben wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Verzeichnis und der förmliche Ton."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "gap1<=0 && gap2<=0",
+   "xpSuccess": 30,
+   "emeralds": 2
+  }
+ ]
+}

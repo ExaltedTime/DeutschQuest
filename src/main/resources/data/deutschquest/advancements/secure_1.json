@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "title": {
+   "text": "Eine gefestigte Fähigkeit"
+  },
+  "description": {
+   "text": "Beherrschen Sie eine Fähigkeit sicher: drei Erfolge in zwei Zusammenhängen, einer davon nach einer Pause."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:root"
+}

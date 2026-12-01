@@ -651,6 +651,7 @@ public final class Quiz {
             Punish.onWrong(p, d, q.word != null ? q.word.full() : Grammar.TOPICS.get(q.gram.topic()) + ": " + q.gram.firstAnswer());
         }
         LearningGlue.record(d, q, v, System.currentTimeMillis());
+        Milestones.check(p, d);
         DeutschQuestEvents.fireAnswered(p, q.item.id(), v.name(), false);
         if (q.callback != null) {
             q.callback.accept(v);

@@ -98,6 +98,22 @@ public class DeutschQuest {
                         ScenarioService.offer(fp);
                         return 1;
                     })));
+            e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqstorage").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                var lvl = ctx.getSource().getServer().overworld();
+                var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-storage".getBytes()), "Dqstorage"));
+                var pos = new net.minecraft.core.BlockPos(0, 120, 0);
+                lvl.setBlock(pos, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(), 3);
+                var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) lvl.getBlockEntity(pos);
+                chest.clearContent();
+                chest.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 20));
+                chest.setItem(1, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TORCH, 50));
+                chest.setItem(2, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 64));
+                chest.setItem(3, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD, 64));
+                fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, Stempel.create());
+                Net.testDriver = new ScenarioTestDriver("storage");
+                LOGGER.info("[test:storage] onContainer -> {}", ScenarioService.onContainer(fp, lvl, pos));
+                return 1;
+            }));
             e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqtestway").requires(s -> s.hasPermission(2))
                     .executes(ctx -> Platform.isModLoaded("waystones") ? dev.deutschquest.compat.WaystonesCompat.test(ctx.getSource().getServer()) : 0));
         }

@@ -45,6 +45,7 @@ public final class Stempel {
         }
         d.stampGiven = true;
         Quiz.give(p, create());
+        Milestones.welcome(p);
         p.sendSystemMessage(Msg.bi("Du hast einen Aufgabenstempel bekommen: Rechtsklick (oder die Taste K) öffnet dein Menü mit Aufgaben, Fokus und Fortschritt.",
                 "You received a task stamp: right-click (or press K) for your menu with tasks, focus and progress.", ChatFormatting.GOLD));
     }

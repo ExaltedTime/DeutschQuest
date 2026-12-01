@@ -50,6 +50,13 @@ public final class ScenarioValidator {
                     if (st.textDe().isEmpty()) p.add(st.id() + ": a read stage needs text");
                     for (Scenario.Question q : st.questions()) {
                         if (q.text().isBlank()) p.add(st.id() + ": empty question");
+                        if (!q.expr().isBlank()) {
+                            try {
+                                Expr.eval(q.expr(), vars);
+                            } catch (RuntimeException e) {
+                                p.add(st.id() + ": answerExpr: " + e.getMessage());
+                            }
+                        }
                     }
                 }
                 case DECIDE -> {

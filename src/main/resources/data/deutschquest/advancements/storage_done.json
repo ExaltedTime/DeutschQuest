@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:chest"
+  },
+  "title": {
+   "text": "Der Lagerbericht"
+  },
+  "description": {
+   "text": "Verfassen Sie ein Anforderungsschreiben aus gezählten Beständen."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:first_text"
+}

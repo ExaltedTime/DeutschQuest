@@ -17,7 +17,8 @@ import com.google.gson.JsonParser;
 public final class Scenario {
     public enum Type { READ, DECIDE, WRITE, EVENT, RESOLVE }
 
-    public record Question(String text, int answer, int tolerance, String hintDe) {}
+    /** A numeric question; {@code expr} (if not empty) computes the answer from the run's variables, so questions can use facts read from the world. */
+    public record Question(String text, int answer, String expr, int tolerance, String hintDe) {}
     public record Option(int value, String label) {}
     public record Challenge(String when, String textDe, List<String> keywords) {}
     public record Stage(String id, Type type, String promptDe, List<String> textDe,
@@ -36,8 +37,10 @@ public final class Scenario {
     public final Map<String, String> derived;
     public final List<Stage> stages;
     public final int version;
+    /** "once" (rewards once) or "daily" (rewards once per real day; for scenarios built from the world's facts). */
+    public final String repeat;
 
-    private Scenario(String id, String title, String cefr, List<String> skills, Map<String, Integer> facts, Map<String, String> derived, List<Stage> stages, int version) {
+    private Scenario(String id, String title, String cefr, List<String> skills, Map<String, Integer> facts, Map<String, String> derived, List<Stage> stages, int version, String repeat) {
         this.id = id;
         this.title = title;
         this.cefr = cefr;
@@ -46,6 +49,7 @@ public final class Scenario {
         this.derived = derived;
         this.stages = stages;
         this.version = version;
+        this.repeat = repeat;
     }
 
     public int stageIndex(String stageId) {
@@ -72,7 +76,7 @@ public final class Scenario {
             stages.add(stage(el.getAsJsonObject()));
         }
         return new Scenario(o.get("id").getAsString(), o.get("title").getAsString(), o.get("cefr").getAsString(), strings(o.getAsJsonArray("skills")), facts, derived, stages,
-                o.has("version") ? o.get("version").getAsInt() : 1);
+                o.has("version") ? o.get("version").getAsInt() : 1, o.has("repeat") ? o.get("repeat").getAsString() : "once");
     }
 
     private static Stage stage(JsonObject s) {
@@ -80,7 +84,7 @@ public final class Scenario {
         if (s.has("questions")) {
             for (JsonElement q : s.getAsJsonArray("questions")) {
                 JsonObject j = q.getAsJsonObject();
-                qs.add(new Question(j.get("q").getAsString(), j.get("answer").getAsInt(), j.has("tolerance") ? j.get("tolerance").getAsInt() : 0, str(j, "hint")));
+                qs.add(new Question(j.get("q").getAsString(), j.has("answer") ? j.get("answer").getAsInt() : 0, str(j, "answerExpr"), j.has("tolerance") ? j.get("tolerance").getAsInt() : 0, str(j, "hint")));
             }
         }
         List<Option> opts = new ArrayList<>();

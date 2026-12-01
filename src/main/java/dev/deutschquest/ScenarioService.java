@@ -49,7 +49,7 @@ public final class ScenarioService {
 
     public static void load() {
         SCENARIOS.clear();
-        for (String file : new String[] {"council"}) {
+        for (String file : new String[] {"council", "lagerbericht"}) {
             try (var in = ScenarioService.class.getResourceAsStream("/data/deutschquest/deutschquest/scenarios/" + file + ".json")) {
                 Scenario sc = Scenario.parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
                 List<String> problems = ScenarioValidator.validate(sc, LlmService.allowedTags());
@@ -67,6 +67,24 @@ public final class ScenarioService {
 
     private static Scenario council() {
         return SCENARIOS.get("rat-der-grenzstadt");
+    }
+
+    private static boolean isCouncil(ScenarioSession s) {
+        return s.scenario().id.equals("rat-der-grenzstadt");
+    }
+
+    private static String today() {
+        return java.time.LocalDate.now().toString();
+    }
+
+    /** Whether finishing this scenario still pays a reward to this player (once ever, or once per real day for scenarios built from the world's facts). */
+    private static boolean rewardDue(PlayerData d, Scenario sc) {
+        return sc.repeat.equals("daily") ? !today().equals(d.scenarioRewardDay.get(sc.id)) : !d.scenariosDone.contains(sc.id);
+    }
+
+    private static void markRewarded(PlayerData d, Scenario sc) {
+        d.scenariosDone.add(sc.id);
+        d.scenarioRewardDay.put(sc.id, today());
     }
 
     public static void forget(UUID id) {
@@ -95,10 +113,11 @@ public final class ScenarioService {
 
     private static ScenarioSession session(ServerPlayer p) {
         ScenarioSession s = SESSIONS.get(p.getUUID());
-        if (s == null && council() != null) {
+        if (s == null) {
             String saved = DeutschQuest.data(p).scenarioState;
-            if (saved != null && !saved.isEmpty()) {
-                s = ScenarioSession.fromJson(saved, council());
+            Scenario sc = saved == null || saved.isEmpty() ? null : SCENARIOS.get(ScenarioSession.peekId(saved));
+            if (sc != null) {
+                s = ScenarioSession.fromJson(saved, sc);
                 if (s != null && !s.finished()) {
                     SESSIONS.put(p.getUUID(), s);
                 } else {
@@ -145,6 +164,7 @@ public final class ScenarioService {
             SESSIONS.put(p.getUUID(), fresh);
             DRAFTS.remove(p.getUUID());
             save(p, fresh);
+            Milestones.scenarioStarted(p, sc.id);
             step(p);
         });
     }
@@ -215,13 +235,13 @@ public final class ScenarioService {
         if (SEEN.add(key)) {
             List<Component> lines = new ArrayList<>();
             lines.add(Component.literal(s.scenario().title).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-            st.textDe().forEach(t -> lines.add(Component.literal(t).withStyle(ChatFormatting.WHITE)));
-            lines.add(Component.literal("Lesen Sie genau: Gleich folgen drei kurze Rechenfragen zum Protokoll.").withStyle(ChatFormatting.AQUA));
+            st.textDe().forEach(t -> lines.add(Component.literal(s.render(t)).withStyle(ChatFormatting.WHITE)));
+            lines.add(Component.literal("Lesen Sie genau: Gleich folgen kurze Rechenfragen dazu.").withStyle(ChatFormatting.AQUA));
             info(p, lines, () -> step(p));
             return;
         }
         Scenario.Question q = s.currentQuestion();
-        List<Component> lines = List.of(Component.literal("Frage zum Protokoll").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), Component.literal(q.text()).withStyle(ChatFormatting.WHITE),
+        List<Component> lines = List.of(Component.literal("Frage zum Protokoll").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), Component.literal(s.render(q.text())).withStyle(ChatFormatting.WHITE),
                 Component.literal("Tippen Sie eine Zahl.").withStyle(ChatFormatting.GRAY));
         boolean ok = Net.textDialog(p, lines, text -> {
             if (text == null) {
@@ -236,11 +256,11 @@ public final class ScenarioService {
                 v = Integer.MIN_VALUE;
             }
             ScenarioSession.Answer a = s.answerNumber(v);
-            String hint = q.hintDe();
+            String hint = s.render(q.hintDe());
             String msg = switch (a) {
                 case CORRECT -> "Richtig.";
                 case WRONG -> "Nicht ganz. " + hint;
-                case REVEALED -> "Die Antwort lautet " + q.answer() + ". " + hint;
+                case REVEALED -> "Die Antwort lautet " + s.answerOf(q) + ". " + hint;
             };
             ChatFormatting col = a == ScenarioSession.Answer.CORRECT ? ChatFormatting.GREEN : ChatFormatting.YELLOW;
             info(p, List.of(Component.literal(msg).withStyle(col)), () -> step(p));
@@ -252,12 +272,16 @@ public final class ScenarioService {
 
     private static String situation(ScenarioSession s) {
         Map<String, Integer> v = s.variables();
+        if (!isCouncil(s)) {
+            return "{name:item1}: Bestand {c1}, bestellt {order1} · {name:item2}: Bestand {c2}, bestellt {order2}".replace("{name:item1}", s.render("{name:item1}")).replace("{name:item2}", s.render("{name:item2}"))
+                    .replace("{c1}", String.valueOf(v.get("c1"))).replace("{c2}", String.valueOf(v.get("c2"))).replace("{order1}", String.valueOf(v.get("order1"))).replace("{order2}", String.valueOf(v.get("order2")));
+        }
         return "Vorrat " + v.get("stock") + " · Wochenbedarf " + v.get("need") + " · Hilfe " + v.get("aid") + " · Zukauf " + v.get("import") + " · Rationierung " + v.get("ration")
                 + " → verfügbar " + v.get("food") + ", gebraucht " + v.get("need_eff") + ", Saldo " + (v.get("margin") >= 0 ? "+" : "") + v.get("margin");
     }
 
     private static void decideStage(ServerPlayer p, ScenarioSession s, Scenario.Stage st) {
-        List<Component> lines = List.of(Component.literal(st.promptDe()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), Component.literal(situation(s)).withStyle(ChatFormatting.GRAY));
+        List<Component> lines = List.of(Component.literal(s.render(st.promptDe())).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), Component.literal(situation(s)).withStyle(ChatFormatting.GRAY));
         List<String> labels = st.options().stream().map(Scenario.Option::label).toList();
         boolean ok = Net.dialog(p, lines, labels, idx -> {
             if (idx < 0 || idx >= st.options().size()) {
@@ -282,7 +306,7 @@ public final class ScenarioService {
         if (ch != null) {
             lines.add(Component.literal(ch.textDe()).withStyle(ChatFormatting.RED));
         }
-        lines.add(Component.literal(st.promptDe()).withStyle(ChatFormatting.WHITE));
+        lines.add(Component.literal(s.render(st.promptDe())).withStyle(ChatFormatting.WHITE));
         lines.add(Component.literal(situation(s)).withStyle(ChatFormatting.DARK_GRAY));
         boolean ok = Net.write(p, s.scenario().title, lines, st.minWords(), st.maxWords(), DRAFTS.getOrDefault(p.getUUID(), ""), (action, text) -> {
             if (action == 1) {
@@ -309,8 +333,12 @@ public final class ScenarioService {
 
     private static String facts(ScenarioSession s, Scenario.Stage st, Scenario.Challenge ch) {
         StringBuilder f = new StringBuilder();
-        s.scenario().stages.get(0).textDe().forEach(t -> f.append(t).append('\n'));
+        s.scenario().stages.get(0).textDe().forEach(t -> f.append(s.render(t)).append('\n'));
         Map<String, Integer> v = s.variables();
+        if (!isCouncil(s)) {
+            f.append("Bestellt wurden ").append(v.get("order1")).append(" Stück von Artikel 1 und ").append(v.get("order2")).append(" Stück von Artikel 2.\n");
+            return f.toString();
+        }
         f.append("Entscheidungen im Rat: Hilfe an die Nachbarsiedlung ").append(v.get("aid")).append(" Einheiten, Zukauf ").append(v.get("import")).append(" Einheiten, Rationierung um ")
                 .append(v.get("ration")).append(" Einheiten. Verfügbar ").append(v.get("food")).append(", benötigt ").append(v.get("need_eff")).append(".\n");
         if (v.get("import") == 0 && s.stageIndex() > s.scenario().stageIndex("event_road")) {
@@ -332,7 +360,7 @@ public final class ScenarioService {
         }
         Msg.actionbar(p, Component.literal("Ihr Text wird geprüft …").withStyle(ChatFormatting.AQUA));
         EvalRequest req = new EvalRequest(s.scenario().id + ":" + st.id() + ":" + UUID.randomUUID().toString().substring(0, 8), s.scenario().cefr, s.scenario().skills,
-                st.promptDe() + (ch != null ? " Der Spieler soll auf diesen Einwand antworten: " + ch.textDe() : ""), facts(s, st, ch), st.rubric(), text);
+                s.render(st.promptDe()) + (ch != null ? " Der Spieler soll auf diesen Einwand antworten: " + ch.textDe() : ""), facts(s, st, ch), st.rubric(), text);
         LlmGateway.Handle h = gw.evaluate(p.getUUID(), req, PlayPacer.Priority.HIGH);
         int idx = s.stageIndex();
         h.result().thenAccept(outcome -> p.getServer().execute(() -> {
@@ -411,7 +439,7 @@ public final class ScenarioService {
     }
 
     private static void local(ServerPlayer p, ScenarioSession s, Scenario.Stage st, String text, List<String> keywords, String why) {
-        LocalRubric.Result r = LocalRubric.evaluate(text, st, keywords);
+        LocalRubric.Result r = LocalRubric.evaluate(text, st, st.requiredFacts().stream().map(s::render).toList(), keywords);
         double score = r.normalised(st.rubric());
         int xp = RewardPolicy.writeXp(st, score, ScenarioSession.Source.LOCAL);
         List<Component> lines = new ArrayList<>();
@@ -438,27 +466,33 @@ public final class ScenarioService {
     private static void finish(ServerPlayer p, ScenarioSession s, Scenario.Stage st, double score, ScenarioSession.Source src, String verdict, int xp, boolean uncertain, String errorTag, List<Component> lines) {
         PlayerData d = DeutschQuest.data(p);
         s.recordEvaluation(score, src, verdict, xp);
-        if (xp > 0 && !d.scenariosDone.contains(s.scenario().id)) {
+        if (xp > 0 && rewardDue(d, s.scenario())) {
             p.giveExperiencePoints(xp);
             lines.add(Component.literal("+" + xp + " Erfahrung").withStyle(ChatFormatting.GREEN));
         }
         long now = System.currentTimeMillis();
         d.learning.record(new Attempt(s.scenario().id + ":" + st.id(), s.scenario().skills, 5, score, 0, Modality.TRANSFER, "scenario", uncertain, now), errorTag, now);
+        Milestones.firstText(p);
+        Milestones.check(p, d);
         save(p, s);
         info(p, lines, () -> step(p));
     }
 
     private static void resolveStage(ServerPlayer p, ScenarioSession s) {
         PlayerData d = DeutschQuest.data(p);
-        boolean first = !d.scenariosDone.contains(s.scenario().id);
+        boolean first = rewardDue(d, s.scenario());
         ScenarioSession.Outcome o = s.resolve();
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal("Der Rat hat entschieden").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal("Verfügbar " + o.variables().get("food") + " Einheiten, benötigt " + o.variables().get("need_eff") + ". Saldo " + (o.variables().get("margin") >= 0 ? "+" : "") + o.variables().get("margin") + ".").withStyle(ChatFormatting.WHITE));
-        if (o.objectiveMet()) {
-            lines.add(Component.literal("Die Versorgung der Siedlung ist gesichert, auch ohne den Händler. Eisenhain bleibt handlungsfähig.").withStyle(ChatFormatting.GREEN));
+        if (isCouncil(s)) {
+            lines.add(Component.literal("Der Rat hat entschieden").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            lines.add(Component.literal("Verfügbar " + o.variables().get("food") + " Einheiten, benötigt " + o.variables().get("need_eff") + ". Saldo " + (o.variables().get("margin") >= 0 ? "+" : "") + o.variables().get("margin") + ".").withStyle(ChatFormatting.WHITE));
+            lines.add(Component.literal(o.objectiveMet() ? "Die Versorgung der Siedlung ist gesichert, auch ohne den Händler. Eisenhain bleibt handlungsfähig."
+                    : "Die Vorräte reichen diese Woche nicht. Der Rat muss improvisieren; Ihre Überlegungen waren trotzdem hilfreich. Beim nächsten Mal hilft ein Blick auf den Saldo.")
+                    .withStyle(o.objectiveMet() ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
         } else {
-            lines.add(Component.literal("Die Vorräte reichen diese Woche nicht. Der Rat muss improvisieren; Ihre Überlegungen waren trotzdem hilfreich. Beim nächsten Mal hilft ein Blick auf den Saldo.").withStyle(ChatFormatting.YELLOW));
+            lines.add(Component.literal("Der Lagerbericht ist abgeschlossen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            lines.add(Component.literal(o.objectiveMet() ? "Die Anforderung deckt beide Fehlmengen. Die Verwaltung bestätigt den Eingang."
+                    : "Die Anforderung deckt nicht alle Fehlmengen; es bleibt eine Lücke im Lager. Ihr Schreiben war trotzdem nützlich.").withStyle(o.objectiveMet() ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
         }
         if (first) {
             if (o.xp() > 0) {
@@ -467,18 +501,57 @@ public final class ScenarioService {
             }
             if (o.emeralds() > 0) {
                 Quiz.give(p, new ItemStack(Items.EMERALD, o.emeralds()));
-                lines.add(Component.literal("+" + o.emeralds() + " Smaragde vom Rat").withStyle(ChatFormatting.GREEN));
+                lines.add(Component.literal("+" + o.emeralds() + " Smaragde").withStyle(ChatFormatting.GREEN));
             }
-            d.scenariosDone.add(s.scenario().id);
+            markRewarded(d, s.scenario());
         } else {
-            lines.add(Component.literal("Wiederholung: keine neue Belohnung, aber Übung zählt.").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal(s.scenario().repeat.equals("daily") ? "Heute schon belohnt: Übung zählt trotzdem." : "Wiederholung: keine neue Belohnung, aber Übung zählt.").withStyle(ChatFormatting.GRAY));
         }
         if (s.assistedNumbers()) {
-            lines.add(Component.literal("Zwei Rechenfragen wurden mit Hilfe beantwortet.").withStyle(ChatFormatting.DARK_GRAY));
+            lines.add(Component.literal("Rechenfragen wurden mit Hilfe beantwortet.").withStyle(ChatFormatting.DARK_GRAY));
         }
+        Milestones.scenarioFinished(p, s.scenario().id, o.objectiveMet());
         SESSIONS.remove(p.getUUID());
         d.scenarioState = "";
         SEEN.removeIf(k -> k.startsWith(p.getUUID().toString()));
         info(p, lines, () -> { });
+    }
+
+    // ------------------------------------------------------------------ the storage report: facts read from a container
+
+    /** Right-click a container with the Aufgabenstempel: a scenario built from what is really in it. Returns a result if handled. */
+    public static InteractionResult onContainer(ServerPlayer p, Level world, BlockPos pos) {
+        Scenario sc = SCENARIOS.get("lagerbericht");
+        if (sc == null || p.isShiftKeyDown() || !Stempel.is(p.getMainHandItem()) || Quiz.hasPending(p.getUUID()) || Net.hasDialog(p.getUUID())) {
+            return null;
+        }
+        StorageReport.Facts facts = StorageReport.scan(world, pos);
+        if (facts == null) {
+            return null; // not a container
+        }
+        PlayerData d = DeutschQuest.data(p);
+        if (facts.problem() != null) {
+            p.sendSystemMessage(Component.literal(facts.problem()).withStyle(ChatFormatting.YELLOW));
+            return InteractionResult.SUCCESS;
+        }
+        ScenarioSession running = session(p);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal(sc.title).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        lines.add(Component.literal("Das Spiel hat dieses Lager gezählt: " + facts.name1() + " (" + facts.count1() + ") und " + facts.name2() + " (" + facts.count2() + ") liegen unter dem Mindestbestand von 64. "
+                + "Schreiben Sie ein förmliches Anforderungsschreiben. Die Zahlen sind gezählt, nicht geschätzt, und werden so auch geprüft.").withStyle(ChatFormatting.WHITE));
+        if (running != null) {
+            lines.add(Component.literal("Ein anderes Szenario läuft noch; es wird dafür beiseitegelegt.").withStyle(ChatFormatting.DARK_GRAY));
+        }
+        Net.dialog(p, lines, List.of("Beginnen", "Später"), idx -> {
+            if (idx != 0) {
+                return;
+            }
+            ScenarioSession fresh = new ScenarioSession(sc, Map.of("c1", facts.count1(), "c2", facts.count2()), Map.of("item1", facts.name1(), "item2", facts.name2()));
+            SESSIONS.put(p.getUUID(), fresh);
+            DRAFTS.remove(p.getUUID());
+            save(p, fresh);
+            step(p);
+        });
+        return InteractionResult.SUCCESS;
     }
 }

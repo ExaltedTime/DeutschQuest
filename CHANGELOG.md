@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.0
+* **Content adapters (M4).** *Lagerbericht*: right-click any container (chest, barrel, modded storage with an item handler) with the Aufgabenstempel; the game counts the contents, picks the two least-stocked items below 64, and starts a scenario built from those verified numbers (number questions computed from them, two order decisions, a formal requisition letter, deterministic resolution). Repeatable once per real day for rewards. Scenario engine gained `{variable}`/`{name:key}` placeholders, `answerExpr` and `repeat`.
+* **Milestone advancements** (`deutschquest:first_text`, `council_started`, `council_done`, `storage_done`, `secure_1`, `secure_5`) and a new FTB Quests chapter **Kapitel 8 · Worte und Taten** that uses them; other mods and datapacks can hook them too. Quest installer version 4.
+* Test aids `/dqstorage` (with `-Ddq.test`). Verified on a real Forge server: advancement ids resolve, storage scenario runs end to end with local judging.
+
 ## 2.7.0
 * **First C1 quest (M3): *Der Rat der Grenzstadt*.** A seven-stage scenario (briefing with local number checks, three decisions, a written proposal, a counter-argument chosen by the decisions, a road-closing event, a neutral summary, a deterministic resolution) started at the lectern in the Lesehalle or from the menu. Written answers are judged by the LLM when available and by a deterministic offline rubric otherwise; rewards are bounded; failures are never punished. New `WritingScreen` (multi-line, word counter, saves a draft), scenario data pack with a validator that plays every combination of decisions, `ScenarioService`, `LlmService`, KI-status in the menu.
 * The gateway retries a cut-off model reply once with a larger completion budget (found in live tests). 98 unit tests.

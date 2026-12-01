@@ -241,6 +241,11 @@ public class Events {
         }
         BlockHitResult hit = e.getHitVec();
         if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer csp) {
+            InteractionResult report = ScenarioService.onContainer(csp, world, hit.getBlockPos());
+            if (report != null) {
+                deny(e, report);
+                return;
+            }
             InteractionResult chest = Chests.onUse(csp, world, hit);
             if (chest != null) {
                 deny(e, chest);

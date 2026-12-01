@@ -18,7 +18,7 @@ final class ScenarioTestDriver implements Net.TestDriver {
     ScenarioTestDriver(String profile) {
         this.profile = profile;
         // aid, import, ration, then (after the road closes) aid, ration
-        this.decisions = profile.equals("weak") ? new int[] {20, 25, 0, 20, 0} : new int[] {10, 15, 5, 10, 5};
+        this.decisions = profile.equals("storage") ? new int[] {48, 16} : profile.equals("weak") ? new int[] {20, 25, 0, 20, 0} : new int[] {10, 15, 5, 10, 5};
     }
 
     private static String plain(List<Component> lines) {
@@ -53,6 +53,7 @@ final class ScenarioTestDriver implements Net.TestDriver {
         for (int ans : new int[] {15, 5, 25}) {
             // the questions are asked in order; answer from the fixed facts of the council scenario
         }
+        if (profile.equals("storage")) return t.contains("Eisenbarren") ? "44" : "14";
         if (t.contains("nach Abzug")) return "15";
         if (t.contains("Lücke")) return "5";
         return "25";
@@ -65,6 +66,11 @@ final class ScenarioTestDriver implements Net.TestDriver {
         }
         int n = write++;
         DeutschQuest.LOGGER.info("[test:{}] writing {} ({}-{} words)", profile, n, min, max);
+        if (profile.equals("storage")) {
+            return "Sehr geehrte Damen und Herren, bei der Zählung des Lagers hat sich gezeigt, dass von den Eisenbarren nur 20 Stück vorhanden sind, während von den Fackeln 50 Stück lagern. "
+                    + "Da der Mindestbestand von 64 Stück unterschritten wird, bitte ich Sie höflich, 48 Eisenbarren und 16 Fackeln zu liefern, sodass beide Bestände wieder aufgefüllt sind. "
+                    + "Die Lieferung wäre mir bis zum Wochenende sehr willkommen, weil die Werkstatt sonst stillstehen müsste. Für Ihre Mühe danke ich Ihnen im Voraus und verbleibe mit freundlichen Grüßen.";
+        }
         if (profile.equals("weak")) {
             return "Das ist echt krass und halt mega schwierig. ".repeat(Math.max(2, min / 8 + 1)) + "Wir sollten halt irgendwas machen und voll cool helfen und alles geben, ey.";
         }

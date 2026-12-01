@@ -55,3 +55,7 @@ A scenario declares: `id`, `version`, `title`, CEFR target, skill tags, **facts*
 * The scenario needs the mod on the client (the writing screen); without it the player is told so. There is no chat fallback for 80-word texts.
 * The pacing is not charged for the one extra retry after a cut-off reply (bounded to one).
 * One scenario exists. Scenario data packs for more are M6.
+
+## Storage report (Lagerbericht)
+
+Right-click a container with the Aufgabenstempel. `StorageReport` reads the item handler (or `Container`), picks the two least-stocked item types below 64 (German names via the vocabulary) and starts `lagerbericht.json` with those counts as overriding facts. Questions use `answerExpr`; text uses `{name:item1}` and `{c1}`. Rewards repeat once per real day (`repeat: daily`). Milestones are awarded as advancements (see `Milestones`) and feed the FTB chapter *Worte und Taten*.

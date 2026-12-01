@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:emerald"
+  },
+  "title": {
+   "text": "Der Rat der Grenzstadt"
+  },
+  "description": {
+   "text": "Führen Sie den Rat von Eisenhain durch die Krise."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:council_started"
+}

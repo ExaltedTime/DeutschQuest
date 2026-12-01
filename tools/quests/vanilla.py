@@ -7,6 +7,7 @@ def B(i): return ('biome','minecraft:'+i)
 def S(i): return ('struct','minecraft:'+i)
 def D(i): return ('dim','minecraft:'+i)
 def A(i): return ('adv','minecraft:'+i)
+def AD(i): return ('adv','deutschquest:'+i)
 def X(n): return ('xp',n)
 def R(i,n=1): return ('item','minecraft:'+i,n)
 V = {
@@ -120,6 +121,14 @@ V = {
  ('braustand','Der Braustand','Tränke erfordern einen Braustand und Geduld. Stellen Sie einen auf.',[I('brewing_stand')],[R('blaze_powder',4),X(70)],['blaze']),
  ('trank','Ein erster Trank','Brauen Sie einen Trank. Welcher es ist, bleibt Ihnen überlassen.',[A('nether/brew_potion')],[R('glass_bottle',6),X(80)],['braustand']),
 ],
+'sprache': [
+ ('erste_schrift','Der erste eigene Text','Wer eine Sprache beherrschen will, muss sie nicht nur lesen, sondern auch schreiben. Verfassen Sie in einem der Szenarien der Akademie Ihren ersten eigenen Text; das Ratsprotokoll in der Lesehalle eignet sich dafür.',[AD('first_text')],[R('paper',8),X(30)],['brot']),
+ ('ratsprotokoll','Das Ratsprotokoll','In der Lesehalle der Akademie liegt auf dem Lesepult das Protokoll einer Ratssitzung in der Grenzstadt Eisenhain. Lesen Sie es und beginnen Sie das Gutachten, um das der Rat bittet.',[AD('council_started')],[R('emerald',1),X(30)],['brot']),
+ ('rat_der_grenzstadt','Der Rat der Grenzstadt','Eisenhain hat Vorräte, die Nachbarn hungern, und eine Straße wird gesperrt. Führen Sie den Rat mit Zahlen, Argumenten und einer neutralen Zusammenfassung durch die Krise.',[AD('council_done')],[R('emerald',2),X(80)],['ratsprotokoll']),
+ ('lagerbericht','Der Lagerbericht','Klicken Sie mit dem Aufgabenstempel auf eine Kiste: Das Spiel zählt den Inhalt, und Sie fordern die Fehlmengen in einem förmlichen Schreiben an. Die Zahlen sind verbürgt, nicht geschätzt.',[AD('storage_done')],[R('chest',1),X(50)],['erste_schrift']),
+ ('gefestigt','Eine gefestigte Fähigkeit','Eine Fähigkeit gilt als gefestigt, wenn Sie sie dreimal ohne Hilfe in zwei verschiedenen Zusammenhängen angewendet haben, einmal davon nach einer Pause. Beantworten Sie Fragen im Spiel, bis es so weit ist.',[AD('secure_1')],[R('experience_bottle',4),X(60)],['brot']),
+ ('fuenf','Fünf gefestigte Fähigkeiten','Festigen Sie fünf Fähigkeiten, etwa Passiv, Nebensätze und Konjunktiv, und zeigen Sie damit, dass Ihr Deutsch breit trägt.',[AD('secure_5')],[R('diamond',2),X(150)],['gefestigt']),
+],
 }
 CH = [('ankommen','Kapitel 1 · Ankommen','minecraft:bread'),
       ('alltag','Kapitel 2 · Alltag und Genuss','minecraft:cake'),
@@ -127,7 +136,8 @@ CH = [('ankommen','Kapitel 1 · Ankommen','minecraft:bread'),
       ('abenteuer','Kapitel 4 · Abenteuer und Gefahr','minecraft:iron_sword'),
       ('tiefe','Kapitel 5 · Tiefe und Geheimnis','minecraft:amethyst_shard'),
       ('himmel','Kapitel 6 · Feuer, Himmel und Ende','minecraft:ender_eye'),
-      ('werkstatt','Kapitel 7 · Werkstatt und Wissen','minecraft:anvil')]
-SIGN={'ankommen':'Ihre Mentorin an der Akademie','alltag':'Die Küchenmeisterin der Akademie','natur':'Die Feldforscherin der Akademie','abenteuer':'Der Wachhauptmann der Akademie','tiefe':'Die Archivarin der Akademie','himmel':'Der Himmelskartograph der Akademie','werkstatt':'Die Werkmeisterin der Akademie'}
+      ('werkstatt','Kapitel 7 · Werkstatt und Wissen','minecraft:anvil'),
+      ('sprache','Kapitel 8 · Worte und Taten','minecraft:writable_book')]
+SIGN={'ankommen':'Ihre Mentorin an der Akademie','alltag':'Die Küchenmeisterin der Akademie','natur':'Die Feldforscherin der Akademie','abenteuer':'Der Wachhauptmann der Akademie','tiefe':'Die Archivarin der Akademie','himmel':'Der Himmelskartograph der Akademie','werkstatt':'Die Werkmeisterin der Akademie','sprache':'Die Rektorin der Akademie'}
 if __name__=='__main__':
     n=sum(len(v) for v in V.values()); print(n,'vanilla quests', {k:len(v) for k,v in V.items()})

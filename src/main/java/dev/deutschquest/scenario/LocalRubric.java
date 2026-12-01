@@ -41,6 +41,11 @@ public final class LocalRubric {
 
     /** @param challengeKeywords words of the counter-argument that a good reply should pick up (may be empty) */
     public static Result evaluate(String text, Scenario.Stage st, List<String> challengeKeywords) {
+        return evaluate(text, st, st.requiredFacts(), challengeKeywords);
+    }
+
+    /** @param requiredFacts the facts a good answer should mention, with placeholders already filled in */
+    public static Result evaluate(String text, Scenario.Stage st, List<String> requiredFacts, List<String> challengeKeywords) {
         List<String> tok = tokens(text);
         int words = ScenarioSession.wordCount(text);
         Map<String, Integer> sc = new LinkedHashMap<>();
@@ -83,7 +88,7 @@ public final class LocalRubric {
             if (informal > 0) notes.add("Der Ton ist stellenweise umgangssprachlich; für einen Ratsbeschluss passt ein sachlicher Stil besser.");
         }
         if (dims.contains("evidence")) {
-            List<String> req = st.requiredFacts();
+            List<String> req = requiredFacts;
             if (!req.isEmpty()) {
                 long found = req.stream().filter(r -> text != null && text.toLowerCase(Locale.ROOT).contains(r.toLowerCase(Locale.ROOT))).count();
                 double share = found / (double) req.size();
