@@ -62,7 +62,11 @@ public final class Settings {
     /** Use hostile mobs from installed mods too. */
     public static boolean punishModMobs = true;
     public static java.util.Set<String> punishBlocklist = new java.util.HashSet<>(java.util.List.of(
-            "minecraft:silverfish", "minecraft:endermite", "minecraft:vex", "minecraft:guardian", "minecraft:blaze", "minecraft:evoker"));
+            "minecraft:vex", "minecraft:guardian", "minecraft:blaze", "minecraft:evoker"));
+
+    /** Mobs that are always used, even if the name filter, the blocklist, the class check or the strength limit would exclude them. */
+    public static java.util.Set<String> punishAllow = new java.util.HashSet<>(java.util.List.of(
+            "minecraft:slime", "minecraft:magma_cube", "minecraft:hoglin", "minecraft:wither_skeleton", "minecraft:giant", "minecraft:endermite", "minecraft:silverfish"));
 
     private Settings() {}
 
@@ -99,6 +103,10 @@ public final class Settings {
                     punishMaxHealth = o.has("punishMaxHealth") ? o.get("punishMaxHealth").getAsFloat() : punishMaxHealth;
                     punishSeconds = o.has("punishSeconds") ? o.get("punishSeconds").getAsInt() : punishSeconds;
                     punishModMobs = o.has("punishModMobs") ? o.get("punishModMobs").getAsBoolean() : punishModMobs;
+                    if (o.has("punishAllow")) {
+                        punishAllow = new java.util.HashSet<>();
+                        o.getAsJsonArray("punishAllow").forEach(e -> punishAllow.add(e.getAsString()));
+                    }
                     if (o.has("punishBlocklist")) {
                         punishBlocklist = new java.util.HashSet<>();
                         o.getAsJsonArray("punishBlocklist").forEach(e -> punishBlocklist.add(e.getAsString()));
@@ -133,7 +141,8 @@ public final class Settings {
                           "punishMaxHealth": 40,
                           "punishSeconds": 90,
                           "punishModMobs": true,
-                          "punishBlocklist": ["minecraft:silverfish", "minecraft:endermite", "minecraft:vex", "minecraft:guardian", "minecraft:blaze", "minecraft:evoker"]
+                          "punishBlocklist": ["minecraft:vex", "minecraft:guardian", "minecraft:blaze", "minecraft:evoker"],
+                          "punishAllow": ["minecraft:slime", "minecraft:magma_cube", "minecraft:hoglin", "minecraft:wither_skeleton", "minecraft:giant", "minecraft:endermite", "minecraft:silverfish"]
                         }
                         """, StandardCharsets.UTF_8);
             }

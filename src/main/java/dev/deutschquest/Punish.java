@@ -65,19 +65,20 @@ public final class Punish {
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
             try {
-                if (type.getCategory() != MobCategory.MONSTER) {
+                boolean allowed = Settings.punishAllow.contains(id.toString());
+                if (type.getCategory() != MobCategory.MONSTER && !allowed) {
                     continue;
                 }
-                if (DANGEROUS_NAME.matcher(id.getPath()).find()) {
+                if (!allowed && DANGEROUS_NAME.matcher(id.getPath()).find()) {
                     why.computeIfAbsent("name filter (boss/bomb/creeper/wither/dragon/warden/giant…)", k -> new ArrayList<>()).add(id.toString());
                     continue;
                 }
-                if (Settings.punishBlocklist.contains(id.toString())) {
+                if (!allowed && Settings.punishBlocklist.contains(id.toString())) {
                     why.computeIfAbsent("blocklist in settings.json", k -> new ArrayList<>()).add(id.toString());
                     continue;
                 }
                 Entity e = type.create(world);
-                if (!(e instanceof Monster h) || e instanceof FlyingMob || e instanceof WaterAnimal) {
+                if (!(e instanceof Mob h) || (!allowed && (!(e instanceof Monster) || e instanceof FlyingMob || e instanceof WaterAnimal))) {
                     if (e != null) {
                         e.discard();
                     }
@@ -85,11 +86,14 @@ public final class Punish {
                     rejected++;
                     continue;
                 }
+                if (h instanceof net.minecraft.world.entity.monster.Slime slime) {
+                    slime.setSize(2, true); // the size they are spawned with, so the tier matches the real fight
+                }
                 float hp = h.getMaxHealth();
                 boolean hasDamage = h.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE);
                 float dmg = hasDamage ? (float) h.getAttributeValue(Attributes.ATTACK_DAMAGE) : 3f;
                 h.discard();
-                if (hp > Settings.punishMaxHealth || hp <= 0 || dmg > 12f) {
+                if (!allowed && (hp > Settings.punishMaxHealth || hp <= 0 || dmg > 12f)) {
                     why.computeIfAbsent("too strong (health > " + (int) Settings.punishMaxHealth + " or damage > 12)", k -> new ArrayList<>()).add(id + "(" + (int) hp + " HP, " + (int) dmg + " dmg)");
                     rejected++;
                     continue;
@@ -231,7 +235,7 @@ public final class Punish {
     }
 
     private static boolean spawn(ServerPlayer p, ServerLevel world, Candidate c, String label, int extra) {
-        BlockPos at = findSpot(p, world);
+        BlockPos at = findSpot(p, world, (int) Math.ceil(c.type().getDimensions().height));
         if (at == null) {
             return false;
         }
@@ -239,6 +243,9 @@ public final class Punish {
             Entity e = c.type().create(world);
             if (e == null) {
                 return false;
+            }
+            if (e instanceof net.minecraft.world.entity.monster.Slime slime) {
+                slime.setSize(2, true); // slimes and magma cubes start tiny (1 HP); size 2 is a fair fight and splits into small ones when killed
             }
             e.moveTo(at.getX() + 0.5 + i, at.getY(), at.getZ() + 0.5, RNG.nextFloat() * 360f, 0f);
             e.setCustomName(Component.literal("Nachhilfe: " + label).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
@@ -278,7 +285,7 @@ public final class Punish {
         return (dist < 2 ? dir : dist + " Blöcke " + dir) + ", bei X " + at.getX() + ", Y " + at.getY() + ", Z " + at.getZ();
     }
 
-    private static BlockPos findSpot(ServerPlayer p, ServerLevel world) {
+    private static BlockPos findSpot(ServerPlayer p, ServerLevel world, int height) {
         // first the usual ring around the player, then closer in, then (last resort) right next to them
         double[][] rings = {{7, 10}, {5, 8}, {3, 5}, {2, 3}};
         for (double[] ring : rings) {
@@ -289,13 +296,23 @@ public final class Punish {
                 for (int dy = 6; dy >= -8; dy--) {
                     BlockPos b = base.above(dy);
                     if (world.getBlockState(b.below()).isCollisionShapeFullBlock(world, b.below()) && world.getBlockState(b).isAir()
-                            && world.getBlockState(b.above()).isAir() && world.getFluidState(b).isEmpty()) {
+                            && world.getBlockState(b.above()).isAir() && world.getFluidState(b).isEmpty() && headroom(world, b, Math.min(height, 13))) {
                         return b;
                     }
                 }
             }
         }
         return null;
+    }
+
+    /** Enough free air above the spot for the mob's height (a giant is 12 blocks tall and would otherwise stand inside trees or ceilings). */
+    private static boolean headroom(ServerLevel world, BlockPos b, int height) {
+        for (int i = 2; i < height; i++) {
+            if (!world.getBlockState(b.above(i)).getCollisionShape(world, b.above(i)).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Peaceful difficulty or no spot: a harmless penalty instead. */
