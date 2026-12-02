@@ -61,11 +61,19 @@ public final class Punish {
         ServerLevel world = server.overworld();
         Map<String, Integer> perNs = new java.util.TreeMap<>();
         int rejected = 0;
+        Map<String, List<String>> why = new java.util.LinkedHashMap<>();
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
             try {
-                if (type.getCategory() != MobCategory.MONSTER || DANGEROUS_NAME.matcher(id.getPath()).find()
-                        || Settings.punishBlocklist.contains(id.toString())) {
+                if (type.getCategory() != MobCategory.MONSTER) {
+                    continue;
+                }
+                if (DANGEROUS_NAME.matcher(id.getPath()).find()) {
+                    why.computeIfAbsent("name filter (boss/bomb/creeper/wither/dragon/warden/giant…)", k -> new ArrayList<>()).add(id.toString());
+                    continue;
+                }
+                if (Settings.punishBlocklist.contains(id.toString())) {
+                    why.computeIfAbsent("blocklist in settings.json", k -> new ArrayList<>()).add(id.toString());
                     continue;
                 }
                 Entity e = type.create(world);
@@ -73,6 +81,7 @@ public final class Punish {
                     if (e != null) {
                         e.discard();
                     }
+                    why.computeIfAbsent(e == null ? "could not be created" : "flying or water mob, or not a Monster class", k -> new ArrayList<>()).add(id.toString());
                     rejected++;
                     continue;
                 }
@@ -81,6 +90,7 @@ public final class Punish {
                 float dmg = hasDamage ? (float) h.getAttributeValue(Attributes.ATTACK_DAMAGE) : 3f;
                 h.discard();
                 if (hp > Settings.punishMaxHealth || hp <= 0 || dmg > 12f) {
+                    why.computeIfAbsent("too strong (health > " + (int) Settings.punishMaxHealth + " or damage > 12)", k -> new ArrayList<>()).add(id + "(" + (int) hp + " HP, " + (int) dmg + " dmg)");
                     rejected++;
                     continue;
                 }
@@ -91,11 +101,13 @@ public final class Punish {
                 TIERS.get(tier).add(new Candidate(type, hp, id.getNamespace()));
                 perNs.merge(id.getNamespace(), 1, Integer::sum);
             } catch (RuntimeException ex) {
+                why.computeIfAbsent("error while creating it", k -> new ArrayList<>()).add(id.toString());
                 rejected++; // a mob that cannot even be created off-world is not a candidate
             }
         }
         DeutschQuest.LOGGER.info("Punishment monsters: {} mild, {} medium, {} strong ({} rejected) from {}",
                 TIERS.get(0).size(), TIERS.get(1).size(), TIERS.get(2).size(), rejected, perNs);
+        why.forEach((reason, ids) -> DeutschQuest.LOGGER.info("Punishment monsters excluded ({}): {}", reason, ids));
         for (int t = 0; t < TIERS.size(); t++) {
             final int tier = t;
             DeutschQuest.LOGGER.info("Punishment tier {} ({}): {}", t, new String[] {"mild", "medium", "strong"}[t],
