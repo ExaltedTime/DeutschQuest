@@ -96,6 +96,11 @@ public final class Punish {
         }
         DeutschQuest.LOGGER.info("Punishment monsters: {} mild, {} medium, {} strong ({} rejected) from {}",
                 TIERS.get(0).size(), TIERS.get(1).size(), TIERS.get(2).size(), rejected, perNs);
+        for (int t = 0; t < TIERS.size(); t++) {
+            final int tier = t;
+            DeutschQuest.LOGGER.info("Punishment tier {} ({}): {}", t, new String[] {"mild", "medium", "strong"}[t],
+                    TIERS.get(tier).stream().map(c -> String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(c.type())).replace("minecraft:", "") + "(" + (int) c.health() + ")").toList());
+        }
         if (Boolean.getBoolean("deutschquest.selftest")) {
             selfTest(world);
         }
@@ -152,7 +157,7 @@ public final class Punish {
         long mine = ACTIVE.values().stream().filter(a -> a[0].equals(p.getUUID())).count(); // no cap: every wrong answer summons one
         int tier = Math.min(Math.min(streak - 1, level - 1), 2);
         if (world.getDifficulty() == Difficulty.PEACEFUL || TIERS.get(0).isEmpty() && TIERS.get(1).isEmpty() && TIERS.get(2).isEmpty()) {
-            fallback(p, streak);
+            fallback(p, streak, world.getDifficulty() == Difficulty.PEACEFUL ? "Frieden-Schwierigkeit: keine Monster" : "keine passenden Monster gefunden");
             return;
         }
         // try up to four different candidates: one broken modded mob must not turn the punishment into a mere potion effect
@@ -171,7 +176,7 @@ public final class Punish {
             }
         }
         DeutschQuest.LOGGER.warn("No punishment monster could be spawned for {} (difficulty {}); using the potion effect instead", p.getGameProfile().getName(), world.getDifficulty());
-        fallback(p, streak);
+        fallback(p, streak, "kein Monster konnte erscheinen, siehe Log");
     }
 
     /** True for a tutoring monster this session does not know (loaded from a chunk saved earlier): it must not stay. */
@@ -239,11 +244,26 @@ public final class Punish {
             }
         }
         String mobName = c.type().getDescription().getString();
-        p.sendSystemMessage(Msg.bi("✘ Falsch! Ein Nachhilfe-Monster (" + mobName + ") will dir das Wort beibringen: ",
-                "Wrong! A tutoring monster (" + mobName + ") will teach you the word: ", ChatFormatting.RED)
+        String where = describe(p, at);
+        String count = extra > 0 ? " (2×)" : "";
+        p.sendSystemMessage(Msg.bi("✘ Falsch! Ein Nachhilfe-Monster (" + mobName + count + ") ist erschienen: " + where + ". Es will dir das Wort beibringen: ",
+                "Wrong! A tutoring monster (" + mobName + count + ") appeared: " + where + ". It will teach you the word: ", ChatFormatting.RED)
                 .append(Component.literal(label).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
+        DeutschQuest.LOGGER.info("Punishment monster {} spawned for {} at {} {} {} ({})", BuiltInRegistries.ENTITY_TYPE.getKey(c.type()), p.getGameProfile().getName(), at.getX(), at.getY(), at.getZ(), where);
         Msg.sound(p, net.minecraft.sounds.SoundEvents.ELDER_GUARDIAN_CURSE, 1.0f);
         return true;
+    }
+
+    /** "12 Blöcke nördlich, bei X 120, Y 64, Z -35": where the monster is, relative to the player. */
+    private static String describe(ServerPlayer p, BlockPos at) {
+        double dx = at.getX() + 0.5 - p.getX();
+        double dz = at.getZ() + 0.5 - p.getZ();
+        int dist = (int) Math.round(Math.sqrt(dx * dx + dz * dz));
+        // 0° = south (+z), 90° = east (+x), 180° = north (-z), 270° = west (-x)
+        double ang = (Math.toDegrees(Math.atan2(dx, dz)) + 360) % 360;
+        String[] byAngle = {"südlich", "südöstlich", "östlich", "nordöstlich", "nördlich", "nordwestlich", "westlich", "südwestlich"};
+        String dir = dist < 2 ? "direkt neben dir" : byAngle[(int) Math.round(ang / 45.0) % 8];
+        return (dist < 2 ? dir : dist + " Blöcke " + dir) + ", bei X " + at.getX() + ", Y " + at.getY() + ", Z " + at.getZ();
     }
 
     private static BlockPos findSpot(ServerPlayer p, ServerLevel world) {
@@ -267,10 +287,10 @@ public final class Punish {
     }
 
     /** Peaceful difficulty or no spot: a harmless penalty instead. */
-    private static void fallback(ServerPlayer p, int streak) {
+    private static void fallback(ServerPlayer p, int streak, String why) {
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100 + 40 * Math.min(streak, 4), 1));
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
-        p.sendSystemMessage(Msg.bi("✘ Falsch: kurz geschwächt und langsam.", "Wrong: briefly weakened and slowed.", ChatFormatting.RED));
+        p.sendSystemMessage(Msg.bi("✘ Falsch: kurz geschwächt und langsam (" + why + ").", "Wrong: briefly weakened and slowed (" + why + ").", ChatFormatting.RED));
     }
 
     // ================================================================== lifecycle

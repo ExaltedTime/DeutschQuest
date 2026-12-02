@@ -3,6 +3,7 @@
 ## 2.11.0
 * **Structures stay interesting.** Each Akademie ruin now has six layouts (size, material, decay, floor plan, furnishing, signs, a different book each; `tools/structures/variants.py`). Each *new* structure you enter tells one story you have not read yet (38 new hand-written entries for the three own ruins, the five village types and 19 vanilla structures); previously a kind told its story once and never again.
 * **Tutoring monsters:** strays saved in chunks from earlier sessions are removed (they never expired after a restart), a failed spawn now tries up to four other candidates before falling back to the potion effect, and every fallback is logged with the reason. A simulated wrong answer spawns monsters on a real server (`/dqpunish` test command). If you still see none: check difficulty (Peaceful uses the potion effect), K > Einstellungen > Strafmonster, that no focus session or minigame is running, and `logs/latest.log` for `Punishment monster … could not be spawned`.
+* The chat message for a tutoring monster now says what appeared and where ("8 Blöcke südlich, bei X 6, Y 73, Z 15"); the potion-effect fallback says why. The startup log lists the monsters of each tier.
 * **Docs brought up to date** (README, FEATURES, CONTENT, ARCHITECTURE, DEVELOPMENT, TESTING, INTEGRATIONS, DESIGN_NOTES, tools/README): scenarios, adaptive learning, voice, eight quest chapters, structure variants.
 
 ## 2.10.0
