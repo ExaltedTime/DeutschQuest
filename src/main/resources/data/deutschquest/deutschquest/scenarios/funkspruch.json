@@ -103,7 +103,11 @@
    "type": "resolve",
    "objective": "capacity>=aboard",
    "xpSuccess": 30,
-   "emeralds": 2
+   "emeralds": 2,
+   "text": [
+    "Die Leitstelle nimmt Ihren Bericht ins Logbuch auf. Die Rettungsboote reichen für alle Personen an Bord, und die Möwe wird rechtzeitig erreicht.",
+    "Die eingesetzten Rettungsboote reichen nicht für alle Personen. Ein Teil der Besatzung muss auf eine zweite Fahrt warten."
+   ]
   }
  ]
 }

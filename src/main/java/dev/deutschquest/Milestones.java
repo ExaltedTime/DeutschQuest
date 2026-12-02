@@ -43,6 +43,13 @@ public final class Milestones {
         } else if (scenarioId.equals("lagerbericht")) {
             award(p, "storage_done");
         }
+        PlayerData d = DeutschQuest.data(p);
+        if (d.scenariosDone.size() >= 3) {
+            award(p, "scenarios_3");
+        }
+        if (!ScenarioService.SHIPPED.isEmpty() && d.scenariosDone.containsAll(ScenarioService.SHIPPED)) {
+            award(p, "scenarios_all");
+        }
     }
 
     /** After every learning update: one and five secure skills. */

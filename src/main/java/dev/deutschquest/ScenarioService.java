@@ -41,6 +41,10 @@ public final class ScenarioService {
     private static final Map<UUID, ScenarioSession> SESSIONS = new HashMap<>();
     private static final Map<UUID, String> DRAFTS = new HashMap<>();
     private static final Set<String> SEEN = new HashSet<>();
+    /** The scenarios that ship with the mod (data files under data/deutschquest/deutschquest/scenarios). */
+    public static final String[] FILES = {"council", "lagerbericht", "funkspruch", "ernteplan", "expedition", "wetterbericht", "marktstreit", "karawane", "bauantrag"};
+    /** Ids of the scenarios that shipped with the mod and loaded. */
+    public static final List<String> SHIPPED = new ArrayList<>();
     private static final String LESEHALLE = "deutschquest:lesehalle";
 
     private ScenarioService() {}
@@ -49,12 +53,14 @@ public final class ScenarioService {
 
     public static void load() {
         SCENARIOS.clear();
-        for (String file : new String[] {"council", "lagerbericht", "funkspruch", "ernteplan", "expedition"}) {
+        SHIPPED.clear();
+        for (String file : FILES) {
             try (var in = ScenarioService.class.getResourceAsStream("/data/deutschquest/deutschquest/scenarios/" + file + ".json")) {
                 Scenario sc = Scenario.parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
                 List<String> problems = ScenarioValidator.validate(sc, LlmService.allowedTags());
                 if (problems.isEmpty()) {
                     SCENARIOS.put(sc.id, sc);
+                    SHIPPED.add(sc.id);
                 } else {
                     DeutschQuest.LOGGER.warn("Scenario {} rejected: {}", file, problems);
                 }
@@ -102,10 +108,11 @@ public final class ScenarioService {
         List<Scenario> list = SCENARIOS.values().stream().filter(x -> !x.id.equals("lagerbericht")).sorted(java.util.Comparator.comparing(x -> x.title)).toList();
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal("Szenarien").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal("Längere Aufgaben aus dem Alltag: Sie lesen oder hören, entscheiden und schreiben. Der Lagerbericht beginnt an einer Kiste mit dem Aufgabenstempel.").withStyle(ChatFormatting.WHITE));
+        lines.add(Component.literal("Längere Aufgaben aus dem Alltag: Sie lesen oder hören, entscheiden und schreiben. Die meisten bieten die Bewohner der Ruinen an (Lesehalle, Wortturm, Sprachbrunnen); sprechen Sie sie an. Der Lagerbericht beginnt an einer Kiste mit dem Aufgabenstempel.").withStyle(ChatFormatting.WHITE));
         List<String> opts = new ArrayList<>();
         for (Scenario sc : list) {
-            opts.add(sc.title + " (" + sc.cefr + ")" + (d.scenariosDone.contains(sc.id) ? " ✓" : ""));
+            String by = Inhabitants.offeredBy(sc.id);
+            opts.add(sc.title + " (" + sc.cefr + ")" + (d.scenariosDone.contains(sc.id) ? " ✓" : "") + (by == null ? "" : " · " + by));
         }
         opts.add("Zurück");
         Net.dialog(p, lines, opts, idx -> {
@@ -116,6 +123,22 @@ public final class ScenarioService {
                 Stempel.use(p);
             }
         });
+    }
+
+    public static boolean exists(String id) {
+        return SCENARIOS.containsKey(id);
+    }
+
+    public static Scenario scenario(String id) {
+        return SCENARIOS.get(id);
+    }
+
+    /** An inhabitant offers a scenario: what they say comes first, then the scenario's own introduction. */
+    public static void offerFrom(ServerPlayer p, String id, String line) {
+        Scenario sc = SCENARIOS.get(id);
+        if (sc != null) {
+            offer(p, sc, "„" + line + "“ " + (sc.intro.isEmpty() ? "" : sc.intro));
+        }
     }
 
     private static Scenario council() {
@@ -243,14 +266,14 @@ public final class ScenarioService {
         if (s != null) {
             save(p, s);
         }
-        p.sendSystemMessage(Msg.bi("Der Rat wartet. Fortsetzen: Taste K > Szenario, oder das Lesepult in der Lesehalle.", "The council waits. Continue with K > scenario, or the lectern.", ChatFormatting.YELLOW));
+        p.sendSystemMessage(Msg.bi("Das Szenario wartet. Fortsetzen: Taste K > Szenario fortsetzen.", "The scenario waits. Continue with K > continue scenario.", ChatFormatting.YELLOW));
     }
 
     public static void resume(ServerPlayer p) {
         if (session(p) != null) {
             step(p);
         } else {
-            p.sendSystemMessage(Msg.bi("Kein Szenario läuft. Das Ratsprotokoll liegt in der Lesehalle.", "No scenario running. The protocol is in the Lesehalle.", ChatFormatting.YELLOW));
+            p.sendSystemMessage(Msg.bi("Kein Szenario läuft. Sprechen Sie einen Bewohner an oder öffnen Sie Taste K > Szenarien.", "No scenario running. Talk to an inhabitant or open K > scenarios.", ChatFormatting.YELLOW));
         }
     }
 
@@ -313,7 +336,7 @@ public final class ScenarioService {
             return;
         }
         Scenario.Question q = s.currentQuestion();
-        List<Component> lines = List.of(Component.literal(st.audio() ? "Frage zum Funkspruch" : "Frage zum Protokoll").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), Component.literal(s.render(q.text())).withStyle(ChatFormatting.WHITE),
+        List<Component> lines = List.of(Component.literal(st.audio() ? "Frage zum Gehörten" : "Frage zum Protokoll").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), Component.literal(s.render(q.text())).withStyle(ChatFormatting.WHITE),
                 Component.literal("Tippen Sie eine Zahl.").withStyle(ChatFormatting.GRAY));
         boolean ok = Net.textDialog(p, lines, text -> {
             if (text == null) {
@@ -346,7 +369,7 @@ public final class ScenarioService {
     private static void listen(ServerPlayer p, ScenarioSession s, Scenario.Stage st) {
         String spoken = String.join(" ", st.textDe().stream().map(s::render).toList());
         List<Component> lines = List.of(Component.literal(s.scenario().title).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                Component.literal("Ein Funkspruch kommt herein. Hören Sie genau zu: Danach folgen Fragen mit Zahlen. Sie können ihn so oft hören, wie Sie möchten.").withStyle(ChatFormatting.WHITE),
+                Component.literal("Eine Meldung kommt herein. Hören Sie genau zu: Danach folgen Fragen mit Zahlen. Sie können ihn so oft hören, wie Sie möchten.").withStyle(ChatFormatting.WHITE),
                 Component.literal("Es erscheint kein Text. Wer ihn lesen möchte, kann das tun; die Fragen zählen dann als mit Hilfe beantwortet.").withStyle(ChatFormatting.GRAY));
         listenMenu(p, s, st, spoken, lines, true);
     }
@@ -357,13 +380,13 @@ public final class ScenarioService {
             switch (idx) {
                 case 0 -> {
                     Net.speak(p, spoken, 0);
-                    listenMenu(p, s, st, spoken, List.of(Component.literal("Der Funkspruch wird abgespielt. Wenn nichts zu hören ist, sehen Sie im Chat, was fehlt.").withStyle(ChatFormatting.WHITE)), false);
+                    listenMenu(p, s, st, spoken, List.of(Component.literal("Die Meldung wird abgespielt. Wenn nichts zu hören ist, sehen Sie im Chat, was fehlt.").withStyle(ChatFormatting.WHITE)), false);
                 }
                 case 1 -> step(p);
                 case 2 -> {
                     s.assist();
                     List<Component> text = new ArrayList<>();
-                    text.add(Component.literal("Text des Funkspruchs").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+                    text.add(Component.literal("Text der Meldung").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
                     st.textDe().forEach(t -> text.add(Component.literal(s.render(t)).withStyle(ChatFormatting.WHITE)));
                     info(p, text, () -> step(p));
                 }
@@ -608,13 +631,12 @@ public final class ScenarioService {
             lines.add(Component.literal(o.objectiveMet() ? "Die Versorgung der Siedlung ist gesichert, auch ohne den Händler. Eisenhain bleibt handlungsfähig."
                     : "Die Vorräte reichen diese Woche nicht. Der Rat muss improvisieren; Ihre Überlegungen waren trotzdem hilfreich. Beim nächsten Mal hilft ein Blick auf den Saldo.")
                     .withStyle(o.objectiveMet() ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
-        } else if (s.scenario().id.equals("funkspruch")) {
-            lines.add(Component.literal("Der Funkspruch ist abgeschlossen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-            lines.add(Component.literal("Die Leitstelle hat Ihren Bericht ins Logbuch aufgenommen. Die Möwe wird rechtzeitig erreicht.").withStyle(ChatFormatting.GREEN));
         } else if (!isStorage(s)) {
             lines.add(Component.literal(s.scenario().title + " ist abgeschlossen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-            lines.add(Component.literal(o.objectiveMet() ? "Das Ziel wurde erreicht: Ihre Planung trägt." : "Das Ziel wurde verfehlt; die Planung hat nicht gereicht. Ihre Texte zählen trotzdem, und beim nächsten Mal helfen die Zahlen aus der Unterlage.")
-                    .withStyle(o.objectiveMet() ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
+            var ends = s.stage().textDe(); // optional: the last stage may carry its own endings (success first, then miss)
+            String ok = ends.size() >= 2 ? s.render(ends.get(0)) : "Das Ziel wurde erreicht: Ihre Planung trägt.";
+            String miss = ends.size() >= 2 ? s.render(ends.get(1)) : "Das Ziel wurde verfehlt; die Planung hat nicht gereicht. Ihre Texte zählen trotzdem, und beim nächsten Mal helfen die Zahlen aus der Unterlage.";
+            lines.add(Component.literal(o.objectiveMet() ? ok : miss).withStyle(o.objectiveMet() ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
         } else {
             lines.add(Component.literal("Der Lagerbericht ist abgeschlossen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             lines.add(Component.literal(o.objectiveMet() ? "Die Anforderung deckt beide Fehlmengen. Die Verwaltung bestätigt den Eingang."

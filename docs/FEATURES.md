@@ -125,16 +125,16 @@ Every find is written into a **journal book** (one per mod) so you can read it a
 ## Structures and books
 
 * **Three ruins, six layouts each** generate in the overworld (the original hand-built one plus five generated variants per ruin with different size, material, decay, floor plan, furnishing, signs and a different book/grammar topic): the *Lesehalle* (lectern with a book, a chest), the *Wortturm* (a tall tower with a book at the top and loot) and
-  the *Sprachbrunnen* (a fountain with a lectern about the passive). Each has a story entry and a quest.
+  the *Sprachbrunnen* (a fountain with a lectern about the passive). Each has a story entry and a quest, candles and lanterns, and **people who live there** ([INHABITANTS.md](INHABITANTS.md)).
 * **Books in vanilla chests.** A global loot modifier adds a written book "Fundstück: …" (the structure's text plus a *Merksatz* page) with
   `structureBookChance` (default 35 %) to the chests of villages, mineshafts, strongholds, pyramids, temples, outposts, mansions, shipwrecks, ruined portals, igloos,
   bastions, nether fortresses, end cities, ancient cities, buried treasure, ocean ruins and trail-ruin archaeology. No new item is added.
 
 ## Scenarios (long tasks)
 
-Longer C1 tasks with stages (read or listen, decide, write, an event, a resolution). Start them from K > *Szenarien*, at the lectern in the Lesehalle (*Der Rat der Grenzstadt*) or with the stamp on a chest (*Der Lagerbericht*, built from what is really in the chest).
+Longer C1 tasks with stages (read or listen, decide, write, an event, a resolution). Start them by talking to the inhabitants of the ruins (see [INHABITANTS.md](INHABITANTS.md)), from K > *Szenarien* (which says who offers each), at the lectern in the Lesehalle (*Der Rat der Grenzstadt*) or with the stamp on a chest (*Der Lagerbericht*, built from what is really in the chest).
 Written answers are judged by an LLM when `llmEnabled` is on and a Groq key exists, otherwise by a deterministic offline rubric (half XP, never a punishment). The API budget is paced so it lasts about five hours of play.
-Shipped: Rat der Grenzstadt, Lagerbericht, Funkspruch (listening), Ernteplan, Expedition ins Gebirge. Your own scenarios: see [SCENARIOS.md](SCENARIOS.md). Voice: see [VOICE.md](VOICE.md).
+Shipped: Rat der Grenzstadt, Lagerbericht, Funkspruch and Wetterbericht (listening), Ernteplan, Expedition ins Gebirge, Marktstreit, Die verschwundene Karawane, Bauantrag. Your own scenarios: see [SCENARIOS.md](SCENARIOS.md). Voice: see [VOICE.md](VOICE.md).
 
 ## Adaptive learning
 

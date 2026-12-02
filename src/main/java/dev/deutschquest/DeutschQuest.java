@@ -40,6 +40,7 @@ public class DeutschQuest {
         Packs.loadExternal();
         Lore.load();
         ScenarioService.load();
+        Inhabitants.load();
         Net.register();
         LOGGER.info("DeutschQuest loaded: {} vocabulary words, {} grammar exercises, {} gates", Vocab.ALL.size(), Grammar.ALL.size(), Gates.GATES.size());
     }
@@ -121,6 +122,50 @@ public class DeutschQuest {
                 LOGGER.info("[test:punish] monsters now: {}", n);
                 return 1;
             }));
+            e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqinhabit").requires(s -> s.hasPermission(2)).then(
+                    net.minecraft.commands.Commands.argument("structure", com.mojang.brigadier.arguments.StringArgumentType.word()).then(
+                            net.minecraft.commands.Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).then(
+                                    net.minecraft.commands.Commands.argument("option", com.mojang.brigadier.arguments.IntegerArgumentType.integer(-1, 9)).executes(ctx -> {
+                                        var lvl = ctx.getSource().getServer().overworld();
+                                        String sid = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "structure");
+                                        var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                                        int option = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "option");
+                                        var st = ctx.getSource().getServer().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(new net.minecraft.resources.ResourceLocation("deutschquest", sid));
+                                        var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-inhabit".getBytes()), "Dqinhabit"));
+                                        fp.setPos(pos.getX() + 0.5, lvl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()), pos.getZ() + 0.5);
+                                        for (var any : lvl.structureManager().startsForStructure(net.minecraft.core.SectionPos.of(pos), st)) {
+                                            LOGGER.info("[test:inhabit] start box {} pieces {}", any.getBoundingBox(), any.getPieces().size());
+                                        }
+                                        var start = Lore.startAt(fp, st);
+                                        LOGGER.info("[test:inhabit] {} at {} -> start {}", sid, pos, start != null);
+                                        if (start == null) {
+                                            return 0;
+                                        }
+                                        Inhabitants.onStructure(fp, data(fp), "deutschquest:" + sid, start);
+                                        var folk = lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(pos).inflate(40), m -> m.getTags().contains(Inhabitants.TAG) || m.getTags().contains("dq_pet"));
+                                        for (var m : folk) {
+                                            LOGGER.info("[test:inhabit] {} {} at {} tags {}", m.getType().builtInRegistryHolder().key().location(), m.getCustomName() == null ? "-" : m.getCustomName().getString(), m.blockPosition().toShortString(), m.getTags());
+                                        }
+                                        if (option >= 0) {
+                                            for (var m : folk) {
+                                                if (m.getTags().contains(Inhabitants.TAG)) {
+                                                    int[] calls = {0};
+                                                    Net.testDriver = new Net.TestDriver() {
+                                                        public int choose(java.util.List<net.minecraft.network.chat.Component> lines, java.util.List<String> options) {
+                                                            LOGGER.info("[test:inhabit] dialog {} options {}", lines.stream().map(net.minecraft.network.chat.Component::getString).toList(), options);
+                                                            return calls[0]++ == 0 ? option : -1;
+                                                        }
+                                                        public String text(java.util.List<net.minecraft.network.chat.Component> lines) { return ""; }
+                                                        public String write(java.util.List<net.minecraft.network.chat.Component> lines, int min, int max) { return ""; }
+                                                    };
+                                                    Inhabitants.onInteract(fp, m);
+                                                    Net.testDriver = null;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                        return 1;
+                                    })))));
             e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqstorage").requires(s -> s.hasPermission(2)).executes(ctx -> {
                 var lvl = ctx.getSource().getServer().overworld();
                 var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-storage".getBytes()), "Dqstorage"));

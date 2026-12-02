@@ -100,6 +100,7 @@ def ruin(n, rng):
         t.set(sx, 1, sz, 'chest', {'facing': 'north' if sz > d // 2 else 'south'}, chest_nbt('deutschquest:chests/lesehalle'))
     sign = rng.choice(SIGNS)
     t.set(rng.randint(1, w - 2), 1, 0 if rng.random() < 0.5 else d - 1, 'oak_sign', {'rotation': str(rng.randint(0, 15))}, sign_nbt(sign))
+    life_ruin(t, random.Random(9100 + n))
     t.save()
 
 
@@ -141,6 +142,7 @@ def tower(n, rng):
     for x in range(2, s - 2):
         if rng.random() < 0.6: t.set(x, min(top - 1, 5), s - 2, 'bookshelf')
     t.set(c, min(top, h - 1), c, 'lantern', {'hanging': 'false'}) if False else None
+    life_tower(t, random.Random(9200 + n))
     t.save()
 
 
@@ -173,7 +175,101 @@ def fountain(n, rng):
         t.set(rng.randint(0, s - 1), 1, rng.choice([0, s - 1]), rng.choice(['poppy', 'cornflower', 'azure_bluet', 'dandelion', 'fern']))
     if rng.random() < 0.5:
         t.set(c, 1, 0, 'oak_sign', {'rotation': '8'}, sign_nbt(rng.choice(SIGNS)))
+    life_fountain(t, random.Random(9300 + n))
     t.save()
+
+
+# ---- signs of life: added after the layout is generated (own random stream, so the layouts above do not change) --------------------------------
+def floor_free(t, x, y, z):
+    """A cell where something can stand: floor below, two empty cells above."""
+    return (x, y - 1, z) in t.blocks and (x, y, z) not in t.blocks and (x, y + 1, z) not in t.blocks and 0 <= x < t.w and 0 <= z < t.d
+
+
+def spots(t, rng, y, n, near_wall=False):
+    cells = [(x, z) for x in range(0, t.w) for z in range(0, t.d) if floor_free(t, x, y, z)
+             and (not near_wall or x <= 1 or x >= t.w - 2 or z <= 1 or z >= t.d - 2)]
+    rng.shuffle(cells)
+    return cells[:n]
+
+
+def candles(t, rng, y, n):
+    for x, z in spots(t, rng, y, n):
+        t.set(x, y, z, 'candle', {'candles': str(rng.randint(1, 4)), 'lit': 'true', 'waterlogged': 'false'})
+
+
+def hang_lanterns(t, rng, ytop, n):
+    cells = [(x, z) for x in range(1, t.w - 1) for z in range(1, t.d - 1) if (x, ytop + 1, z) in t.blocks and (x, ytop, z) not in t.blocks]
+    rng.shuffle(cells)
+    for x, z in cells[:n]:
+        t.set(x, ytop, z, 'lantern', {'hanging': 'true'})
+
+
+def life_ruin(t, rng):
+    candles(t, rng, 1, rng.randint(2, 4))
+    hang_lanterns(t, rng, 4, rng.randint(1, 3))
+    for x, z in spots(t, rng, 1, rng.randint(1, 3)):
+        t.set(x, 1, z, rng.choice(['potted_fern', 'potted_azalea_bush', 'potted_red_mushroom', 'potted_dandelion']))
+    # a reading nook: a table with a lit candle and a chair
+    nook = spots(t, rng, 1, 12, near_wall=True)
+    for x, z in nook:
+        for dx, dz, face in ((1, 0, 'west'), (-1, 0, 'east'), (0, 1, 'north'), (0, -1, 'south')):
+            if floor_free(t, x + dx, 1, z + dz):
+                t.set(x, 1, z, 'spruce_planks'); t.set(x, 2, z, 'candle', {'candles': '2', 'lit': 'true', 'waterlogged': 'false'})
+                t.set(x + dx, 1, z + dz, 'spruce_stairs', {'facing': face, 'half': 'bottom', 'shape': 'straight'})
+                break
+        else:
+            continue
+        break
+    for x, z in spots(t, rng, 1, 1):
+        t.set(x, 1, z, 'composter', {'level': str(rng.randint(0, 7))})
+
+
+def life_tower(t, rng):
+    candles(t, rng, 1, rng.randint(1, 3))
+    for x, z in spots(t, rng, 1, 1, near_wall=True):
+        t.set(x, 1, z, 'cartography_table')
+    for x, z in spots(t, rng, 1, 1, near_wall=True):
+        t.set(x, 1, z, 'barrel', {'facing': 'up', 'open': 'false'})
+    # a bell on the highest wooden floor, and lanterns on every floor
+    for y in range(t.h - 1, 3, -1):
+        placed = False
+        for x, z in spots(t, rng, y, 2):
+            if (x, y - 1, z) in t.blocks and t.blocks[(x, y - 1, z)][0][0] == 'minecraft:spruce_planks':
+                t.set(x, y, z, 'bell', {'attachment': 'floor', 'facing': 'north', 'powered': 'false'}); placed = True; break
+        if placed:
+            break
+    for y in range(5, t.h, 4):
+        for x, z in spots(t, rng, y, 1):
+            if (x, y - 1, z) in t.blocks:
+                t.set(x, y, z, 'lantern', {'hanging': 'false'})
+
+
+def life_fountain(t, rng):
+    c = t.w // 2
+    # a street lamp
+    for x, z in spots(t, rng, 1, 2, near_wall=True):
+        t.set(x, 1, z, 'oak_fence'); t.set(x, 2, z, 'oak_fence'); t.set(x, 3, z, 'lantern', {'hanging': 'false'})
+    # a small market stall: two posts, a counter, a cloth roof
+    row = [(x, z) for z in range(0, t.d) for x in range(0, t.w - 2) if all(floor_free(t, x + i, 1, z) for i in range(3))]
+    rng.shuffle(row)
+    if row:
+        x, z = row[0]
+        cloth = rng.choice(['red_wool', 'white_wool', 'orange_wool', 'blue_wool'])
+        for i in range(3):
+            t.set(x + i, 3, z, cloth)
+        for i in (0, 2):
+            t.set(x + i, 1, z, 'oak_fence'); t.set(x + i, 2, z, 'oak_fence')
+        t.set(x + 1, 1, z, rng.choice(['barrel', 'hay_block']), {'facing': 'up', 'open': 'false'} if False else None)
+        if rng.random() < 0.7:
+            t.set(x + 1, 2, z, 'flower_pot')
+    # a campfire with a cauldron
+    for x, z in spots(t, rng, 1, 1, near_wall=True):
+        t.set(x, 1, z, 'campfire', {'lit': 'true', 'facing': rng.choice(['north', 'south', 'east', 'west']), 'signal_fire': 'false', 'waterlogged': 'false'})
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if floor_free(t, x + dx, 1, z + dz):
+                t.set(x + dx, 1, z + dz, 'cauldron'); break
+    for x, z in spots(t, rng, 1, rng.randint(1, 2)):
+        t.set(x, 1, z, rng.choice(['hay_block', 'barrel', 'composter']))
 
 
 def pool(name, count):

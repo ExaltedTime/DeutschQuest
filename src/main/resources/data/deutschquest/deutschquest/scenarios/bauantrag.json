@@ -1,0 +1,147 @@
+{
+ "id": "bauantrag",
+ "version": 1,
+ "repeat": "once",
+ "title": "Der Bauantrag",
+ "cefr": "C1",
+ "intro": "Das Dach der Lesehalle muss instand gesetzt werden. Sie lesen das Schreiben des Bauamts, berechnen den Bedarf an Schindeln, stellen einen förmlichen Antrag und reagieren auf eine Preisänderung. Das dauert etwa zwölf Minuten.",
+ "skills": [
+  "grammar.nominalisation",
+  "grammar.passive",
+  "discourse.register",
+  "reading.legal"
+ ],
+ "facts": {
+  "width": 12,
+  "depth": 9,
+  "perM2": 4,
+  "pack": 100,
+  "price": 8,
+  "budget": 44,
+  "grant": 0,
+  "packs": 0
+ },
+ "derived": {
+  "area": "width*depth",
+  "need": "area*perM2",
+  "packsNeeded": "(need+pack-1)/pack",
+  "cost": "packs*price",
+  "covered": "packs*pack>=need",
+  "budgetEff": "budget+grant"
+ },
+ "stages": [
+  {
+   "id": "lesen",
+   "type": "read",
+   "text": [
+    "Bauamt der Stadt Eisenhain, Aktenzeichen DA-2026/14. Betreff: Instandsetzung des Daches der Lesehalle.",
+    "Die Dachfläche der Lesehalle misst {width} mal {depth} Meter. Für jeden Quadratmeter werden {perM2} Schindeln benötigt.",
+    "Die Schindeln werden nur in Paketen zu je {pack} Stück geliefert; ein Paket kostet derzeit {price} Smaragde. Für die Maßnahme stehen {budget} Smaragde aus dem Haushalt der Stadt bereit."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Quadratmeter misst die Dachfläche?",
+     "answerExpr": "area",
+     "hint": "Breite mal Tiefe."
+    },
+    {
+     "q": "Wie viele Schindeln werden insgesamt benötigt?",
+     "answerExpr": "need",
+     "hint": "Fläche mal Schindeln je Quadratmeter."
+    },
+    {
+     "q": "Wie viele Pakete müssen mindestens bestellt werden?",
+     "answerExpr": "packsNeeded",
+     "hint": "Schindeln geteilt durch Paketgröße, aufgerundet."
+    }
+   ]
+  },
+  {
+   "id": "bestellung",
+   "type": "decide",
+   "variable": "packs",
+   "prompt": "Wie viele Pakete beantragen Sie?",
+   "options": [
+    {
+     "value": 4,
+     "label": "4 Pakete"
+    },
+    {
+     "value": 5,
+     "label": "5 Pakete"
+    },
+    {
+     "value": 6,
+     "label": "6 Pakete"
+    },
+    {
+     "value": 7,
+     "label": "7 Pakete"
+    }
+   ]
+  },
+  {
+   "id": "antrag",
+   "type": "write",
+   "minWords": 70,
+   "maxWords": 110,
+   "xp": 40,
+   "prompt": "Verfassen Sie in 70 bis 110 Wörtern den förmlichen Antrag an das Bauamt. Nennen Sie die Fläche, die Zahl der Pakete und die Kosten. Verwenden Sie die Anrede „Sehr geehrte Damen und Herren“, mindestens zwei Passivsätze und mindestens zwei Nominalisierungen, zum Beispiel „die Instandsetzung“ oder „die Bestellung“.",
+   "requiredFacts": [
+    "108"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Passiv und Nominalisierung beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "aenderung",
+   "type": "event",
+   "set": {
+    "price": 9,
+    "grant": 6
+   },
+   "text": [
+    "Mitteilung des Bauamts: Die Schindeln kosten ab sofort 9 Smaragde je Paket.",
+    "Gleichzeitig hat der Stadtrat einen Zuschuss von 6 Smaragden bewilligt."
+   ]
+  },
+  {
+   "id": "stellungnahme",
+   "type": "write",
+   "minWords": 50,
+   "maxWords": 80,
+   "xp": 30,
+   "prompt": "Schreiben Sie in 50 bis 80 Wörtern eine Stellungnahme an das Bauamt: Welche Folgen haben die Preiserhöhung und der Zuschuss für Ihre Bestellung? Verwenden Sie mindestens zwei Ausdrücke wie „aufgrund“, „infolge“, „angesichts“ oder „trotz“.",
+   "requiredFacts": [
+    "9"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die präpositionalen Ausdrücke beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "covered==1 && cost<=budgetEff",
+   "xpSuccess": 30,
+   "emeralds": 3,
+   "text": [
+    "Das Bauamt genehmigt den Antrag. Die Schindeln reichen für das ganze Dach, und die Bücher bleiben trocken.",
+    "Die Bestellung passt nicht zum Dach oder zum Budget. Das Bauamt gibt den Antrag zur Überarbeitung zurück."
+   ]
+  }
+ ]
+}

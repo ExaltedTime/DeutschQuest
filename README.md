@@ -7,7 +7,7 @@ village or a stronghold), and being wrong has in-world consequences (a tutoring 
 * Questions **pause the game** in single-player (a client screen, like the Esc menu) and are graded on the server.
 * **~4,200 words, ~620 grammar and practice items, ~840 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
 * **105 vanilla quests** for FTB Quests in eight chapters, plus quest chains that are added automatically for every supported mod you install.
-* **Long C1 tasks (scenarios):** read or listen, decide, write; a council session, a storage report built from a real chest, a radio message, a harvest plan, an expedition. Written answers are judged by an optional LLM (Groq) and always have an offline fallback. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
+* **Long C1 tasks (scenarios):** read or listen, decide, write; a council session, a storage report built from a real chest, a radio message, a weather report, a harvest plan, an expedition, a market dispute, a missing caravan, a building application. Named people live in the Akademie ruins and offer them ([docs/INHABITANTS.md](docs/INHABITANTS.md)). Written answers are judged by an optional LLM (Groq) and always have an offline fallback. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
 * **Adaptive learning:** a skill model with spaced review chooses what you practise next; the K menu shows skills and trends.
 * **Speaking and listening (optional):** push-to-talk transcription and local text-to-speech, off by default. See [docs/VOICE.md](docs/VOICE.md).
 * **Every ruin is different:** the three Akademie ruins come in several layouts with different books, and each new structure of a kind tells a story you have not read yet.
@@ -56,6 +56,7 @@ Players never need a command. The chat commands that exist (`/deutsch …`, `/au
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M6 from the development plan: status, decisions, open questions |
 | [docs/LLM_GATEWAY.md](docs/LLM_GATEWAY.md) | The Groq gateway (scenario feedback, transcription): design, pacing to about five hours of play, security, measurements |
 | [docs/LEARNING_ENGINE.md](docs/LEARNING_ENGINE.md) | The adaptive skill model: mastery, scheduling, selection, dashboard, migration |
+| [docs/INHABITANTS.md](docs/INHABITANTS.md) | The people of the ruins: roles, what they offer, how the ruins come alive, settings, test aid |
 | [docs/SCENARIOS.md](docs/SCENARIOS.md) | All scenarios, stages, judging, rewards, writing your own (data packs), live-test findings |
 | [docs/VOICE.md](docs/VOICE.md) | Listening exercise, push-to-talk, text-to-speech, privacy, what is not yet verified |
 | [docs/LANGUAGE_CHECKS.md](docs/LANGUAGE_CHECKS.md) | How the German is checked without a native speaker (LanguageTool, model review), results and limits |

@@ -147,7 +147,11 @@
    "type": "resolve",
    "objective": "margin>=0 && fits",
    "xpSuccess": 30,
-   "emeralds": 3
+   "emeralds": 3,
+   "text": [
+    "Die Gruppe erreicht den Gipfel mit ausreichend Proviant und kehrt wohlbehalten zurück. Der Plan war gut gerechnet.",
+    "Der Proviant reicht nicht bis zum Schluss, oder die Last ist zu schwer für die Träger. Die Gruppe muss die Expedition früher abbrechen."
+   ]
   }
  ]
 }

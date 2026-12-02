@@ -1,0 +1,104 @@
+{
+ "roles": [
+  {
+   "id": "archivarin",
+   "structure": "deutschquest:lesehalle",
+   "title": "Archivarin",
+   "profession": "librarian",
+   "names": ["Ilse Brandt", "Greta Vogel", "Mathilde Kranz", "Agnes Lorenz", "Hedwig Sander"],
+   "greetings": [
+    "Psst! Hier wird gelesen. Aber für Sie mache ich eine Ausnahme.",
+    "Willkommen in der Halle. Die Regale sind alt, die Geschichten sind es auch.",
+    "Wenn Sie etwas suchen: Es steht bestimmt in einem dieser Bücher, nur nicht dort, wo es stehen sollte.",
+    "Der Staub ist das Einzige, was in dieser Halle nie ausgeht.",
+    "Schön, dass jemand vorbeikommt. Die Bücher haben schon lange keinen Besuch mehr gehabt."
+   ],
+   "story": "Ich weiß noch eine Geschichte über diesen Ort. Möchten Sie sie hören?",
+   "storyDone": "Alles, was ich über diese Halle weiß, habe ich Ihnen erzählt. Vielleicht erzählt Ihnen eine andere Halle etwas Neues.",
+   "pet": {"type": "cat", "names": ["Kater Kafka", "Katze Lektüre", "Kater Duden", "Katze Komma"]},
+   "offers": {
+    "rat-der-grenzstadt": "Der Rat der Grenzstadt hat sein Protokoll hier hinterlassen. Man braucht ein Gutachten, und mir fehlt die Zeit dafür.",
+    "bauantrag": "Das Dach tropft auf meine Bücher! Das Bauamt verlangt einen förmlichen Antrag, aber ich schreibe nur Karteikarten."
+   }
+  },
+  {
+   "id": "turmwaechter",
+   "structure": "deutschquest:wortturm",
+   "title": "Turmwächter",
+   "profession": "fisherman",
+   "names": ["Konrad Meier", "Heinrich Voss", "Bernd Lindner", "Otto Hartmann"],
+   "greetings": [
+    "Hier oben hört man alles: den Wind, die Möwen und manchmal sogar den Funk.",
+    "Passen Sie auf die Stufen auf. Der Turm ist hoch, und die Treppe ist müde.",
+    "Von hier sieht man bis zur Küste, wenn der Himmel nicht gerade grau ist.",
+    "Ich habe den Funk Tag und Nacht im Ohr. Man gewöhnt sich daran.",
+    "Willkommen im Wortturm. Jede Etage hat ihre eigene Wortart, nur die oberste hat keine mehr."
+   ],
+   "story": "Der Turm hat viel gesehen. Soll ich Ihnen etwas davon erzählen?",
+   "storyDone": "Ich habe Ihnen alle Geschichten dieses Turms erzählt. Fragen Sie in einem anderen Turm nach.",
+   "offers": {
+    "funkspruch": "Der Funk rauscht schon den ganzen Morgen. Eine Meldung von der Küstenwache, aber ich verstehe nur die Hälfte.",
+    "wetterbericht": "Der Seewetterdienst meldet sich gleich. Die Fischerflotte ist noch draußen, und jemand muss entscheiden, wann sie zurückkommt."
+   }
+  },
+  {
+   "id": "kartografin",
+   "structure": "deutschquest:wortturm",
+   "title": "Kartografin",
+   "profession": "cartographer",
+   "names": ["Mira Falk", "Lena Ostermann", "Sophie Wende", "Clara Reuter"],
+   "greetings": [
+    "Eine Karte ist nie fertig. Jede Reise zeigt mir, was ich falsch gezeichnet habe.",
+    "Vorsicht, die Tinte ist noch nass. Und ja, das Gebirge ist wirklich so hoch.",
+    "Wer sich verirrt, hat meistens die Karte nicht gelesen. Oder die falsche eingepackt.",
+    "Ich zeichne, was andere gesehen haben. Das Meiste davon stimmt sogar.",
+    "Schön, dass Sie heraufgekommen sind. Von hier oben sieht die Welt aus wie eine Landkarte."
+   ],
+   "story": "Auf diesen Karten stehen auch ein paar Geschichten. Möchten Sie eine hören?",
+   "storyDone": "Ich habe Ihnen alle Geschichten aus meinen Karten erzählt. Vielleicht kennt ein anderer Turm noch eine.",
+   "offers": {
+    "expedition": "Eine Gruppe will ins Gebirge aufbrechen. Jemand muss die Vorräte planen, und die Karte reicht allein nicht.",
+    "karawane": "Die Salzkarawane ist überfällig. Ich habe nur wenige Hinweise, aber vielleicht können Sie daraus etwas schließen."
+   }
+  },
+  {
+   "id": "brunnenmeisterin",
+   "structure": "deutschquest:brunnen",
+   "title": "Brunnenmeisterin",
+   "profession": "farmer",
+   "names": ["Hanne Roth", "Dora Kessler", "Erna Winter", "Liesel Brunner"],
+   "greetings": [
+    "Das Wasser ist klar, und das soll auch so bleiben. Bitte nichts hineinwerfen.",
+    "Aus diesem Brunnen trinkt das ganze Tal. Seit mehr als hundert Jahren.",
+    "Je tiefer der Brunnen, desto kälter das Wasser. Das sagt schon meine Großmutter.",
+    "Die Felder warten, aber der Brunnen wartet nie. Er ist immer da.",
+    "Guten Tag! Haben Sie Durst? Das Wasser ist umsonst, die Geschichten kosten ein bisschen Zeit."
+   ],
+   "story": "Am Brunnen erzählt man sich viel. Möchten Sie hören, was man sich erzählt?",
+   "storyDone": "Ich habe Ihnen alles erzählt, was man sich am Brunnen erzählt. Der nächste Brunnen weiß vielleicht mehr.",
+   "pet": {"type": "chicken", "names": ["Henne Hilde", "Huhn Hannelore", "Hahn Heinrich"]},
+   "offers": {
+    "ernteplan": "Die Ernte ist eingefahren. Jetzt muss jemand rechnen, wie viel verkauft werden darf, und ehrlich gesagt rechne ich nicht gern."
+   }
+  },
+  {
+   "id": "haendler",
+   "structure": "deutschquest:brunnen",
+   "title": "Händler",
+   "profession": "leatherworker",
+   "names": ["Tobias Wendt", "Jonas Kellner", "Emil Haas", "Paul Brenner"],
+   "greetings": [
+    "Frisch vom Markt, günstig und mit Garantie. Wenigstens eins davon stimmt immer.",
+    "Kommen Sie näher! Ich beiße nicht. Nur die Konkurrenz beißt.",
+    "Wer billig kauft, kauft zweimal. Wer bei mir kauft, kommt wieder.",
+    "Heute ist Markttag, und ich habe mehr Krüge als Kunden.",
+    "Preise sind wie das Wetter: Man schimpft darüber, aber ändern kann man sie nicht."
+   ],
+   "story": "Auf dem Markt hört man alles. Soll ich Ihnen etwas erzählen?",
+   "storyDone": "Mehr Geschichten habe ich nicht, nur noch Preise. Der nächste Brunnen hat vielleicht neue.",
+   "offers": {
+    "marktstreit": "Die Konkurrenz am Nachbarstand ist billiger als ich, und ich sitze auf vierzig Krügen. Helfen Sie mir beim Rechnen und beim Reden?"
+   }
+  }
+ ]
+}

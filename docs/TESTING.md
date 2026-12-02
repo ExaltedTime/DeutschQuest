@@ -48,14 +48,15 @@ The scripts are small and not robust (fixed sleeps, regex on chat text); they ar
 
 ## Unit tests and the live API test
 
-`./gradlew test` runs 125 tests in `src/test/java/dev/deutschquest/{llm,learning,scenario,voice}/` (gateway, pacing, transcription, skill model, scenario engine and all shipped scenarios, WAV/chunk/TTS-command handling). They need no Minecraft. `LiveGroqTest` calls the real API with all three planned models and runs only when `GROQ_API_KEY` is set in the environment
+`./gradlew test` runs 134 tests in `src/test/java/dev/deutschquest/{llm,learning,scenario,voice}/` (gateway, pacing, transcription, skill model, scenario engine and all shipped scenarios, WAV/chunk/TTS-command handling). They need no Minecraft. `LiveGroqTest` calls the real API with all three planned models and runs only when `GROQ_API_KEY` is set in the environment
 of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it writes `build/live-groq.txt`. In a real-server run the adaptive model was exercised through the chat fallback: an older save migrated with a backup, and after
 14 answers the skills view showed separate recognition/production rates, evidence and recent mistakes.
 
-## Verified later (2.7–2.11)
+## Verified later (2.7–2.12)
 
 * Scenarios on a real server with the real Groq API (council, funkspruch); storage report with a fake player and a chest (`/dqstorage`); scenario data packs (valid, invalid, duplicate, junk file); all 18 structure templates load and `/place structure` works for all three ruins; tutoring monsters spawn for a simulated wrong answer (`/dqpunish`).
-* Test commands (only with `-Ddq.test=true`): `/dqscenario <good|weak|inject|funk>`, `/dqstorage`, `/dqpunish`, `/dqbox`, `/dqtestway`.
+* 2.12.0: the people of the ruins are placed in naturally generated ruins (`/locate structure`, then `/dqinhabit`): villagers and pets with tags, names from the pool, dialog with the scenario list, scenario intro in the speaker's words, the story and question options. `/place structure` does **not** register a structure start, so the people do not appear in structures placed with it; test in generated ones. Not tested: any graphical client.
+* Test commands (only with `-Ddq.test=true`): `/dqscenario <good|weak|inject|funk>`, `/dqstorage`, `/dqpunish`, `/dqbox`, `/dqinhabit <structure> <x y z> <option>`, `/dqtestway`.
 
 ## Not verified
 

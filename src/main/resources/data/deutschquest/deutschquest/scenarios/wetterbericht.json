@@ -1,0 +1,149 @@
+{
+ "id": "wetterbericht",
+ "version": 1,
+ "repeat": "once",
+ "title": "Der Wetterbericht",
+ "cefr": "C1",
+ "intro": "Vom Wortturm aus wird die Fischerflotte beobachtet. Der Seewetterdienst meldet einen Sturm: Sie hören die Vorhersage (Ihr Computer liest sie vor), rufen die Flotte rechtzeitig zurück, funken ihr die Lage und schreiben danach einen Logbucheintrag. Das dauert etwa zehn Minuten.",
+ "skills": [
+  "reading.comprehension",
+  "grammar.mood.subjunctive1",
+  "grammar.mood.subjunctive2",
+  "discourse.register"
+ ],
+ "facts": {
+  "now": 12,
+  "storm": 18,
+  "out": 21,
+  "speed": 7,
+  "boats": 9,
+  "crew": 4,
+  "wind": 85,
+  "recall": 0,
+  "early": 0
+ },
+ "derived": {
+  "untilStorm": "storm-now",
+  "backHours": "out/speed",
+  "people": "boats*crew",
+  "arrival": "recall+out/speed",
+  "margin": "storm-early-arrival"
+ },
+ "stages": [
+  {
+   "id": "hoeren",
+   "type": "read",
+   "audio": true,
+   "text": [
+    "Hier ist der Seewetterdienst der Küstenstation Nord. Es ist {now} Uhr.",
+    "Für heute Abend wird ein schwerer Sturm erwartet. Die ersten Sturmböen mit bis zu {wind} Kilometern pro Stunde erreichen die Küste voraussichtlich um {storm} Uhr.",
+    "Die Fischerflotte besteht aus {boats} Booten mit je {crew} Mann Besatzung. Sie ist zurzeit {out} Seemeilen vom Hafen entfernt und läuft mit {speed} Seemeilen pro Stunde.",
+    "Der Wetterdienst weist darauf hin, dass sich der Sturm um bis zu zwei Stunden verfrühen könne. Die Hafenmeisterin entscheidet, wann die Flotte zurückgerufen wird."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Stunden sind es bis zum erwarteten Sturm?",
+     "answerExpr": "untilStorm",
+     "hint": "Sturmbeginn minus jetzige Uhrzeit."
+    },
+    {
+     "q": "Wie viele Stunden braucht die Flotte bis zum Hafen?",
+     "answerExpr": "backHours",
+     "hint": "Entfernung geteilt durch Geschwindigkeit."
+    },
+    {
+     "q": "Wie viele Fischer sind insgesamt auf See?",
+     "answerExpr": "people",
+     "hint": "Boote mal Besatzung je Boot."
+    }
+   ]
+  },
+  {
+   "id": "rueckruf",
+   "type": "decide",
+   "variable": "recall",
+   "prompt": "Der Wetterdienst hält eine Verfrühung des Sturms für möglich. Um wie viel Uhr rufen Sie die Flotte zurück?",
+   "options": [
+    {
+     "value": 12,
+     "label": "Sofort, um 12 Uhr"
+    },
+    {
+     "value": 13,
+     "label": "Um 13 Uhr"
+    },
+    {
+     "value": 14,
+     "label": "Um 14 Uhr"
+    },
+    {
+     "value": 15,
+     "label": "Um 15 Uhr"
+    }
+   ]
+  },
+  {
+   "id": "funkspruch",
+   "type": "write",
+   "minWords": 50,
+   "maxWords": 90,
+   "xp": 40,
+   "prompt": "Verfassen Sie in 50 bis 90 Wörtern den Funkspruch an die Flotte: Geben Sie den Rückruf, die erwartete Ankunftszeit und den Grund bekannt. Geben Sie die Warnung des Wetterdienstes in indirekter Rede (Konjunktiv I) wieder, zum Beispiel: Der Wetterdienst teilte mit, der Sturm erreiche die Küste um 18 Uhr.",
+   "requiredFacts": [
+    "18",
+    "7"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Den Konjunktiv I beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "sturm",
+   "type": "event",
+   "set": {
+    "early": 1
+   },
+   "text": [
+    "Eilmeldung: Der Sturm hat sich verfrüht. Die ersten Böen erreichen die Küste schon eine Stunde früher als vorhergesagt.",
+    "Die Boote melden sich über Funk. Der Hafen bereitet sich auf ihre Ankunft vor."
+   ]
+  },
+  {
+   "id": "logbuch",
+   "type": "write",
+   "minWords": 50,
+   "maxWords": 90,
+   "xp": 40,
+   "prompt": "Schreiben Sie in 50 bis 90 Wörtern den Logbucheintrag des Tages. Beschreiben Sie, was geschehen ist, und überlegen Sie, was geschehen wäre, wenn Sie anders entschieden hätten. Verwenden Sie mindestens zwei Sätze im Konjunktiv II der Vergangenheit (hätte oder wäre mit Partizip II).",
+   "requiredFacts": [
+    "18"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Den Konjunktiv II der Vergangenheit beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "margin>=1",
+   "xpSuccess": 30,
+   "emeralds": 3,
+   "text": [
+    "Die Flotte läuft rechtzeitig in den Hafen ein, bevor die ersten Böen die Küste erreichen. Die Hafenmeisterin dankt Ihnen für den frühen Rückruf.",
+    "Die Boote erreichen den Hafen erst, als der Sturm schon tobt. Alle kommen heil an, aber knapp. Beim nächsten Mal hilft ein größerer Zeitpuffer."
+   ]
+  }
+ ]
+}

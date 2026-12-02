@@ -48,6 +48,17 @@ def segments(only):
         for f in sorted(glob.glob(DATA + '/scenarios/*.json')):
             for loc, t in walk(json.load(open(f, encoding='utf-8')), ''):
                 yield 'scenarios', f'{os.path.basename(f)}:{loc}', t
+    if not only or 'inhabitants' in only or 'lore' in only:
+        inh = json.load(open(DATA + '/inhabitants.json', encoding='utf-8'))
+        for r in inh['roles']:
+            for k in ('greetings', 'names'):
+                if k == 'greetings':
+                    for j, t in enumerate(r[k]):
+                        yield 'inhabitants', f"{r['id']}:greeting{j}", t
+            yield 'inhabitants', f"{r['id']}:story", r['story']
+            yield 'inhabitants', f"{r['id']}:storyDone", r['storyDone']
+            for sid, t in r['offers'].items():
+                yield 'inhabitants', f"{r['id']}:offer:{sid}", t
     if not only or 'lore' in only:
         for f in sorted(glob.glob(DATA + '/lore/*.tsv')):
             for i, p in tsv(f):

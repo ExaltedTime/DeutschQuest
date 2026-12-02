@@ -104,6 +104,7 @@ public class Events {
         Lore.forget(id);
         VoiceService.forget(id);
         ScenarioService.forget(id);
+        Inhabitants.forget(id);
         if (dev.deutschquest.LlmService.gateway() != null) {
             dev.deutschquest.LlmService.gateway().cancel(id);
         }
@@ -219,6 +220,13 @@ public class Events {
         if (entity.getTags().contains(TEACHER_TAG)) {
             if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp) {
                 teacherTalk(sp);
+            }
+            deny(e, InteractionResult.SUCCESS);
+            return;
+        }
+        if (entity.getTags().contains(Inhabitants.TAG)) {
+            if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp) {
+                Inhabitants.onInteract(sp, entity);
             }
             deny(e, InteractionResult.SUCCESS);
             return;

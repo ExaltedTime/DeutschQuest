@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:writable_book"
+  },
+  "title": {
+   "text": "Alle Szenarien"
+  },
+  "description": {
+   "text": "Schließen Sie jedes Szenario der Akademie ab."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:scenarios_3"
+}

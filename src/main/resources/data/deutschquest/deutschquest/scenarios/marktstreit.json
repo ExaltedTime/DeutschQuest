@@ -1,0 +1,167 @@
+{
+ "id": "marktstreit",
+ "version": 1,
+ "repeat": "once",
+ "title": "Der Marktstreit",
+ "cefr": "B2",
+ "intro": "Am Brunnen ist Markttag. Händler Tobias sitzt auf vierzig Tonkrügen, und die Konkurrenz ist günstiger. Sie rechnen, legen den Preis fest, rechtfertigen ihn höflich gegenüber einer Kundin und reagieren auf eine Preissenkung der Konkurrenz. Das dauert etwa zehn Minuten.",
+ "skills": [
+  "grammar.mood.subjunctive2",
+  "discourse.register",
+  "grammar.syntax.subordinate",
+  "grammar.passive"
+ ],
+ "facts": {
+  "stock": 40,
+  "cost": 6,
+  "rival": 11,
+  "price": 0,
+  "discount": 0
+ },
+ "derived": {
+  "invest": "stock*cost",
+  "full": "stock*(rival-cost)",
+  "half": "stock/2",
+  "priceEff": "price-discount",
+  "sold": "(priceEff<=rival)*stock+(priceEff>rival)*(stock/2)",
+  "profit": "sold*(priceEff-cost)"
+ },
+ "stages": [
+  {
+   "id": "lesen",
+   "type": "read",
+   "text": [
+    "Händler Tobias hat {stock} Tonkrüge auf Lager. Jeder Krug hat ihn {cost} Smaragde gekostet.",
+    "Am Nachbarstand verlangt die Konkurrenz {rival} Smaragde je Krug.",
+    "Erfahrungsgemäß kaufen die Leute alles, was nicht teurer ist als bei der Konkurrenz. Wer mehr verlangt, verkauft nur die Hälfte seiner Ware."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Smaragde hat Tobias für alle Krüge zusammen bezahlt?",
+     "answerExpr": "invest",
+     "hint": "Anzahl mal Einkaufspreis."
+    },
+    {
+     "q": "Wie viele Smaragde Gewinn bleiben ihm, wenn er alle Krüge zum Preis der Konkurrenz verkauft?",
+     "answerExpr": "full",
+     "hint": "Preis der Konkurrenz minus Einkaufspreis, mal Anzahl."
+    },
+    {
+     "q": "Wie viele Krüge werden verkauft, wenn Tobias mehr verlangt als die Konkurrenz?",
+     "answerExpr": "half",
+     "hint": "Die Hälfte des Lagers."
+    }
+   ]
+  },
+  {
+   "id": "preis",
+   "type": "decide",
+   "variable": "price",
+   "prompt": "Wie viele Smaragde verlangt Tobias für einen Krug?",
+   "options": [
+    {
+     "value": 8,
+     "label": "8 Smaragde"
+    },
+    {
+     "value": 10,
+     "label": "10 Smaragde"
+    },
+    {
+     "value": 11,
+     "label": "11 Smaragde"
+    },
+    {
+     "value": 12,
+     "label": "12 Smaragde"
+    },
+    {
+     "value": 14,
+     "label": "14 Smaragde"
+    }
+   ]
+  },
+  {
+   "id": "verhandlung",
+   "type": "write",
+   "minWords": 60,
+   "maxWords": 100,
+   "xp": 40,
+   "prompt": "Eine skeptische Kundin findet den Preis zu hoch. Schreiben Sie in 60 bis 100 Wörtern, was Tobias ihr höflich antwortet: Begründen Sie den Preis, nennen Sie den Preis der Konkurrenz und machen Sie ein Entgegenkommen. Verwenden Sie höfliche Formen im Konjunktiv II (Ich könnte …, Wir wären bereit …).",
+   "requiredFacts": [
+    "11"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Höflichkeit im Konjunktiv II beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "konkurrenz",
+   "type": "event",
+   "set": {
+    "rival": 9
+   },
+   "text": [
+    "Eilmeldung vom Markt: Am Nachbarstand hängt ein neues Schild. Die Konkurrenz verlangt nur noch 9 Smaragde je Krug.",
+    "Die Kundin wartet noch auf eine Antwort, und die Menge sieht zu."
+   ]
+  },
+  {
+   "id": "nachlass",
+   "type": "decide",
+   "variable": "discount",
+   "prompt": "Wie viele Smaragde Preisnachlass gibt Tobias jetzt je Krug?",
+   "options": [
+    {
+     "value": 0,
+     "label": "Keinen"
+    },
+    {
+     "value": 1,
+     "label": "1 Smaragd"
+    },
+    {
+     "value": 2,
+     "label": "2 Smaragde"
+    }
+   ]
+  },
+  {
+   "id": "aushang",
+   "type": "write",
+   "minWords": 40,
+   "maxWords": 70,
+   "xp": 30,
+   "prompt": "Schreiben Sie in 40 bis 70 Wörtern einen Aushang für die Stammkundschaft: Erklären Sie den neuen Preis und begründen Sie ihn mit einem Nebensatz mit „da“, „weil“ oder „obwohl“. Verwenden Sie mindestens einmal das Passiv, zum Beispiel: Die Krüge werden von Hand gebrannt.",
+   "requiredFacts": [
+    "9"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Das Passiv beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "profit>=120",
+   "xpSuccess": 30,
+   "emeralds": 4,
+   "text": [
+    "Tobias schließt den Markttag mit einem guten Gewinn ab. Die Kundin kommt morgen wieder, und die Konkurrenz schaut neidisch herüber.",
+    "Tobias bleibt auf zu vielen Krügen sitzen oder verkauft zu billig. Der Gewinn reicht nicht. Beim nächsten Mal hilft ein Blick auf Menge und Preis zugleich."
+   ]
+  }
+ ]
+}

@@ -315,6 +315,7 @@ public final class Lore {
                 var start = st == null ? null : startAt(p, st);
                 if (start != null) {
                     fireInstance(p, d, "structure:" + s, s + "@" + start.getChunkPos().x + "," + start.getChunkPos().z);
+                    Inhabitants.onStructure(p, d, s, start);
                 }
             }
         }
@@ -370,6 +371,27 @@ public final class Lore {
         if (!q.contains(pick)) {
             q.add(pick);
         }
+    }
+
+    /**
+     * Someone tells a story of this kind of place on request: one entry the player has not read yet, asked about right away. Returns false when everything has been read.
+     */
+    public static boolean tell(ServerPlayer p, PlayerData d, String trigger) {
+        List<Entry> list = BY_TRIGGER.get(trigger);
+        if (list == null) {
+            return false;
+        }
+        List<Entry> unseen = list.stream().filter(e -> !d.lore.contains(e.key())).toList();
+        if (unseen.isEmpty()) {
+            return false;
+        }
+        Entry pick = unseen.get(new java.util.Random().nextInt(unseen.size()));
+        ArrayDeque<Entry> q = QUEUE.get(p.getUUID());
+        if (q != null) {
+            q.remove(pick);
+        }
+        show(p, d, pick);
+        return true;
     }
 
     private static List<String> idsOf(String trigger) {

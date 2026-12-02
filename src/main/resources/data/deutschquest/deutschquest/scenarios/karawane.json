@@ -1,0 +1,146 @@
+{
+ "id": "karawane",
+ "version": 1,
+ "repeat": "once",
+ "title": "Die verschwundene Karawane",
+ "cefr": "C1",
+ "intro": "Die Salzkarawane ist überfällig. Aus den wenigen Hinweisen müssen Sie schließen, wo sie sich befindet: Sie trennen in einem Lagebericht, was sicher ist und was Sie nur vermuten, korrigieren Ihre Einschätzung nach einer Eilmeldung und schicken den Suchtrupp los. Das dauert etwa zwölf Minuten.",
+ "skills": [
+  "grammar.modality.assumption",
+  "reading.comprehension",
+  "discourse.register",
+  "grammar.syntax.subordinate"
+ ],
+ "facts": {
+  "speed": 20,
+  "daysOut": 3,
+  "gone": 2,
+  "supplies": 9,
+  "route": 180,
+  "flood": 0,
+  "search": 0
+ },
+ "derived": {
+  "contact": "speed*daysOut",
+  "expected": "contact+gone*speed",
+  "left": "supplies-daysOut-gone",
+  "toGo": "route-contact",
+  "pos": "contact+(1-flood)*gone*speed"
+ },
+ "stages": [
+  {
+   "id": "lesen",
+   "type": "read",
+   "text": [
+    "Die Salzkarawane ist von Eisenhain nach Salzbach unterwegs. Insgesamt sind es {route} Kilometer; die Karawane schafft täglich etwa {speed} Kilometer und führt Vorräte für {supplies} Tage mit.",
+    "Nach {daysOut} Tagen meldete sie sich zum letzten Mal per Funk: Man lagere am Fluss und ziehe am nächsten Morgen weiter. Im Gebirge hatte es an jenem Tag stark geregnet.",
+    "Seitdem sind {gone} Tage vergangen, ohne dass sich die Karawane gemeldet hat."
+   ],
+   "questions": [
+    {
+     "q": "Wie viele Kilometer hatte die Karawane beim letzten Funkspruch zurückgelegt?",
+     "answerExpr": "contact",
+     "hint": "Tage mal Kilometer je Tag."
+    },
+    {
+     "q": "Wie viele Kilometer wäre sie heute gekommen, wenn sie ungehindert weitergezogen wäre?",
+     "answerExpr": "expected",
+     "hint": "Strecke beim Funkspruch plus die Tage seitdem mal Kilometer je Tag."
+    },
+    {
+     "q": "Für wie viele Tage reichen die Vorräte noch?",
+     "answerExpr": "left",
+     "hint": "Vorräte minus alle bisherigen Tage."
+    }
+   ]
+  },
+  {
+   "id": "lagebericht",
+   "type": "write",
+   "minWords": 60,
+   "maxWords": 100,
+   "xp": 40,
+   "prompt": "Schreiben Sie dem Einsatzleiter in 60 bis 100 Wörtern einen Lagebericht. Trennen Sie sprachlich, was gesichert ist, und was Sie nur vermuten. Für Vermutungen verwenden Sie mindestens zwei Ausdrücke wie „dürfte“, „müsste“, „könnte“, „wahrscheinlich“ oder „vermutlich“.",
+   "requiredFacts": [
+    "60",
+    "100"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "evidence",
+    "alternatives"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Ausdrücke der Vermutung beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "hochwasser",
+   "type": "event",
+   "set": {
+    "flood": 1
+   },
+   "text": [
+    "Eilmeldung: Der Fluss bei Kilometer 60 ist über die Ufer getreten. Die Furt ist seit zwei Tagen unpassierbar.",
+    "Eine Karawane mit schweren Wagen hätte sie nicht durchqueren können."
+   ]
+  },
+  {
+   "id": "suche",
+   "type": "decide",
+   "variable": "search",
+   "prompt": "Wohin schicken Sie den Suchtrupp zuerst?",
+   "options": [
+    {
+     "value": 40,
+     "label": "Kilometer 40: zurück Richtung Eisenhain"
+    },
+    {
+     "value": 60,
+     "label": "Kilometer 60: an den Fluss"
+    },
+    {
+     "value": 80,
+     "label": "Kilometer 80: ins Gebirge"
+    },
+    {
+     "value": 100,
+     "label": "Kilometer 100: hinter den Fluss"
+    }
+   ]
+  },
+  {
+   "id": "korrektur",
+   "type": "write",
+   "minWords": 50,
+   "maxWords": 90,
+   "xp": 40,
+   "prompt": "Ändern Sie Ihre Einschätzung: Erklären Sie dem Einsatzleiter in 50 bis 90 Wörtern, wo Sie die Karawane jetzt vermuten und warum Ihre erste Vermutung nicht mehr gilt. Verwenden Sie mindestens einen Nebensatz mit „weil“ oder „da“ und mindestens einen Ausdruck der Vermutung.",
+   "requiredFacts": [
+    "60"
+   ],
+   "rubric": [
+    "task",
+    "grammar",
+    "lexis",
+    "coherence",
+    "register",
+    "consistency"
+   ],
+   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Ausdrücke der Vermutung beurteilt nur das Sprachmodell zuverlässig."
+  },
+  {
+   "id": "abschluss",
+   "type": "resolve",
+   "objective": "search>=pos-10 && search<=pos+10",
+   "xpSuccess": 30,
+   "emeralds": 4,
+   "text": [
+    "Der Suchtrupp findet die Karawane am Fluss. Die Wagen stecken im Schlamm, aber alle Menschen sind wohlauf.",
+    "Der Suchtrupp sucht an der falschen Stelle und verliert einen Tag. Die Karawane wird später gefunden, erschöpft, aber unversehrt."
+   ]
+  }
+ ]
+}

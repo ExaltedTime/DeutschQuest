@@ -154,7 +154,11 @@
    "type": "resolve",
    "objective": "margin>=0",
    "xpSuccess": 30,
-   "emeralds": 3
+   "emeralds": 3,
+   "text": [
+    "Die Vorräte reichen bis zur nächsten Ernte, und die Aussaat ist gesichert. Die Verwalterin ist zufrieden.",
+    "Nach dem Hagel reichen die Ladungen nicht mehr für Aussaat und Wochenbedarf. Die Verwalterin muss Weizen zukaufen."
+   ]
   }
  ]
 }

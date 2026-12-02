@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.12.0
+* **People in the ruins.** Every Lesehalle, Wortturm and Sprachbrunnen now has named inhabitants (an archivist with a cat, a tower warden, a cartographer, a well keeper with a chicken, a merchant). Right-click one: scenarios, a story of the place, or a round of review questions. A sparkle over the head marks unfinished work. New file `inhabitants.json`, setting `inhabitants`. See `docs/INHABITANTS.md`.
+* **Four new scenarios**, offered by the inhabitants and also in K > Szenarien (which now says who offers each): *Der Wetterbericht* (listening, C1: recall a fishing fleet before a storm, indirect speech, past subjunctive), *Der Marktstreit* (B2: price a stock against a competitor, polite negotiation, notice with passive), *Die verschwundene Karawane* (C1: separate facts from assumptions, revise after a flood warning), *Der Bauantrag* (C1: formal request to the building office, passive and nominal style). Each has its own ending text. Nine scenarios in all.
+* **Ruins feel alive.** Candles, hanging lanterns, a reading nook, potted plants, a bell, a cartography table, street lamps, a market stall, a campfire with a cauldron; particles and soft sounds while you are inside. The layouts are unchanged; furnishing was added.
+* **More stories.** 24 more hand-written stories for the three ruins (eight each), because the inhabitants can tell them on request. Every ruin now has 12.
+* **Milestones and quests:** advancements `neighbour`, `scenarios_3`, `scenarios_all` and three quests in chapter 8.
+* The "scenario waits" message no longer talks about the council for every scenario. 134 unit tests.
+
 ## 2.11.0
 * **Structures stay interesting.** Each Akademie ruin now has six layouts (size, material, decay, floor plan, furnishing, signs, a different book each; `tools/structures/variants.py`). Each *new* structure you enter tells one story you have not read yet (38 new hand-written entries for the three own ruins, the five village types and 19 vanilla structures); previously a kind told its story once and never again.
 * **Tutoring monsters:** strays saved in chunks from earlier sessions are removed (they never expired after a restart), a failed spawn now tries up to four other candidates before falling back to the potion effect, and every fallback is logged with the reason. A simulated wrong answer spawns monsters on a real server (`/dqpunish` test command). If you still see none: check difficulty (Peaceful uses the potion effect), K > Einstellungen > Strafmonster, that no focus session or minigame is running, and `logs/latest.log` for `Punishment monster … could not be spawned`.

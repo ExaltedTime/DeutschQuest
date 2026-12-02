@@ -1,0 +1,412 @@
+package dev.deutschquest;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import dev.deutschquest.scenario.Scenario;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * The people who live in the ruins. Every Lesehalle, Wortturm and Brunnen gets its inhabitants the first time a player finds it: named villagers (a name from a pool, so the
+ * next ruin has other people) who offer scenarios, tell a story of the place on request and ask a few review questions, plus a pet that wanders about. They stand still
+ * (no AI), cannot be hurt and stay for good. The ruin itself breathes while a player is inside: drifting particles and a soft sound that fit the place.
+ *
+ * <p>Everything is data (inhabitants.json); a role names the scenarios it offers, so a new scenario becomes part of the world by adding its id to a role.
+ */
+public final class Inhabitants {
+    public static final String TAG = "dq_inhabitant";
+    private static final String AT = "dq_at:";
+    private static final String ROLE = "dq_role:";
+    private static final String PET = "dq_pet";
+
+    public record Pet(String type, List<String> names) {}
+    public record Role(String id, String structure, String title, String profession, List<String> names, List<String> greetings, String story, String storyDone, Pet pet,
+                       Map<String, String> offers) {}
+
+    private static final List<Role> ROLES = new ArrayList<>();
+    /** Structure instances that were checked this session (the inhabitants stood there or were placed). */
+    private static final Set<String> CHECKED = new HashSet<>();
+    /** player:instance pairs that have been greeted from a distance this session. */
+    private static final Set<String> GREETED = new HashSet<>();
+
+    private Inhabitants() {}
+
+    // ------------------------------------------------------------------ data
+
+    public static void load() {
+        ROLES.clear();
+        CHECKED.clear();
+        try (var in = Inhabitants.class.getResourceAsStream("/data/deutschquest/deutschquest/inhabitants.json")) {
+            if (in == null) {
+                return;
+            }
+            parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            DeutschQuest.LOGGER.warn("Inhabitants could not be loaded: {}", e.toString());
+        }
+        DeutschQuest.LOGGER.info("Inhabitants: {} roles", ROLES.size());
+    }
+
+    static void parse(String json) {
+        JsonObject o = JsonParser.parseString(json).getAsJsonObject();
+        for (JsonElement el : o.getAsJsonArray("roles")) {
+            JsonObject j = el.getAsJsonObject();
+            Pet pet = null;
+            if (j.has("pet")) {
+                JsonObject p = j.getAsJsonObject("pet");
+                pet = new Pet(p.get("type").getAsString(), strings(p.getAsJsonArray("names")));
+            }
+            Map<String, String> offers = new LinkedHashMap<>();
+            if (j.has("offers")) {
+                j.getAsJsonObject("offers").entrySet().forEach(e -> offers.put(e.getKey(), e.getValue().getAsString()));
+            }
+            ROLES.add(new Role(j.get("id").getAsString(), j.get("structure").getAsString(), j.get("title").getAsString(), j.get("profession").getAsString(),
+                    strings(j.getAsJsonArray("names")), strings(j.getAsJsonArray("greetings")), j.get("story").getAsString(), j.get("storyDone").getAsString(), pet, offers));
+        }
+    }
+
+    private static List<String> strings(JsonArray a) {
+        List<String> out = new ArrayList<>();
+        a.forEach(e -> out.add(e.getAsString()));
+        return out;
+    }
+
+    public static List<Role> roles() {
+        return List.copyOf(ROLES);
+    }
+
+    static List<Role> rolesFor(String structure) {
+        return ROLES.stream().filter(r -> r.structure().equals(structure)).toList();
+    }
+
+    /** Who offers this scenario ("Turmwächter im Wortturm"), or null if nobody does (it starts from the menu or from a container). */
+    public static String offeredBy(String scenarioId) {
+        for (Role r : ROLES) {
+            if (r.offers().containsKey(scenarioId)) {
+                return r.title() + " im " + placeName(r.structure());
+            }
+        }
+        return null;
+    }
+
+    static String placeName(String structure) {
+        return switch (structure) {
+            case "deutschquest:lesehalle" -> "Lesehalle";
+            case "deutschquest:wortturm" -> "Wortturm";
+            case "deutschquest:brunnen" -> "Sprachbrunnen";
+            default -> structure;
+        };
+    }
+
+    // ------------------------------------------------------------------ the world
+
+    public static void forget(UUID id) {
+        GREETED.removeIf(k -> k.startsWith(id.toString()));
+    }
+
+    /** Called about every two seconds for a player who is inside a ruin of this kind. */
+    public static void onStructure(ServerPlayer p, PlayerData d, String structure, StructureStart start) {
+        if (!Settings.inhabitants || p.isSpectator() || ROLES.isEmpty()) {
+            return;
+        }
+        String key = structure + "@" + start.getChunkPos().x + "," + start.getChunkPos().z;
+        ServerLevel level = p.serverLevel();
+        if (!CHECKED.contains(key) && populate(level, structure, start, key)) {
+            CHECKED.add(key);
+        }
+        ambient(p, level, structure);
+        List<Villager> folk = near(level, p.blockPosition(), 20, key);
+        for (Villager v : folk) {
+            Role r = roleOf(v);
+            if (r == null) {
+                continue;
+            }
+            if (!d.ghost && p.distanceToSqr(v) < 64 && GREETED.add(p.getUUID() + ":" + key + ":" + r.id())) {
+                greet(p, v, r);
+            }
+            if (!d.ghost && p.distanceToSqr(v) < 400 && hasWork(d, r)) {
+                level.sendParticles(p, ParticleTypes.HAPPY_VILLAGER, false, v.getX(), v.getY() + 2.35, v.getZ(), 2, 0.12, 0.05, 0.12, 0.0);
+            }
+        }
+    }
+
+    private static List<Villager> near(ServerLevel level, BlockPos pos, int r, String key) {
+        return level.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(r), v -> v.getTags().contains(TAG) && (key == null || v.getTags().contains(AT + key)));
+    }
+
+    private static Role roleOf(Entity e) {
+        for (String t : e.getTags()) {
+            if (t.startsWith(ROLE)) {
+                String id = t.substring(ROLE.length());
+                for (Role r : ROLES) {
+                    if (r.id().equals(id)) {
+                        return r;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Whether this inhabitant has a scenario the player has not finished (shows a sparkle over the head). */
+    private static boolean hasWork(PlayerData d, Role r) {
+        for (String id : r.offers().keySet()) {
+            if (ScenarioService.exists(id) && !d.scenariosDone.contains(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void greet(ServerPlayer p, Villager v, Role r) {
+        p.sendSystemMessage(speaker(v, r).append(Component.literal(timeGreeting(p.serverLevel()) + pick(r.greetings(), new Random())).withStyle(ChatFormatting.WHITE)));
+    }
+
+    private static net.minecraft.network.chat.MutableComponent speaker(Entity v, Role r) {
+        String name = v.hasCustomName() ? v.getCustomName().getString() : r.title();
+        return Component.literal(name + ": ").withStyle(ChatFormatting.GOLD);
+    }
+
+    private static String timeGreeting(ServerLevel level) {
+        long t = level.getDayTime() % 24000L;
+        String w = t < 5000 ? "Guten Morgen! " : t < 12000 ? "Guten Tag! " : t < 14000 ? "Guten Abend! " : "Noch so spät unterwegs? ";
+        return w;
+    }
+
+    private static <T> T pick(List<T> l, Random rng) {
+        return l.get(rng.nextInt(l.size()));
+    }
+
+    // ------------------------------------------------------------------ placing the people
+
+    /** Places every missing inhabitant of this ruin. Returns true once all of them stand there (or were already there). */
+    private static boolean populate(ServerLevel level, String structure, StructureStart start, String key) {
+        List<Role> roles = rolesFor(structure);
+        if (roles.isEmpty()) {
+            return true;
+        }
+        BoundingBox box = start.getBoundingBox();
+        AABB area = new AABB(box.minX() - 2, box.minY() - 2, box.minZ() - 2, box.maxX() + 3, box.maxY() + 3, box.maxZ() + 3);
+        Set<String> present = new HashSet<>();
+        List<BlockPos> used = new ArrayList<>();
+        for (Mob m : level.getEntitiesOfClass(Mob.class, area, e -> e.getTags().contains(AT + key))) {
+            for (String t : m.getTags()) {
+                if (t.startsWith(ROLE)) {
+                    present.add(t.substring(ROLE.length()));
+                }
+            }
+            if (m.getTags().contains(PET)) {
+                present.add("pet:" + roleIdOfPet(m));
+            }
+            used.add(m.blockPosition());
+        }
+        Random rng = new Random(key.hashCode() * 31L + 7);
+        boolean complete = true;
+        for (Role r : roles) {
+            if (!present.contains(r.id())) {
+                BlockPos spot = findSpot(level, start, rng, used);
+                if (spot == null) {
+                    complete = false;
+                    continue;
+                }
+                used.add(spot);
+                spawnPerson(level, r, spot, key, rng);
+            }
+            if (r.pet() != null && !present.contains("pet:" + r.id())) {
+                BlockPos spot = findSpot(level, start, rng, used);
+                if (spot != null) {
+                    used.add(spot);
+                    spawnPet(level, r, spot, key, rng);
+                }
+            }
+        }
+        return complete;
+    }
+
+    private static String roleIdOfPet(Mob m) {
+        for (String t : m.getTags()) {
+            if (t.startsWith("dq_petof:")) {
+                return t.substring("dq_petof:".length());
+            }
+        }
+        return "";
+    }
+
+    /** A free floor cell inside one of the ruin's real pieces, at least 2.5 blocks from the given cells; null if none was found. */
+    static BlockPos findSpot(ServerLevel level, StructureStart start, Random rng, List<BlockPos> used) {
+        List<StructurePiece> pieces = start.getPieces();
+        for (int attempt = 0; attempt < 60 && !pieces.isEmpty(); attempt++) {
+            BoundingBox b = pieces.get(rng.nextInt(pieces.size())).getBoundingBox();
+            int x = b.minX() + 1 + rng.nextInt(Math.max(1, b.getXSpan() - 2));
+            int z = b.minZ() + 1 + rng.nextInt(Math.max(1, b.getZSpan() - 2));
+            for (int y = b.minY() + 1; y <= b.maxY() - 1 && y <= b.minY() + 9; y += 4) { // the ground floor, then each upper floor of a tower (never on top of furniture)
+                BlockPos feet = new BlockPos(x, y, z);
+                if (standable(level, feet) && used.stream().noneMatch(u -> u.distSqr(feet) < 6.25)) {
+                    return feet;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean standable(ServerLevel level, BlockPos feet) {
+        BlockPos below = feet.below();
+        return level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir() && level.getBlockState(feet.above(2)).isAir()
+                && level.getFluidState(below).isEmpty() && level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
+    }
+
+    private static void spawnPerson(ServerLevel level, Role r, BlockPos spot, String key, Random rng) {
+        Villager v = EntityType.VILLAGER.create(level);
+        if (v == null) {
+            return;
+        }
+        String name = pick(r.names(), new Random(key.hashCode() + r.id().hashCode()));
+        v.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, rng.nextFloat() * 360f, 0f);
+        v.setCustomName(Component.literal(r.title() + " " + name).withStyle(ChatFormatting.GOLD));
+        v.setCustomNameVisible(true);
+        v.setNoAi(true);
+        v.setInvulnerable(true);
+        v.setPersistenceRequired();
+        v.setVillagerData(v.getVillagerData().setProfession(profession(r.profession())));
+        v.addTag(TAG);
+        v.addTag(AT + key);
+        v.addTag(ROLE + r.id());
+        level.addFreshEntity(v);
+        DeutschQuest.LOGGER.info("Inhabitant placed: {} {} at {} ({})", r.title(), name, spot.toShortString(), key);
+    }
+
+    private static void spawnPet(ServerLevel level, Role r, BlockPos spot, String key, Random rng) {
+        var type = EntityType.byString(r.pet().type()).orElse(null);
+        if (type == null || !(type.create(level) instanceof Mob m)) {
+            return;
+        }
+        m.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, rng.nextFloat() * 360f, 0f);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(spot), MobSpawnType.STRUCTURE, null, null);
+        m.setCustomName(Component.literal(pick(r.pet().names(), new Random(key.hashCode() * 13L + r.id().hashCode()))).withStyle(ChatFormatting.YELLOW));
+        m.setCustomNameVisible(true);
+        m.setPersistenceRequired();
+        m.addTag(PET);
+        m.addTag(AT + key);
+        m.addTag("dq_petof:" + r.id());
+        level.addFreshEntity(m);
+    }
+
+    private static VillagerProfession profession(String name) {
+        VillagerProfession p = net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.get(new net.minecraft.resources.ResourceLocation("minecraft", name));
+        return p == null ? VillagerProfession.NONE : p;
+    }
+
+    // ------------------------------------------------------------------ ambience
+
+    /** What the place sounds and looks like while you are in it; only the player inside sees and hears it. */
+    private static void ambient(ServerPlayer p, ServerLevel level, String structure) {
+        Random rng = new Random();
+        double x = p.getX() + (rng.nextDouble() - 0.5) * 6;
+        double y = p.getY() + 0.5 + rng.nextDouble() * 2;
+        double z = p.getZ() + (rng.nextDouble() - 0.5) * 6;
+        switch (structure) {
+            case "deutschquest:lesehalle" -> {
+                level.sendParticles(p, ParticleTypes.ENCHANT, false, x, y, z, 6, 0.6, 0.4, 0.6, 0.4);
+                if (rng.nextInt(5) == 0) {
+                    p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.AMBIENT, 0.5f, 0.8f + rng.nextFloat() * 0.4f);
+                }
+            }
+            case "deutschquest:wortturm" -> {
+                level.sendParticles(p, ParticleTypes.CLOUD, false, x, y, z, 1, 0.3, 0.1, 0.3, 0.01);
+                if (rng.nextInt(20) == 0) {
+                    p.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.AMBIENT, 0.25f, 0.7f);
+                } else if (rng.nextInt(6) == 0) {
+                    p.playNotifySound(SoundEvents.ELYTRA_FLYING, SoundSource.AMBIENT, 0.12f, 0.6f);
+                }
+            }
+            case "deutschquest:brunnen" -> {
+                level.sendParticles(p, ParticleTypes.SPLASH, false, x, p.getY() + 0.3, z, 4, 0.5, 0.0, 0.5, 0.1);
+                if (rng.nextInt(5) == 0) {
+                    p.playNotifySound(SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, 0.35f, 1.0f);
+                }
+            }
+            default -> { }
+        }
+    }
+
+    // ------------------------------------------------------------------ talking
+
+    /** A right-click on an inhabitant. Returns true if it was one (the click is then handled). */
+    public static boolean onInteract(ServerPlayer p, Entity e) {
+        if (!e.getTags().contains(TAG)) {
+            return false; // pets and everything else behave as usual
+        }
+        Role r = roleOf(e);
+        if (r == null || Quiz.hasPending(p.getUUID()) || Net.hasDialog(p.getUUID())) {
+            return true;
+        }
+        talk(p, e, r);
+        return true;
+    }
+
+    static void talk(ServerPlayer p, Entity e, Role r) {
+        PlayerData d = DeutschQuest.data(p);
+        Milestones.award(p, "neighbour");
+        String structure = r.structure();
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal(e.hasCustomName() ? e.getCustomName().getString() : r.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        lines.add(Component.literal(timeGreeting(p.serverLevel()) + pick(r.greetings(), new Random())).withStyle(ChatFormatting.WHITE));
+        List<String> opts = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        for (Map.Entry<String, String> offer : r.offers().entrySet()) {
+            Scenario sc = ScenarioService.scenario(offer.getKey());
+            if (sc == null) {
+                continue;
+            }
+            opts.add(sc.title + " (" + sc.cefr + ")" + (d.scenariosDone.contains(sc.id) ? " ✓" : ""));
+            actions.add(() -> ScenarioService.offerFrom(p, sc.id, offer.getValue()));
+        }
+        opts.add("Erzählen Sie mir eine Geschichte");
+        actions.add(() -> {
+            if (!Lore.tell(p, d, "structure:" + structure)) {
+                p.sendSystemMessage(speaker(e, r).append(Component.literal(r.storyDone()).withStyle(ChatFormatting.WHITE)));
+            }
+        });
+        opts.add("Stellen Sie mir ein paar Fragen");
+        actions.add(() -> {
+            p.sendSystemMessage(speaker(e, r).append(Component.literal("Gern. Drei Fragen, bitte.").withStyle(ChatFormatting.WHITE)));
+            Quiz.startRound(p, 3, null);
+        });
+        opts.add("Auf Wiedersehen");
+        Net.dialog(p, lines, opts, idx -> {
+            if (idx >= 0 && idx < actions.size()) {
+                actions.get(idx).run();
+            }
+        });
+    }
+}
