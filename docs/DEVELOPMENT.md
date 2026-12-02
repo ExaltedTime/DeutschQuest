@@ -70,8 +70,10 @@ the Waystones flow (see [TESTING.md](TESTING.md)).
 | Generator | Writes | Run |
 |---|---|---|
 | `tools/quests/vanilla.py` + `quest_common.py` + `ftbgen2.py` | `src/main/resources/ftbquests/parts.json` | `python3 tools/quests/ftbgen2.py` |
-| `tools/quests/vstruct.py` + `genstruct.py` | `lore/deutschquest.tsv` (three own ruins + 24 vanilla structures), `structure_books.json` | `python3 tools/quests/genstruct.py` |
-| `tools/structures/sg.py` + `build.py` | `structures/*.nbt` | `pip install nbtlib && python3 tools/structures/build.py` |
+| `tools/quests/vstruct.py` + `genstruct.py` + `structure_stories_extra.tsv` | `lore/deutschquest.tsv` (three own ruins + 24 vanilla structures, 62 entries), `structure_books.json` | `python3 tools/quests/genstruct.py` |
+| `tools/structures/sg.py` + `build.py` | the three original `structures/*.nbt` | `pip install nbtlib && python3 tools/structures/build.py` |
+| `tools/structures/variants.py` | `structures/<name>_1..5.nbt` and `worldgen/template_pool/*.json` | `cd tools/structures && python3 variants.py` |
+| `tools/content/draft_structure_stories.py` | a *draft* of extra story entries from a Groq model (needs review; the shipped ones were written by hand) | `GROQ_API_KEY=… python3 tools/content/draft_structure_stories.py out.tsv targets.json` |
 
 Both quest generators were verified to reproduce the committed files byte for byte.
 

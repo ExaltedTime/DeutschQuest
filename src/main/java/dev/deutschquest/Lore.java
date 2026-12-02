@@ -312,8 +312,9 @@ public final class Lore {
             var reg = p.getServer().registryAccess().registryOrThrow(Registries.STRUCTURE);
             for (String s : STRUCTURES) {
                 var st = reg.get(new ResourceLocation(s));
-                if (st != null && insideStructure(p, st)) {
-                    fire(p, "structure:" + s);
+                var start = st == null ? null : startAt(p, st);
+                if (start != null) {
+                    fireInstance(p, d, "structure:" + s, s + "@" + start.getChunkPos().x + "," + start.getChunkPos().z);
                 }
             }
         }
@@ -330,16 +331,45 @@ public final class Lore {
     }
 
     static boolean insideStructure(ServerPlayer p, net.minecraft.world.level.levelgen.structure.Structure st) {
+        return startAt(p, st) != null;
+    }
+
+    /** The structure (its start) whose real pieces the player stands in or next to, or null. */
+    static net.minecraft.world.level.levelgen.structure.StructureStart startAt(ServerPlayer p, net.minecraft.world.level.levelgen.structure.Structure st) {
         var sm = p.serverLevel().structureManager();
         BlockPos pos = p.blockPosition();
         int m = 4;
         BlockPos[] probes = {pos, pos.offset(m, 0, 0), pos.offset(-m, 0, 0), pos.offset(0, 0, m), pos.offset(0, 0, -m), pos.above(2), pos.below(2)};
         for (BlockPos probe : probes) {
-            if (sm.getStructureWithPieceAt(probe, st).isValid()) {
-                return true;
+            var start = sm.getStructureWithPieceAt(probe, st);
+            if (start.isValid()) {
+                return start;
             }
         }
-        return false;
+        return null;
+    }
+
+    /**
+     * A structure of this kind is discovered: every NEW structure (not every kind) gives one story entry the player has not read yet, picked at random from the
+     * pool of that kind. The next ruin of the same kind therefore has something new to tell, until the pool is read.
+     */
+    static void fireInstance(ServerPlayer p, PlayerData d, String trigger, String instance) {
+        List<Entry> list = BY_TRIGGER.get(trigger);
+        if (list == null || !d.structuresSeen.add(instance)) {
+            return;
+        }
+        while (d.structuresSeen.size() > 600) {
+            d.structuresSeen.remove(d.structuresSeen.iterator().next());
+        }
+        List<Entry> unseen = list.stream().filter(e -> !d.lore.contains(e.key())).toList();
+        if (unseen.isEmpty()) {
+            return;
+        }
+        Entry pick = unseen.get(new java.util.Random().nextInt(unseen.size()));
+        ArrayDeque<Entry> q = QUEUE.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
+        if (!q.contains(pick)) {
+            q.add(pick);
+        }
     }
 
     private static List<String> idsOf(String trigger) {

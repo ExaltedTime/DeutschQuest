@@ -82,6 +82,8 @@ public final class PlayerData {
     public final java.util.Set<String> seenMods = new java.util.HashSet<>();
     /** Story entries (Fundstücke) already read. */
     public final java.util.Set<String> lore = new java.util.HashSet<>();
+    /** Structure instances (id@chunk) already visited; each new one tells a new story. Insertion-ordered so the oldest can be dropped. */
+    public final java.util.Set<String> structuresSeen = new java.util.LinkedHashSet<>();
     /** The supervisor villager has been placed for this player. */
     public boolean supervisorSpawned = false;
     /** The task stamp has been handed out. */
@@ -286,6 +288,11 @@ public final class PlayerData {
             loreList.add(net.minecraft.nbt.StringTag.valueOf(x));
         }
         n.put("lore", loreList);
+        ListTag seenList = new ListTag();
+        for (String x : structuresSeen) {
+            seenList.add(net.minecraft.nbt.StringTag.valueOf(x));
+        }
+        n.put("structuresSeen", seenList);
         n.putBoolean("supervisorSpawned", supervisorSpawned);
         n.putBoolean("stampGiven", stampGiven);
         return n;
@@ -367,6 +374,9 @@ public final class PlayerData {
         d.stampGiven = n.getBoolean("stampGiven");
         for (Tag el : n.getList("lore", Tag.TAG_STRING)) {
             d.lore.add(el.getAsString());
+        }
+        for (Tag el : n.getList("structuresSeen", Tag.TAG_STRING)) {
+            d.structuresSeen.add(el.getAsString());
         }
         if (d.learning == null) {
             d.learning = LearningGlue.migrate(d, System.currentTimeMillis());

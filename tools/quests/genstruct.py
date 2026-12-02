@@ -22,6 +22,8 @@ for ids,prefixes,lvl,title,text,qn,right,w1,w2,w3,rde,ren,xp in E:
         lines.append(f'structure:minecraft:{sid}|{lvl}|{t}|{text}|{qn}|{right}|{right}/{w1}/{w2}/{w3}|{rde}|{ren}|xp:{xp}')
     for p in prefixes:
         books[p]={'title':'Fundstück: '+title,'author':'Akademie','pages':[title+'\n\n'+text, 'Merksatz:\n\n'+rde+'\n\n'+ren]}
+extra=[l.rstrip('\n') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'structure_stories_extra.tsv'),encoding='utf-8') if l.strip() and not l.startswith('#')]
+lines+=extra  # hand-written extra stories: each new structure of a kind tells one the player has not read yet
 open(LORE,'w',encoding='utf-8').write('\n'.join(lines)+'\n')
 json.dump(books,open(BOOKS,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print(len(lines)-1,'lore lines',len(books),'book tables')

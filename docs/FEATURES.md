@@ -6,7 +6,7 @@ This document describes what DeutschQuest does in game. For the numbers behind e
 Contents: [Question screen](#the-question-screen) · [Questions inside normal play](#questions-inside-normal-play) · [Moments](#moments-of-a-playthrough) ·
 [Minigames and bonus questions](#minigames-and-bonus-questions) · [Consequences](#consequences) · [Real work and the death lock](#real-work-and-the-death-lock) ·
 [Learning system](#the-learning-system) · [Question types and difficulty](#question-types-and-difficulty) · [Story entries](#story-entries-fundstücke) ·
-[Structures](#structures-and-books) · [Quests](#quests) · [Client extras](#client-extras) · [Progress gates](#progress-gates)
+[Structures](#structures-and-books) · [Scenarios](#scenarios-long-tasks) · [Quests](#quests) · [Client extras](#client-extras) · [Progress gates](#progress-gates)
 
 ## The question screen
 
@@ -118,23 +118,35 @@ Short German texts (B2 to C1) tied to events: killing a mob, obtaining an item, 
 within 14 blocks of an animal. Each entry opens the question screen with the text, a comprehension question and a reward (`xp:`, `item:`, `effect:`).
 Every find is written into a **journal book** (one per mod) so you can read it again, and joins the review deck (topic *chronik*).
 
-* ~800 entries: 24 for vanilla structures, 3 for the mod's own ruins, the rest for 35 content mods. A mod's entries are loaded only if the mod is installed.
+* ~840 entries: 62 for structures (24 vanilla kinds and the 3 own ruins, several stories each), the rest for 35 content mods. A mod's entries are loaded only if the mod is installed.
 * Structure entries fire only when you stand in, or within about four blocks of, one of the structure's pieces (the game's padded bounding box is not used).
+* **Every new structure tells a new story.** Each structure kind has several entries; each *new* structure you enter (remembered per structure, not per kind) shows one you have not read yet, chosen at random. The tenth village is not a repeat of the first.
 
 ## Structures and books
 
-* **Three hand-built ruins** generate in the overworld: the *Lesehalle* (lectern with a book, a chest), the *Wortturm* (a tall tower with a book at the top and loot) and
+* **Three ruins, six layouts each** generate in the overworld (the original hand-built one plus five generated variants per ruin with different size, material, decay, floor plan, furnishing, signs and a different book/grammar topic): the *Lesehalle* (lectern with a book, a chest), the *Wortturm* (a tall tower with a book at the top and loot) and
   the *Sprachbrunnen* (a fountain with a lectern about the passive). Each has a story entry and a quest.
 * **Books in vanilla chests.** A global loot modifier adds a written book "Fundstück: …" (the structure's text plus a *Merksatz* page) with
   `structureBookChance` (default 35 %) to the chests of villages, mineshafts, strongholds, pyramids, temples, outposts, mansions, shipwrecks, ruined portals, igloos,
   bastions, nether fortresses, end cities, ancient cities, buried treasure, ocean ruins and trail-ruin archaeology. No new item is added.
 
+## Scenarios (long tasks)
+
+Longer C1 tasks with stages (read or listen, decide, write, an event, a resolution). Start them from K > *Szenarien*, at the lectern in the Lesehalle (*Der Rat der Grenzstadt*) or with the stamp on a chest (*Der Lagerbericht*, built from what is really in the chest).
+Written answers are judged by an LLM when `llmEnabled` is on and a Groq key exists, otherwise by a deterministic offline rubric (half XP, never a punishment). The API budget is paced so it lasts about five hours of play.
+Shipped: Rat der Grenzstadt, Lagerbericht, Funkspruch (listening), Ernteplan, Expedition ins Gebirge. Your own scenarios: see [SCENARIOS.md](SCENARIOS.md). Voice: see [VOICE.md](VOICE.md).
+
+## Adaptive learning
+
+Every answer updates a per-skill model (mastery, evidence, review after 1/3/7/14/30 days); question selection mixes urgent reviews, weak skills and new material, aiming at a 70–85 % success rate. K > *Fähigkeiten und Trends* shows it. Details: [LEARNING_ENGINE.md](LEARNING_ENGINE.md).
+K > Einstellungen > *Meine Lerndaten* exports or deletes the skill model and scenario progress.
+
 ## Quests
 
-With FTB Quests installed the mod writes seven chapters into `config/ftbquests/quests` (see [INTEGRATIONS.md](INTEGRATIONS.md)):
+With FTB Quests installed the mod writes eight chapters into `config/ftbquests/quests` (see [INTEGRATIONS.md](INTEGRATIONS.md)):
 
 1. Ankommen (13 vanilla) 2. Alltag und Genuss (14) 3. Natur und Landschaft (14) 4. Abenteuer und Gefahr (16) 5. Tiefe und Geheimnis (12)
-6. Feuer, Himmel und Ende (13) 7. Werkstatt und Wissen (14), plus three quests for the Akademie structures.
+6. Feuer, Himmel und Ende (13) 7. Werkstatt und Wissen (14) 8. Worte und Taten (6: scenarios and secured skills, via the mod's advancements), plus three quests for the Akademie structures.
 
 The vanilla tree has a single root ("Brot für das Erntedankfest") and every quest can be reached in vanilla Minecraft, ending with the Ender Dragon and elytra.
 For every supported mod you install, its quest chain is added to the matching chapter on the next start. Each quest is a short German letter from a member

@@ -41,17 +41,21 @@ The scripts are small and not robust (fixed sleeps, regex on chat text); they ar
 * **Hard mode:** reading phase, five options, same-article vocabulary distractors, typed article questions. A simulation of the option padding on all 804 story entries: the right answer is the longest option 21 % of the time, down from 86 %.
 * **Structures:** `/place` and `/locate` for the three ruins; the entry trigger uses pieces (a natural Lesehalle was probed at 9 points).
 * **Vanilla structure content:** 24 entries load; the book loot modifier produced the matching book from all 16 mapped chest tables in a 12-roll test; a structure entry fired next to a placed structure.
-* **FTB Quests:** the installer writes the chapters from nothing, FTB loads `7 chapters, 99 quests` without errors; a script confirmed the quest graph (one root, every quest reachable, no dependency on a mod quest);
-  `QuestCheck` found 0 unknown ids among 202.
+* **FTB Quests:** the installer writes the chapters from nothing; a script confirmed the quest graph (one root, every quest reachable, no dependency on a mod quest); `QuestCheck` found 0 unknown ids among 214 (including the new advancement ids).
 * **Waystones** (Waystones 14.1.21 + Balm 7.3.44) with a simulated player: the question is asked, a right answer teleports, a wrong one does not, and there is no second question.
 * **Fishing:** the SRG field name resolves in production (`Fishing questions: bite detection ready`).
 * A fresh clone of this repository builds (`./gradlew build`).
 
 ## Unit tests and the live API test
 
-`./gradlew test` runs 98 tests in `src/test/java/dev/deutschquest/{llm,learning}/`. They need no Minecraft. `LiveGroqTest` calls the real API with all three planned models and runs only when `GROQ_API_KEY` is set in the environment
+`./gradlew test` runs 125 tests in `src/test/java/dev/deutschquest/{llm,learning,scenario,voice}/` (gateway, pacing, transcription, skill model, scenario engine and all shipped scenarios, WAV/chunk/TTS-command handling). They need no Minecraft. `LiveGroqTest` calls the real API with all three planned models and runs only when `GROQ_API_KEY` is set in the environment
 of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it writes `build/live-groq.txt`. In a real-server run the adaptive model was exercised through the chat fallback: an older save migrated with a backup, and after
 14 answers the skills view showed separate recognition/production rates, evidence and recent mistakes.
+
+## Verified later (2.7–2.11)
+
+* Scenarios on a real server with the real Groq API (council, funkspruch); storage report with a fake player and a chest (`/dqstorage`); scenario data packs (valid, invalid, duplicate, junk file); all 18 structure templates load and `/place structure` works for all three ruins; tutoring monsters spawn for a simulated wrong answer (`/dqpunish`).
+* Test commands (only with `-Ddq.test=true`): `/dqscenario <good|weak|inject|funk>`, `/dqstorage`, `/dqpunish`, `/dqbox`, `/dqtestway`.
 
 ## Not verified
 
@@ -66,6 +70,8 @@ of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it wri
 * **LLM feedback quality.** The pipeline works with all three models, but nobody has measured false corrections or missed errors on human-reviewed German; the plan's 100-sample gate is open (ROADMAP).
 * **German language quality.** No native speaker has reviewed the texts, questions or distractors.
 * **Performance** with a large pack, and long-running worlds.
+* **Voice on Windows** (microphone, text-to-speech, the writing-screen button): see [VOICE.md](VOICE.md).
+* **The new ruin layouts in a real world by eye** (they load and generate; nobody has walked through them), and the new story texts by a native speaker.
 
 ## Reproducing the figures
 

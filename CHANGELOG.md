@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.11.0
+* **Structures stay interesting.** Each Akademie ruin now has six layouts (size, material, decay, floor plan, furnishing, signs, a different book each; `tools/structures/variants.py`). Each *new* structure you enter tells one story you have not read yet (38 new hand-written entries for the three own ruins, the five village types and 19 vanilla structures); previously a kind told its story once and never again.
+* **Tutoring monsters:** strays saved in chunks from earlier sessions are removed (they never expired after a restart), a failed spawn now tries up to four other candidates before falling back to the potion effect, and every fallback is logged with the reason. A simulated wrong answer spawns monsters on a real server (`/dqpunish` test command). If you still see none: check difficulty (Peaceful uses the potion effect), K > Einstellungen > Strafmonster, that no focus session or minigame is running, and `logs/latest.log` for `Punishment monster … could not be spawned`.
+* **Docs brought up to date** (README, FEATURES, CONTENT, ARCHITECTURE, DEVELOPMENT, TESTING, INTEGRATIONS, DESIGN_NOTES, tools/README): scenarios, adaptive learning, voice, eight quest chapters, structure variants.
+
 ## 2.10.0
 * **Scenario data packs and more domains (M6).** Any validated `*.json` in `config/deutschquest/scenarios/` becomes a scenario (broken or duplicate packs are skipped with the reasons logged). New menu *Szenarien*. Two new C1 scenarios: *Der Ernteplan* (agriculture) and *Die Expedition ins Gebirge* (exploration). Generic resolve text and LLM facts (decisions and events) for any scenario. 135 unit tests.
 

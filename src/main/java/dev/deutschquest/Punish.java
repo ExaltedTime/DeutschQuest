@@ -155,9 +155,45 @@ public final class Punish {
             fallback(p, streak);
             return;
         }
-        Candidate c = pick(tier);
-        if (c == null || !spawn(p, world, c, label, mine == 0 && level >= 3 && streak >= 3 ? 1 : 0)) {
-            fallback(p, streak);
+        // try up to four different candidates: one broken modded mob must not turn the punishment into a mere potion effect
+        for (int attempt = 0; attempt < 4; attempt++) {
+            Candidate c = pick(tier);
+            if (c == null) {
+                break;
+            }
+            if (spawn(p, world, c, label, mine == 0 && level >= 3 && streak >= 3 ? 1 : 0)) {
+                return;
+            }
+            String id = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(c.type()));
+            DeutschQuest.LOGGER.warn("Punishment monster {} could not be spawned; trying another one", id);
+            if (FAILURES.merge(id, 1, Integer::sum) >= 2) {
+                TIERS.forEach(t -> t.remove(c)); // a candidate that fails twice is dropped for this session
+            }
+        }
+        DeutschQuest.LOGGER.warn("No punishment monster could be spawned for {} (difficulty {}); using the potion effect instead", p.getGameProfile().getName(), world.getDifficulty());
+        fallback(p, streak);
+    }
+
+    /** True for a tutoring monster this session does not know (loaded from a chunk saved earlier): it must not stay. */
+    public static boolean isStray(Entity e) {
+        return e.getTags().contains(TAG) && !ACTIVE.containsKey(e.getUUID());
+    }
+
+    private static final Map<String, Integer> FAILURES = new HashMap<>();
+
+    /** Monsters that survived a restart or a crash are not tracked any more and would stay forever: remove them. Called once the server has started. */
+    public static void cleanLeftovers(MinecraftServer server) {
+        int n = 0;
+        for (ServerLevel w : server.getAllLevels()) {
+            for (Entity e : w.getAllEntities()) {
+                if (e.getTags().contains(TAG) && !ACTIVE.containsKey(e.getUUID())) {
+                    e.discard();
+                    n++;
+                }
+            }
+        }
+        if (n > 0) {
+            DeutschQuest.LOGGER.info("Removed {} leftover tutoring monsters from an earlier session", n);
         }
     }
 
@@ -196,10 +232,11 @@ public final class Punish {
                 m.setPersistenceRequired();
                 m.setTarget(p);
             }
+            ACTIVE.put(e.getUUID(), new Object[] {p.getUUID(), label, System.currentTimeMillis()}); // before joining, so the stray check below knows it
             if (!world.addFreshEntity(e)) {
+                ACTIVE.remove(e.getUUID());
                 return false;
             }
-            ACTIVE.put(e.getUUID(), new Object[] {p.getUUID(), label, System.currentTimeMillis()});
         }
         String mobName = c.type().getDescription().getString();
         p.sendSystemMessage(Msg.bi("✘ Falsch! Ein Nachhilfe-Monster (" + mobName + ") will dir das Wort beibringen: ",

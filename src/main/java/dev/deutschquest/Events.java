@@ -52,6 +52,13 @@ public class Events {
 
     // ---- join / leave
     @SubscribeEvent
+    public void onEntityJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide() && Punish.isStray(e.getEntity())) {
+            e.setCanceled(true); // a tutoring monster saved in an older session: drop it
+        }
+    }
+
+    @SubscribeEvent
     public void onJoin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) {
             return;

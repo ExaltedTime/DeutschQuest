@@ -29,7 +29,9 @@ the folder yourself are untouched. The layout is a tree: column = depth in the d
 
 Every quest has an explicit `icon` (the first item task, else the chapter icon) so FTB never has to guess one. The mod's quests never reference a mod that is not installed.
 
-Verified on a real server: FTB Quests logs `Loaded 1 chapter groups, 7 chapters, 99 quests` with vanilla only. With `-Ddq.test=true`, `QuestCheck` confirmed that all 202 ids in the active groups exist.
+Chapter 8 (*Worte und Taten*) uses the mod's own advancements (`deutschquest:first_text`, `council_started`, `council_done`, `storage_done`, `secure_1`, `secure_5`), which other mods and datapacks can use too.
+
+Verified on a real server: FTB Quests loads the chapters without errors (8 chapters, 105 vanilla quests). With `-Ddq.test=true`, `QuestCheck` confirmed that all 214 ids in the active groups exist.
 Not verified: how the chapters look in the FTB Quests GUI.
 
 To change the quests, edit the generator data (`tools/quests/`), run it, and rebuild; see [DEVELOPMENT.md](DEVELOPMENT.md).

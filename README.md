@@ -5,8 +5,12 @@ the things you already do (opening a dungeon chest, haggling with a villager, fi
 village or a stronghold), and being wrong has in-world consequences (a tutoring monster appears, a chest gives half its loot, a waystone refuses the trip).
 
 * Questions **pause the game** in single-player (a client screen, like the Esc menu) and are graded on the server.
-* **~4,200 words, ~620 grammar and practice items, ~800 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
-* **99 vanilla quests** for FTB Quests in seven chapters, plus quest chains that are added automatically for every supported mod you install.
+* **~4,200 words, ~620 grammar and practice items, ~840 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
+* **105 vanilla quests** for FTB Quests in eight chapters, plus quest chains that are added automatically for every supported mod you install.
+* **Long C1 tasks (scenarios):** read or listen, decide, write; a council session, a storage report built from a real chest, a radio message, a harvest plan, an expedition. Written answers are judged by an optional LLM (Groq) and always have an offline fallback. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
+* **Adaptive learning:** a skill model with spaced review chooses what you practise next; the K menu shows skills and trends.
+* **Speaking and listening (optional):** push-to-talk transcription and local text-to-speech, off by default. See [docs/VOICE.md](docs/VOICE.md).
+* **Every ruin is different:** the three Akademie ruins come in several layouts with different books, and each new structure of a kind tells a story you have not read yet.
 * **Death costs real work:** without a revive token you become a ghost until you report a finished real task (the author's English presentations).
 * Questions are **hard by default** (passages vanish before the question, five options with matched distractors, typed answers sooner).
 
@@ -33,6 +37,8 @@ menu fall back to chat with numbered buttons, so it also works on a server whose
    the quest chapters into `config/ftbquests/quests/`.
 4. In game: you receive a paper item, the **Aufgabenstempel**. Right-click it, or press **K**, for the menu (tasks, focus timer, progress, settings).
 
+The mod also needs a free Groq API key only if you switch the AI features on (`llmEnabled`); without it everything works offline.
+
 Players never need a command. The chat commands that exist (`/deutsch …`, `/aufgabe`, `/fokus`) are operator tools.
 
 ## Documentation
@@ -48,9 +54,10 @@ Players never need a command. The chat commands that exist (`/deutsch …`, `/au
 | [docs/TESTING.md](docs/TESTING.md) | The test setup, the test hooks, what was verified, known gaps |
 | [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) | Why things are the way they are: decisions, dead ends, bugs found and fixed |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M6 from the development plan: status, decisions, open questions |
-| [docs/LLM_GATEWAY.md](docs/LLM_GATEWAY.md) | The Groq gateway (not yet used by gameplay): design, security, measurements |
+| [docs/LLM_GATEWAY.md](docs/LLM_GATEWAY.md) | The Groq gateway (scenario feedback, transcription): design, pacing to about five hours of play, security, measurements |
 | [docs/LEARNING_ENGINE.md](docs/LEARNING_ENGINE.md) | The adaptive skill model: mastery, scheduling, selection, dashboard, migration |
-| [docs/SCENARIOS.md](docs/SCENARIOS.md) | The first C1 quest *Der Rat der Grenzstadt*: stages, judging, rewards, authoring contract, live-test findings |
+| [docs/SCENARIOS.md](docs/SCENARIOS.md) | All scenarios, stages, judging, rewards, writing your own (data packs), live-test findings |
+| [docs/VOICE.md](docs/VOICE.md) | Listening exercise, push-to-talk, text-to-speech, privacy, what is not yet verified |
 | [docs/LANGUAGE_CHECKS.md](docs/LANGUAGE_CHECKS.md) | How the German is checked without a native speaker (LanguageTool, model review), results and limits |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 

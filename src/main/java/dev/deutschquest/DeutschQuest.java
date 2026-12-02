@@ -54,6 +54,7 @@ public class DeutschQuest {
         Packs.validate(e.getServer());
         Lore.validate(e.getServer());
         Punish.discover(e.getServer());
+        Punish.cleanLeftovers(e.getServer());
     }
 
     /** The saved data is migrated in memory when it is loaded; keep a copy of the file as it was before the adaptive model, once. */
@@ -102,6 +103,24 @@ public class DeutschQuest {
                         }
                         return 1;
                     })));
+            e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqpunish").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                var lvl = ctx.getSource().getServer().overworld();
+                var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-punish".getBytes()), "Dqpunish"));
+                fp.setPos(8, lvl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8), 8);
+                var d = data(fp);
+                LOGGER.info("[test:punish] difficulty {} level {} ghost {} phase {} creative {}", lvl.getDifficulty(), d.punishLevel < 0 ? Settings.punishLevel : d.punishLevel, d.ghost, d.phase, fp.isCreative());
+                for (int i = 0; i < 4; i++) {
+                    Punish.onWrong(fp, d, "Test" + i);
+                }
+                long n = 0;
+                for (var en : lvl.getAllEntities()) {
+                    if (en.getTags().contains(Punish.TAG)) {
+                        n++;
+                    }
+                }
+                LOGGER.info("[test:punish] monsters now: {}", n);
+                return 1;
+            }));
             e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqstorage").requires(s -> s.hasPermission(2)).executes(ctx -> {
                 var lvl = ctx.getSource().getServer().overworld();
                 var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-storage".getBytes()), "Dqstorage"));

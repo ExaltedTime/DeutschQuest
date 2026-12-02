@@ -52,11 +52,13 @@ the changes were a wider spot search, a message instead of silence, and punishme
 * **Lore polling used `age % 40`**, which is unreliable; it uses the once-per-second ticker's flag instead.
 * **Double interact packets** opened the trade window without the question: the handler returns FAIL while a question is pending.
 * **A second server on the same world fails** with `session.lock`; the test notes say to kill the old process.
+* **Structures felt stale after the first visit** (one fixed layout, one fixed story per kind): now several layouts per ruin and one unread story per *new* structure instance.
+* **Tutoring monsters saved in a chunk survived restarts** (the in-memory tracking was gone, so they never expired): strays are removed when they join a level and at start-up. A spawn that fails now tries other candidates before falling back to the potion effect, and failures are logged.
 * **The dev environment cannot run most Forge mods** (Mojang vs SRG names), hence the real-server test setup.
 
 ## Things deliberately not done
 
-* **No AI features.** An earlier planning document proposed an AI tutor; it was skipped on request.
+* **AI features are optional and never required.** An earlier plan skipped an AI tutor; the later Development Plan asked for LLM feedback, so it exists behind `llmEnabled`, with offline fallbacks, a play-time-paced budget and no punishment on failure (see LLM_GATEWAY.md).
 * **No level exams.** `DeutschQuestEvents.EXAM_PASSED` and the "exam" flag in `ANSWERED` are leftovers of an earlier design; nothing triggers an exam in this version.
 * **No Fabric code in this repository.**
 * **No Lootr support** (it would replace loot chests with its own block entities and bypass the chest hook).

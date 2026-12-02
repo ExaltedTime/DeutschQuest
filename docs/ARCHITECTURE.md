@@ -16,7 +16,7 @@ A code tour of `src/main/java/dev/deutschquest/` (about 7,000 lines). Mod id `de
 | Step | Where | What |
 |---|---|---|
 | Mod construction | `DeutschQuest()` | Registers the loot-modifier codec (`DeferredRegister`), the `setup` listener, and the event handler objects `Events`, `Moments`, `Fishing` on the Forge bus |
-| `FMLCommonSetupEvent` | `DeutschQuest.setup` | `Settings.load` → `QuestInstaller.install` → `WaystonesCompat.init` (if Waystones and Balm are loaded) → `Vocab.ensureLoaded` → `Packs.loadExternal` → `Lore.load` → `Net.register` |
+| `FMLCommonSetupEvent` | `DeutschQuest.setup` | `Settings.load` → `QuestInstaller.install` → `WaystonesCompat.init` (if Waystones and Balm are loaded) → `Vocab.ensureLoaded` → `Packs.loadExternal` → `Lore.load` → `ScenarioService.load` (shipped scenarios, then data packs from the config folder) → `Net.register` |
 | `FMLClientSetupEvent` | `DeutschQuestClient.ModBus` | Loads vocabulary on the client, wires the packet handlers to `QuestionScreen`, decides whether the crosshair label is on (off if Jade is installed) |
 | `RegisterCommandsEvent` | `DeutschQuest.onCommands` | `Commands.register`; test commands if `-Ddq.test` is set |
 | `ServerStartedEvent` | `DeutschQuest.onStarted` | `Fishing.selfCheck`, (`QuestCheck.run` in test mode), `Packs.validate`, `Lore.validate`, `Punish.discover` |
@@ -58,6 +58,9 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 | `Question` | server → client | Text lines (as components), option strings, `canHint` |
 | `Hint` | server → client | One component shown at the bottom of the screen |
 | `Answer` | client → server | The typed text or option number |
+| `Write` / `Submit` | server → client / client → server | The multi-line writing screen (title, lines, word bounds, draft, voice allowed) and its result (submit or later) |
+| `Speak` | server → client | A German text to read aloud with the computer's own voice |
+| `Voice` / `Transcript` | client → server / server → client | A recorded clip in 30 kB chunks (only while a writing screen is open and voice is allowed) and its transcript |
 | `Action` | client → server | `0` hint, `1` skip, `2` open the menu, anything else cancels a dialog |
 
 `Net.dialog(player, lines, options, handler)` shows a choice dialog (the menu, settings) with the same screen and returns the 0-based index (or -1) to `handler`. Without the client it falls back to
@@ -107,10 +110,17 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `Moments` | Boss riddles, near-death call, portal question, weather report, lecterns |
 | `Chests`, `Trading`, `Fishing` | The three "built into the action" hooks |
 | `Minigames` | Artikel-Tore, Wortjagd, Satzbau, bonus questions, sleep riddle, victory speech |
-| `Punish` | Tutoring monsters: discovery of the mob pool, spawning, tracking, escalation |
+| `Punish` | Tutoring monsters: discovery of the mob pool, spawning (retries other candidates), tracking, escalation, removal of strays saved in chunks |
 | `Revive`, `Work`, `Stempel` | Death lock and ghosts; tasks, focus timer, strict mode; the paper stamp and the in-game menu |
 | `Gates` | Data-driven locks |
-| `Lore`, `Journal` | Story entries (triggers, polling, rewards) and the per-mod journal books |
+| `Lore`, `Journal` | Story entries (triggers, polling, rewards; one unread story per new structure instance) and the per-mod journal books |
+| `ScenarioService`, `ScenarioTestDriver`, `StorageReport`, `Milestones` | Scenario state machine on the server (stages, judging, rewards, data packs, listening stage), the test driver, the chest scan for the storage report, the milestone advancements |
+| `LlmService`, `LearningGlue`, `LearningExport` | Builds the LLM gateway from settings and environment; records every answer into the skill model; export and deletion of learning data |
+| `VoiceService` | Accepts a recorded clip, validates it, transcribes it through the gateway, returns the transcript |
+| `llm/*` | Plain Java: provider interface, Groq client, quota ledger, play-time pacer, prompt factory, response validator, gateway (see LLM_GATEWAY.md) |
+| `learning/*` | Plain Java: skills, mastery update, difficulty band, task selection, dashboard (see LEARNING_ENGINE.md) |
+| `scenario/*` | Plain Java: expression evaluator, scenario model, validator, session state machine, offline rubric, reward policy |
+| `voice/*` | Plain Java: WAV validation, chunk reassembly, the text-to-speech command builder |
 | `QuestInstaller`, `QuestCheck` | Writes FTB Quests chapters for installed mods; test-only id checker |
 | `StructureBooks` | Global loot modifier that adds Fundstück books |
 | `Commands` | `/deutsch`, `/aufgabe`, `/fokus` (operator tools and chat fallbacks) |
@@ -120,6 +130,7 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `compat/JadeCompat` | Jade plugin (`@WailaPlugin`) |
 | `client/DeutschQuestClient` | Key bindings, tooltip hook, crosshair label, packet wiring |
 | `client/QuestionScreen` | The pausing screen |
+| `client/WritingScreen`, `client/Mic`, `client/Tts` | The pausing writing screen with word counter and microphone button; the push-to-talk recorder; reading text aloud (Windows System.Speech, macOS `say`) |
 
 ## Client code isolation
 
