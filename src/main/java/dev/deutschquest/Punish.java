@@ -279,6 +279,7 @@ public final class Punish {
             e.addTag(TAG);
             if (e instanceof Mob m) {
                 m.setPersistenceRequired();
+                widenFollowRange(m);
                 m.setTarget(p);
             }
             ACTIVE.put(e.getUUID(), new Object[] {p.getUUID(), label, System.currentTimeMillis()}); // before joining, so the stray check below knows it
@@ -368,8 +369,43 @@ public final class Punish {
                 e.discard();
                 return true;
             }
+            if (e instanceof Mob m && e.level() instanceof ServerLevel sl) {
+                ServerPlayer owner = server.getPlayerList().getPlayer((UUID) en.getValue()[0]);
+                if (owner != null) {
+                    keepChasing(m, owner, sl);
+                }
+            }
             return false;
         });
+    }
+
+    /** Mobs normally notice a player only within their follow range (about 16-40 blocks); a tutoring monster must find its player wherever they are. */
+    private static void widenFollowRange(Mob m) {
+        var inst = m.getAttribute(Attributes.FOLLOW_RANGE);
+        if (inst != null) {
+            inst.setBaseValue(Math.max(inst.getBaseValue(), 128.0));
+        }
+    }
+
+    /** Called every second: re-target the owner, walk towards them, and bring the monster back if it is hopelessly far away or in another dimension. */
+    private static void keepChasing(Mob m, ServerPlayer owner, ServerLevel level) {
+        if (owner.level() != level) {
+            return; // the owner changed dimension: the monster is removed on expiry
+        }
+        widenFollowRange(m);
+        if (!owner.isCreative() && !owner.isSpectator() && m.getTarget() != owner) {
+            m.setTarget(owner);
+        }
+        double dist = m.distanceTo(owner);
+        if (dist > 48) {
+            BlockPos spot = findSpot(owner, level, (int) Math.ceil(m.getBbHeight()));
+            if (spot != null) {
+                m.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, m.getYRot(), 0f);
+                m.getNavigation().stop();
+            }
+        } else if (dist > 4 && m.getNavigation().isDone()) {
+            m.getNavigation().moveTo(owner, 1.15);
+        }
     }
 
     /** A punishment monster died. */

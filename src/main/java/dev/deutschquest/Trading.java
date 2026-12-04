@@ -79,7 +79,6 @@ public final class Trading {
                 p.sendSystemMessage(Msg.bi("Fast: ein kleiner Rabatt.", "Almost: a small discount.", ChatFormatting.YELLOW));
             } else {
                 p.sendSystemMessage(Msg.bi("Der Händler bleibt bei den normalen Preisen.", "The merchant sticks to normal prices.", ChatFormatting.GRAY));
-                Punish.onWrong(p, DeutschQuest.data(p), pick.id().startsWith("lore:") ? "Handel" : pick instanceof Word pw ? pw.full() : "Handel");
             }
             merchant.interact(p, InteractionHand.MAIN_HAND);
         });

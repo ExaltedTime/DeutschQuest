@@ -150,18 +150,16 @@ public final class Quiz {
         return LearningGlue.choose(d, candidates, System.currentTimeMillis());
     }
 
-    private static Question build(PlayerData d, dev.deutschquest.Item it, int box, boolean fresh) {
+    static Question build(PlayerData d, dev.deutschquest.Item it, int box, boolean fresh) {
         Question q = new Question();
         q.item = it;
         q.fresh = fresh;
         q.hard = d.hardQuestions;
-        // hard mode: the typed forms start one box earlier (new words are still shown as a choice first)
-        if (q.hard && !fresh) {
-            box = Math.min(PlayerData.MAX_BOX, box + 1);
-        }
+        // The rule everywhere: the first time an item is asked it is a multiple choice; every later time it is typed, also after a wrong answer
+        // (the correct form was shown then). Exercises that cannot be typed (choice-only grammar items) stay multiple choice.
         if (it instanceof GrammarItem g) {
             q.gram = g;
-            boolean mc = g.choiceOnly() || (g.hasOptions() && box < 3);
+            boolean mc = g.choiceOnly() || (g.hasOptions() && fresh);
             q.kind = mc ? Kind.G_MC : Kind.G_TYPE;
             if (mc) {
                 List<String> opts = new ArrayList<>(g.options());
@@ -177,41 +175,16 @@ public final class Quiz {
         Word w = (Word) it;
         q.word = w;
         List<Kind> pool = new ArrayList<>();
-        if (fresh || box <= 1) {
+        if (fresh) {
             pool.add(Kind.MC_TO_DE);
             pool.add(Kind.MC_TO_EN);
-        } else if (box == 2) {
-            pool.add(Kind.MC_TO_EN);
-            pool.add(Kind.MC_TO_DE);
-            if (w.isNoun()) {
-                pool.add(Kind.ARTICLE);
-                pool.add(Kind.ARTICLE);
-            }
-            if (w.hasExample()) {
-                pool.add(Kind.CLOZE);
-            }
-        } else if (box == 3) {
-            pool.add(Kind.TYPE_TO_DE);
-            if (w.isNoun()) {
-                pool.add(Kind.ARTICLE);
-            }
-            if (w.hasExample()) {
-                pool.add(Kind.CLOZE);
-                pool.add(Kind.CLOZE);
-            }
         } else {
-            pool.add(Kind.TYPE_TO_DE);
-            pool.add(Kind.TYPE_TO_EN);
+            pool.add(Kind.TYPE_TO_DE); // for a noun this includes the article
+            if (box >= 3) {
+                pool.add(Kind.TYPE_TO_EN);
+            }
             if (w.hasExample()) {
                 pool.add(Kind.CLOZE);
-            }
-        }
-        if (q.hard) { // the three-way article choice is a coin flip: ask for the whole word with its article instead
-            if (pool.remove(Kind.ARTICLE) || true) {
-                pool.removeIf(k -> k == Kind.ARTICLE);
-            }
-            if (w.isNoun() && box >= 2) {
-                pool.add(Kind.TYPE_TO_DE);
             }
         }
         q.kind = pool.get(RNG.nextInt(pool.size()));
@@ -360,9 +333,9 @@ public final class Quiz {
             return false;
         }
         PlayerData d = DeutschQuest.data(p);
+        boolean fresh = !d.cards.containsKey(it.id());
         Card c = d.card(it);
-        int box = typed ? 4 : 1;
-        Question q = build(d, it, box, false);
+        Question q = build(d, it, c.box, fresh); // `typed` is no longer needed: first time multiple choice, afterwards typed
         q.callback = callback;
         q.intro = intro;
         PENDING.put(p.getUUID(), q);
@@ -647,7 +620,7 @@ public final class Quiz {
         }
         if (v == Verdict.CORRECT) {
             Punish.onCorrect(p);
-        } else if (v == Verdict.WRONG && q.callback == null) {
+        } else if (v == Verdict.WRONG) { // every wrong answer, also the ones with a callback (bed riddle, loot, chests, finds ...)
             Punish.onWrong(p, d, q.word != null ? q.word.full() : Grammar.TOPICS.get(q.gram.topic()) + ": " + q.gram.firstAnswer());
         }
         LearningGlue.record(d, q, v, System.currentTimeMillis());

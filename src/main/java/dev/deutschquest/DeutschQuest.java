@@ -23,6 +23,7 @@ public class DeutschQuest {
     public DeutschQuest() {
         LOOT.register("structure_books", StructureBooks.CODEC);
         LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
+        DryStructure.TYPES.register(FMLJavaModLoadingContext.get().getModEventBus());
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         MinecraftForge.EVENT_BUS.register(new Events());
         MinecraftForge.EVENT_BUS.register(new Moments());
@@ -104,6 +105,42 @@ public class DeutschQuest {
                         }
                         return 1;
                     })));
+            e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqgame").requires(s -> s.hasPermission(2)).then(
+                    net.minecraft.commands.Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).then(
+                    net.minecraft.commands.Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ctx -> {
+                        // test aid: start a minigame (tor, jagd, satz) for a fake player at the given position, log whether it started, then clean up
+                        var lvl = ctx.getSource().getServer().overworld();
+                        var at = net.minecraft.commands.arguments.coordinates.Vec3Argument.getVec3(ctx, "pos");
+                        var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-game".getBytes()), "Dqgame"));
+                        fp.setPos(at.x, at.y > 0 ? at.y : lvl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) at.x, (int) at.z), at.z);
+                        String name = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name");
+                        boolean ok = Minigames.start(fp, data(fp), name);
+                        LOGGER.info("[test:game] {} started={}", name, ok);
+                        Minigames.forget(fp);
+                        return ok ? 1 : 0;
+                    }))));
+            e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqwet").requires(s -> s.hasPermission(2)).then(
+                    net.minecraft.commands.Commands.argument("x", com.mojang.brigadier.arguments.IntegerArgumentType.integer()).then(
+                    net.minecraft.commands.Commands.argument("z", com.mojang.brigadier.arguments.IntegerArgumentType.integer()).executes(ctx -> {
+                        // test aid: count the columns around x z (3 x 3 grid, 14 blocks apart) that have water on top of the ground
+                        var lvl = ctx.getSource().getServer().overworld();
+                        int cx = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "x");
+                        int cz = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "z");
+                        int wet = 0;
+                        for (int dx = -1; dx <= 1; dx++) {
+                            for (int dz = -1; dz <= 1; dz++) {
+                                lvl.getChunk((cx + dx * 14) >> 4, (cz + dz * 14) >> 4); // load (generate) it first: unloaded chunks report the same height for every type
+                                int top = lvl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, cx + dx * 14, cz + dz * 14);
+                                // the topmost non-air block: water counts, grass and flowers do not
+                                var pos = new net.minecraft.core.BlockPos(cx + dx * 14, top - 1, cz + dz * 14);
+                                if (!lvl.getBlockState(pos).getFluidState().isEmpty()) {
+                                    wet++;
+                                }
+                            }
+                        }
+                        LOGGER.info("[test:wet] around {} {}: {} of 9 sample columns have water on the ground", cx, cz, wet);
+                        return wet;
+                    }))));
             e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqpunish").requires(s -> s.hasPermission(2)).executes(ctx -> {
                 var lvl = ctx.getSource().getServer().overworld();
                 var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-punish".getBytes()), "Dqpunish"));

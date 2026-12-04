@@ -420,7 +420,6 @@ public final class Lore {
                 p.sendSystemMessage(Msg.bi("Der Eintrag bleibt in deinem Gedächtnis: Lies ihn noch einmal.", "The entry stays in your memory: read it again.",
                         ChatFormatting.GRAY));
                 p.sendSystemMessage(Component.literal(e.item().context()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-                Punish.onWrong(p, d, e.title());
             }
         });
         if (!ok) {

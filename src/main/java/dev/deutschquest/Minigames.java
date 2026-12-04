@@ -190,11 +190,14 @@ public final class Minigames {
             case 4 -> new ItemStack(Items.EXPERIENCE_BOTTLE, 4);
             default -> RNG.nextInt(100) < 15 ? new ItemStack(Items.DIAMOND, 1) : new ItemStack(Items.ARROW, 16);
         };
+        // describe the reward first: handing it over empties the stack, and an empty stack is called "Luft" (air)
+        int rewardCount = reward.getCount();
+        Component rewardName = reward.getHoverName().copy().withStyle(ChatFormatting.WHITE);
         Quiz.give(p, reward);
         Msg.title(p, Msg.bi("Gewonnen!", "You won!", ChatFormatting.GREEN), Component.literal(what).withStyle(ChatFormatting.YELLOW));
         p.sendSystemMessage(Msg.bi("✔ " + what + " geschafft! Belohnung: ", "Done! Reward: ", ChatFormatting.GREEN)
-                .append(Component.literal(reward.getCount() + "x ").withStyle(ChatFormatting.WHITE))
-                .append(reward.getHoverName().copy().withStyle(ChatFormatting.WHITE)).append(Component.literal(" + Erfahrung").withStyle(ChatFormatting.GRAY)));
+                .append(Component.literal(rewardCount + "x ").withStyle(ChatFormatting.WHITE))
+                .append(rewardName).append(Component.literal(" + Erfahrung").withStyle(ChatFormatting.GRAY)));
         Msg.sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f);
     }
 
@@ -219,8 +222,45 @@ public final class Minigames {
         final List<ArmorStand> stands = new ArrayList<>();
         final String[] articles = {"der", "die", "das"};
         final BlockPos[] centers = new BlockPos[3];
+        /** blocks above the platforms that were cleared (plants, leaves) with their original state, restored in cleanup */
+        final List<BlockPos> clearedAbove = new ArrayList<>();
+        final List<BlockState> clearedAboveState = new ArrayList<>();
         Word word;
         long end;
+
+        /** True and fills floor/centers if three 3x3 platforms fit at this distance in this direction without touching water, containers or solid obstacles. */
+        private boolean layout(ServerLevel w, BlockPos base, Direction f, int dist) {
+            floor.clear();
+            clearedAbove.clear();
+            clearedAboveState.clear();
+            Direction side = f.getClockWise();
+            for (int i = 0; i < 3; i++) {
+                BlockPos c = base.relative(f, dist).relative(side, (i - 1) * 4);
+                centers[i] = c;
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        BlockPos b = c.offset(dx, 0, dz);
+                        BlockState at = w.getBlockState(b);
+                        if (!at.getFluidState().isEmpty() || !w.getFluidState(b.below()).isEmpty() || at.hasBlockEntity() || at.getDestroySpeed(w, b) < 0
+                                || w.getBlockState(b.below()).isAir() && w.getBlockState(b.below(2)).isAir()) {
+                            return false;
+                        }
+                        for (int up = 1; up <= 2; up++) {
+                            BlockState st = w.getBlockState(b.above(up));
+                            if (!st.getFluidState().isEmpty() || st.hasBlockEntity()) {
+                                return false;
+                            }
+                            boolean clearable = st.isAir() || st.canBeReplaced() || st.getCollisionShape(w, b.above(up)).isEmpty() || st.is(net.minecraft.tags.BlockTags.LEAVES);
+                            if (!clearable) {
+                                return false;
+                            }
+                        }
+                        floor.add(b);
+                    }
+                }
+            }
+            return true;
+        }
 
         TorGame() {
             super("Artikel-Tore");
@@ -234,29 +274,39 @@ public final class Minigames {
             }
             word = pick.word;
             ServerLevel w = p.serverLevel();
-            Direction f = p.getDirection();
-            Direction side = f.getClockWise();
+            // the three gates need a free strip in front of the player; grass, flowers and leaves are cleared for the game and restored afterwards,
+            // so try every direction and two distances instead of giving up when the ground is not perfectly flat
+            Direction[] dirs = {p.getDirection(), p.getDirection().getClockWise(), p.getDirection().getCounterClockWise(), p.getDirection().getOpposite()};
             BlockPos base = p.blockPosition().below();
-            for (int i = 0; i < 3; i++) {
-                int lateral = (i - 1) * 4;
-                BlockPos c = base.relative(f, 6).relative(side, lateral);
-                centers[i] = c;
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dz = -1; dz <= 1; dz++) {
-                        BlockPos b = c.offset(dx, 0, dz);
-                        BlockState floorState = w.getBlockState(b);
-                        if (floorState.isAir() || !floorState.getFluidState().isEmpty() || !floorState.isCollisionShapeFullBlock(w, b)
-                                || !w.getBlockState(b.above()).isAir() || !w.getBlockState(b.above(2)).isAir()) {
-                            return false; // not a flat free area here
-                        }
-                        floor.add(b);
+            boolean placed = false;
+            for (Direction f : dirs) {
+                for (int dist : new int[] {6, 8}) {
+                    if (layout(w, base, f, dist)) {
+                        placed = true;
+                        break;
                     }
                 }
+                if (placed) {
+                    break;
+                }
+            }
+            if (!placed) {
+                floor.clear();
+                clearedAbove.clear();
+                return false;
             }
             Block[] colors = {Blocks.BLUE_CONCRETE, Blocks.RED_CONCRETE, Blocks.LIME_CONCRETE};
             ChatFormatting[] fc = {ChatFormatting.BLUE, ChatFormatting.RED, ChatFormatting.GREEN};
             for (BlockPos b : floor) {
                 original.add(w.getBlockState(b));
+                for (int up = 1; up <= 2; up++) {
+                    BlockState st = w.getBlockState(b.above(up));
+                    if (!st.isAir()) {
+                        clearedAbove.add(b.above(up));
+                        clearedAboveState.add(st);
+                        w.setBlock(b.above(up), Blocks.AIR.defaultBlockState(), 3);
+                    }
+                }
             }
             for (int i = 0; i < 3; i++) {
                 for (int dx = -1; dx <= 1; dx++) {
@@ -315,6 +365,11 @@ public final class Minigames {
                 w.setBlock(floor.get(i), original.get(i), 3);
             }
             floor.clear();
+            for (int i = 0; i < clearedAbove.size(); i++) {
+                w.setBlock(clearedAbove.get(i), clearedAboveState.get(i), 3);
+            }
+            clearedAbove.clear();
+            clearedAboveState.clear();
             for (ArmorStand s : stands) {
                 s.discard();
             }

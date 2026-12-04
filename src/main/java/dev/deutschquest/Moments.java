@@ -100,7 +100,6 @@ public class Moments {
                     p.sendSystemMessage(Msg.bi("✔ Der Gegner ist benommen!", "The enemy is dazed!", ChatFormatting.GREEN));
                 } else if (v == Verdict.WRONG) {
                     p.sendSystemMessage(Msg.bi("✘ Der Gegner ruft Verstärkung!", "The enemy calls for reinforcements!", ChatFormatting.RED));
-                    Punish.onWrong(p, d, w.full());
                 }
             });
             return;
@@ -172,8 +171,6 @@ public class Moments {
                     p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1200, 0));
                 }
                 p.sendSystemMessage(Msg.bi("✔ Durchgewinkt: eine Minute Starthilfe.", "Waved through: a minute of head start.", ChatFormatting.GREEN));
-            } else if (v == Verdict.WRONG) {
-                Punish.onWrong(p, d, w.full());
             }
         });
     }

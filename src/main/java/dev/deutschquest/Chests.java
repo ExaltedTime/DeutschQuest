@@ -78,7 +78,6 @@ public final class Chests {
                 int taken = halve(inv);
                 p.sendSystemMessage(Msg.bi("✘ Die Truhe war halb leer (" + taken + " Stapel weg).",
                         "The chest was half empty (" + taken + " stacks gone).", ChatFormatting.RED));
-                Punish.onWrong(p, d, w.full());
             }
         });
         return asked ? InteractionResult.FAIL : null;
