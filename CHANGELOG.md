@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.13.0
+* **Forge-only content mods, integrated from their real jars.** Story entries (`lore/`), quest chains (`contracts/`, one FTB Quests group per mod in the chapters Abenteuer and Tiefe) and German mob names (`compat/`) for **Iron's Spells 'n Spellbooks, Mowzie's Mobs, Born in Chaos, L_Ender's Cataclysm, Dungeon Crawl, Artifacts and Relics**. Ids were read from the Forge 1.20.1 jars (advancement files, structure files, entity and item ids), not guessed. 72 new story entries and 36 quests. The mods' own German translations are missing or stale, so the German names are the author's choice; they need a native-speaker look.
+* **Tutoring monsters from mods are reviewed.** Mowzie's Mobs are never used (none is a `Monster`), Cataclysm bosses are over the strength limit, and a built-in list (`Punish.BUILT_IN_BLOCK`) leaves out helper variants (`*_not_despawn`, `*_minion`, `*_assistant`, `siamese_*`), mini-bosses with world warnings and aquatic mobs that cannot move on land. `punishBlocklist` and `punishAllow` now accept `*` wildcards (`somemod:*`).
+* **Right Click Harvest:** a crop harvested by right-click (no block-break event) can now ask the double-loot question like a normal harvest.
+* The extra Brunnen story "Der tiefe Schacht" was a duplicate title and was skipped at load; renamed.
+* 139 unit tests. New: `ContentFilesTest` (shape of every lore, contracts and compat file, existing mods included) and `PunishPatternTest`.
+* Documented the **libraries that these mods need** (Expandability, Player Animation Library, Iron's Lib, OctoLib, LionfishAPI, GeckoLib, Cloth Config 11.x). Artifacts and Relics were checked statically only; their libraries are not on Modrinth.
+
 ## 2.12.0
 * **People in the ruins.** Every Lesehalle, Wortturm and Sprachbrunnen now has named inhabitants (an archivist with a cat, a tower warden, a cartographer, a well keeper with a chicken, a merchant). Right-click one: scenarios, a story of the place, or a round of review questions. A sparkle over the head marks unfinished work. New file `inhabitants.json`, setting `inhabitants`. See `docs/INHABITANTS.md`.
 * **Four new scenarios**, offered by the inhabitants and also in K > Szenarien (which now says who offers each): *Der Wetterbericht* (listening, C1: recall a fishing fleet before a storm, indirect speech, past subjunctive), *Der Marktstreit* (B2: price a stock against a competitor, polite negotiation, notice with passive), *Die verschwundene Karawane* (C1: separate facts from assumptions, revise after a flood warning), *Der Bauantrag* (C1: formal request to the building office, passive and nominal style). Each has its own ending text. Nine scenarios in all.

@@ -25,6 +25,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -38,6 +39,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /** All the event hooks: join/leave, per-second ticker, chat answers, word discovery, teacher, hard focus. */
@@ -240,6 +242,39 @@ public class Events {
         }
         if (player instanceof ServerPlayer sp && Gates.denyEntity(sp, entity.getType())) {
             deny(e, InteractionResult.FAIL);
+        }
+    }
+
+    // ---- right-click harvesting (Right Click Harvest and similar mods harvest a crop without a block-break event, so the bonus-loot question would never come)
+    /** player uuid to {position, ripe crop state} taken just before other mods handle the click */
+    private static final Map<UUID, Object[]> RIPE_BEFORE_CLICK = new HashMap<>();
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
+    public void onRightClickBefore(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getLevel().isClientSide || !(e.getEntity() instanceof ServerPlayer sp)) {
+            return;
+        }
+        BlockState st = e.getLevel().getBlockState(e.getPos());
+        if (Minigames.isRipeCrop(st)) {
+            RIPE_BEFORE_CLICK.put(sp.getUUID(), new Object[] {e.getPos().immutable(), st});
+        } else {
+            RIPE_BEFORE_CLICK.remove(sp.getUUID());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public void onRightClickAfter(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getLevel().isClientSide || !(e.getEntity() instanceof ServerPlayer sp) || !(e.getLevel() instanceof ServerLevel sw)) {
+            return;
+        }
+        Object[] before = RIPE_BEFORE_CLICK.remove(sp.getUUID());
+        if (before == null) {
+            return;
+        }
+        BlockPos pos = (BlockPos) before[0];
+        // the crop was ripe before the click and is not any more: it was harvested by right-click
+        if (!Minigames.isRipeCrop(sw.getBlockState(pos))) {
+            Minigames.onBlockBroken(sp, sw, pos, (BlockState) before[1], null);
         }
     }
 

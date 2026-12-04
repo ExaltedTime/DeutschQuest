@@ -1,0 +1,49 @@
+# German names for born_in_chaos_v1 mobs. Label only; entity ids from the mod jar 1.7.5.
+# mc_id | article | German | plural | English | category | example | translation | level
+born_in_chaos_v1:mr_pumpkin|der|Herr Kürbis||Mr. Pumpkin|mods|||A1
+born_in_chaos_v1:mrs_pumpkin|die|Frau Kürbis||Mrs Pumpkin|mods|||A1
+born_in_chaos_v1:senor_pumpkin|der|Señor Kürbis||Senor Pumpkin|mods|||A1
+born_in_chaos_v1:sir_pumpkinhead|der|Herr Kürbiskopf||Sir Pumpkinhead|mods|||A1
+born_in_chaos_v1:lord_pumpkinhead|der|Lord Kürbiskopf||Lord Pumpkinhead|mods|||A1
+born_in_chaos_v1:pumpkinhead|der|Kürbiskopf||Pumpkinhead|mods|||A1
+born_in_chaos_v1:pumpkin_bruiser|der|Kürbis-Schläger||Pumpkin Bruiser|mods|||A1
+born_in_chaos_v1:pumpkin_dunce|der|Kürbis-Dummkopf||Pumpkin Dunce|mods|||A1
+born_in_chaos_v1:pumpkin_spirit|der|Kürbisgeist||Pumpkin Spirit|mods|||A1
+born_in_chaos_v1:zombie_clown|der|Clown-Zombie||Zombie Clown|mods|||A1
+born_in_chaos_v1:zombie_fisherman|der|Zombie-Fischer||Zombie Fisherman|mods|||A1
+born_in_chaos_v1:zombie_lumberjack|der|Zombie-Holzfäller||Zombie Lumberjack|mods|||A1
+born_in_chaos_v1:zombie_bruiser|der|Zombie-Schläger||Zombie Bruiser|mods|||A1
+born_in_chaos_v1:barrel_zombie|der|Fass-Zombie||Barrel Zombie|mods|||A1
+born_in_chaos_v1:skeleton_thrasher|der|Skelett-Drescher||Skeleton Thrasher|mods|||A1
+born_in_chaos_v1:skeleton_demoman|der|Skelett-Sprengmeister||Skeleton Demoman|mods|||A1
+born_in_chaos_v1:decrepit_skeleton|das|Klapprige Skelett||Decrepit Skeleton|mods|||A1
+born_in_chaos_v1:bone_imp|der|Knochenwicht||Bone Imp|mods|||A1
+born_in_chaos_v1:bonescaller|der|Knochenrufer||Bonescaller|mods|||A1
+born_in_chaos_v1:supreme_bonescaller|der|Oberste Knochenrufer||Supreme Bonescaller|mods|||A1
+born_in_chaos_v1:dread_hound|der|Schreckenshund||Dread Hound|mods|||A1
+born_in_chaos_v1:dire_hound_leader|der|Rudelführer||Dire Hound Leader|mods|||A1
+born_in_chaos_v1:nightmare_stalker|der|Albtraumjäger||Nightmare Stalker|mods|||A1
+born_in_chaos_v1:spirit_guide|der|Seelenführer||Spirit Guide|mods|||A1
+born_in_chaos_v1:restless_spirit|der|Ruhelose Geist||Restless Spirit|mods|||A1
+born_in_chaos_v1:seared_spirit|der|Versengte Geist||Seared Spirit|mods|||A1
+born_in_chaos_v1:infernal_spirit|der|Höllengeist||Infernal Spirit|mods|||A1
+born_in_chaos_v1:mother_spider|die|Spinnenmutter||Spiders Mother|mods|||A1
+born_in_chaos_v1:baby_spider|die|Baby-Spinne||Baby Spider|mods|||A1
+born_in_chaos_v1:glutton_fish|der|Vielfraßfisch||Glutton Fish|mods|||A1
+born_in_chaos_v1:corpse_fish|der|Leichenfisch||Corpse Fish|mods|||A1
+born_in_chaos_v1:corpse_fly|die|Leichenfliege||Corpse Fly|mods|||A1
+born_in_chaos_v1:maggot|die|Made||Corpse Maggot|mods|||A1
+born_in_chaos_v1:thornshell_crab|die|Dornenpanzerkrabbe||Thornshell Crab|mods|||A1
+born_in_chaos_v1:diamond_termite|die|Diamanttermite||Diamond Termite|mods|||A1
+born_in_chaos_v1:bloody_gadfly|die|Blutige Bremse||Bloody Gadfly|mods|||A1
+born_in_chaos_v1:krampus|der|Krampus||Krampus|mods|||A1
+born_in_chaos_v1:krampus_henchman|der|Krampus-Handlanger||Krampus Henchman|mods|||A1
+born_in_chaos_v1:firelight|das|Feuerlicht||Firelight|mods|||A1
+born_in_chaos_v1:dark_vortex|der|Dunkle Wirbel||Dark Vortex|mods|||A1
+born_in_chaos_v1:lifestealer|der|Lebensdieb||Lifestealer|mods|||A1
+born_in_chaos_v1:fallen_chaos_knight|der|Gefallene Chaosritter||Fallen Chaos Knight|mods|||A1
+born_in_chaos_v1:door_knight|der|Türritter||Door Knight|mods|||A1
+born_in_chaos_v1:missioner|der|Missionar||Missionary|mods|||A1
+born_in_chaos_v1:swarmer|der|Schwärmer||Swarmer|mods|||A1
+born_in_chaos_v1:phantom_creeper|der|Phantom-Creeper||Phantom Creeper|mods|||A1
+born_in_chaos_v1:spiritof_chaos|der|Geist des Chaos||Spirit of Chaos|mods|||A1

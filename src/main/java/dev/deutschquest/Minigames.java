@@ -580,7 +580,7 @@ public final class Minigames {
 
     // ================================================================== bonus loot question
 
-    private static boolean isRipeCrop(BlockState state) {
+    static boolean isRipeCrop(BlockState state) {
         return state.getBlock() instanceof net.minecraft.world.level.block.CropBlock cb && cb.isMaxAge(state);
     }
 

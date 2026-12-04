@@ -1,0 +1,15 @@
+# German names for irons_spellbooks mobs. Label only; entity ids from the mod jar 1.20.1-3.16.4.
+# mc_id | article | German | plural | English | category | example | translation | level
+irons_spellbooks:pyromancer|der|Pyromant||Pyromancer|mods|||A1
+irons_spellbooks:cryomancer|der|Kryomant||Cryomancer|mods|||A1
+irons_spellbooks:necromancer|der|Nekromant||Necromancer|mods|||A1
+irons_spellbooks:priest|der|Priester||Priest|mods|||A1
+irons_spellbooks:apothecarist|der|Apotheker||Apothecarist|mods|||A1
+irons_spellbooks:archevoker|der|Erzbeschwörer||Archevoker|mods|||A1
+irons_spellbooks:cultist|der|Kultist||Cultist|mods|||A1
+irons_spellbooks:dead_king|der|Tote König||The Dead King|mods|||A1
+irons_spellbooks:fire_boss|das|Echo von Tyros||Echo of Tyros|mods|||A1
+irons_spellbooks:citadel_keeper|der|Alte Ritter||Ancient Knight|mods|||A1
+irons_spellbooks:ice_spider|die|Eisspinne||Ice Spider|mods|||A1
+irons_spellbooks:catacombs_zombie|der|Katakomben-Zombie||Catacombs Zombie|mods|||A1
+irons_spellbooks:magehunter_vindicator|der|Magierjäger||Magehunter Vindicator|mods|||A1

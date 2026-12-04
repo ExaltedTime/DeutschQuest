@@ -1,0 +1,7 @@
+# Artifacts: work orders (German, B2/C1). Ids from the mod jar 9.5.20 (advancement files, entity, items).
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Sammlerin Odile|minecraft:mason
+fund|B2|Der erste Fund|In verlassenen Lagern und Truhen liegen alte Gegenstände, die niemand mehr beachtet. Wir sammeln sie. Bitte finden Sie ein Artefakt und bringen Sie es ungebrochen mit. Gehen Sie behutsam vor; nicht alles, was glänzt, ist harmlos.|visit:advancement:artifacts:amateur_archaeologist|item:minecraft:emerald:4,xp:40
+mimik|B2|Die Truhe, die zuschnappt|Manche Truhen sind in Wirklichkeit Wesen mit Zähnen. Wir möchten wissen, wie verbreitet sie sind. Bitte erlegen Sie einen Mimik und berichten Sie, woran man ihn erkennt. Prüfen Sie jede Truhe, bevor Sie sich bücken.|kill:artifacts:mimic:1|item:minecraft:emerald:5,xp:45
+brille|B2|Die Nachtsichtbrille|Für die Arbeit in den Stollen brauchen wir eine Nachtsichtbrille. Bitte legen Sie uns ein Exemplar vor. Wir möchten es prüfen, ehe wir weitere suchen lassen.|have:artifacts:night_vision_goggles:1|item:minecraft:emerald:6,xp:50
+schirm|B2|Der Regenschirm|Ein Regenschirm kann mehr, als er verspricht: Er bremst den Fall aus großer Höhe. Bitte beschaffen Sie uns einen und zeigen Sie ihn vor. Sie müssen ihn nicht ausprobieren, aber ein Test schadet nicht.|have:artifacts:umbrella:1|item:minecraft:emerald:6,xp:50

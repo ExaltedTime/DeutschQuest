@@ -1,0 +1,41 @@
+# German names for cataclysm mobs: descriptive names translated, proper names kept. Label only; entity ids from the mod jar 3.31.
+# mc_id | article | German | plural | English | category | example | translation | level
+cataclysm:ender_golem|der|Ender-Golem||Ender Golem|mods|||A1
+cataclysm:ender_guardian|der|Ender-Wächter||Ender Guardian|mods|||A1
+cataclysm:netherite_monstrosity|die|Netherit-Monstrosität||Netherite Monstrosity|mods|||A1
+cataclysm:netherite_ministrosity|die|Netherit-Ministrosität||Netherite Ministrosity|mods|||A1
+cataclysm:endermaptera|der|Endermaptera||Endermaptera|mods|||A1
+cataclysm:ignis|der|Ignis||Ignis|mods|||A1
+cataclysm:ignited_revenant|der|Entzündete Wiedergänger||Ignited Revenant|mods|||A1
+cataclysm:ignited_berserker|der|Entzündete Berserker||Ignited Berserker|mods|||A1
+cataclysm:the_harbinger|der|Vorbote||The Harbinger|mods|||A1
+cataclysm:the_leviathan|der|Leviathan||The Leviathan|mods|||A1
+cataclysm:the_baby_leviathan|der|Baby-Leviathan||The Baby Leviathan|mods|||A1
+cataclysm:deepling|der|Deepling||Deepling|mods|||A1
+cataclysm:deepling_brute|der|Deepling-Rohling||Deepling Brute|mods|||A1
+cataclysm:deepling_angler|der|Deepling-Angler||Deepling Angler|mods|||A1
+cataclysm:deepling_priest|der|Deepling-Priester||Deepling Priest|mods|||A1
+cataclysm:deepling_warlock|der|Deepling-Hexenmeister||Deepling Warlock|mods|||A1
+cataclysm:coral_golem|der|Korallengolem||Coral Golem|mods|||A1
+cataclysm:coralssus|der|Coralssus||Coralssus|mods|||A1
+cataclysm:lionfish|der|Rotfeuerfisch||Lionfish|mods|||A1
+cataclysm:amethyst_crab|die|Amethystkrabbe||Amethyst Crab|mods|||A1
+cataclysm:ancient_remnant|der|Uralte Überrest||Ancient Remnant|mods|||A1
+cataclysm:modern_remnant|der|Moderne Überrest||Modern Remnant|mods|||A1
+cataclysm:the_watcher|der|Beobachter||The Watcher|mods|||A1
+cataclysm:the_prowler|der|Pirscher||The Prowler|mods|||A1
+cataclysm:koboleton|der|Koboleton||Koboleton|mods|||A1
+cataclysm:kobolediator|der|Kobolediator||Kobolediator|mods|||A1
+cataclysm:wadjet|die|Wadjet||Wadjet|mods|||A1
+cataclysm:maledictus|der|Maledictus||Maledictus|mods|||A1
+cataclysm:draugr|der|Draugr||Draugr|mods|||A1
+cataclysm:aptrgangr|der|Aptrgangr||Aptrgangr|mods|||A1
+cataclysm:royal_draugr|der|Königliche Draugr||Royal Draugr|mods|||A1
+cataclysm:elite_draugr|der|Elite-Draugr||Elite Draugr|mods|||A1
+cataclysm:hippocamtus|der|Hippocamtus||Hippocamtus|mods|||A1
+cataclysm:cindaria|die|Cindaria||Cindaria|mods|||A1
+cataclysm:clawdian|der|Clawdian||Clawdian|mods|||A1
+cataclysm:scylla|die|Scylla||Scylla|mods|||A1
+cataclysm:urchinkin|der|Urchinkin||Urchinkin|mods|||A1
+cataclysm:drowned_host|der|Ertrunkene Gastgeber||Drowned Host|mods|||A1
+cataclysm:symbiocto|der|Symbiocto||Symbiocto|mods|||A1

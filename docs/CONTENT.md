@@ -11,8 +11,8 @@ Built-in data lives in `src/main/resources/data/deutschquest/deutschquest/`. You
 | `compat/<modid>.tsv` + `compat/index.txt` | German names for other mods' items, blocks, mobs | per mod |
 | `grammar.tsv`, `grammar_advanced.tsv` | Grammar exercises (gap or choice) | ~390 |
 | `practice_alltag.tsv`, `_text`, `_umformung`, `_fehler`, `_gesetz`, `_synonym` | Real-life situations, texts, rewriting, errors, law, synonyms | ~200 |
-| `lore/<modid>.tsv` + `lore/index.txt` | Story entries (Fundstücke) | ~840 |
-| `contracts/<modid>.tsv` + `contracts/index.txt` | **Source data for the quest chains** (legacy "work order" format) | ~235 |
+| `lore/<modid>.tsv` + `lore/index.txt` | Story entries (Fundstücke) | ~930 |
+| `contracts/<modid>.tsv` + `contracts/index.txt` | **Source data for the quest chains** (legacy "work order" format) | ~270 |
 | `gates/*.json` | Progress gates | none enabled |
 | `structure_books.json` | Text of the books in vanilla structure chests | 17 loot-table prefixes |
 | `../structures/*.nbt`, `../worldgen/**`, `../loot_tables/chests/*`, `../loot_modifiers/*` | The three custom ruins and the loot modifier | – |

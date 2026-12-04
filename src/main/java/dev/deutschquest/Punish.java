@@ -41,7 +41,32 @@ public final class Punish {
     private static final Random RNG = new Random();
     private static final Pattern DANGEROUS_NAME = Pattern.compile("boss|bomb|explo|kamikaze|nuke|tnt|creeper|wither|dragon|warden|titan|colossus|giant");
 
+    /**
+     * Mob variants that exist only for another mob's own logic (summoned minions, "not despawn" copies, half of a pair), aquatic mobs that would
+     * flop around on land, and mini-bosses with their own world warnings. They are never used, unless {@code punishAllow} lists them. {@code *} matches any text.
+     */
+    private static final List<String> BUILT_IN_BLOCK = List.of(
+            "born_in_chaos_v1:*_not_despawn", "born_in_chaos_v1:*_minion", "born_in_chaos_v1:*_assistant", "born_in_chaos_v1:siamese_*",
+            "born_in_chaos_v1:dark_vortex", "born_in_chaos_v1:scarlet_persecutor",
+            "cataclysm:lionfish", "cataclysm:urchinkin", "cataclysm:symbiocto", "cataclysm:deepling_angler");
+
     private record Candidate(EntityType<?> type, float health, String ns) {}
+
+    /** True if the id equals a pattern or fits one with {@code *} wildcards (for example {@code somemod:*} or {@code somemod:*_minion}). */
+    static boolean matches(Iterable<String> patterns, String id) {
+        for (String pat : patterns) {
+            if (pat.equals(id)) {
+                return true;
+            }
+            if (pat.indexOf('*') >= 0) {
+                String regex = java.util.Arrays.stream(pat.split("\\*", -1)).map(Pattern::quote).collect(java.util.stream.Collectors.joining(".*"));
+                if (id.matches(regex)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
     /** Candidates sorted into rough strength tiers: 0 mild, 1 medium, 2 strong. */
     private static final List<List<Candidate>> TIERS = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
@@ -65,7 +90,7 @@ public final class Punish {
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
             try {
-                boolean allowed = Settings.punishAllow.contains(id.toString());
+                boolean allowed = matches(Settings.punishAllow, id.toString());
                 if (type.getCategory() != MobCategory.MONSTER && !allowed) {
                     continue;
                 }
@@ -73,8 +98,8 @@ public final class Punish {
                     why.computeIfAbsent("name filter (boss/bomb/creeper/wither/dragon/warden/giant…)", k -> new ArrayList<>()).add(id.toString());
                     continue;
                 }
-                if (!allowed && Settings.punishBlocklist.contains(id.toString())) {
-                    why.computeIfAbsent("blocklist in settings.json", k -> new ArrayList<>()).add(id.toString());
+                if (!allowed && (matches(Settings.punishBlocklist, id.toString()) || matches(BUILT_IN_BLOCK, id.toString()))) {
+                    why.computeIfAbsent("blocklist (settings.json or built-in list for variants)", k -> new ArrayList<>()).add(id.toString());
                     continue;
                 }
                 Entity e = type.create(world);

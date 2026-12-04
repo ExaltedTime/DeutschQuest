@@ -1,0 +1,5 @@
+# Dungeon Crawl: work orders (German, B2/C1). Structure id from the mod jar 2.3.15.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Hauptmann Falk|minecraft:armorer
+dungeon|B2|Der unterirdische Komplex|Unter der Erde soll ein Komplex aus Kammern und Gängen liegen, in dem Beute versteckt ist. Wir möchten, dass Sie ihn finden und betreten. Planen Sie den Rückweg, bevor Sie hinabsteigen; Fackeln und Vorräte sind Pflicht.|visit:structure:dungeoncrawl:dungeon|item:minecraft:emerald:6,xp:55
+wither|C1|Wächter der Tiefe|Wither-Skelette sind Gegner, die selbst Erfahrene fürchten, und in Dungeons wie im Nether tauchen sie auf. Bitte erledigen Sie zwei davon und bringen Sie sich unverletzt zurück. Wer dabei zu ungeduldig ist, bezahlt mit seiner Gesundheit.|kill:minecraft:wither_skeleton:2|item:minecraft:diamond:2,xp:70

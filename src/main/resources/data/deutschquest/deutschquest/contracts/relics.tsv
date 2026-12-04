@@ -1,0 +1,8 @@
+# Relics: work orders (German, B2/C1). Item ids from the mod jar 0.8.0.13 (relics-mod).
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Relikthüterin Maren|minecraft:cleric
+spiegel|B2|Der Zauberspiegel|In den Ruinen liegt Verlorenes, das nur wenige finden. Wir suchen einen Zauberspiegel, der den Weg nach Hause zeigt. Bitte bringen Sie uns ein Exemplar zur Ansicht. Beschädigen Sie ihn nicht; sein Wert liegt in der Unversehrtheit.|have:relics:magic_mirror:1|item:minecraft:emerald:6,xp:50
+schlittschuhe|B2|Schlittschuhe für das Eis|Wir planen eine Expedition über zugefrorene Seen. Bitte legen Sie uns ein Paar alter Schlittschuhe vor, das sich noch tragen lässt. Eine Prüfung durch Anprobe ist erwünscht.|have:relics:ice_skates:1|item:minecraft:emerald:6,xp:50
+floete|B2|Die Flöte für das Reittier|Ein Reisender sucht eine Flöte, die sein Pferd herbeiruft. Bitte beschaffen Sie uns eine und zeigen Sie sie vor. Wir prüfen, ob sie nicht nur schön ist, sondern auch funktioniert.|have:relics:horse_flute:1|item:minecraft:diamond:1,xp:55
+glefe|C1|Die Schattenglefe|Eine Wurfwaffe, die zu ihrem Besitzer zurückkehrt, gilt als Kuriosität und als Gefahr zugleich. Wir bitten Sie, uns eine zu zeigen. Üben Sie vorher auf freiem Feld; wer sie unbedacht wirft, muss auf die Rückkehr gefasst sein.|have:relics:shadow_glaive:1|item:minecraft:diamond:2,xp:65
+medaillon|C1|Das heilige Medaillon|Ein Medaillon, das in der Not heilt, kann Leben retten und trügerische Sicherheit geben. Bitte zeigen Sie uns eines und prüfen Sie, wie es wirkt. Verlassen Sie sich nie allein darauf.|have:relics:holy_locket:1|item:minecraft:diamond:2,xp:65

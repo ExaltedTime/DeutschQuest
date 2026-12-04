@@ -34,3 +34,10 @@ supplementaries
 tide
 travelersbackpack
 vinery
+artifacts
+irons_spellbooks
+mowziesmobs
+born_in_chaos_v1
+cataclysm
+dungeoncrawl
+relics

@@ -118,7 +118,7 @@ Short German texts (B2 to C1) tied to events: killing a mob, obtaining an item, 
 within 14 blocks of an animal. Each entry opens the question screen with the text, a comprehension question and a reward (`xp:`, `item:`, `effect:`).
 Every find is written into a **journal book** (one per mod) so you can read it again, and joins the review deck (topic *chronik*).
 
-* ~840 entries: 62 for structures (24 vanilla kinds and the 3 own ruins, several stories each), the rest for 35 content mods. A mod's entries are loaded only if the mod is installed.
+* ~930 entries: ~90 for structures (24 vanilla kinds and the 3 own ruins, several stories each), the rest for 42 content mods. A mod's entries are loaded only if the mod is installed.
 * Structure entries fire only when you stand in, or within about four blocks of, one of the structure's pieces (the game's padded bounding box is not used).
 * **Every new structure tells a new story.** Each structure kind has several entries; each *new* structure you enter (remembered per structure, not per kind) shows one you have not read yet, chosen at random. The tenth village is not a repeat of the first.
 

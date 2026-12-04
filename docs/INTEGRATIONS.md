@@ -10,8 +10,10 @@
 | JEI, Jade Addons, Durability Tooltip and any mod using normal tooltips | works through the tooltip event | German name in item tooltips |
 | Corail Tombstone | no code; **untested together** | Graves hold your items while you are a ghost |
 | Explorer's Compass | not integrated | The search is a GUI button with no server event to hook |
-| Easy Magic, Sophisticated Storage/Backpacks, Xaero's, performance and library mods | nothing to hook | – |
-| Right Click Harvest | unknown | Not downloadable when checked; harvesting by right-click may not fire the block-break event the crop bonus uses |
+| Right Click Harvest | integrated, jar read (not run) | Harvesting by right-click fires no block-break event, so `Events` watches the click itself: a crop that was ripe before and is not after it counts as harvested and can ask the bonus-loot question (see below) |
+| Curios API, Artifacts, Relics, Iron's Spells 'n Spellbooks, Mowzie's Mobs, Born in Chaos, Cataclysm, Dungeon Crawl | content only | Story entries, quest chains and German names; see "Content mods" below |
+| Sophisticated Storage / Backpacks, Tom's Simple Storage, Easy Shulker Boxes | nothing to hook | The storage report reads any block entity that exposes an item handler, which the storage mods do |
+| Easy Magic, Polymorph, Pick Up Notifier, Better Advancements, Xaero's Minimap / World Map, performance and library mods | nothing to hook | Standard events, tooltips and advancements only |
 
 Supported **content** mods (story entries, quest chains, German names) are listed at the end. The mod only loads what is installed.
 
@@ -55,6 +57,12 @@ flows individually (they go through the same event); the real GUI.
 `JadeCompat` is a `@WailaPlugin`; Jade finds it by scanning mod annotations. It registers a block and an entity component provider that add the same coloured label as the crosshair label.
 In the client setup the crosshair label is switched off if Jade is loaded (`G` still toggles it).
 
+## Right Click Harvest
+
+Right Click Harvest (and similar mods) harvest a ripe crop in the right-click handler and replant it, so no `BlockEvent.BreakEvent` is fired and the "double loot" question for crops (`Minigames.onBlockBroken`) would never run. `Events.onRightClickBefore` (highest priority)
+remembers the position and state of a ripe crop the player clicks; `onRightClickAfter` (lowest priority, also for cancelled events) checks that the crop is no longer ripe and then calls the same method as a normal break. A click that changes nothing (bone meal, an empty hand
+on an unripe crop) triggers nothing. Not run together with the mod; verified by reading its jar (it uses Architectury's right-click event and posts its own `AfterHarvest` event, which carries only the player and block type).
+
 ## Global loot modifier
 
 `StructureBooks` is registered as `deutschquest:structure_books` (`DeferredRegister` on `GLOBAL_LOOT_MODIFIER_SERIALIZERS`) and enabled by `data/forge/loot_modifiers/global_loot_modifiers.json`. It runs for every
@@ -80,6 +88,29 @@ builds of the mods and checked against the ids in those jars. Many of them also 
 | Tiefe und Geheimnis | Deeper and Darker, Galosphere, Spectrum, Hex Casting, Botania |
 | Feuer, Himmel und Ende | The Aether, BetterEnd, Enderman Overhaul, Stellarity |
 | Werkstatt und Wissen | Create, Mythic Metals, Ad Astra, Modern Industrialization, Immersive Aircraft |
+
+### Added in 2.13: Forge-only content mods, ids read from the Forge jars
+
+| Chapter | Mods (version the ids come from) |
+|---|---|
+| Abenteuer und Gefahr | Dungeon Crawl 2.3.15, Born in Chaos 1.7.5 (mod id `born_in_chaos_v1`), Mowzie's Mobs 1.8.2, L_Ender's Cataclysm 3.31, Artifacts 9.5.20, Relics 0.8.0.13 |
+| Tiefe und Geheimnis | Iron's Spells 'n Spellbooks 1.20.1-3.16.4 |
+
+For these the jars were downloaded and every id used (advancement files, structure files, entity and item ids) was checked against the jar; `ContentFilesTest` checks the shape of every file. Running them: Iron's Spells, Mowzie's Mobs, Born in Chaos, Cataclysm and Dungeon Crawl were
+loaded on a test server together with this mod (start-up log: no unknown ids, the German names and story entries load). **Artifacts and Relics could not be started there**, because their required libraries (Expandability, OctoLib) are not on Modrinth; their ids were checked statically only.
+The German names in `compat/` for these mods are the author's own choices (descriptive names translated, proper names kept), not taken from the mods' translation files, which are missing or stale for most of them. Curios API is a library with no content of its own.
+
+Required libraries that a pack must contain (read from each jar's `mods.toml`): Artifacts needs Curios, **Expandability**, Cloth Config 11.0.99 or newer and Architectury; Iron's Spells needs GeckoLib 4.8.2+, Curios, **Player Animation Library** and **Iron's Lib**; Mowzie's Mobs needs GeckoLib 4.4.2+;
+Relics needs Curios and OctoLib; Cataclysm needs LionfishAPI. Cloth Config in particular must be the 11.x line for 1.20.1.
+
+### Tutoring monsters from these mods
+
+The punishment pool is built from the entity registry (see `Punish.discover`). With the five loadable mods installed the log reads "16 mild, 40 medium, 22 strong" before the exclusions below were added. What the review found:
+
+* Mowzie's Mobs: every mob is rejected by the class check (none is a vanilla `Monster`), so none is used. Good: they are set pieces.
+* Cataclysm: bosses and elites are over the strength limit; the aquatic mobs (lionfish, urchinkin, symbiocto, deepling angler) are excluded by name because they would flop around on land.
+* Born in Chaos contributes the most candidates. Its helper variants (`*_not_despawn`, `*_minion`, `*_assistant`, `siamese_*`) and the mini-bosses with world-wide warnings (`dark_vortex`, `scarlet_persecutor`) are now excluded.
+* The built-in list lives in `Punish.BUILT_IN_BLOCK`. `punishBlocklist` and `punishAllow` in `settings.json` now accept `*` wildcards (`somemod:*`, `somemod:*_minion`), so a whole mod can be left out.
 
 Mods that only exist for Fabric (Spectrum, Modern Industrialization, Mythic Metals, and others) are simply not loaded on Forge, so their content never appears.
 
