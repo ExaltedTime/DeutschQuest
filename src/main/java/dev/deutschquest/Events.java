@@ -67,6 +67,7 @@ public class Events {
         }
         Quiz.forget(p.getUUID());
         Minigames.forget(p);
+        CrossWorld.onLogin(p);
         WELCOME_PENDING.add(p.getUUID());
         AUTO_SECONDS.put(p.getUUID(), 0);
     }
@@ -95,6 +96,7 @@ public class Events {
         if (!(e.getEntity() instanceof ServerPlayer p)) {
             return;
         }
+        CrossWorld.save(p);
         UUID id = p.getUUID();
         Minigames.forget(p); // restores any gate blocks and removes game mobs
         Punish.forget(id);
@@ -120,6 +122,7 @@ public class Events {
         }
         MinecraftServer server = e.getServer();
         tickCounter++;
+        CrossWorld.tick(server, tickCounter);
         if (tickCounter % 20 != 0) {
             return;
         }

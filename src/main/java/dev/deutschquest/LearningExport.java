@@ -38,5 +38,6 @@ final class LearningExport {
         d.scenarioState = "";
         d.scenariosDone.clear();
         d.scenarioRewardDay.clear();
+        CrossWorld.forget(d.owner);
     }
 }

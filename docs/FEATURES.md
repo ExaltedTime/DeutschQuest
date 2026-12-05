@@ -79,6 +79,8 @@ The menu (key **K**, or right-click the stamp) is the only thing players need.
 
 ## The learning system
 
+* **Progress follows you into new worlds** (since 3.2.0). Cards, the skill model, asked-about mod names, totals and study preferences are kept in `config/deutschquest/profile/<uuid>.json` and merged into any world of the same game folder on login. Scenarios, stories and visited structures stay with their world. The stamp menu's data deletion also deletes the profile; `crossWorldProfile: false` turns the feature off.
+
 * **Spaced repetition** with six Leitner boxes. Intervals in minutes: box 2 = 10, box 3 = 60, box 4 = 1 day, box 5 = 3 days, box 6 = 7 days. A correct answer
   moves a card up one box; a wrong answer moves it back to box 1. "Almost" (hint used, one typo, forgotten article) does not promote.
 * **Study range:** B2 to C1 by default (menu > Einstellungen: B2 to C1, B2 only, C1 only; `/deutsch niveau a b` for operators).

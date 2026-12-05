@@ -111,6 +111,7 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `Chests`, `Trading`, `Fishing` | The three "built into the action" hooks |
 | `Minigames` | Artikel-Tore, Wortjagd, Satzbau, bonus questions, sleep riddle, victory speech |
 | `Punish` | Tutoring monsters: discovery of the mob pool, spawning (retries other candidates), tracking, escalation, removal of strays saved in chunks |
+| `CrossWorld` | The per-player profile in the config folder that carries cards and the skill model between worlds (merge on login, save on logout and every five minutes) |
 | `Stempel` | The paper stamp and the in-game menu |
 | `Gates` | Data-driven locks |
 | `Lore`, `Journal` | Story entries (triggers, polling, rewards; one unread story per new structure instance) and the notebook (`Journal` sends the found entries; client: `NotebookScreen`, `NotebookButton`; without the client mod, one written book per mod) |

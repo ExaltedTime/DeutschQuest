@@ -46,6 +46,8 @@ public final class Settings {
     public static boolean voiceUpload = false;
     /** People and pets live in the Akademie ruins (Lesehalle, Wortturm, Sprachbrunnen) and offer scenarios, stories and questions. */
     public static boolean inhabitants = true;
+    /** Keeps a copy of each player's cards and skill model in the config folder, so a new world starts where the last one stopped. */
+    public static boolean crossWorldProfile = true;
     /** After an emergency-call question (near death) the next one cannot come for this many seconds. */
     public static int emergencyCooldownSeconds = 900;
     public static double structureBookChance = 0.35;
@@ -93,6 +95,7 @@ public final class Settings {
                     llmDailyRequests = o.has("llmDailyRequests") ? o.get("llmDailyRequests").getAsInt() : llmDailyRequests;
                     voiceUpload = o.has("voiceUpload") ? o.get("voiceUpload").getAsBoolean() : voiceUpload;
                     inhabitants = o.has("inhabitants") ? o.get("inhabitants").getAsBoolean() : inhabitants;
+                    crossWorldProfile = o.has("crossWorldProfile") ? o.get("crossWorldProfile").getAsBoolean() : crossWorldProfile;
                     structureBooks = o.has("structureBooks") ? o.get("structureBooks").getAsBoolean() : structureBooks;
                     structureBookChance = o.has("structureBookChance") ? o.get("structureBookChance").getAsDouble() : structureBookChance;
                     bossHealth = o.has("bossHealth") ? o.get("bossHealth").getAsFloat() : bossHealth;
@@ -130,6 +133,7 @@ public final class Settings {
                           "llmDailyRequests": 800,
                           "voiceUpload": false,
                           "inhabitants": true,
+                          "crossWorldProfile": true,
                           "structureBooks": true,
                           "structureBookChance": 0.35,
                           "bossHealth": 100,

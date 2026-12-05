@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.0
+* **Your progress follows you into new worlds.** Until now everything you had learned was saved with the world, so a new world started from nothing. The mod now keeps a copy per player in `config/deutschquest/profile/<uuid>.json` (written on logout, every five minutes and merged with what is already in the file) and merges it back in when you join any world that uses the same game folder.
+  * Carried: the vocabulary and exercise cards (box, due time, right and wrong), the adaptive skill model, the modded names already asked about, total answers and best streak, and the study preferences (range, grammar share, hard questions, punishment level, pop-up interval, daily goal) into a world where you have not answered anything yet.
+  * Not carried: scenarios done, stories read, structures visited, the stamp, anything else that belongs to a world. A fresh world still shows them again, which is what you want when testing a new version.
+  * When both sides know a card, the one with more answers wins, so playing two worlds in turn loses nothing. Cards that a newer version removed are not imported, but they stay in the file for older versions.
+  * A one-line message on joining says how many cards were carried over. *Meine Lerndaten: exportieren oder löschen* (stamp menu) also deletes the profile.
+  * Setting `crossWorldProfile` (default `true`) switches it off. Different game folders (separate instances or a different server install) do not share a profile; copy `config/deutschquest/profile/` to share across them.
+  * New `CrossWorldTest` (merge rules, preferences only into fresh worlds, removed cards). The file reading and writing itself has only run as far as the server booting; I have not played two worlds in a row.
+
 ## 3.1.1
 * **About 170 new words** in three files: `orte.tsv` (82 words for the nine sites: administration and forms, reporting and statements, weather, mountains, desert and caravan, market, harvest and granary, warehouse), `welt.tsv` (47: crafts, landscape, animals, feelings, idioms) `c1_mehr.tsv` (28 abstract nouns, verbs and adverbs) and `alltag_mehr.tsv` (14 everyday words). Words that already existed in the dictionary were left out, so nothing is asked twice.
 * **61 more grammar exercises** (`focus_extra.tsv`) for connectors, subordinate clauses, tenses, relative clauses, word order, nominal style and prepositions, so the focus rounds of those sites repeat less. 1018 exercises in total.

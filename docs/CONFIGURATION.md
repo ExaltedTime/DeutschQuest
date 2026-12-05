@@ -18,6 +18,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `llmEnabled` | `false` | Optional LLM feedback (Groq). Needs the key in the environment variable `GROQ_API_KEY`. Not used by gameplay until M3. |
 | `llmModel` | `openai/gpt-oss-20b` | Model for feedback. |
 | `llmHoursToExhaust` | `5.0` | The daily token allowance is spread over this many hours of active play. |
+| `crossWorldProfile` | `true` | Keeps each player's cards, skill model and study preferences in `config/deutschquest/profile/` and merges them into every world on login, so a new world does not start from zero. See FEATURES.md. |
 | `inhabitants` | `true` | People and pets live at the nine sites and offer scenarios, stories and questions. See INHABITANTS.md. |
 | `voiceUpload` | `false` | Allows speech-to-text in the writing screen (also needs `llmEnabled`); each player must opt in too. See VOICE.md. |
 | `llmDailyTokens` / `llmDailyRequests` | `160000` / `800` | Hard daily caps of the quota ledger. |
@@ -77,7 +78,7 @@ Test-only commands (`/dqtestway`, `/dqbox`) exist only when the JVM property `-D
 
 ## Per-player data
 
-Saved in the world's `data/deutschquest.dat` (one `PlayerData` per UUID): deck cards (box, due time, right/wrong), streaks, daily counters, study range,
+Saved in the world's `data/deutschquest.dat` (and, for the cards, skill model and preferences, also in `config/deutschquest/profile/<uuid>.json`, see `crossWorldProfile`) (one `PlayerData` per UUID): deck cards (box, due time, right/wrong), streaks, daily counters, study range,
 punishment level, `hardQuestions`, found story entries, wins, `stampGiven`. Nothing is stored outside the world and the config folder.
 
 ## Your own content folder
