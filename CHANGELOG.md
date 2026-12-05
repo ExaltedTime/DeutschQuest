@@ -1,8 +1,8 @@
 # Changelog
 
 ## 3.1.1
-* **About 130 new words** in three files: `orte.tsv` (82 words for the nine sites: administration and forms, reporting and statements, weather, mountains, desert and caravan, market, harvest and granary, warehouse), `welt.tsv` (37: crafts, landscape, feelings, idioms) and `c1_mehr.tsv` (15 abstract nouns, verbs and adverbs). Words that already existed in the dictionary were left out, so nothing is asked twice.
-* **29 more grammar exercises** (`focus_extra.tsv`) for connectors, subordinate clauses, tenses, relative clauses, word order and nominal style, so the focus rounds of those sites repeat less. 986 exercises in total.
+* **About 145 new words** in three files: `orte.tsv` (82 words for the nine sites: administration and forms, reporting and statements, weather, mountains, desert and caravan, market, harvest and granary, warehouse), `welt.tsv` (37: crafts, landscape, feelings, idioms) `c1_mehr.tsv` (15 abstract nouns, verbs and adverbs) and `alltag_mehr.tsv` (14 everyday words). Words that already existed in the dictionary were left out, so nothing is asked twice.
+* **43 more grammar exercises** (`focus_extra.tsv`) for connectors, subordinate clauses, tenses, relative clauses, word order, nominal style and prepositions, so the focus rounds of those sites repeat less. 1000 exercises in total.
 
 ## 3.1.0
 * **The task tracker is gone, and everything that hung off it.** Removed: the real-work task list (`/aufgabe`, *Ich habe wirklich etwas fertiggestellt*), focus sessions and *hard focus*, strict mode and the task bar (`/fokus`, `/deutsch strikt`, `/deutsch leiste`), revive tokens, the death lock and the ghost (spectator) state (`/deutsch leben`, settings `startLives` and `deathLock`), and the focus-minutes condition of progress gates (`needFocusMinutes` in gate files is ignored if still present). **Dying is now vanilla**: nothing happens beyond what Minecraft does. Old saved data with these fields loads fine; the fields are simply dropped.
