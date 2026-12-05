@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.1.1
+* **About 130 new words** in three files: `orte.tsv` (82 words for the nine sites: administration and forms, reporting and statements, weather, mountains, desert and caravan, market, harvest and granary, warehouse), `welt.tsv` (37: crafts, landscape, feelings, idioms) and `c1_mehr.tsv` (15 abstract nouns, verbs and adverbs). Words that already existed in the dictionary were left out, so nothing is asked twice.
+
 ## 3.1.0
 * **The task tracker is gone, and everything that hung off it.** Removed: the real-work task list (`/aufgabe`, *Ich habe wirklich etwas fertiggestellt*), focus sessions and *hard focus*, strict mode and the task bar (`/fokus`, `/deutsch strikt`, `/deutsch leiste`), revive tokens, the death lock and the ghost (spectator) state (`/deutsch leben`, settings `startLives` and `deathLock`), and the focus-minutes condition of progress gates (`needFocusMinutes` in gate files is ignored if still present). **Dying is now vanilla**: nothing happens beyond what Minecraft does. Old saved data with these fields loads fine; the fields are simply dropped.
 * **One way into a scenario.** The lectern of a site no longer starts the scenario; it explains the focus and offers *Schwerpunkt üben*. The scenario is offered by the person who lives there (Lagerhaus: stamp on a chest). Two scenario intros that named the wrong place were fixed (Der Bauantrag now concerns the Ratshaus, Der Wetterbericht starts at the Wetterstation).

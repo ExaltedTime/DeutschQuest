@@ -27,7 +27,7 @@ public final class Vocab {
 
     /** Words that share the same primary English meaning: either German answer is accepted for "write it in German". */
     private static final Map<String, List<Word>> SIBLINGS = new HashMap<>();
-    private static final String[] BUILTIN = {"minecraft.tsv", "general.tsv", "advanced.tsv", "dictionary.tsv", "vanilla_labels.tsv"};
+    private static final String[] BUILTIN = {"minecraft.tsv", "general.tsv", "advanced.tsv", "dictionary.tsv", "vanilla_labels.tsv", "orte.tsv", "welt.tsv", "c1_mehr.tsv"};
     private static boolean loaded = false;
 
     static {

@@ -5,7 +5,7 @@ the things you already do (opening a dungeon chest, haggling with a villager, fi
 village or a stronghold), and being wrong has in-world consequences (a tutoring monster appears, a chest gives half its loot, a waystone refuses the trip).
 
 * Questions **pause the game** in single-player (a client screen, like the Esc menu) and are graded on the server.
-* **~4,200 words, ~620 grammar and practice items, ~930 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
+* **~4,330 words, ~620 grammar and practice items, ~930 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
 * **124 vanilla quests** for FTB Quests in nine chapters (every quest has its own icon, every chapter a pixel-art backdrop; the last chapter *Die neun Orte* walks you through the nine sites, their focus and their scenario), plus quest chains that are added automatically for every supported mod you install.
 * **Long C1 tasks (scenarios):** read or listen, decide, write; a council session, a storage report built from a real chest, a radio message, a weather report, a harvest plan, an expedition, a market dispute, a missing caravan, a building application. Named people live in the Akademie ruins and offer them ([docs/INHABITANTS.md](docs/INHABITANTS.md)). Written answers are judged by an optional LLM (Groq) and always have an offline fallback. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
 * **Adaptive learning:** a skill model with spaced review chooses what you practise next; the K menu shows skills and trends.
