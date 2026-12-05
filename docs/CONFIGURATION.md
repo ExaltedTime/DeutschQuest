@@ -30,7 +30,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `punishMaxHealth` | `40` | Mobs with more max health are never used as tutoring monsters. |
 | `punishSeconds` | `90` | Lifetime of a tutoring monster. |
 | `punishModMobs` | `true` | Use hostile mobs from other mods too. |
-| `punishBlocklist` | vex, guardian, blaze, evoker | Mob ids never used (unless they are in `punishAllow`); `*` matches any text, so `somemod:*` leaves out a whole mod. A built-in list also leaves out helper variants of some mods. Older settings files may still list silverfish and endermite; `punishAllow` wins. |
+| `punishBlocklist` | vex, guardian, blaze, evoker | Mob ids never used (unless they are in `punishAllow`); `*` matches any text, so `somemod:*` leaves out a whole mod. A built-in list also leaves out helper variants of some mods and a few mobs of Alex's Caves, Terramity, Cult of Azazel and Piglet Structures that explode or have scripted encounters. Older settings files may still list silverfish and endermite; `punishAllow` wins. |
 | `punishAllow` | slime, magma_cube, hoglin, wither_skeleton, giant, endermite, silverfish | Mob ids that are always used, even if the name filter, the blocklist, the class check or the strength limit would exclude them. Slimes and magma cubes are spawned at size 2; a mob needs enough free headroom for its height (a giant needs 12 blocks of air), otherwise another one is tried. |
 
 ## In-game menu

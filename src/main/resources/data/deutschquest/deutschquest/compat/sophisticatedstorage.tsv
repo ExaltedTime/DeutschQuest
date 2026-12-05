@@ -1,0 +1,61 @@
+# German names for sophisticatedstorage: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+sophisticatedstorage:packing_tape||Packband||Packing Tape|mods|||A1
+sophisticatedstorage:storage_tool|das|Lagerwerkzeug||Storage Tool|mods|||A1
+sophisticatedstorage:storage_link|die|Lagerverbindung||Storage Link|mods|||A1
+sophisticatedstorage:controller||Lagerkern||Storage Controller|mods|||A1
+sophisticatedstorage:shulker_box|die|Shulker-Kiste||Shulker Box|mods|||A1
+sophisticatedstorage:iron_shulker_box|die|Eisenshulker-Kiste||Iron Shulker Box|mods|||A1
+sophisticatedstorage:gold_shulker_box|die|Goldshulker-Kiste||Gold Shulker Box|mods|||A1
+sophisticatedstorage:diamond_shulker_box|die|Diamantshulker-Kiste||Diamond Shulker Box|mods|||A1
+sophisticatedstorage:netherite_shulker_box|die|Netheritshulker-Kiste||Netherite Shulker Box|mods|||A1
+sophisticatedstorage:basic_tier_upgrade||Umwandlungsupgrade||Basic Tier Upgrade|mods|||A1
+sophisticatedstorage:basic_to_iron_tier_upgrade||Basis zu Eisenversion Upgrade||Basic to Iron Tier Upgrade|mods|||A1
+sophisticatedstorage:basic_to_gold_tier_upgrade||Basis zu Goldversion Upgrade||Basic to Gold Tier Upgrade|mods|||A1
+sophisticatedstorage:basic_to_diamond_tier_upgrade||Basis zu Diamantversion Upgrade||Basic to Diamond Tier Upgrade|mods|||A1
+sophisticatedstorage:basic_to_netherite_tier_upgrade||Basis zu Netheriteversion Upgrade||Basic to Netherite Tier Upgrade|mods|||A1
+sophisticatedstorage:iron_to_gold_tier_upgrade||Eisen zu Goldversion Upgrade||Iron to Gold Tier Upgrade|mods|||A1
+sophisticatedstorage:iron_to_diamond_tier_upgrade||Eisen zu Diamantversion Upgrade||Iron to Diamond Tier Upgrade|mods|||A1
+sophisticatedstorage:iron_to_netherite_tier_upgrade||Eisen zu Netheritversion Upgrade||Iron to Netherite Tier Upgrade|mods|||A1
+sophisticatedstorage:gold_to_diamond_tier_upgrade||Gold zu Diamantversion Upgrade||Gold to Diamond Tier Upgrade|mods|||A1
+sophisticatedstorage:gold_to_netherite_tier_upgrade||Gold zu Netheritversion Upgrade||Gold to Netherite Tier Upgrade|mods|||A1
+sophisticatedstorage:diamond_to_netherite_tier_upgrade||Diamant zu Netheritversion Upgrade||Diamond to Netherite Tier Upgrade|mods|||A1
+sophisticatedstorage:upgrade_base||Upgrade Basis||Upgrade Base|mods|||A1
+sophisticatedstorage:pickup_upgrade||Pickup-Upgrade||Pickup Upgrade|mods|||A1
+sophisticatedstorage:advanced_pickup_upgrade||Erweitertes Pickup-Upgrade||Advanced Pickup Upgrade|mods|||A1
+sophisticatedstorage:filter_upgrade||Filter-Upgrade||Filter Upgrade|mods|||A1
+sophisticatedstorage:advanced_filter_upgrade||Erweitertes Filter-Upgrade||Advanced Filter Upgrade|mods|||A1
+sophisticatedstorage:magnet_upgrade||Magnet-Upgrade||Magnet Upgrade|mods|||A1
+sophisticatedstorage:advanced_magnet_upgrade||Erweitertes Magnet-Upgrade||Advanced Magnet Upgrade|mods|||A1
+sophisticatedstorage:feeding_upgrade||Futter-Upgrade||Feeding upgrade|mods|||A1
+sophisticatedstorage:advanced_feeding_upgrade||Erweitertes Futter-Upgrade||Advanced Feeding upgrade|mods|||A1
+sophisticatedstorage:compacting_upgrade||Presse-Upgrade||Compacting Upgrade|mods|||A1
+sophisticatedstorage:advanced_compacting_upgrade||Erweitertes Presse-Upgrade||Advanced Compacting Upgrade|mods|||A1
+sophisticatedstorage:void_upgrade||Leere-Upgrade||Void Upgrade|mods|||A1
+sophisticatedstorage:advanced_void_upgrade||Erweitertes Leere-Upgrade||Advanced Void Upgrade|mods|||A1
+sophisticatedstorage:smelting_upgrade||Ofen-Upgrade||Smelting Upgrade|mods|||A1
+sophisticatedstorage:auto_smelting_upgrade||Auto-Ofen-Upgrade||Auto-smelting Upgrade|mods|||A1
+sophisticatedstorage:smoking_upgrade||Räucherofen-Upgrade||Smoking Upgrade|mods|||A1
+sophisticatedstorage:auto_smoking_upgrade||Auto-Räucherofen-Upgrade||Auto-smoking Upgrade|mods|||A1
+sophisticatedstorage:blasting_upgrade||Schmelzofen-Upgrade||Blasting Upgrade|mods|||A1
+sophisticatedstorage:auto_blasting_upgrade||Auto-Schmelzofen-Upgrade||Auto-blasting Upgrade|mods|||A1
+sophisticatedstorage:crafting_upgrade||Werkbank-Upgrade||Crafting Upgrade|mods|||A1
+sophisticatedstorage:stonecutter_upgrade||Steinsäge-Upgrade||Stonecutter Upgrade|mods|||A1
+sophisticatedstorage:jukebox_upgrade||Jukebox Upgrade||Jukebox Upgrade|mods|||A1
+sophisticatedstorage:stack_upgrade_tier_1||Stack Upgrade Stufe 1||Stack Upgrade Tier 1|mods|||A1
+sophisticatedstorage:stack_upgrade_tier_2||Stack Upgrade Stufe 2||Stack Upgrade Tier 2|mods|||A1
+sophisticatedstorage:stack_upgrade_tier_3||Stack Upgrade Stufe 3||Stack Upgrade Tier 3|mods|||A1
+sophisticatedstorage:stack_upgrade_tier_4||Stack Upgrade Stufe 4||Stack Upgrade Tier 4|mods|||A1
+sophisticatedstorage:pump_upgrade||Pumpen-Upgrade||Pump Upgrade|mods|||A1
+sophisticatedstorage:xp_pump_upgrade||XP-Pumpen-Upgrade||Experience Pump Upgrade|mods|||A1
+sophisticatedstorage:advanced_pump_upgrade||Erweitertes-Pumpen-Upgrade||Advanced Pump Upgrade|mods|||A1
+sophisticatedstorage:compression_upgrade||Kompression-Upgrade||Compression Upgrade|mods|||A1
+sophisticatedstorage:hopper_upgrade||Trichter-Upgrade||Hopper Upgrade|mods|||A1
+sophisticatedstorage:advanced_hopper_upgrade||Erweitertes Trichter-Upgrade||Advanced Hopper Upgrade|mods|||A1
+sophisticatedstorage:storage_link|die|Lagerverbindung||Storage Link|mods|||A1
+sophisticatedstorage:controller||Lagerkern||Storage Controller|mods|||A1
+sophisticatedstorage:shulker_box|die|Shulker-Kiste||Shulker Box|mods|||A1
+sophisticatedstorage:iron_shulker_box|die|Eisenshulker-Kiste||Iron Shulker Box|mods|||A1
+sophisticatedstorage:gold_shulker_box|die|Goldshulker-Kiste||Gold Shulker Box|mods|||A1
+sophisticatedstorage:diamond_shulker_box|die|Diamantshulker-Kiste||Diamond Shulker Box|mods|||A1
+sophisticatedstorage:netherite_shulker_box|die|Netheritshulker-Kiste||Netherite Shulker Box|mods|||A1

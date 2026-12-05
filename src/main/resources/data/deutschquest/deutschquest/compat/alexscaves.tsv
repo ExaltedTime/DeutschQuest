@@ -1,0 +1,407 @@
+# German names for alexscaves: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+alexscaves:boat|das|Boot||Boat|mods|||A1
+alexscaves:chest_boat||Truhenboot||Chest Boat|mods|||A1
+alexscaves:moving_metal_block|der|Magnetisierungsblock||Magnetizing Block|mods|||A1
+alexscaves:teletor||Teletor||Teletor|mods|||A1
+alexscaves:magnetic_weapon|die|Magnetische Waffe||Magnetic Weapon|mods|||A1
+alexscaves:magnetron||Magnetron||Magnetron|mods|||A1
+alexscaves:boundroid||Boundroide||Boundroid|mods|||A1
+alexscaves:boundroid_winch||Boundroidenwinde||Boundroid Winch|mods|||A1
+alexscaves:ferrouslime|der|Eisenschleim||Ferrouslime|mods|||A1
+alexscaves:notor||Notor||Notor|mods|||A1
+alexscaves:quarry_smasher||Magnetischer Steinbruchzertrümmerer||Magnetic Quarry Smasher|mods|||A1
+alexscaves:subterranodon||Subterranodon||Subterranodon|mods|||A1
+alexscaves:vallumraptor||Vallumraptor||Vallumraptor|mods|||A1
+alexscaves:grottoceratops||Grottezeratops||Grottoceratops|mods|||A1
+alexscaves:trilocaris||Trilokaris||Trilocaris|mods|||A1
+alexscaves:tremorsaurus||Tremorsaurus||Tremorsaurus|mods|||A1
+alexscaves:relicheirus||Relicheirus||Relicheirus|mods|||A1
+alexscaves:falling_tree_block|der|Fallender Baum||Falling Tree|mods|||A1
+alexscaves:nuclear_explosion|die|Nukleare Explosion||Nuclear Explosion|mods|||A1
+alexscaves:nuclear_bomb|die|Atombombe||Nuclear Bomb|mods|||A1
+alexscaves:nucleeper||Nukleeper||Nucleeper|mods|||A1
+alexscaves:radgill||Radgill||Radgill|mods|||A1
+alexscaves:brainiac||Hirnwahnsinniger||Brainiac|mods|||A1
+alexscaves:gammaroach||Gammalake||Gammaroach|mods|||A1
+alexscaves:raycat|die|Strahlenkatze||Raycat|mods|||A1
+alexscaves:cinder_brick|der|Schlackenziegel||Cinder Brick|mods|||A1
+alexscaves:lanternfish|der|Laternenfisch||Lanternfish|mods|||A1
+alexscaves:sea_pig|das|Seeschwein||Sea Pig|mods|||A1
+alexscaves:submarine|das|U-Boot||Submarine|mods|||A1
+alexscaves:hullbreaker||Rumpfbrecher||Hullbreaker|mods|||A1
+alexscaves:gossamer_worm|der|Hauchdünner Wurm||Gossamer Worm|mods|||A1
+alexscaves:tripodfish|der|Stativfisch||Tripodfish|mods|||A1
+alexscaves:ink_bomb|die|Tintenbombe||Ink Bomb|mods|||A1
+alexscaves:deep_one||Tiefer||Deep One|mods|||A1
+alexscaves:deep_one_knight|der|Tieferritter||Deep One Knight|mods|||A1
+alexscaves:deep_one_mage|der|Tiefermagier||Deep One Mage|mods|||A1
+alexscaves:mine_guardian|der|Minenwächter||Mine Guardian|mods|||A1
+alexscaves:mine_guardian_anchor||Minenwächteranker||Mine Guardian Anchor|mods|||A1
+alexscaves:water_bolt|der|Wasserblitz||Water Bolt|mods|||A1
+alexscaves:wave||Welle||Wave|mods|||A1
+alexscaves:floater||Schweber||Floater|mods|||A1
+alexscaves:falling_guano||Guano||Guano|mods|||A1
+alexscaves:guano||Guano||Guano|mods|||A1
+alexscaves:gloomoth|die|Düstermotte||Gloomoth|mods|||A1
+alexscaves:underzealot||Untereiferer||Underzealot|mods|||A1
+alexscaves:watcher|der|Beobachter||Watcher|mods|||A1
+alexscaves:corrodent||Korrodent||Corrodent|mods|||A1
+alexscaves:vesper||Vesper||Vesper|mods|||A1
+alexscaves:forsaken||Verlassener||Forsaken|mods|||A1
+alexscaves:beholder_eye||Betrachter||Beholder|mods|||A1
+alexscaves:desolate_dagger|der|Trostloser Dolch||Desolate Dagger|mods|||A1
+alexscaves:advancement_tab_icon||Alex's Caves-Icon||Alex's Caves Icon|mods|||A1
+alexscaves:cave_tablet||Höhlentafel||Cave Tablet|mods|||A1
+alexscaves:cave_codex||Höhlenkodex||Cave Codex|mods|||A1
+alexscaves:cave_book||Höhlenkompendium||Cave Compendium|mods|||A1
+alexscaves:cave_map|die|Höhlenbiomkarte||Cave Biome Map|mods|||A1
+alexscaves:underground_cabin_explorer_map|die|Unterirdische Kabinenkarte||Underground Cabin Map|mods|||A1
+alexscaves:raw_scarlet_neodymium||Rohes scharlachrotes Neodym||Raw Scarlet Neodymium|mods|||A1
+alexscaves:raw_azure_neodymium||Rohes azurblaues Neodym||Raw Azure Neodymium|mods|||A1
+alexscaves:scarlet_neodymium_ingot|der|Scharlachroter Neodymbarren||Scarlet Neodymium Ingot|mods|||A1
+alexscaves:azure_neodymium_ingot|der|Azurblauer Neodymbarren||Azure Neodymium Ingot|mods|||A1
+alexscaves:telecore||Telekern||Telecore|mods|||A1
+alexscaves:notor_gizmo||Notording||Notor Gizmo|mods|||A1
+alexscaves:holocoder||Holocoder||Holocoder|mods|||A1
+alexscaves:heavyweight|das|Schwergewicht||Heavyweight|mods|||A1
+alexscaves:ferrouslime_ball|der|Eisenschleimball||Ferrouslimeball|mods|||A1
+alexscaves:quarry_smasher||Magnetischer Steinbruchzertrümmerer||Magnetic Quarry Smasher|mods|||A1
+alexscaves:galena_gauntlet||Galenahandschuh||Galena Gauntlet|mods|||A1
+alexscaves:resistor_shield|der|Widerstandsschild||Resistor Shield|mods|||A1
+alexscaves:pewen_boat||Pewenholzboot||Pewen Boat|mods|||A1
+alexscaves:pewen_chest_boat||Pewenholztruhenboot||Pewen Boat with Chest|mods|||A1
+alexscaves:trilocaris_bucket|der|Trilokariseimer||Bucket of Trilocaris|mods|||A1
+alexscaves:trilocaris_tail||Roher Trilokarisschwanz||Raw Trilocaris Tail|mods|||A1
+alexscaves:cooked_trilocaris_tail||Gekochter Trilokarisschwanz||Cooked Trilocaris Tail|mods|||A1
+alexscaves:pine_nuts||Pinienkerne||Pine Nuts|mods|||A1
+alexscaves:amber_curiosity|die|Bernsteinanomalie||Amber Curiosity|mods|||A1
+alexscaves:dinosaur_nugget||Dinosauriernugget||Dinosaur Nugget|mods|||A1
+alexscaves:tough_hide||Hartes Fell||Tough Hide|mods|||A1
+alexscaves:heavy_bone|der|Schwerer Knochen||Heavy Bone|mods|||A1
+alexscaves:serene_salad|der|Ruhiger Salat||Serene Salad|mods|||A1
+alexscaves:seething_stew||Brodelnde Suppe||Seething Stew|mods|||A1
+alexscaves:primordial_soup||Ursuppe||Primordial Soup|mods|||A1
+alexscaves:primitive_club||Primitive Keule||Primitive Club|mods|||A1
+alexscaves:primitive_club_inventory||Primitive Keule||Primitive Club|mods|||A1
+alexscaves:limestone_spear|der|Kalksteinspeer||Limestone Spear|mods|||A1
+alexscaves:limestone_spear_inventory|der|Kalksteinspeer||Limestone Spear|mods|||A1
+alexscaves:primordial_helmet|der|Urweltlicher Helm||Primordial Helmet|mods|||A1
+alexscaves:primordial_tunic||Urweltliche Jacke||Primordial Tunic|mods|||A1
+alexscaves:primordial_pants||Urweltliche Hose||Primordial Pants|mods|||A1
+alexscaves:dinosaur_pottery_sherd||Dinosaurier-Töpferscherbe||Dinosaur Pottery Sherd|mods|||A1
+alexscaves:footprint_pottery_sherd||Fußabdruck-Töpferscherbe||Footprint Pottery Sherd|mods|||A1
+alexscaves:dinosaur_train||Dinosaurierzug||Dinosaur Train|mods|||A1
+alexscaves:acid_bucket|der|Säureeimer||Bucket of Acid|mods|||A1
+alexscaves:radgill_bucket|der|Radgilleimer||Bucket of Radgill|mods|||A1
+alexscaves:radgill||Radgill||Radgill|mods|||A1
+alexscaves:cooked_radgill||Gekochter Radgill||Cooked Radgill|mods|||A1
+alexscaves:sulfur_dust|der|Schwefelstaub||Sulfur Dust|mods|||A1
+alexscaves:uranium|das|Uran||Uranium|mods|||A1
+alexscaves:uranium_shard||Uranscherbe||Uranium Shard|mods|||A1
+alexscaves:radon_bottle|die|Radonflasche||Bottle of Radon|mods|||A1
+alexscaves:cinder_brick|der|Schlackenziegel||Cinder Brick|mods|||A1
+alexscaves:spelunkie||Spelunkie||Spelunkie|mods|||A1
+alexscaves:slam||Slam||Slam|mods|||A1
+alexscaves:green_soylent||Grünes Soylent||Green Soylent|mods|||A1
+alexscaves:toxic_paste||Toxische Paste||Toxic Paste|mods|||A1
+alexscaves:polymer_plate||Polymerplatte||Polymer Plate|mods|||A1
+alexscaves:fissile_core||Spaltbarer Kern||Fissile Core|mods|||A1
+alexscaves:charred_remnant||Verkohlter Überrest||Charred Remnant|mods|||A1
+alexscaves:hazmat_mask||Gefahrstoffmaske||Hazmat Mask|mods|||A1
+alexscaves:hazmat_chestplate||Gefahrstoffharnisch||Hazmat Chestplate|mods|||A1
+alexscaves:hazmat_leggings|der|Gefahrstoffbeinschutz||Hazmat Leggings|mods|||A1
+alexscaves:hazmat_boots||Gefahrstoffstiefel||Hazmat Boots|mods|||A1
+alexscaves:remote_detonator||Fernzünder||Remote Detonator|mods|||A1
+alexscaves:raygun|die|Strahlenpistole||Raygun|mods|||A1
+alexscaves:lanternfish_bucket|der|Laternenfischeimer||Bucket of Lanternfish|mods|||A1
+alexscaves:lanternfish|der|Laternenfisch||Lanternfish|mods|||A1
+alexscaves:cooked_lanternfish|der|Gekochter Laternenfisch||Cooked Lanternfish|mods|||A1
+alexscaves:tripodfish_bucket|der|Stativfischeimer||Bucket of Tripodfish|mods|||A1
+alexscaves:tripodfish|der|Stativfisch||Tripodfish|mods|||A1
+alexscaves:cooked_tripodfish|der|Gekochter Stativfisch||Cooked Tripodfish|mods|||A1
+alexscaves:sea_pig_bucket|der|Seeschweineimer||Bucket of Sea Pig|mods|||A1
+alexscaves:sea_pig|das|Seeschwein||Sea Pig|mods|||A1
+alexscaves:marine_snow|der|Meeresschnee||Marine Snow|mods|||A1
+alexscaves:gossamer_worm_bucket|der|Hauchdünner Wurmeimer||Bucket of Gossamer Worm|mods|||A1
+alexscaves:bioluminesscence||Biolumineszenz||Bioluminesscence|mods|||A1
+alexscaves:cooked_mussel||Gekochte Muschel||Cooked Mussel|mods|||A1
+alexscaves:deep_sea_sushi_roll||Tiefsee-Sushirolle||Deep Sea Sushi Roll|mods|||A1
+alexscaves:sea_glass_shards|der|Seeglassplitter||Sea Glass Shards|mods|||A1
+alexscaves:submarine|das|U-Boot||Submarine|mods|||A1
+alexscaves:diving_helmet||Taucherhelm||Diving Helmet|mods|||A1
+alexscaves:diving_chestplate||Taucherharnisch||Diving Chestplate|mods|||A1
+alexscaves:diving_leggings|der|Taucherbeinschutz||Diving Leggings|mods|||A1
+alexscaves:diving_boots||Taucherstiefel||Diving Boots|mods|||A1
+alexscaves:pearl||Perle||Pearl|mods|||A1
+alexscaves:floater||Schweber||Floater|mods|||A1
+alexscaves:gazing_pearl||Blickende Perle||Gazing Pearl|mods|||A1
+alexscaves:ink_bomb|die|Tintenbombe||Ink Bomb|mods|||A1
+alexscaves:glow_ink_bomb|die|Leuchtende Tintenbombe||Glow Ink Bomb|mods|||A1
+alexscaves:magic_conch||Magische Muschel||Magic Conch|mods|||A1
+alexscaves:sea_staff||Seestab||Sea Staff|mods|||A1
+alexscaves:sea_staff_inventory||Seestab||Sea Staff|mods|||A1
+alexscaves:ortholance||Ortholanze||Ortholance|mods|||A1
+alexscaves:ortholance_inventory||Ortholanze||Ortholance|mods|||A1
+alexscaves:depth_charge|die|Wasserbombe||Depth Charge|mods|||A1
+alexscaves:guardian_pottery_sherd||Wächter-Töpferscherbe||Guardian Pottery Sherd|mods|||A1
+alexscaves:hero_pottery_sherd||Held-Töpferscherbe||Hero Pottery Sherd|mods|||A1
+alexscaves:bioluminescent_torch|die|Biolumineszierende Fackel||Bioluminescent Torch|mods|||A1
+alexscaves:game_controller||Spielcontroller||Game Controller|mods|||A1
+alexscaves:guano||Guano||Guano|mods|||A1
+alexscaves:moth_dust|der|Mottenstaub||Moth Dust|mods|||A1
+alexscaves:fertilizer||Dünger||Fertilizer|mods|||A1
+alexscaves:dark_tatters||Dunkle Fetzen||Dark Tatters|mods|||A1
+alexscaves:occult_gem|der|Okkulter Edelstein||Occult Gem|mods|||A1
+alexscaves:totem_of_possession||Totem des Besitzes||Totem of Possession|mods|||A1
+alexscaves:desolate_dagger|der|Trostloser Dolch||Desolate Dagger|mods|||A1
+alexscaves:corrodent_teeth||Korrodentzähne||Corrodent Teeth|mods|||A1
+alexscaves:vesper_wing||Vesperflügel||Vesper Wing|mods|||A1
+alexscaves:vesper_stew||Vespersuppe||Vesper Stew|mods|||A1
+alexscaves:pure_darkness|die|Pure Dunkelheit||Pure Darkness|mods|||A1
+alexscaves:shadow_silk|die|Schattenseide||Shadow Silk|mods|||A1
+alexscaves:hood_of_darkness|die|Kapuze der Dunkelheit||Hood of Darkness|mods|||A1
+alexscaves:cloak_of_darkness|die|Umhang der Dunkelheit||Cloak of Darkness|mods|||A1
+alexscaves:darkened_apple|der|Verdunkelter Apfel||Darkened Apple|mods|||A1
+alexscaves:dreadbow|der|Schreckensbogen||Dreadbow|mods|||A1
+alexscaves:dreadbow_inventory|der|Schreckensbogen||Dreadbow|mods|||A1
+alexscaves:dreadbow_pulling_0_inventory|der|Schreckensbogen||Dreadbow|mods|||A1
+alexscaves:dreadbow_pulling_1_inventory|der|Schreckensbogen||Dreadbow|mods|||A1
+alexscaves:dreadbow_pulling_2_inventory|der|Schreckensbogen||Dreadbow|mods|||A1
+alexscaves:thornwood_boat||Dornenholzboot||Thornwood Boat|mods|||A1
+alexscaves:thornwood_chest_boat||Dornenholztruhenboot||Thornwood Boat with Chest|mods|||A1
+alexscaves:natures_compass_warning||Versuche, dieses Biom mithilfe einer Höhlenbiomkarte zu finden...||Try using a Cave Biome Map to find this biome...|mods|||A1
+alexscaves:spelunkery_table|der|Höhlenforschungstisch||Spelunkery Table|mods|||A1
+alexscaves:galena||Galena||Galena|mods|||A1
+alexscaves:galena_stairs||Galenatreppe||Galena Stairs|mods|||A1
+alexscaves:galena_slab|die|Galenastufe||Galena Slab|mods|||A1
+alexscaves:galena_wall||Galenamauer||Galena Wall|mods|||A1
+alexscaves:packed_galena||Packgalena||Packed Galena|mods|||A1
+alexscaves:galena_bricks|der|Galenaziegel||Galena Bricks|mods|||A1
+alexscaves:galena_brick_stairs|die|Galenaziegeltreppe||Galena Brick Stairs|mods|||A1
+alexscaves:galena_brick_slab|die|Galenaziegelstufe||Galena Brick Slab|mods|||A1
+alexscaves:galena_brick_wall||Galenaziegelmauer||Galena Brick Wall|mods|||A1
+alexscaves:galena_pillar||Galenasäule||Galena Pillar|mods|||A1
+alexscaves:galena_iron_ore|das|Galenaeisenerz||Galena Iron Ore|mods|||A1
+alexscaves:energized_galena_neutral||Energiegeladenes Galena||Energized Galena|mods|||A1
+alexscaves:energized_galena_scarlet||Scharlachrotes energiegeladenes Galena||Scarlet Energized Galena|mods|||A1
+alexscaves:energized_galena_azure||Azurblaues energiegeladenes Galena||Azure Energized Galena|mods|||A1
+alexscaves:galena_spire|die|Galenaspitze||Galena Spire|mods|||A1
+alexscaves:tesla_bulb||Teslabirne||Tesla Bulb|mods|||A1
+alexscaves:scrap_metal|das|Altmetall||Scrap Metal|mods|||A1
+alexscaves:scrap_metal_plate||Altmetallplatte||Scrap Metal Plate|mods|||A1
+alexscaves:metal_swarf||Metallspäne||Metal Swarf|mods|||A1
+alexscaves:metal_rebar|die|Metallbewehrung||Metal Rebar|mods|||A1
+alexscaves:metal_scaffolding|das|Metallgerüst||Metal Scaffolding|mods|||A1
+alexscaves:magnetic_activator||Magnetischer Aktivator||Magnetic Activator|mods|||A1
+alexscaves:magnetic_light||Magnetisches Licht||Magnetic Light|mods|||A1
+alexscaves:magnetic_levitation_rail|die|Magnetschwebeschiene||Magnetic Levitation Rail|mods|||A1
+alexscaves:scarlet_neodymium_node|der|Scharlachroter Neodymknoten||Scarlet Neodymium Node|mods|||A1
+alexscaves:azure_neodymium_node|der|Azurblauer Neodymknoten||Azure Neodymium Node|mods|||A1
+alexscaves:scarlet_neodymium_pillar||Scharlachrote Neodymsäule||Scarlet Neodymium Pillar|mods|||A1
+alexscaves:azure_neodymium_pillar||Azurblaue Neodymsäule||Azure Neodymium Pillar|mods|||A1
+alexscaves:block_of_scarlet_neodymium|der|Scharlachroter Neodymblock||Block of Scarlet Neodymium|mods|||A1
+alexscaves:block_of_azure_neodymium|der|Azurblauer Neodymblock||Block of Azure Neodymium|mods|||A1
+alexscaves:scarlet_magnet||Scharlachroter Magnet||Scarlet Magnet|mods|||A1
+alexscaves:azure_magnet||Azurblauer Magnet||Azure Magnet|mods|||A1
+alexscaves:hologram_projector||Hologrammprojektor||Hologram Projector|mods|||A1
+alexscaves:quarry|der|Magnetischer Steinbruch||Magnetic Quarry|mods|||A1
+alexscaves:heart_of_iron||Eisenherz||Heart of Iron|mods|||A1
+alexscaves:limestone|der|Kalkstein||Limestone|mods|||A1
+alexscaves:limestone_stairs|die|Kalksteintreppe||Limestone Stairs|mods|||A1
+alexscaves:limestone_slab|die|Kalksteinstufe||Limestone Slab|mods|||A1
+alexscaves:limestone_wall||Kalksteinmauer||Limestone Wall|mods|||A1
+alexscaves:limestone_pillar||Kalksteinsäule||Limestone Pillar|mods|||A1
+alexscaves:limestone_chiseled|der|Gemeißelter Kalkstein||Chiseled Limestone|mods|||A1
+alexscaves:smooth_limestone|der|Glatter Kalkstein||Smooth Limestone|mods|||A1
+alexscaves:smooth_limestone_stairs|die|Glatte Kalksteintreppe||Smooth Limestone Stairs|mods|||A1
+alexscaves:smooth_limestone_slab|die|Glatte Kalksteinstufe||Smooth Limestone Slab|mods|||A1
+alexscaves:smooth_limestone_wall||Glatte Kalksteinmauer||Smooth Limestone Wall|mods|||A1
+alexscaves:cave_painting|das|Höhlengemälde||Cave Painting|mods|||A1
+alexscaves:ambersol||Bernsol||Ambersol|mods|||A1
+alexscaves:amber|der|Bernstein||Amber|mods|||A1
+alexscaves:amber_monolith||Bernsteinmonolith||Amber Monolith|mods|||A1
+alexscaves:subterranodon_egg||Subterranodonei||Subterranodon Egg|mods|||A1
+alexscaves:vallumraptor_egg||Vallumraptorei||Vallumraptor Egg|mods|||A1
+alexscaves:grottoceratops_egg||Grottezeratopsei||Grottoceratops Egg|mods|||A1
+alexscaves:relicheirus_egg||Relicheirusei||Relicheirus Egg|mods|||A1
+alexscaves:tremorsaurus_egg||Tremorsaurusei||Tremorsaurus Egg|mods|||A1
+alexscaves:dinosaur_chop|das|Dinosaurierkotelett||Dinosaur Chop|mods|||A1
+alexscaves:cooked_dinosaur_chop|das|Gebratenes Dinosaurierkotelett||Cooked Dinosaur Chop|mods|||A1
+alexscaves:carmine_froglight||Karmines Froschlicht||Carmine Froglight|mods|||A1
+alexscaves:pewen_log|der|Pewenstamm||Pewen Log|mods|||A1
+alexscaves:pewen_wood||Pewenholz||Pewen Wood|mods|||A1
+alexscaves:stripped_pewen_log|der|Entrindeter Pewenstamm||Stripped Pewen Log|mods|||A1
+alexscaves:stripped_pewen_wood||Entrindetes Pewenholz||Stripped Pewen Wood|mods|||A1
+alexscaves:pewen_planks|der|Pewenholzbretter||Pewen Planks|mods|||A1
+alexscaves:pewen_stairs||Pewenholztreppe||Pewen Stairs|mods|||A1
+alexscaves:pewen_slab|die|Pewenholzstufe||Pewen Slab|mods|||A1
+alexscaves:pewen_fence||Pewenholzzaun||Pewen Fence|mods|||A1
+alexscaves:pewen_sign|der|Pewenholzschild||Pewen Sign|mods|||A1
+alexscaves:pewen_wall_sign|der|Pewenholzschild||Pewen Sign|mods|||A1
+alexscaves:pewen_hanging_sign|der|Pewenholzhängeschild||Pewen Hanging Sign|mods|||A1
+alexscaves:pewen_wall_hanging_sign|der|Pewenholzhängeschild||Pewen Hanging Sign|mods|||A1
+alexscaves:pewen_pressure_plate||Pewenholzdruckplatte||Pewen Pressure Plate|mods|||A1
+alexscaves:pewen_trapdoor||Pewenholzfalltür||Pewen Trapdoor|mods|||A1
+alexscaves:pewen_door||Pewenholztür||Pewen Door|mods|||A1
+alexscaves:pewen_button||Pewenholzknopf||Pewen Button|mods|||A1
+alexscaves:pewen_fence_gate||Pewenholzzauntor||Pewen Fence Gate|mods|||A1
+alexscaves:pewen_pines||Pewenkiefern||Pewen Pines|mods|||A1
+alexscaves:potted_pewen_pines||Eingetöpfte Pewenkiefern||Potted Pewen Pines|mods|||A1
+alexscaves:pewen_sapling|der|Pewensetzling||Pewen Sapling|mods|||A1
+alexscaves:potted_pewen_sapling|der|Eingetöpfter Pewensetzling||Potted Pewen Sapling|mods|||A1
+alexscaves:pewen_branch||Pewenast||Pewen Branch|mods|||A1
+alexscaves:fiddlehead||Geigenkopf||Fiddlehead|mods|||A1
+alexscaves:potted_fiddlehead||Eingetöpfter Geigenkopf||Potted Fiddlehead|mods|||A1
+alexscaves:curly_fern|der|Lockiger Farn||Curly Fern|mods|||A1
+alexscaves:potted_curly_fern|der|Eingetöpfter Lockiger Farn||Potted Curly Fern|mods|||A1
+alexscaves:flytrap||Fliegenfalle||Flytrap|mods|||A1
+alexscaves:potted_flytrap||Eingetöpfte Fliegenfalle||Potted Flytrap|mods|||A1
+alexscaves:cycad||Palmfarn||Cycad|mods|||A1
+alexscaves:potted_cycad||Eingetöpfter Palmfarn||Potted Cycad|mods|||A1
+alexscaves:archaic_vine||Archaische Ranken||Archaic Vine|mods|||A1
+alexscaves:archaic_vine_plant||Archaische Ranken||Archaic Vine|mods|||A1
+alexscaves:ancient_leaves||Alte Blätter||Ancient Leaves|mods|||A1
+alexscaves:ancient_sapling|der|Alter Setzling||Ancient Sapling|mods|||A1
+alexscaves:potted_ancient_sapling|der|Eingetöpfter Alter Setzling||Potted Ancient Sapling|mods|||A1
+alexscaves:tree_star|der|Baumstern||Tree Star|mods|||A1
+alexscaves:fern_thatch|das|Farnstroh||Fern Thatch|mods|||A1
+alexscaves:radrock|der|Radstein||Radrock|mods|||A1
+alexscaves:radrock_stairs||Radsteintreppen||Radrock Stairs|mods|||A1
+alexscaves:radrock_slab|die|Radsteinstufe||Radrock Slab|mods|||A1
+alexscaves:radrock_wall||Radsteinmauer||Radrock Wall|mods|||A1
+alexscaves:radrock_bricks|der|Radsteinziegel||Radrock Bricks|mods|||A1
+alexscaves:radrock_brick_stairs|die|Radsteinziegeltreppe||Radrock Brick Stairs|mods|||A1
+alexscaves:radrock_brick_slab|die|Radsteinziegelstufe||Radrock Brick Slab|mods|||A1
+alexscaves:radrock_brick_wall|die|Radsteinziegelmauer||Radrock Brick Wall|mods|||A1
+alexscaves:radrock_chiseled|der|Gemeißelter Radstein||Chiseled Radrock|mods|||A1
+alexscaves:radrock_uranium_ore||Radsteinuranerz||Radrock Uranium Ore|mods|||A1
+alexscaves:acidic_radrock|der|Säuriger Radstein||Acidic Radrock|mods|||A1
+alexscaves:acid|die|Säure||Acid|mods|||A1
+alexscaves:geothermal_vent||Geothermischer Schlot||Geothermal Vent|mods|||A1
+alexscaves:geothermal_vent_medium||Mittlerer geothermischer Schlot||Medium Geothermal Vent|mods|||A1
+alexscaves:geothermal_vent_thin||Dünner geothermischer Schlot||Thin Geothermal Vent|mods|||A1
+alexscaves:metal_barrel||Metallfass||Metal Barrel|mods|||A1
+alexscaves:waste_drum|die|Abfalltrommel||Waste Drum|mods|||A1
+alexscaves:rusty_scrap_metal|das|Rostiges Altmetall||Rusty Scrap Metal|mods|||A1
+alexscaves:rusty_scrap_metal_plate||Rostige Altmetallplatte||Rusty Scrap Metal Plate|mods|||A1
+alexscaves:rusty_barrel|das|Rostiges Fass||Rusty Barrel|mods|||A1
+alexscaves:rusty_rebar||Rostiger Bewehrungsstahl||Rusty Rebar|mods|||A1
+alexscaves:rusty_scaffolding|das|Rostiges Gerüst||Rusty Scaffolding|mods|||A1
+alexscaves:underweed||Unterkraut||Underweed|mods|||A1
+alexscaves:uranium_rod||Uranstab||Uranium Rod|mods|||A1
+alexscaves:block_of_uranium|der|Uranblock||Block of Uranium|mods|||A1
+alexscaves:nuclear_bomb|die|Atombombe||Nuclear Bomb|mods|||A1
+alexscaves:unrefined_waste||Unraffinierter Abfall||Unrefined Waste|mods|||A1
+alexscaves:nuclear_furnace||Nuklearofen||Nuclear Furnace|mods|||A1
+alexscaves:nuclear_furnace_component||Nuklearofenkomponent||Nuclear Furnace Component|mods|||A1
+alexscaves:sulfur||Schwefel||Sulfur|mods|||A1
+alexscaves:sulfur_cluster|die|Schwefelhäufung||Sulfur Cluster|mods|||A1
+alexscaves:sulfur_bud_small|die|Kleine Schwefelknospe||Small Sulfur Bud|mods|||A1
+alexscaves:sulfur_bud_medium|die|Mittlere Schwefelknospe||Medium Sulfur Bud|mods|||A1
+alexscaves:sulfur_bud_large|die|Große Schwefelknospe||Large Sulfur Bud|mods|||A1
+alexscaves:cinder_block|der|Schlackenblock||Cinder Block|mods|||A1
+alexscaves:cinder_block_stairs||Schlackenblocktreppe||Cinder Block Stairs|mods|||A1
+alexscaves:cinder_block_slab|die|Schlackenblockstufe||Cinder Block Slab|mods|||A1
+alexscaves:cinder_block_wall||Schlackenblockmauer||Cinder Block Wall|mods|||A1
+alexscaves:hazmat_block|der|Gefahrstoffblock||Hazmat Block|mods|||A1
+alexscaves:siren_light||Sirenenlicht||Siren Light|mods|||A1
+alexscaves:nuclear_siren|die|Atomsirene||Nuclear Siren|mods|||A1
+alexscaves:radon_lamp_white|die|Weiße Radonlampe||White Radon Lamp|mods|||A1
+alexscaves:radon_lamp_orange|die|Orangene Radonlampe||Orange Radon Lamp|mods|||A1
+alexscaves:radon_lamp_magenta|die|Magenta Radonlampe||Magenta Radon Lamp|mods|||A1
+alexscaves:radon_lamp_light_blue|die|Hellblaue Radonlampe||Light Blue Radon Lamp|mods|||A1
+alexscaves:radon_lamp_yellow|die|Gelbe Radonlampe||Yellow Radon Lamp|mods|||A1
+alexscaves:radon_lamp_lime|die|Hellgrüne Radonlampe||Lime Radon Lamp|mods|||A1
+alexscaves:radon_lamp_pink|die|Rosa Radonlampe||Pink Radon Lamp|mods|||A1
+alexscaves:radon_lamp_gray|die|Graue Radonlampe||Gray Radon Lamp|mods|||A1
+alexscaves:radon_lamp_light_gray|die|Hellgraue Radonlampe||Light Gray Radon Lamp|mods|||A1
+alexscaves:radon_lamp_cyan|die|Türkise Radonlampe||Cyan Radon Lamp|mods|||A1
+alexscaves:radon_lamp_purple|die|Violette Radonlampe||Purple Radon Lamp|mods|||A1
+alexscaves:radon_lamp_blue|die|Blaue Radonlampe||Blue Radon Lamp|mods|||A1
+alexscaves:radon_lamp_brown|die|Braune Radonlampe||Brown Radon Lamp|mods|||A1
+alexscaves:radon_lamp_green|die|Grüne Radonlampe||Green Radon Lamp|mods|||A1
+alexscaves:radon_lamp_red|die|Rote Radonlampe||Red Radon Lamp|mods|||A1
+alexscaves:radon_lamp_black|die|Schwarze Radonlampe||Black Radon Lamp|mods|||A1
+alexscaves:abyssmarine||Abgrundmarin||Abyssmarine|mods|||A1
+alexscaves:abyssmarine_stairs||Abgrundmarintreppe||Abyssmarine Stairs|mods|||A1
+alexscaves:abyssmarine_slab|die|Abgrundmarinstufe||Abyssmarine Slab|mods|||A1
+alexscaves:abyssmarine_wall||Abgrundmarinmauer||Abyssmarine Wall|mods|||A1
+alexscaves:abyssal_altar|der|Abgrundaltar||Abyssal Altar|mods|||A1
+alexscaves:abyssmarine_bricks|der|Abgrundmarinziegel||Abyssmarine Bricks|mods|||A1
+alexscaves:abyssmarine_brick_stairs|die|Abgrundmarinziegeltreppe||Abyssmarine Brick Stairs|mods|||A1
+alexscaves:abyssmarine_brick_slab|die|Abgrundmarinziegelstufe||Abyssmarine Brick Slab|mods|||A1
+alexscaves:abyssmarine_brick_wall||Abgrundmarinziegelmauer||Abyssmarine Brick Wall|mods|||A1
+alexscaves:abyssmarine_pillar||Abgrundmarinsäule||Abyssmarine Pillar|mods|||A1
+alexscaves:abyssmarine_tiles||Abgrundmarinfliesen||Abyssmarine Tiles|mods|||A1
+alexscaves:muck||Dreck||Muck|mods|||A1
+alexscaves:tube_worm||Rohrwurm||Tube Worm|mods|||A1
+alexscaves:smooth_bone|der|Glatter Knochenblock||Smooth Bone Block|mods|||A1
+alexscaves:smooth_bone_stairs||Glatte Knochenblocktreppe||Smooth Bone Stairs|mods|||A1
+alexscaves:smooth_bone_slab|die|Glatte Knochenblockstufe||Smooth Bone Slab|mods|||A1
+alexscaves:smooth_bone_wall||Glatte Knochenblockmauer||Smooth Bone Wall|mods|||A1
+alexscaves:hollow_bone|der|Hohler Knochenblock||Hollow Bone Block|mods|||A1
+alexscaves:thin_bone|der|Dünner Knochenblock||Thin Bone Block|mods|||A1
+alexscaves:bone_nodule|der|Knochenknoten||Bone Nodule|mods|||A1
+alexscaves:bone_ribs||Knochenrippen||Bone Ribs|mods|||A1
+alexscaves:baleen_bone|der|Bartenbedeckter Knochen||Baleen-Covered Bone|mods|||A1
+alexscaves:bone_worms||Knochenwürmer||Bone Worms|mods|||A1
+alexscaves:ping_pong_sponge|der|Ping-Pong-Schwamm||Ping-Pong Sponge|mods|||A1
+alexscaves:dusk_anemone||Dämmerungsanemone||Dusk Anemone|mods|||A1
+alexscaves:twilight_anemone||Zwielichtanemone||Twilight Anemone|mods|||A1
+alexscaves:midnight_anemone||Mitternachtsanemone||Midnight Anemone|mods|||A1
+alexscaves:mussel||Muschel||Mussel|mods|||A1
+alexscaves:block_of_pearl|der|Perlenblock||Block of Pearl|mods|||A1
+alexscaves:bioluminescent_torch|die|Biolumineszierende Fackel||Bioluminescent Torch|mods|||A1
+alexscaves:bioluminescent_wall_torch|die|Biolumineszierende Fackel||Bioluminescent Torch|mods|||A1
+alexscaves:drain|der|Abfluss||Drain|mods|||A1
+alexscaves:depth_glass||Tiefenglas||Depth Glass|mods|||A1
+alexscaves:copper_valve||Kupferventil||Copper Valve|mods|||A1
+alexscaves:enigmatic_engine||Rätselhafter Motor||Enigmatic Engine|mods|||A1
+alexscaves:guano_block|der|Guanoblock||Guano Block|mods|||A1
+alexscaves:guano_layer|die|Guanohäufung||Guano Pile|mods|||A1
+alexscaves:guanostone|der|Guanostein||Guanostone|mods|||A1
+alexscaves:guanostone_stairs|die|Guanosteintreppe||Guanostone Stairs|mods|||A1
+alexscaves:guanostone_slab|die|Guanosteinstufe||Guanostone Slab|mods|||A1
+alexscaves:guanostone_wall||Guanosteinmauer||Guanostone Wall|mods|||A1
+alexscaves:guanostone_bricks|der|Guanosteinziegel||Guanostone Bricks|mods|||A1
+alexscaves:guanostone_brick_stairs|die|Guanosteinziegeltreppe||Guanostone Brick Stairs|mods|||A1
+alexscaves:guanostone_brick_slab|die|Guanosteinziegelstufe||Guanostone Brick Slab|mods|||A1
+alexscaves:guanostone_brick_wall|die|Guanosteinziegelmauer||Guanostone Brick Wall|mods|||A1
+alexscaves:guanostone_chiseled|der|Gemeißelter Guanostein||Chiseled Guanostone|mods|||A1
+alexscaves:guanostone_tiles||Guanosteinfliesen||Guanostone Tiles|mods|||A1
+alexscaves:guanostone_redstone_ore|das|Guanostein-Redstone-Erz||Guanostone Redstone Ore|mods|||A1
+alexscaves:coprolith||Koprolith||Coprolith|mods|||A1
+alexscaves:coprolith_stairs||Koprolithtreppe||Coprolith Stairs|mods|||A1
+alexscaves:coprolith_slab|die|Koprolithstufe||Coprolith Slab|mods|||A1
+alexscaves:coprolith_wall||Koprolithmauer||Coprolith Wall|mods|||A1
+alexscaves:smooth_coprolith||Glatter Koprolith||Smooth Coprolith|mods|||A1
+alexscaves:smooth_coprolith_stairs||Glatte Koprolithtreppe||Smooth Coprolith Stairs|mods|||A1
+alexscaves:smooth_coprolith_slab|die|Glatte Koprolithstufe||Smooth Coprolith Slab|mods|||A1
+alexscaves:smooth_coprolith_wall||Glatte Koprolithmauer||Smooth Coprolith Wall|mods|||A1
+alexscaves:coprolith_coal_ore|die|Koprolithsteinkohle||Coprolith Coal Ore|mods|||A1
+alexscaves:porous_coprolith||Poröser Koprolith||Porous Coprolith|mods|||A1
+alexscaves:peering_coprolith||Blickender Koprolith||Peering Coprolith|mods|||A1
+alexscaves:forsaken_idol|das|Verlassenes Idol||Forsaken Idol|mods|||A1
+alexscaves:thornwood_log|der|Dornenholzstamm||Thornwood Log|mods|||A1
+alexscaves:thornwood_branch||Dornenholzast||Thornwood Branch|mods|||A1
+alexscaves:thornwood_wood||Dornenholz||Thornwood Wood|mods|||A1
+alexscaves:stripped_thornwood_log|der|Entrindeter Dornenholzstamm||Stripped Thornwood Log|mods|||A1
+alexscaves:stripped_thornwood_wood||Entrindetes Dornenholz||Stripped Thornwood Wood|mods|||A1
+alexscaves:thornwood_planks|der|Dornenholzbretter||Thornwood Planks|mods|||A1
+alexscaves:thornwood_stairs||Dornenholztreppe||Thornwood Stairs|mods|||A1
+alexscaves:thornwood_slab|die|Dornenholzstufe||Thornwood Slab|mods|||A1
+alexscaves:thornwood_fence||Dornenholzzaun||Thornwood Fence|mods|||A1
+alexscaves:thornwood_sign|der|Dornenholzschild||Thornwood Sign|mods|||A1
+alexscaves:thornwood_wall_sign|der|Dornenholzschild||Thornwood Sign|mods|||A1
+alexscaves:thornwood_hanging_sign|der|Dornenholzhängeschild||Thornwood Hanging Sign|mods|||A1
+alexscaves:thornwood_wall_hanging_sign|der|Dornenholzhängeschild||Thornwood Hanging Sign|mods|||A1
+alexscaves:thornwood_pressure_plate||Dornenholzdruckplatte||Thornwood Pressure Plate|mods|||A1
+alexscaves:thornwood_trapdoor||Dornenholzfalltür||Thornwood Trapdoor|mods|||A1
+alexscaves:thornwood_door||Dornenholztür||Thornwood Door|mods|||A1
+alexscaves:thornwood_button||Dornenholzknopf||Thornwood Button|mods|||A1
+alexscaves:thornwood_fence_gate||Dornenholzzauntor||Thornwood Fence Gate|mods|||A1
+alexscaves:thornwood_sapling|der|Dornenholzsetzling||Thornwood Sapling|mods|||A1
+alexscaves:potted_thornwood_sapling|der|Eingetöpfter Dornenholzsetzling||Potted Thornwood Sapling|mods|||A1
+alexscaves:moth_ball||Mottenball||Moth Ball|mods|||A1
+alexscaves:beholder||Betrachter||Beholder|mods|||A1

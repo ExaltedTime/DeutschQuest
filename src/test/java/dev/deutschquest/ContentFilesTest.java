@@ -135,7 +135,7 @@ class ContentFilesTest {
                 String[] f = l.split("\\|", -1);
                 assertEquals(9, f.length, mod + ": " + l);
                 assertTrue(f[0].startsWith(mod + ":"), "id belongs to " + mod + ": " + f[0]);
-                assertTrue(f[1].matches("der|die|das"), "article " + f[0]);
+                assertTrue(f[1].matches("der|die|das|"), "article " + f[0]); // empty = label only, no gender known
                 assertFalse(f[2].isBlank(), "name " + f[0]);
                 ids.add(f[0]); // a few older files list an id twice; the loader keeps the first
             }

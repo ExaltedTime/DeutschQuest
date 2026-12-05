@@ -1,0 +1,31 @@
+# German names for waystones: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+waystones:warp_scroll||Warp-Schriftrolle||Warp Scroll|mods|||A1
+waystones:warp_scroll_bound||Warp-Schriftrolle (Gebunden)||Warp Scroll (Bound)|mods|||A1
+waystones:return_scroll||Rückkehr-Schriftrolle||Return Scroll|mods|||A1
+waystones:warp_stone|der|Warpstein||Warp Stone|mods|||A1
+waystones:bound_scroll||Gebundene Schriftrolle||Bound Scroll|mods|||A1
+waystones:warp_dust||Warppulver||Warp Dust|mods|||A1
+waystones:attuned_shard|der|Eingestellter Splitter||Attuned Shard|mods|||A1
+waystones:waystone|der|Wegstein||Waystone|mods|||A1
+waystones:mossy_waystone|der|Vermooster Wegstein||Mossy Waystone|mods|||A1
+waystones:sandy_waystone|der|Sandiger Wegstein||Sandy Waystone|mods|||A1
+waystones:sharestone|der|Teilstein||Sharestone|mods|||A1
+waystones:white_sharestone|der|Weißer Teilstein||White Sharestone|mods|||A1
+waystones:orange_sharestone|der|Orangener Teilstein||Orange Sharestone|mods|||A1
+waystones:magenta_sharestone|der|Magenta Teilstein||Magenta Sharestone|mods|||A1
+waystones:light_blue_sharestone|der|Hellblauer Teilstein||Light Blue Sharestone|mods|||A1
+waystones:yellow_sharestone|der|Gelber Teilstein||Yellow Sharestone|mods|||A1
+waystones:lime_sharestone|der|Hellgrüner Teilstein||Lime Sharestone|mods|||A1
+waystones:pink_sharestone|der|Rosa Teilstein||Pink Sharestone|mods|||A1
+waystones:gray_sharestone|der|Grauer Teilstein||Gray Sharestone|mods|||A1
+waystones:light_gray_sharestone|der|Hellgrauer Teilstein||Light Gray Sharestone|mods|||A1
+waystones:cyan_sharestone|der|Türkiser Teilstein||Cyan Sharestone|mods|||A1
+waystones:purple_sharestone|der|Violetter Teilstein||Purple Sharestone|mods|||A1
+waystones:blue_sharestone|der|Blauer Teilstein||Blue Sharestone|mods|||A1
+waystones:brown_sharestone|der|Brauner Teilstein||Brown Sharestone|mods|||A1
+waystones:green_sharestone|der|Grüner Teilstein||Green Sharestone|mods|||A1
+waystones:red_sharestone|der|Roter Teilstein||Red Sharestone|mods|||A1
+waystones:black_sharestone|der|Schwarzer Teilstein||Black Sharestone|mods|||A1
+waystones:warp_plate||Warpplatte||Warp Plate|mods|||A1
+waystones:portstone|der|Portstein||Portstone|mods|||A1

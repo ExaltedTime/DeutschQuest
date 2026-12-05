@@ -41,3 +41,5 @@ cataclysm
 dungeoncrawl
 relics
 deutschquest
+alexscaves
+terramity

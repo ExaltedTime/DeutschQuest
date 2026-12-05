@@ -1,0 +1,29 @@
+# German names for scguns (hand-translated; the mod ships no German translation). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+scguns:viventrum|der|Viventrum||Viventrum|mods|||A1
+scguns:sulfurhead|der|Schwefelkopf||Sulfurhead|mods|||A1
+scguns:finforcer|der|Finforcer||Finforcer|mods|||A1
+scguns:praetor|der|Prätor||Praetor|mods|||A1
+scguns:mother_ghast|die|Ghast-Mutter||Mother Ghast|mods|||A1
+scguns:adjudicator|der|Richter||Adjudicator|mods|||A1
+scguns:subjugator|der|Unterwerfer||Subjugator|mods|||A1
+scguns:the_merchant|der|Der Händler||The Merchant|mods|||A1
+scguns:supply_scamp|der|Nachschub-Lump||Supply Scamp|mods|||A1
+scguns:scamp_tank|der|Lumpenpanzer||Scamppanzer|mods|||A1
+scguns:scampler|der|Lumpensammler||Scampler|mods|||A1
+scguns:cog_knight|der|Zahnradritter||Cog Knight|mods|||A1
+scguns:trauma_unit|die|Traumaeinheit||Trauma Unit|mods|||A1
+scguns:signal_beacon|das|Signalfeuer||Signal Beacon|mods|||A1
+scguns:cog_minion|der|Zahnradhandlanger||Cog Minion|mods|||A1
+scguns:sky_carrier|der|Luftträger||Sky Carrier|mods|||A1
+scguns:redcoat|der|Rotrock||Redcoat|mods|||A1
+scguns:dissident|der|Abweichler||Dissident|mods|||A1
+scguns:swarm|der|Schwarm||Swarm|mods|||A1
+scguns:hive|der|Stock||Hive|mods|||A1
+scguns:hornlin|der|Hornlin||Hornlin|mods|||A1
+scguns:blunderer|der|Stolperer||Blunderer|mods|||A1
+scguns:zombified_hornlin|der|Zombifizierter Hornlin||Zombified Hornlin|mods|||A1
+scguns:grenade|die|Granate||Grenade|mods|||A1
+scguns:stun_grenade|die|Blendgranate||Stun Grenade|mods|||A1
+scguns:microjet|der|Mikrojet||Microjet|mods|||A1
+scguns:basic_turret|der|Geschützturm||Turret|mods|||A1

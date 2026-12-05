@@ -1,0 +1,30 @@
+# German names for legendarycreatures (hand-translated; the mod ships no German translation). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+legendarycreatures:desert_mojo|der|Wüsten-Mojo||Desert Mojo|mods|||A1
+legendarycreatures:forest_mojo|der|Wald-Mojo||Forest Mojo|mods|||A1
+legendarycreatures:hound|der|Hetzhund||Hound|mods|||A1
+legendarycreatures:scarecrow|die|Vogelscheuche||Scarecrow|mods|||A1
+legendarycreatures:scorpion|der|Skorpion||Scorpion|mods|||A1
+legendarycreatures:scorpion2|der|Purpurskorpion||Crimson Scorpion|mods|||A1
+legendarycreatures:scorpion_baby|der|Baby-Skorpion||Baby Scorpion|mods|||A1
+legendarycreatures:wisp|das|Irrlicht||Wisp|mods|||A1
+legendarycreatures:nether_wisp|das|Nether-Irrlicht||Nether Wisp|mods|||A1
+legendarycreatures:ender_wisp|das|Ender-Irrlicht||Ender Wisp|mods|||A1
+legendarycreatures:corpse_eater|der|Leichenfresser||Corpse Eater|mods|||A1
+legendarycreatures:peacock_spider|die|Pfauenspinne||Peacock Spider|mods|||A1
+legendarycreatures:peacock_spider2|die|Blätter-Pfauenspinne||Leaf Peacock Spider|mods|||A1
+legendarycreatures:peacock_spider3|die|Tödliche Pfauenspinne||Lethal Peacock Spider|mods|||A1
+legendarycreatures:bullfrog|der|Ochsenfrosch||Bullfrog|mods|||A1
+legendarycreatures:bullfrog2|der|Erd-Ochsenfrosch||Earth Bullfrog|mods|||A1
+legendarycreatures:bullfrog3|der|Purpur-Ochsenfrosch||Crimson Bullfrog|mods|||A1
+legendarycreatures:butterfly|der|Schmetterling||Butterfly|mods|||A1
+legendarycreatures:dragonfly|die|Libelle||Dragonfly|mods|||A1
+legendarycreatures:shroomling|der|Pilzling||Shroomling|mods|||A1
+legendarycreatures:ladybug|der|Marienkäfer||Ladybug|mods|||A1
+legendarycreatures:scarab|der|Skarabäus||Scarab|mods|||A1
+legendarycreatures:mantis|die|Gottesanbeterin||Mantis|mods|||A1
+legendarycreatures:hermit_crab|der|Einsiedlerkrebs||Hermit Crab|mods|||A1
+legendarycreatures:jinx|der|Unglücksbringer||Jinx|mods|||A1
+legendarycreatures:frogman|der|Froschmann||Frogman|mods|||A1
+legendarycreatures:frogman2|der|Giftiger Froschmann||Virulent Frogman|mods|||A1
+legendarycreatures:frogman3|der|Tödlicher Froschmann||Lethal Frogman|mods|||A1

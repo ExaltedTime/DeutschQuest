@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.0
+* **Reference modpack.** New `docs/MODLIST.md` lists the full modpack the mod is developed against, with versions and what DeutschQuest does for each mod.
+* **New German names (label only)** for Alex's Caves (405), Cult of Azazel (106), Sophisticated Backpacks (52) and Storage (59), Waystones (29), Terramity, Legendary Creatures, Opposing Force, Piglet Structures, ISS: Magic From The East, Scorched Guns, Flying Unicorns, Corail Tombstone and Relics (items). Names whose gender was not certain have no article and are shown as labels only (the test now allows this). Hand-made translations and generated ones should be reviewed by a native speaker.
+* **New quests and story entries** for Alex's Caves (19 work orders, 8 entries; chapter *Tiefe und Geheimnis*) and Terramity (6 work orders, 3 entries; chapter *Abenteuer und Gefahr*). Quest book installer version 7 rewrites the chapters once.
+* **Punishment mobs:** Alex's Caves bombers and machines (nucleeper, gumbeeper, boundroid winch, mine guardian, radgill), Terramity decoys, all Cult of Azazel and Piglet Structures mobs and all Summoners mobs are excluded.
+* Not tested: Scorched Guns, the CurseForge-only mods and Piglet Structures 2.954 (needed jars could not be downloaded); nothing was seen in a graphical client.
+
 ## 3.2.0
 * **Your progress follows you into new worlds.** Until now everything you had learned was saved with the world, so a new world started from nothing. The mod now keeps a copy per player in `config/deutschquest/profile/<uuid>.json` (written on logout, every five minutes and merged with what is already in the file) and merges it back in when you join any world that uses the same game folder.
   * Carried: the vocabulary and exercise cards (box, due time, right and wrong), the adaptive skill model, the modded names already asked about, total answers and best streak, and the study preferences (range, grammar share, hard questions, punishment level, pop-up interval, daily goal) into a world where you have not answered anything yet.

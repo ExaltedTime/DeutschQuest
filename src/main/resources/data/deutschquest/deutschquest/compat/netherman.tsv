@@ -1,0 +1,108 @@
+# German names for netherman: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+netherman:believer_villager|der|Prediger||Preacher|mods|||A1
+netherman:bell_guardian||Bellemoth||Bellemoth|mods|||A1
+netherman:welcomer||Begrüßer||Welcomer|mods|||A1
+netherman:trader|der|Händler||Trader|mods|||A1
+netherman:gilded_golem||Vergoldeter Golem||Gilded Golem|mods|||A1
+netherman:azazel||Der göttliche Streitwagen Azazels||The Divine Chariot Azazel|mods|||A1
+netherman:blacksmith|der|Schmied||Blacksmith|mods|||A1
+netherman:statue_bossunit||Glockenläuter||Beller|mods|||A1
+netherman:laser|der|Laserstrahl||Laser beam|mods|||A1
+netherman:believer||Gläubiger||Believer|mods|||A1
+netherman:doctor|der|Arzt||Doctor|mods|||A1
+netherman:statue_entity||Statue||Statue|mods|||A1
+netherman:guardian|der|Gehinnom Wächter||Gehinnom Guard|mods|||A1
+netherman:villager_prisoner|der|Gefangener Dorfbewohner||Prisoner Villager|mods|||A1
+netherman:piglin_prisoner||Gefangener Piglin||Prisoner Piglin|mods|||A1
+netherman:ghastly||Ghastly||Ghastly|mods|||A1
+netherman:manipulator||Zwinger||Manipulator|mods|||A1
+netherman:azazel_human||Der wahre Azazel||The True Azazel|mods|||A1
+netherman:azazel_splash||ꖎᒷᔑ⊣ᒷ||ꖎᒷᔑ⊣ᒷ|mods|||A1
+netherman:azazel_earthquake||ꖎᒷᔑ⊣ᒷ||ꖎᒷᔑ⊣ᒷ|mods|||A1
+netherman:azazel_spike||ꖎᒷᔑ⊣ᒷ||ꖎᒷᔑ⊣ᒷ|mods|||A1
+netherman:maze_key|der|Samson-Schlüssel||Samson Key|mods|||A1
+netherman:locker_quest1||⎓⚍リ||⎓⚍リ|mods|||A1
+netherman:locker_quest2||∷ᔑ⊣ᒷ||∷ᔑ⊣ᒷ|mods|||A1
+netherman:locker_quest3||⎓ᔑ╎ℸ ̣ ⍑||⎓ᔑ╎ℸ ̣ ⍑|mods|||A1
+netherman:manipulator_stick||§4Stab des Zwangs||§4Staff of Manipulation|mods|||A1
+netherman:azazel_guide_book||§4Kult von Azazel Handbuch||§4Cult of Azazel Guidebook|mods|||A1
+netherman:chance_totem|die|§6Totem der Wiedergeburt||§6Totem of Rebirth|mods|||A1
+netherman:note||Anweisung?||Instruction?|mods|||A1
+netherman:crimson_honey_bottle|die|Purpure Honigflasche||Crimson Honey Bottle|mods|||A1
+netherman:altar_compass_key|der|Altar Kompass-Schlüssel||Altar Compass-Key|mods|||A1
+netherman:quota||Kult-Schriftrolle||Cult Scroll|mods|||A1
+netherman:faith_essence||Essenz des Glaubens||Essence of Faith|mods|||A1
+netherman:faith_part||Glaubensstück||Piece of Faith|mods|||A1
+netherman:azazel_helmet||§6Goldener Kranz||§6Golden Wreath|mods|||A1
+netherman:azazel_chestplate||Brustpanzer des Predigers||Preacher's chestplate|mods|||A1
+netherman:azazel_leggings||Beinschutz des Predigers||Preacher's leggings|mods|||A1
+netherman:azazel_boots||Stiefel des Predigers||Preacher's boots|mods|||A1
+netherman:azazel_spear||§6Longinus||§6Longinus|mods|||A1
+netherman:azazel_scythe||§6Judicus||§6Judicus|mods|||A1
+netherman:azazel_shield||§4Aegis des Glaubens||§4Aegis of Faith|mods|||A1
+netherman:music_disc_boss|die|§bSchallplatte||§bMusic Disc|mods|||A1
+netherman:music_disc_quar|die|§bSchallplatte||§bMusic Disc|mods|||A1
+netherman:music_disc_sacred|die|§bSchallplatte||§bMusic Disc|mods|||A1
+netherman:music_disc_maze|die|§bSchallplatte||§bMusic Disc|mods|||A1
+netherman:music_disc_azazel|die|§bSchallplatte||§bMusic Disc|mods|||A1
+netherman:music_disc_god|die|§bSchallplatte||§bMusic Disc|mods|||A1
+netherman:nether_spawner||Schwarzstein Sockel||Blackstone Socle|mods|||A1
+netherman:blackstone_column||Schwarzsteinsäule||Blackstone Column|mods|||A1
+netherman:pointed_blackstone|der|Spitzer Schwarzstein||Pointed Blackstone|mods|||A1
+netherman:blackstone_plant|die|Schwarzstein Pflanze||Blackstone Spur|mods|||A1
+netherman:grand_door|die|Grandiose Tür||Grand Door|mods|||A1
+netherman:crimson_web|das|Purpures Netz||Crimson Web|mods|||A1
+netherman:entrance||Heiliger Schleier||Sacred Veil|mods|||A1
+netherman:traphive||Fallennest||Traphive|mods|||A1
+netherman:mosaic_church|die|Kirchenmosaik||Church mosaic|mods|||A1
+netherman:statue_stand||Statue Azazels||Statue of Azazel|mods|||A1
+netherman:eye_block|der|Augenblock||Eye block|mods|||A1
+netherman:totemus||Totemus||Totemus|mods|||A1
+netherman:void_mid||Leere Mitte||Void Middle|mods|||A1
+netherman:void_corner||Leere Ecke||Void Corner|mods|||A1
+netherman:void_midcorner||Leere Line||Void Line|mods|||A1
+netherman:void_cave_mid||Leere Mitte||Void Middle|mods|||A1
+netherman:void_cave_corner||Leere Ecke||Void Corner|mods|||A1
+netherman:void_cave_midcorner||Leere Line||Void Line|mods|||A1
+netherman:voidnether_mid||Rote Leere Mitte||Red Void Middle|mods|||A1
+netherman:voidnether_corner||Rote Leere Ecke||Red Void Corner|mods|||A1
+netherman:voidnether_midcorner||Rote Leere Line||Red Void Line|mods|||A1
+netherman:blackstone_axon||Schwarzsteinaxon||Blackstone Axon|mods|||A1
+netherman:crimson_honey_block|der|Purpurer Honigblock||Crimson Honey Block|mods|||A1
+netherman:ghastly_nest|das|Ghastly Nest||Ghastly Nest|mods|||A1
+netherman:azazel_trophy||§4Azazels Maske||§4Azazel Mask|mods|||A1
+netherman:a_puzzle||§6[ᔑ]||§6[ᔑ]|mods|||A1
+netherman:z_puzzle||§6[⨅]||§6[⨅]|mods|||A1
+netherman:e_puzzle||§6[ᒷ]||§6[ᒷ]|mods|||A1
+netherman:l_puzzle||§6[ꖎ]||§6[ꖎ]|mods|||A1
+netherman:altar|der|Altar||Altar|mods|||A1
+netherman:labyrinth_teleport||Tor-Teleporter||Gate Teleporter|mods|||A1
+netherman:locker_nether|das|Nethersiegel||Nether Seal|mods|||A1
+netherman:samsonit_bell|die|Samsonit-Schnitzglocke||Samsonite Carving Bell|mods|||A1
+netherman:samsonit_eye||Samsonit-Schnitzauge||Samsonite Carving Eye|mods|||A1
+netherman:samsonit_key||Schlüsselloch||Keyhole|mods|||A1
+netherman:grand_door_part||Grandiose Tür-Teil||Grand Door Part|mods|||A1
+netherman:labyrinth_bellspawn||Tor-Teleporter||Gate Teleporter|mods|||A1
+netherman:maze_door||Labyrinthtür||Maze Door|mods|||A1
+netherman:totemus_hole|das|Regenbogen-Rätsel||Rainbow puzzle|mods|||A1
+netherman:face_puzzle_right_down|das|Gesichtsrätsel||Face Puzzle|mods|||A1
+netherman:face_puzzle_right_up|das|Gesichtsrätsel||Face Puzzle|mods|||A1
+netherman:face_puzzle_left_down|das|Gesichtsrätsel||Face Puzzle|mods|||A1
+netherman:face_puzzle_left_up|das|Gesichtsrätsel||Face Puzzle|mods|||A1
+netherman:samsonit||Samsonit||Samsonite|mods|||A1
+netherman:chiseled_samsonit||Gemeißelter Samsonit||Chiseled samsonite|mods|||A1
+netherman:cobbled_samsonit||Bruchsamsonit||Cobbled samsonite|mods|||A1
+netherman:cobbled_samsonit_slab|die|Bruchsamsonitstufe||Cobbled samsonite slab|mods|||A1
+netherman:cobbled_samsonit_stairs||Bruchsamsonittreppen||Cobbled samsonite stairs|mods|||A1
+netherman:cobbled_samsonit_wall||Bruchsamsonitwand||Cobbled samsonite wall|mods|||A1
+netherman:polished_samsonit||Polierter Samsonit||Polished samsonite|mods|||A1
+netherman:polished_samsonit_slab|die|Polierter Samsonitstufe||Polished samsonite slab|mods|||A1
+netherman:polished_samsonit_stairs||Polierte Samsonittreppen||Polished samsonite stairs|mods|||A1
+netherman:polished_samsonit_wall||Polierte Samsonitwand||Polished samsonite wall|mods|||A1
+netherman:samsonit_bricks|der|Samsonitziegel||Samsonite bricks|mods|||A1
+netherman:samsonit_bricks_slab|die|Samsonitziegelstufe||Samsonite brick slab|mods|||A1
+netherman:samsonit_bricks_stairs||Samsonitziegeltreppen||Samsonite brick stairs|mods|||A1
+netherman:samsonit_bricks_wall||Samsonitziegelwand||Samsonite brick wall|mods|||A1
+netherman:samsonit_tiles||Samsonitfliesen||Samsonite tiles|mods|||A1
+netherman:potent_magma||Potenzvolle Magma||Potent Magma|mods|||A1

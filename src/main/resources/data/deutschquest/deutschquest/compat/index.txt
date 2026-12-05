@@ -21,3 +21,17 @@ irons_spellbooks
 mowziesmobs
 born_in_chaos_v1
 cataclysm
+alexscaves
+netherman
+sophisticatedbackpacks
+sophisticatedstorage
+waystones
+terramity
+legendarycreatures
+opposing_force
+piglet_structures
+iss_magicfromtheeast
+scguns
+in2bubble_flying_unicorns
+tombstone
+relics

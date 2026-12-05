@@ -1,0 +1,39 @@
+# Reference modpack and how DeutschQuest treats each mod
+
+This is the modpack DeutschQuest is developed against (Forge 1.20.1). Other mods stay installed by the player; DeutschQuest ships none of them. "Tested" means the mod's jar was loaded on a dedicated server together with DeutschQuest and the log was checked. **No mod below has been seen in a graphical client.** CurseForge-only mods could not be downloaded in the development environment, so they are listed as *untested*; their content is still covered if its ids were known (names and quests only reference ids from the mod's jar or lang files).
+
+## Content mods (names, story entries, quests)
+
+| Mod | Version | German labels | Quests / story | Punishment mobs | Notes |
+|---|---|---|---|---|---|
+| Alex's Caves | 2.0.2 | 405 names (`compat/alexscaves`) | 19 work orders, 8 story entries (`Tiefe` chapter) | Bombers and machines blocked | Caves are triggered by biome / advancement ids from the jar |
+| Terramity | 0.9.8 | yes | 6 work orders, 3 story entries (`Abenteuer`) | `terramity:decoy` blocked | Four advancements of the mod (fairy, angel feather, opaline moonstone, ocarina) do not load in this version (their parent is a deleted element), so they have no quests |
+| Cult of Azazel (`netherman`) | 1.1.4.12 | 106 names | - | all blocked (scripted fights) | |
+| Legendary Creatures | 1.1.3.2 | yes | - | uses the generic filter | |
+| Opposing Force | 2.0.3 | yes | - | uses the generic filter | |
+| Piglet Structures | 2.954 (tested: 1.455) | yes | - | all blocked | structures only; version 2.954 untested |
+| ISS: Magic From The East | 1.1.3 | yes | - | - | needs Iron's Spells |
+| Scorched Guns | 0.5.5 | yes | - | - | needs Framework; **untested** |
+| Flying Unicorns | 2.3 | yes (`in2bubble_flying_unicorns`) | - | - | |
+| Corail Tombstone | 9.1.5 | yes | - | - | graves; DeutschQuest keeps its own death logic off |
+| Relics | 0.8.0.13 | yes (items) | 5 work orders | - | earlier versions had quests only |
+| Iron's Spells 'n Spellbooks | 3.16.4 | yes | yes | - | |
+| Born in Chaos / Cataclysm / Mowzie's Mobs / Dungeon Crawl / Artifacts | 1.7.5 / 3.31 / 1.8.2 / 2.3.15 / see jar | yes | yes | filtered, see `docs/INTEGRATIONS.md` | |
+| Sophisticated Backpacks / Storage | 3.26 / 1.5 | 52 / 59 names | - | - | the storage report reads their item handlers |
+| Waystones (+ Balm) | 14.1.21 | 29 names | - | - | teleport requires a correct answer |
+| Summoners | 1.0.1 | not needed | - | all blocked (`summoners:*`) | minion mod: its mobs bring their own helpers, which would multiply a punishment |
+
+## Everything else in the list
+
+| Group | Mods | Status |
+|---|---|---|
+| Quests | FTB Library, FTB Quests 2001.4.22, FTB Teams, Architectury | integrated; chapters written at start-up |
+| Information | Jade 11.13.3, Jade Addons, JEI, JER, Better Advancements, Durability Tooltip, AppleSkin, Overflowing Bars, Pick Up Notifier, Explorer's Compass, Nature's Compass, Xaero's Minimap / World Map | Jade integrated (German name); tooltip mods show our German names; compasses and maps need no hook |
+| Quality of life | Right Click Harvest, Easy Magic, Easy Shulker Boxes, Fast Workbench, Visual Workbench, Polymorph, Double Doors, Cut Through, Leaves Be Gone, Mouse Tweaks, Controlling, TrashSlot, ClientSort, Tom's Simple Storage, Not Enough Recipe Book | Right Click Harvest integrated; the others need no hook |
+| Gameplay | Curios, Artifacts, Apothic Attributes, AttributeFix, Caelus API, Clumps, Placebo, Collective, Opposing Force | no code; content only where listed above |
+| Performance | Embeddium, ImmediatelyFast, Dynamic FPS, EntityCulling, FerriteCore, ModernFix, Radium, Saturn, Fast Paintings, Smooth Boot, Neruina, spark, Chunky, Crash Assistant | client or server only; nothing to hook |
+| Libraries | Balm, Citadel, Cloth Config, Configured, Cupboard, Framework, GeckoLib, GTBC's SpellLib, ISS lib, JamLib, LionfishAPI, MezzConfig, Moonlight, OctoLib, Patchouli, Player Animator, Puzzles Lib, Searchables, SuperMartijn642's Config Library | nothing to hook |
+| World | Dungeon Crawl, Piglet, No Structure Overlap, Legendary Creatures, Born in Chaos, Cataclysm | structures show up in story entries and chest questions |
+| Loot | Lootintegrations (base, Born in Chaos, Cataclysm, Dungeon Crawl, Piglet), RAR-Compat, SomakeSpells, T.O Magic 'n Extras | CurseForge-only; **untested**. Loot tables are read from the registry, so chest questions apply to them as long as the container uses a loot table |
+
+The list the player gave also contains `DeutschQuest 3.0.0`; the current version is newer, replace the jar.

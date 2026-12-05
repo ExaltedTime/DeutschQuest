@@ -15,6 +15,8 @@
 | Sophisticated Storage / Backpacks, Tom's Simple Storage, Easy Shulker Boxes | nothing to hook | The storage report reads any block entity that exposes an item handler, which the storage mods do |
 | Easy Magic, Polymorph, Pick Up Notifier, Better Advancements, Xaero's Minimap / World Map, performance and library mods | nothing to hook | Standard events, tooltips and advancements only |
 
+See also [MODLIST.md](MODLIST.md) for the full reference pack and per-mod status.
+
 Supported **content** mods (story entries, quest chains, German names) are listed at the end. The mod only loads what is installed.
 
 ## FTB Quests

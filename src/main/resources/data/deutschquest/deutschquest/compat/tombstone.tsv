@@ -1,0 +1,5 @@
+# German names for tombstone (hand-translated; the mod ships no German translation). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+tombstone:grave_guardian|der|Grabwächter||Grave Guardian|mods|||A1
+tombstone:spectral_wolf|der|Geisterwolf||Spectral Wolf|mods|||A1
+tombstone:flying_carpet|der|Fliegender Teppich||Flying Carpet|mods|||A1

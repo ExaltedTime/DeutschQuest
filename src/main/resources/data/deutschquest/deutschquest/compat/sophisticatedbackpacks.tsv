@@ -1,0 +1,54 @@
+# German names for sophisticatedbackpacks: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+sophisticatedbackpacks:backpack|der|Rucksack||Backpack|mods|||A1
+sophisticatedbackpacks:iron_backpack|der|Eiserner Rucksack||Iron Backpack|mods|||A1
+sophisticatedbackpacks:gold_backpack|der|Goldener Rucksack||Gold Backpack|mods|||A1
+sophisticatedbackpacks:diamond_backpack|der|Diamant-Rucksack||Diamond Backpack|mods|||A1
+sophisticatedbackpacks:netherite_backpack|der|Netherit-Rucksack||Netherite Backpack|mods|||A1
+sophisticatedbackpacks:upgrade_base||Upgrade-Basis||Upgrade Base|mods|||A1
+sophisticatedbackpacks:pickup_upgrade||Pickup-Upgrade||Pickup Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_pickup_upgrade||Erweitertes Pickup-Upgrade||Advanced Pickup Upgrade|mods|||A1
+sophisticatedbackpacks:filter_upgrade||Filter-Upgrade||Filter Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_filter_upgrade||Erweitertes Filter-Upgrade||Advanced Filter Upgrade|mods|||A1
+sophisticatedbackpacks:magnet_upgrade||Magnet-Upgrade||Magnet Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_magnet_upgrade||Erweitertes Magnet-Upgrade||Advanced Magnet Upgrade|mods|||A1
+sophisticatedbackpacks:feeding_upgrade||Futter-Upgrade||Feeding Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_feeding_upgrade||Erweitertes Futter-Upgrade||Advanced Feeding upgrade|mods|||A1
+sophisticatedbackpacks:compacting_upgrade||Presse-Upgrade||Compacting Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_compacting_upgrade||Erweitertes Presse-Upgrade||Advanced Compacting Upgrade|mods|||A1
+sophisticatedbackpacks:void_upgrade||Leere-Upgrade||Void Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_void_upgrade||Erweitertes Leere-Upgrade||Advanced Void Upgrade|mods|||A1
+sophisticatedbackpacks:restock_upgrade||Auffüll-Upgrade||Restock Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_restock_upgrade||Erweitertes Auffüll-Upgrade||Advanced Restock Upgrade|mods|||A1
+sophisticatedbackpacks:deposit_upgrade||Lager-Upgrade||Deposit Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_deposit_upgrade||Erweitertes Lager-Upgrade||Advanced Deposit Upgrade|mods|||A1
+sophisticatedbackpacks:refill_upgrade||Nachfüll-Upgrade||Refill Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_refill_upgrade||Erweitertes Nachfüll-Upgrade||Advanced Refill Upgrade|mods|||A1
+sophisticatedbackpacks:inception_upgrade||Inception-Upgrade||Inception Upgrade|mods|||A1
+sophisticatedbackpacks:everlasting_upgrade||Ewiges Upgrade||Everlasting Upgrade|mods|||A1
+sophisticatedbackpacks:smelting_upgrade||Ofen-Upgrade||Smelting Upgrade|mods|||A1
+sophisticatedbackpacks:auto_smelting_upgrade||Auto-Ofen-Upgrade||Auto-smelting Upgrade|mods|||A1
+sophisticatedbackpacks:smoking_upgrade||Räucherofen-Upgrade||Smoking Upgrade|mods|||A1
+sophisticatedbackpacks:auto_smoking_upgrade||Auto-Räucherofen-Upgrade||Auto-smoking Upgrade|mods|||A1
+sophisticatedbackpacks:blasting_upgrade||Schmelzofen-Upgrade||Blasting Upgrade|mods|||A1
+sophisticatedbackpacks:auto_blasting_upgrade||Auto-Schmelzofen-Upgrade||Auto-blasting Upgrade|mods|||A1
+sophisticatedbackpacks:crafting_upgrade||Werkbank-Upgrade||Crafting Upgrade|mods|||A1
+sophisticatedbackpacks:stonecutter_upgrade||Steinsäge-Upgrade||Stonecutter Upgrade|mods|||A1
+sophisticatedbackpacks:jukebox_upgrade||Jukebox-Upgrade||Jukebox Upgrade|mods|||A1
+sophisticatedbackpacks:stack_upgrade_tier_1||Stack-Upgrade Stufe 1||Stack Upgrade Tier 1|mods|||A1
+sophisticatedbackpacks:stack_upgrade_tier_2||Stack-Upgrade Stufe 2||Stack Upgrade Tier 2|mods|||A1
+sophisticatedbackpacks:stack_upgrade_tier_3||Stack-Upgrade Stufe 3||Stack Upgrade Tier 3|mods|||A1
+sophisticatedbackpacks:stack_upgrade_tier_4||Stack-Upgrade Stufe 4||Stack Upgrade Tier 4|mods|||A1
+sophisticatedbackpacks:battery_upgrade||Akku-Upgrade||Battery Upgrade|mods|||A1
+sophisticatedbackpacks:tank_upgrade||Tank-Upgrade||Tank Upgrade|mods|||A1
+sophisticatedbackpacks:pump_upgrade||Pumpen-Upgrade||Pump Upgrade|mods|||A1
+sophisticatedbackpacks:xp_pump_upgrade||XP-Pumpen-Upgrade||Experience Pump Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_pump_upgrade||Erweitertes Pumpen-Upgrade||Advanced Pump Upgrade|mods|||A1
+sophisticatedbackpacks:tool_swapper_upgrade||Werkzeugtausch-Upgrade||Tool Swapper Upgrade|mods|||A1
+sophisticatedbackpacks:advanced_tool_swapper_upgrade||Erweitertes Werkzeugtausch-Upgrade||Advanced Tool Swapper Upgrade|mods|||A1
+sophisticatedbackpacks:anvil_upgrade||Amboss-Upgrade||Anvil Upgrade|mods|||A1
+sophisticatedbackpacks:backpack|der|Rucksack||Backpack|mods|||A1
+sophisticatedbackpacks:iron_backpack|der|Eiserner Rucksack||Iron Backpack|mods|||A1
+sophisticatedbackpacks:gold_backpack|der|Goldener Rucksack||Gold Backpack|mods|||A1
+sophisticatedbackpacks:diamond_backpack|der|Diamant-Rucksack||Diamond Backpack|mods|||A1
+sophisticatedbackpacks:netherite_backpack|der|Netherite-Rucksack||Netherite Backpack|mods|||A1

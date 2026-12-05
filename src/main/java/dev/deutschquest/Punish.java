@@ -48,7 +48,11 @@ public final class Punish {
     private static final List<String> BUILT_IN_BLOCK = List.of(
             "born_in_chaos_v1:*_not_despawn", "born_in_chaos_v1:*_minion", "born_in_chaos_v1:*_assistant", "born_in_chaos_v1:siamese_*",
             "born_in_chaos_v1:dark_vortex", "born_in_chaos_v1:scarlet_persecutor",
-            "cataclysm:lionfish", "cataclysm:urchinkin", "cataclysm:symbiocto", "cataclysm:deepling_angler");
+            "cataclysm:lionfish", "cataclysm:urchinkin", "cataclysm:symbiocto", "cataclysm:deepling_angler",
+            // Alex's Caves: radioactive/explosive or mining-machine mobs and ones that need their own cave to behave
+            "alexscaves:nucleeper", "alexscaves:gumbeeper", "alexscaves:boundroid_winch", "alexscaves:mine_guardian", "alexscaves:radgill",
+            // Terramity: decoys are helper entities; Cult of Azazel and Piglet Structures have scripted encounters
+            "terramity:decoy", "netherman:*", "piglet_structures:*", "summoners:*");
 
     private record Candidate(EntityType<?> type, float health, String ns) {}
 

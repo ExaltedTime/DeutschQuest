@@ -50,6 +50,7 @@ Players never need a command. The chat commands that exist (`/deutsch …`) are 
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `settings.json`, the in-game menu, key bindings, operator commands, per-player options |
 | [docs/CONTENT.md](docs/CONTENT.md) | Data formats (vocabulary, grammar, practice, story entries, quests, gates, structures) and how to add your own content |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | FTB Quests, Waystones, Jade, loot modifier, Corail Tombstone and the mods that were checked but not integrated |
+| [docs/MODLIST.md](docs/MODLIST.md) | The reference modpack: every mod, its version and how DeutschQuest treats it |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code tour: every class, the question lifecycle, networking, persistence, startup order |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Building, the ForgeGradle 7 notes, running a real test server, regenerating data, adding an integration |
 | [docs/TESTING.md](docs/TESTING.md) | The test setup, the test hooks, what was verified, known gaps |
