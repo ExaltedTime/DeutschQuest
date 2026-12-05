@@ -1,0 +1,18 @@
+# More connectors and subordinate clauses (focus of the Lesehalle). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|konnektor|Der Rat tagte lange, ____ keine Einigung erzielt wurde. (Gegensatz)|obwohl||obwohl = Gegensatz.|obwohl = contrast.
+B2|konnektor|Das Dorf wurde evakuiert, ____ der Fluss über die Ufer trat. (Grund)|weil||weil = Grund.|weil = reason.
+C1|konnektor|Die Stadt spart, ____ die Schulden sinken. (Zweck)|damit||damit = Zweck (mit anderem Subjekt).|damit = purpose.
+C1|konnektor|Er sparte Wasser, ____ er den Brunnen abdeckte. (Mittel)|indem||indem = Mittel, Art und Weise.|indem = means.
+C1|konnektor|Es regnete so stark, ____ die Straße überflutet wurde. (Folge)|dass||so ..., dass = Folge.|so ..., dass = result.
+C1|konnektor|____ der Rat zustimmt, kann der Bau beginnen. (Bedingung)|Sofern||sofern = unter der Bedingung, dass.|sofern = provided that.
+C1|konnektor|Die Sitzung wurde vertagt, ____ keine Einigung in Sicht war. (Grund, schriftlich)|da||da = bekannter Grund (schriftsprachlich).|da = known reason.
+C1|konnektor|Der Rat entschied, ____ er die Folgen kannte. (Gegensatz, Verb am Ende)|ohne dass||ohne dass = Gegenteil der Erwartung.|ohne dass = without.
+C1|konnektor|Der Rat entschied, ____ die Folgen zu prüfen. (ohne + zu)|ohne||ohne ... zu + Infinitiv (gleiches Subjekt).|ohne ... zu + infinitive.
+C1|konnektor|____ der Rat tagt, schweigt die Stadt. (zeitgleich)|Während||während = gleichzeitig.|während = simultaneously.
+C1|nebensatz|Welcher Satz ist richtig?|Er ging nach Hause, weil er müde war.|Er ging nach Hause, weil er müde war./Er ging nach Hause, weil war er müde./Er ging nach Hause, weil er war müde.|weil-Satz: Verb am Ende.|weil-clause: verb last.
+C1|nebensatz|Welcher Satz ist richtig?|Obwohl es regnete, gingen wir hinaus.|Obwohl es regnete, gingen wir hinaus./Obwohl es regnete, wir gingen hinaus./Obwohl regnete es, gingen wir hinaus.|Nach dem Nebensatz: Verb an erster Stelle.|after the subordinate clause: the verb comes first.
+C1|nebensatz|Welcher Konnektor drückt einen Gegensatz aus?|während|während/weil/damit|Während kann auch einen Gegensatz ausdrücken: Er arbeitet, während sie faulenzt.|während can also mean contrast.
+C1|nebensatz|Welcher Konnektor passt: Wir bleiben im Haus, ____ es regnet.|solange|solange/obwohl/damit|solange = so lange wie.|solange = as long as.
+C1|nebensatz|Welcher Konnektor passt: ____ er krank war, kam er zur Arbeit.|Obwohl|Obwohl/Weil/Damit|obwohl = Gegensatz.|obwohl = contrast.
+C1|nebensatz|Welche Verbindung drückt einen Zweck aus?|damit|damit/weil/obwohl|damit/um ... zu = Zweck.|damit/um ... zu = purpose.

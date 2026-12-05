@@ -1,0 +1,34 @@
+# Assumptions and modal verbs (focus of the Karawanserei). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|vermutung|Der Händler ist noch nicht da. Er ____ den Weg verpasst haben. (Vermutung, sehr sicher)|muss||müssen + Perfekt-Infinitiv: sichere Schlussfolgerung.|müssen + perfect infinitive: confident inference.
+B2|vermutung|Die Karawane ____ morgen eintreffen. (wahrscheinlich)|dürfte||dürfte = wahrscheinlich.|dürfte = probably.
+B2|vermutung|Das Wasser ____ bald zu Ende sein. (möglich)|könnte||könnte = möglich, aber unsicher.|könnte = possible but uncertain.
+C1|vermutung|Der Scheich ____ sehr reich sein. (man sagt)|soll||sollen = es heißt, dass; Information von anderen.|sollen = it is said; hearsay.
+C1|vermutung|Sie ____ gestern angekommen sein. (Vermutung, in der Vergangenheit)|dürfte||dürfte + Perfekt-Infinitiv.|dürfte + perfect infinitive.
+B2|vermutung|Er ____ schon ein Jahr lang unterwegs sein. (sehr wahrscheinlich)|muss||Er muss schon ein Jahr unterwegs sein.|er muss schon ein Jahr unterwegs sein.
+B2|vermutung|Hinter den Dünen ____ eine Oase liegen. (vielleicht)|könnte||könnte = Möglichkeit.|könnte = possibility.
+C1|vermutung|Der Führer ____ die Strecke gut kennen. (er sagt es selbst)|will||wollen: Behauptung des Subjekts.|wollen: claim of the subject.
+B2|vermutung|Die Kamele ____ müde sein. (vermutlich)|dürften||dürfte/dürften = vermutlich.|dürfte/dürften = presumably.
+C1|vermutung|Der Sturm ____ die Spuren verweht haben. (vermutlich)|dürfte||dürfte + Perfekt-Infinitiv.|dürfte + perfect infinitive.
+C1|vermutung|Der Brunnen ____ vor Jahren versiegt sein. (Gerücht)|soll||sollen = Gerücht.|sollen = rumour.
+B2|vermutung|Welcher Satz drückt eine sichere Vermutung aus?|Er muss schon angekommen sein.|Er muss schon angekommen sein./Er könnte schon angekommen sein./Er soll schon angekommen sein.|müssen = fast sicher; könnte = möglich; soll = Gerücht.|müssen = almost certain; könnte = possible; soll = hearsay.
+B2|vermutung|Welcher Satz drückt ein Gerücht aus?|Der Händler soll Gold gefunden haben.|Der Händler soll Gold gefunden haben./Der Händler muss Gold gefunden haben./Der Händler darf Gold gefunden haben.|sollen + Perfekt-Infinitiv: man sagt, dass er es hat.|sollen + perfect infinitive: it is said that.
+C1|vermutung|Welche Aussage ist am unsichersten?|Er könnte der Dieb sein.|Er könnte der Dieb sein./Er dürfte der Dieb sein./Er muss der Dieb sein.|könnte < dürfte < muss.|könnte < dürfte < muss.
+C1|vermutung|Welcher Ausdruck passt: Er ist ____ krank. (Vermutung)|wohl|wohl/gestern/zwar|wohl = vermutlich.|wohl = presumably.
+B2|vermutung|Bei Sonnenuntergang ____ die Karawane sicher da sein. (Vermutung)|wird||Futur I kann eine Vermutung ausdrücken: wird sicher da sein.|Futur I can express an assumption.
+C1|vermutung|Er ____ wohl krank gewesen sein. (Futur I + Perfekt)|wird||wird + Perfekt-Infinitiv: Vermutung über die Vergangenheit.|wird + perfect infinitive: assumption about the past.
+C1|vermutung|Sie wird die Nachricht ____ haben. (vermutlich bereits erhalten)|erhalten||wird ... erhalten haben: Vermutung über die Vergangenheit.|wird ... erhalten haben: assumption about the past.
+C1|vermutung|Der Händler ____ den Preis erhöht haben. (Gerücht)|soll||sollen: es heißt, dass.|sollen: it is said that.
+B2|vermutung|Die Straße ____ gesperrt sein. (anscheinend)|dürfte||dürfte = vermutlich.|dürfte = presumably.
+B2|vermutung|Das Lager ____ in einer Stunde erreicht sein. (möglich)|könnte||könnte = möglich.|könnte = possible.
+C1|vermutung|Er behauptet, er ____ alle Wege durch die Wüste kennen. (will)|wolle||Konjunktiv I in der indirekten Rede.|subjunctive I in reported speech.
+C1|vermutung|Er ____ unmöglich allein gereist sein. (Schlussfolgerung: nicht möglich)|kann||nicht können + Perfekt-Infinitiv: Es ist unmöglich, dass ...|nicht können + perfect infinitive: it is impossible that.
+C1|vermutung|Sie ____ den Termin vergessen haben. (nicht sicher, möglich)|könnte||könnte + Perfekt-Infinitiv.|könnte + perfect infinitive.
+C1|vermutung|Er ____ nicht der Täter sein. (Ich schließe das aus.)|kann||kann nicht sein = ausgeschlossen.|kann nicht sein = ruled out.
+C1|vermutung|Es ____ sein, dass er sich verirrt hat. (möglich)|kann||Es kann sein, dass ...|es kann sein, dass ...
+B2|vermutung|Welches Wort drückt Vermutung aus?|vielleicht|vielleicht/bestimmt nicht/leider|vielleicht = möglicherweise.|vielleicht = maybe.
+B2|vermutung|Welches Modalverb drückt eine Möglichkeit aus?|könnte|könnte/müsste/sollte|können/könnte = Möglichkeit.|können/könnte = possibility.
+C1|vermutung|Er ____ gestern abgereist sein, aber niemand hat ihn gesehen. (Gerücht)|soll||sollen + Perfekt-Infinitiv: Es wird erzählt, dass er abgereist ist.|sollen + perfect infinitive.
+C1|vermutung|Die Behörde ____ den Antrag längst bearbeitet haben. (sicher)|muss||müssen + Perfekt-Infinitiv.|müssen + perfect infinitive.
+C1|vermutung|Bei diesem Wetter ____ er nicht gekommen sein. (wohl nicht)|dürfte||dürfte + nicht.|dürfte + nicht.
+B2|vermutung|Die Händler ____ aus dem Norden kommen. (man sagt)|sollen||Pluralform: sollen.|plural: sollen.

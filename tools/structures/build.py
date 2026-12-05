@@ -1,8 +1,8 @@
 from sg import *
 BOOKS = {
- 'lesehalle': ('Fundstück: Konjunktiv II', ['Wer die Halle liest, wird klüger.\n\nKonjunktiv II:\nWenn ich Zeit hätte, würde ich mehr lesen.','Irreale Wünsche und Bedingungen\nbrauchen "hätte", "wäre", "würde" + Infinitiv.']),
- 'wortturm': ('Fundstück: Nominalstil', ['Der Turm der Wörter.\n\nVerbalstil: Man untersucht, ob es Fehler gibt.\nNominalstil: Die Untersuchung auf Fehler.','Nominalisierungen machen Texte dichter und formeller.']),
- 'brunnen': ('Fundstück: Passiv', ['Aus dem Brunnen wird Wasser geschöpft.\n\nVorgangspassiv: werden + Partizip II\nZustandspassiv: sein + Partizip II','Der Brunnen ist gebaut worden.']),
+ 'lesehalle': ('Fundstück: Konnektoren', ['Wer die Halle liest, wird klüger.\n\nKonnektoren verbinden Gedanken:\nweil, obwohl, damit, sodass, falls','Nach dem Nebensatz steht das Verb am Ende; der Hauptsatz beginnt dann mit dem Verb.']),
+ 'wortturm': ('Fundstück: Konjunktiv I', ['Der Turm der Wörter.\n\nIndirekte Rede:\nEr sagte, er sei müde.\nSie meinte, man habe alles gesehen.','Der Konjunktiv I gibt wieder, ohne zu bestätigen.']),
+ 'brunnen': ('Fundstück: Präpositionen', ['Aus dem Brunnen wird Wasser geschöpft.\n\nwarten auf + Akk.\nAngst haben vor + Dat.','Verben und Nomen verlangen eine feste Präposition. Lernen Sie sie als Block.']),
 }
 def ruin():
     t=T(11,7,11,'lesehalle')

@@ -124,8 +124,7 @@ Every find goes into the **notebook** (a button in the top right corner of the i
 
 ## Structures and books
 
-* **Three ruins, six layouts each** generate in the overworld (the original hand-built one plus five generated variants per ruin with different size, material, decay, floor plan, furnishing, signs and a different book/grammar topic): the *Lesehalle* (lectern with a book, a chest), the *Wortturm* (a tall tower with a book at the top and loot) and
-  the *Sprachbrunnen* (a fountain with a lectern about the passive). Each has a story entry and a quest, candles and lanterns, and **people who live there** ([INHABITANTS.md](INHABITANTS.md)).
+* **Nine sites, six layouts each** generate in the overworld; each site teaches one grammar focus and belongs to one scenario (table in [INHABITANTS.md](INHABITANTS.md) and the changelog, data in `foci.json`): Lesehalle (connectors), Ratshaus (nominal style), Wortturm (subjunctive I), Wetterstation (subjunctive II), Bergstation (tenses), Karawanserei (assumptions), Sprachbrunnen (prepositions), Kornspeicher (passive), Lagerhaus (relative clauses). Every layout has a lectern with a book about one aspect of the focus, loot, signs, candles and lanterns, and **people who live there**. The lectern and the people offer *Schwerpunkt erklären* and a round of five exercises of the focus.
 * **Books in vanilla chests.** A global loot modifier adds a written book "Fundstück: …" (the structure's text plus a *Merksatz* page) with
   `structureBookChance` (default 35 %) to the chests of villages, mineshafts, strongholds, pyramids, temples, outposts, mansions, shipwrecks, ruined portals, igloos,
   bastions, nether fortresses, end cities, ancient cities, buried treasure, ocean ruins and trail-ruin archaeology. No new item is added.

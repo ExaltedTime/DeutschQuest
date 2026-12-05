@@ -1,0 +1,32 @@
+# Relative clauses and participle attributes (focus of the Lagerhaus). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|relativ|Die Kisten, ____ im Keller stehen, sind leer.|die||Nominativ Plural: die.|nominative plural: die.
+B2|relativ|Der Mann, ____ das Lager verwaltet, heißt Beck.|der||Nominativ Maskulin: der.|nominative masculine: der.
+B2|relativ|Die Waren, ____ wir bestellt haben, sind angekommen.|die||Akkusativ Plural: die.|accusative plural: die.
+C1|relativ|Das Regal, in ____ die Werkzeuge liegen, ist alt.|dem||Präposition + Dativ Neutrum: in dem.|preposition + dative neuter: in dem.
+C1|relativ|Die Kollegin, ____ ich den Schlüssel gegeben habe, ist krank.|der||Dativ Femininum: der.|dative feminine: der.
+C1|relativ|Der Händler, ____ Waren wir prüfen, ist unzuverlässig.|dessen||Genitiv Maskulin: dessen.|genitive masculine: dessen.
+C1|relativ|Die Firma, ____ Lager abgebrannt ist, braucht neue Waren.|deren||Genitiv Femininum: deren.|genitive feminine: deren.
+C1|relativ|Alles, ____ im Lager fehlt, muss bestellt werden.|was||Nach alles/nichts/etwas: was.|after alles/nichts/etwas: was.
+C1|relativ|Das Einzige, ____ wir noch brauchen, ist ein Stempel.|was||Nach Superlativ und „das Einzige“: was.|after superlatives and das Einzige: was.
+C1|relativ|Er hat gelogen, ____ mich sehr geärgert hat.|was||Bezug auf den ganzen Satz: was.|referring to the whole clause: was.
+C1|relativ|Die Stadt, ____ ich arbeite, liegt im Norden.|in der/wo||Ortsangabe: in der oder wo.|place: in der or wo.
+C1|relativ|Der Mann, mit ____ ich gesprochen habe, ist der Verwalter.|dem||mit + Dativ: mit dem.|mit + dative: mit dem.
+B2|relativ|Welcher Satz ist richtig?|Die Frau, die dort steht, ist die Verwalterin.|Die Frau, die dort steht, ist die Verwalterin./Die Frau, der dort steht, ist die Verwalterin./Die Frau, den dort steht, ist die Verwalterin.|Relativpronomen: Genus des Bezugsworts, Kasus des Relativsatzes.|relative pronoun: gender of the antecedent, case of the clause.
+C1|partizip|Die im Keller ____ Kisten sind leer. (stehen, Partizip I)|stehenden||Partizip I + Endung: stehende Kisten = Kisten, die stehen.|participle I + ending.
+C1|partizip|Die gestern ____ Waren sind schon verpackt. (liefern, Partizip II)|gelieferten||Partizip II + Endung: gelieferte Waren = Waren, die geliefert wurden.|participle II + ending.
+C1|partizip|Das ____ Lager ist leer. (aufräumen, Partizip II)|aufgeräumte||aufgeräumtes Lager.|tidied up warehouse.
+C1|partizip|Der Bericht enthält die ____ Zahlen. (zählen, Partizip II)|gezählten||die gezählten Zahlen.|the counted numbers.
+C1|partizip|Die zu ____ Mängel müssen gemeldet werden. (beheben)|behebenden||zu + Partizip I = muss/kann + Passiv: die zu behebenden Mängel.|zu + participle I = must be fixed.
+C1|partizip|Die Kisten, die im Regal stehen = die im Regal ____ Kisten.|stehenden||Das Partizip ersetzt den Relativsatz.|the participle replaces the relative clause.
+C1|partizip|Welche Form passt: der ____ Bote (laufen, Partizip I)|laufende|laufende/gelaufene/gelaufen|Partizip I beschreibt eine gleichzeitige Handlung.|participle I describes simultaneous action.
+C1|partizip|Welche Form passt: die ____ Lieferung (verspäten, Partizip II)|verspätete|verspätete/verspätende/zu verspätende|Partizip II: Ergebnis; die verspätete Lieferung.|participle II: result.
+C1|partizip|Aus dem Relativsatz wird ein Attribut: Die Waren, die gestern angekommen sind → die gestern ____ Waren.|angekommenen||Perfektpartizip mit sein: angekommen.|perfect participle with sein.
+B2|wortstellung|Heute ____ der Verwalter die Kisten. (zählen, Satzbau: Verb an Position 2)|zählt||Das konjugierte Verb steht im Hauptsatz an Position 2.|finite verb in position 2.
+B2|wortstellung|Gestern hat der Verwalter die Kisten ____. (zählen)|gezählt||Das Partizip steht am Ende.|the participle at the end.
+C1|wortstellung|Er sagte, dass er die Kisten gezählt ____. (haben)|hat||Im dass-Satz steht das konjugierte Verb am Ende.|in a dass-clause the finite verb comes last.
+C1|wortstellung|Weil die Kisten leer ____, bestellen wir neu. (sein)|sind||Nebensatz: Verb am Ende.|subordinate clause: verb last.
+C1|wortstellung|Welcher Satz ist richtig?|Obwohl es spät war, arbeitete er weiter.|Obwohl es spät war, arbeitete er weiter./Obwohl es war spät, arbeitete er weiter./Obwohl es spät war, er arbeitete weiter.|Nach dem Nebensatz folgt im Hauptsatz das Verb direkt.|after the subordinate clause the main clause starts with the verb.
+C1|wortstellung|Welcher Satz ist richtig?|Das Lager, das gestern geschlossen wurde, öffnet morgen wieder.|Das Lager, das gestern geschlossen wurde, öffnet morgen wieder./Das Lager, das wurde gestern geschlossen, öffnet morgen wieder./Das Lager, das gestern wurde geschlossen, öffnet morgen wieder.|Relativsatz: das Verb am Ende.|relative clause: verb last.
+C1|wortstellung|Welcher Satz ist richtig?|Er fragte, ob das Lager geöffnet ist.|Er fragte, ob das Lager geöffnet ist./Er fragte, ob ist das Lager geöffnet./Er fragte, ob das Lager ist geöffnet.|ob-Satz: Verb am Ende.|ob-clause: verb last.
+C1|wortstellung|Welcher Satz ist richtig?|Wenn ich Zeit hätte, würde ich helfen.|Wenn ich Zeit hätte, würde ich helfen./Wenn ich hätte Zeit, würde ich helfen./Wenn hätte ich Zeit, würde ich helfen.|Nebensatz: Verb am Ende; dann Hauptsatz mit Verb zuerst.|subordinate first, then the main clause with the verb first.

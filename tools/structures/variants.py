@@ -16,26 +16,26 @@ PALETTES = {
 
 # Each variant carries a different book: (title, [pages]). Pages are plain text; the game shows them in the lectern.
 BOOKS = {
- 'lesehalle': [
-  ('Fundstück: Relativsätze', ['Wer die Halle liest, wird klüger.\n\nRelativsatz:\nDas Buch, das ich suche, liegt hier.', 'Mit Präposition:\nDie Regale, in denen Bücher stehen, sind alt.']),
-  ('Fundstück: Konnektoren', ['Wörter, die Sätze verbinden:\n\nobwohl – Gegensatz\ndeshalb – Folge\ndamit – Zweck', 'Nach „deshalb“ steht das Verb an zweiter Stelle:\nEs regnet, deshalb bleiben wir hier.']),
-  ('Fundstück: Indirekte Rede', ['Er sagt: „Ich habe Zeit.“\nEr sagt, er habe Zeit.', 'Der Konjunktiv I gibt wieder, was andere sagen: er habe, er sei, er gehe.']),
-  ('Fundstück: Passiv', ['Vorgang: Das Buch wird gelesen.\nZustand: Das Buch ist gelesen.', 'Mit Modalverb:\nDas Buch muss gelesen werden.']),
-  ('Fundstück: Wortbildung', ['Aus Verben werden Nomen:\nlesen → das Lesen, die Lektüre', 'Aus Nomen werden Adjektive:\nder Wert → wertvoll, wertlos']),
+ 'lesehalle': [  # focus: Konnektoren und Nebensätze
+  ('Fundstück: Gegensatz', ['Wer die Halle liest, wird klüger.\n\nobwohl, während, zwar … aber\n\nObwohl es dunkel ist, lesen wir.', 'Nach „obwohl“ steht das Verb am Ende.\nDanach beginnt der Hauptsatz mit dem Verb.']),
+  ('Fundstück: Grund und Folge', ['weil, da – Grund\ndeshalb, darum – Folge\nsodass, so … dass – Folge', 'Es regnet, deshalb bleiben wir hier.\nWeil es regnet, bleiben wir hier.']),
+  ('Fundstück: Bedingung', ['wenn, falls, sofern – Bedingung\nes sei denn – Ausnahme\nandernfalls – sonst', 'Falls es regnet, bleiben wir.\nWir bleiben, es sei denn, es klart auf.']),
+  ('Fundstück: Zweck und Mittel', ['damit – Zweck, anderes Subjekt\num … zu – Zweck, gleiches Subjekt\nindem – Mittel', 'Er liest viel, um besser zu schreiben.\nEr lernt, indem er liest.']),
+  ('Fundstück: Zeit', ['nachdem – davor\nbevor – danach\nwährend – gleichzeitig\nsobald – gleich danach', 'Nachdem er gelesen hatte, schlief er ein.\nBevor er schlief, löschte er das Licht.']),
  ],
- 'wortturm': [
-  ('Fundstück: Partizipien', ['Der Turm der Wörter.\n\nPartizip I: die steigende Treppe\nPartizip II: die gebaute Treppe', 'Erweitert: die von Generationen betretene Treppe = die Treppe, die von Generationen betreten wurde.']),
-  ('Fundstück: Genitiv', ['Der Genitiv zeigt Besitz:\ndas Buch des Gelehrten\ndie Tür der Bibliothek', 'Präpositionen mit Genitiv:\nwegen, trotz, während, anstatt']),
-  ('Fundstück: Futur II', ['Futur II: werden + Partizip II + haben/sein.', 'Es drückt oft eine Vermutung aus:\nEr wird schon gegangen sein.']),
-  ('Fundstück: Funktionsverben', ['Verbindungen aus Nomen und Verb:\nin Betracht ziehen = bedenken\nzur Verfügung stehen = verfügbar sein', 'Sie klingen formeller als das einfache Verb.']),
-  ('Fundstück: Temporalsätze', ['nachdem – davor liegt etwas\nbevor – danach folgt etwas\nsobald – gleich danach', 'Nachdem er gegangen war, wurde es still.\nBevor er ging, sagte er nichts.']),
+ 'wortturm': [  # focus: Konjunktiv I
+  ('Fundstück: Bildung', ['Der Turm der Wörter.\n\nKonjunktiv I:\nInfinitivstamm + -e\ner habe, sie komme, es gebe', 'Eine Ausnahme: sein\nich sei, du seiest, er sei, wir seien']),
+  ('Fundstück: Ersatzformen', ['Wenn der Konjunktiv I wie der Indikativ klingt, nimmt man den Konjunktiv II:\nsie hätten (nicht: sie haben)', 'Oder „würde“ + Infinitiv:\nsie würden kommen.']),
+  ('Fundstück: Vergangenheit', ['Er sagte, er sei gestern dort gewesen.\nSie sagte, sie habe nichts gesehen.', 'Vergangenheit: sei/habe + Partizip II.']),
+  ('Fundstück: Fragen und Bitten', ['Er fragte, ob ich Zeit hätte.\nSie fragte, wann der Zug fahre.', 'Aufforderung: Er bat sie, sie möge kommen.\nSie sagte, er solle warten.']),
+  ('Fundstück: In der Zeitung', ['Der Minister sagte, die Lage sei ernst.\nLaut Bericht habe es keine Verletzten gegeben.', 'Der Konjunktiv I zeigt: Das sagt jemand anderes. Der Verfasser bestätigt es nicht.']),
  ],
- 'brunnen': [
-  ('Fundstück: Finalsätze', ['Aus dem Brunnen wird Wasser geschöpft.\n\num … zu: gleiches Subjekt\ndamit: anderes Subjekt', 'Er geht zum Brunnen, um Wasser zu holen.\nEr hält den Eimer, damit sie trinken kann.']),
-  ('Fundstück: Doppelkonnektoren', ['nicht nur … sondern auch\nweder … noch\nentweder … oder\nje … desto', 'Je tiefer der Brunnen, desto kälter das Wasser.']),
-  ('Fundstück: Reflexive Verben', ['sich waschen, sich erinnern, sich freuen auf', 'Ich erinnere mich an den Brunnen.\nSie freut sich auf den Sommer.']),
-  ('Fundstück: Adjektivendungen', ['der klare Bach – ein klarer Bach – klares Wasser', 'Nach dem bestimmten Artikel: -e oder -en.\nNach dem unbestimmten Artikel: -er, -e, -es.']),
-  ('Fundstück: Verben mit Präposition', ['warten auf, denken an, sich fürchten vor, teilnehmen an', 'Wir warten auf Regen.\nSie denkt an den Brunnen.']),
+ 'brunnen': [  # focus: Verben und Nomen mit Präposition
+  ('Fundstück: Mit Akkusativ', ['Aus dem Brunnen wird Wasser geschöpft.\n\nwarten auf + Akk.\nsich ärgern über + Akk.\nsich freuen auf + Akk.', 'Wir warten auf Regen.\nSie ärgert sich über den Lärm.']),
+  ('Fundstück: Mit Dativ', ['teilnehmen an + Dat.\nsich fürchten vor + Dat.\nbestehen aus + Dat.', 'Er nimmt an der Sitzung teil.\nSie fürchtet sich vor dem Wasser.']),
+  ('Fundstück: Nomen und Präposition', ['die Angst vor + Dat.\ndas Interesse an + Dat.\ndie Hoffnung auf + Akk.\nder Wunsch nach + Dat.', 'Wer das Nomen kennt, findet die Präposition oft über das Verb: hoffen auf → die Hoffnung auf.']),
+  ('Fundstück: Pronominaladverbien', ['Ich warte darauf, dass es regnet.\nSie freut sich darüber, dass er kommt.', 'Mit dass-Satz oder Infinitiv braucht man da(r)- + Präposition.']),
+  ('Fundstück: Fragen', ['Worauf wartest du? Auf den Regen.\nWorüber ärgert er sich? Über den Lärm.', 'Sachen: wo(r)- + Präposition.\nPersonen: Auf wen wartest du?']),
  ],
 }
 SIGNS = [['Bitte leise!', 'Hier wird gelesen.'], ['Vorsicht,', 'Einsturzgefahr!'], ['Wer fragt,', 'der lernt.'], ['Geöffnet', 'bei Tag und Nacht'], ['Bücher bitte', 'nicht mitnehmen'], ['Hier ruht', 'ein Wort']]

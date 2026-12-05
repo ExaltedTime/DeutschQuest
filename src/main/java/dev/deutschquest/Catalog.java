@@ -29,12 +29,12 @@ public final class Catalog {
             return true;
         }
         if (it instanceof GrammarItem g) {
-            return category.equals("grammatik") || g.topic().equals(category);
+            return category.equals("grammatik") || g.topic().equals(category) || Foci.covers(category, g.topic());
         }
         return it instanceof Word w && w.category().equals(category);
     }
 
     public static boolean validCategory(String c) {
-        return c == null || c.equals("grammatik") || Vocab.CATEGORIES.containsKey(c) || Grammar.TOPICS.containsKey(c);
+        return c == null || c.equals("grammatik") || Vocab.CATEGORIES.containsKey(c) || Grammar.TOPICS.containsKey(c) || Foci.isFocusCategory(c);
     }
 }

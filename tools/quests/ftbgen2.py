@@ -68,11 +68,17 @@ def main():
         groups.append({'chapter':chap,'mod':mod,'quests':qs}); total+=len(qs)
     # Akademie structures: always present
     ex=[]
-    for sid,t,d,xp in [('lesehalle','Die verlassene Lesehalle','Irgendwo in der Welt steht noch die alte Lesehalle der Akademie. Finden Sie sie und lesen Sie das Buch auf dem Lesepult.',40),
-                       ('brunnen','Der Sprachbrunnen','Ein Brunnen mit einem Lesepult wartet draußen in der Welt. Suchen Sie ihn auf und prägen Sie sich die Regel zum Passiv ein.',40),
-                       ('wortturm','Der Wortturm','Ein schmaler Turm birgt ein Buch über den Nominalstil. Der Aufstieg lohnt sich; oben liegt eine Belohnung.',70)]:
+    for sid,t,d,xp in [('lesehalle','Die verlassene Lesehalle','Irgendwo in der Welt steht noch die alte Lesehalle der Akademie. Finden Sie sie und lesen Sie das Buch auf dem Lesepult: Hier üben Sie Konnektoren und Nebensätze.',40),
+                       ('brunnen','Der Sprachbrunnen','Ein Brunnen mit einem Lesepult wartet draußen in der Welt. Suchen Sie ihn auf und lernen Sie hier Verben und Nomen mit ihrer festen Präposition.',40),
+                       ('wortturm','Der Wortturm','Ein schmaler Turm birgt ein Buch über die indirekte Rede, den Konjunktiv I. Der Aufstieg lohnt sich; oben liegt eine Belohnung.',70),
+                       ('ratshaus','Das Ratshaus','Ein Amtsgebäude voller Formulare wartet draußen in der Welt. Hier lernen Sie den Nominalstil und die Sprache der Behörden.',70),
+                       ('wetterstation','Die Wetterstation','Auf einem Turm mit Blitzableiter misst jemand das Wetter. Hier üben Sie den Konjunktiv II: das Irreale und das Höfliche.',70),
+                       ('bergstation','Die Bergstation','Eine Hütte in den Bergen dient Wanderern als Rastplatz. Hier üben Sie die Zeitformen: Präteritum, Perfekt, Plusquamperfekt und Futur.',70),
+                       ('karawanserei','Die Karawanserei','Ein Rasthof mit Innenhof und Brunnen wartet in der Wüste. Hier üben Sie Vermutungen und Gerüchte mit Modalverben.',70),
+                       ('kornspeicher','Der Kornspeicher','Ein Speicher auf Stelzen bewahrt das Korn vor Nässe. Hier üben Sie das Passiv und seine Ersatzformen.',70),
+                       ('lagerhaus','Das Lagerhaus','Ein langes Lager mit Regalen und Kisten steht draußen in der Welt. Hier üben Sie Relativsätze und Partizipialattribute.',70)]:
         ex.append(quest(hid('akademie',sid),t,d+'\n\n— '+vanilla.SIGN['ankommen'],[('struct','deutschquest:'+sid)],[('xp',xp),('item','minecraft:emerald',3)],[hid('minecraft','werkbank')],'ankommen','akademie',sid))
-    groups.append({'chapter':'ankommen','mod':'deutschquest','quests':ex}); total+=3
+    groups.append({'chapter':'ankommen','mod':'deutschquest','quests':ex}); total+=9
     data={'chapters':[{'key':k,'title':t,'icon':i} for k,t,i in vanilla.CH],'groups':groups}
     os.makedirs(os.path.dirname(OUT),exist_ok=True)
     json.dump(data,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=0)

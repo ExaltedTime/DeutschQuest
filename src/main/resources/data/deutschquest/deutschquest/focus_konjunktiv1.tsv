@@ -1,0 +1,31 @@
+# Konjunktiv I and reported speech (focus of the Wortturm). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|konjunktiv1|Der Minister erklärte, er ____ den Plan unterstützen. (werden)|werde||Konjunktiv I: er werde (nicht „wird“ und nicht „würde“).|Subjunctive I: er werde.
+B2|konjunktiv1|Die Zeugin sagte, sie ____ den Mann nicht erkannt. (haben)|habe||Perfekt in der indirekten Rede: habe + Partizip II.|Reported perfect: habe + participle II.
+B2|konjunktiv1|Er behauptete, er ____ am Abend zu Hause gewesen. (sein)|sei||sein: er sei. Mit „gewesen“ wird die Vergangenheit ausgedrückt.|sein: er sei; with gewesen it refers to the past.
+C1|konjunktiv1|Sie meinte, die Preise ____ weiter steigen. (werden, Plural)|würden||Die Konjunktiv-I-Form „werden“ ist gleich dem Indikativ; deshalb nimmt man den Konjunktiv II: würden.|The subjunctive I form is identical to the indicative, so subjunctive II is used: würden.
+C1|konjunktiv1|Der Sprecher sagte, die Kollegen ____ morgen nicht kommen. (können)|könnten||„können“ (Plural) wäre wie der Indikativ: also Konjunktiv II „könnten“.|Plural „können“ equals the indicative, so use subjunctive II: könnten.
+B2|konjunktiv1|Sie erzählte, ihr Vater ____ früher Lehrer gewesen. (sein)|sei||er sei gewesen: Konjunktiv I der Vergangenheit.|er sei gewesen: subjunctive I of the past.
+B2|konjunktiv1|Der Bericht besagt, die Ernte ____ gut ausgefallen. (sein)|sei||sein → sei (3. Person Singular).|sein → sei (3rd person singular).
+B2|konjunktiv1|Der Reporter meldete, es ____ keine Verletzten. (geben)|gebe||geben → es gebe.|geben → es gebe.
+B2|konjunktiv1|Er sagte, man ____ ihn nicht informiert. (haben)|habe||man habe + Partizip II.|man habe + participle II.
+B2|konjunktiv1|Die Polizei teilte mit, der Täter ____ geflohen. (sein)|sei||Vorgang in der Vergangenheit: sei + Partizip II.|past event: sei + participle II.
+B2|konjunktiv1|Sie sagte: „Ich komme morgen.“ — Sie sagte, sie ____ morgen.|komme||ich komme → sie komme (Konjunktiv I).|ich komme → sie komme.
+C1|konjunktiv1|Er sagte: „Wir haben keine Zeit.“ — Er sagte, sie ____ keine Zeit.|hätten||wir haben → sie haben = Indikativ, daher Konjunktiv II: hätten.|identical to the indicative, so subjunctive II: hätten.
+B2|konjunktiv1|Er sagte: „Ich weiß es nicht.“ — Er sagte, er ____ es nicht.|wisse||wissen → er wisse.|wissen → er wisse.
+B2|konjunktiv1|Sie sagte: „Du musst gehen.“ — Sie sagte, ich ____ gehen.|müsse||müssen → ich müsse (Konjunktiv I).|müssen → ich müsse.
+C1|konjunktiv1|Der Chef sagte: „Ihr dürft früher gehen.“ — Der Chef sagte, wir ____ früher gehen.|dürften||dürfen (Plural) ist wie der Indikativ: Konjunktiv II dürften.|plural dürfen is identical to the indicative: dürften.
+B2|konjunktiv1|Die Ministerin betonte, sie ____ nichts davon gewusst. (haben)|habe||sie habe gewusst.|sie habe gewusst.
+B2|konjunktiv1|Der Zeuge gab an, der Wagen ____ sehr schnell gefahren. (sein)|sei||der Wagen sei gefahren (Bewegung: sein).|motion verb: sein.
+C1|konjunktiv1|Er sagte, die beiden ____ sich nie gestritten. (haben)|hätten||sie haben = Indikativ → Konjunktiv II hätten.|identical to indicative → hätten.
+C1|konjunktiv1|Die Zeitung schreibt, das Ministerium ____ die Zahlen bereits geprüft. (haben)|habe||das Ministerium habe geprüft.|das Ministerium habe geprüft.
+B2|konjunktiv1|Welcher Satz gibt „Ich bin müde.“ in der indirekten Rede richtig wieder?|Er sagte, er sei müde.|Er sagte, er sei müde./Er sagte, er ist müde./Er sagte, ich sei müde.|Die Person wechselt (ich → er), das Verb steht im Konjunktiv I: sei.|The person changes (ich → er), the verb is in subjunctive I: sei.
+B2|konjunktiv1|Welche Form ist Konjunktiv I?|er habe|er habe/er hat/er hätte|Konjunktiv I: Infinitivstamm + -e (habe).|Subjunctive I: infinitive stem + -e.
+B2|konjunktiv1|Welcher Satz ist indirekte Rede?|Sie sagte, sie komme später.|Sie sagte, sie komme später./Sie sagte: „Ich komme später.“/Sie kommt später.|Indirekte Rede: Konjunktiv I, keine Anführungszeichen.|Reported speech: subjunctive I, no quotation marks.
+C1|konjunktiv1|„Wir werden die Brücke sperren.“ — Wie lautet die indirekte Rede?|Die Behörde sagte, sie würden die Brücke sperren.|Die Behörde sagte, sie würden die Brücke sperren./Die Behörde sagte, sie werden die Brücke sperren./Die Behörde sagte, wir würden die Brücke sperren.|Plural „werden“ = Indikativ → „würden“; die Person wechselt (wir → sie).|plural werden = indicative → würden; the person changes.
+C1|konjunktiv1|Was ist der Hauptzweck des Konjunktivs I in der indirekten Rede?|Der Sprecher distanziert sich vom Inhalt.|Der Sprecher distanziert sich vom Inhalt./Der Sprecher bestätigt den Inhalt./Der Sprecher drückt einen Wunsch aus.|Der Konjunktiv I markiert, dass jemand anderes das gesagt hat, ohne es zu bestätigen.|Subjunctive I marks that someone else said it, without confirming it.
+C1|konjunktiv1|Die Sprecherin sagte, es ____ Zeit, zu handeln. (sein)|sei||Konjunktiv I: es sei Zeit.|es sei Zeit.
+B2|konjunktiv1|Er sagte, sie ____ ihn gestern besucht. (haben, sie = die Nachbarin)|habe||Singular: sie habe besucht.|singular: sie habe besucht.
+C1|konjunktiv1|Die Regierung teilte mit, die Maßnahmen ____ ab Montag. (gelten)|gälten||Plural: „gelten“ ist wie der Indikativ; deshalb auch „gälten“ oder „würden gelten“.|plural „gelten“ equals the indicative; hence „gälten“ or „würden gelten“.
+C1|konjunktiv1|Der Kapitän funkte, das Schiff ____ unter Wasser. (liegen)|liege||liegen → es liege.|liegen → es liege.
+C1|konjunktiv1|Sie sagte, er ____ nie pünktlich, aber immer freundlich. (sein)|sei||er sei: Konjunktiv I.|er sei: subjunctive I.

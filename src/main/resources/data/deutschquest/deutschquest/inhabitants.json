@@ -5,7 +5,13 @@
    "structure": "deutschquest:lesehalle",
    "title": "Archivarin",
    "profession": "librarian",
-   "names": ["Ilse Brandt", "Greta Vogel", "Mathilde Kranz", "Agnes Lorenz", "Hedwig Sander"],
+   "names": [
+    "Ilse Brandt",
+    "Greta Vogel",
+    "Mathilde Kranz",
+    "Agnes Lorenz",
+    "Hedwig Sander"
+   ],
    "greetings": [
     "Psst! Hier wird gelesen. Aber für Sie mache ich eine Ausnahme.",
     "Willkommen in der Halle. Die Regale sind alt, die Geschichten sind es auch.",
@@ -15,10 +21,17 @@
    ],
    "story": "Ich weiß noch eine Geschichte über diesen Ort. Möchten Sie sie hören?",
    "storyDone": "Alles, was ich über diese Halle weiß, habe ich Ihnen erzählt. Vielleicht erzählt Ihnen eine andere Halle etwas Neues.",
-   "pet": {"type": "cat", "names": ["Kater Kafka", "Katze Lektüre", "Kater Duden", "Katze Komma"]},
+   "pet": {
+    "type": "cat",
+    "names": [
+     "Kater Kafka",
+     "Katze Lektüre",
+     "Kater Duden",
+     "Katze Komma"
+    ]
+   },
    "offers": {
-    "rat-der-grenzstadt": "Der Rat der Grenzstadt hat sein Protokoll hier hinterlassen. Man braucht ein Gutachten, und mir fehlt die Zeit dafür.",
-    "bauantrag": "Das Dach tropft auf meine Bücher! Das Bauamt verlangt einen förmlichen Antrag, aber ich schreibe nur Karteikarten."
+    "rat-der-grenzstadt": "Der Rat der Grenzstadt hat sein Protokoll hier hinterlassen. Man braucht ein Gutachten, und mir fehlt die Zeit dafür."
    }
   },
   {
@@ -26,7 +39,12 @@
    "structure": "deutschquest:wortturm",
    "title": "Turmwächter",
    "profession": "fisherman",
-   "names": ["Konrad Meier", "Heinrich Voss", "Bernd Lindner", "Otto Hartmann"],
+   "names": [
+    "Konrad Meier",
+    "Heinrich Voss",
+    "Bernd Lindner",
+    "Otto Hartmann"
+   ],
    "greetings": [
     "Hier oben hört man alles: den Wind, die Möwen und manchmal sogar den Funk.",
     "Passen Sie auf die Stufen auf. Der Turm ist hoch, und die Treppe ist müde.",
@@ -37,28 +55,39 @@
    "story": "Der Turm hat viel gesehen. Soll ich Ihnen etwas davon erzählen?",
    "storyDone": "Ich habe Ihnen alle Geschichten dieses Turms erzählt. Fragen Sie in einem anderen Turm nach.",
    "offers": {
-    "funkspruch": "Der Funk rauscht schon den ganzen Morgen. Eine Meldung von der Küstenwache, aber ich verstehe nur die Hälfte.",
-    "wetterbericht": "Der Seewetterdienst meldet sich gleich. Die Fischerflotte ist noch draußen, und jemand muss entscheiden, wann sie zurückkommt."
+    "funkspruch": "Der Funk rauscht schon den ganzen Morgen. Eine Meldung von der Küstenwache, aber ich verstehe nur die Hälfte."
    }
   },
   {
    "id": "kartografin",
-   "structure": "deutschquest:wortturm",
+   "structure": "deutschquest:bergstation",
    "title": "Kartografin",
    "profession": "cartographer",
-   "names": ["Mira Falk", "Lena Ostermann", "Sophie Wende", "Clara Reuter"],
+   "names": [
+    "Mira Falk",
+    "Lena Ostermann",
+    "Sophie Wende",
+    "Clara Reuter"
+   ],
    "greetings": [
     "Eine Karte ist nie fertig. Jede Reise zeigt mir, was ich falsch gezeichnet habe.",
     "Vorsicht, die Tinte ist noch nass. Und ja, das Gebirge ist wirklich so hoch.",
     "Wer sich verirrt, hat meistens die Karte nicht gelesen. Oder die falsche eingepackt.",
     "Ich zeichne, was andere gesehen haben. Das Meiste davon stimmt sogar.",
-    "Schön, dass Sie heraufgekommen sind. Von hier oben sieht die Welt aus wie eine Landkarte."
+    "Willkommen auf der Bergstation. Hier oben ist die Luft dünn und die Karte genau."
    ],
    "story": "Auf diesen Karten stehen auch ein paar Geschichten. Möchten Sie eine hören?",
-   "storyDone": "Ich habe Ihnen alle Geschichten aus meinen Karten erzählt. Vielleicht kennt ein anderer Turm noch eine.",
+   "storyDone": "Ich habe Ihnen alle Geschichten dieser Station erzählt. Fragen Sie auf einer anderen Station nach.",
    "offers": {
-    "expedition": "Eine Gruppe will ins Gebirge aufbrechen. Jemand muss die Vorräte planen, und die Karte reicht allein nicht.",
-    "karawane": "Die Salzkarawane ist überfällig. Ich habe nur wenige Hinweise, aber vielleicht können Sie daraus etwas schließen."
+    "expedition": "Eine Gruppe will ins Gebirge aufbrechen. Jemand muss die Vorräte planen, und die Karte reicht allein nicht."
+   },
+   "pet": {
+    "type": "sheep",
+    "names": [
+     "Schaf Gipfel",
+     "Schaf Wolle",
+     "Schaf Nebel"
+    ]
    }
   },
   {
@@ -66,7 +95,12 @@
    "structure": "deutschquest:brunnen",
    "title": "Brunnenmeisterin",
    "profession": "farmer",
-   "names": ["Hanne Roth", "Dora Kessler", "Erna Winter", "Liesel Brunner"],
+   "names": [
+    "Hanne Roth",
+    "Dora Kessler",
+    "Erna Winter",
+    "Liesel Brunner"
+   ],
    "greetings": [
     "Das Wasser ist klar, und das soll auch so bleiben. Bitte nichts hineinwerfen.",
     "Aus diesem Brunnen trinkt das ganze Tal. Seit mehr als hundert Jahren.",
@@ -76,17 +110,27 @@
    ],
    "story": "Am Brunnen erzählt man sich viel. Möchten Sie hören, was man sich erzählt?",
    "storyDone": "Ich habe Ihnen alles erzählt, was man sich am Brunnen erzählt. Der nächste Brunnen weiß vielleicht mehr.",
-   "pet": {"type": "chicken", "names": ["Henne Hilde", "Huhn Hannelore", "Hahn Heinrich"]},
-   "offers": {
-    "ernteplan": "Die Ernte ist eingefahren. Jetzt muss jemand rechnen, wie viel verkauft werden darf, und ehrlich gesagt rechne ich nicht gern."
-   }
+   "pet": {
+    "type": "chicken",
+    "names": [
+     "Henne Hilde",
+     "Huhn Hannelore",
+     "Hahn Heinrich"
+    ]
+   },
+   "offers": {}
   },
   {
    "id": "haendler",
    "structure": "deutschquest:brunnen",
    "title": "Händler",
    "profession": "leatherworker",
-   "names": ["Tobias Wendt", "Jonas Kellner", "Emil Haas", "Paul Brenner"],
+   "names": [
+    "Tobias Wendt",
+    "Jonas Kellner",
+    "Emil Haas",
+    "Paul Brenner"
+   ],
    "greetings": [
     "Frisch vom Markt, günstig und mit Garantie. Wenigstens eins davon stimmt immer.",
     "Kommen Sie näher! Ich beiße nicht. Nur die Konkurrenz beißt.",
@@ -99,6 +143,165 @@
    "offers": {
     "marktstreit": "Die Konkurrenz am Nachbarstand ist billiger als ich, und ich sitze auf vierzig Krügen. Helfen Sie mir beim Rechnen und beim Reden?"
    }
+  },
+  {
+   "id": "ratsschreiber",
+   "structure": "deutschquest:ratshaus",
+   "title": "Ratsschreiber",
+   "profession": "librarian",
+   "names": [
+    "Walter Kunz",
+    "Dieter Ahrens",
+    "Ernst Linke",
+    "Gerda Pohl",
+    "Ute Brandl"
+   ],
+   "greetings": [
+    "Bitte warten Sie, bis Ihre Nummer aufgerufen wird. Ach, hier ist ja niemand. Dann kommen Sie ruhig herein.",
+    "Willkommen im Ratshaus. Jeder Vorgang wird bei uns schriftlich festgehalten, sogar dieser Satz.",
+    "Ohne Stempel läuft hier nichts. Aber für Sie finden wir bestimmt einen.",
+    "Das Amt ist geöffnet, sobald das Wetter es zulässt.",
+    "Formulare haben wir genug. Nur die Zeit zum Ausfüllen fehlt."
+   ],
+   "story": "Dieses Haus hat viele Beschlüsse gesehen. Soll ich Ihnen einen vorlesen?",
+   "storyDone": "Alle Beschlüsse, an die ich mich erinnere, habe ich Ihnen vorgelesen. Fragen Sie in einem anderen Ratshaus.",
+   "pet": {
+    "type": "cat",
+    "names": [
+     "Kater Paragraf",
+     "Katze Akte",
+     "Kater Stempel"
+    ]
+   },
+   "offers": {
+    "bauantrag": "Das Dach tropft auf meine Bücher! Das Bauamt verlangt einen förmlichen Antrag, aber ich schreibe nur Karteikarten."
+   }
+  },
+  {
+   "id": "meteorologin",
+   "structure": "deutschquest:wetterstation",
+   "title": "Meteorologin",
+   "profession": "cleric",
+   "names": [
+    "Frauke Windisch",
+    "Birgit Nebel",
+    "Katrin Sturm",
+    "Helga Reif"
+   ],
+   "greetings": [
+    "Das Barometer fällt. Ich sage Ihnen: Wenn ich mich nicht irre, kommt heute noch etwas.",
+    "Willkommen auf der Wetterstation. Hier wird jeder Wind gemessen und jede Wolke beleidigt.",
+    "Das Wetter ist wie ein Kollege: Man kann es kommentieren, aber nicht ändern.",
+    "Wären Sie gestern gekommen, hätten Sie die Sonne gesehen. Aber heute ist heute.",
+    "Ich habe drei Vorhersagen gemacht. Mindestens eine wird stimmen."
+   ],
+   "story": "Die Station hat schon manchen Sturm überstanden. Möchten Sie eine Geschichte hören?",
+   "storyDone": "Alle Sturmgeschichten dieser Station habe ich erzählt. Fragen Sie an einer anderen Station.",
+   "pet": {
+    "type": "parrot",
+    "names": [
+     "Papagei Pegel",
+     "Papagei Böe",
+     "Papagei Orkan"
+    ]
+   },
+   "offers": {
+    "wetterbericht": "Der Seewetterdienst meldet sich gleich. Die Fischerflotte ist noch draußen, und jemand muss entscheiden, wann sie zurückkommt."
+   }
+  },
+  {
+   "id": "karawanenfuehrer",
+   "structure": "deutschquest:karawanserei",
+   "title": "Karawanenführer",
+   "profession": "shepherd",
+   "names": [
+    "Jussuf Demir",
+    "Anton Reiser",
+    "Tarek Hoffmann",
+    "Emil Sandberg"
+   ],
+   "greetings": [
+    "Setzen Sie sich ans Feuer. Wer weit gereist ist, hat Geschichten, und wer keine hat, hört gern zu.",
+    "Die Wüste ist größer, als man denkt, und der Weg ist länger, als er aussieht.",
+    "Willkommen in der Karawanserei. Das Wasser ist frisch, die Neuigkeiten sind es nicht.",
+    "Es heißt, hinter den Dünen liege eine Stadt aus Glas. Ich habe sie nie gesehen, aber der Händler schwört darauf.",
+    "Die Tiere sind müde, die Menschen auch. Aber der Tee ist heiß."
+   ],
+   "story": "Hier haben schon viele Reisende übernachtet. Soll ich Ihnen von einem erzählen?",
+   "storyDone": "Ich habe Ihnen alle Reisegeschichten erzählt, die ich kenne. Reisende bringen bestimmt neue.",
+   "pet": {
+    "type": "donkey",
+    "names": [
+     "Esel Eduard",
+     "Eselin Elsa",
+     "Esel Emil"
+    ]
+   },
+   "offers": {
+    "karawane": "Die Salzkarawane ist überfällig. Ich habe nur wenige Hinweise, aber vielleicht können Sie daraus etwas schließen."
+   }
+  },
+  {
+   "id": "muellerin",
+   "structure": "deutschquest:kornspeicher",
+   "title": "Müllerin",
+   "profession": "farmer",
+   "names": [
+    "Marta Roggen",
+    "Hanna Ahrens",
+    "Luise Garbe",
+    "Frieda Spelz"
+   ],
+   "greetings": [
+    "Das Korn wird getrocknet, gesiebt und gemahlen. Und ich werde nie gefragt, ob ich Pause machen möchte.",
+    "Willkommen im Kornspeicher. Die Ernte ist eingefahren, sofern man das so nennen kann.",
+    "Mehl ist wie Wissen: Man muss es sorgfältig mahlen, sonst bleibt es klumpig.",
+    "Passen Sie auf die Säcke auf. Sie wurden gestern erst gefüllt.",
+    "Wenn der Speicher voll ist, schläft das ganze Dorf besser."
+   ],
+   "story": "Dieser Speicher hat gute und schlechte Jahre erlebt. Möchten Sie davon hören?",
+   "storyDone": "Ich habe Ihnen alle Erntegeschichten erzählt. Vielleicht weiß ein anderer Speicher mehr.",
+   "pet": {
+    "type": "pig",
+    "names": [
+     "Schwein Schnitzel",
+     "Schwein Sebastian",
+     "Sau Susi"
+    ]
+   },
+   "offers": {
+    "ernteplan": "Die Ernte ist eingefahren. Jetzt muss jemand rechnen, wie viel verkauft werden darf, und ehrlich gesagt rechne ich nicht gern."
+   }
+  },
+  {
+   "id": "lagerverwalter",
+   "structure": "deutschquest:lagerhaus",
+   "title": "Lagerverwalter",
+   "profession": "toolsmith",
+   "names": [
+    "Horst Kramer",
+    "Jürgen Beck",
+    "Peter Lange",
+    "Ingrid Neumann"
+   ],
+   "greetings": [
+    "Hier wird gezählt. Alles, was in diesen Kisten liegt, steht auch in meinem Buch.",
+    "Willkommen im Lagerhaus. Wenn etwas fehlt, ist es nie weg, nur woanders.",
+    "Ordnung ist das halbe Leben. Die andere Hälfte sind Kisten.",
+    "Nehmen Sie bitte Ihren Aufgabenstempel mit. Ein Bericht ohne Zahlen taugt nichts.",
+    "Wer die Bestände nicht kennt, kann nichts anfordern. So einfach ist das."
+   ],
+   "story": "Dieses Lager hat schon vieles gesehen, das kam und ging. Soll ich erzählen?",
+   "storyDone": "Ich habe alle Lagergeschichten erzählt. Der Rest steht in den Kisten.",
+   "pet": {
+    "type": "cat",
+    "names": [
+     "Kater Bestand",
+     "Katze Inventur",
+     "Kater Posten"
+    ]
+   },
+   "offers": {}
   }
  ]
 }

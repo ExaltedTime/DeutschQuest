@@ -45,7 +45,6 @@ public final class ScenarioService {
     public static final String[] FILES = {"council", "lagerbericht", "funkspruch", "ernteplan", "expedition", "wetterbericht", "marktstreit", "karawane", "bauantrag"};
     /** Ids of the scenarios that shipped with the mod and loaded. */
     public static final List<String> SHIPPED = new ArrayList<>();
-    private static final String LESEHALLE = "deutschquest:lesehalle";
 
     private ScenarioService() {}
 
@@ -108,7 +107,7 @@ public final class ScenarioService {
         List<Scenario> list = SCENARIOS.values().stream().filter(x -> !x.id.equals("lagerbericht")).sorted(java.util.Comparator.comparing(x -> x.title)).toList();
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal("Szenarien").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal("Längere Aufgaben aus dem Alltag: Sie lesen oder hören, entscheiden und schreiben. Die meisten bieten die Bewohner der Ruinen an (Lesehalle, Wortturm, Sprachbrunnen); sprechen Sie sie an. Der Lagerbericht beginnt an einer Kiste mit dem Aufgabenstempel.").withStyle(ChatFormatting.WHITE));
+        lines.add(Component.literal("Längere Aufgaben aus dem Alltag: Sie lesen oder hören, entscheiden und schreiben. Die meisten bieten die Bewohner der Ruinen an (neun Orte, jeder mit einem eigenen Grammatikschwerpunkt); sprechen Sie sie an. Der Lagerbericht beginnt an einer Kiste mit dem Aufgabenstempel.").withStyle(ChatFormatting.WHITE));
         List<String> opts = new ArrayList<>();
         for (Scenario sc : list) {
             String by = Inhabitants.offeredBy(sc.id);
@@ -175,15 +174,41 @@ public final class ScenarioService {
 
     // ------------------------------------------------------------------ entry points
 
-    /** The lectern in the Lesehalle holds the council protocol. Returns a result if the click was handled. */
+    /** The lectern of a site shows its grammar focus and holds its scenario. Returns a result if the click was handled. */
     public static InteractionResult onLectern(ServerPlayer p, Level world, BlockPos pos) {
-        if (council() == null || p.isShiftKeyDown() || !world.getBlockState(pos).is(Blocks.LECTERN) || !Lore.insideStructure(p, LESEHALLE)) {
+        if (p.isShiftKeyDown() || !world.getBlockState(pos).is(Blocks.LECTERN)) {
+            return null;
+        }
+        Foci.Focus site = null;
+        for (Foci.Focus f : Foci.all()) {
+            if (SCENARIOS.containsKey(f.scenario()) && Lore.insideStructure(p, f.structure())) {
+                site = f;
+                break;
+            }
+        }
+        if (site == null) {
             return null;
         }
         if (Quiz.hasPending(p.getUUID()) || Net.hasDialog(p.getUUID())) {
             return InteractionResult.SUCCESS;
         }
-        offer(p);
+        Foci.Focus focus = site;
+        Scenario sc = SCENARIOS.get(focus.scenario());
+        PlayerData d = DeutschQuest.data(p);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal(focus.place() + ": " + focus.name()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        lines.add(Component.literal(focus.tip()).withStyle(ChatFormatting.WHITE));
+        lines.add(Component.literal(focus.tipEN()).withStyle(ChatFormatting.GRAY));
+        List<String> opts = List.of(sc.title + " (" + sc.cefr + ")" + (d.scenariosDone.contains(sc.id) ? " ✓" : ""), "Schwerpunkt üben (5 Fragen)", "Schließen");
+        Net.dialog(p, lines, opts, idx -> {
+            if (idx == 0 && sc.id.equals("lagerbericht")) {
+                p.sendSystemMessage(Component.literal("Der Lagerbericht beginnt an einer Kiste: Benutzen Sie den Aufgabenstempel auf einer Kiste oder Truhe mit Vorräten. Das Spiel zählt dann, was wirklich darin liegt.").withStyle(ChatFormatting.YELLOW));
+            } else if (idx == 0) {
+                offer(p, sc, sc.id.equals("rat-der-grenzstadt") ? null : sc.intro.isEmpty() ? "Ein Szenario der Stufe " + sc.cefr + "." : sc.intro);
+            } else if (idx == 1) {
+                Quiz.startRound(p, 5, Foci.category(focus));
+            }
+        });
         return InteractionResult.SUCCESS;
     }
 
@@ -241,9 +266,21 @@ public final class ScenarioService {
         } else {
             opts.add(d.scenariosDone.contains(sc.id) ? "Noch einmal spielen (ohne neue Belohnung)" : "Beginnen");
         }
+        Foci.Focus focus = Foci.forScenario(sc.id);
+        int warm = -1;
+        if (focus != null) {
+            lines.add(Component.literal("Schwerpunkt: " + focus.name()).withStyle(ChatFormatting.AQUA));
+            warm = opts.size();
+            opts.add("Erst aufwärmen: 3 Übungen zum Schwerpunkt");
+        }
         opts.add("Später");
+        final int warmIdx = warm;
         Net.dialog(p, lines, opts, idx -> {
             if (idx < 0 || idx == opts.size() - 1) {
+                return;
+            }
+            if (idx == warmIdx) {
+                Quiz.startRound(p, 3, Foci.category(focus));
                 return;
             }
             if (active != null && idx == 0) {

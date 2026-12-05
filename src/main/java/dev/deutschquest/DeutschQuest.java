@@ -41,6 +41,7 @@ public class DeutschQuest {
         Packs.loadExternal();
         Lore.load();
         ScenarioService.load();
+        Foci.load();
         Inhabitants.load();
         Net.register();
         LOGGER.info("DeutschQuest loaded: {} vocabulary words, {} grammar exercises, {} gates", Vocab.ALL.size(), Grammar.ALL.size(), Gates.GATES.size());

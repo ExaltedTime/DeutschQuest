@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "deutschquest:ratshaus",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 36,
+  "separation": 11,
+  "salt": 1004
+ }
+}

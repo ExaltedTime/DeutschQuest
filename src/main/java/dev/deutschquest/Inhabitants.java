@@ -37,7 +37,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 
 /**
- * The people who live in the ruins. Every Lesehalle, Wortturm and Brunnen gets its inhabitants the first time a player finds it: named villagers (a name from a pool, so the
+ * The people who live in the ruins. Every ruin of the Akademie (one per grammar focus, see Foci) gets its inhabitants the first time a player finds it: named villagers (a name from a pool, so the
  * next ruin has other people) who offer scenarios, tell a story of the place on request and ask a few review questions, plus a pet that wanders about. They stand still
  * (no AI), cannot be hurt and stay for good. The ruin itself breathes while a player is inside: drifting particles and a soft sound that fit the place.
  *
@@ -120,12 +120,8 @@ public final class Inhabitants {
     }
 
     static String placeName(String structure) {
-        return switch (structure) {
-            case "deutschquest:lesehalle" -> "Lesehalle";
-            case "deutschquest:wortturm" -> "Wortturm";
-            case "deutschquest:brunnen" -> "Sprachbrunnen";
-            default -> structure;
-        };
+        Foci.Focus f = Foci.forStructure(structure);
+        return f != null ? f.place() : structure;
     }
 
     // ------------------------------------------------------------------ the world
@@ -328,34 +324,29 @@ public final class Inhabitants {
 
     // ------------------------------------------------------------------ ambience
 
-    /** What the place sounds and looks like while you are in it; only the player inside sees and hears it. */
+    /** What the place sounds and looks like while you are in it; only the player inside sees and hears it. The look and sound of a site is data (foci.json). */
     private static void ambient(ServerPlayer p, ServerLevel level, String structure) {
+        Foci.Focus f = Foci.forStructure(structure);
+        if (f == null || f.ambience() == null) {
+            return;
+        }
+        Foci.Ambience a = f.ambience();
         Random rng = new Random();
         double x = p.getX() + (rng.nextDouble() - 0.5) * 6;
-        double y = p.getY() + 0.5 + rng.nextDouble() * 2;
+        double y = a.ground() ? p.getY() + 0.3 : p.getY() + 0.5 + rng.nextDouble() * 2;
         double z = p.getZ() + (rng.nextDouble() - 0.5) * 6;
-        switch (structure) {
-            case "deutschquest:lesehalle" -> {
-                level.sendParticles(p, ParticleTypes.ENCHANT, false, x, y, z, 6, 0.6, 0.4, 0.6, 0.4);
-                if (rng.nextInt(5) == 0) {
-                    p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.AMBIENT, 0.5f, 0.8f + rng.nextFloat() * 0.4f);
+        var particle = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.get(new net.minecraft.resources.ResourceLocation(a.particle()));
+        if (particle instanceof net.minecraft.core.particles.SimpleParticleType simple) {
+            level.sendParticles(p, simple, false, x, y, z, a.count(), a.spread()[0], a.spread()[1], a.spread()[2], a.speed());
+        }
+        for (Foci.Sound s : a.sounds()) {
+            if (rng.nextInt(Math.max(1, s.chance())) == 0) {
+                var ev = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(new net.minecraft.resources.ResourceLocation(s.id()));
+                if (ev != null) {
+                    p.playNotifySound(ev, SoundSource.AMBIENT, s.volume(), s.pitch() + rng.nextFloat() * 0.4f);
                 }
+                break;
             }
-            case "deutschquest:wortturm" -> {
-                level.sendParticles(p, ParticleTypes.CLOUD, false, x, y, z, 1, 0.3, 0.1, 0.3, 0.01);
-                if (rng.nextInt(20) == 0) {
-                    p.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.AMBIENT, 0.25f, 0.7f);
-                } else if (rng.nextInt(6) == 0) {
-                    p.playNotifySound(SoundEvents.ELYTRA_FLYING, SoundSource.AMBIENT, 0.12f, 0.6f);
-                }
-            }
-            case "deutschquest:brunnen" -> {
-                level.sendParticles(p, ParticleTypes.SPLASH, false, x, p.getY() + 0.3, z, 4, 0.5, 0.0, 0.5, 0.1);
-                if (rng.nextInt(5) == 0) {
-                    p.playNotifySound(SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, 0.35f, 1.0f);
-                }
-            }
-            default -> { }
         }
     }
 
@@ -397,11 +388,25 @@ public final class Inhabitants {
                 p.sendSystemMessage(speaker(e, r).append(Component.literal(r.storyDone()).withStyle(ChatFormatting.WHITE)));
             }
         });
-        opts.add("Stellen Sie mir ein paar Fragen");
-        actions.add(() -> {
-            p.sendSystemMessage(speaker(e, r).append(Component.literal("Gern. Drei Fragen, bitte.").withStyle(ChatFormatting.WHITE)));
-            Quiz.startRound(p, 3, null);
-        });
+        Foci.Focus focus = Foci.forStructure(structure);
+        if (focus != null) {
+            int total = Foci.items(focus).size();
+            long practised = Foci.items(focus).stream().filter(g -> d.cards.containsKey(g.id())).count();
+            lines.add(Component.literal("Schwerpunkt dieses Ortes: " + focus.name() + " (" + practised + " von " + total + " Übungen gesehen)").withStyle(ChatFormatting.AQUA));
+            opts.add("Schwerpunkt erklären");
+            actions.add(() -> p.sendSystemMessage(speaker(e, r).append(Component.literal(focus.tip()).withStyle(ChatFormatting.WHITE)).append(Component.literal("\n" + focus.tipEN()).withStyle(ChatFormatting.GRAY))));
+            opts.add("Schwerpunkt üben (5 Fragen)");
+            actions.add(() -> {
+                p.sendSystemMessage(speaker(e, r).append(Component.literal("Gern. Fünf Übungen zu „" + focus.name() + "“.").withStyle(ChatFormatting.WHITE)));
+                Quiz.startRound(p, 5, Foci.category(focus));
+            });
+        } else {
+            opts.add("Stellen Sie mir ein paar Fragen");
+            actions.add(() -> {
+                p.sendSystemMessage(speaker(e, r).append(Component.literal("Gern. Drei Fragen, bitte.").withStyle(ChatFormatting.WHITE)));
+                Quiz.startRound(p, 3, null);
+            });
+        }
         opts.add("Auf Wiedersehen");
         Net.dialog(p, lines, opts, idx -> {
             if (idx >= 0 && idx < actions.size()) {

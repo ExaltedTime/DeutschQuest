@@ -1,0 +1,103 @@
+{
+ "foci": [
+  {
+   "id": "konnektoren",
+   "structure": "deutschquest:lesehalle",
+   "place": "Lesehalle",
+   "scenario": "rat-der-grenzstadt",
+   "name": "Konnektoren und Nebensätze",
+   "topics": ["konnektor", "nebensatz"],
+   "tip": "Konnektoren verbinden Gedanken und zeigen ihr Verhältnis: obwohl (Gegensatz), weil und da (Grund), sodass (Folge), indem (Mittel), falls (Bedingung). Im Nebensatz steht das konjugierte Verb am Ende; folgt der Nebensatz zuerst, beginnt der Hauptsatz mit dem Verb.",
+   "tipEN": "Connectors show how thoughts relate: obwohl (contrast), weil/da (reason), sodass (result), indem (means), falls (condition). In a subordinate clause the finite verb goes last; if the subordinate clause comes first, the main clause starts with the verb.",
+   "ambience": {"particle": "minecraft:enchant", "count": 6, "spread": [0.6, 0.4, 0.6], "speed": 0.4, "sounds": [{"id": "minecraft:item.book.page_turn", "chance": 5, "volume": 0.5, "pitch": 0.8}]}
+  },
+  {
+   "id": "nominalstil",
+   "structure": "deutschquest:ratshaus",
+   "place": "Ratshaus",
+   "scenario": "bauantrag",
+   "name": "Nominalstil und Funktionsverbgefüge",
+   "topics": ["nominal", "funktionsverb"],
+   "tip": "Amtsdeutsch bevorzugt Nomen: „weil es regnet“ wird zu „aufgrund des Regens“, „wenn man den Antrag stellt“ zu „bei Antragstellung“. Dazu kommen feste Verbindungen wie Antrag stellen, in Betracht ziehen, zur Verfügung stellen. Nach aufgrund, wegen, während, trotz steht meist der Genitiv.",
+   "tipEN": "Official German prefers nouns: \"weil es regnet\" becomes \"aufgrund des Regens\". Fixed verb-noun phrases belong to it (Antrag stellen, in Betracht ziehen). After aufgrund, wegen, während, trotz the genitive usually follows.",
+   "ambience": {"particle": "minecraft:wax_on", "count": 2, "spread": [0.6, 0.4, 0.6], "speed": 0.2, "sounds": [{"id": "minecraft:entity.villager.ambient", "chance": 14, "volume": 0.2, "pitch": 0.7}]}
+  },
+  {
+   "id": "konjunktiv1",
+   "structure": "deutschquest:wortturm",
+   "place": "Wortturm",
+   "scenario": "funkspruch",
+   "name": "Konjunktiv I (indirekte Rede)",
+   "topics": ["konjunktiv1"],
+   "tip": "Die indirekte Rede gibt wieder, was jemand gesagt hat, ohne es zu bestätigen: Er sagte, er sei müde; sie meinte, man habe alles gesehen. Man bildet den Konjunktiv I aus dem Infinitivstamm (er habe, sie komme, es gebe). Ist die Form mit dem Indikativ identisch, nimmt man den Konjunktiv II (sie hätten, sie kämen).",
+   "tipEN": "Reported speech repeats what someone said without vouching for it: Er sagte, er sei müde. Subjunctive I is built from the infinitive stem (er habe, sie komme, es gebe). If it is identical to the indicative, use subjunctive II (sie hätten, sie kämen).",
+   "ambience": {"particle": "minecraft:cloud", "count": 1, "spread": [0.3, 0.1, 0.3], "speed": 0.01, "sounds": [{"id": "minecraft:block.bell.use", "chance": 20, "volume": 0.25, "pitch": 0.7}, {"id": "minecraft:item.elytra.flying", "chance": 6, "volume": 0.12, "pitch": 0.6}]}
+  },
+  {
+   "id": "konjunktiv2",
+   "structure": "deutschquest:wetterstation",
+   "place": "Wetterstation",
+   "scenario": "wetterbericht",
+   "name": "Konjunktiv II (Irreales und Höfliches)",
+   "topics": ["konjunktiv2"],
+   "tip": "Der Konjunktiv II drückt aus, was nicht wirklich ist oder sein könnte: Wenn der Wind drehte, wären die Boote längst zurück. Gegenwart: wäre, hätte, käme, würde + Infinitiv. Vergangenheit: wäre/hätte + Partizip II (Wenn ich es gewusst hätte, wäre ich gefahren). Auch Höflichkeit: Könnten Sie mir helfen?",
+   "tipEN": "Subjunctive II expresses what is unreal or merely possible. Present: wäre, hätte, käme, würde + infinitive. Past: wäre/hätte + participle II (Wenn ich es gewusst hätte, wäre ich gefahren). Also politeness: Könnten Sie mir helfen?",
+   "ambience": {"particle": "minecraft:rain", "count": 3, "spread": [1.5, 0.2, 1.5], "speed": 0.1, "sounds": [{"id": "minecraft:weather.rain", "chance": 6, "volume": 0.15, "pitch": 1.0}]}
+  },
+  {
+   "id": "zeitformen",
+   "structure": "deutschquest:bergstation",
+   "place": "Bergstation",
+   "scenario": "expedition",
+   "name": "Zeitformen und Erzählzeiten",
+   "topics": ["zeitform", "praeteritum", "perfekt", "futur"],
+   "tip": "Erzählen Sie in der Vergangenheit im Präteritum, sprechen Sie im Perfekt. Was vor einem anderen Ereignis geschah, steht im Plusquamperfekt: Nachdem wir den Gipfel erreicht hatten, stieg Nebel auf. Zukünftiges wird im Präsens mit Zeitangabe oder im Futur I ausgedrückt.",
+   "tipEN": "Narrate in the simple past, speak in the perfect. What happened before another event takes the past perfect: Nachdem wir den Gipfel erreicht hatten, stieg Nebel auf. The future uses the present with a time word or Futur I.",
+   "ambience": {"particle": "minecraft:snowflake", "count": 3, "spread": [1.5, 0.8, 1.5], "speed": 0.02, "sounds": [{"id": "minecraft:ambient.cave", "chance": 40, "volume": 0.1, "pitch": 1.0}]}
+  },
+  {
+   "id": "vermutungen",
+   "structure": "deutschquest:karawanserei",
+   "place": "Karawanserei",
+   "scenario": "karawane",
+   "name": "Vermutungen und Modalverben",
+   "topics": ["vermutung", "modal"],
+   "tip": "Mit Modalverben zeigen Sie, wie sicher Sie sind: Er muss schon da sein (sehr sicher), er dürfte da sein (wahrscheinlich), er kann/könnte da sein (möglich). Über Vergangenes: Sie muss den Zug verpasst haben. Sollen gibt Gehörtes wieder: Er soll sehr reich sein.",
+   "tipEN": "Modal verbs show how sure you are: Er muss schon da sein (very sure), er dürfte da sein (probably), er kann/könnte da sein (possible). About the past: Sie muss den Zug verpasst haben. Sollen reports hearsay: Er soll sehr reich sein.",
+   "ambience": {"particle": "minecraft:campfire_cosy_smoke", "count": 1, "spread": [0.4, 0.2, 0.4], "speed": 0.01, "sounds": [{"id": "minecraft:block.campfire.crackle", "chance": 5, "volume": 0.3, "pitch": 1.0}]}
+  },
+  {
+   "id": "praepositionen",
+   "structure": "deutschquest:brunnen",
+   "place": "Sprachbrunnen",
+   "scenario": "marktstreit",
+   "name": "Verben und Nomen mit Präposition",
+   "topics": ["verbpraep", "nomenpraep"],
+   "tip": "Viele Verben und Nomen verlangen eine feste Präposition samt Kasus: sich ärgern über (+ Akk.), warten auf (+ Akk.), die Angst vor (+ Dat.), das Interesse an (+ Dat.). Lernen Sie sie als Block. Mit einem Nebensatz wird daraus ein Frageadverb oder Pronominaladverb: Ich ärgere mich darüber, dass …",
+   "tipEN": "Many verbs and nouns take a fixed preposition and case: sich ärgern über (+acc.), warten auf (+acc.), die Angst vor (+dat.). Learn them as blocks. Before a dass-clause you need a pronominal adverb: Ich ärgere mich darüber, dass …",
+   "ambience": {"particle": "minecraft:splash", "count": 4, "spread": [0.5, 0.0, 0.5], "speed": 0.1, "ground": true, "sounds": [{"id": "minecraft:block.bubble_column.upwards_ambient", "chance": 5, "volume": 0.35, "pitch": 1.0}]}
+  },
+  {
+   "id": "passiv",
+   "structure": "deutschquest:kornspeicher",
+   "place": "Kornspeicher",
+   "scenario": "ernteplan",
+   "name": "Passiv und Passiversatz",
+   "topics": ["passiv", "partizip"],
+   "tip": "Das Vorgangspassiv (werden + Partizip II) stellt die Handlung in den Mittelpunkt: Das Korn wird getrocknet. Zustandspassiv (sein + Partizip II): Das Korn ist getrocknet. Im Perfekt heißt es worden: Es ist getrocknet worden. Ersatzformen: man, sich lassen + Infinitiv, -bar, sein + zu + Infinitiv.",
+   "tipEN": "The process passive (werden + participle II) puts the action first: Das Korn wird getrocknet. The state passive uses sein: Das Korn ist getrocknet. The perfect has worden: Es ist getrocknet worden. Substitutes: man, sich lassen + infinitive, -bar, sein + zu + infinitive.",
+   "ambience": {"particle": "minecraft:composter", "count": 2, "spread": [0.8, 0.4, 0.8], "speed": 0.05, "sounds": [{"id": "minecraft:block.grass.step", "chance": 8, "volume": 0.2, "pitch": 0.8}]}
+  },
+  {
+   "id": "satzbau",
+   "structure": "deutschquest:lagerhaus",
+   "place": "Lagerhaus",
+   "scenario": "lagerbericht",
+   "name": "Relativsätze und Partizipialattribute",
+   "topics": ["relativ", "partizip", "wortstellung"],
+   "tip": "Relativsätze hängen Informationen an ein Nomen: Die Kisten, die im Keller stehen, … Das Relativpronomen richtet sich in Genus und Numerus nach dem Bezugswort, im Kasus nach seiner Rolle im Relativsatz (mit Präposition: die Kiste, in der …). Im Schriftdeutsch ersetzt oft ein Partizip den Satz: die im Keller stehenden Kisten.",
+   "tipEN": "Relative clauses attach information to a noun: Die Kisten, die im Keller stehen, … The pronoun agrees in gender and number with its antecedent and takes its case from its role in the clause (with a preposition: die Kiste, in der …). Written German often replaces the clause with a participle: die im Keller stehenden Kisten.",
+   "ambience": {"particle": "minecraft:wax_off", "count": 2, "spread": [0.8, 0.4, 0.8], "speed": 0.2, "sounds": [{"id": "minecraft:block.barrel.open", "chance": 12, "volume": 0.15, "pitch": 0.8}]}
+  }
+ ]
+}

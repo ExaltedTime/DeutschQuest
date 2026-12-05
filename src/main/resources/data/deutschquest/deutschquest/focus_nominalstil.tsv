@@ -1,0 +1,32 @@
+# Nominal style and fixed verb-noun phrases (focus of the Ratshaus). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|nominal|____ des starken Regens wurde die Sitzung verschoben. (weil es stark regnete)|Aufgrund/Wegen||aufgrund/wegen + Genitiv: Grund.|aufgrund/wegen + genitive: reason.
+B2|nominal|____ des Wetters fand die Sitzung statt. (obwohl das Wetter schlecht war)|Trotz||trotz + Genitiv: Gegensatz.|trotz + genitive: contrast.
+B2|nominal|____ der Sitzung wurde nicht gesprochen. (während man tagte)|Während||während + Genitiv: Zeit.|während + genitive: time.
+C1|nominal|Bei ____ des Antrags ist ein Formular auszufüllen. (wenn man den Antrag stellt)|Stellung||bei Stellung des Antrags = wenn man den Antrag stellt.|bei Stellung des Antrags = when the application is made.
+C1|nominal|Nach ____ der Frist wird der Antrag abgelehnt. (nachdem die Frist abgelaufen ist)|Ablauf||nach Ablauf der Frist.|after expiry of the deadline.
+C1|nominal|Vor ____ der Arbeiten ist eine Genehmigung einzuholen. (bevor man die Arbeiten beginnt)|Beginn||vor Beginn der Arbeiten.|before the start of the works.
+C1|nominal|Zur ____ der Gebühr genügt eine Überweisung. (um die Gebühr zu bezahlen)|Zahlung||zur Zahlung = um zu zahlen.|zur Zahlung = in order to pay.
+C1|nominal|Infolge ____ Unwetters blieben die Straßen gesperrt. (weil ein Unwetter kam)|eines||infolge + Genitiv: Folge.|infolge + genitive: consequence.
+C1|nominal|Aufgrund der ____ des Bauamts kann das Haus nicht gebaut werden. (ablehnen)|Ablehnung||Nomen aus Verb: ablehnen → die Ablehnung.|noun from verb: ablehnen → die Ablehnung.
+C1|nominal|Wir bitten um ____ Ihrer Unterlagen bis Freitag. (einreichen)|Einreichung||einreichen → die Einreichung.|einreichen → die Einreichung.
+C1|nominal|Der ____ der Brücke dauert zwei Jahre. (bauen)|Bau||bauen → der Bau.|bauen → der Bau.
+C1|nominal|Nach der ____ des Vertrags beginnt die Frist. (unterzeichnen)|Unterzeichnung||unterzeichnen → die Unterzeichnung.|unterzeichnen → die Unterzeichnung.
+B2|nominal|Welche Nominalisierung passt: „weil die Preise steigen“ → „wegen des ____ der Preise“.|Anstiegs|Anstiegs/Steigens/Steigerns|wegen des Anstiegs der Preise.|wegen des Anstiegs der Preise.
+B2|funktionsverb|Wir müssen eine Entscheidung ____. (treffen)|treffen||eine Entscheidung treffen = entscheiden.|eine Entscheidung treffen = to decide.
+B2|funktionsverb|Der Mieter hat einen Antrag ____. (stellen)|gestellt||einen Antrag stellen.|einen Antrag stellen.
+B2|funktionsverb|Das Amt hat das Gesuch in Betracht ____. (ziehen)|gezogen||etwas in Betracht ziehen = berücksichtigen.|etwas in Betracht ziehen = to consider.
+C1|funktionsverb|Der Verein hat der Stadt seine Hilfe zur Verfügung ____. (stellen)|gestellt||zur Verfügung stellen = bereitstellen.|zur Verfügung stellen = to make available.
+C1|funktionsverb|Der Bürgermeister hat Kritik an der Entscheidung ____. (üben)|geübt||Kritik üben = kritisieren.|Kritik üben = to criticise.
+C1|funktionsverb|Das Gericht hat dem Antrag Folge ____. (leisten)|geleistet||Folge leisten = gehorchen/befolgen.|Folge leisten = to comply.
+C1|funktionsverb|Die Verwaltung hat die Verhandlungen in Gang ____. (setzen/bringen)|gebracht||in Gang bringen/setzen = starten.|in Gang bringen = to get going.
+C1|funktionsverb|Das Gutachten kommt zu dem ____, dass der Bau sicher ist. (Ergebnis/Schluss)|Ergebnis/Schluss||zu einem Ergebnis/Schluss kommen.|zu einem Ergebnis kommen.
+B2|funktionsverb|Er hat ihr einen Rat ____. (geben)|gegeben||einen Rat geben = raten.|einen Rat geben = to advise.
+C1|funktionsverb|Das Gesetz tritt am 1. Januar in ____.|Kraft||in Kraft treten = gültig werden.|in Kraft treten = to take effect.
+C1|funktionsverb|Der Antrag wurde unter Vorbehalt ____. (genehmigen)|genehmigt||unter Vorbehalt = mit Einschränkung.|unter Vorbehalt = conditionally.
+C1|funktionsverb|Die Firma muss für den Schaden Verantwortung ____. (tragen)|tragen||Verantwortung tragen/übernehmen.|Verantwortung tragen.
+C1|funktionsverb|Bitte ____ Sie Ihre Unterschrift unter das Dokument. (setzen)|setzen||seine Unterschrift unter etwas setzen = unterschreiben.|seine Unterschrift setzen = to sign.
+B2|funktionsverb|Welche Wendung ist ein Funktionsverbgefüge?|eine Frage stellen|eine Frage stellen/ein Buch lesen/einen Hund haben|Frage + stellen = fragen.|Frage + stellen = to ask.
+C1|funktionsverb|Welcher Satz bedeutet „Der Vorschlag wird geprüft“?|Der Vorschlag steht zur Prüfung.|Der Vorschlag steht zur Prüfung./Der Vorschlag steht zum Verkauf./Der Vorschlag ist zum Prüfen schlecht.|zur Prüfung stehen = geprüft werden.|zur Prüfung stehen = to be under review.
+C1|funktionsverb|Welcher Satz drückt aus: „Man erwägt es“?|Man zieht es in Erwägung.|Man zieht es in Erwägung./Man lässt es in Ruhe./Man bringt es zur Ruhe.|in Erwägung ziehen = erwägen.|in Erwägung ziehen = to consider.
+C1|funktionsverb|Aufgrund der Verspätung hat die Bahn Entschädigung ____. (leisten)|geleistet||Entschädigung leisten.|Entschädigung leisten.

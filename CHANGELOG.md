@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.0.0
+* **Nine sites, one grammar focus each.** The world now has nine kinds of ruin, and each belongs to exactly one scenario and one grammar focus (new data file `foci.json`):
+
+  | Site | Scenario | Focus |
+  |---|---|---|
+  | Lesehalle | Der Rat der Grenzstadt | Konnektoren und Nebensätze |
+  | Ratshaus (new) | Der Bauantrag | Nominalstil und Funktionsverbgefüge |
+  | Wortturm | Der Funkspruch | Konjunktiv I (indirekte Rede) |
+  | Wetterstation (new) | Der Wetterbericht | Konjunktiv II |
+  | Bergstation (new) | Die Expedition ins Gebirge | Zeitformen und Erzählzeiten |
+  | Karawanserei (new) | Die verschwundene Karawane | Vermutungen und Modalverben |
+  | Sprachbrunnen | Der Marktstreit | Verben und Nomen mit Präposition |
+  | Kornspeicher (new) | Der Ernteplan | Passiv und Passiversatz |
+  | Lagerhaus (new) | Der Lagerbericht | Relativsätze und Partizipialattribute |
+
+* **Six new structures** (`ratshaus`, `wetterstation`, `bergstation`, `karawanserei`, `kornspeicher`, `lagerhaus`), each with six layouts that differ in size, material, decay and furnishing, its own loot table, biome tag (Bergstation in mountains, hills and taiga, Karawanserei in deserts, badlands and savanna, Wetterstation on coasts and windswept hills, the rest anywhere dry) and a lectern whose book explains one aspect of the focus. All are wrapped in `dry_jigsaw` (nothing generates in water). The three old ruins keep their layouts but their books now explain their focus.
+* **What the focus does.** The people of a site and its lectern show the focus (name, a short explanation in German and English, how many of its exercises you have seen), *Schwerpunkt erklären* and *Schwerpunkt üben (5 Fragen)* (a round of exercises of just that focus, new Quiz category `focus:<id>`). A scenario offer has *Erst aufwärmen: 3 Übungen zum Schwerpunkt*. The lectern of every site opens the same dialog (before: only the Lesehalle).
+* **Exercises.** About 230 new grammar exercises in eight files (`focus_*.tsv`), so every focus has between 40 and 60 items (typed and multiple choice, B2 and C1). `InhabitantsTest` fails if a focus has fewer than 30.
+* **54 new stories**, six for each site (`lore/deutschquest.tsv`), every one a short text plus a question on the focus. Visiting a new ruin of the same kind tells a story you have not read yet.
+* **People.** Five new roles (Ratsschreiber, Meteorologin, Karawanenführer, Müllerin, Lagerverwalter) with pets; the Kartografin moved to the Bergstation, the Archivarin now offers only the council scenario. Roles may offer nothing (guides). The look and sound of each site (particles, sounds) moved from code to `foci.json`.
+* FTB Quests: six new structure quests in the chapter *Ankommen*; the three old ones describe their new focus.
+* The scenario menu (K) names the nine places. `ScenarioService.onLectern` and `Inhabitants` no longer hard-code three structure ids.
+* Test: `WorldgenFilesTest` (every site has its structure, set, pool of six layouts, biome tag, loot table and layouts; salts differ). Checked on a Forge server: all six new structures can be located, generate, get their people and pets and open the dialog with the focus options. **Not seen in a graphical client** (neither the new buildings nor the dialogs); layouts were checked by dumping the block data only. The German of the new exercises, books and stories needs a native-speaker review.
+
 ## 2.14.0
 * **Answer screen.** After every answer a centred screen shows right or wrong (green or red frame), what you answered, the correct answer and the grammar note or the word card, in the paused game. It closes with Enter, Space, 1 or the button, and the next question or reward comes only after that. No more German in the chat during play (the chat still gets rewards and combos). Without the mod on the client the old chat messages stay. While the screen is open nothing else may start a question.
 * **Reading questions are no longer guessable.** 347 of the story questions (and 12 of the text-in-real-life exercises) asked for a phrase copied from the text, so the right option was the one that appeared in it. They are now paraphrases and inferences ("Was folgt daraus?", "Warum ...?", "Wie ... man ...?"), and the wrong options use words from the text as well. `ContentFilesTest` fails if a new question's answer appears in its text (grammar-in-context entries of the mod's own ruins are exempt). The German is the author's and needs a native-speaker look.

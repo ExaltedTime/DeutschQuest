@@ -1,0 +1,25 @@
+# More tenses (focus of the Bergstation). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|zeitform|Nachdem wir den Gipfel erreicht ____, stieg Nebel auf. (haben)|hatten||Plusquamperfekt: hatte + Partizip II für das Frühere.|past perfect for the earlier event.
+B2|zeitform|Bevor sie aufbrachen, ____ sie die Karte genau studiert. (haben, Plusquamperfekt)|hatten||Plusquamperfekt: hatten + Partizip II.|past perfect: hatten + participle II.
+B2|zeitform|Als er ankam, ____ die Gruppe schon abgereist. (sein, Plusquamperfekt)|war||war + Partizip II: Plusquamperfekt mit sein.|war + participle II.
+B2|zeitform|Gestern ____ wir lange im Schnee. (stehen, Präteritum)|standen||Präteritum: standen.|simple past: standen.
+B2|zeitform|Wir haben den Berg ____. (besteigen, Partizip II)|bestiegen||besteigen → bestiegen.|besteigen → bestiegen.
+B2|zeitform|Er ____ gestern den ganzen Tag geklettert. (sein, Perfekt)|ist||Bewegungsverb: sein.|motion verb: sein.
+B2|zeitform|Morgen ____ wir den Gipfel erreichen. (werden, Futur I)|werden||Futur I: werden + Infinitiv.|Futur I: werden + infinitive.
+B2|zeitform|Nächste Woche ____ ich zurück. (sein, Präsens mit Zeitangabe)|bin||Präsens mit Zeitangabe für die Zukunft.|present with a time word for the future.
+C1|zeitform|Bis Sonntag ____ wir den Gipfel erreicht haben. (werden, Futur II)|werden||Futur II: werden + Partizip II + haben.|Futur II: werden + participle II + haben.
+C1|zeitform|Welche Zeitform passt: ____ er den Pass überquert hatte, begann es zu schneien.|Nachdem|Nachdem/Bevor/Während|nachdem + Plusquamperfekt, Hauptsatz im Präteritum.|nachdem + past perfect, main clause simple past.
+C1|zeitform|Welche Zeitform bezeichnet das Frühere in einer Erzählung?|Plusquamperfekt|Plusquamperfekt/Präteritum/Futur I|Das Plusquamperfekt drückt Vorzeitigkeit in der Vergangenheit aus.|the past perfect expresses anteriority in the past.
+C1|zeitform|Welche Zeitform: Er sagte, er sei gestern dort gewesen.|Konjunktiv I Vergangenheit|Konjunktiv I Vergangenheit/Plusquamperfekt/Futur II|sei gewesen = Vergangenheit in der indirekten Rede.|sei gewesen = past in reported speech.
+C1|zeitform|Welche Zeitform erzählt einen Roman üblicherweise?|Präteritum|Präteritum/Perfekt/Futur I|Geschriebene Erzählungen stehen im Präteritum.|written narration uses the simple past.
+C1|zeitform|Welcher Satz steht im Perfekt?|Wir sind den Berg hinaufgestiegen.|Wir sind den Berg hinaufgestiegen./Wir stiegen den Berg hinauf./Wir werden den Berg hinaufsteigen.|sein + Partizip II.|sein + participle II.
+C1|zeitform|Welcher Satz drückt Vorzeitigkeit aus?|Nachdem wir gegessen hatten, brachen wir auf.|Nachdem wir gegessen hatten, brachen wir auf./Nachdem wir essen, brechen wir auf./Während wir aßen, brachen wir auf.|nachdem + Plusquamperfekt.|nachdem + past perfect.
+C1|futur|Sie ____ wohl noch im Zelt schlafen. (Futur I als Vermutung)|wird||Futur I kann eine Vermutung ausdrücken.|Futur I can express an assumption.
+C1|futur|Wenn du Glück hast, ____ du morgen den Gipfel sehen. (werden)|wirst||du wirst + Infinitiv.|du wirst + infinitive.
+B2|praeteritum|Er ____ den Gipfel nie erreichen. (können, Präteritum)|konnte||können → konnte.|können → konnte.
+B2|praeteritum|Sie ____ lange auf den Zug. (warten, Präteritum)|wartete||warten → wartete.|warten → wartete.
+B2|praeteritum|Wir ____ das Zelt am Fuß des Berges auf. (aufschlagen, Präteritum)|schlugen||aufschlagen → schlugen ... auf.|aufschlagen → schlugen ... auf.
+B2|perfekt|Er hat die Karte nicht ____. (finden)|gefunden||finden → gefunden.|finden → gefunden.
+B2|perfekt|Sie ist früh ____. (aufstehen)|aufgestanden||aufstehen → aufgestanden.|aufstehen → aufgestanden.
+C1|perfekt|Die Gruppe ist im Nebel ____. (verschwinden)|verschwunden||verschwinden → verschwunden.|verschwinden → verschwunden.

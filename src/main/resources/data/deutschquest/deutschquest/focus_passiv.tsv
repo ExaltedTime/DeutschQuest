@@ -1,0 +1,32 @@
+# Passive and passive substitutes (focus of the Kornspeicher). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|passiv|Das Korn ____ jeden Herbst geerntet. (Vorgangspassiv, Präsens)|wird||werden + Partizip II: Vorgang.|werden + participle II: process.
+B2|passiv|Die Säcke ____ gestern gefüllt. (Präteritum)|wurden||wurden + Partizip II.|wurden + participle II.
+B2|passiv|Das Mehl ist bereits gemahlen ____. (Perfekt Passiv)|worden||Perfekt Passiv: ist + Partizip II + worden.|perfect passive: ist + participle II + worden.
+C1|passiv|Die Ernte ____ bis Freitag eingebracht sein. (Zustandspassiv, Futur)|wird||Zustandspassiv: sein + Partizip II; im Futur: wird ... sein.|state passive in the future: wird ... sein.
+B2|passiv|Der Speicher ____ von den Bauern gebaut. (Präteritum)|wurde||wurde + Partizip II.|wurde + participle II.
+B2|passiv|Das Tor ist geöffnet. Das ist ein ____.|Zustandspassiv||sein + Partizip II: Zustand.|sein + participle II: state.
+B2|passiv|Das Tor wird geöffnet. Das ist ein ____.|Vorgangspassiv||werden + Partizip II: Vorgang.|werden + participle II: process.
+C1|passiv|Das Korn ____ getrocknet worden, als der Regen kam. (Plusquamperfekt Passiv)|war||war + Partizip II + worden.|war + participle II + worden.
+B2|passiv|Die Arbeit ____ von allen gemacht. (Präsens, Singular)|wird||wird + Partizip II.|wird + participle II.
+B2|passiv|Das Dach muss repariert ____. (Modalverb + Passiv)|werden||Modalverb + Partizip II + werden.|modal + participle II + werden.
+C1|passiv|Das Getreide hätte früher geerntet ____ müssen. (Konjunktiv II Passiv)|werden||hätte ... werden müssen.|hätte ... werden müssen.
+C1|passiv|Die Tür ____ sich nicht öffnen. (lassen)|lässt||sich lassen + Infinitiv = kann + Passiv.|sich lassen + infinitive = can + passive.
+C1|passiv|Das Gerät ist leicht ____. (bedienen, Passiversatz mit -bar)|bedienbar||-bar = kann + Passiv: bedienbar.|-bar = can be: bedienbar.
+C1|passiv|Der Antrag ist bis Montag ____ stellen. (Passiversatz: sein + zu)|zu||sein + zu + Infinitiv = muss/kann + Passiv.|sein + zu + infinitive.
+B2|passiv|Man baut hier ein Haus. = Hier ____ ein Haus gebaut.|wird||man + Aktiv ↔ Passiv.|man + active ↔ passive.
+B2|passiv|Passiv: Der Bauer erntet das Korn. = Das Korn wird ____ dem Bauern geerntet.|von||Handelnder im Passiv: von + Dativ.|agent in the passive: von + dative.
+C1|passiv|Passiv mit Werkzeug: Das Korn wird ____ eine Maschine gemahlen.|durch||durch = Mittel/Ursache.|durch = means/cause.
+B2|passiv|Welcher Satz steht im Passiv?|Das Mehl wird verkauft.|Das Mehl wird verkauft./Der Müller verkauft das Mehl./Das Mehl verkaufte der Müller.|werden + Partizip II.|werden + participle II.
+B2|passiv|Welcher Satz steht im Zustandspassiv?|Der Speicher ist geschlossen.|Der Speicher ist geschlossen./Der Speicher wird geschlossen./Der Speicher schließt.|sein + Partizip II.|sein + participle II.
+C1|passiv|Welcher Satz ist ein Passiversatz?|Das Problem lässt sich lösen.|Das Problem lässt sich lösen./Das Problem wird gelöst./Das Problem löst sich.|sich lassen + Infinitiv.|sich lassen + infinitive.
+C1|passiv|Welcher Satz hat das Passiv im Perfekt?|Das Getreide ist geerntet worden.|Das Getreide ist geerntet worden./Das Getreide wurde geerntet./Das Getreide wird geerntet.|ist + Partizip II + worden.|ist + participle II + worden.
+B2|passiv|Wie lautet das Partizip II von „werden“ im Passiv?|worden|worden/geworden/werden|Im Passiv: worden; als Vollverb: geworden.|in the passive: worden; as a full verb: geworden.
+B2|passiv|Das Dorf ____ im letzten Jahr überschwemmt. (Präteritum)|wurde||wurde + Partizip II.|wurde + participle II.
+C1|passiv|Es ____ im Speicher viel gearbeitet. (unpersönliches Passiv, Präsens)|wird||Unpersönliches Passiv: Es wird gearbeitet.|impersonal passive: Es wird gearbeitet.
+C1|passiv|Im Speicher ____ gelacht. (unpersönliches Passiv)|wurde||Im Speicher wurde gelacht.|im Speicher wurde gelacht.
+C1|passiv|Der Müllerin wurde ____. (helfen, Passiv ohne Subjekt)|geholfen||helfen + Dativ → Passiv bleibt ohne Subjekt: Ihr wurde geholfen.|helfen + dative → no subject.
+B2|passiv|Das Korn wurde schon im August ____. (ernten)|geerntet||wurde + Partizip II.|wurde + participle II.
+C1|passiv|Das Problem war nicht mehr zu ____. (lösen)|lösen||sein + zu + Infinitiv.|sein + zu + infinitive.
+C1|passiv|Das Dach ist nicht mehr ____. (reparieren, -bar)|reparierbar||-bar = kann repariert werden.|-bar = can be repaired.
+C1|passiv|Bei der Ernte ____ viel Hilfe gebraucht. (Präteritum Passiv)|wurde||Passiv: wurde gebraucht.|passive: wurde gebraucht.

@@ -1,26 +1,30 @@
-# The people of the ruins (2.12.0)
+# The people of the ruins (2.12.0, nine sites since 3.0.0)
 
 Status: **built and tested on a real Forge server** (placement in naturally generated ruins, dialogs, scenario offers, the story and question options). **Not yet seen by a person in a graphical client:** the look of the new furnishings, the particles and sounds, the sparkle over a villager's head.
 
 ## What lives where
 
-Every *Lesehalle*, *Wortturm* and *Sprachbrunnen* gets its inhabitants the first time a player finds it (the same moment the structure story fires). Names come from a pool, picked per structure, so the next ruin has different people. They stand still, cannot be hurt and stay for good (they are saved in the world).
+Every site of the Akademie gets its inhabitants the first time a player finds it (the same moment the structure story fires). Names come from a pool, picked per structure, so the next ruin has different people. They stand still, cannot be hurt and stay for good (they are saved in the world).
 
-| Ruin | Inhabitant | Offers | Pet |
-|---|---|---|---|
-| Lesehalle | Archivarin | *Der Rat der Grenzstadt*, *Der Bauantrag* | cat |
-| Wortturm | Turmwächter (upstairs) | *Der Funkspruch*, *Der Wetterbericht* | |
-| Wortturm | Kartografin | *Die Expedition ins Gebirge*, *Die verschwundene Karawane* | |
-| Sprachbrunnen | Brunnenmeisterin | *Der Ernteplan* | chicken |
-| Sprachbrunnen | Händler | *Der Marktstreit* | |
+| Site | Focus | Inhabitant | Offers | Pet |
+|---|---|---|---|---|
+| Lesehalle | Konnektoren und Nebensätze | Archivarin | *Der Rat der Grenzstadt* | cat |
+| Ratshaus | Nominalstil, Funktionsverbgefüge | Ratsschreiber | *Der Bauantrag* | cat |
+| Wortturm | Konjunktiv I | Turmwächter | *Der Funkspruch* | |
+| Wetterstation | Konjunktiv II | Meteorologin | *Der Wetterbericht* | parrot |
+| Bergstation | Zeitformen | Kartografin | *Die Expedition ins Gebirge* | sheep |
+| Karawanserei | Vermutungen | Karawanenführer | *Die verschwundene Karawane* | donkey |
+| Sprachbrunnen | Verben und Nomen mit Präposition | Brunnenmeisterin (guide), Händler | *Der Marktstreit* | chicken |
+| Kornspeicher | Passiv | Müllerin | *Der Ernteplan* | pig |
+| Lagerhaus | Relativsätze, Partizipialattribute | Lagerverwalter (explains the stamp) | *Der Lagerbericht* starts at a chest, not from a person | cat |
 
-Right-click a villager: a short greeting (it depends on the time of day), then a menu with their scenarios (✓ marks finished ones), *Erzählen Sie mir eine Geschichte* (an unread story of this kind of ruin, with its question), *Stellen Sie mir ein paar Fragen* (a round of three review questions from the adaptive engine) and *Auf Wiedersehen*. A scenario is introduced in the speaker's own words, then by its own intro.
+Right-click a villager: a short greeting (it depends on the time of day), the site's focus and how many of its exercises you have seen, then a menu with their scenarios (✓ marks finished ones), *Erzählen Sie mir eine Geschichte* (an unread story of this kind of ruin, with its question), *Schwerpunkt erklären*, *Schwerpunkt üben (5 Fragen)* and *Auf Wiedersehen*. A scenario is introduced in the speaker's own words, then by its own intro.
 
 A green sparkle over the head means "this person has a scenario you have not finished". When you come within about eight blocks the person greets you once in chat. Ghosts (players without a revive token) can talk but cannot start scenarios.
 
 ## The ruins breathe
 
-While you are inside a ruin, only you see and hear a little of its atmosphere: enchantment glyphs and a page turning in the Lesehalle, drifting cloud and a distant bell in the Wortturm, splashes and bubbles at the Sprachbrunnen. The new layouts also have candles, hanging lanterns, a reading nook, potted plants and a composter (Lesehalle), a cartography table, barrel, lanterns and a bell (Wortturm), and street lamps, a market stall, a campfire with a cauldron and hay (Sprachbrunnen).
+While you are inside a ruin, only you see and hear a little of its atmosphere: particles and a soft sound that fit the place (enchantment glyphs and page turns in the Lesehalle, rain at the Wetterstation, snowflakes at the Bergstation, campfire smoke in the Karawanserei, ...; set per site in `foci.json`). The new layouts also have candles, hanging lanterns, a reading nook, potted plants and a composter (Lesehalle), a cartography table, barrel, lanterns and a bell (Wortturm), and street lamps, a market stall, a campfire with a cauldron and hay (Sprachbrunnen).
 
 ## Data and settings
 
