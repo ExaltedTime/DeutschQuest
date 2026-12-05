@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.0
+* **Sneaking is no longer a way round a question.** Opening a loot chest or trading while sneaking used to skip the question. Now only sneaking *with something in hand* (placing a block against the chest, which vanilla also does instead of opening it) skips it; an empty-handed sneak opens the chest and asks, and trading asks whether you sneak or not.
+* **55 new words** (`vocab/forschung.tsv`): caves and geology, magnetism, radiation and protection, deep sea, dinosaurs, sweets, magic and cults, expeditions and safety. Words already in the dictionary were left out. 5,270 words with the full pack (4,451 without mod names).
+* **25 new focus exercises** (`focus_extra2.tsv`): Konjunktiv I, Vermutung, Passiv and Passiversatz, Funktionsverbgefüge, Wortstellung. 1,121 exercises with the full pack.
+* Docs: content counts, `MODLIST.md`, FEATURES (sneaking) and CONTENT brought up to date; a dead link in the FEATURES contents list (the removed death-lock section) removed.
+
 ## 3.3.1
 * Cult of Azazel: 4 work orders and 3 story entries (house, maze, tamed ghast, the lord of the house; chapter *Abenteuer und Gefahr*). Quest book installer version 8.
 * Checked against a server with the whole pack: every quest id exists (381 checked, 0 unknown). This caught advancement ids of Alex's Caves that need the `alexscaves/` path, and four Terramity advancements that do not load in the mod itself (their quests were dropped).

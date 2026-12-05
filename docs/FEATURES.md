@@ -4,7 +4,7 @@ This document describes what DeutschQuest does in game. For the numbers behind e
 [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Contents: [Question screen](#the-question-screen) · [Questions inside normal play](#questions-inside-normal-play) · [Moments](#moments-of-a-playthrough) ·
-[Minigames and bonus questions](#minigames-and-bonus-questions) · [Consequences](#consequences) · [Real work and the death lock](#real-work-and-the-death-lock) ·
+[Minigames and bonus questions](#minigames-and-bonus-questions) · [Consequences](#consequences) · 
 [Learning system](#the-learning-system) · [Question types and difficulty](#question-types-and-difficulty) · [Story entries](#story-entries-fundstücke) ·
 [Structures](#structures-and-books) · [Scenarios](#scenarios-long-tasks) · [Quests](#quests) · [Client extras](#client-extras) · [Progress gates](#progress-gates)
 
@@ -22,7 +22,7 @@ Every graded question and every menu is shown in one client screen (`QuestionScr
 
 | Where | Trigger | Right | Almost | Wrong |
 |---|---|---|---|---|
-| **Loot chests** (dungeons, strongholds, bastions, shipwrecks, …) | Opening a chest that has a loot table. Chests you placed have none and stay normal. Sneak-open skips the question. | Full loot and a bonus | – | About half the loot and a tutoring monster |
+| **Loot chests** (dungeons, strongholds, bastions, shipwrecks, …) | Opening a chest that has a loot table. Chests you placed have none and stay normal. Sneaking with an item in hand (placing a block against the chest) does not ask; sneaking empty-handed still opens it and asks, so sneaking is not a way round the question. | Full loot and a bonus | – | About half the loot and a tutoring monster |
 | **Villagers and wandering traders** | Opening the trade window (once per merchant per ten minutes) | Ten minutes of Hero of the Village | Five minutes of a small one | Normal prices and a tutoring monster |
 | **Fishing** | A fish bites | Reel it in, 40 % chance of an extra treasure roll | Reel it in normally | The fish escapes (sometimes junk instead) |
 | **Waystones** (needs Waystones + Balm) | Choosing a waystone or using a warp item; discovering a new waystone | The trip is free (no XP, no cooldown); new waystone: 15 XP | No trip | No trip and a tutoring monster |

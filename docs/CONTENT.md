@@ -7,9 +7,10 @@ Built-in data lives in `src/main/resources/data/deutschquest/deutschquest/`. You
 
 | Path | Content | Records |
 |---|---|---|
-| `vocab/minecraft.tsv`, `general.tsv`, `advanced.tsv`, `dictionary.tsv`, `vanilla_labels.tsv`, `orte.tsv`, `welt.tsv`, `c1_mehr.tsv` | Vocabulary | ~4,395 |
+| `vocab/minecraft.tsv`, `general.tsv`, `advanced.tsv`, `dictionary.tsv`, `vanilla_labels.tsv`, `orte.tsv`, `welt.tsv`, `c1_mehr.tsv`, `alltag_mehr.tsv`, `forschung.tsv` | Vocabulary | ~4,450 |
 | `compat/<modid>.tsv` + `compat/index.txt` | German names for other mods' items, blocks, mobs | per mod |
 | `grammar.tsv`, `grammar_advanced.tsv` | Grammar exercises (gap or choice) | ~390 |
+| `focus_*.tsv` (incl. `focus_extra.tsv`, `focus_extra2.tsv`) | Exercises of the nine focus sites (topic-tagged; counted in the grammar total) | ~1,040 |
 | `practice_alltag.tsv`, `_text`, `_umformung`, `_fehler`, `_gesetz`, `_synonym` | Real-life situations, texts, rewriting, errors, law, synonyms | ~200 |
 | `lore/<modid>.tsv` + `lore/index.txt` | Story entries (Fundstücke) | ~930 |
 | `contracts/<modid>.tsv` + `contracts/index.txt` | **Source data for the quest chains** (legacy "work order" format) | ~270 |

@@ -34,7 +34,7 @@ public final class Trading {
 
     /** Returns FAIL if the use was swallowed by a question, or null to let the trade window open normally. */
     public static InteractionResult onUse(ServerPlayer p, Entity entity) {
-        if (!Settings.tradeQuestions || !(entity instanceof AbstractVillager merchant) || p.isCreative() || p.isSpectator() || p.isShiftKeyDown()) {
+        if (!Settings.tradeQuestions || !(entity instanceof AbstractVillager merchant) || p.isCreative() || p.isSpectator()) {
             return null;
         }
         if (entity instanceof Villager v && (v.getVillagerData().getProfession().name().equals("none")

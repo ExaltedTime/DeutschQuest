@@ -30,9 +30,14 @@ public final class Chests {
 
     private Chests() {}
 
+    /** Sneaking with something in hand is how Minecraft lets you place a block against a chest instead of opening it; an empty-handed sneak still opens it. */
+    private static boolean placingBlock(ServerPlayer p) {
+        return p.isShiftKeyDown() && (!p.getMainHandItem().isEmpty() || !p.getOffhandItem().isEmpty());
+    }
+
     /** Returns FAIL if the use was swallowed by a question, or null to let the normal interaction go on. */
     public static InteractionResult onUse(ServerPlayer p, Level world, BlockHitResult hit) {
-        if (!Settings.chestQuestions || p.isCreative() || p.isSpectator() || p.isShiftKeyDown()) {
+        if (!Settings.chestQuestions || p.isCreative() || p.isSpectator() || placingBlock(p)) {
             return null;
         }
         PlayerData d = DeutschQuest.data(p);
