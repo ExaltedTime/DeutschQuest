@@ -382,7 +382,13 @@ public final class Quiz {
         }
         out.add(head);
         if (q.fresh && q.word != null) {
-            out.add(Msg.bi("NEUES WORT!", "NEW WORD!", ChatFormatting.LIGHT_PURPLE).append(Component.literal("  ").append(card(q.word))));
+            // A new word is not explained and asked on the same screen: the player works it out from context. The card follows on the answer screen.
+            out.add(Msg.bi("NEUES WORT!", "NEW WORD!", ChatFormatting.LIGHT_PURPLE));
+            if (q.word.hasExample()) {
+                boolean toDe = q.kind == Kind.MC_TO_DE; // asked in English: show the English sentence; asked in German: the German sentence, untranslated
+                out.add(Component.literal("   " + (toDe ? q.word.exampleEnClean() : q.word.exampleFull())).withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC));
+                out.add(Msg.bi("   Hilfe aus dem Satz: Rate aus dem Zusammenhang.", "   Hint: work it out from the sentence.", ChatFormatting.DARK_GRAY));
+            }
         }
         switch (q.kind) {
             case MC_TO_DE -> out.add(Msg.bi("Wie sagt man ", "How do you say ").append(quoted(q.word.primaryEn(), ChatFormatting.YELLOW))

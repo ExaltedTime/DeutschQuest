@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.0.1
+* **A new word is no longer explained on the screen that asks about it.** The question screen used to show the whole vocabulary card (word, meaning, example) above the multiple-choice question, so the answer was printed on the screen. Now it shows only "NEUES WORT!" and the example sentence (the German one when you are asked for the meaning, the English one when you are asked for the German word), so the player works it out from context. The card appears on the answer screen afterwards, as before. Words without an example sentence show just the label.
+
 ## 3.0.0
 * **Nine sites, one grammar focus each.** The world now has nine kinds of ruin, and each belongs to exactly one scenario and one grammar focus (new data file `foci.json`):
 
