@@ -1,7 +1,7 @@
 # Changelog
 
 ## 3.1.1
-* **About 160 new words** in three files: `orte.tsv` (82 words for the nine sites: administration and forms, reporting and statements, weather, mountains, desert and caravan, market, harvest and granary, warehouse), `welt.tsv` (37: crafts, landscape, feelings, idioms) `c1_mehr.tsv` (28 abstract nouns, verbs and adverbs) and `alltag_mehr.tsv` (14 everyday words). Words that already existed in the dictionary were left out, so nothing is asked twice.
+* **About 170 new words** in three files: `orte.tsv` (82 words for the nine sites: administration and forms, reporting and statements, weather, mountains, desert and caravan, market, harvest and granary, warehouse), `welt.tsv` (47: crafts, landscape, animals, feelings, idioms) `c1_mehr.tsv` (28 abstract nouns, verbs and adverbs) and `alltag_mehr.tsv` (14 everyday words). Words that already existed in the dictionary were left out, so nothing is asked twice.
 * **52 more grammar exercises** (`focus_extra.tsv`) for connectors, subordinate clauses, tenses, relative clauses, word order, nominal style and prepositions, so the focus rounds of those sites repeat less. 1009 exercises in total.
 
 ## 3.1.0

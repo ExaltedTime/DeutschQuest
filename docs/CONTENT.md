@@ -7,7 +7,7 @@ Built-in data lives in `src/main/resources/data/deutschquest/deutschquest/`. You
 
 | Path | Content | Records |
 |---|---|---|
-| `vocab/minecraft.tsv`, `general.tsv`, `advanced.tsv`, `dictionary.tsv`, `vanilla_labels.tsv`, `orte.tsv`, `welt.tsv`, `c1_mehr.tsv` | Vocabulary | ~4,385 |
+| `vocab/minecraft.tsv`, `general.tsv`, `advanced.tsv`, `dictionary.tsv`, `vanilla_labels.tsv`, `orte.tsv`, `welt.tsv`, `c1_mehr.tsv` | Vocabulary | ~4,395 |
 | `compat/<modid>.tsv` + `compat/index.txt` | German names for other mods' items, blocks, mobs | per mod |
 | `grammar.tsv`, `grammar_advanced.tsv` | Grammar exercises (gap or choice) | ~390 |
 | `practice_alltag.tsv`, `_text`, `_umformung`, `_fehler`, `_gesetz`, `_synonym` | Real-life situations, texts, rewriting, errors, law, synonyms | ~200 |
