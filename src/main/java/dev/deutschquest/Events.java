@@ -144,7 +144,7 @@ public class Events {
     @SubscribeEvent
     public void onChat(ServerChatEvent e) {
         ServerPlayer sender = e.getPlayer();
-        if (!Quiz.hasPending(sender.getUUID())) {
+        if (!Quiz.asked(sender.getUUID())) {
             return;
         }
         String content = e.getRawText();

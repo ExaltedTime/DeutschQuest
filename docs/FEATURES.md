@@ -116,7 +116,7 @@ Switching to *normal* restores four options, visible passages and the article qu
 
 Short German texts (B2 to C1) tied to events: killing a mob, obtaining an item, entering a dimension, biome or structure, earning an advancement, or coming
 within 14 blocks of an animal. Each entry opens the question screen with the text, a comprehension question and a reward (`xp:`, `item:`, `effect:`).
-Every find is written into a **journal book** (one per mod) so you can read it again, and joins the review deck (topic *chronik*).
+Every find goes into the **notebook** (a button in the top right corner of the inventory screen, or the K menu: one chapter per mod, text, answer and grammar note on an open book) so you can read it again; without the mod on the client it is a written book per mod instead. It and joins the review deck (topic *chronik*).
 
 * ~930 entries: ~90 for structures (24 vanilla kinds and the 3 own ruins, several stories each), the rest for 42 content mods. A mod's entries are loaded only if the mod is installed.
 * Structure entries fire only when you stand in, or within about four blocks of, one of the structure's pieces (the game's padded bounding box is not used).

@@ -24,12 +24,16 @@ public class QuestionScreen extends Screen {
     private EditBox field;
     private boolean sent;
     private final List<int[]> optionBoxes = new ArrayList<>(); // x, y, w, h
+    /** Result or message screen (one "Weiter" button): centred, in a framed panel, no skip button; Enter, Space or 1 continue. */
+    private final boolean single;
+    private int top = 8;
 
     public QuestionScreen(List<Component> lines, List<String> options, boolean canHint) {
         super(Component.literal("Frage"));
         this.lines = lines;
         this.options = options;
         this.canHint = canHint;
+        this.single = options.size() == 1 && options.get(0).equals("Weiter") && !canHint;
     }
 
     public void setHint(Component hint) {
@@ -46,9 +50,21 @@ public class QuestionScreen extends Screen {
         return false;
     }
 
+    private int textHeight() {
+        int w = Math.min(width - 40, 420);
+        int y = 0;
+        for (Component t : lines) {
+            if (t.getString().isBlank()) {
+                continue;
+            }
+            y += font.split(t, w).size() * 10 + 2;
+        }
+        return y;
+    }
+
     private int textBottom() {
         int w = Math.min(width - 40, 420);
-        int y = 8;
+        int y = top;
         for (Component t : lines) {
             if (t.getString().isBlank()) {
                 continue;
@@ -69,6 +85,10 @@ public class QuestionScreen extends Screen {
     @Override
     protected void init() {
         optionBoxes.clear();
+        top = 8;
+        if (single) {
+            top = Math.max(8, (height - (textHeight() + 6 + 24 + 8)) / 2);
+        }
         int ow = optionWidth();
         int y = textBottom() + 6;
         int cx = width / 2;
@@ -96,8 +116,10 @@ public class QuestionScreen extends Screen {
             addRenderableWidget(Button.builder(Component.literal("Hinweis"), b -> action(0)).bounds(bx, y, 128, 20).build());
             bx += 132;
         }
-        addRenderableWidget(Button.builder(Component.literal("Überspringen"), b -> action(1))
-                .bounds(bx, y, canHint ? 128 : 260, 20).build());
+        if (!single) {
+            addRenderableWidget(Button.builder(Component.literal("Überspringen"), b -> action(1))
+                    .bounds(bx, y, canHint ? 128 : 260, 20).build());
+        }
     }
 
     private void submitField() {
@@ -134,6 +156,10 @@ public class QuestionScreen extends Screen {
             submitField();
             return true;
         }
+        if (single && (keyCode == 257 || keyCode == 335 || keyCode == 32)) { // Enter, keypad Enter, Space
+            answer("1");
+            return true;
+        }
         if (!options.isEmpty() && keyCode >= 49 && keyCode < 49 + Math.min(options.size(), 9)) { // 1..9
             answer(String.valueOf(keyCode - 48));
             return true;
@@ -150,7 +176,23 @@ public class QuestionScreen extends Screen {
         renderBackground(ctx);
         Font tr = font;
         int w = Math.min(width - 40, 420);
-        int y = 8;
+        int y = top;
+        if (single) { // framed panel; the border takes the colour of the first headline (green = right, red = wrong)
+            Integer rgb = null;
+            for (Component t : lines) {
+                if (!t.getString().isBlank() && t.getStyle().getColor() != null) {
+                    rgb = t.getStyle().getColor().getValue();
+                    break;
+                }
+            }
+            int border = 0xFF000000 | (rgb != null ? rgb : 0x888888);
+            int x0 = width / 2 - w / 2 - 12;
+            int x1 = width / 2 + w / 2 + 12;
+            int y0 = top - 10;
+            int y1 = top + textHeight() + 6 + 24 + 6;
+            ctx.fill(x0, y0, x1, y1, 0xCC101010);
+            ctx.renderOutline(x0, y0, x1 - x0, y1 - y0, border);
+        }
         for (Component t : lines) {
             if (t.getString().isBlank()) {
                 continue;

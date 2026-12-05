@@ -19,7 +19,55 @@ public final class Journal {
 
     private Journal() {}
 
+    /** Sends the notebook to the client: the chapter list, and the found entries of one chapter ({@code selected}, empty = the cover). */
+    public static void sendNotebook(ServerPlayer p, String selected) {
+        if (!Net.supportsScreen(p)) {
+            return;
+        }
+        PlayerData d = DeutschQuest.data(p);
+        java.util.TreeMap<String, String> mods = new java.util.TreeMap<>(); // by display name, so the chapters are in alphabetical order
+        for (Lore.Entry e : Lore.BY_ID.values()) {
+            mods.putIfAbsent(Platform.modName(e.mod()).toLowerCase(java.util.Locale.ROOT) + "|" + e.mod(), e.mod());
+        }
+        List<Net.NbSection> sections = new ArrayList<>();
+        int total = 0;
+        int foundAll = 0;
+        for (String mod : mods.values()) {
+            int found = 0;
+            int count = 0;
+            for (Lore.Entry e : Lore.BY_ID.values()) {
+                if (e.mod().equals(mod)) {
+                    count++;
+                    if (d.lore.contains(e.key())) {
+                        found++;
+                    }
+                }
+            }
+            total += count;
+            foundAll += found;
+            sections.add(new Net.NbSection(mod, Platform.modName(mod), found, count));
+        }
+        List<Net.NbEntry> entries = new ArrayList<>();
+        if (!selected.isEmpty()) {
+            List<Lore.Entry> list = new ArrayList<>();
+            for (Lore.Entry e : Lore.BY_ID.values()) {
+                if (e.mod().equals(selected) && d.lore.contains(e.key())) {
+                    list.add(e);
+                }
+            }
+            list.sort(java.util.Comparator.comparing(Lore.Entry::title));
+            for (Lore.Entry e : list) {
+                entries.add(new Net.NbEntry(e.title(), e.item().level(), e.item().context(), e.item().firstAnswer(), e.item().ruleDe()));
+            }
+        }
+        String stats = "Fundstücke: " + foundAll + " von " + total + "  ·  Karten: " + d.cards.size() + "  ·  Serie: " + d.streak + (d.streak == 1 ? " Tag" : " Tage");
+        Net.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), new Net.NotebookData(selected, stats, sections, entries));
+    }
+
     public static void update(ServerPlayer p, PlayerData d, String mod, String modName) {
+        if (Net.supportsScreen(p)) {
+            return; // with the mod on the client the entries are in the notebook (inventory corner or K menu), no written books
+        }
         List<Lore.Entry> found = new ArrayList<>();
         for (Lore.Entry e : Lore.BY_ID.values()) {
             if (e.mod().equals(mod) && d.lore.contains(e.key())) {

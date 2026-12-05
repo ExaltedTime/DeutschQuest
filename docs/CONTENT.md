@@ -77,7 +77,7 @@ trigger | level | title | text | question | answer | options (a/b/c/d) | rule DE
 
 * `options` are separated by `/` and must contain `answer`. At least three options; five are shown in hard mode (see FEATURES).
 * `reward` is a comma-separated list: `xp:30`, `item:minecraft:emerald:2`, `effect:minecraft:haste:300:1` (seconds, level).
-* `text` becomes the passage (`context`) of a `GrammarItem` with topic `chronik`; the entry also joins the review deck and the per-mod journal book.
+* `text` becomes the passage (`context`) of a `GrammarItem` with topic `chronik`; the entry also joins the review deck and the notebook chapter of its mod. A reading question must not be answerable by finding the same words in the text (`ContentFilesTest`): the answer is a paraphrase or an inference, and the wrong options use the text's words too.
 * The entries of a file are loaded only if the mod id (the file name) is loaded; `deutschquest.tsv` (own ruins and vanilla structures) is always loaded.
 * `lore/index.txt` lists the files to read.
 * Every trigger id is checked against the game's registries at server start; unknown ids are logged (`Lore.validate`).

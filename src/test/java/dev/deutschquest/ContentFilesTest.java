@@ -62,6 +62,37 @@ class ContentFilesTest {
         }
     }
 
+    private static String norm(String s) {
+        return s.toLowerCase().replaceAll("[\\W_]+", " ").trim();
+    }
+
+    /** A reading question must not be answered by finding the same words in the text: the answer is a paraphrase or an inference. */
+    @Test
+    void readingAnswersAreNotCopiedFromTheText() throws Exception {
+        for (String mod : index("lore/index.txt")) {
+            for (String l : lines("lore/" + mod + ".tsv")) {
+                if (l.startsWith("#")) {
+                    continue;
+                }
+                String[] f = l.split("\\|", -1);
+                // the author's own grammar-in-context entries (gap fill, "which form ...") are grammar exercises, not reading questions
+                if (mod.equals("deutschquest") && f[4].matches("(?s).*(\\.\\.\\.|…|Welche[rsmn]? (Form|Verbform|Konstruktion|Wort|Konjunktion|Relativpronomen|Präposition|Endung|Satz|Modalverb|Doppelkonnektor|Wortgruppe)).*")) {
+                    continue;
+                }
+                assertFalse(norm(f[3]).contains(norm(f[5])), "answer copied from the text: " + mod + ": " + f[4]);
+            }
+        }
+        for (String l : lines("practice_text.tsv")) {
+            if (l.startsWith("#")) {
+                continue;
+            }
+            String[] f = l.split("\\|", -1);
+            if (f.length >= 8 && !f[7].isBlank()) {
+                assertFalse(norm(f[7]).contains(norm(f[3])), "answer copied from the text: " + f[2]);
+            }
+        }
+    }
+
     @Test
     void workOrdersAreWellFormed() throws Exception {
         for (String mod : index("contracts/index.txt")) {

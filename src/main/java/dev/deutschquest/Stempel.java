@@ -87,6 +87,10 @@ public final class Stempel {
         actions.add(() -> progress(p));
         options.add("Fähigkeiten und Trends");
         actions.add(() -> skills(p));
+        if (Net.supportsScreen(p)) {
+            options.add("Notizbuch: gefundene Geschichten");
+            actions.add(() -> Journal.sendNotebook(p, ""));
+        }
         if (ScenarioService.active(p)) {
             options.add("Szenario fortsetzen: Der Rat der Grenzstadt");
             actions.add(() -> ScenarioService.resume(p));

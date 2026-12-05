@@ -65,7 +65,13 @@ public final class Quiz {
 
     private Quiz() {}
 
+    /** An open question, or an answer screen the player has not closed yet: nothing else may start meanwhile. */
     public static boolean hasPending(UUID id) {
+        return PENDING.containsKey(id) || Net.resultOpen(id);
+    }
+
+    /** Only a real open question (typed chat counts as the answer to it). */
+    public static boolean asked(UUID id) {
         return PENDING.containsKey(id);
     }
 
@@ -329,7 +335,7 @@ public final class Quiz {
     }
 
     public static boolean ask(ServerPlayer p, dev.deutschquest.Item it, boolean typed, Component intro, java.util.function.Consumer<Verdict> callback) {
-        if (PENDING.containsKey(p.getUUID())) {
+        if (hasPending(p.getUUID())) {
             return false;
         }
         PlayerData d = DeutschQuest.data(p);
@@ -579,10 +585,35 @@ public final class Quiz {
         return -1;
     }
 
+    private static void say(ServerPlayer p, List<Component> screen, Component c) {
+        if (screen != null) {
+            screen.add(c);
+        } else {
+            p.sendSystemMessage(c);
+        }
+    }
+
+    /** What the player answered, as readable text (the option text for choice questions). */
+    private static String givenText(Question q, String given) {
+        if (given == null || given.isBlank()) {
+            return "";
+        }
+        if (q.isChoice()) {
+            int i = parseChoice(given.trim(), q.options);
+            return i >= 0 ? q.options.get(i) : given;
+        }
+        return given;
+    }
+
     private static void finish(ServerPlayer p, PlayerData d, Question q, Verdict v, String given) {
         UUID id = p.getUUID();
         d.grade(q.item, v);
         int combo = COMBO.getOrDefault(id, 0);
+        // with the mod on the client the verdict goes on a centred screen (the game stays paused until the player has read it); otherwise into the chat
+        List<Component> screen = Net.supportsScreen(p) && Net.testDriver == null ? new ArrayList<>() : null;
+        if (screen != null) {
+            screen.add(Component.literal(" "));
+        }
         switch (v) {
             case CORRECT -> {
                 combo++;
@@ -591,7 +622,7 @@ public final class Quiz {
                 if (combo >= 2) {
                     ok.append(Component.literal("  Kombo x" + combo).withStyle(ChatFormatting.GOLD));
                 }
-                p.sendSystemMessage(ok);
+                say(p, screen, screen != null ? ok.withStyle(ChatFormatting.BOLD) : ok);
                 Msg.sound(p, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0f + Math.min(combo, 10) * 0.05f);
                 p.giveExperiencePoints(3);
                 rewardsAfterCorrect(p, d, combo);
@@ -599,24 +630,51 @@ public final class Quiz {
             case ALMOST -> {
                 COMBO.put(id, 0);
                 String why = q.hinted ? "Mit Hinweis — fast! " : whyAlmost(q, given);
-                p.sendSystemMessage(Msg.bi("~ Fast! ", "Almost! ", ChatFormatting.YELLOW)
-                        .append(Component.literal(why + "Richtig: ").withStyle(ChatFormatting.GRAY))
-                        .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
+                if (screen != null) {
+                    screen.add(Msg.bi("~ Fast!", "Almost!", ChatFormatting.YELLOW).withStyle(ChatFormatting.BOLD));
+                    screen.add(Component.literal(why.trim()).withStyle(ChatFormatting.GRAY));
+                    String g = givenText(q, given);
+                    if (!g.isEmpty()) {
+                        screen.add(Component.literal("Du: " + g).withStyle(ChatFormatting.GRAY));
+                    }
+                    screen.add(Component.literal("Richtig: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
+                } else {
+                    p.sendSystemMessage(Msg.bi("~ Fast! ", "Almost! ", ChatFormatting.YELLOW)
+                            .append(Component.literal(why + "Richtig: ").withStyle(ChatFormatting.GRAY))
+                            .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
+                }
                 Msg.sound(p, SoundEvents.NOTE_BLOCK_BIT, 1.0f);
             }
             case WRONG -> {
                 COMBO.put(id, 0);
-                p.sendSystemMessage(Msg.bi("✘ Leider falsch. ", "Sorry, wrong. ", ChatFormatting.RED)
-                        .append(Component.literal("Richtig: ").withStyle(ChatFormatting.GRAY))
-                        .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
+                if (screen != null) {
+                    screen.add(Msg.bi("✘ Leider falsch", "Sorry, wrong", ChatFormatting.RED).withStyle(ChatFormatting.BOLD));
+                    String g = givenText(q, given);
+                    if (!g.isEmpty()) {
+                        screen.add(Component.literal("Du: " + g).withStyle(ChatFormatting.GRAY));
+                    }
+                    screen.add(Component.literal("Richtig: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
+                } else {
+                    p.sendSystemMessage(Msg.bi("✘ Leider falsch. ", "Sorry, wrong. ", ChatFormatting.RED)
+                            .append(Component.literal("Richtig: ").withStyle(ChatFormatting.GRAY))
+                            .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
+                }
                 Msg.sound(p, SoundEvents.NOTE_BLOCK_BASS, 0.8f);
             }
         }
         if (q.gram != null) {
-            p.sendSystemMessage(Component.literal("   Regel: ").withStyle(ChatFormatting.DARK_AQUA)
+            if (screen != null) {
+                screen.add(Component.literal(" "));
+            }
+            say(p, screen, Component.literal(screen != null ? "Regel: " : "   Regel: ").withStyle(ChatFormatting.DARK_AQUA)
                     .append(Msg.bi(q.gram.ruleDe(), q.gram.ruleEn(), ChatFormatting.GRAY)));
         } else if (v != Verdict.CORRECT || q.fresh) {
-            p.sendSystemMessage(Component.literal("  ").append(card(q.word)));
+            if (screen != null) {
+                screen.add(Component.literal(" "));
+            }
+            say(p, screen, screen != null ? card(q.word) : Component.literal("  ").append(card(q.word)));
         }
         if (v == Verdict.CORRECT) {
             Punish.onCorrect(p);
@@ -626,11 +684,20 @@ public final class Quiz {
         LearningGlue.record(d, q, v, System.currentTimeMillis());
         Milestones.check(p, d);
         DeutschQuestEvents.fireAnswered(p, q.item.id(), v.name(), false);
-        if (q.callback != null) {
-            q.callback.accept(v);
-            return;
+        Runnable next = () -> {
+            if (q.callback != null) {
+                q.callback.accept(v);
+            } else {
+                afterQuestion(p, d, v, q);
+            }
+        };
+        if (screen != null) {
+            screen.add(Component.literal(" "));
+            if (Net.result(p, screen, next)) {
+                return; // continues when the player closes the screen
+            }
         }
-        afterQuestion(p, d, v, q);
+        next.run();
     }
 
     private static String whyAlmost(Question q, String given) {
@@ -743,6 +810,11 @@ public final class Quiz {
         }
         PENDING.remove(p.getUUID());
         ROUNDS.remove(p.getUUID());
+        if (Net.result(p, List.of(Component.literal(" "), Msg.bi("Übersprungen", "Skipped", ChatFormatting.GRAY).withStyle(ChatFormatting.BOLD),
+                Component.literal("Richtig: ").withStyle(ChatFormatting.GRAY).append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)),
+                Component.literal(" ")), () -> {})) {
+            return;
+        }
         p.sendSystemMessage(Msg.bi("Übersprungen. Antwort: ", "Skipped. Answer: ", ChatFormatting.GRAY)
                 .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
     }

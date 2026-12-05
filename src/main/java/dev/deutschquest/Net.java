@@ -56,6 +56,18 @@ public final class Net {
         }
     }
 
+    /** One mod chapter of the notebook: how many story entries the player has found out of how many exist. */
+    public record NbSection(String id, String name, int found, int total) {}
+
+    /** One story entry in the notebook. */
+    public record NbEntry(String title, String level, String text, String answer, String rule) {}
+
+    /** Server -> client: the notebook (the chapter list, and the entries of the chapter {@code selected}; empty = the cover page). */
+    public record NotebookData(String selected, String stats, List<NbSection> sections, List<NbEntry> entries) {}
+
+    /** Client -> server: open the notebook at this chapter (empty = cover). */
+    public record NotebookReq(String mod) {}
+
     /** Server -> client: open the multi-line writing screen. */
     public record Write(String title, List<Component> lines, int minWords, int maxWords, String initial, boolean voice) {}
     /** Server -> client: read this German text aloud with the computer's own voice (rate -10..10). */
@@ -85,6 +97,7 @@ public final class Net {
     public static java.util.function.Consumer<Write> clientWrite = w -> {};
     public static java.util.function.Consumer<Speak> clientSpeak = m -> {};
     public static java.util.function.Consumer<Transcript> clientTranscript = m -> {};
+    public static java.util.function.Consumer<NotebookData> clientNotebook = m -> {};
     private static final Map<UUID, java.util.function.Consumer<String>> TEXT_DIALOGS = new HashMap<>();
     private static final Map<UUID, java.util.function.BiConsumer<Integer, String>> WRITERS = new HashMap<>();
 
@@ -161,6 +174,48 @@ public final class Net {
             b.writeUtf(m.text(), 2000);
             b.writeUtf(m.message(), 400);
         }, b -> new Transcript(b.readUtf(2000), b.readUtf(400)), (m, ctx) -> handle(ctx, () -> clientTranscript.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, NotebookReq.class, (m, b) -> b.writeUtf(m.mod(), 80), b -> new NotebookReq(b.readUtf(80)), (m, ctx) -> {
+            ServerPlayer player = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (player != null) {
+                    Journal.sendNotebook(player, m.mod());
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, NotebookData.class, (m, b) -> {
+            b.writeUtf(m.selected(), 80);
+            b.writeUtf(m.stats(), 300);
+            b.writeVarInt(m.sections().size());
+            for (NbSection x : m.sections()) {
+                b.writeUtf(x.id(), 80);
+                b.writeUtf(x.name(), 120);
+                b.writeVarInt(x.found());
+                b.writeVarInt(x.total());
+            }
+            b.writeVarInt(m.entries().size());
+            for (NbEntry x : m.entries()) {
+                b.writeUtf(x.title(), 200);
+                b.writeUtf(x.level(), 8);
+                b.writeUtf(x.text(), 4000);
+                b.writeUtf(x.answer(), 1000);
+                b.writeUtf(x.rule(), 1000);
+            }
+        }, b -> {
+            String sel = b.readUtf(80);
+            String stats = b.readUtf(300);
+            int n = b.readVarInt();
+            List<NbSection> secs = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                secs.add(new NbSection(b.readUtf(80), b.readUtf(120), b.readVarInt(), b.readVarInt()));
+            }
+            int k = b.readVarInt();
+            List<NbEntry> ents = new java.util.ArrayList<>();
+            for (int i = 0; i < k; i++) {
+                ents.add(new NbEntry(b.readUtf(200), b.readUtf(8), b.readUtf(4000), b.readUtf(1000), b.readUtf(1000)));
+            }
+            return new NotebookData(sel, stats, secs, ents);
+        }, (m, ctx) -> handle(ctx, () -> clientNotebook.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /** Asks the player's client to read a text aloud. In tests the text is only logged. */
@@ -305,6 +360,31 @@ public final class Net {
         return true;
     }
 
+    private static final java.util.Set<UUID> RESULTS = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** True while this player looks at an answer screen (it counts as an open question: nothing else may start meanwhile). */
+    public static boolean resultOpen(UUID id) {
+        return RESULTS.contains(id);
+    }
+
+    /**
+     * Shows a centred answer screen with one "Weiter" button; {@code after} runs when the player has read it and pressed the button.
+     * Returns false (nothing shown, {@code after} not run) when the player has no screen, another dialog is open, or a test driver is active.
+     */
+    public static boolean result(ServerPlayer p, List<Component> lines, Runnable after) {
+        UUID id = p.getUUID();
+        if (testDriver != null || !supportsScreen(p) || DIALOGS.containsKey(id) || RESULTS.contains(id)) {
+            return false;
+        }
+        RESULTS.add(id);
+        DIALOGS.put(id, idx -> {
+            RESULTS.remove(id);
+            after.run();
+        });
+        sendQuestion(p, lines, List.of("Weiter"), false);
+        return true;
+    }
+
     public static boolean hasDialog(UUID id) {
         return DIALOGS.containsKey(id);
     }
@@ -321,6 +401,7 @@ public final class Net {
 
     public static void forget(UUID id) {
         DIALOGS.remove(id);
+        RESULTS.remove(id);
         CHAT_DIALOGS.remove(id);
         SCREEN.remove(id);
         TEXT_DIALOGS.remove(id);

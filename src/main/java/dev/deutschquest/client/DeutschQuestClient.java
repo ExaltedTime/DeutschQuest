@@ -58,6 +58,14 @@ public final class DeutschQuestClient {
                     ws.onTranscript(t.text(), t.message());
                 }
             };
+            Net.clientNotebook = d -> {
+                Minecraft mc = Minecraft.getInstance();
+                if (mc.screen instanceof NotebookScreen ns) {
+                    ns.update(d);
+                } else {
+                    mc.setScreen(new NotebookScreen(d));
+                }
+            };
             Net.clientHint = h -> {
                 if (Minecraft.getInstance().screen instanceof QuestionScreen qs) {
                     qs.setHint(h.text());
@@ -93,6 +101,14 @@ public final class DeutschQuestClient {
             while (TOGGLE_TOOLTIPS.consumeClick()) {
                 showTooltips = !showTooltips;
                 notice(mc, "Tooltips auf Deutsch: " + (showTooltips ? "an" : "aus"));
+            }
+        }
+
+        /** The notebook button in the top right corner of the inventory window. */
+        @SubscribeEvent
+        public static void inventoryButton(net.minecraftforge.client.event.ScreenEvent.Init.Post e) {
+            if (e.getScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen inv) {
+                e.addListener(new NotebookButton(inv.getGuiLeft() + 176 - 20, inv.getGuiTop() - 22));
             }
         }
 

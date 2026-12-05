@@ -113,7 +113,7 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `Punish` | Tutoring monsters: discovery of the mob pool, spawning (retries other candidates), tracking, escalation, removal of strays saved in chunks |
 | `Revive`, `Work`, `Stempel` | Death lock and ghosts; tasks, focus timer, strict mode; the paper stamp and the in-game menu |
 | `Gates` | Data-driven locks |
-| `Lore`, `Journal` | Story entries (triggers, polling, rewards; one unread story per new structure instance) and the per-mod journal books |
+| `Lore`, `Journal` | Story entries (triggers, polling, rewards; one unread story per new structure instance) and the notebook (`Journal` sends the found entries; client: `NotebookScreen`, `NotebookButton`; without the client mod, one written book per mod) |
 | `ScenarioService`, `ScenarioTestDriver`, `StorageReport`, `Milestones` | Scenario state machine on the server (stages, judging, rewards, data packs, listening stage), the test driver, the chest scan for the storage report, the milestone advancements |
 | `LlmService`, `LearningGlue`, `LearningExport` | Builds the LLM gateway from settings and environment; records every answer into the skill model; export and deletion of learning data |
 | `VoiceService` | Accepts a recorded clip, validates it, transcribes it through the gateway, returns the transcript |
