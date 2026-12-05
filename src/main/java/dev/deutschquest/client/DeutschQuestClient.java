@@ -104,11 +104,23 @@ public final class DeutschQuestClient {
             }
         }
 
-        /** The notebook button in the top right corner of the inventory window. */
+        /**
+         * The notebook button in the top left corner of the inventory screen, right beside the sidebar buttons of FTB Library / FTB Quests (the quest tab) when they are there.
+         * Their group is one widget; the new button goes to its right, at the same height. Without it: the corner itself, next to where one button would be.
+         */
         @SubscribeEvent
         public static void inventoryButton(net.minecraftforge.client.event.ScreenEvent.Init.Post e) {
-            if (e.getScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen inv) {
-                e.addListener(new NotebookButton(inv.getGuiLeft() + 176 - 20, inv.getGuiTop() - 22));
+            if (e.getScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen) {
+                int x = 2;
+                int y = 2;
+                for (var w : e.getListenersList()) {
+                    if (w instanceof net.minecraft.client.gui.components.AbstractWidget aw && aw.getClass().getName().contains("SidebarGroupGuiButton")) {
+                        x = aw.getX() + Math.max(aw.getWidth(), 17) + 4;
+                        y = aw.getY();
+                        break;
+                    }
+                }
+                e.addListener(new NotebookButton(x, y));
             }
         }
 

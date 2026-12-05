@@ -78,7 +78,7 @@ Every command except the chat fallbacks needs permission level 2. Players are ne
 | `/dq` | Alias for `/deutsch` |
 
 Chat fallbacks usable by everyone (they only answer a question that is already open): `/deutsch wahl N`, `/deutsch pick N`, `/deutsch antwort <text>`,
-`/deutsch skip`, `/deutsch hinweis`, `/deutsch satz N`.
+`/deutsch hinweis`, `/deutsch satz N`.
 
 Test-only commands (`/dqtestway`, `/dqbox`) exist only when the JVM property `-Ddq.test=true` is set. See [TESTING.md](TESTING.md).
 

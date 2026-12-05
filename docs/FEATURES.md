@@ -12,7 +12,7 @@ Contents: [Question screen](#the-question-screen) · [Questions inside normal pl
 
 Every graded question and every menu is shown in one client screen (`QuestionScreen`):
 
-* Answer buttons (1 to 5, also keys **1**–**9**) or a text box with *Antworten*; *Hinweis* (hint) for typed questions; *Überspringen* (skip).
+* Answer buttons (1 to 5, also keys **1**–**9**) or a text box with *Antworten*; *Hinweis* (hint) for typed questions. There is no skip: an open question must be answered.
 * The game is **paused** while it is open (single-player: the integrated server stops ticking, exactly like the Esc menu). **Esc does not close it.**
 * Real-time minigames keep their own timers (see below).
 * Without the mod on the client, or on a dedicated server whose players do not have it, the same question appears in chat with clickable numbered buttons
@@ -32,7 +32,7 @@ Every graded question and every menu is shown in one client screen (`QuestionScr
 
 Notes:
 
-* Questions that come from a world event (chest, trade, …) are *callback questions*: they cannot be hinted, and skipping them counts as wrong.
+* Questions that come from a world event (chest, trade, …) are *callback questions*: they cannot be hinted.
 * Creative and spectator players, ghosts, and players in a hard focus session are never asked.
 
 ## Moments of a playthrough
@@ -116,7 +116,7 @@ Switching to *normal* restores four options, visible passages and the article qu
 
 Short German texts (B2 to C1) tied to events: killing a mob, obtaining an item, entering a dimension, biome or structure, earning an advancement, or coming
 within 14 blocks of an animal. Each entry opens the question screen with the text, a comprehension question and a reward (`xp:`, `item:`, `effect:`).
-Every find goes into the **notebook** (a button in the top right corner of the inventory screen, or the K menu: one chapter per mod, text, answer and grammar note on an open book) so you can read it again; without the mod on the client it is a written book per mod instead. It and joins the review deck (topic *chronik*).
+Every find goes into the **notebook** (a button in the top left corner of the inventory screen, beside the FTB Quests button, or the K menu: one chapter per mod, text, answer and grammar note on an open book) so you can read it again; without the mod on the client it is a written book per mod instead. It and joins the review deck (topic *chronik*).
 
 * ~930 entries: ~90 for structures (24 vanilla kinds and the 3 own ruins, several stories each), the rest for 42 content mods. A mod's entries are loaded only if the mod is installed.
 * Structure entries fire only when you stand in, or within about four blocks of, one of the structure's pieces (the game's padded bounding box is not used).

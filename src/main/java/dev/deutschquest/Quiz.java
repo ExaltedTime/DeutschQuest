@@ -457,7 +457,6 @@ public final class Quiz {
             if (q.callback == null) {
                 tail.append(Component.literal(" ")).append(Msg.button("Hinweis", "/deutsch hinweis", "Hint", ChatFormatting.DARK_GRAY));
             }
-            tail.append(Component.literal(" ")).append(Msg.button("Überspringen", "/deutsch skip", "Skip", ChatFormatting.DARK_GRAY));
             p.sendSystemMessage(tail);
         }
         Msg.sound(p, SoundEvents.UI_BUTTON_CLICK, 1.2f);
@@ -795,34 +794,6 @@ public final class Quiz {
             }
         }
         return sb.toString().trim();
-    }
-
-    /** Drops any open question without feedback (used when starting a fresh round). */
-    public static void skipSilently(ServerPlayer p) {
-        PENDING.remove(p.getUUID());
-        ROUNDS.remove(p.getUUID());
-    }
-
-    public static void skip(ServerPlayer p) {
-        Question q = PENDING.get(p.getUUID());
-        if (q == null) {
-            p.sendSystemMessage(Msg.bi("Keine offene Frage.", "No open question.", ChatFormatting.YELLOW));
-            return;
-        }
-        if (q.callback != null) { // skipping a challenge counts as wrong
-            PENDING.remove(p.getUUID());
-            finish(p, DeutschQuest.data(p), q, Verdict.WRONG, "");
-            return;
-        }
-        PENDING.remove(p.getUUID());
-        ROUNDS.remove(p.getUUID());
-        if (Net.result(p, List.of(Component.literal(" "), Msg.bi("Übersprungen", "Skipped", ChatFormatting.GRAY).withStyle(ChatFormatting.BOLD),
-                Component.literal("Richtig: ").withStyle(ChatFormatting.GRAY).append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)),
-                Component.literal(" ")), () -> {})) {
-            return;
-        }
-        p.sendSystemMessage(Msg.bi("Übersprungen. Antwort: ", "Skipped. Answer: ", ChatFormatting.GRAY)
-                .append(Component.literal(expected(q)).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD)));
     }
 
     // ================================================================== rewards

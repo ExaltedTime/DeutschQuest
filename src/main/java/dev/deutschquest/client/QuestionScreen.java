@@ -14,7 +14,7 @@ import net.minecraft.util.FormattedCharSequence;
 
 /**
  * A question. It pauses the game (the integrated server stops ticking while it is open) and cannot be closed with Esc:
- * you answer it or skip it.
+ * you answer it. There is no skip.
  */
 public class QuestionScreen extends Screen {
     private final List<Component> lines;
@@ -113,12 +113,7 @@ public class QuestionScreen extends Screen {
         }
         int bx = cx - 130;
         if (canHint) {
-            addRenderableWidget(Button.builder(Component.literal("Hinweis"), b -> action(0)).bounds(bx, y, 128, 20).build());
-            bx += 132;
-        }
-        if (!single) {
-            addRenderableWidget(Button.builder(Component.literal("Überspringen"), b -> action(1))
-                    .bounds(bx, y, canHint ? 128 : 260, 20).build());
+            addRenderableWidget(Button.builder(Component.literal("Hinweis"), b -> action(0)).bounds(bx, y, 260, 20).build());
         }
     }
 

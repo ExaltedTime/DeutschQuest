@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.2
+* **No skip.** The *Überspringen* button is gone from the question screen and from the chat, `/deutsch skip` and the network action behind it were removed, and `/deutsch runde` no longer drops an open question: a question that has been asked must be answered (a typed question still has *Hinweis*).
+* **The notebook button moved to the top left corner** of the inventory screen, to the right of the FTB Library / FTB Quests sidebar buttons (it reads their position from the screen; without them it sits in the corner). Not seen in a graphical client: the exact spacing next to the quest button is unchecked.
+
 ## 3.0.1
 * **A new word is no longer explained on the screen that asks about it.** The question screen used to show the whole vocabulary card (word, meaning, example) above the multiple-choice question, so the answer was printed on the screen. Now it shows only "NEUES WORT!" and the example sentence (the German one when you are asked for the meaning, the English one when you are asked for the German word), so the player works it out from context. The card appears on the answer screen afterwards, as before. Words without an example sentence show just the label.
 

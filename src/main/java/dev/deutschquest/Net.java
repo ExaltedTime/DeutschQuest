@@ -82,7 +82,7 @@ public final class Net {
     public record Hint(Component text) {}
     /** Client -> server: the typed or chosen answer. */
     public record Answer(String text) {}
-    /** Client -> server: 0 = hint, 1 = skip, anything else cancels a dialog. */
+    /** Client -> server: 0 = hint, 2 = open the menu, anything else cancels a dialog (there is no skip). */
     public record Action(int action) {}
 
     /** Open choice dialogs (not graded questions): the player's pick is handed to the handler. */
@@ -327,9 +327,7 @@ public final class Net {
         }
         if (action == 0) {
             Quiz.hint(player);
-        } else {
-            Quiz.skip(player);
-        }
+        } // there is no skip: any other action is ignored
     }
 
     /** True when the player's connection has our channel (the mod is installed on that client). */

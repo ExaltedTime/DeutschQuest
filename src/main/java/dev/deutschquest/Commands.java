@@ -91,10 +91,6 @@ public final class Commands {
                 .then(literal("antwort")
                         .then(argument("text", StringArgumentType.greedyString())
                                 .executes(ctx -> answer(player(ctx), StringArgumentType.getString(ctx, "text")))))
-                .then(literal("skip").executes(ctx -> {
-                    Quiz.skip(player(ctx));
-                    return 1;
-                }))
                 .then(literal("hinweis").executes(ctx -> {
                     Quiz.hint(player(ctx));
                     return 1;
@@ -259,7 +255,7 @@ public final class Commands {
             {"/deutsch niveau [von] [bis]", "Lernbereich anzeigen/ändern (Standard B2–C1)", "study range (default B2-C1)"},
             {"/deutsch tore", "gesperrte Spielbereiche", "locked parts of the game"},
             {"/deutsch grammatikanteil <%>", "Anteil Grammatik", "grammar share"},
-            {"/deutsch hinweis | skip", "Tipp / überspringen", "hint / skip"},
+            {"/deutsch hinweis", "Tipp", "hint"},
             {"/deutsch lernen [kategorie] [n]", "neue Wörter lernen", "learn new words"},
             {"/deutsch wort", "zufälliges Wort mit Beispiel", "random word with example"},
             {"/deutsch liste [kategorie]", "deine Wörter + Box", "your words + box"},
@@ -290,8 +286,8 @@ public final class Commands {
             return 0;
         }
         if (Quiz.hasPending(p.getUUID())) {
-            p.sendSystemMessage(Msg.bi("Du hast schon eine offene Frage. Antworte oder /deutsch skip.",
-                    "You already have an open question. Answer it or /deutsch skip.", ChatFormatting.YELLOW));
+            p.sendSystemMessage(Msg.bi("Du hast schon eine offene Frage. Antworte zuerst darauf.",
+                    "You already have an open question. Answer it first.", ChatFormatting.YELLOW));
             return 0;
         }
         return Quiz.next(p, normalize(category)) ? 1 : 0;
@@ -301,7 +297,10 @@ public final class Commands {
         if (!validCategory(p, category)) {
             return 0;
         }
-        Quiz.skipSilently(p);
+        if (Quiz.hasPending(p.getUUID())) { // an open question cannot be dropped by starting another round
+            p.sendSystemMessage(Msg.bi("Du hast schon eine offene Frage. Antworte zuerst darauf.", "You already have an open question. Answer it first.", ChatFormatting.YELLOW));
+            return 0;
+        }
         Quiz.startRound(p, 5, normalize(category));
         return 1;
     }

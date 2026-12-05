@@ -43,7 +43,7 @@ player answers ──► Net.Answer / chat / /deutsch pick ────┘
                └─ else afterQuestion(): next question of a round, combo, daily goal
 ```
 
-`PENDING` holds at most one question per player. A *callback question* (`q.callback != null`) cannot be hinted; skipping it grades it as wrong.
+`PENDING` holds at most one question per player. A *callback question* (`q.callback != null`) cannot be hinted.
 `Question.reading` is the hard-mode first phase (passage alone, one button).
 
 `Quiz.build` decides the question kind from the Leitner box (one box higher in hard mode, except for brand-new words): box 1 is a choice (German↔English), box 2 adds the article question and cloze, box 3 is mostly typed (plus article and cloze), box 4 and above are typed or cloze. In hard mode the article question is dropped.
@@ -61,7 +61,7 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 | `Write` / `Submit` | server → client / client → server | The multi-line writing screen (title, lines, word bounds, draft, voice allowed) and its result (submit or later) |
 | `Speak` | server → client | A German text to read aloud with the computer's own voice |
 | `Voice` / `Transcript` | client → server / server → client | A recorded clip in 30 kB chunks (only while a writing screen is open and voice is allowed) and its transcript |
-| `Action` | client → server | `0` hint, `1` skip, `2` open the menu, anything else cancels a dialog |
+| `Action` | client → server | `0` hint, `2` open the menu, anything else cancels a dialog |
 
 `Net.dialog(player, lines, options, handler)` shows a choice dialog (the menu, settings) with the same screen and returns the 0-based index (or -1) to `handler`. Without the client it falls back to
 chat buttons (`/deutsch wahl N`). `Net.supportsScreen` asks `CHANNEL.isRemotePresent(connection)`, guarded against a missing connection (fake players in tests).
