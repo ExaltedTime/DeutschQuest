@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1
+* Cult of Azazel: 4 work orders and 3 story entries (house, maze, tamed ghast, the lord of the house; chapter *Abenteuer und Gefahr*). Quest book installer version 8.
+* Checked against a server with the whole pack: every quest id exists (381 checked, 0 unknown). This caught advancement ids of Alex's Caves that need the `alexscaves/` path, and four Terramity advancements that do not load in the mod itself (their quests were dropped).
+
 ## 3.3.0
 * **Reference modpack.** New `docs/MODLIST.md` lists the full modpack the mod is developed against, with versions and what DeutschQuest does for each mod.
 * **New German names (label only)** for Alex's Caves (405), Cult of Azazel (106), Sophisticated Backpacks (52) and Storage (59), Waystones (29), Terramity, Legendary Creatures, Opposing Force, Piglet Structures, ISS: Magic From The East, Scorched Guns, Flying Unicorns, Corail Tombstone and Relics (items). Names whose gender was not certain have no article and are shown as labels only (the test now allows this). Hand-made translations and generated ones should be reviewed by a native speaker.

@@ -1,0 +1,7 @@
+# Cult of Azazel (netherman): work orders (German, B2/C1). Ids from the mod jar 1.1.4.12 (advancements).
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Wächter Ignaz|minecraft:armorer
+villa|B2|Das Haus aus Schwarzstein|Im Nether soll ein Herrenhaus aus dunklem Stein stehen, das erstaunlich gut erhalten ist. Wir möchten wissen, wer dort lebt oder gelebt hat. Bitte betreten Sie das Haus und beschreiben Sie, was Sie darin vorfinden. Vorsicht: Die Gänge sind lang und der Rückweg ist nicht beschildert.|visit:advancement:netherman:enter_mansion|item:minecraft:emerald:5,xp:45
+labyrinth|B2|Leise im Labyrinth|In der Tiefe des Herrenhauses verläuft ein Labyrinth, in dem man besser nicht laut spricht. Finden Sie hinein und, wenn möglich, auch wieder hinaus. Markieren Sie Ihren Weg, damit andere ihn nachvollziehen können.|visit:advancement:netherman:enter_maze|item:minecraft:emerald:5,xp:45
+geist|B2|Ein neuer Freund|Es heißt, dass man einen der Geisterwesen zähmen kann, wenn man ihm den richtigen Honig anbietet. Versuchen Sie es und berichten Sie, wie lange das Tier misstrauisch blieb. Seien Sie geduldig.|visit:advancement:netherman:tame_ghastly|item:minecraft:emerald:5,xp:45
+azazel|C1|Der Herr des Hauses|Der Besitzer des Herrenhauses wird von manchen verehrt und von anderen gefürchtet. Wir bitten Sie, ihm gegenüberzutreten, wenn Sie sich der Aufgabe gewachsen fühlen. Die Akademie übernimmt keine Haftung für den Ausgang.|visit:advancement:netherman:kill_azazel|item:minecraft:diamond:2,xp:70

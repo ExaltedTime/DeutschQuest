@@ -8,7 +8,7 @@ This is the modpack DeutschQuest is developed against (Forge 1.20.1). Other mods
 |---|---|---|---|---|---|
 | Alex's Caves | 2.0.2 | 405 names (`compat/alexscaves`) | 19 work orders, 8 story entries (`Tiefe` chapter) | Bombers and machines blocked | Caves are triggered by biome / advancement ids from the jar |
 | Terramity | 0.9.8 | yes | 6 work orders, 3 story entries (`Abenteuer`) | `terramity:decoy` blocked | Four advancements of the mod (fairy, angel feather, opaline moonstone, ocarina) do not load in this version (their parent is a deleted element), so they have no quests |
-| Cult of Azazel (`netherman`) | 1.1.4.12 | 106 names | - | all blocked (scripted fights) | |
+| Cult of Azazel (`netherman`) | 1.1.4.12 | 106 names | 4 work orders, 3 story entries | all blocked (scripted fights) | |
 | Legendary Creatures | 1.1.3.2 | yes | - | uses the generic filter | |
 | Opposing Force | 2.0.3 | yes | - | uses the generic filter | |
 | Piglet Structures | 2.954 (tested: 1.455) | yes | - | all blocked | structures only; version 2.954 untested |
