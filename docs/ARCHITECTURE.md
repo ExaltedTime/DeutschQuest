@@ -75,8 +75,8 @@ supply a default for old saves (see `hardQuestions`). `of(uuid)` marks the data 
 
 | Forge event | Handler | Purpose |
 |---|---|---|
-| `PlayerLoggedInEvent`, `PlayerLoggedOutEvent`, `PlayerEvent.Clone` + `PlayerRespawnEvent` | `Events` | Reset state, detach boss bars from the old player entity after respawn, call `Revive.onRespawn` |
-| `TickEvent.ServerTickEvent` (END) | `Events.onTick` | Once per second: `Punish.tick`, then for each player `everySecond` (focus, task bar, gates, revive, minigames, biome label, `Lore.tick`, `Moments.tick`, daily-goal bonus, inventory scan for word discovery, periodic pop-up quiz) |
+| `PlayerLoggedInEvent`, `PlayerLoggedOutEvent`, `PlayerEvent.Clone` + `PlayerRespawnEvent` | `Events` | Reset state, detach boss bars from the old player entity after respawn |
+| `TickEvent.ServerTickEvent` (END) | `Events.onTick` | Once per second: `Punish.tick`, then for each player `everySecond` (gates, minigames, biome label, `Lore.tick`, `Moments.tick`, daily-goal bonus, inventory scan for word discovery, periodic pop-up quiz) |
 | `ServerChatEvent` | `Events.onChat` | A typed answer while a question is open (message cancelled; `!` prefix = normal chat) |
 | `PlayerSleepInBedEvent` | `Events` | Good-night riddle (`Minigames.allowSleep`) |
 | `BlockEvent.BreakEvent` | `Events` | Gates, word discovery, crop/ore bonus questions |
@@ -111,7 +111,7 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `Chests`, `Trading`, `Fishing` | The three "built into the action" hooks |
 | `Minigames` | Artikel-Tore, Wortjagd, Satzbau, bonus questions, sleep riddle, victory speech |
 | `Punish` | Tutoring monsters: discovery of the mob pool, spawning (retries other candidates), tracking, escalation, removal of strays saved in chunks |
-| `Revive`, `Work`, `Stempel` | Death lock and ghosts; tasks, focus timer, strict mode; the paper stamp and the in-game menu |
+| `Stempel` | The paper stamp and the in-game menu |
 | `Gates` | Data-driven locks |
 | `Lore`, `Journal` | Story entries (triggers, polling, rewards; one unread story per new structure instance) and the notebook (`Journal` sends the found entries; client: `NotebookScreen`, `NotebookButton`; without the client mod, one written book per mod) |
 | `ScenarioService`, `ScenarioTestDriver`, `StorageReport`, `Milestones` | Scenario state machine on the server (stages, judging, rewards, data packs, listening stage), the test driver, the chest scan for the storage report, the milestone advancements |
@@ -123,7 +123,7 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `voice/*` | Plain Java: WAV validation, chunk reassembly, the text-to-speech command builder |
 | `QuestInstaller`, `QuestCheck` | Writes FTB Quests chapters for installed mods; test-only id checker |
 | `StructureBooks` | Global loot modifier that adds Fundstück books |
-| `Commands` | `/deutsch`, `/aufgabe`, `/fokus` (operator tools and chat fallbacks) |
+| `Commands` | `/deutsch` (operator tools and chat fallbacks) |
 | `Msg` | Chat text helpers (German with an English hover, buttons, titles) |
 | `Api`, `BuiltinPlugin`, `api/*` | The plugin API and event listeners for other mods |
 | `compat/WaystonesCompat` | Balm event handlers for Waystones |

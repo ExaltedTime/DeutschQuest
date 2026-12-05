@@ -78,7 +78,7 @@ public final class WaystonesCompat {
             return;
         }
         PlayerData d = DeutschQuest.data(p);
-        if (p.isCreative() || p.isSpectator() || d.ghost || d.phase == 1 || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
+        if (p.isCreative() || p.isSpectator() || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
             return; // the normal Waystones rules apply
         }
         if (!(Quiz.randomItem(d, true, null) instanceof Word w)) {
@@ -113,7 +113,7 @@ public final class WaystonesCompat {
             return;
         }
         PlayerData d = DeutschQuest.data(p);
-        if (p.isCreative() || p.isSpectator() || d.ghost || d.phase == 1 || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
+        if (p.isCreative() || p.isSpectator() || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
             return;
         }
         if (!(Quiz.randomItem(d, true, null) instanceof Word w)) {

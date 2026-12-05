@@ -6,12 +6,12 @@ village or a stronghold), and being wrong has in-world consequences (a tutoring 
 
 * Questions **pause the game** in single-player (a client screen, like the Esc menu) and are graded on the server.
 * **~4,200 words, ~620 grammar and practice items, ~930 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
-* **105 vanilla quests** for FTB Quests in eight chapters, plus quest chains that are added automatically for every supported mod you install.
+* **124 vanilla quests** for FTB Quests in nine chapters (every quest has its own icon, every chapter a pixel-art backdrop; the last chapter *Die neun Orte* walks you through the nine sites, their focus and their scenario), plus quest chains that are added automatically for every supported mod you install.
 * **Long C1 tasks (scenarios):** read or listen, decide, write; a council session, a storage report built from a real chest, a radio message, a weather report, a harvest plan, an expedition, a market dispute, a missing caravan, a building application. Named people live in the Akademie ruins and offer them ([docs/INHABITANTS.md](docs/INHABITANTS.md)). Written answers are judged by an optional LLM (Groq) and always have an offline fallback. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
 * **Adaptive learning:** a skill model with spaced review chooses what you practise next; the K menu shows skills and trends.
 * **Speaking and listening (optional):** push-to-talk transcription and local text-to-speech, off by default. See [docs/VOICE.md](docs/VOICE.md).
 * **Every ruin is different:** the three Akademie ruins come in several layouts with different books, and each new structure of a kind tells a story you have not read yet.
-* **Death costs real work:** without a revive token you become a ghost until you report a finished real task (the author's English presentations).
+* **Nine sites, nine grammar focuses:** each ruin teaches one focus (Konnektoren, Nominalstil, Konjunktiv I and II, Zeitformen, Vermutungen, Präpositionen, Passiv, Relativsätze) and offers one scenario through the person who lives there; the lectern only explains the focus.
 * Questions are **hard by default** (passages vanish before the question, five options with matched distractors, typed answers sooner).
 
 > Status: playable and tested on a real Forge 1.20.1 (47.4.29) dedicated server with a scripted client. The client side (pausing screen, key, Jade
@@ -39,7 +39,7 @@ menu fall back to chat with numbered buttons, so it also works on a server whose
 
 The mod also needs a free Groq API key only if you switch the AI features on (`llmEnabled`); without it everything works offline.
 
-Players never need a command. The chat commands that exist (`/deutsch …`, `/aufgabe`, `/fokus`) are operator tools.
+Players never need a command. The chat commands that exist (`/deutsch …`) are operator tools.
 
 ## Documentation
 

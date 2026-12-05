@@ -1,6 +1,7 @@
 import os, sys, json, hashlib, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import quest_common as genq, vanilla
+import quest_common as genq, vanilla, icons
+PICK=icons.Picker()
 OUT=os.path.join(genq.ROOT,'src/main/resources/ftbquests/parts.json')
 def hid(*a): return hashlib.sha1('|'.join(a).encode()).hexdigest()[:16].upper()
 def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')+'"'
@@ -18,12 +19,16 @@ def task(t, tid):
 def reward(r, rid):
     if r[0]=='xp': return f'{{ id: "{rid}", type: "xp", xp: {r[1]} }}'
     return f'{{ id: "{rid}", type: "item", item: {{ id: "{r[1]}", Count: 1b }}, count: {r[2]} }}'
-def icon_for(tasks, chap):
-    for t in tasks:
-        if t[0]=='item': return t[1]
-    return CHICON[chap]
+OVR={'lesehalle':'bookshelf','ratshaus':'bell','wortturm':'spyglass','wetterstation':'lightning_rod','bergstation':'packed_ice','karawanserei':'sandstone','brunnen':'water_bucket','kornspeicher':'hay_block','lagerhaus':'barrel',
+     'f_konnektoren':'lectern','f_nominalstil':'filled_map','f_konjunktiv1':'ender_pearl','f_konjunktiv2':'sunflower','f_zeitformen':'clock','f_vermutungen':'compass','f_praepositionen':'bucket','f_passiv':'golden_hoe','f_satzbau':'book',
+     's_konnektoren':'writable_book','s_nominalstil':'name_tag','s_konjunktiv1':'goat_horn','s_konjunktiv2':'oak_boat','s_zeitformen':'recovery_compass','s_vermutungen':'saddle','s_praepositionen':'flower_pot','s_passiv':'wheat_seeds','s_satzbau':'trapped_chest',
+     'alle_schwerpunkte':'enchanted_book','erste_schrift':'feather','ratsprotokoll':'paper','rat_der_grenzstadt':'written_book','lagerbericht':'chest_minecart','nachbarn':'villager_spawn_egg','drei_szenarien':'ink_sac','alle_szenarien':'globe_banner_pattern','gefestigt':'experience_bottle','fuenf':'enchanted_golden_apple'}
+assert len(set(OVR.values()))==len(OVR)
+PICK.reserve(set(OVR.values()))
+def icon_for(tasks, chap, key=None):
+    return PICK.pick(tasks, chap, OVR.get(key))
 def quest(qid, title, text, tasks, rewards, deps, chap, mod, key):
-    icon=icon_for(tasks, chap)
+    icon=icon_for(tasks, chap, key)
     ts=', '.join(task(t, hid(mod,key,'t',str(i))) for i,t in enumerate(tasks))
     rs=', '.join(reward(r, hid(mod,key,'r',str(i))) for i,r in enumerate(rewards))
     desc=', '.join(q(x) for x in text.split('\n'))
@@ -47,7 +52,7 @@ def main():
         qs=[]
         for (qid,t,text,tasks,rews,needs) in vanilla.V[chap]:
             # a needs entry is a quest id in any chapter
-            deps=[hid('minecraft',n) for n in needs]
+            deps=[hid('akademie',n[6:]) if n.startswith('visit_') else hid('minecraft',n) for n in needs]
             full=text+'\n\n— '+vanilla.SIGN[chap]
             qs.append(quest(hid('minecraft',qid),t,full,tasks,rews,deps,chap,'minecraft',qid))
         groups.append({'chapter':chap,'mod':'minecraft','quests':qs}); total+=len(qs)
@@ -77,8 +82,8 @@ def main():
                        ('karawanserei','Die Karawanserei','Ein Rasthof mit Innenhof und Brunnen wartet in der Wüste. Hier üben Sie Vermutungen und Gerüchte mit Modalverben.',70),
                        ('kornspeicher','Der Kornspeicher','Ein Speicher auf Stelzen bewahrt das Korn vor Nässe. Hier üben Sie das Passiv und seine Ersatzformen.',70),
                        ('lagerhaus','Das Lagerhaus','Ein langes Lager mit Regalen und Kisten steht draußen in der Welt. Hier üben Sie Relativsätze und Partizipialattribute.',70)]:
-        ex.append(quest(hid('akademie',sid),t,d+'\n\n— '+vanilla.SIGN['ankommen'],[('struct','deutschquest:'+sid)],[('xp',xp),('item','minecraft:emerald',3)],[hid('minecraft','werkbank')],'ankommen','akademie',sid))
-    groups.append({'chapter':'ankommen','mod':'deutschquest','quests':ex}); total+=9
+        ex.append(quest(hid('akademie',sid),t,d+'\n\n— '+vanilla.SIGN['orte'],[('struct','deutschquest:'+sid)],[('xp',xp),('item','minecraft:emerald',3)],[hid('minecraft','werkbank')],'orte','akademie',sid))
+    groups.append({'chapter':'orte','mod':'deutschquest','quests':ex}); total+=9
     data={'chapters':[{'key':k,'title':t,'icon':i} for k,t,i in vanilla.CH],'groups':groups}
     os.makedirs(os.path.dirname(OUT),exist_ok=True)
     json.dump(data,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=0)

@@ -13,8 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 
 /**
- * The "Aufgabenstempel": a named sheet of paper you carry (no new item is registered, so it works everywhere). Right-click it to report
- * a finished real task (an English presentation) or to start a work session. This replaces the supervisor villager.
+ * The "Aufgabenstempel": a named sheet of paper you carry (no new item is registered, so it works everywhere). Right-click it for the menu (progress,
+ * skills, notebook, scenarios, settings), and use it on a chest for the storage report.
  */
 public final class Stempel {
     public static final String KEY = "dq_stamp";
@@ -28,7 +28,7 @@ public final class Stempel {
         tag.putBoolean(KEY, true);
         CompoundTag display = tag.getCompound("display");
         ListTag lore = new ListTag();
-        lore.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal("Rechtsklick: Menü (Aufgaben, Fokus, Fortschritt)").withStyle(st -> st.withItalic(false).withColor(ChatFormatting.GRAY)))));
+        lore.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal("Rechtsklick: Menü (Fortschritt, Szenarien, Notizbuch)").withStyle(st -> st.withItalic(false).withColor(ChatFormatting.GRAY)))));
         lore.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal("Taste K öffnet das Menü auch ohne Stempel.").withStyle(st -> st.withItalic(false).withColor(ChatFormatting.GRAY)))));
         display.put("Lore", lore);
         tag.put("display", display);
@@ -46,43 +46,21 @@ public final class Stempel {
         d.stampGiven = true;
         Quiz.give(p, create());
         Milestones.welcome(p);
-        p.sendSystemMessage(Msg.bi("Du hast einen Aufgabenstempel bekommen: Rechtsklick (oder die Taste K) öffnet dein Menü mit Aufgaben, Fokus und Fortschritt.",
-                "You received a task stamp: right-click (or press K) for your menu with tasks, focus and progress.", ChatFormatting.GOLD));
+        p.sendSystemMessage(Msg.bi("Du hast einen Aufgabenstempel bekommen: Rechtsklick (oder die Taste K) öffnet dein Menü mit Fortschritt, Szenarien und Notizbuch.",
+                "You received a task stamp: right-click (or press K) for your menu with progress, scenarios and the notebook.", ChatFormatting.GOLD));
     }
 
-    /** The in-game menu (stamp right-click, or the menu key: it also works as a ghost). */
+    /** The in-game menu (stamp right-click, or the menu key). */
     public static void use(ServerPlayer p) {
         if (Quiz.hasPending(p.getUUID()) || Net.hasDialog(p.getUUID())) {
             return;
         }
         PlayerData d = DeutschQuest.data(p);
-        PlayerData.Task open = d.firstOpenTask();
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal("DeutschQuest").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        if (d.ghost) {
-            lines.add(Msg.bi("Du bist ein Geist. Eine echte Aufgabe fertigzustellen bringt dich zurück.", "You are a ghost. Finishing a real task brings you back.", ChatFormatting.RED));
-        }
-        if (open == null) {
-            lines.add(Msg.bi("Du hast keine offene Aufgabe. Gut gemacht!", "You have no open task. Well done!", ChatFormatting.GREEN));
-        } else {
-            lines.add(Msg.bi("Offene Aufgabe: " + open.name + " (" + open.done + "/" + open.total + "). Insgesamt noch " + d.openTaskUnits() + ".",
-                    "Open task: " + open.name + " (" + open.done + "/" + open.total + "). " + d.openTaskUnits() + " left in total.", ChatFormatting.WHITE));
-        }
-        lines.add(Msg.bi("Revive-Marken: " + d.lives + " · Serie: " + d.streak + " Tage · heute " + d.todayRight + "/" + d.dailyGoal,
-                "Revive tokens: " + d.lives + " · streak " + d.streak + " days · today " + d.todayRight + "/" + d.dailyGoal, ChatFormatting.GRAY));
-        boolean focusing = d.phase != 0;
+        lines.add(Msg.bi("Serie: " + d.streak + " Tage · heute " + d.todayRight + "/" + d.dailyGoal, "Streak: " + d.streak + " days · today " + d.todayRight + "/" + d.dailyGoal, ChatFormatting.GRAY));
         List<String> options = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
-        options.add("Ich habe wirklich etwas fertiggestellt (Aufgabe abhaken)");
-        actions.add(() -> Work.markDone(p, d, 0));
-        options.add(focusing ? "Fokus beenden" : "Ich arbeite jetzt: Fokus 25 Minuten starten");
-        actions.add(() -> {
-            if (focusing) {
-                Work.stopFocus(p, d);
-            } else {
-                Work.startFocus(p, d, 25, 5, false);
-            }
-        });
         options.add("Fortschritt anzeigen");
         actions.add(() -> progress(p));
         options.add("Fähigkeiten und Trends");
@@ -137,7 +115,7 @@ public final class Stempel {
         }
         lines.add(Component.literal("Wörter im Deck: " + d.cards.size() + " / " + Vocab.ALL.size() + " · fällig " + d.dueCount()
                 + " · richtig " + d.totalRight + " / falsch " + d.totalWrong).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Minispiele gewonnen: " + d.wins + " · Fokus heute: " + d.todayFocusMin + " Min").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Minispiele gewonnen: " + d.wins).withStyle(ChatFormatting.GRAY));
         Net.dialog(p, lines, List.of("Zurück", "Schließen"), idx -> {
             if (idx == 0) {
                 use(p);

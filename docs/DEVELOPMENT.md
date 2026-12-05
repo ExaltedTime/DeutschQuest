@@ -87,7 +87,7 @@ Other data (vocabulary, grammar, practice, story entries, contracts) is hand-mai
 
 **Add a per-player field.** Add it to `PlayerData`, write it in `toNbt`, read it in `fromNbt` **with a default for old saves**.
 
-**Add a question trigger.** Call `Quiz.ask(player, item, typed, introComponent, verdict -> …)` from an event. Check first that the player is not creative/spectating, not a ghost, not in a focus session and has no
+**Add a question trigger.** Call `Quiz.ask(player, item, typed, introComponent, verdict -> …)` from an event. Check first that the player is not creative/spectating, and has no
 question open (see `Moments.unavailable`). Call `Punish.onWrong(player, data, label)` on a wrong verdict if the trigger should punish.
 
 **Add a story entry.** Add a line to `lore/<mod>.tsv` (and the mod id to `lore/index.txt`). The trigger ids are checked at server start.

@@ -191,7 +191,7 @@ public final class Punish {
     public static void onWrong(ServerPlayer p, PlayerData d, String label) {
         int streak = WRONG_STREAK.merge(p.getUUID(), 1, Integer::sum);
         int level = d.punishLevel < 0 ? Settings.punishLevel : d.punishLevel;   // 0 off, 1 mild, 2 normal, 3 hard
-        if (level <= 0 || d.ghost || p.isCreative() || p.isSpectator() || d.phase == 1 || Minigames.active(p.getUUID())) {
+        if (level <= 0 || p.isCreative() || p.isSpectator() || Minigames.active(p.getUUID())) {
             return;
         }
         ServerLevel world = p.serverLevel();

@@ -6,8 +6,6 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 
 | Key | Default | Meaning |
 |---|---|---|
-| `startLives` | `0` | Revive tokens a new player starts with. With 0 the first death already needs a finished task. |
-| `deathLock` | `true` | Dying without a token makes you a ghost (spectator) until you report a finished task. |
 | `minigameMinMinutes` / `minigameMaxMinutes` | `7` / `14` | A minigame pops up after a random time in this range. |
 | `lootQuestionChance` | `0.25` | Chance that mining an ore, harvesting a crop or killing a mob asks a bonus question. |
 | `lootQuestionCooldownSeconds` | `90` | Minimum time between two bonus questions. |
@@ -20,7 +18,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `llmEnabled` | `false` | Optional LLM feedback (Groq). Needs the key in the environment variable `GROQ_API_KEY`. Not used by gameplay until M3. |
 | `llmModel` | `openai/gpt-oss-20b` | Model for feedback. |
 | `llmHoursToExhaust` | `5.0` | The daily token allowance is spread over this many hours of active play. |
-| `inhabitants` | `true` | People and pets live in the Lesehalle, Wortturm and Sprachbrunnen and offer scenarios, stories and questions. See INHABITANTS.md. |
+| `inhabitants` | `true` | People and pets live at the nine sites and offer scenarios, stories and questions. See INHABITANTS.md. |
 | `voiceUpload` | `false` | Allows speech-to-text in the writing screen (also needs `llmEnabled`); each player must opt in too. See VOICE.md. |
 | `llmDailyTokens` / `llmDailyRequests` | `160000` / `800` | Hard daily caps of the quota ledger. |
 | `adaptiveSelection` | `true` | Choose the next question with the adaptive model (weakness, review urgency, transfer gap, novelty) instead of at random. |
@@ -37,13 +35,11 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 ## In-game menu
 
 Press **K** (rebindable in Controls > DeutschQuest) or right-click the **Aufgabenstempel** (a paper item with the NBT flag `dq_stamp`, given once per player).
-It works as a ghost and does not need cheats.
+It does not need cheats.
 
 | Entry | Effect |
 |---|---|
-| Ich habe wirklich etwas fertiggestellt | Ticks off the first open task, gives a revive token, revives a ghost (10-minute cooldown, honour system) |
-| Fokus 25 Minuten starten / Fokus beenden | Starts a 25/5 focus session or ends the running one |
-| Fortschritt anzeigen | Today's goal, level progress bars, streak, deck size, wins, focus minutes |
+| Fortschritt anzeigen | Today's goal, level progress bars, streak, deck size, wins |
 | Fähigkeiten und Trends | Skills per category: recognition, production and transfer success, evidence, recent mistakes, level 1–5, trend (see LEARNING_ENGINE.md) |
 | Einstellungen | Study range (B2–C1, B2, C1), tutoring-monster strength (aus / mild / normal / hart), question difficulty (normal / schwer) |
 
@@ -67,14 +63,11 @@ Every command except the chat fallbacks needs permission level 2. Players are ne
 | `/deutsch minispiel [tor\|jagd\|satz]` | Start a minigame now |
 | `/deutsch niveau [von] [bis]` | Study range (A1–C1) |
 | `/deutsch strafe aus\|mild\|normal\|hart` | Tutoring-monster level for yourself |
-| `/deutsch leben [n]` | Show or set revive tokens |
 | `/deutsch stats`, `/deutsch liste`, `/deutsch kategorien`, `/deutsch wort`, `/deutsch lernen`, `/deutsch buch` | Statistics, word lists, learning aids |
-| `/deutsch auto`, `/deutsch ziel`, `/deutsch strikt`, `/deutsch leiste`, `/deutsch grammatikanteil` | Pop-up interval, daily goal, strict mode, task bar, share of grammar |
+| `/deutsch auto`, `/deutsch ziel`, `/deutsch grammatikanteil` | Pop-up interval, daily goal, share of grammar |
 | `/deutsch tore` | Show the progress gates |
 | `/deutsch lehrer` | Spawn the teacher villager "Herr Müller" (a five-question round when right-clicked) |
 | `/deutsch reset` | Clear your deck and streak |
-| `/aufgabe …`, `/task …` | Task list (add, done, delete) |
-| `/fokus …`, `/focus …` | Focus sessions (`start`, `hart`, `stopp`, `status`) |
 | `/dq` | Alias for `/deutsch` |
 
 Chat fallbacks usable by everyone (they only answer a question that is already open): `/deutsch wahl N`, `/deutsch pick N`, `/deutsch antwort <text>`,
@@ -84,8 +77,8 @@ Test-only commands (`/dqtestway`, `/dqbox`) exist only when the JVM property `-D
 
 ## Per-player data
 
-Saved in the world's `data/deutschquest.dat` (one `PlayerData` per UUID): deck cards (box, due time, right/wrong), tasks, streaks, daily counters, study range,
-punishment level, `hardQuestions`, found story entries, wins, lives, ghost flag, focus state, `stampGiven`. Nothing is stored outside the world and the config folder.
+Saved in the world's `data/deutschquest.dat` (one `PlayerData` per UUID): deck cards (box, due time, right/wrong), streaks, daily counters, study range,
+punishment level, `hardQuestions`, found story entries, wins, `stampGiven`. Nothing is stored outside the world and the config folder.
 
 ## Your own content folder
 

@@ -45,7 +45,7 @@ public class Moments {
     }
 
     private static boolean unavailable(ServerPlayer p, PlayerData d) {
-        return p.isCreative() || p.isSpectator() || d.ghost || d.phase == 1 || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID());
+        return p.isCreative() || p.isSpectator() || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID());
     }
 
     private static Word word(PlayerData d) {

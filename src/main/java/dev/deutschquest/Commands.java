@@ -33,7 +33,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 
-/** /deutsch, /aufgabe, /fokus */
+/** /deutsch */
 public final class Commands {
     private static final SuggestionProvider<CommandSourceStack> CATEGORY_SUGGESTIONS = (ctx, builder) -> {
         List<String> keys = new ArrayList<>();
@@ -53,8 +53,6 @@ public final class Commands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         registerDeutsch(dispatcher);
-        registerTasks(dispatcher);
-        registerFocus(dispatcher);
     }
 
     private static ServerPlayer player(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
@@ -127,20 +125,6 @@ public final class Commands {
                                     "Daily goal updated.", ChatFormatting.GREEN));
                             return 1;
                         })))
-                .then(literal("strikt").requires(OP)
-                        .then(argument("an", BoolArgumentType.bool()).executes(ctx -> strict(player(ctx), BoolArgumentType.getBool(ctx, "an"), -1))
-                                .then(argument("minuten", IntegerArgumentType.integer(5, 240))
-                                        .executes(ctx -> strict(player(ctx), BoolArgumentType.getBool(ctx, "an"),
-                                                IntegerArgumentType.getInteger(ctx, "minuten"))))))
-                .then(literal("leiste").requires(OP)
-                        .then(argument("an", BoolArgumentType.bool()).executes(ctx -> {
-                            ServerPlayer p = player(ctx);
-                            PlayerData d = data(p);
-                            d.taskBar = BoolArgumentType.getBool(ctx, "an");
-                            Work.updateTaskBar(p, d);
-                            p.sendSystemMessage(Msg.bi(d.taskBar ? "Aufgaben-Leiste an." : "Aufgaben-Leiste aus.", "Task bar toggled.", ChatFormatting.YELLOW));
-                            return 1;
-                        })))
                 .then(literal("buch").requires(OP).executes(ctx -> book(player(ctx))))
                 .then(literal("lehrer").requires(OP).executes(ctx -> {
                     ServerPlayer p = player(ctx);
@@ -194,25 +178,6 @@ public final class Commands {
                     Minigames.satzClick(player(ctx), IntegerArgumentType.getInteger(ctx, "nr"));
                     return 1;
                 })))
-                .then(literal("leben").requires(OP)
-                        .executes(ctx -> {
-                            ServerPlayer p = player(ctx);
-                            PlayerData d = data(p);
-                            p.sendSystemMessage(Msg.bi("Revive-Marken: " + d.lives + (d.ghost ? "  (du bist ein Geist)" : "")
-                                    + ". Jede fertige Aufgabe gibt eine Marke; wer ohne Marke stirbt, bleibt Geist.",
-                                    "Revive tokens. Each finished task gives one.", ChatFormatting.AQUA));
-                            return 1;
-                        })
-                        .then(argument("anzahl", IntegerArgumentType.integer(0, 99)).requires(src -> src.hasPermission(2)).executes(ctx -> {
-                            ServerPlayer p = player(ctx);
-                            PlayerData d = data(p);
-                            d.lives = IntegerArgumentType.getInteger(ctx, "anzahl");
-                            p.sendSystemMessage(Msg.bi("Revive-Marken gesetzt: " + d.lives, "Tokens set.", ChatFormatting.YELLOW));
-                            if (d.ghost && d.lives > 0) {
-                                Revive.revive(p, d);
-                            }
-                            return 1;
-                        })))
                 .then(literal("niveau").requires(OP)
                         .executes(ctx -> level(player(ctx)))
                         .then(argument("von", StringArgumentType.word()).suggests(LEVEL_SUGGESTIONS)
@@ -250,7 +215,6 @@ public final class Commands {
             {"/deutsch quiz [kategorie]", "eine Frage", "one question"},
             {"/deutsch runde [kategorie|grammatik|thema]", "fünf Fragen (Wörter und Grammatik)", "five questions in a row"},
             {"/deutsch minispiel [tor|jagd|satz]", "Minispiel jetzt starten", "start a minigame now"},
-            {"/deutsch leben", "Revive-Marken (Tod braucht eine fertige Aufgabe)", "revive tokens"},
             {"/deutsch strafe [aus|mild|normal|hart]", "Nachhilfe-Monster nach falschen Antworten", "tutoring monsters after wrong answers"},
             {"/deutsch niveau [von] [bis]", "Lernbereich anzeigen/ändern (Standard B2–C1)", "study range (default B2-C1)"},
             {"/deutsch tore", "gesperrte Spielbereiche", "locked parts of the game"},
@@ -265,12 +229,6 @@ public final class Commands {
             {"/deutsch lehrer", "Lehrer-Dorfbewohner (5 Fragen)", "teacher villager"},
             {"/deutsch auto <min>", "automatische Vokabel (0 = aus)", "pop-up interval"},
             {"/deutsch ziel <n>", "Tagesziel", "daily goal"},
-            {"/deutsch strikt <an|aus> [min]", "Welt wird langsam, wenn du nicht arbeitest", "slows the world if you skip work"},
-            {"/deutsch leiste <an|aus>", "Aufgaben-Leiste", "task bar"},
-            {"/aufgabe", "Aufgaben: neu <n> <name>, fertig [nr], zurueck, loeschen", "tasks (add/done/undo/delete)"},
-            {"/fokus start [min] [pause]", "Pomodoro-Timer (Standard 25/5)", "pomodoro timer"},
-            {"/fokus hart [min]", "hart: Figur eingefroren, nur arbeiten", "hard: you are frozen, just work"},
-            {"/fokus stopp | status", "Timer beenden / ansehen", "stop / view timer"},
         };
         for (String[] r : rows) {
             p.sendSystemMessage(Component.literal(" " + r[0]).withStyle(ChatFormatting.AQUA)
@@ -420,8 +378,6 @@ public final class Commands {
                 .append(Component.literal(Msg.bar(d.todayRight, d.dailyGoal, 20) + " " + d.todayRight + "/" + d.dailyGoal).withStyle(d.goalRewarded ? ChatFormatting.GREEN : ChatFormatting.AQUA)));
         p.sendSystemMessage(Msg.bi("Niveau: ", "Level: ", ChatFormatting.YELLOW)
                 .append(Component.literal("Lernbereich " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax)).withStyle(ChatFormatting.WHITE)));
-        p.sendSystemMessage(Msg.bi("Leben: ", "Lives: ", ChatFormatting.YELLOW)
-                .append(Component.literal(d.lives + " Revive-Marken · Minispiele gewonnen: " + d.wins + " (heute " + d.winsToday + ")").withStyle(ChatFormatting.WHITE)));
         for (int lv = Math.max(0, d.levelMin); lv <= d.levelMax && lv < Levels.NAMES.length; lv++) {
             int[] pr = Levels.progress(d, lv);
             p.sendSystemMessage(Component.literal("  " + Levels.name(lv) + " ").withStyle(ChatFormatting.GOLD)
@@ -439,23 +395,6 @@ public final class Commands {
         p.sendSystemMessage(Msg.bi("Antworten: ", "Answers: ", ChatFormatting.YELLOW)
                 .append(Component.literal(d.totalRight + " richtig / " + d.totalWrong + " falsch"
                         + (total > 0 ? " (" + (100 * d.totalRight / total) + " %)" : "")).withStyle(ChatFormatting.WHITE)));
-        p.sendSystemMessage(Msg.bi("Fokus heute: ", "Focus today: ", ChatFormatting.YELLOW)
-                .append(Component.literal(d.todayFocusMin + " Min · Runden gesamt: " + d.focusSessions).withStyle(ChatFormatting.WHITE)));
-        p.sendSystemMessage(Msg.bi("Aufgaben offen: ", "Tasks open: ", ChatFormatting.YELLOW)
-                .append(Component.literal(String.valueOf(d.openTaskUnits())).withStyle(ChatFormatting.WHITE)));
-        return 1;
-    }
-
-    private static int strict(ServerPlayer p, boolean on, int minutes) {
-        PlayerData d = data(p);
-        d.strict = on;
-        if (minutes > 0) {
-            d.strictBudgetMin = minutes;
-        }
-        p.sendSystemMessage(on
-                ? Msg.bi("Strikter Modus AN: Nach " + d.strictBudgetMin + " Min Spielzeit mit offenen Aufgaben wird die Welt langsam, bis du einen Fokus startest oder eine Aufgabe abhakst.",
-                        "Strict mode ON.", ChatFormatting.RED)
-                : Msg.bi("Strikter Modus aus. Du bekommst nur Erinnerungen alle " + d.strictBudgetMin + " Min.", "Strict mode off.", ChatFormatting.YELLOW));
         return 1;
     }
 
@@ -500,102 +439,6 @@ public final class Commands {
         return 1;
     }
 
-    // ================================================================== /aufgabe
-
-    private static void registerTasks(CommandDispatcher<CommandSourceStack> dispatcher) {
-        LiteralArgumentBuilder<CommandSourceStack> root = literal("aufgabe").requires(OP)
-                .executes(ctx -> {
-                    Work.listTasks(player(ctx), data(player(ctx)));
-                    return 1;
-                });
-        for (String n : new String[] {"liste", "list"}) {
-            root.then(literal(n).executes(ctx -> {
-                Work.listTasks(player(ctx), data(player(ctx)));
-                return 1;
-            }));
-        }
-        for (String n : new String[] {"neu", "add"}) {
-            root.then(literal(n).then(argument("anzahl", IntegerArgumentType.integer(1, 500))
-                    .then(argument("name", StringArgumentType.greedyString()).executes(ctx -> {
-                        ServerPlayer p = player(ctx);
-                        Work.addTask(p, data(p), IntegerArgumentType.getInteger(ctx, "anzahl"), StringArgumentType.getString(ctx, "name"));
-                        return 1;
-                    }))));
-        }
-        for (String n : new String[] {"fertig", "done"}) {
-            root.then(literal(n)
-                    .executes(ctx -> {
-                        Work.markDone(player(ctx), data(player(ctx)), 0);
-                        return 1;
-                    })
-                    .then(argument("nr", IntegerArgumentType.integer(1, 99)).executes(ctx -> {
-                        Work.markDone(player(ctx), data(player(ctx)), IntegerArgumentType.getInteger(ctx, "nr"));
-                        return 1;
-                    })));
-        }
-        for (String n : new String[] {"zurueck", "undo"}) {
-            root.then(literal(n)
-                    .executes(ctx -> {
-                        Work.undo(player(ctx), data(player(ctx)), 1);
-                        return 1;
-                    })
-                    .then(argument("nr", IntegerArgumentType.integer(1, 99)).executes(ctx -> {
-                        Work.undo(player(ctx), data(player(ctx)), IntegerArgumentType.getInteger(ctx, "nr"));
-                        return 1;
-                    })));
-        }
-        for (String n : new String[] {"loeschen", "remove"}) {
-            root.then(literal(n).then(argument("nr", IntegerArgumentType.integer(1, 99)).executes(ctx -> {
-                Work.remove(player(ctx), data(player(ctx)), IntegerArgumentType.getInteger(ctx, "nr"));
-                return 1;
-            })));
-        }
-        LiteralCommandNode<CommandSourceStack> node = dispatcher.register(root);
-        dispatcher.register(literal("task").requires(OP).executes(ctx -> {
-            Work.listTasks(player(ctx), data(player(ctx)));
-            return 1;
-        }).redirect(node));
-    }
-
-    // ================================================================== /fokus
-
-    private static void registerFocus(CommandDispatcher<CommandSourceStack> dispatcher) {
-        LiteralArgumentBuilder<CommandSourceStack> root = literal("fokus").requires(OP)
-                .executes(ctx -> {
-                    Work.status(player(ctx), data(player(ctx)));
-                    return 1;
-                })
-                .then(literal("start")
-                        .executes(ctx -> focus(player(ctx), 25, 5, false))
-                        .then(argument("minuten", IntegerArgumentType.integer(1, 180))
-                                .executes(ctx -> focus(player(ctx), IntegerArgumentType.getInteger(ctx, "minuten"), 5, false))
-                                .then(argument("pause", IntegerArgumentType.integer(1, 60))
-                                        .executes(ctx -> focus(player(ctx), IntegerArgumentType.getInteger(ctx, "minuten"),
-                                                IntegerArgumentType.getInteger(ctx, "pause"), false)))))
-                .then(literal("hart")
-                        .executes(ctx -> focus(player(ctx), 25, 5, true))
-                        .then(argument("minuten", IntegerArgumentType.integer(1, 180))
-                                .executes(ctx -> focus(player(ctx), IntegerArgumentType.getInteger(ctx, "minuten"), 5, true))))
-                .then(literal("stopp").executes(ctx -> {
-                    Work.stopFocus(player(ctx), data(player(ctx)));
-                    return 1;
-                }))
-                .then(literal("status").executes(ctx -> {
-                    Work.status(player(ctx), data(player(ctx)));
-                    return 1;
-                }));
-        LiteralCommandNode<CommandSourceStack> node = dispatcher.register(root);
-        dispatcher.register(literal("focus").requires(OP).executes(ctx -> {
-            Work.status(player(ctx), data(player(ctx)));
-            return 1;
-        }).redirect(node));
-    }
-
-    private static int focus(ServerPlayer p, int work, int brk, boolean hard) {
-        Work.startFocus(p, data(p), work, brk, hard);
-        return 1;
-    }
-
     // ================================================================== level, gates, exam
 
     private static int level(ServerPlayer p) {
@@ -637,8 +480,7 @@ public final class Commands {
             boolean locked = Gates.locked(d, g);
             p.sendSystemMessage(Component.literal(locked ? " ✘ " : " ✔ ").withStyle(locked ? ChatFormatting.RED : ChatFormatting.GREEN)
                     .append(Component.literal(g.name()).withStyle(ChatFormatting.WHITE))
-                    .append(Component.literal("  " + (g.needFocusMinutes() > 0 ? g.needFocusMinutes() + " Min Fokus " : "")
-                            + (g.needWins() > 0 ? g.needWins() + " Minispiele " : "")
+                    .append(Component.literal("  " + (g.needWins() > 0 ? g.needWins() + " Minispiele " : "")
                             + (g.needDailyGoal() ? "Tagesziel" : "")).withStyle(ChatFormatting.GRAY)));
         }
         return 1;

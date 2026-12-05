@@ -164,7 +164,7 @@ public final class Packs {
                                  "useEntities": ["minecraft:villager"],
                                  "dimensions": ["minecraft:the_nether"],
                                  "itemOnBlock": [ { "item": "minecraft:flint_and_steel", "block": "minecraft:obsidian" } ],
-                                 "needFocusMinutes": 25, "needDailyGoal": false }
+                                 "needWins": 2, "needDailyGoal": false }
                              ]
                            }
                            "blocks" locks both breaking and using; "breakBlocks" / "useBlocks" lock only one of them.

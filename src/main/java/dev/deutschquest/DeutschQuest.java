@@ -147,7 +147,7 @@ public class DeutschQuest {
                 var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-punish".getBytes()), "Dqpunish"));
                 fp.setPos(8, lvl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8), 8);
                 var d = data(fp);
-                LOGGER.info("[test:punish] difficulty {} level {} ghost {} phase {} creative {}", lvl.getDifficulty(), d.punishLevel < 0 ? Settings.punishLevel : d.punishLevel, d.ghost, d.phase, fp.isCreative());
+                LOGGER.info("[test:punish] difficulty {} level {} creative {}", lvl.getDifficulty(), d.punishLevel < 0 ? Settings.punishLevel : d.punishLevel, fp.isCreative());
                 for (int i = 0; i < 4; i++) {
                     Punish.onWrong(fp, d, "Test" + i);
                 }

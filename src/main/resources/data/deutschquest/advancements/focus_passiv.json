@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:hay_block"
+  },
+  "title": {
+   "text": "Passiv und Passiversatz"
+  },
+  "description": {
+   "text": "Üben Sie den Schwerpunkt in einer Runde von fünf Fragen (mindestens vier richtig): Kornspeicher."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:root"
+}

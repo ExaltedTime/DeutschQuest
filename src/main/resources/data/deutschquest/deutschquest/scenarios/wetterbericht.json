@@ -4,7 +4,7 @@
  "repeat": "once",
  "title": "Der Wetterbericht",
  "cefr": "C1",
- "intro": "Vom Wortturm aus wird die Fischerflotte beobachtet. Der Seewetterdienst meldet einen Sturm: Sie hören die Vorhersage (Ihr Computer liest sie vor), rufen die Flotte rechtzeitig zurück, funken ihr die Lage und schreiben danach einen Logbucheintrag. Das dauert etwa zehn Minuten.",
+ "intro": "Von der Wetterstation aus wird die Fischerflotte beobachtet. Der Seewetterdienst meldet einen Sturm: Sie hören die Vorhersage (Ihr Computer liest sie vor), rufen die Flotte rechtzeitig zurück, funken ihr die Lage und schreiben danach einen Logbucheintrag. Das dauert etwa zehn Minuten.",
  "skills": [
   "reading.comprehension",
   "grammar.mood.subjunctive1",

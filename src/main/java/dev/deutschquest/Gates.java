@@ -47,7 +47,6 @@ public final class Gates {
             Set<String> useEntities,
             Set<String> dimensions,
             List<ItemOnBlock> itemOnBlock,
-            int needFocusMinutes,
             boolean needDailyGoal,
             int needWins) {}
 
@@ -111,7 +110,6 @@ public final class Gates {
         }
         return new Gate(id, o.has("name") ? o.get("name").getAsString() : id, breakBlocks, useBlocks,
                 set(o, "useEntities"), set(o, "dimensions"), pairs,
-                o.has("needFocusMinutes") ? o.get("needFocusMinutes").getAsInt() : 0,
                 o.has("needDailyGoal") && o.get("needDailyGoal").getAsBoolean(),
                 o.has("needWins") ? o.get("needWins").getAsInt() : 0);
     }
@@ -137,7 +135,7 @@ public final class Gates {
     // ------------------------------------------------------------------ rules
 
     public static boolean locked(PlayerData d, Gate g) {
-        if (g.needFocusMinutes() > d.todayFocusMin || g.needWins() > d.winsToday) {
+        if (g.needWins() > d.winsToday) {
             return true;
         }
         return g.needDailyGoal() && !d.goalRewarded;
@@ -238,10 +236,6 @@ public final class Gates {
 
     public static List<MutableComponent> describe(PlayerData d, Gate g) {
         List<MutableComponent> out = new ArrayList<>();
-        if (g.needFocusMinutes() > d.todayFocusMin) {
-            out.add(Msg.bi("Gesperrt: erst " + g.needFocusMinutes() + " Min echte Arbeit heute (" + d.todayFocusMin + " geschafft).",
-                    "Locked: do " + g.needFocusMinutes() + " minutes of real work first.", ChatFormatting.RED));
-        }
         if (g.needWins() > d.winsToday) {
             out.add(Msg.bi("Gesperrt: erst " + g.needWins() + " Minispiele heute gewinnen (" + d.winsToday + " geschafft).",
                     "Locked: win minigames first.", ChatFormatting.RED));

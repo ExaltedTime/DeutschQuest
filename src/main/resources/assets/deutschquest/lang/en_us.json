@@ -2,5 +2,5 @@
   "key.categories.deutschquest": "DeutschQuest",
   "key.deutschquest.crosshair": "Toggle German word under crosshair",
   "key.deutschquest.tooltips": "Toggle German item tooltips",
-  "key.deutschquest.menu": "Open the DeutschQuest menu (tasks, focus, progress)"
+  "key.deutschquest.menu": "Open the DeutschQuest menu (notebook, scenarios, progress)"
 }

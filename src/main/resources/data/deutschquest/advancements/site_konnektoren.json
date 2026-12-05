@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:writable_book"
+  },
+  "title": {
+   "text": "Lesehalle: Szenario"
+  },
+  "description": {
+   "text": "Schließen Sie das Szenario des Ortes Lesehalle ab."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:focus_konnektoren"
+}

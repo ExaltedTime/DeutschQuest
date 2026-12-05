@@ -726,6 +726,7 @@ public final class Quiz {
             } else {
                 ROUNDS.remove(id);
                 endRound(p, r);
+                Milestones.focusRound(p, CATEGORY.get(id), r[1], r[2]);
             }
             return;
         }

@@ -77,7 +77,7 @@ public class Fishing {
 
     private static void bite(ServerPlayer p, FishingHook hook) {
         PlayerData d = DeutschQuest.data(p);
-        if (p.isCreative() || p.isSpectator() || d.ghost || d.phase == 1 || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
+        if (p.isCreative() || p.isSpectator() || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
             return;
         }
         dev.deutschquest.Item pick = Quiz.randomItem(d, true, null);

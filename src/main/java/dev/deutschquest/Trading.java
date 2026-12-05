@@ -48,7 +48,7 @@ public final class Trading {
         if (Quiz.hasPending(p.getUUID())) {
             return InteractionResult.FAIL; // the client sends two interact packets per click; the second must not open the window
         }
-        if (d.ghost || d.phase == 1 || Minigames.active(p.getUUID())) {
+        if (Minigames.active(p.getUUID())) {
             return null;
         }
         String key = p.getUUID() + "/" + entity.getUUID();

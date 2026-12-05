@@ -43,6 +43,10 @@ public final class Milestones {
         } else if (scenarioId.equals("lagerbericht")) {
             award(p, "storage_done");
         }
+        Foci.Focus site = Foci.forScenario(scenarioId);
+        if (site != null) {
+            award(p, "site_" + site.id());
+        }
         PlayerData d = DeutschQuest.data(p);
         if (d.scenariosDone.size() >= 3) {
             award(p, "scenarios_3");
@@ -50,6 +54,21 @@ public final class Milestones {
         if (!ScenarioService.SHIPPED.isEmpty() && d.scenariosDone.containsAll(ScenarioService.SHIPPED)) {
             award(p, "scenarios_all");
         }
+    }
+
+    /** A finished focus round: four of five right earns the focus advancement; all nine earn the last one. */
+    public static void focusRound(ServerPlayer p, String category, int right, int total) {
+        if (category == null || !category.startsWith("focus:") || total < 5 || right < 4 || p.getServer() == null || p.connection == null) {
+            return;
+        }
+        award(p, "focus_" + category.substring(6));
+        for (Foci.Focus f : Foci.all()) {
+            Advancement adv = p.getServer().getAdvancements().getAdvancement(new ResourceLocation(DeutschQuest.MOD_ID, "focus_" + f.id()));
+            if (adv == null || !p.getAdvancements().getOrStartProgress(adv).isDone()) {
+                return;
+            }
+        }
+        award(p, "foci_all");
     }
 
     /** After every learning update: one and five secure skills. */

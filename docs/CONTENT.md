@@ -16,7 +16,7 @@ Built-in data lives in `src/main/resources/data/deutschquest/deutschquest/`. You
 | `gates/*.json` | Progress gates | none enabled |
 | `structure_books.json` | Text of the books in vanilla structure chests | 17 loot-table prefixes |
 | `../structures/*.nbt`, `../worldgen/**`, `../loot_tables/chests/*`, `../loot_modifiers/*` | The nine custom sites and the loot modifier | – |
-| `src/main/resources/ftbquests/parts.json` | **Generated** quest parts installed into FTB Quests | 311 quests |
+| `src/main/resources/ftbquests/parts.json` | **Generated** quest parts installed into FTB Quests | 381 quests (124 vanilla, nine chapters) |
 
 ## Vocabulary
 
@@ -99,7 +99,7 @@ id | level | title | German text | objectives | reward
 * The German text contains villager-era phrasing ("liefern Sie an mich", "Auftraggeber"). `tools/quests/quest_common.py` (`REP`, `clean`) rewrites it and appends the signature of the chapter.
 * The quests of one mod form a chain; the first quest depends on the chapter's anchor quest in the vanilla storyline.
 
-The 99 vanilla quests are not in TSV; they are Python data in `tools/quests/vanilla.py` (id, title, text, tasks, rewards, `needs`).
+The 124 vanilla quests are not in TSV; they are Python data in `tools/quests/vanilla.py` (id, title, text, tasks, rewards, `needs`).
 `tools/quests/ftbgen2.py` turns both into `ftbquests/parts.json`:
 
 ```json
@@ -122,7 +122,7 @@ Quest task types used: `item`, `kill`, `biome`, `structure`, `dimension`, `advan
       "useEntities": ["minecraft:villager"],
       "dimensions": ["minecraft:the_nether"],
       "itemOnBlock": [ { "item": "minecraft:flint_and_steel", "block": "minecraft:obsidian" } ],
-      "needFocusMinutes": 25, "needDailyGoal": false, "needWins": 0 }
+      "needDailyGoal": false, "needWins": 0 }
   ]
 }
 ```

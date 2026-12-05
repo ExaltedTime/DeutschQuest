@@ -36,6 +36,6 @@ final class Api implements DeutschQuestApi {
     @Override
     public void addGate(String id, String name, String level, List<String> blocks, List<String> entities, List<String> dimensions) {
         Gates.register(new Gates.Gate(id, name, new HashSet<>(blocks), new HashSet<>(blocks),
-                new HashSet<>(entities), new HashSet<>(dimensions), List.of(), 0, false, 0));
+                new HashSet<>(entities), new HashSet<>(dimensions), List.of(), false, 0));
     }
 }

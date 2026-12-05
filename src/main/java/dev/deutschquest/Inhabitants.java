@@ -147,10 +147,10 @@ public final class Inhabitants {
             if (r == null) {
                 continue;
             }
-            if (!d.ghost && p.distanceToSqr(v) < 64 && GREETED.add(p.getUUID() + ":" + key + ":" + r.id())) {
+            if (p.distanceToSqr(v) < 64 && GREETED.add(p.getUUID() + ":" + key + ":" + r.id())) {
                 greet(p, v, r);
             }
-            if (!d.ghost && p.distanceToSqr(v) < 400 && hasWork(d, r)) {
+            if (p.distanceToSqr(v) < 400 && hasWork(d, r)) {
                 level.sendParticles(p, ParticleTypes.HAPPY_VILLAGER, false, v.getX(), v.getY() + 2.35, v.getZ(), 2, 0.12, 0.05, 0.12, 0.0);
             }
         }

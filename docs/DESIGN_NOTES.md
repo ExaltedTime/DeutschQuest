@@ -5,10 +5,10 @@ Decisions, dead ends and bugs, in roughly the order they happened. Useful if you
 ## Goal
 
 Teach advanced German (B2 to C1) to one player who plays Minecraft anyway, **without a separate study mode**, mostly in single-player, with questions that interrupt the game, consequences that
-matter, and death tied to real-life work (the author's ten English presentations).
+matter. (Death was once tied to real-life work, the author's ten English presentations; that idea was dropped in 3.1.0.)
 
 Standing requirements from the author that shaped the design: nothing on demand (everything hangs off normal gameplay); questions pause the game; wrong answers spawn monsters (including
-monsters from other mods); death/revive locked behind real tasks; jar-only delivery (the player installs other mods themselves); integrate with every mod that is installed.
+monsters from other mods); jar-only delivery (the player installs other mods themselves); integrate with every mod that is installed.
 
 ## History
 
@@ -26,7 +26,7 @@ natural place for such a list and gives a map, a book, rewards and progress for 
 **One screen for everything.** Questions, dialogs and the menu use the same `QuestionScreen` and the same packet pair. A dialog is a question without a right answer (`Net.dialog`).
 
 **No chat UI.** The first versions showed clickable chat buttons everywhere ("5 Fragen", "Statistik"). They were removed because the mod should be fully playable in game; chat commands became operator tools
-and the chat form of questions survived only as a fallback for clients without the mod. The K key exists because a ghost (spectator) cannot use the stamp item.
+and the chat form of questions survived only as a fallback for clients without the mod.
 
 **The stamp is vanilla paper with an NBT flag**, not a registered item. A registered item would make vanilla clients (and the vanilla-protocol test bots) unable to join.
 

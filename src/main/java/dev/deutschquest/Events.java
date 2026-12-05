@@ -65,7 +65,6 @@ public class Events {
         if (!(e.getEntity() instanceof ServerPlayer p)) {
             return;
         }
-        Work.forget(p.getUUID());
         Quiz.forget(p.getUUID());
         Minigames.forget(p);
         WELCOME_PENDING.add(p.getUUID());
@@ -86,10 +85,8 @@ public class Events {
             return;
         }
         ServerPlayer old = OLD_PLAYER.remove(neu.getUUID());
-        Work.forget(neu.getUUID());
         if (old != null) {
             Minigames.forget(old);
-            Revive.onRespawn(old, neu, e.isEndConquered());
         }
     }
 
@@ -101,7 +98,6 @@ public class Events {
         UUID id = p.getUUID();
         Minigames.forget(p); // restores any gate blocks and removes game mobs
         Punish.forget(id);
-        Work.forget(id);
         Quiz.forget(id);
         Lore.forget(id);
         VoiceService.forget(id);
@@ -183,10 +179,6 @@ public class Events {
 
     @SubscribeEvent
     public void onAttack(AttackEntityEvent e) {
-        if (blocked(e.getEntity())) {
-            e.setCanceled(true);
-            return;
-        }
         if (e.getEntity() instanceof ServerPlayer sp) {
             discover(sp, BuiltInRegistries.ENTITY_TYPE.getKey(e.getTarget().getType()).toString());
         }
@@ -212,10 +204,6 @@ public class Events {
         Player player = e.getEntity();
         Entity entity = e.getTarget();
         InteractionHand hand = e.getHand();
-        if (blocked(player)) {
-            deny(e, InteractionResult.FAIL);
-            return;
-        }
         if (player.level().isClientSide) {
             return;
         }
@@ -283,10 +271,6 @@ public class Events {
         Player player = e.getEntity();
         Level world = e.getLevel();
         InteractionHand hand = e.getHand();
-        if (blocked(player)) {
-            deny(e, InteractionResult.FAIL);
-            return;
-        }
         if (world.isClientSide) {
             return;
         }
@@ -320,13 +304,6 @@ public class Events {
     }
 
     @SubscribeEvent
-    public void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock e) {
-        if (blocked(e.getEntity())) {
-            e.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
     public void onUseItem(PlayerInteractEvent.RightClickItem e) {
         Player player = e.getEntity();
         ItemStack stack = e.getItemStack();
@@ -337,22 +314,11 @@ public class Events {
             deny(e, InteractionResult.SUCCESS);
             return;
         }
-        if (blocked(player)) {
-            deny(e, InteractionResult.FAIL);
-        }
     }
 
     private static void deny(PlayerInteractEvent e, InteractionResult result) {
         e.setCanceled(true);
         e.setCancellationResult(result);
-    }
-
-    /** True while the player is in a "hard" focus session. Server side only. */
-    private static boolean blocked(Player player) {
-        if (!(player instanceof ServerPlayer sp) || sp.level().isClientSide) {
-            return false;
-        }
-        return Work.isHardWorking(DeutschQuest.data(sp));
     }
 
     // ------------------------------------------------------------------ per second
@@ -366,11 +332,7 @@ public class Events {
             welcome(p, d);
         }
 
-        Work.tickFocus(p, d);
-        Work.updateTaskBar(p, d);
-        Work.tickNag(p, d);
         Gates.checkDimension(p, d);
-        Revive.tick(p, d);
         Minigames.tick(p, d);
         announceBiome(p);
         Lore.tick(p, d, scanInventory);
@@ -390,7 +352,7 @@ public class Events {
         }
 
         // periodic vocabulary pop-up quiz (not while focusing)
-        if (d.autoMinutes > 0 && d.phase != 1 && !Quiz.hasPending(id)) {
+        if (d.autoMinutes > 0 && !Quiz.hasPending(id)) {
             int secs = AUTO_SECONDS.merge(id, 1, Integer::sum);
             if (secs >= d.autoMinutes * 60) {
                 AUTO_SECONDS.put(id, 0);
@@ -450,13 +412,6 @@ public class Events {
 
     static void welcome(ServerPlayer p, PlayerData d) {
         Stempel.giveIfNeeded(p, d);
-        if (!d.seeded) {
-            d.seeded = true;
-            PlayerData.Task t = new PlayerData.Task();
-            t.name = "English presentations";
-            t.total = 10;
-            d.tasks.add(t);
-        }
         LocalTime now = LocalTime.now();
         String greet = now.getHour() < 11 ? "Guten Morgen" : now.getHour() < 18 ? "Guten Tag" : "Guten Abend";
         String greetEn = now.getHour() < 11 ? "Good morning" : now.getHour() < 18 ? "Good day" : "Good evening";
@@ -470,10 +425,8 @@ public class Events {
         }
         Word wotd = pool.get((int) (LocalDate.now().toEpochDay() % pool.size()));
         p.sendSystemMessage(Msg.bi("Wort des Tages: ", "Word of the day: ", ChatFormatting.LIGHT_PURPLE).append(Quiz.card(wotd)));
-        p.sendSystemMessage(Component.literal("Lernbereich " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax) + " · Leben (Revive-Marken) " + d.lives
-                + " · Minispiele gewonnen " + d.wins).withStyle(ChatFormatting.AQUA));
-        p.sendSystemMessage(Component.literal("Heute " + d.todayRight + "/" + d.dailyGoal + " · Serie " + d.streak + " · fällig " + d.dueCount()
-                + " · Aufgaben offen " + d.openTaskUnits() + " · Fokus heute " + d.todayFocusMin + " Min").withStyle(ChatFormatting.GRAY));
+        p.sendSystemMessage(Component.literal("Lernbereich " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax) + " · Minispiele gewonnen " + d.wins).withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("Heute " + d.todayRight + "/" + d.dailyGoal + " · Serie " + d.streak + " · fällig " + d.dueCount()).withStyle(ChatFormatting.GRAY));
         d.lastGreetDay = LocalDate.now().toString();
     }
 

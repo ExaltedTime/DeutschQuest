@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:spyglass"
+  },
+  "title": {
+   "text": "Konjunktiv I (indirekte Rede)"
+  },
+  "description": {
+   "text": "Üben Sie den Schwerpunkt in einer Runde von fünf Fragen (mindestens vier richtig): Wortturm."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:root"
+}

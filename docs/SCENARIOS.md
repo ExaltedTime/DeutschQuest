@@ -5,7 +5,7 @@ Status: **built and tested end to end on a real Forge server** with a test drive
 
 ## What the player experiences: *Der Rat der Grenzstadt*
 
-Start: right-click the **lectern in the Lesehalle** (the custom ruin), or the stamp menu (K) if a run is in progress. It can be interrupted at any time; the state is saved with the player.
+Start: talk to the person who lives at the site (the lectern only shows the grammar focus and offers practice), or the stamp menu (K) if a run is in progress. It can be interrupted at any time; the state is saved with the player.
 
 | Stage | What happens | Checked by |
 |---|---|---|

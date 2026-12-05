@@ -33,7 +33,7 @@ Every graded question and every menu is shown in one client screen (`QuestionScr
 Notes:
 
 * Questions that come from a world event (chest, trade, …) are *callback questions*: they cannot be hinted.
-* Creative and spectator players, ghosts, and players in a hard focus session are never asked.
+* Creative and spectator players are never asked.
 
 ## Moments of a playthrough
 
@@ -70,18 +70,12 @@ shows the word again and gives 8 XP; otherwise it despawns after `punishSeconds`
 
 **Other consequences:** half loot from a chest, no waystone trip, a fish that escapes, normal merchant prices, no sleep.
 
-## Real work and the death lock
+## Daily goal
 
-* **Death costs real work.** If you die with no revive token you become a **ghost** (spectator) until you report a finished real task. The mod tells you
-  where your items are. `startLives` (default 0) is the number of tokens a new player starts with.
-* **Tasks.** The default task list is *English presentations (0/10)*. Reporting one (menu: "Ich habe wirklich etwas fertiggestellt") ticks it off, gives one
-  revive token and revives a ghost. It is an **honour system with a 10-minute cooldown** between two reports.
-* **Focus sessions** (pomodoro): menu or `/fokus start [work] [break]`. A boss bar counts down. *Hard* focus (`/fokus hart`) locks block use, item use and
-  attacks until the session ends. Focus minutes unlock gates and feed the daily statistics.
-* **Strict mode** (`/deutsch strikt`): after a play-time budget the world slows down until you do focused work.
 * **Daily goal:** reaching it (default 20 correct answers a day) gives 30 minutes of Haste and Luck; streaks of days give diamonds.
+* **Dying is normal.** The mod does not touch death: no ghost, no lock, no revive tokens. (Until 3.0.2 a death without a token needed a finished real task; that and the task list, focus sessions and strict mode were removed in 3.1.0.)
 
-The menu (key **K**, or right-click the stamp) is the only thing players need; it works while you are a ghost.
+The menu (key **K**, or right-click the stamp) is the only thing players need.
 
 ## The learning system
 
@@ -142,10 +136,10 @@ K > Einstellungen > *Meine Lerndaten* exports or deletes the skill model and sce
 
 ## Quests
 
-With FTB Quests installed the mod writes eight chapters into `config/ftbquests/quests` (see [INTEGRATIONS.md](INTEGRATIONS.md)):
+With FTB Quests installed the mod writes nine chapters into `config/ftbquests/quests` (see [INTEGRATIONS.md](INTEGRATIONS.md)):
 
 1. Ankommen (13 vanilla) 2. Alltag und Genuss (14) 3. Natur und Landschaft (14) 4. Abenteuer und Gefahr (16) 5. Tiefe und Geheimnis (12)
-6. Feuer, Himmel und Ende (13) 7. Werkstatt und Wissen (14) 8. Worte und Taten (6: scenarios and secured skills, via the mod's advancements), plus three quests for the Akademie structures.
+6. Feuer, Himmel und Ende (13) 7. Werkstatt und Wissen (14) 8. Worte und Taten (9: scenarios and secured skills, via the mod's advancements) 9. Die neun Orte (19: the nine sites, their focus practice and their scenarios, and *Alle neun Schwerpunkte*). Every quest has its own icon and every chapter a pixel-art backdrop.
 
 The vanilla tree has a single root ("Brot für das Erntedankfest") and every quest can be reached in vanilla Minecraft, ending with the Ender Dragon and elytra.
 For every supported mod you install, its quest chain is added to the matching chapter on the next start. Each quest is a short German letter from a member

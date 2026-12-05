@@ -20,7 +20,9 @@ Every site of the Akademie gets its inhabitants the first time a player finds it
 
 Right-click a villager: a short greeting (it depends on the time of day), the site's focus and how many of its exercises you have seen, then a menu with their scenarios (✓ marks finished ones), *Erzählen Sie mir eine Geschichte* (an unread story of this kind of ruin, with its question), *Schwerpunkt erklären*, *Schwerpunkt üben (5 Fragen)* and *Auf Wiedersehen*. A scenario is introduced in the speaker's own words, then by its own intro.
 
-A green sparkle over the head means "this person has a scenario you have not finished". When you come within about eight blocks the person greets you once in chat. Ghosts (players without a revive token) can talk but cannot start scenarios.
+**The lectern** of a site only shows its grammar focus (name, tip in German and English) and offers *Schwerpunkt üben (5 Fragen)*; it does not start the scenario. Since 3.1.0 the scenario comes from the person who lives there (at the Lagerhaus from a chest with the stamp), so there is one way in, not two.
+
+A green sparkle over the head means "this person has a scenario you have not finished". When you come within about eight blocks the person greets you once in chat.
 
 ## The ruins breathe
 

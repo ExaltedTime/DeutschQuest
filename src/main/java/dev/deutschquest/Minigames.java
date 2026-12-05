@@ -97,7 +97,7 @@ public final class Minigames {
     }
 
     public static boolean busy(ServerPlayer p, PlayerData d) {
-        return GAMES.containsKey(p.getUUID()) || Quiz.hasPending(p.getUUID()) || d.phase == 1 || d.ghost
+        return GAMES.containsKey(p.getUUID()) || Quiz.hasPending(p.getUUID())
                 || p.isSpectator() || p.isCreative() || p.isSleeping() || p.isInWater()
                 || p.level().dimension() != Level.OVERWORLD || !p.onGround();
     }
@@ -500,7 +500,7 @@ public final class Minigames {
             }
             return;
         }
-        if (d.ghost || p.isCreative()) {
+        if (p.isCreative()) {
             return;
         }
         if (victim.getMaxHealth() >= Settings.bossHealth && !GAMES.containsKey(p.getUUID()) && !Quiz.hasPending(p.getUUID())) {
@@ -650,7 +650,7 @@ public final class Minigames {
             return;
         }
         PlayerData d = DeutschQuest.data(p);
-        if (d.ghost || p.isCreative()) {
+        if (p.isCreative()) {
             return;
         }
         lootQuestion(p, d, world, pos, state, be, 0);
@@ -660,7 +660,7 @@ public final class Minigames {
         UUID id = p.getUUID();
         long now = System.currentTimeMillis();
         Long last = LAST_LOOT.get(id);
-        if (GAMES.containsKey(id) || Quiz.hasPending(id) || d.phase == 1 || RNG.nextDouble() >= Settings.lootQuestionChance
+        if (GAMES.containsKey(id) || Quiz.hasPending(id) || RNG.nextDouble() >= Settings.lootQuestionChance
                 || (last != null && now - last < Settings.lootQuestionCooldownSeconds * 1000L)) {
             return;
         }

@@ -25,7 +25,7 @@ import com.google.gson.JsonParser;
  * can never be completed). Rebuilt whenever the mod list or the DeutschQuest version changes; quest ids are stable, so progress is kept.
  */
 public final class QuestInstaller {
-    private static final String VERSION = "5";
+    private static final String VERSION = "6";
     private static final Pattern ID = Pattern.compile("^\\{ id: \"(\\w+)\"");
     private static final Pattern DEPS = Pattern.compile("dependencies: \\[(.*?)\\]");
 
@@ -86,8 +86,16 @@ public final class QuestInstaller {
         }
     }
 
+    private static Map<Integer, Integer> colCounts(List<String> ids, Map<String, Integer> depth) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        for (String id : ids) {
+            counts.merge(depth.getOrDefault(id, 0), 1, Integer::sum);
+        }
+        return counts;
+    }
+
     /** Lays the quests out as a tree: the column is the distance from the chapter's first quest, the row the position within that column. */
-    private static String chapter(String key, String title, String icon, int order, List<String> quests) {
+    static String chapter(String key, String title, String icon, int order, List<String> quests) {
         Map<String, Integer> depth = new HashMap<>();
         Map<String, List<String>> deps = new HashMap<>();
         List<String> ids = new ArrayList<>();
@@ -120,7 +128,27 @@ public final class QuestInstaller {
         StringBuilder sb = new StringBuilder();
         sb.append("{\n id: \"").append(Long.toHexString(Math.abs(("chapter" + key).hashCode() * 0x9E3779B97F4A7C15L)).toUpperCase()).append("\",\n");
         sb.append(" group: \"\",\n order_index: ").append(order).append(",\n filename: \"").append(key).append("\",\n title: \"").append(title).append("\",\n");
-        sb.append(" icon: \"").append(icon).append("\",\n quests: [\n");
+        sb.append(" icon: \"").append(icon).append("\",\n");
+        int maxCol = 0;
+        int maxRow = 0;
+        for (String id : ids) {
+            int col = depth.getOrDefault(id, 0);
+            maxCol = Math.max(maxCol, col);
+        }
+        for (int count : colCounts(ids, depth).values()) {
+            maxRow = Math.max(maxRow, count);
+        }
+        // a big backdrop behind the whole tree (centred on it, with a margin); the picture ships with the mod
+        double bw = Math.max(16.0, maxCol * 2.0 + 10.0);
+        double bh = Math.max(10.0, maxRow * 2.0 + 8.0);
+        double ratio = 1.6; // the pictures are 1024 x 640
+        if (bw / bh < ratio) {
+            bw = bh * ratio;
+        } else {
+            bh = bw / ratio;
+        }
+        sb.append(" images: [\n  { x: ").append(maxCol).append(".0d, y: ").append(Math.max(0, maxRow - 1)).append(".0d, width: ").append(bw).append("d, height: ").append(bh)
+                .append("d, rotation: 0.0d, image: \"deutschquest:textures/quests/bg_").append(key).append(".png\" }\n ],\n quests: [\n");
         for (int i = 0; i < quests.size(); i++) {
             int col = depth.getOrDefault(ids.get(i), 0);
             int row = rows.merge(col, 1, Integer::sum) - 1;

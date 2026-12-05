@@ -4,7 +4,7 @@
  "repeat": "once",
  "title": "Der Bauantrag",
  "cefr": "C1",
- "intro": "Das Dach der Lesehalle muss instand gesetzt werden. Sie lesen das Schreiben des Bauamts, berechnen den Bedarf an Schindeln, stellen einen förmlichen Antrag und reagieren auf eine Preisänderung. Das dauert etwa zwölf Minuten.",
+ "intro": "Das Dach des Ratshauses muss instand gesetzt werden. Sie lesen das Schreiben des Bauamts, berechnen den Bedarf an Schindeln, stellen einen förmlichen Antrag und reagieren auf eine Preisänderung. Das dauert etwa zwölf Minuten.",
  "skills": [
   "grammar.nominalisation",
   "grammar.passive",
@@ -34,8 +34,8 @@
    "id": "lesen",
    "type": "read",
    "text": [
-    "Bauamt der Stadt Eisenhain, Aktenzeichen DA-2026/14. Betreff: Instandsetzung des Daches der Lesehalle.",
-    "Die Dachfläche der Lesehalle misst {width} mal {depth} Meter. Für jeden Quadratmeter werden {perM2} Schindeln benötigt.",
+    "Bauamt der Stadt Eisenhain, Aktenzeichen DA-2026/14. Betreff: Instandsetzung des Daches des Ratshauses.",
+    "Die Dachfläche des Ratshauses misst {width} mal {depth} Meter. Für jeden Quadratmeter werden {perM2} Schindeln benötigt.",
     "Die Schindeln werden nur in Paketen zu je {pack} Stück geliefert; ein Paket kostet derzeit {price} Smaragde. Für die Maßnahme stehen {budget} Smaragde aus dem Haushalt der Stadt bereit."
    ],
    "questions": [

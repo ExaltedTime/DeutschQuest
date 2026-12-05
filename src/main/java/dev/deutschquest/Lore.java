@@ -265,7 +265,7 @@ public final class Lore {
         if (last != null && now - last < GAP_MS) {
             return;
         }
-        if (p.isCreative() || p.isSpectator() || d.ghost || d.phase == 1 || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())
+        if (p.isCreative() || p.isSpectator() || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())
                 || p.isSleeping() || p.getHealth() < 8f || p.isUnderWater() || p.isOnFire() || hostileNear(p)) {
             return;
         }

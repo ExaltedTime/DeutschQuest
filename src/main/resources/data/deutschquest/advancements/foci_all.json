@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:enchanted_book"
+  },
+  "title": {
+   "text": "Alle Schwerpunkte"
+  },
+  "description": {
+   "text": "Üben Sie alle neun Schwerpunkte der Akademie."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "deutschquest:root"
+}

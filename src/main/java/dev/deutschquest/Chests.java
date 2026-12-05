@@ -36,7 +36,7 @@ public final class Chests {
             return null;
         }
         PlayerData d = DeutschQuest.data(p);
-        if (d.ghost || d.phase == 1 || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
+        if (Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())) {
             return null;
         }
         BlockPos pos = hit.getBlockPos();

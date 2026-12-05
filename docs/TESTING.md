@@ -15,7 +15,7 @@ A vanilla bot gets the **chat fallback** of every question and menu, which makes
 | Script | What it checks |
 |---|---|
 | `fg.js` | Welcome message, the stamp item with its NBT, `/deutsch quiz` offers options, a wrong answer spawns a tutoring monster |
-| `menu.js` | Non-operators get "unknown command" for `/deutsch quiz`, `/deutsch runde`, `/aufgabe`; no buttons in the welcome message; the stamp menu: main → progress → back → settings → set range |
+| `menu.js` | Non-operators get "unknown command" for `/deutsch quiz`, `/deutsch runde`; no buttons in the welcome message; the stamp menu: main → progress → back → settings → set range |
 | `struct.js` | `/place` and `/locate` for the three custom ruins |
 | `box2.js` | Locates a natural Lesehalle and prints, for points around it, whether the player is "inside" by the start box and by the pieces (needs the test command `/dqbox`) |
 | `vs.js` | `/loot give` for 17 vanilla chest tables (a Fundstück book should drop from each mapped one); places an igloo and checks a structure entry fires |
@@ -62,7 +62,7 @@ of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it wri
 
 * **Any graphical client.** The pausing `QuestionScreen`, the K key, key rebinding, German tooltips, the crosshair label, Jade's tooltip and the FTB Quests GUI have never been looked at in a real client in the Forge
   version. (The pausing behaviour was verified in the earlier Fabric version in a real client.)
-* **Real multiplayer** with several clients; the behaviour of the stamp and menu for a ghost on a real client.
+* **Real multiplayer** with several clients; the behaviour of the stamp and menu on a real client.
 * **A real bite while fishing**, a real chest opening, a real trade, a boss fight, a portal and a bed through the Forge build. These flows use the same code as the Fabric version, where they were exercised, but
   they were not re-run after the port (only the chat logic of the quiz was).
 * **Waystones through its GUI**, warp stones and scrolls.

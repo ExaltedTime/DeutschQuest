@@ -174,7 +174,7 @@ public final class ScenarioService {
 
     // ------------------------------------------------------------------ entry points
 
-    /** The lectern of a site shows its grammar focus and holds its scenario. Returns a result if the click was handled. */
+    /** The lectern of a site only shows its grammar focus and offers practice; the scenario is offered by the inhabitant. Returns a result if the click was handled. */
     public static InteractionResult onLectern(ServerPlayer p, Level world, BlockPos pos) {
         if (p.isShiftKeyDown() || !world.getBlockState(pos).is(Blocks.LECTERN)) {
             return null;
@@ -194,18 +194,17 @@ public final class ScenarioService {
         }
         Foci.Focus focus = site;
         Scenario sc = SCENARIOS.get(focus.scenario());
-        PlayerData d = DeutschQuest.data(p);
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal(focus.place() + ": " + focus.name()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         lines.add(Component.literal(focus.tip()).withStyle(ChatFormatting.WHITE));
         lines.add(Component.literal(focus.tipEN()).withStyle(ChatFormatting.GRAY));
-        List<String> opts = List.of(sc.title + " (" + sc.cefr + ")" + (d.scenariosDone.contains(sc.id) ? " ✓" : ""), "Schwerpunkt üben (5 Fragen)", "Schließen");
+        String who = sc.id.equals("lagerbericht")
+                ? "Das Szenario „" + sc.title + "“ (" + sc.cefr + ") beginnt an einer Vorratskiste: Benutzen Sie den Aufgabenstempel darauf."
+                : "Das Szenario „" + sc.title + "“ (" + sc.cefr + ") bietet Ihnen die Person an, die hier wohnt. Das Lesepult erklärt nur den Schwerpunkt.";
+        lines.add(Component.literal(who).withStyle(ChatFormatting.DARK_GRAY));
+        List<String> opts = List.of("Schwerpunkt üben (5 Fragen)", "Schließen");
         Net.dialog(p, lines, opts, idx -> {
-            if (idx == 0 && sc.id.equals("lagerbericht")) {
-                p.sendSystemMessage(Component.literal("Der Lagerbericht beginnt an einer Kiste: Benutzen Sie den Aufgabenstempel auf einer Kiste oder Truhe mit Vorräten. Das Spiel zählt dann, was wirklich darin liegt.").withStyle(ChatFormatting.YELLOW));
-            } else if (idx == 0) {
-                offer(p, sc, sc.id.equals("rat-der-grenzstadt") ? null : sc.intro.isEmpty() ? "Ein Szenario der Stufe " + sc.cefr + "." : sc.intro);
-            } else if (idx == 1) {
+            if (idx == 0) {
                 Quiz.startRound(p, 5, Foci.category(focus));
             }
         });
@@ -249,7 +248,7 @@ public final class ScenarioService {
 
     private static void offer(ServerPlayer p, Scenario sc, String intro) {
         PlayerData d = DeutschQuest.data(p);
-        if (sc == null || d.ghost) {
+        if (sc == null) {
             return;
         }
         List<Component> lines = new ArrayList<>();

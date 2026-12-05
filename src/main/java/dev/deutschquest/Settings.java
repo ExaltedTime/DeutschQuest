@@ -15,10 +15,6 @@ import com.google.gson.JsonParser;
  * Edit the file and restart to change them.
  */
 public final class Settings {
-    /** Revive tokens a new player starts with. 0 = the first death already needs a finished presentation. */
-    public static int startLives = 0;
-    /** Dying turns you into a spectator until you have a revive token (earned by finishing a task). */
-    public static boolean deathLock = true;
     /** A minigame pops up every so many minutes of play (random between min and max). */
     public static int minigameMinMinutes = 7;
     public static int minigameMaxMinutes = 14;
@@ -79,8 +75,6 @@ public final class Settings {
             if (Files.exists(file)) {
                 try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                     JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
-                    startLives = o.has("startLives") ? o.get("startLives").getAsInt() : startLives;
-                    deathLock = o.has("deathLock") ? o.get("deathLock").getAsBoolean() : deathLock;
                     minigameMinMinutes = o.has("minigameMinMinutes") ? o.get("minigameMinMinutes").getAsInt() : minigameMinMinutes;
                     minigameMaxMinutes = o.has("minigameMaxMinutes") ? o.get("minigameMaxMinutes").getAsInt() : minigameMaxMinutes;
                     lootQuestionChance = o.has("lootQuestionChance") ? o.get("lootQuestionChance").getAsDouble() : lootQuestionChance;
@@ -118,8 +112,6 @@ public final class Settings {
             } else {
                 Files.writeString(file, """
                         {
-                          "startLives": 0,
-                          "deathLock": true,
                           "minigameMinMinutes": 7,
                           "minigameMaxMinutes": 14,
                           "lootQuestionChance": 0.25,
