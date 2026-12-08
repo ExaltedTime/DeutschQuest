@@ -89,3 +89,7 @@ of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it wri
 * 153 unit tests pass (`./gradlew test`): new checks in `QuestBookTest` (no leftover layout markers, unique positions, groups and icons valid, icon diversity per chapter) and `ContentFilesTest` (vocabulary, compat, story entries, exercises).
 * Server with the test pack and `-Ddq.test=true`: boots, writes 18 chapters / 555 quests, FTB Quests loads 5 chapter groups, `questcheck` 971 ids / 0 unknown (seven Terramity advancements that do not load were dropped).
 * Not tested: the other ~40 chapters on a server (their mods are not in the test pack or are CurseForge-only), ATi Structures on 1.20.1 (the jar read was a datapack-style build), the Eldritch End jar (Fabric build), anything in a graphical client (chapter look, backdrops, tall layouts, the sidebar groups).
+
+## 3.5.1
+
+* Tests pass again after the chapter changes. A server with nine of the new mods added to the test pack loaded 22 chapters / 579 quests and `questcheck` found 1,031 ids, 0 unknown. Scorched Guns, Better Nether, the Moog's structure mods, ATi / AdoraBuild structures and the other chapters could not be loaded in this test pack.

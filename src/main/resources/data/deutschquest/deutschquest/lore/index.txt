@@ -56,3 +56,6 @@ otherverse
 threateningly_mobs
 tombstone
 windswept
+ec_ad
+saloon
+scguns

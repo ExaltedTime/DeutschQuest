@@ -45,3 +45,6 @@ alexscaves
 terramity
 netherman
 industrialforegoing
+malum
+forbidden_arcanus
+cyberspace

@@ -1,0 +1,115 @@
+main/anthralite|Anthralit|Gewinnen Sie einen Anthralit-Barren. Er wird für die meisten Feuerwaffen gebraucht.
+main/blackpowder/blunderbuss|Blunderbuss|Stellen Sie die Waffe »Blunderbuss« her. Sie gehört zur Stufe »Schwarzpulver«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/blackpowder/flintlock_pistol|Flintlock Pistol|Obwohl die Waffe »Flintlock Pistol« unscheinbar aussieht, gehört sie zur Stufe »Schwarzpulver«. Stellen Sie sie her und probieren Sie sie aus.
+main/blackpowder/handcannon|Handcannon|Der Waffentisch kann nun »Handcannon« fertigen, eine Waffe der Stufe »Schwarzpulver«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/blackpowder/laser_musket|Laser Musket|Der Waffentisch kann nun »Laser Musket« fertigen, eine Waffe der Stufe »Schwarzpulver«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/blackpowder/musket|Musket|Obwohl die Waffe »Musket« unscheinbar aussieht, gehört sie zur Stufe »Schwarzpulver«. Stellen Sie sie her und probieren Sie sie aus.
+main/blackpowder/repeating_musket|Repeating Musket|Der Waffentisch kann nun »Repeating Musket« fertigen, eine Waffe der Stufe »Schwarzpulver«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/copper/arc_worker|Arc Worker|Obwohl die Waffe »Arc Worker« unscheinbar aussieht, gehört sie zur Stufe »Kupfer«. Stellen Sie sie her und probieren Sie sie aus.
+main/copper/boomstick|Boomstick|Obwohl die Waffe »Boomstick« unscheinbar aussieht, gehört sie zur Stufe »Kupfer«. Stellen Sie sie her und probieren Sie sie aus.
+main/copper/bruiser|Bruiser|Hätten Sie die Blaupause nicht, könnten Sie »Bruiser« nicht bauen. Stellen Sie die Waffe der Stufe »Kupfer« jetzt her.
+main/copper/llr_director|LLR Director|Der Waffentisch kann nun »LLR Director« fertigen, eine Waffe der Stufe »Kupfer«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/copper/makeshift_rifle|Makeshift Rifle|Hätten Sie die Blaupause nicht, könnten Sie »Makeshift Rifle« nicht bauen. Stellen Sie die Waffe der Stufe »Kupfer« jetzt her.
+main/copper/rusty_gnat|Rusty Gnat|Stellen Sie die Waffe »Rusty Gnat« her. Sie gehört zur Stufe »Kupfer«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/copper/scrapper|Scrapper|Der Waffentisch kann nun »Scrapper« fertigen, eine Waffe der Stufe »Kupfer«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/copper/umax_pistol|Umax Pistol|Obwohl die Waffe »Umax Pistol« unscheinbar aussieht, gehört sie zur Stufe »Kupfer«. Stellen Sie sie her und probieren Sie sie aus.
+main/copper_blueprint|Die Blaupause: Kupfer|Gewinnen Sie die Blaupause für Kupfer. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/cowboy/callwell|Callwell|Der Waffentisch kann nun »Callwell« fertigen, eine Waffe der Stufe »Revolverheld«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/cowboy/callwell_conversion|Callwell Conversion|Stellen Sie den Umbausatz »Callwell Conversion« her. Er verwandelt eine vorhandene Waffe der Stufe »Revolverheld« in eine stärkere Version.
+main/cowboy/pax|Pax|Stellen Sie die Waffe »Pax« her. Sie gehört zur Stufe »Revolverheld«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/cowboy/saketini|Saketini|Stellen Sie die Waffe »Saketini« her. Sie gehört zur Stufe »Revolverheld«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/cowboy/winnie|Winnie|Hätten Sie die Blaupause nicht, könnten Sie »Winnie« nicht bauen. Stellen Sie die Waffe der Stufe »Revolverheld« jetzt her.
+main/craft_blank_mold|Die leere Gussform|Stellen Sie eine leere Gussform her. Aus ihr entstehen alle anderen Formen.
+main/craft_bullet_mold|Die Kugelform|Stellen Sie eine Kugelform her, mit der man Standard- und gehärtete Geschossspitzen gießt.
+main/craft_disc_mold|Die Plattenform|Stellen Sie eine Plattenform her, mit der man Schallplatten fertigt.
+main/craft_gun_bench|Die Waffenwerkbank|Stellen Sie eine Waffenwerkbank her. An ihr werden alle Feuerwaffen gebaut.
+main/craft_gun_parts_mold|Die Waffenteileform|Stellen Sie eine Form für Waffenteile her.
+main/craft_large_casing_mold|Die große Hülsenform|Stellen Sie eine Form für große Hülsen aus Eisen und Messing her.
+main/craft_lightning_battery|Die Blitzbatterie|Stellen Sie eine Blitzbatterie her. Sie nimmt die Energie eines Blitzes auf und dient zum Bau besonderer Bauteile.
+main/craft_lightning_rod_connector|Der Blitzableiter-Anschluss|Stellen Sie einen Anschluss her, der den Einschlag eines Blitzableiters weiterleitet.
+main/craft_macerator|Der Zerkleinerer|Stellen Sie einen Zerkleinerer her. Er verarbeitet Schwarzpulver und Legierungen.
+main/craft_medium_casing_mold|Die mittlere Hülsenform|Stellen Sie eine Form für mittelgroße Hülsen und leere Zellen her.
+main/craft_polar_generator|Der Polargenerator|Stellen Sie einen Polargenerator her, damit Ihre Maschinen Strom bekommen.
+main/craft_powered_macerator|Der Zerkleinerer mit Strom|Stellen Sie einen angetriebenen Zerkleinerer her, der mit Energie arbeitet.
+main/craft_powered_stamping_press|Die Prägepresse mit Strom|Stellen Sie eine angetriebene Prägepresse her, die ohne Muskelkraft auskommt.
+main/craft_small_casing_mold|Die kleine Hülsenform|Stellen Sie eine Form für kleine Hülsen aus Kupfer, Eisen, Messing und Diamantstahl her.
+main/craft_stamping_press|Die Prägepresse|Stellen Sie eine Prägepresse her. Mit ihr fertigt man Waffenteile und presst Munition.
+main/craft_vent_collector|Der Schlotsammler|Stellen Sie einen Sammler her, der Salpeter aus einem Erdwärmeschlot oder Schwefel aus einem Schwefelschlot gewinnt.
+main/cryoniter|Der Kälte-Salpeter|Stellen Sie einen Kälte-Salpeter her, der mit Salpeterstaub oder Eis läuft und Wasser gefrieren lässt.
+main/deep_dark/echoes_2|Echoes 2|Stellen Sie die Waffe »Echoes 2« her. Sie gehört zur Stufe »Tiefe Dunkelheit«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/deep_dark/sculk_resonator|Sculk Resonator|Stellen Sie die Waffe »Sculk Resonator« her. Sie gehört zur Stufe »Tiefe Dunkelheit«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/deep_dark/whispers|Whispers|Stellen Sie die Waffe »Whispers« her. Sie gehört zur Stufe »Tiefe Dunkelheit«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/deep_dark_blueprint|Die Blaupause: die Tiefe Dunkelheit|Gewinnen Sie die Blaupause für die Tiefe Dunkelheit. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/diamond_steel|Diamantstahl|Gewinnen Sie Diamantstahl, aus dem die stärksten Waffen dieser Stufe entstehen.
+main/diamond_steel/cyclone|Cyclone|Obwohl die Waffe »Cyclone« unscheinbar aussieht, gehört sie zur Stufe »Diamantstahl«. Stellen Sie sie her und probieren Sie sie aus.
+main/diamond_steel/inertial|Inertial|Hätten Sie die Blaupause nicht, könnten Sie »Inertial« nicht bauen. Stellen Sie die Waffe der Stufe »Diamantstahl« jetzt her.
+main/diamond_steel/krauser|Krauser|Hätten Sie die Blaupause nicht, könnten Sie »Krauser« nicht bauen. Stellen Sie die Waffe der Stufe »Diamantstahl« jetzt her.
+main/diamond_steel/lockewood|Lockewood|Obwohl die Waffe »Lockewood« unscheinbar aussieht, gehört sie zur Stufe »Diamantstahl«. Stellen Sie sie her und probieren Sie sie aus.
+main/diamond_steel/mas_55|Mas 55|Stellen Sie die Waffe »Mas 55« her. Sie gehört zur Stufe »Diamantstahl«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/diamond_steel/plasgun|Plasgun|Obwohl die Waffe »Plasgun« unscheinbar aussieht, gehört sie zur Stufe »Diamantstahl«. Stellen Sie sie her und probieren Sie sie aus.
+main/diamond_steel/prush_gun|Prush Gun|Obwohl die Waffe »Prush Gun« unscheinbar aussieht, gehört sie zur Stufe »Diamantstahl«. Stellen Sie sie her und probieren Sie sie aus.
+main/diamond_steel/soul_drummer|Soul Drummer|Der Waffentisch kann nun »Soul Drummer« fertigen, eine Waffe der Stufe »Diamantstahl«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/diamond_steel/uppercut|Uppercut|Hätten Sie die Blaupause nicht, könnten Sie »Uppercut« nicht bauen. Stellen Sie die Waffe der Stufe »Diamantstahl« jetzt her.
+main/diamond_steel_blueprint|Die Blaupause: Diamantstahl|Gewinnen Sie die Blaupause für Diamantstahl. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/end/carapice|Carapice|Hätten Sie die Blaupause nicht, könnten Sie »Carapice« nicht bauen. Stellen Sie die Waffe der Stufe »Ende« jetzt her.
+main/end/dark_matter|Dark Matter|Hätten Sie die Blaupause nicht, könnten Sie »Dark Matter« nicht bauen. Stellen Sie die Waffe der Stufe »Ende« jetzt her.
+main/end/lone_wonder|Lone Wonder|Der Waffentisch kann nun »Lone Wonder« fertigen, eine Waffe der Stufe »Ende«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/end/raygun|Raygun|Stellen Sie die Waffe »Raygun« her. Sie gehört zur Stufe »Ende«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/end/shellurker|Shellurker|Stellen Sie die Waffe »Shellurker« her. Sie gehört zur Stufe »Ende«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/end_blueprint|Die Blaupause: das Ende|Gewinnen Sie die Blaupause für das Ende. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/geothermal_vent|Der Erdwärmeschlot|Finden Sie in der Tiefe des Meeres einen Erdwärmeschlot.
+main/gunpowder|Schießpulver|Gewinnen Sie Schießpulver, den Grundstoff jeder Munition.
+main/iron/auvtomag|Auvtomag|Der Waffentisch kann nun »Auvtomag« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron/brawler|Brawler|Der Waffentisch kann nun »Brawler« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron/combat_shotgun|Combat Shotgun|Der Waffentisch kann nun »Combat Shotgun« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron/defender_pistol|Defender Pistol|Hätten Sie die Blaupause nicht, könnten Sie »Defender Pistol« nicht bauen. Stellen Sie die Waffe der Stufe »Eisen« jetzt her.
+main/iron/greaser_smg|Greaser SMG|Der Waffentisch kann nun »Greaser SMG« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron/gyrojet_pistol|Gyrojet Pistol|Hätten Sie die Blaupause nicht, könnten Sie »Gyrojet Pistol« nicht bauen. Stellen Sie die Waffe der Stufe »Eisen« jetzt her.
+main/iron/iron_javelin|Iron Javelin|Obwohl die Waffe »Iron Javelin« unscheinbar aussieht, gehört sie zur Stufe »Eisen«. Stellen Sie sie her und probieren Sie sie aus.
+main/iron/iron_spear|Iron Spear|Der Waffentisch kann nun »Iron Spear« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron/m3_carabine|M3 Carabine|Der Waffentisch kann nun »M3 Carabine« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron/pulsar|Pulsar|Hätten Sie die Blaupause nicht, könnten Sie »Pulsar« nicht bauen. Stellen Sie die Waffe der Stufe »Eisen« jetzt her.
+main/iron/rocket_rifle|Rocket Rifle|Der Waffentisch kann nun »Rocket Rifle« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron/venturi|Venturi|Der Waffentisch kann nun »Venturi« fertigen, eine Waffe der Stufe »Eisen«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/iron_blueprint|Die Blaupause: Eisen|Gewinnen Sie die Blaupause für Eisen. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/niter_dust|Salpeterstaub|Gewinnen Sie Salpeter. Er wird für Schießpulver und noch ganz andere Dinge gebraucht.
+main/nitro_powder|Nitropulver|Gewinnen Sie Nitropulver, das stärkste Schießpulver, das nur für die schwerste Munition taugt.
+main/ocean/bomb_lance|Bomb Lance|Der Waffentisch kann nun »Bomb Lance« fertigen, eine Waffe der Stufe »Meer«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/ocean/floundergat|Floundergat|Hätten Sie die Blaupause nicht, könnten Sie »Floundergat« nicht bauen. Stellen Sie die Waffe der Stufe »Meer« jetzt her.
+main/ocean/marlin|Marlin|Hätten Sie die Blaupause nicht, könnten Sie »Marlin« nicht bauen. Stellen Sie die Waffe der Stufe »Meer« jetzt her.
+main/ocean/sequoia|Sequoia|Obwohl die Waffe »Sequoia« unscheinbar aussieht, gehört sie zur Stufe »Meer«. Stellen Sie sie her und probieren Sie sie aus.
+main/ocean_blueprint|Die Blaupause: das Meer|Gewinnen Sie die Blaupause für das Meer. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/peal|Peal|Gewinnen Sie Peal, eine Mischung aus Schießpulver und Sculk für fortgeschrittene Munition.
+main/piglin/blasphemy|Blasphemy|Stellen Sie die Waffe »Blasphemy« her. Sie gehört zur Stufe »Piglin«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/piglin/freyr|Freyr|Obwohl die Waffe »Freyr« unscheinbar aussieht, gehört sie zur Stufe »Piglin«. Stellen Sie sie her und probieren Sie sie aus.
+main/piglin/pyroclastic_flow|Pyroclastic Flow|Obwohl die Waffe »Pyroclastic Flow« unscheinbar aussieht, gehört sie zur Stufe »Piglin«. Stellen Sie sie her und probieren Sie sie aus.
+main/piglin/super_shotgun|Super Shotgun|Der Waffentisch kann nun »Super Shotgun« fertigen, eine Waffe der Stufe »Piglin«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/piglin/vulcanic_repeater|Vulcanic Repeater|Der Waffentisch kann nun »Vulcanic Repeater« fertigen, eine Waffe der Stufe »Piglin«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/piglin_blueprint|Die Blaupause: die Piglins|Gewinnen Sie die Blaupause für die Piglins. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/root|Scorched Guns|Eine Welt voller Feuerwaffen, Legierungen und Maschinen wartet. Beginnen Sie mit der Werkbank für Waffen.
+main/scorched/astella|Astella|Obwohl die Waffe »Astella« unscheinbar aussieht, gehört sie zur Stufe »Versengte«. Stellen Sie sie her und probieren Sie sie aus.
+main/scorched/earths_corpse|Earth's Corpse|Hätten Sie die Blaupause nicht, könnten Sie »Earth's Corpse« nicht bauen. Stellen Sie die Waffe der Stufe »Versengte« jetzt her.
+main/scorched/locust|Locust|Der Waffentisch kann nun »Locust« fertigen, eine Waffe der Stufe »Versengte«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/scorched/newborn_cyst|Newborn Cyst|Hätten Sie die Blaupause nicht, könnten Sie »Newborn Cyst« nicht bauen. Stellen Sie die Waffe der Stufe »Versengte« jetzt her.
+main/scorched/rat_king_and_queen|Rat King and Queen|Stellen Sie die Waffe »Rat King and Queen« her. Sie gehört zur Stufe »Versengte«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/scorched_blueprint|Die Blaupause: die Versengten|Gewinnen Sie die Blaupause für die Versengten. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/scorched_ingot|Versengter Barren|Gewinnen Sie einen versengten Barren, den Werkstoff der versengten Feuerwaffen.
+main/sheol|Scheol|Gewinnen Sie Scheol, ein Schießpulver aus dem Nether für fortgeschrittene Munition.
+main/sulfur_chunk|Schwefelbrocken|Gewinnen Sie Schwefel, der zur Herstellung von Schießpulver gebraucht wird.
+main/thermolith|Der Thermolith|Stellen Sie einen Thermolith her. Er läuft mit heftiger Kohle und schmilzt Gestein zu Lava.
+main/treated_brass|Behandeltes Messing|Gewinnen Sie behandeltes Messing, das Rohmaterial der Messingwaffen.
+main/treated_brass/cogloader|Cogloader|Hätten Sie die Blaupause nicht, könnten Sie »Cogloader« nicht bauen. Stellen Sie die Waffe der Stufe »Messing« jetzt her.
+main/treated_brass/dozier_rl|Dozier RL|Hätten Sie die Blaupause nicht, könnten Sie »Dozier RL« nicht bauen. Stellen Sie die Waffe der Stufe »Messing« jetzt her.
+main/treated_brass/gale|Gale|Der Waffentisch kann nun »Gale« fertigen, eine Waffe der Stufe »Messing«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/treated_brass/gattaler|Gattaler|Stellen Sie die Waffe »Gattaler« her. Sie gehört zur Stufe »Messing«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/treated_brass/gauss_rifle|Gauss Rifle|Obwohl die Waffe »Gauss Rifle« unscheinbar aussieht, gehört sie zur Stufe »Messing«. Stellen Sie sie her und probieren Sie sie aus.
+main/treated_brass/howler|Howler|Stellen Sie die Waffe »Howler« her. Sie gehört zur Stufe »Messing«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/treated_brass/howler_conversion|Howler Conversion|Stellen Sie den Umbausatz »Howler Conversion« her. Er verwandelt eine vorhandene Waffe der Stufe »Messing« in eine stärkere Version.
+main/treated_brass/jackhammer|Jackhammer|Hätten Sie die Blaupause nicht, könnten Sie »Jackhammer« nicht bauen. Stellen Sie die Waffe der Stufe »Messing« jetzt her.
+main/treated_brass/m22_waltz|M22 Waltz|Stellen Sie die Waffe »M22 Waltz« her. Sie gehört zur Stufe »Messing«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/treated_brass/osgood_50|Osgood .50|Obwohl die Waffe »Osgood .50« unscheinbar aussieht, gehört sie zur Stufe »Messing«. Stellen Sie sie her und probieren Sie sie aus.
+main/treated_brass/spitfire|Spitfire|Der Waffentisch kann nun »Spitfire« fertigen, eine Waffe der Stufe »Messing«. Sammeln Sie die Teile und bauen Sie sie zusammen.
+main/treated_brass/thunderhead|Thunderhead|Stellen Sie die Waffe »Thunderhead« her. Sie gehört zur Stufe »Messing«, und ihr Bau gelingt nur, wenn Sie die vorherige Waffe der Reihe schon besitzen.
+main/treated_brass/waltz_conversion|Waltz Conversion|Stellen Sie den Umbausatz »Waltz Conversion« her. Er verwandelt eine vorhandene Waffe der Stufe »Messing« in eine stärkere Version.
+main/treated_brass_blueprint|Die Blaupause: behandeltes Messing|Gewinnen Sie die Blaupause für behandeltes Messing. Erst sie erlaubt Ihnen, die Waffen dieser Stufe zu bauen.
+main/vehement_coal|Heftige Kohle|Gewinnen Sie heftige Kohle, einen außergewöhnlich heißen Brennstoff.

@@ -1,0 +1,5 @@
+# saloon: story entries for structures (German, B2/C1). Names from tools/content/names_de.py.
+# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward
+# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)
+structure:saloon:saloon|C1|Saloon|Das Eigentümliche an „Saloon“ ist, dass man es zuerst überhaupt nicht bemerkt. Erst wenn man sich umdreht, fällt es einem auf, als hätte es sich gerade erst gezeigt. Wer so etwas baut, muss sein Handwerk verstehen.|Welche Konstruktion steht in „als hätte es sich gerade erst gezeigt“?|Irrealer Vergleichssatz|Irrealer Vergleichssatz/Relativsatz/Zwecksatz/Bedingungssatz|als + Konjunktiv II: irrealer Vergleich.|als + subj. II: unreal comparison.|xp:40
+# END generated structure entries

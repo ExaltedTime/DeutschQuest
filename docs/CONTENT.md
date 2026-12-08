@@ -17,7 +17,7 @@ Built-in data lives in `src/main/resources/data/deutschquest/deutschquest/`. You
 | `gates/*.json` | Progress gates | none enabled |
 | `structure_books.json` | Text of the books in vanilla structure chests | 17 loot-table prefixes |
 | `../structures/*.nbt`, `../worldgen/**`, `../loot_tables/chests/*`, `../loot_modifiers/*` | The nine custom sites and the loot modifier | – |
-| `src/main/resources/ftbquests/parts.json` | **Generated** quest parts installed into FTB Quests | ~1,640 quests (124 vanilla, nine chapters; 50 mod chapters), see [QUESTBOOK.md](QUESTBOOK.md) |
+| `src/main/resources/ftbquests/parts.json` | **Generated** quest parts installed into FTB Quests | ~1,600 quests (124 vanilla, nine chapters; 36 mod chapters), see [QUESTBOOK.md](QUESTBOOK.md) |
 
 ## Vocabulary
 

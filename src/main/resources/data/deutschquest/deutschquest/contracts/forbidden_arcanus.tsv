@@ -1,0 +1,9 @@
+# Forbidden & Arcanus: work orders (German, B2/C1). Item ids from the mod's language file.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Magister Albrecht|minecraft:librarian
+kristall|B2|Arkankristalle|Die Schmiede braucht Arkankristalle, die man in tiefem Gestein findet. Wir bestellen acht Stück. Bitte seien Sie vorsichtig beim Abbau, denn beschädigte Kristalle taugen kaum für die Verarbeitung.|deliver:forbidden_arcanus:arcane_crystal:8|item:minecraft:emerald:4,xp:40
+edelholz|B2|Edelholz für den Magier|Edelholz wächst nur dort, wo die Magie dicht ist. Bringen Sie uns zwölf Stämme, damit wir Eimer und Möbel für das Labor bauen können.|deliver:forbidden_arcanus:edelwood_log:12|item:minecraft:emerald:4,xp:40
+deorum|B2|Deorum-Barren|Deorum ist ein seltenes Metall, das für verzauberte Ausrüstung gebraucht wird. Wir bestellen vier Barren. Die Verarbeitung erfordert Geduld, aber das Ergebnis lohnt die Mühe.|deliver:forbidden_arcanus:deorum_ingot:4|item:minecraft:emerald:6,xp:50
+schmiede|C1|Die Schmiede des Hephaistos|Wer verbotene Rüstungen schmieden will, braucht die Schmiede des Hephaistos. Stellen Sie sie auf und beweisen Sie, dass sie sicher arbeitet; Fehler in diesem Handwerk können gefährlich werden.|have:forbidden_arcanus:hephaestus_forge:1|item:minecraft:diamond:2,xp:70
+extraktor|C1|Der Seelenextraktor|Für unsere Versuche benötigen wir einen Seelenextraktor. Er entzieht Wesen ihre Energie, ohne sie zu töten. Bitte liefern Sie das Gerät und achten Sie darauf, dass die Verbindungen dicht sind.|deliver:forbidden_arcanus:soul_extractor:1|item:minecraft:diamond:3,xp:80
+stella|C1|Die Ewige Stella|Die Ewige Stella soll die Lücke zwischen dieser und der Zauberwelt schließen. Bringen Sie uns eine einzige, makellose Stella; mehr verlangen wir nicht, aber weniger akzeptieren wir nicht.|deliver:forbidden_arcanus:eternal_stella:1|item:minecraft:diamond:4,xp:90

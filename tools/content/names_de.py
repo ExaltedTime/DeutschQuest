@@ -339,6 +339,27 @@ creep_forest=Schleichwald
 cyberspace_biome=Cyberspace
 ''')
 
+STRUCT['ec_ad'] = lines('''
+amber_fossil=Bernsteinfossil
+big_crater=Großer Krater
+coralosaur_nest=Korallosaurier-Nest
+crater=Krater
+lushsaur=Lushsaurier-Lager
+obsidiceratops=Obsidizeratops-Lager
+therimoss=Therimoos-Hain
+''')
+STRUCT['scguns'] = lines('''
+asgharian_citadel=Asgharische Zitadelle
+asgharian_tower=Asgharischer Turm
+cog_chambers=Zahnradkammern
+osgood_lab=Osgoods Labor
+osgood_lab_outpost=Außenposten von Osgoods Labor
+trench=Tiefseegraben
+''')
+STRUCT['saloon'] = lines('''
+saloon=Saloon
+''')
+
 def structure_name(mod, sid):
     if mod == 'adorabuild_structures':
         return adora(sid)

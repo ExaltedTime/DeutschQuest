@@ -13,7 +13,7 @@ This is the modpack DeutschQuest is developed against (Forge 1.20.1). Other mods
 | Opposing Force | 2.0.3 | yes | - | uses the generic filter | |
 | Piglet Structures | 2.954 (tested: 1.455) | yes | - | all blocked | structures only; version 2.954 untested |
 | ISS: Magic From The East | 1.1.3 | yes | - | - | needs Iron's Spells |
-| Scorched Guns | 0.5.5 | yes | - | - | needs Framework; **untested** |
+| Scorched Guns | 0.5.5 | 27 names | chapter *Scorched Guns · Die Waffenschmiede* (115 advancement quests, 6 structures) | - | needs Framework (CurseForge-only); **untested on a server** |
 | Flying Unicorns | 2.3 | yes (`in2bubble_flying_unicorns`) | - | - | |
 | Corail Tombstone | 9.1.5 | yes | - | - | graves; DeutschQuest keeps its own death logic off |
 | Relics | 0.8.0.13 | yes (items) | 5 work orders | - | earlier versions had quests only |
@@ -38,16 +38,19 @@ This is the modpack DeutschQuest is developed against (Forge 1.20.1). Other mods
 
 The list the player gave also contains `DeutschQuest 3.0.0`; the current version is newer, replace the jar.
 
-## Mods with a quest chapter (3.5.0)
+## Mods with a quest chapter (3.5.1)
 
-The third mod list the player supplied is covered by chapters in the quest book: see [QUESTBOOK.md](QUESTBOOK.md) for the full table. Every mod below has its own chapter or shares a group chapter (the mods that add one or two biomes):
+The chapters follow the **current** mod list (checked again for 3.5.1: mods that are no longer in it, such as Farmer's Delight, the Let's Do mods, Biomes O' Plenty, Create-adjacent industry mods like Modern Industrialization, Ad Astra, Spectrum, Aether, Deeper and Darker, Galosphere, Better End, Mine Cells, Aquamirae, Illager Invasion, Friends & Foes, MR Dungeons, Mythic Metals, Immersive Aircraft and others, lost their chapters; their names, story entries and old work orders stay in the jar and load only when the mod is installed). See [QUESTBOOK.md](QUESTBOOK.md) for the table. Each mod below has its own chapter, or shares one with a mod that adds only a biome or two:
 
-* **Alltag und Genuss:** Farmer's Delight; Vinery, Bakery, Candlelight, Beach Party and Herbal Brews (one chapter); Traveler's Backpack and Supplementaries.
-* **Natur und Landschaft:** Biomes O' Plenty, Regions Unexplored, Species, Environmental, Naturalist, Tide, and a group chapter for Windswept, Autumnity and Ecologics.
-* **Magie und Mystik:** Hex Casting, Botania, Iron's Spells 'n Spellbooks (with ISS: Magic From The East), Malum, Forbidden & Arcanus, Biomancy, Under The Moon, Spectrum, Celestisynth.
-* **Technik und Werkstatt:** Create, Industrial Foregoing, Modern Industrialization, Ad Astra, Mythic Metals with Immersive Aircraft, Cyberspace.
-* **Abenteuer und Gefahr:** Mine Cells, Aquamirae, Illager Invasion, Friends & Foes, MR Dungeons, Mowzie's Mobs, Born in Chaos, Cataclysm, Terramity, Alex's Caves, a chapter for Artifacts, Relics and Tombstone, a dungeon chapter (Netherman, Dungeon Crawl, AdventureZ, Call of Yucatan, Awesome Dungeon End) and one for Threateningly Mobs and Caves and Creatures.
-* **Nether, Himmel und Ende:** Otherverse (Pact Magic), Better Nether, Moog's Nether Structures, Aether, Moog's Soaring Structures, Deeper and Darker, Galosphere, Better End, Moog's End Structures, and a chapter for Endermanoverhaul, Stellarity and Eldritch End.
+* **Natur und Landschaft:** Regions Unexplored, Species, Environmental, Fangs 'n Claws, and a group chapter for Windswept and Autumnity.
+* **Magie und Mystik:** Hex Casting, Botania, Iron's Spells 'n Spellbooks (with ISS: Magic From The East), Malum, Forbidden & Arcanus, Biomancy, Under The Moon, Celestisynth.
+* **Technik und Werkstatt:** Create, Industrial Foregoing, Scorched Guns (115 advancements, 6 structures), Cyberspace.
+* **Abenteuer und Gefahr:** Mowzie's Mobs, Born in Chaos, Cataclysm, Terramity, Alex's Caves, Archie's Dinosaurs (`ec_ad`), Artifacts + Relics + Tombstone, Cult of Azazel + Dungeon Crawl + Call of Yucatan + Awesome Dungeon: The End, Threateningly Mobs + Caves and Creatures, Pact Magic (Otherverse), and a group chapter for Saloon and Majrusz's Enchantments.
+* **Nether, Himmel und Ende:** Better Nether, Moog's Nether / Soaring / End Structures (three chapters), Eldritch End.
 * **Bauwerke und Strukturen:** ATi Structures, AdoraBuild: Structures, Piglet Structures.
 
-Libraries, performance mods, map mods, Lootintegrations, Waystones (own integration), Jade and other quality-of-life mods have no chapter because they add nothing to learn from. Chapters exist only for mods that are installed. Three mods of the list (Ec Ad, Scorched Guns, Spiral Abyss) are not in a chapter.
+**In the list but without a chapter:**
+* Libraries, performance, map, enchantment-helper and quality-of-life mods (Lootintegrations, Waystones with its own integration, Jade, and the rest) add nothing to learn from.
+* Legendary Creatures, Opposing Force (its three advancements do not load in the game), Summoners and Easy Villagers add mobs or tweaks only; their names are covered in `compat/`.
+* **No jar available, so no data:** Curse Spells, Cosmic Entropy, Frozen Dominion, God Wand, Masik's Puzzle Dungeon, Oceanic Realms, Summonity, Celestial Core / Enchantments and Cult of Azazel: Wrath of Paimon (CurseForge-only or no version for 1.20.1 found). Their quests and names could be added when their ids are known.
+* Scorched Guns needs Framework, which is CurseForge-only, so its chapter (and its 115 advancement ids) was **not** checked on a running server.

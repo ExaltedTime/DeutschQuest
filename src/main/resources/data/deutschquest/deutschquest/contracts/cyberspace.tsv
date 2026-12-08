@@ -1,0 +1,8 @@
+# Cyberspace: work orders (German, B2/C1). Item ids from the mod's language file.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Systemadministratorin Lorenz|minecraft:toolsmith
+polymer|B2|Polymer für das Gehäuse|Für die Rechner im Serverraum brauchen wir Polymer. Es ist leicht und isoliert gut. Bestellt werden sechzehn Stück; die Ware sollte trocken und unversehrt ankommen.|deliver:cyberspace:polymer:16|item:minecraft:emerald:4,xp:40
+terminal|B2|Ein Terminal|Das Rechenzentrum braucht ein Terminal, über das man die Maschinen steuern kann. Stellen Sie eines auf und zeigen Sie, dass es startet.|have:cyberspace:terminal:1|item:minecraft:emerald:5,xp:50
+graphit|B2|Graphitfaser|Für die Leitungen benötigen wir Graphitfasern. Sie sind dünn, aber erstaunlich belastbar. Bestellt werden acht Stück.|deliver:cyberspace:graphite_fiber:8|item:minecraft:emerald:5,xp:50
+kern|C1|Kern der virtuellen Maschine|Ohne Kern läuft keine virtuelle Maschine. Wir bestellen zwei Kerne und prüfen sie vor dem Einbau gründlich, denn ein Fehler könnte das ganze System lahmlegen.|deliver:cyberspace:virtual_machine_core:2|item:minecraft:diamond:2,xp:70
+quant|C1|Der Quantenkern|Der Quantenkern ist das Herzstück der schnellsten Maschinen. Bringen Sie uns einen einzigen, einwandfreien Kern; die Anforderungen an die Reinheit sind hoch.|deliver:cyberspace:quantum_core:1|item:minecraft:diamond:3,xp:80

@@ -1,10 +1,10 @@
 # The quest book (FTB Quests)
 
-Since 3.5.0 every supported mod has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1643 quests in 60 chapters**; a chapter only appears when its mod is installed.
+Since 3.5.0 every supported mod of the current list has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1615 quests in 45 chapters**; a chapter only appears when its mod is installed.
 
 ## Sidebar groups
 
-Chapters are sorted into eight groups (`chapter_groups.snbt`): Akademie (the nine own chapters), Alltag und Genuss, Natur und Landschaft, Magie und Mystik, Technik und Werkstatt, Abenteuer und Gefahr, Nether, Himmel und Ende, Bauwerke und Strukturen. A group is only written when at least one of its chapters exists. Loaded on a real server together with 3.5.0: *Loaded 5 chapter groups, 18 chapters, 555 quests* (the test pack contains 14 of the supported mods).
+Chapters are sorted into groups (`chapter_groups.snbt`): Akademie (the nine own chapters), Natur und Landschaft, Magie und Mystik, Technik und Werkstatt, Abenteuer und Gefahr, Nether, Himmel und Ende, Bauwerke und Strukturen. (A group *Alltag und Genuss* is defined for later but has no chapter, because none of the mods of the current list belongs there.) A group is only written when at least one of its chapters exists. Loaded on a real server with 3.5.1 and nine of the new mods added to the test pack: *Loaded 6 chapter groups, 22 chapters, 579 quests*, `questcheck` 1,031 ids and 0 unknown.
 
 ## What a mod chapter contains
 
@@ -19,25 +19,16 @@ Structure, biome and advancement ids were read from the mod jars (`tools/quests/
 
 ## Chapters
 
-### Alltag und Genuss
-
-| Chapter | Mods | Quests |
-|---|---|---|
-| Farmer's Delight · Feld und Herd | farmersdelight | 8 |
-| Genuss · Wein, Brot und Tee | vinery, bakery, candlelight, beachparty, herbalbrews | 25 |
-| Alltagshelfer · Rucksack und Schild | travelersbackpack, supplementaries | 11 |
-
+Only mods of the current mod list have a chapter. <!-- CHAPTERS -->
 ### Natur und Landschaft
 
 | Chapter | Mods | Quests |
 |---|---|---|
-| Biomes O' Plenty · Landschaften | biomesoplenty | 7 |
 | Regions Unexplored · Neue Regionen | regions_unexplored | 91 |
 | Species · Vergessene Tiere | species | 44 |
 | Environmental · Sumpf und Blüte | environmental | 21 |
-| Naturalist · Tiere beobachten | naturalist | 8 |
-| Tide · Angeln und Meer | tide | 10 |
-| Neue Landschaften · Herbst und Wind | windswept, autumnity, ecologics | 22 |
+| Neue Landschaften · Herbst und Wind | windswept, autumnity | 19 |
+| Fangs 'n Claws · Jagd und Zähmung | fangs_n_claws | 38 |
 
 ### Magie und Mystik
 
@@ -46,11 +37,10 @@ Structure, biome and advancement ids were read from the mod jars (`tools/quests/
 | Hex Casting · Muster und Macht | hexcasting | 12 |
 | Botania · Mana und Blüten | botania | 59 |
 | Iron's Spells 'n Spellbooks · Zauberbücher | irons_spellbooks, iss_magicfromtheeast | 47 |
-| Malum · Seelenwerk | malum | 1 |
-| Forbidden & Arcanus · Verbotene Künste | forbidden_arcanus | 2 |
+| Malum · Seelenwerk | malum | 7 |
+| Forbidden & Arcanus · Verbotene Künste | forbidden_arcanus | 8 |
 | Biomancy · Fleisch und Blut | biomancy | 27 |
 | Under the Moon · Nacht im Wald | under_the_moon | 30 |
-| Spectrum · Farbe und Licht | spectrum | 6 |
 | Celestisynth · Himmlische Waffen | celestisynth | 12 |
 
 ### Technik und Werkstatt
@@ -59,29 +49,24 @@ Structure, biome and advancement ids were read from the mod jars (`tools/quests/
 |---|---|---|
 | Create · Räder, Riemen und Mechanik | create | 112 |
 | Industrial Foregoing · Fabrik | industrialforegoing | 8 |
-| Modern Industrialization · Industrie | modern_industrialization | 6 |
-| Ad Astra · Raumfahrt | ad_astra | 8 |
-| Werkstoffe und Flug | mythicmetals, immersive_aircraft | 9 |
-| Cyberspace · Die virtuelle Welt | cyberspace | 3 |
+| Cyberspace · Die virtuelle Welt | cyberspace | 8 |
+| Scorched Guns · Die Waffenschmiede | scguns | 121 |
 
 ### Abenteuer und Gefahr
 
 | Chapter | Mods | Quests |
 |---|---|---|
-| Mine Cells · Das Verlies | minecells | 8 |
-| Aquamirae · Das eisige Meer | aquamirae | 7 |
-| Illager Invasion · Die Belagerung | illagerinvasion | 7 |
-| Friends & Foes · Freunde und Feinde | friendsandfoes | 6 |
-| Dungeons · Verliese der Tiefe | mr_dungeons | 6 |
 | Mowzie's Mobs · Geister der Wildnis | mowziesmobs | 20 |
 | Born in Chaos · Chaos und Dunkelheit | born_in_chaos_v1 | 18 |
 | Cataclysm · Die großen Gegner | cataclysm | 41 |
 | Terramity · Zufall und Technik | terramity | 39 |
 | Alex's Caves · Die tiefen Höhlen | alexscaves | 140 |
 | Schätze · Artefakte und Relikte | artifacts, relics, tombstone | 11 |
-| Kulte und Verliese | netherman, dungeoncrawl, adventurez, call_of_yucutan, awesomedungeonend | 47 |
+| Kulte und Verliese | netherman, dungeoncrawl, call_of_yucutan, awesomedungeonend | 43 |
 | Kreaturen und Nester | threateningly_mobs, caves_and_creatures | 34 |
 | Pact Magic · Verträge und Geister | otherverse | 27 |
+| Archie's Dinosaurier · Urzeit-Echsen | ec_ad | 35 |
+| Kleine Ergänzungen · Saloon und Verzauberungen | saloon, majruszsenchantments | 5 |
 
 ### Nether, Himmel und Ende
 
@@ -89,13 +74,9 @@ Structure, biome and advancement ids were read from the mod jars (`tools/quests/
 |---|---|---|
 | Better Nether · Die Hölle erkunden | betternether | 60 |
 | Moog's Nether Structures · Bauwerke im Nether | mns | 48 |
-| Aether · Das Reich im Himmel | aether | 7 |
 | Moog's Soaring Structures · Schwebende Inseln | mss | 35 |
-| Deeper and Darker · Die tiefste Tiefe | deeperdarker | 8 |
-| Galosphere · Kristalle der Tiefe | galosphere | 5 |
-| Better End · Das Ende, neu gedacht | betterend | 72 |
 | Moog's End Structures · Bauwerke im Ende | mes | 24 |
-| Enderwesen und Sterne | endermanoverhaul, mr_stellarity, eldritch_end | 16 |
+| Eldritch End · Das fremde Ende | eldritch_end | 3 |
 
 ### Bauwerke und Strukturen
 
@@ -104,6 +85,7 @@ Structure, biome and advancement ids were read from the mod jars (`tools/quests/
 | ATi Structures · Burgen und Ruinen | ati_structures | 55 |
 | AdoraBuild · Häuser und Hütten | adorabuild_structures | 100 |
 | Piglet Structures · Schweinereien | piglet_structures | 80 |
+<!-- /CHAPTERS -->
 
 ## Layout and backdrops
 

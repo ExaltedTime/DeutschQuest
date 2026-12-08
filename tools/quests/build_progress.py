@@ -29,7 +29,8 @@ def clean(t):
     return re.sub(r'§.', '', t or '').replace('\n', ' ').strip()
 
 # advancements that exist in the jar but do not load in the game (checked with questcheck on a server): their parent is a deleted element
-DEAD = {'terramity': {'angel_feather_advancement', 'fairy_advancement', 'frenzied_flame_advancement', 'microcosm_advancement', 'ocarina_advancement',
+DEAD = {'opposing_force': {'grow_slug', 'tame_slug', 'warden_challenge'},
+        'terramity': {'angel_feather_advancement', 'fairy_advancement', 'frenzied_flame_advancement', 'microcosm_advancement', 'ocarina_advancement',
                       'opaline_moonstone_advancement', 'prismatic_jewel_advancement'}}
 
 def adv_quests(mod):

@@ -4,7 +4,7 @@
 
 | Mod | Status | What it does |
 |---|---|---|
-| FTB Quests (+ Library, Teams, Architectury) | integrated, tested on a real server | 124 vanilla quests (nine chapters) + a chapter per installed mod (about 1,640 quests in 60 chapters with the whole pack, eight sidebar groups; see [QUESTBOOK.md](QUESTBOOK.md)) are written into its config folder |
+| FTB Quests (+ Library, Teams, Architectury) | integrated, tested on a real server | 124 vanilla quests (nine chapters) + a chapter per installed mod (about 1,600 quests in 45 chapters with the whole pack, sidebar groups; see [QUESTBOOK.md](QUESTBOOK.md)) are written into its config folder |
 | Waystones (+ Balm) | integrated, tested with a simulated player | A teleport needs a right answer; discovering a waystone asks a question |
 | Jade | integrated, **not** tested in a client | German name in the block and mob tooltip; the crosshair label turns itself off |
 | JEI, Jade Addons, Durability Tooltip and any mod using normal tooltips | works through the tooltip event | German name in item tooltips |
@@ -29,7 +29,7 @@ FTB Quests reads quests from `config/ftbquests/quests/` (SNBT). `QuestInstaller`
 4. Writes `deutschquest.version`, a stamp `"<installer version>:<sorted list of included mods>"`. If the stamp is unchanged the next start does nothing.
 
 Consequences: installing or removing a supported mod changes the stamp, so the chapters are rewritten on the next start; quest ids are stable (`sha1("<mod>|<key>")`), so progress stays. Chapters you add to
-the folder yourself are untouched. A section marker at the start of each quest string chooses the layout: `@@tree:<name>@@` sections are trees (column = depth in the dependency graph, row = position in that column), `@@grid8:<name>@@` sections are grids of eight columns; sections are stacked vertically. `chapter_groups.snbt` defines the sidebar groups (a chapter points to its group with `group`); a group without a written chapter is omitted. Installer version 9.
+the folder yourself are untouched. A section marker at the start of each quest string chooses the layout: `@@tree:<name>@@` sections are trees (column = depth in the dependency graph, row = position in that column), `@@grid8:<name>@@` sections are grids of eight columns; sections are stacked vertically. `chapter_groups.snbt` defines the sidebar groups (a chapter points to its group with `group`); a group without a written chapter is omitted. Installer version 10.
 
 Every quest has an explicit, **distinct** `icon`, chosen by `tools/quests/icons.py`: the quest's item task, else a fitting item for its mob (spawn egg), biome, structure, dimension or advancement, else the next unused item from the chapter's pool; the `Orte` chapter has hand-picked ones. `QuestBookTest` fails if fewer than nine in ten icons differ. The mod's quests never reference a mod that is not installed.
 
@@ -84,14 +84,7 @@ Story entries (`lore/`), quest chains (`contracts/`) and German names (`compat/`
 builds of the mods and checked against the ids in those jars. Many of them also exist for Forge, but the ids were **not re-verified against the Forge builds**; unknown ids are logged at startup
 (`Lore.validate`, `Packs.validate`); quests for absent mods are never written, so nothing in the quest book is impossible.
 
-| Chapter | Mods |
-|---|---|
-| Alltag und Genuss | Farmer's Delight, Let's Do Vinery / Bakery / Candlelight / Beachparty / HerbalBrews, Traveler's Backpack, Supplementaries |
-| Natur und Landschaft | Biomes O' Plenty, Regions Unexplored, Naturalist, Ecologics, Tide |
-| Abenteuer und Gefahr | Mine Cells, Aquamirae, Illager Invasion, Friends & Foes, AdventureZ, DeCubed Dungeons, Better Nether |
-| Tiefe und Geheimnis | Deeper and Darker, Galosphere, Spectrum, Hex Casting, Botania |
-| Feuer, Himmel und Ende | The Aether, BetterEnd, Enderman Overhaul, Stellarity |
-| Werkstatt und Wissen | Create, Mythic Metals, Ad Astra, Modern Industrialization, Immersive Aircraft |
+Since 3.5.0 the work orders of each mod are the first section of that mod's own chapter (or of a shared chapter); the table of chapters is in [QUESTBOOK.md](QUESTBOOK.md). Content for mods that are not in the current mod list (see [MODLIST.md](MODLIST.md)) stays in the jar and is used only when the mod is installed, but no chapter is generated for it.
 
 ### Added in 2.13: Forge-only content mods, ids read from the Forge jars
 

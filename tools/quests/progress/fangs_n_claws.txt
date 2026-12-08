@@ -1,0 +1,38 @@
+root|Fangs 'n Claws|Die Zähne und Klauen unzähliger Bestien warten auf Sie. Beginnen Sie mit Ihrer Jagd.
+forge/root|Wilder Handwerker|Stellen Sie einen Gegenstand aus Fangs 'n Claws her.
+forge/chameleon|Das Chamäleon|Geben Sie die Textur eines Blocks an einen Geisterblock weiter.
+forge/fake_treasure|Falscher Schatz|Lassen Sie sich von einem Mimic erwischen. Nicht jede Truhe ist, was sie scheint.
+forge/forbidden_zone|Sperrzone|Stellen Sie eine Üble Laterne auf, damit sich Monster fernhalten.
+forge/frozen_savior|Der gefrorene Retter|Überleben Sie einen tödlichen Schlag dank des Totems des Frostes.
+forge/grapple|Erwischt!|Haken Sie ein Tier mit der Fangklaue fest.
+forge/hell_yeah|Höllisch gut|Verbessern Sie eine Feuer-Heugabel zu einer Höllenfeuer-Heugabel.
+forge/metamorphosis|Verwandlung|Schmieden Sie ein Stück Würger-Rüstung aus Eulen-Rüstung.
+forge/netherite_upgrade|Schärfer denn je|Verbessern Sie einen Fangdolch oder eine Fangklaue zur Netherit-Form.
+forge/smooth_criminal|Der geschickte Dieb|Lassen Sie sich von einem Kobold bestehlen.
+forge/take_flight|Abheben|Fliegen Sie mit einem vollständigen Satz Eulen-Rüstung.
+forge/trapper|Fallensteller|Stellen Sie eine Bärenfalle auf.
+forge/wind_master|Meister des Windes|Gleiten Sie mit dem Würger-Brustpanzer durch die Luft.
+forge/winter_feathers|Winterfedern|Erhalten Sie eine Würger-Schmiedevorlage.
+hunt/root|Erstes Blut|Fügen Sie einem Lebewesen mit einem Fangdolch eine Blutung zu.
+hunt/chest_logger|Truhenhacker|Nutzen Sie die Schwäche aus: Erlegen Sie einen Mimic mit einer Axt.
+hunt/earthmover|Erdbeweger|Nutzen Sie die Schwäche aus: Erlegen Sie einen Golem mit einer Schaufel.
+hunt/full_moon|Vollmond|Erlegen Sie sowohl einen Werwolf als auch einen Werdorfbewohner.
+hunt/pest_control|Schädlingsbekämpfung|Töten Sie ein Phantom oder eine Böse Fledermaus mit einem Bösen Auge.
+hunt/poisoner|Giftmischer|Erlegen Sie ein Lebewesen, das unter Gift leidet.
+hunt/pyromaniac|Brandstifter|Setzen Sie drei Flammenmale und lösen Sie die Explosion aus.
+hunt/silver_curse|Silber gegen den Fluch|Erlegen Sie einen Werwolf mit einem Silberschwert.
+hunt/without_a_scratch|Ohne einen Kratzer|Erlegen Sie einen Höllenoger, während Sie volle Gesundheit haben.
+progression/root|Erste Beute|Erhalten Sie ein Material von einer Kreatur aus Fangs 'n Claws.
+progression/bestiary|Bestiarium|Erlegen Sie zehn verschiedene Kreaturen aus Fangs 'n Claws.
+progression/extermination|Ausrottung|Erlegen Sie jede Kreatur aus Fangs 'n Claws mindestens einmal.
+progression/hunter_geared|Der gerüstete Jäger|Erhalten Sie ein Stück Fellrüstung.
+progression/monster_loot|Monsterbeute|Sammeln Sie ein seltenes Monstermaterial.
+progression/recycler|Wiederverwerter|Erhalten Sie Üblen Talg; er brennt gut als Brennstoff.
+progression/skin_of_beast|Das Fell der Bestie|Gewinnen Sie Fell, indem Sie einen Wilden Wolf erlegen.
+taming/root|Freund der Bestien|Zähmen Sie eine beliebige Kreatur aus Fangs 'n Claws.
+taming/cozy_nest|Gemütliches Nest|Zähmen Sie ein Eulenbär-Junges.
+taming/desert_rider|Wüstenreiter|Reiten Sie einen gesattelten Skorpion.
+taming/full_stable|Ein voller Stall|Zähmen Sie ein Fledermauspferd, ein Albtraumpferd, ein Skelettpferd und ein Zombiepferd.
+taming/lent_wings|Geliehene Flügel|Erheben Sie sich auf einem Fledermauspferd in die Lüfte.
+taming/night_ride|Geisterreiter|Preschen Sie im Nether auf einem Albtraumpferd dahin.
+taming/warm_blanket|Die warme Decke|Reiten Sie ein Reittier, das eine Pferdedecke trägt.

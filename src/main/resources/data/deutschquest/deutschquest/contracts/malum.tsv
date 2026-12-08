@@ -1,0 +1,9 @@
+# Malum: work orders (German, B2/C1). Item ids from the mod's language file.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Seelenforscherin Winkler|minecraft:cleric
+runenholz|B2|Runenholz für den Altar|Für den Bau eines Seelenaltars brauchen wir Runenholz. Die Stämme wachsen in einem Wald, der Magie speichert. Bitte bringen Sie uns sechzehn Stück und achten Sie darauf, die Bäume nicht vollständig abzuholzen.|deliver:malum:runewood_log:16|item:minecraft:emerald:4,xp:40
+altar|B2|Der Seelenaltar|Wer Seelen verstehen will, braucht einen Altar. Stellen Sie einen Seelenaltar auf und zeigen Sie uns, dass er funktioniert. Wir prüfen anschließend, ob die Seelenenergie sauber fließt.|have:malum:spirit_altar:1|item:minecraft:emerald:5,xp:50
+kohle|B2|Arkane Holzkohle|Für die ersten Versuche benötigen wir Holzkohle, die mit Magie aufgeladen wurde. Sie ist leicht zu verarbeiten und brennt länger als gewöhnliche Kohle. Bestellt werden zwölf Stück.|deliver:malum:arcane_charcoal:12|item:minecraft:emerald:4,xp:40
+quarz|B2|Flammenquarz aus dem Nether|Im Nether wächst Quarz, der von innen zu glühen scheint. Wir brauchen acht Stück für die Forschung. Wer ihn sammelt, sollte sich vor der Hitze in Acht nehmen.|deliver:malum:blazing_quartz:8|item:minecraft:emerald:5,xp:50
+tiegel|C1|Der Seelentiegel|Der Seelentiegel ist das Herzstück der Werkstatt, in dem Stoffe veredelt werden. Bauen Sie einen Tiegel auf; ohne ihn lassen sich die höheren Stufen der Seelenkunde nicht erreichen.|have:malum:spirit_crucible:1|item:minecraft:diamond:2,xp:70
+stahl|C1|Seelengefärbter Stahl|Die fortgeschrittene Ausrüstung besteht aus Stahl, der mit Seelen getränkt wurde. Wir bestellen vier Barren und erwarten, dass sie gleichmäßig durchgefärbt sind; Schlieren deuten auf Fehler im Verfahren hin.|deliver:malum:soul_stained_steel_ingot:4|item:minecraft:diamond:3,xp:80
