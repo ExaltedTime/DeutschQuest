@@ -54,3 +54,7 @@ The chapters follow the **current** mod list (checked again for 3.5.1: mods that
 * Legendary Creatures, Opposing Force (its three advancements do not load in the game), Summoners and Easy Villagers add mobs or tweaks only; their names are covered in `compat/`.
 * **No jar available, so no data:** Curse Spells, Cosmic Entropy, Frozen Dominion, God Wand, Masik's Puzzle Dungeon, Oceanic Realms, Summonity, Celestial Core / Enchantments and Cult of Azazel: Wrath of Paimon (CurseForge-only or no version for 1.20.1 found). Their quests and names could be added when their ids are known.
 * Scorched Guns needs Framework, which is CurseForge-only, so its chapter (and its 115 advancement ids) was **not** checked on a running server.
+
+## Mods that hurt the game
+
+* **No Structure Overlap 1.0 (remove it).** Measured on the test pack: with it, a 2,400 x 2,400 block area of a fresh world held 419 structures of 25 kinds; without it, 2,660 structures of 178 kinds. It also removed nearly all villages and the temples, outposts and shipwrecks of vanilla, and 61 of the 63 sites of DeutschQuest. Details in [INTEGRATIONS.md](INTEGRATIONS.md).

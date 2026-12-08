@@ -118,3 +118,20 @@ Mods that only exist for Fabric (Spectrum, Modern Industrialization, Mythic Meta
    `if (Platform.isModLoaded("x")) XCompat.init();` (the class is then only loaded when the mod is present).
 3. Prefer the other mod's own event or API. Cancel and resume (ask a question, then continue) is the pattern used for Waystones.
 4. Test on a real server with the real mod (the dev environment cannot run most third-party Forge mods; see DEVELOPMENT.md).
+
+## No Structure Overlap (not compatible with a big modpack)
+
+The mod (`nostructureoverlap` 1.0) mixes into `Structure.generate`. Before a structure is placed it looks at every structure it has already allowed (one global set, with no dimension in it, cleared only when a level unloads) and cancels the new one if **a structure of a different id** lies within 160 blocks horizontally. The vertical check (40 blocks) compares an invented height (minimum build height + 64), so it never separates anything. With a hundred and more structure kinds, nearly every position is within 160 blocks of another kind, so the first structures win and the rest vanish. The set also grows with every structure and is scanned in full for each new candidate. It has no configuration.
+
+**Measured** (same seed, 22,800 chunks of the overworld pre-generated with Chunky, structure starts counted from the region files; test pack plus ATi, AdoraBuild, Moog's, Awesome Dungeon: The End and Call of Yucatan):
+
+| | With the mod | Without |
+|---|---|---|
+| Structure starts | 419 | 2,660 |
+| Different structures | 25 | 178 |
+| Vanilla villages / outposts / shipwrecks / ocean ruins / ancient cities | 0 / 0 / 0 / 0 / 0 | 7 / 1 / 11 / 15 / 2 |
+| Vanilla mineshafts | 6 | 110 |
+| DeutschQuest sites | 2 | 63 |
+| AdoraBuild / Moog's Soaring | 0 / 0 | 52 / 16 |
+
+It also hides structures from the quest book (a quest for a structure that never generates cannot be completed) and, for DeutschQuest, the nine sites that the learning loop relies on. **Recommendation: remove the mod.** Without it, structures can overlap where two mods place things near each other; that is cosmetic. DeutschQuest logs a warning at start-up when the mod is installed.

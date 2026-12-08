@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.5.2
+* **Warning for No Structure Overlap.** A measurement showed that the mod removes most structures (see `docs/INTEGRATIONS.md`, "No Structure Overlap"). DeutschQuest now logs a warning at start-up when it is installed. The recommendation is to remove it from the modpack.
+
 ## 3.5.1
 * **Chapters follow the current mod list.** Mods that are no longer in the list lost their chapters (Farmer's Delight, Let's Do mods, Biomes O' Plenty, Naturalist, Tide, Spectrum, Modern Industrialization, Ad Astra, Mythic Metals, Immersive Aircraft, Mine Cells, Aquamirae, Illager Invasion, Friends & Foes, MR Dungeons, Aether, Deeper and Darker, Galosphere, Better End, Enderman Overhaul, Stellarity, Ecologics, AdventureZ and the group chapters built around them). Their names, story entries and old work orders stay in the jar and load only when the mod is installed. Backdrops of removed chapters were deleted (the jar is about 0.6 MB smaller).
 * **New chapters:** Scorched Guns (115 advancement quests in German, 6 structures), Archie's Dinosaurs (35), Fangs 'n Claws (38 advancements, German texts written for it), a group chapter for Saloon and Majrusz's Enchantments, and Eldritch End as its own chapter. Work orders for Malum, Forbidden & Arcanus and Cyberspace (they had almost nothing), and German names for the structures of Archie's Dinosaurs, Scorched Guns and Saloon with story entries for them.
