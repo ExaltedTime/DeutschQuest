@@ -1,0 +1,110 @@
+# German names for hexcasting: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+hexcasting:wall_scroll||Hängende Schriftrolle||Hanging Scroll|mods|||A1
+hexcasting:book|das|Hex-Notizbuch||Hex Notebook|mods|||A1
+hexcasting:amethyst_dust|der|Amethyststaub||Amethyst Dust|mods|||A1
+hexcasting:charged_amethyst||Geladener Amethyst||Charged Amethyst|mods|||A1
+hexcasting:quenched_allay_shard||Hilfsgeistessenzscherbe||Shard of Quenched Allay|mods|||A1
+hexcasting:scroll_small||Kleine Schriftrolle||Small Scroll|mods|||A1
+hexcasting:scroll_medium||Mittelgroße Schriftrolle||Medium Scroll|mods|||A1
+hexcasting:scroll||Große Schriftrolle||Large Scroll|mods|||A1
+hexcasting:focus|der|Fokus||Focus|mods|||A1
+hexcasting:ancient_cypher||Uralte Chiffre||Ancient Cypher|mods|||A1
+hexcasting:thought_knot|der|Gedankenknoten||Thought-Knot|mods|||A1
+hexcasting:spellbook|das|Zauberbuch||Spellbook|mods|||A1
+hexcasting:cypher||Chiffre||Cypher|mods|||A1
+hexcasting:trinket|der|Zauberspeicher||Trinket|mods|||A1
+hexcasting:artifact|das|Artefakt||Artifact|mods|||A1
+hexcasting:battery|das|Substratfläschchen||Phial of Media|mods|||A1
+hexcasting:lens||Seherlinse||Scrying Lens|mods|||A1
+hexcasting:abacus||Abakus||Abacus|mods|||A1
+hexcasting:jeweler_hammer|der|Juweliershammer||Jeweler's Hammer|mods|||A1
+hexcasting:sub_sandwich||U-Boot-Sandwich||Submarine Sandwich|mods|||A1
+hexcasting:dye_colorizer_white|das|Weißes Pigment||White Pigment|mods|||A1
+hexcasting:dye_colorizer_orange|das|Orangenes Pigment||Orange Pigment|mods|||A1
+hexcasting:dye_colorizer_magenta|das|Magentafarbenes Pigment||Magenta Pigment|mods|||A1
+hexcasting:dye_colorizer_light_blue|das|Hellblaues Pigment||Light Blue Pigment|mods|||A1
+hexcasting:dye_colorizer_yellow|das|Gelbes Pigment||Yellow Pigment|mods|||A1
+hexcasting:dye_colorizer_lime|das|Hellgrünes Pigment||Lime Pigment|mods|||A1
+hexcasting:dye_colorizer_pink|das|Rosafarbenes Pigment||Pink Pigment|mods|||A1
+hexcasting:dye_colorizer_gray|das|Graues Pigment||Gray Pigment|mods|||A1
+hexcasting:dye_colorizer_light_gray|das|Hellgraues Pigment||Light Gray Pigment|mods|||A1
+hexcasting:dye_colorizer_cyan|das|Türkises Pigment||Cyan Pigment|mods|||A1
+hexcasting:dye_colorizer_purple|das|Violettes Pigment||Purple Pigment|mods|||A1
+hexcasting:dye_colorizer_blue|das|Blaues Pigment||Blue Pigment|mods|||A1
+hexcasting:dye_colorizer_brown|das|Braunes Pigment||Brown Pigment|mods|||A1
+hexcasting:dye_colorizer_green|das|Grünes Pigment||Green Pigment|mods|||A1
+hexcasting:dye_colorizer_red|das|Rotes Pigment||Red Pigment|mods|||A1
+hexcasting:dye_colorizer_black|das|Schwarzes Pigment||Black Pigment|mods|||A1
+hexcasting:pride_colorizer_agender|das|Agender-Pigment||Agender Pigment|mods|||A1
+hexcasting:pride_colorizer_aroace|das|Aroace-Pigment||Aroace Pigment|mods|||A1
+hexcasting:pride_colorizer_aromantic|das|Aromantisches Pigment||Aromantic Pigment|mods|||A1
+hexcasting:pride_colorizer_asexual|das|Asexuelles Pigment||Asexual Pigment|mods|||A1
+hexcasting:pride_colorizer_bisexual|das|Bisexuelles Pigment||Bisexual Pigment|mods|||A1
+hexcasting:pride_colorizer_demiboy|das|Demiboy-Pigment||Demiboy Pigment|mods|||A1
+hexcasting:pride_colorizer_demigirl|das|Demigirl-Pigment||Demigirl Pigment|mods|||A1
+hexcasting:pride_colorizer_gay|das|Schwules Pigment||Gay Pigment|mods|||A1
+hexcasting:pride_colorizer_genderfluid|das|Genderfluides Pigment||Genderfluid Pigment|mods|||A1
+hexcasting:pride_colorizer_genderqueer|das|Genderqueeres Pigment||Genderqueer Pigment|mods|||A1
+hexcasting:pride_colorizer_intersex|das|Zwischengeschlechtliches Pigment||Intersex Pigment|mods|||A1
+hexcasting:pride_colorizer_lesbian|das|Lesbisches Pigment||Lesbian Pigment|mods|||A1
+hexcasting:pride_colorizer_nonbinary|das|Nonbinäres Pigment||Non-Binary Pigment|mods|||A1
+hexcasting:pride_colorizer_pansexual|das|Pansexuelles Pigment||Pansexual Pigment|mods|||A1
+hexcasting:pride_colorizer_plural|das|Plural-Pigment||Plural Pigment|mods|||A1
+hexcasting:pride_colorizer_transgender|das|Transgender-Pigment||Transgender Pigment|mods|||A1
+hexcasting:uuid_colorizer|das|Seelenschimmer-Pigment||Soulglimmer Pigment|mods|||A1
+hexcasting:default_colorizer|das|Leeres Pigment||Vacant Pigment|mods|||A1
+hexcasting:ancient_colorizer|das|Uraltes Pigment||Ancient Pigment|mods|||A1
+hexcasting:creative_unlocker|der|Der Substratwürfel||The Media Cube|mods|||A1
+hexcasting:lore_fragment|das|Überlieferungsfragment||Lore Fragment|mods|||A1
+hexcasting:conjured_light||Beschworenes Licht||Conjured Light|mods|||A1
+hexcasting:conjured_block|der|Beschworener Block||Conjured Block|mods|||A1
+hexcasting:akashic_record|die|Akasha-Chronik||Akashic Record|mods|||A1
+hexcasting:akashic_bookshelf|das|Akasha-Bücherregal||Akashic Bookshelf|mods|||A1
+hexcasting:akashic_connector||Akasha-Ligatur||Akashic Ligature|mods|||A1
+hexcasting:slate||Schiefertafel||Slate|mods|||A1
+hexcasting:slate_block|der|Schieferblock||Block of Slate|mods|||A1
+hexcasting:slate_tiles||Schieferfliesen||Slate Tiles|mods|||A1
+hexcasting:slate_bricks|der|Schieferziegel||Slate Bricks|mods|||A1
+hexcasting:slate_bricks_small|der|Kleine Schieferziegel||Small Slate Bricks|mods|||A1
+hexcasting:slate_pillar||Schiefersäule||Slate Pillar|mods|||A1
+hexcasting:amethyst_dust_block|der|Amethyststaubblock||Block of Amethyst Dust|mods|||A1
+hexcasting:amethyst_tiles||Amethystfliesen||Amethyst Tiles|mods|||A1
+hexcasting:amethyst_bricks|der|Amethystziegel||Amethyst Bricks|mods|||A1
+hexcasting:amethyst_bricks_small|der|Kleine Amethystziegel||Small Amethyst Bricks|mods|||A1
+hexcasting:amethyst_pillar||Amethystsäule||Amethyst Pillar|mods|||A1
+hexcasting:slate_amethyst_tiles||Schiefer- & Amethystfliesen||Slate & Amethyst Tiles|mods|||A1
+hexcasting:slate_amethyst_bricks|der|Schiefer- & Amethystziegel||Slate & Amethyst Bricks|mods|||A1
+hexcasting:slate_amethyst_bricks_small|der|Kleine Schiefer- & Amethystziegel||Small Slate & Amethyst Bricks|mods|||A1
+hexcasting:slate_amethyst_pillar||Schiefer- & Amethystsäule||Slate & Amethyst Pillar|mods|||A1
+hexcasting:scroll_paper|das|Schriftrollenpapier||Scroll Paper|mods|||A1
+hexcasting:ancient_scroll_paper|das|Uraltes Schriftrollenpapier||Ancient Scroll Paper|mods|||A1
+hexcasting:scroll_paper_lantern|die|Papierlaterne||Paper Lantern|mods|||A1
+hexcasting:ancient_scroll_paper_lantern|die|Uralte Papierlaterne||Ancient Paper Lantern|mods|||A1
+hexcasting:amethyst_sconce||Amethystleuchter||Amethyst Sconce|mods|||A1
+hexcasting:edified_log|der|Beseelter Stamm||Edified Log|mods|||A1
+hexcasting:edified_log_amethyst|der|Amethystbeseelter Stamm||Amethyst Edified Log|mods|||A1
+hexcasting:edified_log_aventurine|der|Aventurinbeseelter Stamm||Aventurine Edified Log|mods|||A1
+hexcasting:edified_log_citrine|der|Citrinbeseelter Stamm||Citrine Edified Log|mods|||A1
+hexcasting:edified_log_purple|der|Violetter beseelter Stamm||Purple Edified Log|mods|||A1
+hexcasting:edified_wood|das|Beseeltes Holz||Edified Wood|mods|||A1
+hexcasting:edified_planks|der|Beseelte Holzbretter||Edified Planks|mods|||A1
+hexcasting:edified_panel||Beseelte Holztafel||Edified Panel|mods|||A1
+hexcasting:edified_tile||Beseelte Holzfliese||Edified Tile|mods|||A1
+hexcasting:edified_door||Beseelte Holztür||Edified Door|mods|||A1
+hexcasting:edified_trapdoor||Beseelte Holzfalltür||Edified Trapdoor|mods|||A1
+hexcasting:edified_stairs||Beseelte Holztreppe||Edified Stairs|mods|||A1
+hexcasting:edified_slab|die|Beseelte Holzstufe||Edified Slab|mods|||A1
+hexcasting:edified_button||Beseelter Holzknopf||Edified Button|mods|||A1
+hexcasting:edified_pressure_plate||Beseelte Holzdruckplatte||Edified Pressure Plate|mods|||A1
+hexcasting:edified_fence||Beseelter Holzzaun||Edified Fence|mods|||A1
+hexcasting:edified_fence_gate||Beseeltes Holzzauntor||Edified Fence Gate|mods|||A1
+hexcasting:stripped_edified_log|der|Entrindeter beseelter Stamm||Stripped Edified Log|mods|||A1
+hexcasting:stripped_edified_wood|das|Entrindetes beseeltes Holz||Stripped Edified Wood|mods|||A1
+hexcasting:amethyst_edified_leaves||Amethystbeseelte Blätter||Amethyst Edified Leaves|mods|||A1
+hexcasting:aventurine_edified_leaves||Aventurinbeseelte Blätter||Aventurine Edified Leaves|mods|||A1
+hexcasting:citrine_edified_leaves||Citrinbeseelte Blätter||Citrine Edified Leaves|mods|||A1
+hexcasting:quenched_allay|die|Hilfsgeistessenz||Quenched Allay|mods|||A1
+hexcasting:quenched_allay_tiles||Hilfsgeistessenzfliesen||Quenched Allay Tiles|mods|||A1
+hexcasting:quenched_allay_bricks|der|Hilfsgeistessenzziegel||Quenched Allay Bricks|mods|||A1
+hexcasting:quenched_allay_bricks_small|der|Kleine Hilfsgeistessenzziegel||Small Quenched Allay Bricks|mods|||A1

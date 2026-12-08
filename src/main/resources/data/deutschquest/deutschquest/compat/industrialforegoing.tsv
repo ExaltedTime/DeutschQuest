@@ -1,0 +1,98 @@
+# German names for industrialforegoing: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+industrialforegoing:essence_bucket|der|Essenzeimer||Essence Bucket|mods|||A1
+industrialforegoing:meat_bucket|der|Flüssigfleischeimer||Liquid Meat Bucket|mods|||A1
+industrialforegoing:sewage_bucket|der|Gülleeimer||Sewage Bucket|mods|||A1
+industrialforegoing:sludge_bucket|der|Schlammeimer||Sludge Bucket|mods|||A1
+industrialforegoing:biofuel_bucket|der|Biokraftstoffeimer||Biofuel Bucket|mods|||A1
+industrialforegoing:latex_bucket|der|Latexeimer||Latex Bucket|mods|||A1
+industrialforegoing:pink_slime_bucket|der|Pinker Schleimeimer||Pink Slime Bucket|mods|||A1
+industrialforegoing:protein_bucket|der|Proteineimer||Protein Bucket|mods|||A1
+industrialforegoing:meat_feeder||Fleischfütterer||Meat Feeder|mods|||A1
+industrialforegoing:mob_imprisonment_tool|das|Mobfanggerät||Mob Imprisonment Tool|mods|||A1
+industrialforegoing:tinydryrubber||Kleiner Gummiklumpen||Tiny Dry Rubber (Deprecated)|mods|||A1
+industrialforegoing:dryrubber||Gummiklumpen||Dry Rubber|mods|||A1
+industrialforegoing:plastic||Kunststoff||Plastic|mods|||A1
+industrialforegoing:fertilizer||Dünger||Fertilizer|mods|||A1
+industrialforegoing:laser_lens||Laserlinse||Laser Lens|mods|||A1
+industrialforegoing:laser_lens_inverted||Laserlinse (Invertiert)||Laser Lens (Inverted)|mods|||A1
+industrialforegoing:range_addon|die|Reichweite ||Range |mods|||A1
+industrialforegoing:adult_filter|der|Erwachsenenfilter||Adult Filter|mods|||A1
+industrialforegoing:redstone_inverted|die|Invertierte Redstonesteuerung||Inverted Redstone Control|mods|||A1
+industrialforegoing:machinehull|die|Maschinenhülle||Machine Hull|mods|||A1
+industrialforegoing:straw|der|Strohhalm||Straw|mods|||A1
+industrialforegoing:artificial_dye||Künstliche Farbe||Artificial Dye|mods|||A1
+industrialforegoing:pink_slime|der|Pinker Schleimball||Pink Slime|mods|||A1
+industrialforegoing:energy_field_addon||Energiefeld-Addon||Energy Field Addon|mods|||A1
+industrialforegoing:leaf_shearing||Scheren-Addon||Leaf Shearing Addon|mods|||A1
+industrialforegoing:book_manual||Industrial Foregoing: Handbuch||Industrial Foregoing's Manual|mods|||A1
+industrialforegoing:itemstack_transfer_addon||Item-Transfer-Addon||Itemstack Transfer Addon|mods|||A1
+industrialforegoing:fluid_transfer_addon||Flüssigkeits-Transfer-Addon||Fluid Transfer Addon|mods|||A1
+industrialforegoing:pink_slime_ingot|der|Pinker Schleimbarren||Pink Slime Ingot|mods|||A1
+industrialforegoing:fortune_addon||Glücks-Addon||Fortune Addon|mods|||A1
+industrialforegoing:infinity_drill|der|Infinity Bohrer||Infinity Drill|mods|||A1
+industrialforegoing:infinity_saw||Infinity Säge||Infinity Saw|mods|||A1
+industrialforegoing:efficiency||Effizienz ||Efficiency |mods|||A1
+industrialforegoing:speed|die|Geschwindigkeit ||Speed |mods|||A1
+industrialforegoing:machine_frame_pity||Primitives Maschinengehäuse||Pity Machine Frame|mods|||A1
+industrialforegoing:machine_frame_simple||Einfaches Maschinengehäuse||Simple Machine Frame|mods|||A1
+industrialforegoing:machine_frame_advanced||Fortschrittliches Maschinengehäuse||Advanced Machine Frame|mods|||A1
+industrialforegoing:machine_frame_supreme||Überlegenes Maschinengehäuse||Supreme Machine Frame|mods|||A1
+industrialforegoing:dissolution_chamber||Auflösungsapparat||Dissolution Chamber|mods|||A1
+industrialforegoing:petrified_fuel_generator|der|Primitiver Heizgenerator||Petrified Fuel Generator|mods|||A1
+industrialforegoing:mechanical_dirt|die|Mechanische Erde||Mechanical Dirt|mods|||A1
+industrialforegoing:enchantment_sorter||Verzauberungssortierer||Enchantment Sorter|mods|||A1
+industrialforegoing:enchantment_extractor||Verzauberungsextraktor||Enchantment Extractor|mods|||A1
+industrialforegoing:enchantment_applicator||Verzauberungsapplikator||Enchantment Applicator|mods|||A1
+industrialforegoing:mob_crusher||Monsterschnetzler||Mob Crusher|mods|||A1
+industrialforegoing:potion_brewer||Braumaschine||Potion Brewer|mods|||A1
+industrialforegoing:animal_baby_separator||Tierbabyseparator||Animal Baby Separator|mods|||A1
+industrialforegoing:animal_feeder||Tierfütterer||Animal Feeder|mods|||A1
+industrialforegoing:plant_sower||Sämaschine||Plant Sower|mods|||A1
+industrialforegoing:plant_gatherer||Erntemaschine||Plant Gatherer|mods|||A1
+industrialforegoing:plant_fertilizer||Düngemaschine||Plant Fertilizer|mods|||A1
+industrialforegoing:black_hole_unit|der|Black Hole Speicher||Black Hole Unit|mods|||A1
+industrialforegoing:water_condensator|der|Wassergenerator||Water Condensator|mods|||A1
+industrialforegoing:marine_fisher||Fischmaschine||Marine Fisher|mods|||A1
+industrialforegoing:animal_rancher||Tierfarmer||Animal Rancher|mods|||A1
+industrialforegoing:mob_slaughter_factory||Industrieller Schlachter||Mob Slaughter Factory|mods|||A1
+industrialforegoing:mob_duplicator||Monsterspawner||Mob Duplicator|mods|||A1
+industrialforegoing:block_breaker||Blockbrecher||Block Breaker|mods|||A1
+industrialforegoing:block_placer||Blockplatzierer||Block Placer|mods|||A1
+industrialforegoing:fluid_extractor||Flüssigkeitsextraktor||Fluid Extractor|mods|||A1
+industrialforegoing:latex_processing_unit||Latexverarbeitungsmaschine||Latex Processing Unit|mods|||A1
+industrialforegoing:sewage_composter|der|Güllekomposter||Sewage Composter|mods|||A1
+industrialforegoing:sewer||Güllesammler||Sewer|mods|||A1
+industrialforegoing:sludge_refiner||Schlammraffinerie||Sludge Refiner|mods|||A1
+industrialforegoing:mob_detector||Mobdetektor||Mob Detector|mods|||A1
+industrialforegoing:lava_fabricator||Lavafabrikator||Lava Fabricator|mods|||A1
+industrialforegoing:bioreactor|der|Bioreaktor||Bioreactor|mods|||A1
+industrialforegoing:biofuel_generator|der|Biogenerator||Biofuel Generator|mods|||A1
+industrialforegoing:laser_base||Laserbasis||Laser Base|mods|||A1
+industrialforegoing:laser_drill|der|Laserbohrer||Laser Drill|mods|||A1
+industrialforegoing:ore_processor||Erzverarbeitungsmaschine||Ore Processor|mods|||A1
+industrialforegoing:dye_mixer||Farbmischer||Dye Mixer|mods|||A1
+industrialforegoing:enchantment_factory|die|Verzauberungsfabrik||Enchantment Factory|mods|||A1
+industrialforegoing:spores_recreator||Sporenzüchter||Spores Recreator|mods|||A1
+industrialforegoing:animal_growth_increaser||Tierwachstumsbeschleuniger||Animal Grower|mods|||A1
+industrialforegoing:material_stonework_factory|die|Material StoneWork-Fabrik||Material StoneWork Factory|mods|||A1
+industrialforegoing:resourceful_furnace|der|Heizgenerator||Resourceful Furnace|mods|||A1
+industrialforegoing:villager_trade_exchanger||Dorfbewohnerhandelsautomat||Villager Trade Exchanger|mods|||A1
+industrialforegoing:energy_field_provider|der|Energiefeldgenerator||Energy Field Provider|mods|||A1
+industrialforegoing:item_splitter|der|Itemsplitter||Item Splitter|mods|||A1
+industrialforegoing:protein_reactor|der|Proteinreaktor||Protein Reactor|mods|||A1
+industrialforegoing:protein_generator|der|Proteingenerator||Protein Generator|mods|||A1
+industrialforegoing:wither_builder||Witherfabrikator||Wither Builder|mods|||A1
+industrialforegoing:fluid_pump|die|Pumpe||Fluid Pump|mods|||A1
+industrialforegoing:fluid_crafter||Flüssigkeitscrafter||Fluid Crafter|mods|||A1
+industrialforegoing:plant_interactor||Pflanzeninteraktor||Plant Interactor|mods|||A1
+industrialforegoing:conveyor||Förderband||Conveyor Belt|mods|||A1
+industrialforegoing:black_hole_label||Black Hole Etikett||Black Hole Label|mods|||A1
+industrialforegoing:ore_washer|die|Erzwaschanlage||Ore Washer|mods|||A1
+industrialforegoing:ore_fermenter||Erzfermenter||Ore Fermenter|mods|||A1
+industrialforegoing:ore_sieve||Erzsieb||Ore Sieve|mods|||A1
+industrialforegoing:pitiful_generator|der|Primitiver Heizgenerator||Pitiful Generator|mods|||A1
+industrialforegoing:fluid_collector||Flüssigkeitskollektor||Fluid Collector|mods|||A1
+industrialforegoing:fluid_placer||Flüssigkeitsplatzierer||Fluid Placer|mods|||A1
+industrialforegoing:stasis_chamber||Stasiskammer||Stasis Chamber|mods|||A1
+industrialforegoing:dark_glass|das|Dunkles Glas||Dark Glass|mods|||A1

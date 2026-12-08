@@ -1,0 +1,39 @@
+# German names for biomancy (hand-written; the mod itself ships no German). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+biomancy:flesh_blob|der|Fleischklumpen||Flesh Blob|mods|||A1
+biomancy:hungry_flesh_blob|der|Hungrige Fleischklumpen||Hungry Flesh Blob|mods|||A1
+biomancy:primordial_flesh_blob|der|Urzeitliche Fleischklumpen||Primordial Flesh Blob|mods|||A1
+biomancy:flesh_cow|die|Fleischkuh||Flesh Cow|mods|||A1
+biomancy:flesh_sheep|das|Fleischschaf||Flesh Sheep|mods|||A1
+biomancy:flesh_pig|das|Fleischschwein||Flesh Pig|mods|||A1
+biomancy:flesh_chicken|das|Fleischhuhn||Flesh Chicken|mods|||A1
+biomancy:chroma_sheep|das|Farbschaf||Chroma Sheep|mods|||A1
+biomancy:thick_fur_sheep|das|Dickfellschaf||Thick Fur Sheep|mods|||A1
+biomancy:mob_sinew|die|Sehne||Sinew|mods|||A1
+biomancy:mob_fang|der|Scharfe Reißzahn||Sharp Fang|mods|||A1
+biomancy:mob_claw|die|Scharfe Klaue||Sharp Claw|mods|||A1
+biomancy:mob_marrow|das|Knochenmark||Bone Marrow|mods|||A1
+biomancy:mob_gland|die|Gallendrüse||Bile Gland|mods|||A1
+biomancy:toxin_gland|die|Giftdrüse||Toxin Gland|mods|||A1
+biomancy:volatile_gland|die|Flüchtige Drüse||Volatile Gland|mods|||A1
+biomancy:acidic_egg|das|Säureei||Acidic Egg|mods|||A1
+biomancy:flesh_bits||Fleischfetzen||Flesh Bits|mods|||A1
+biomancy:bone_fragments||Knochensplitter||Bone Fragments|mods|||A1
+biomancy:tough_fibers||Zähe Fasern||Tough Fibers|mods|||A1
+biomancy:elastic_fibers||Elastische Fasern||Elastic Fibers|mods|||A1
+biomancy:organic_matter|die|Organische Masse||Biotic Matter|mods|||A1
+biomancy:nutrient_paste|die|Nährpaste||Nutrient Paste|mods|||A1
+biomancy:nutrient_bar|der|Nährriegel||Nutrient Bar|mods|||A1
+biomancy:bloomberry|die|Blütenbeere||Bloomberry|mods|||A1
+biomancy:regenerative_fluid|die|Regenerationsflüssigkeit||Regenerative Fluid|mods|||A1
+biomancy:bile|die|Galle||Bile|mods|||A1
+biomancy:despoil_sickle|der|Fleischplünderer||Flesh Plunderer|mods|||A1
+biomancy:vial|die|Organische Phiole||Organic Vial|mods|||A1
+biomancy:living_flesh|das|Lebende Fleisch||Living Flesh|mods|||A1
+biomancy:primordial_core|der|Urkern||Primordial Core|mods|||A1
+biomancy:bio_forge|die|Bio-Schmiede||Bio-Forge|mods|||A1
+biomancy:bio_lab|das|Biolabor||Bio-Lab|mods|||A1
+biomancy:injector|der|Injektor||Bio-Injector|mods|||A1
+biomancy:decomposer|der|Zersetzer||Decomposer|mods|||A1
+biomancy:digester|der|Verdauer||Digester|mods|||A1
+biomancy:primordial_cradle|die|Urwiege||Primordial Cradle|mods|||A1

@@ -1,0 +1,29 @@
+irons_spellbooks/root|Zauberbücher und Zaubersprüche|Hinter dieser Welt steckt mehr, als man auf den ersten Blick sieht. Beginnen Sie Ihr Studium der Magie.
+irons_spellbooks/spell_book_equip|Magie anlegen|Legen Sie ein Zauberbuch an, damit Sie Zauber wirken können.
+irons_spellbooks/spell_book_iron|Der eiserne Foliant|Stellen Sie den Eisengebundenen Foliant her, Ihr erstes Zauberbuch.
+irons_spellbooks/spell_book_gold|Das Buch des Lehrlings|Stellen Sie das Zauberbuch des Lehrlings her; es fasst schon einige Zauber mehr.
+irons_spellbooks/spell_book_diamond|Das verzauberte Zauberbuch|Stellen Sie ein verzaubertes Zauberbuch her, das auch fortgeschrittene Sprüche aufnimmt.
+irons_spellbooks/spell_book_rotten|Ein vermodertes Zauberbuch|Finden Sie ein vermodertes Zauberbuch; es lag offenbar sehr lange in einer Truhe.
+irons_spellbooks/spell_book_druidic|Der druidische Band|Erhalten Sie einen druidischen Band, der die Natur anruft.
+irons_spellbooks/spell_book_villager|Die Dorfbibel|Erhalten Sie eine Dorfbibel; die Bewohner halten sie für ein ernstes Buch.
+irons_spellbooks/spell_book_blaze|Eine Anleitung der Lohe|Erhalten Sie die Anleitung der Lohe, ein rätselhaftes Handbuch aus dem Nether.
+irons_spellbooks/spell_book_evoker|Das Grimoire der Beschwörung|Erhalten Sie das einzigartige Zauberbuch der Illager.
+irons_spellbooks/spell_book_dead_king|Das Buch des toten Königs|Erlangen Sie das Zauberbuch des toten Königs; es enthält Kniffe, die Lebende selten kennen.
+irons_spellbooks/spell_book_frostbranded|Gebrandmarkt vom Frost|Stellen Sie das Frostgebrannte Buch her, dessen Magie kalt wirkt.
+irons_spellbooks/spell_book_blood|Ein Stück von Ihnen selbst|Stellen Sie das vampirische Zauberbuch her; es verlangt einen Preis in Blut.
+irons_spellbooks/spell_book_dragon|Uralte Macht|Stellen Sie das Zauberbuch aus Drachenhaut her.
+irons_spellbooks/spell_book_netherite|Uraltes Wissen|Stellen Sie den Alten Kodex wieder her, ein Buch aus einer vergessenen Epoche.
+irons_spellbooks/staff_root|Der Zauberstab|Besorgen Sie sich einen Zauberstab als Werkzeug; mit ihm wirkt man Zauber schnell und gezielt.
+irons_spellbooks/staff_ice|Ein Eisstab|Bauen Sie einen Eisstab; er friert zusammen, was ihm im Weg steht.
+irons_spellbooks/staff_artificer|Der Stock des Artifex|Erlangen Sie den Stock des Artifex.
+irons_spellbooks/staff_lightning_rod|Ein elektrisierender Fund|Verwandeln Sie einen Blitzableiter in eine Blitzrute und überleben Sie hoffentlich das Ergebnis.
+irons_spellbooks/staff_pyrium|Uralter Ruf|Schmieden Sie aus Pyrium einen feurigen Stab.
+irons_spellbooks/staff_blood_staff|Der Blutstab|Erlangen Sie das Zepter des toten Königs.
+irons_spellbooks/make_inscription_table|Der Inschriftentisch|Stellen Sie einen Inschriftentisch her; hier lernen Sie, Zauber auf Schriftrollen zu bannen.
+irons_spellbooks/make_scroll_forge|Die Schriftrollenschmiede|Stellen Sie eine Schriftrollenschmiede her, in der Sie Zauber gezielt verbessern.
+irons_spellbooks/make_arcane_anvil|Der arkane Amboss|Stellen Sie einen Arkanen Amboss her; er verbindet Gegenstände mit Magie.
+irons_spellbooks/ink_root|Handwerkszeug des Schreibers|Beschaffen Sie sich irgendeine Tintensorte.
+irons_spellbooks/ink_legendary|Legendäre Tinte|Beschaffen Sie legendäre Tinte, die man nur selten findet.
+irons_spellbooks/make_wayward_compass|Ein Abenteuer beginnt|Stellen Sie einen Irrkompass her und finden Sie heraus, wohin er führt.
+irons_spellbooks/enter_catacombs|In den Katakomben|Betreten Sie die Katakomben; dort liegt Beute, aber auch viel Gefahr.
+irons_spellbooks/steal_from_wizard|Eine törichte Dummheit|Verärgern Sie einen Zauberer, indem Sie eine Kiste in seiner Nähe plündern.

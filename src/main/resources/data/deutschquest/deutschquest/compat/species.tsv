@@ -1,0 +1,36 @@
+# German names for species (hand-written; the mod itself ships no German). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+species:wraptor|der|Wraptor||Wraptor|mods|||A1
+species:deepfish|der|Tiefenfisch||Deepfish|mods|||A1
+species:stackatick|die|Stapelzecke||Stackatick|mods|||A1
+species:birt|der|Birt||Birt|mods|||A1
+species:limpet|die|Napfschnecke||Limpet|mods|||A1
+species:treeper|der|Treeper||Treeper|mods|||A1
+species:trooper|der|Trooper||Trooper|mods|||A1
+species:goober|der|Goober||Goober|mods|||A1
+species:cruncher|der|Cruncher||Cruncher|mods|||A1
+species:mammutilation|das|Mammutilation||Mammutilation|mods|||A1
+species:springling|der|Springling||Springling|mods|||A1
+species:ghoul|der|Ghul||Ghoul|mods|||A1
+species:droul|der|Droul||Droul|mods|||A1
+species:spectre|der|Spektralgeist||Spectre|mods|||A1
+species:wicked|der|Wicked||Wicked|mods|||A1
+species:bewereager|der|Bewereager||Bewereager|mods|||A1
+species:leaf_hanger|der|Blätterhänger||Leaf Hanger|mods|||A1
+species:cliff_hanger|der|Klippenhänger||Cliff Hanger|mods|||A1
+species:flaminco|das|Flaminco||Flaminco|mods|||A1
+species:ancient_pinecone|der|Uralte Tannenzapfen||Ancient Pinecone|mods|||A1
+species:youth_potion|der|Jugendtrank||Youth Potion|mods|||A1
+species:ghoul_tongue|die|Ghulzunge||Ghoul Tongue|mods|||A1
+species:spectralibur|die|Spectralibur||Spectralibur|mods|||A1
+species:werefang|der|Werfang||Werefang|mods|||A1
+species:crankbow|die|Kurbelarmbrust||Crankbow|mods|||A1
+species:harpoon|die|Harpune||Harpoon|mods|||A1
+species:smoke_bomb|die|Rauchbombe||Smoke Bomb|mods|||A1
+species:wicked_mask|die|Wicked-Maske||Wicked Mask|mods|||A1
+species:wicked_wax|das|Wicked-Wachs||Wicked Wax|mods|||A1
+species:birtday_cake_slice|das|Birtstagskuchen-Stück||Birtday Cake Slice|mods|||A1
+species:cracked_wraptor_egg|das|Gesprungene Wraptor-Ei||Cracked Wraptor Egg|mods|||A1
+species:deepfish_bucket|der|Eimer mit Tiefenfisch||Bucket of Deepfish|mods|||A1
+species:ricoshield|der|Ricoschild||Ricoshield|mods|||A1
+species:ichor_bottle|die|Ichorflasche||Ichor Bottle|mods|||A1

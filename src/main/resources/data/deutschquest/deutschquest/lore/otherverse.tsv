@@ -1,0 +1,6 @@
+# otherverse: story entries for structures (German, B2/C1). Names from tools/content/names_de.py.
+# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward
+# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)
+structure:otherverse:brazier|B2|Kohlenbecken|Am Wegesrand liegt „Kohlenbecken“. Es sieht aus, als sei hier schon lange niemand mehr gewesen, doch auf dem Boden findet man frische Spuren. Das ist ein Zeichen dafür, dass der Ort nicht ganz vergessen ist.|Welche Form passt: „Er tut so, als ... er krank.“|wäre|wäre/ist/war/wird|als + Konjunktiv II: irrealer Vergleich.|als + subj. II.|xp:30
+structure:otherverse:end_cottage|B2|Endhäuschen|Am Wegesrand liegt „Endhäuschen“. Es sieht aus, als sei hier schon lange niemand mehr gewesen, doch auf dem Boden findet man frische Spuren. Das ist ein Zeichen dafür, dass der Ort nicht ganz vergessen ist.|Welche Form passt: „Er tut so, als ... er krank.“|wäre|wäre/ist/war/wird|als + Konjunktiv II: irrealer Vergleich.|als + subj. II.|xp:30
+# END generated structure entries

@@ -1,0 +1,28 @@
+# German names for regions_unexplored (hand-written; the mod itself ships no German). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+regions_unexplored:redwood_log|der|Mammutbaumstamm||Redwood Log|mods|||A1
+regions_unexplored:kapok_log|der|Kapokstamm||Kapok Log|mods|||A1
+regions_unexplored:socotra_log|der|Sokotra-Stamm||Socotra Log|mods|||A1
+regions_unexplored:eucalyptus_log|der|Eukalyptusstamm||Eucalyptus Log|mods|||A1
+regions_unexplored:maple_log|der|Ahornstamm||Maple Log|mods|||A1
+regions_unexplored:magnolia_log|der|Magnolienstamm||Magnolia Log|mods|||A1
+regions_unexplored:baobab_log|der|Baobabstamm||Baobab Log|mods|||A1
+regions_unexplored:cypress_log|der|Zypressenstamm||Cypress Log|mods|||A1
+regions_unexplored:willow_log|der|Weidenstamm||Willow Log|mods|||A1
+regions_unexplored:blackwood_log|der|Schwarzholzstamm||Blackwood Log|mods|||A1
+regions_unexplored:brimwood_log|der|Glutholzstamm||Brimwood Log|mods|||A1
+regions_unexplored:palm_log|der|Palmenstamm||Palm Log|mods|||A1
+regions_unexplored:pine_log|der|Kiefernstamm||Pine Log|mods|||A1
+regions_unexplored:larch_log|der|Lärchenstamm||Larch Log|mods|||A1
+regions_unexplored:mauve_log|der|Malvenstamm||Mauve Log|mods|||A1
+regions_unexplored:joshua_log|der|Joshuabaumstamm||Joshua Log|mods|||A1
+regions_unexplored:hibiscus|die|Hibiskusblüte||Hibiscus|mods|||A1
+regions_unexplored:daisy|das|Gänseblümchen||Daisy|mods|||A1
+regions_unexplored:white_snowbelle|die|Weiße Schneeglocke||White Snowbelle|mods|||A1
+regions_unexplored:dorcel|die|Dorcel-Blume||Dorcel|mods|||A1
+regions_unexplored:blue_bioshroom|der|Blaue Biopilz||Blue Bioshroom|mods|||A1
+regions_unexplored:green_bioshroom|der|Grüne Biopilz||Green Bioshroom|mods|||A1
+regions_unexplored:cattail|der|Rohrkolben||Cattail|mods|||A1
+regions_unexplored:dropleaf|das|Tropfenblatt||Dropleaf|mods|||A1
+regions_unexplored:flowering_lily_pad|das|Blühende Seerosenblatt||Flowering Lily Pad|mods|||A1
+regions_unexplored:kapok_vines|die|Kapokranken||Kapok Vines|mods|||A1

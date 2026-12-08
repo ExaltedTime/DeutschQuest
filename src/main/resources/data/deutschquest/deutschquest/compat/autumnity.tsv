@@ -1,0 +1,105 @@
+# German names for autumnity: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+autumnity:boat|das|Boot||Boat|mods|||A1
+autumnity:snail|die|Schnecke||Snail|mods|||A1
+autumnity:turkey||Truthahn||Turkey|mods|||A1
+autumnity:turkey_egg||Geworfenes Truthahnei||Thrown Turkey Egg|mods|||A1
+autumnity:maple_boat||Ahornholzboot||Maple Boat|mods|||A1
+autumnity:sap_bottle|die|Saftflasche||Sap Bottle|mods|||A1
+autumnity:syrup_bottle|die|Sirupflasche||Syrup Bottle|mods|||A1
+autumnity:foul_berries||Faulbeeren||Foul Berries|mods|||A1
+autumnity:foul_berry_pips||Faulbeerkerne||Foul Berry Pips|mods|||A1
+autumnity:foul_soup||Faulsuppe||Foul Soup|mods|||A1
+autumnity:pumpkin_bread||Kürbisbrot||Pumpkin Bread|mods|||A1
+autumnity:snail_shell_piece|das|Schneckenhausfragment||Snail Shell Piece|mods|||A1
+autumnity:snail_shell_chestplate||Schneckenhaus||Snail Shell Chestplate|mods|||A1
+autumnity:turkey_egg||Truthahnei||Turkey Egg|mods|||A1
+autumnity:turkey_piece||Rohe Truthahnkeule||Raw Turkey Piece|mods|||A1
+autumnity:cooked_turkey_piece||Gekochte Truthahnkeule||Cooked Turkey Piece|mods|||A1
+autumnity:maple_leaf_banner_pattern|die|Bannervorlage||Banner Pattern|mods|||A1
+autumnity:swirl_banner_pattern|die|Bannervorlage||Banner Pattern|mods|||A1
+autumnity:snail_goo|der|Schneckenschleim||Snail Goo|mods|||A1
+autumnity:snail_goo_block|der|Schneckenschleimblock||Snail Goo Block|mods|||A1
+autumnity:pancake|das|Pfannkuchen||Pancake|mods|||A1
+autumnity:foul_berry_bush_pips||Faulbeerkerne||Foul Berry Pips|mods|||A1
+autumnity:foul_berry_bush|der|Faulbeerstrauch||Foul Berry Bush|mods|||A1
+autumnity:tall_foul_berry_bush|der|Hoher Faulbeerstrauch||Tall Foul Berry Bush|mods|||A1
+autumnity:autumn_crocus||Herbstzeitlose||Autumn Crocus|mods|||A1
+autumnity:potted_autumn_crocus||Eingetopfte Herbstzeitlose||Potted Autumn Crocus|mods|||A1
+autumnity:turkey||Rohes Truthahnfleisch||Raw Turkey|mods|||A1
+autumnity:cooked_turkey||Gekochtes Truthahnfleisch||Cooked Turkey|mods|||A1
+autumnity:large_pumpkin_slice||Große Kürbisscheibe||Large Pumpkin Slice|mods|||A1
+autumnity:carved_large_pumpkin_slice||Geschnitzte große Kürbisscheibe||Carved Large Pumpkin Slice|mods|||A1
+autumnity:large_jack_o_lantern_slice||Große Kürbislaternenscheibe||Large Jack o'Lantern Slice|mods|||A1
+autumnity:soul_jack_o_lantern|die|Seelenkürbislaterne||Soul Jack o'Lantern|mods|||A1
+autumnity:large_soul_jack_o_lantern_slice||Große Seelenkürbislaternenscheibe||Large Soul Jack o'Lantern Slice|mods|||A1
+autumnity:redstone_jack_o_lantern|die|Redstone-Kürbislaterne||Redstone Jack o'Lantern|mods|||A1
+autumnity:large_redstone_jack_o_lantern_slice||Große Redstone-Kürbislaternenscheibe||Large Redstone Jack o'Lantern Slice|mods|||A1
+autumnity:snail_shell_block|der|Schneckenhausblock||Snail Shell Block|mods|||A1
+autumnity:snail_shell_bricks|der|Schneckenhausziegel||Snail Shell Bricks|mods|||A1
+autumnity:snail_shell_brick_stairs|die|Schneckenhausziegeltreppe||Snail Shell Brick Stairs|mods|||A1
+autumnity:snail_shell_brick_slab|die|Schneckenhausziegelstufe||Snail Shell Brick Slab|mods|||A1
+autumnity:snail_shell_brick_vertical_slab|die|Vertikale Schneckenhausziegelstufe||Snail Shell Brick Vertical Slab|mods|||A1
+autumnity:snail_shell_brick_wall||Schneckenhausziegelmauer||Snail Shell Brick Wall|mods|||A1
+autumnity:chiseled_snail_shell_bricks|der|Gemeißelte Schneckenhausziegel||Chiseled Snail Shell Bricks|mods|||A1
+autumnity:snail_shell_tiles||Schneckenhausfliesen||Snail Shell Tiles|mods|||A1
+autumnity:snail_shell_tile_stairs||Schneckenhausfliesentreppe||Snail Shell Tile Stairs|mods|||A1
+autumnity:snail_shell_tile_slab|die|Schneckenhausfliesenstufe||Snail Shell Tile Slab|mods|||A1
+autumnity:snail_shell_tile_vertical_slab|die|Vertikale Schneckenhausfliesenstufe||Snail Shell Tile Vertical Slab|mods|||A1
+autumnity:snail_shell_tile_wall||Schneckenhausfliesenmauer||Snail Shell Tile Wall|mods|||A1
+autumnity:maple_log|der|Ahornstamm||Maple Log|mods|||A1
+autumnity:maple_wood||Ahornholz||Maple Wood|mods|||A1
+autumnity:stripped_maple_log|der|Entrindeter Ahornstamm||Stripped Maple Log|mods|||A1
+autumnity:stripped_maple_wood||Entrindetes Ahornholz||Stripped Maple Wood|mods|||A1
+autumnity:sappy_maple_log|der|Harziger Ahornstamm||Sappy Maple Log|mods|||A1
+autumnity:sappy_maple_wood||Harziges Ahornholz||Sappy Maple Wood|mods|||A1
+autumnity:maple_branch|der|Ahornzweig||Maple Branch|mods|||A1
+autumnity:long_maple_branch|der|Langer Ahornzweig||Long Maple Branch|mods|||A1
+autumnity:maple_planks|der|Ahornholzbretter||Maple Planks|mods|||A1
+autumnity:maple_stairs||Ahornholztreppe||Maple Stairs|mods|||A1
+autumnity:maple_slab|die|Ahornholzstufe||Maple Slab|mods|||A1
+autumnity:maple_pressure_plate||Ahornholzdruckplatte||Maple Pressure Plate|mods|||A1
+autumnity:maple_button||Ahornholzknopf||Maple Button|mods|||A1
+autumnity:maple_fence||Ahornholzzaun||Maple Fence|mods|||A1
+autumnity:maple_fence_gate||Ahornholzzauntor||Maple Fence Gate|mods|||A1
+autumnity:maple_door||Ahornholztür||Maple Door|mods|||A1
+autumnity:maple_trapdoor||Ahornholzfalltür||Maple Trapdoor|mods|||A1
+autumnity:maple_sign|der|Ahornholzschild||Maple Sign|mods|||A1
+autumnity:maple_wall_sign|der|Ahornholzwandschild||Maple Wall Sign|mods|||A1
+autumnity:maple_leaves||Ahornlaub||Maple Leaves|mods|||A1
+autumnity:yellow_maple_leaves||Gelbes Ahornlaub||Yellow Maple Leaves|mods|||A1
+autumnity:orange_maple_leaves||Oranges Ahornlaub||Orange Maple Leaves|mods|||A1
+autumnity:red_maple_leaves||Rotes Ahornlaub||Red Maple Leaves|mods|||A1
+autumnity:maple_sapling|der|Ahornsetzling||Maple Sapling|mods|||A1
+autumnity:yellow_maple_sapling|der|Gelber Ahornsetzling||Yellow Maple Sapling|mods|||A1
+autumnity:orange_maple_sapling|der|Oranger Ahornsetzling||Orange Maple Sapling|mods|||A1
+autumnity:red_maple_sapling|der|Roter Ahornsetzling||Red Maple Sapling|mods|||A1
+autumnity:potted_maple_sapling|der|Eingetopfter Ahornsetzling||Potted Maple Sapling|mods|||A1
+autumnity:potted_yellow_maple_sapling|der|Eingetopfter gelber Ahornsetzling||Potted Yellow Maple Sapling|mods|||A1
+autumnity:potted_orange_maple_sapling|der|Eingetopfter orangener Ahornsetzling||Potted Orange Maple Sapling|mods|||A1
+autumnity:potted_red_maple_sapling|der|Eingetopfter roter Ahornsetzling||Potted Red Maple Sapling|mods|||A1
+autumnity:maple_leaf_carpet||Ahornlaubteppich||Maple Leaf Carpet|mods|||A1
+autumnity:yellow_maple_leaf_carpet||Gelber Ahornlaubteppich||Yellow Maple Leaf Carpet|mods|||A1
+autumnity:orange_maple_leaf_carpet||Orangener Ahornlaubteppich||Orange Maple Leaf Carpet|mods|||A1
+autumnity:red_maple_leaf_carpet||Roter Ahornlaubteppich||Red Maple Leaf Carpet|mods|||A1
+autumnity:maple_vertical_slab|die|Vertikale Ahornholzstufe||Maple Vertical Slab|mods|||A1
+autumnity:vertical_maple_planks|der|Vertikale Ahornholzbretter||Vertical Maple Planks|mods|||A1
+autumnity:maple_bookshelf|das|Ahornholzbücherregal||Maple Bookshelf|mods|||A1
+autumnity:maple_ladder|die|Ahornholzleiter||Maple Ladder|mods|||A1
+autumnity:foul_berry_sack||Faulbeersack||Foul Berry Sack|mods|||A1
+autumnity:potted_foul_berries||Eingetopfte Faulbeeren||Potted Foul Berries|mods|||A1
+autumnity:maple_beehive|der|Ahornholzbienenstock||Maple Beehive|mods|||A1
+autumnity:maple_post||Ahornholzpfahl||Maple Post|mods|||A1
+autumnity:stripped_maple_post||Entrindeter Ahornholzpfahl||Stripped Maple Post|mods|||A1
+autumnity:maple_chest|die|Ahornholztruhe||Maple Chest|mods|||A1
+autumnity:trapped_maple_chest|die|Redstone-Ahornholztruhe||Trapped Maple Chest|mods|||A1
+autumnity:maple_hedge||Ahornhecke||Maple Hedge|mods|||A1
+autumnity:yellow_maple_hedge||Gelbe Ahornhecke||Yellow Maple Hedge|mods|||A1
+autumnity:orange_maple_hedge||Orange Ahornhecke||Orange Maple Hedge|mods|||A1
+autumnity:red_maple_hedge||Rote Ahornhecke||Red Maple Hedge|mods|||A1
+autumnity:ender_jack_o_lantern|die|Enderkürbislaterne||Ender Jack o'Lantern|mods|||A1
+autumnity:large_ender_jack_o_lantern_slice||Große Enderkürbislaternenscheibe||Large Ender Jack o'Lantern Slice|mods|||A1
+autumnity:cupric_jack_o_lantern|die|Fluchkürbislaterne||Cupric Jack o'Lantern|mods|||A1
+autumnity:large_cupric_jack_o_lantern_slice||Große Fluchkürbislaternenscheibe||Large Cupric Jack o'Lantern Slice|mods|||A1
+autumnity:turkey_egg_crate|die|Truthahneikiste||Turkey Egg Crate|mods|||A1
+autumnity:slime|der|Schleim||Slime|mods|||A1

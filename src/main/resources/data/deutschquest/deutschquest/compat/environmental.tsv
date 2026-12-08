@@ -1,0 +1,311 @@
+# German names for environmental: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+environmental:duck|die|Ente||Duck|mods|||A1
+environmental:butterfly|der|Schmetterling||Butterfly|mods|||A1
+environmental:deer|der|Hirsch||Deer|mods|||A1
+environmental:fennec_fox||Fennek||Fennec Fox|mods|||A1
+environmental:duck_egg||Geworfenes Entenei||Thrown Duck Egg|mods|||A1
+environmental:mud_ball||Schlammball||Mud Ball|mods|||A1
+environmental:wanderer_boots||Stiefel des Wanderers||Wanderer Boots|mods|||A1
+environmental:architect_belt||Gürtel des Architekten||Architect Belt|mods|||A1
+environmental:healer_pouch||Tasche des Heilers||Healer Pouch|mods|||A1
+environmental:thief_hood||Kapuze des Diebes||Thief Hood|mods|||A1
+environmental:executioner_cleaver||Hackmesser des Henkers||Executioner Cleaver|mods|||A1
+environmental:yak_hair||Yakhaare||Yak Hair|mods|||A1
+environmental:yak_pants||Yakhaarhose||Yak Pants|mods|||A1
+environmental:cattail_seeds||Rohrkolbensamen||Cattail Seeds|mods|||A1
+environmental:venison||Rohes Rehfleisch||Raw Venison|mods|||A1
+environmental:cooked_venison||Gebratenes Rehfleisch||Cooked Venison|mods|||A1
+environmental:duck||Rohes Entenfleisch||Raw Duck|mods|||A1
+environmental:cooked_duck||Gebratenes Entenfleisch||Cooked Duck|mods|||A1
+environmental:duck_egg||Entenei||Duck Egg|mods|||A1
+environmental:fried_egg||Spiegelei||Fried Egg|mods|||A1
+environmental:scrambled_eggs||Rührei||Scrambled Eggs|mods|||A1
+environmental:slabfish_bucket|der|Slabfischeimer||Bucket of Slabfish|mods|||A1
+environmental:koi_bucket|der|Koieimer||Bucket of Koi|mods|||A1
+environmental:bottled_butterfly|die|Schmetterlingsflasche||Bottled Butterfly|mods|||A1
+environmental:mud_ball||Schlammklumpen||Mud Ball|mods|||A1
+environmental:smooth_mud|der|Schlammziegel||Smooth Mud|mods|||A1
+environmental:mud_bucket|der|Schlammeimer||Mud Bucket|mods|||A1
+environmental:cherries|das|Kirschen||Cherries|mods|||A1
+environmental:plum_pie|das|Kirschkuchen||Plum Pie|mods|||A1
+environmental:apple_pie|das|Apfelkuchen||Apple Pie|mods|||A1
+environmental:truffle||Trüffel||Truffle|mods|||A1
+environmental:truffle_mash||Trüffelpüree||Truffle Mash|mods|||A1
+environmental:truffle_pie||Trüffeltorte||Truffle Pie|mods|||A1
+environmental:willow_boat||Weidenholzboot||Willow Boat|mods|||A1
+environmental:plum_boat|das|Kirschholzboot||Plum Boat|mods|||A1
+environmental:wisteria_boat||Glyzinenholzboot||Wisteria Boat|mods|||A1
+environmental:music_disc_slabrave|die|Schallplatte||Music Disc|mods|||A1
+environmental:music_disc_leaving_home|die|Schallplatte||Music Disc|mods|||A1
+environmental:kiln||Brennofen||Kiln|mods|||A1
+environmental:sawmill||Sägewerk||Sawmill|mods|||A1
+environmental:mud|der|Schlammblock||Mud|mods|||A1
+environmental:smooth_mud|der|Schlammziegel||Smooth Mud|mods|||A1
+environmental:smooth_mud_slab|die|Schlammziegelstufe||Smooth Mud Slab|mods|||A1
+environmental:smooth_mud_stairs|die|Schlammziegeltreppe||Smooth Mud Stairs|mods|||A1
+environmental:smooth_mud_wall|die|Schlammziegelmauer||Smooth Mud Wall|mods|||A1
+environmental:smooth_mud_vertical_slab|die|Vertikale Schlammziegelstufe||Smooth Mud Vertical Slab|mods|||A1
+environmental:chiseled_mud_bricks|der|Gemeißelte Schlammziegel||Chiseled Mud Bricks|mods|||A1
+environmental:slabfish_effigy||Slabfischgötze||Slabfish Effigy|mods|||A1
+environmental:chiseled_bricks||Gemeißelte Ziegelsteine||Chiseled Bricks|mods|||A1
+environmental:willow_planks|der|Weidenholzbretter||Willow Planks|mods|||A1
+environmental:willow_slab|die|Weidenholzstufe||Willow Slab|mods|||A1
+environmental:willow_stairs||Weidenholztreppe||Willow Stairs|mods|||A1
+environmental:willow_fence||Weidenholzzaun||Willow Fence|mods|||A1
+environmental:willow_fence_gate||Weidenholzzauntor||Willow Fence Gate|mods|||A1
+environmental:willow_pressure_plate||Weidenholzdruckplatte||Willow Pressure Plate|mods|||A1
+environmental:willow_door||Weidenholztür||Willow Door|mods|||A1
+environmental:willow_trapdoor||Weidenholzfalltür||Willow Trapdoor|mods|||A1
+environmental:willow_button||Weidenholzknopf||Willow Button|mods|||A1
+environmental:willow_bookshelf|das|Weidenholzbücherregal||Willow Bookshelf|mods|||A1
+environmental:willow_ladder|die|Weidenholzleiter||Willow Ladder|mods|||A1
+environmental:willow_log|der|Weidenstamm||Willow Log|mods|||A1
+environmental:willow_wood||Weidenholz||Willow Wood|mods|||A1
+environmental:stripped_willow_log|der|Entrindeter Weidenstamm||Stripped Willow Log|mods|||A1
+environmental:stripped_willow_wood||Entrindetes Weidenholz||Stripped Willow Wood|mods|||A1
+environmental:willow_sapling|der|Weidensetzling||Willow Sapling|mods|||A1
+environmental:willow_leaves||Weidenlaub||Willow Leaves|mods|||A1
+environmental:hanging_willow_leaves||Hängendes Weidenlaub||Hanging Willow Leaves|mods|||A1
+environmental:vertical_willow_planks|der|Vertikale Weidenholzbretter||Vertical Willow Planks|mods|||A1
+environmental:willow_vertical_slab|die|Vertikale Weidenholzstufe||Willow Vertical Slab|mods|||A1
+environmental:willow_leaf_carpet||Weidenlaubteppich||Willow Leaf Carpet|mods|||A1
+environmental:potted_willow_sapling|der|Eingetopfter Weidensetzling||Potted Willow Sapling|mods|||A1
+environmental:willow_sign|der|Weidenholzschild||Willow Sign|mods|||A1
+environmental:willow_chest|die|Weidenholztruhe||Willow Chest|mods|||A1
+environmental:willow_trapped_chest|die|Redstone-Weidenholztruhe||Willow Trapped Chest|mods|||A1
+environmental:willow_post||Weidenholzpfahl||Willow Post|mods|||A1
+environmental:stripped_willow_post||Entrindeter Weidenholzpfahl||Stripped Willow Post|mods|||A1
+environmental:willow_hedge||Weidenhecke||Willow Hedge|mods|||A1
+environmental:willow_beehive|der|Weidenholzbienenstock||Willow Beehive|mods|||A1
+environmental:plum_planks|der|Kirschholzbretter||Plum Planks|mods|||A1
+environmental:plum_slab|die|Kirschholzstufe||Plum Slab|mods|||A1
+environmental:plum_stairs|die|Kirschholztreppe||Plum Stairs|mods|||A1
+environmental:plum_fence|der|Kirschholzzaun||Plum Fence|mods|||A1
+environmental:plum_fence_gate||Kirschholzzauntor||Plum Fence Gate|mods|||A1
+environmental:plum_pressure_plate|die|Kirschholzdruckplatte||Plum Pressure Plate|mods|||A1
+environmental:plum_door|die|Kirschholztür||Plum Door|mods|||A1
+environmental:plum_trapdoor|die|Kirschholzfalltür||Plum Trapdoor|mods|||A1
+environmental:plum_button|der|Kirschholzknopf||Plum Button|mods|||A1
+environmental:plum_bookshelf|das|Kirschholzbücherregal||Plum Bookshelf|mods|||A1
+environmental:plum_ladder|die|Kirschholzleiter||Plum Ladder|mods|||A1
+environmental:plum_log|der|Kirschstamm||Plum Log|mods|||A1
+environmental:plum_wood|das|Kirschholz||Plum Wood|mods|||A1
+environmental:stripped_plum_log|der|Entrindeter Kirschstamm||Stripped Plum Log|mods|||A1
+environmental:stripped_plum_wood|das|Entrindetes Kirschholz||Stripped Plum Wood|mods|||A1
+environmental:plum_sapling|der|Kirschsetzling||Plum Sapling|mods|||A1
+environmental:plum_leaves|das|Kirschlaub||Plum Leaves|mods|||A1
+environmental:vertical_plum_planks|der|Vertikale Kirschholzbretter||Vertical Plum Planks|mods|||A1
+environmental:plum_vertical_slab|die|Vertikale Kirschholzstufe||Plum Vertical Slab|mods|||A1
+environmental:plum_leaf_carpet||Kirschlaubteppich||Plum Leaf Carpet|mods|||A1
+environmental:potted_plum_sapling|der|Eingetopfter Kirschsetzling||Potted Plum Sapling|mods|||A1
+environmental:plum_sign|der|Kirschholzschild||Plum Sign|mods|||A1
+environmental:plum_chest|die|Kirschholztruhe||Plum Chest|mods|||A1
+environmental:plum_trapped_chest|die|Redstone-Kirschholztruhe||Plum Trapped Chest|mods|||A1
+environmental:plum_post||Kirschholzpfahl||Plum Post|mods|||A1
+environmental:stripped_plum_post||Entrindeter Kirschholzpfahl||Stripped Plum Post|mods|||A1
+environmental:plum_hedge||Kirschhecke||Plum Hedge|mods|||A1
+environmental:plum_beehive|der|Kirschholzbienenstock||Plum Beehive|mods|||A1
+environmental:wisteria_log|der|Glyzinenstamm||Wisteria Log|mods|||A1
+environmental:stripped_wisteria_log|der|Entrindeter Glyzinenstamm||Stripped Wisteria Log|mods|||A1
+environmental:wisteria_wood||Glyzinenholz||Wisteria Wood|mods|||A1
+environmental:stripped_wisteria_wood||Entrindetes Glyzinenholz||Stripped Wisteria Wood|mods|||A1
+environmental:wisteria_planks|der|Glyzinenholzbretter||Wisteria Planks|mods|||A1
+environmental:wisteria_stairs||Glyzinenholztreppe||Wisteria Stairs|mods|||A1
+environmental:wisteria_slab|die|Glyzinenholzstufe||Wisteria Slab|mods|||A1
+environmental:wisteria_fence||Glyzinenholzzaun||Wisteria Fence|mods|||A1
+environmental:wisteria_fence_gate||Glyzinenholzzauntor||Wisteria Fence Gate|mods|||A1
+environmental:wisteria_door||Glyzinenholztür||Wisteria Door|mods|||A1
+environmental:wisteria_trapdoor||Glyzinenholzfalltür||Wisteria Trapdoor|mods|||A1
+environmental:wisteria_button||Glyzinenholzknopf||Wisteria Button|mods|||A1
+environmental:wisteria_pressure_plate||Glyzinenholzdruckplatte||Wisteria Pressure Plate|mods|||A1
+environmental:wisteria_sign|der|Glyzinenholzschild||Wisteria Sign|mods|||A1
+environmental:wisteria_bookshelf|das|Glyzinenholzbücherregal||Wisteria Bookshelf|mods|||A1
+environmental:wisteria_ladder|die|Glyzinenholzleiter||Wisteria Ladder|mods|||A1
+environmental:vertical_wisteria_planks|der|Vertikale Glyzinenholzbretter||Vertical Wisteria Planks|mods|||A1
+environmental:wisteria_vertical_slab|die|Vertikale Glyzinenholzstufe||Wisteria Vertical Slab|mods|||A1
+environmental:wisteria_chest|die|Glyzinenholztruhe||Wisteria Chest|mods|||A1
+environmental:wisteria_trapped_chest|die|Redstone-Glyzinenholztruhe||Wisteria Trapped Chest|mods|||A1
+environmental:wisteria_post||Glyzinenholzpfahl||Wisteria Post|mods|||A1
+environmental:stripped_wisteria_post||Entrindeter Glyzinenholzpfahl||Stripped Wisteria Post|mods|||A1
+environmental:wisteria_beehive|der|Glyzinenholzbienenstock||Wisteria Beehive|mods|||A1
+environmental:blue_wisteria_leaves||Blaues Glyzinenlaub||Blue Wisteria Leaves|mods|||A1
+environmental:pink_wisteria_leaves||Rosa Glyzinenlaub||Pink Wisteria Leaves|mods|||A1
+environmental:purple_wisteria_leaves||Violettes Glyzinenlaub||Purple Wisteria Leaves|mods|||A1
+environmental:white_wisteria_leaves||Weißes Glyzinenlaub||White Wisteria Leaves|mods|||A1
+environmental:blue_hanging_wisteria_leaves||Blaues hängendes Glyzinenlaub||Blue Hanging Wisteria Leaves|mods|||A1
+environmental:pink_hanging_wisteria_leaves||Rosa hängendes Glyzinenlaub||Pink Hanging Wisteria Leaves|mods|||A1
+environmental:purple_hanging_wisteria_leaves||Violettes hängendes Glyzinenlaub||Purple Hanging Wisteria Leaves|mods|||A1
+environmental:white_hanging_wisteria_leaves||Weißes hängendes Glyzinenlaub||White Hanging Wisteria Leaves|mods|||A1
+environmental:blue_wisteria_sapling|der|Blauer Glyzinensetzling||Blue Wisteria Sapling|mods|||A1
+environmental:pink_wisteria_sapling|der|Rosa Glyzinensetzling||Pink Wisteria Sapling|mods|||A1
+environmental:purple_wisteria_sapling|der|Violetter Glyzinensetzling||Purple Wisteria Sapling|mods|||A1
+environmental:white_wisteria_sapling|der|Weißer Glyzinensetzling||White Wisteria Sapling|mods|||A1
+environmental:blue_wisteria_leaf_carpet||Blauer Glyzinenlaubteppich||Blue Wisteria Leaf Carpet|mods|||A1
+environmental:pink_wisteria_leaf_carpet||Rosa Glyzinenlaubteppich||Pink Wisteria Leaf Carpet|mods|||A1
+environmental:purple_wisteria_leaf_carpet||Violetter Glyzinenlaubteppich||Purple Wisteria Leaf Carpet|mods|||A1
+environmental:white_wisteria_leaf_carpet||Weißer Glyzinenlaubteppich||White Wisteria Leaf Carpet|mods|||A1
+environmental:blue_wisteria_hedge||Blaue Glyzinenhecke||Blue Wisteria Hedge|mods|||A1
+environmental:pink_wisteria_hedge||Rosa Glyzinenhecke||Pink Wisteria Hedge|mods|||A1
+environmental:purple_wisteria_hedge||Violette Glyzinenhecke||Purple Wisteria Hedge|mods|||A1
+environmental:white_wisteria_hedge||Weiße Glyzinenhecke||White Wisteria Hedge|mods|||A1
+environmental:terracotta_bricks|der|Keramikziegel||Terracotta Bricks|mods|||A1
+environmental:white_terracotta_bricks|der|Weiße Keramikziegel||White Terracotta Bricks|mods|||A1
+environmental:orange_terracotta_bricks|der|Orange Keramikziegel||Orange Terracotta Bricks|mods|||A1
+environmental:magenta_terracotta_bricks|der|Magenta Keramikziegel||Magenta Terracotta Bricks|mods|||A1
+environmental:light_blue_terracotta_bricks|der|Hellblaue Keramikziegel||Light Blue Terracotta Bricks|mods|||A1
+environmental:yellow_terracotta_bricks|der|Gelbe Keramikziegel||Yellow Terracotta Bricks|mods|||A1
+environmental:lime_terracotta_bricks|der|Hellgrüne Keramikziegel||Lime Terracotta Bricks|mods|||A1
+environmental:pink_terracotta_bricks|der|Rosa Keramikziegel||Pink Terracotta Bricks|mods|||A1
+environmental:gray_terracotta_bricks|der|Graue Keramikziegel||Gray Terracotta Bricks|mods|||A1
+environmental:light_gray_terracotta_bricks|der|Hellgraue Keramikziegel||Light Gray Terracotta Bricks|mods|||A1
+environmental:cyan_terracotta_bricks|der|Türkise Keramikziegel||Cyan Terracotta Bricks|mods|||A1
+environmental:purple_terracotta_bricks|der|Violette Keramikziegel||Purple Terracotta Bricks|mods|||A1
+environmental:blue_terracotta_bricks|der|Blaue Keramikziegel||Blue Terracotta Bricks|mods|||A1
+environmental:brown_terracotta_bricks|der|Braune Keramikziegel||Brown Terracotta Bricks|mods|||A1
+environmental:green_terracotta_bricks|der|Grüne Keramikziegel||Green Terracotta Bricks|mods|||A1
+environmental:red_terracotta_bricks|der|Rote Keramikziegel||Red Terracotta Bricks|mods|||A1
+environmental:black_terracotta_bricks|der|Schwarze Keramikziegel||Black Terracotta Bricks|mods|||A1
+environmental:terracotta_brick_stairs|die|Keramikziegeltreppe||Terracotta Brick Stairs|mods|||A1
+environmental:white_terracotta_brick_stairs|die|Weiße Keramikziegeltreppe||White Terracotta Brick Stairs|mods|||A1
+environmental:orange_terracotta_brick_stairs|die|Orange Keramikziegeltreppe||Orange Terracotta Brick Stairs|mods|||A1
+environmental:magenta_terracotta_brick_stairs|die|Magenta Keramikziegeltreppe||Magenta Terracotta Brick Stairs|mods|||A1
+environmental:light_blue_terracotta_brick_stairs|die|Hellblaue Keramikziegeltreppe||Light Blue Terracotta Brick Stairs|mods|||A1
+environmental:yellow_terracotta_brick_stairs|die|Gelbe Keramikziegeltreppe||Yellow Terracotta Brick Stairs|mods|||A1
+environmental:lime_terracotta_brick_stairs|die|Hellgrüne Keramikziegeltreppe||Lime Terracotta Brick Stairs|mods|||A1
+environmental:pink_terracotta_brick_stairs|die|Rosa Keramikziegeltreppe||Pink Terracotta Brick Stairs|mods|||A1
+environmental:gray_terracotta_brick_stairs|die|Graue Keramikziegeltreppe||Gray Terracotta Brick Stairs|mods|||A1
+environmental:light_gray_terracotta_brick_stairs|die|Hellgraue Keramikziegeltreppe||Light Gray Terracotta Brick Stairs|mods|||A1
+environmental:cyan_terracotta_brick_stairs|die|Türkise Keramikziegeltreppe||Cyan Terracotta Brick Stairs|mods|||A1
+environmental:purple_terracotta_brick_stairs|die|Violette Keramikziegeltreppe||Purple Terracotta Brick Stairs|mods|||A1
+environmental:blue_terracotta_brick_stairs|die|Blaue Keramikziegeltreppe||Blue Terracotta Brick Stairs|mods|||A1
+environmental:brown_terracotta_brick_stairs|die|Braune Keramikziegeltreppe||Brown Terracotta Brick Stairs|mods|||A1
+environmental:green_terracotta_brick_stairs|die|Grüne Keramikziegeltreppe||Green Terracotta Brick Stairs|mods|||A1
+environmental:red_terracotta_brick_stairs|die|Rote Keramikziegeltreppe||Red Terracotta Brick Stairs|mods|||A1
+environmental:black_terracotta_brick_stairs|die|Schwarze Keramikziegeltreppe||Black Terracotta Brick Stairs|mods|||A1
+environmental:terracotta_brick_slab|die|Keramikziegelstufe||Terracotta Brick Slab|mods|||A1
+environmental:white_terracotta_brick_slab|die|Weiße Keramikziegelstufe||White Terracotta Brick Slab|mods|||A1
+environmental:orange_terracotta_brick_slab|die|Orange Keramikziegelstufe||Orange Terracotta Brick Slab|mods|||A1
+environmental:magenta_terracotta_brick_slab|die|Magenta Keramikziegelstufe||Magenta Terracotta Brick Slab|mods|||A1
+environmental:light_blue_terracotta_brick_slab|die|Hellblaue Keramikziegelstufe||Light Blue Terracotta Brick Slab|mods|||A1
+environmental:yellow_terracotta_brick_slab|die|Gelbe Keramikziegelstufe||Yellow Terracotta Brick Slab|mods|||A1
+environmental:lime_terracotta_brick_slab|die|Hellgrüne Keramikziegelstufe||Lime Terracotta Brick Slab|mods|||A1
+environmental:pink_terracotta_brick_slab|die|Rosa Keramikziegelstufe||Pink Terracotta Brick Slab|mods|||A1
+environmental:gray_terracotta_brick_slab|die|Graue Keramikziegelstufe||Gray Terracotta Brick Slab|mods|||A1
+environmental:light_gray_terracotta_brick_slab|die|Hellgraue Keramikziegelstufe||Light Gray Terracotta Brick Slab|mods|||A1
+environmental:cyan_terracotta_brick_slab|die|Türkise Keramikziegelstufe||Cyan Terracotta Brick Slab|mods|||A1
+environmental:purple_terracotta_brick_slab|die|Violette Keramikziegelstufe||Purple Terracotta Brick Slab|mods|||A1
+environmental:blue_terracotta_brick_slab|die|Blaue Keramikziegelstufe||Blue Terracotta Brick Slab|mods|||A1
+environmental:brown_terracotta_brick_slab|die|Braune Keramikziegelstufe||Brown Terracotta Brick Slab|mods|||A1
+environmental:green_terracotta_brick_slab|die|Grüne Keramikziegelstufe||Green Terracotta Brick Slab|mods|||A1
+environmental:red_terracotta_brick_slab|die|Rote Keramikziegelstufe||Red Terracotta Brick Slab|mods|||A1
+environmental:black_terracotta_brick_slab|die|Schwarze Keramikziegelstufe||Black Terracotta Brick Slab|mods|||A1
+environmental:terracotta_brick_vertical_slab|die|Vertikale Keramikziegelstufe||Terracotta Brick Vertical Slab|mods|||A1
+environmental:white_terracotta_brick_vertical_slab|die|Vertikale weiße Keramikziegelstufe||White Terracotta Brick Vertical Slab|mods|||A1
+environmental:orange_terracotta_brick_vertical_slab|die|Vertikale orange Keramikziegelstufe||Orange Terracotta Brick Vertical Slab|mods|||A1
+environmental:magenta_terracotta_brick_vertical_slab|die|Vertikale magenta Keramikziegelstufe||Magenta Terracotta Brick Vertical Slab|mods|||A1
+environmental:light_blue_terracotta_brick_vertical_slab|die|Vertikale hellblaue Keramikziegelstufe||Light Blue Terracotta Brick Vertical Slab|mods|||A1
+environmental:yellow_terracotta_brick_vertical_slab|die|Vertikale gelbe Keramikziegelstufe||Yellow Terracotta Brick Vertical Slab|mods|||A1
+environmental:lime_terracotta_brick_vertical_slab|die|Vertikale hellgrüne Keramikziegelstufe||Lime Terracotta Brick Vertical Slab|mods|||A1
+environmental:pink_terracotta_brick_vertical_slab|die|Vertikale rosa Keramikziegelstufe||Pink Terracotta Brick Vertical Slab|mods|||A1
+environmental:gray_terracotta_brick_vertical_slab|die|Vertikale graue Keramikziegelstufe||Gray Terracotta Brick Vertical Slab|mods|||A1
+environmental:light_gray_terracotta_brick_vertical_slab|die|Vertikale hellgraue Keramikziegelstufe||Light Gray Terracotta Brick Vertical Slab|mods|||A1
+environmental:cyan_terracotta_brick_vertical_slab|die|Vertikale türkise Keramikziegelstufe||Cyan Terracotta Brick Vertical Slab|mods|||A1
+environmental:purple_terracotta_brick_vertical_slab|die|Vertikale violette Keramikziegelstufe||Purple Terracotta Brick Vertical Slab|mods|||A1
+environmental:blue_terracotta_brick_vertical_slab|die|Vertikale blaue Keramikziegelstufe||Blue Terracotta Brick Vertical Slab|mods|||A1
+environmental:brown_terracotta_brick_vertical_slab|die|Vertikale braune Keramikziegelstufe||Brown Terracotta Brick Vertical Slab|mods|||A1
+environmental:green_terracotta_brick_vertical_slab|die|Vertikale grüne Keramikziegelstufe||Green Terracotta Brick Vertical Slab|mods|||A1
+environmental:red_terracotta_brick_vertical_slab|die|Vertikale rote Keramikziegelstufe||Red Terracotta Brick Vertical Slab|mods|||A1
+environmental:black_terracotta_brick_vertical_slab|die|Vertikale schwarze Keramikziegelstufe||Black Terracotta Brick Vertical Slab|mods|||A1
+environmental:terracotta_brick_wall||Keramikziegelmauer||Terracotta Brick Wall|mods|||A1
+environmental:white_terracotta_brick_wall||Weiße Keramikziegelmauer||White Terracotta Brick Wall|mods|||A1
+environmental:orange_terracotta_brick_wall||Orange Keramikziegelmauer||Orange Terracotta Brick Wall|mods|||A1
+environmental:magenta_terracotta_brick_wall||Magenta Keramikziegelmauer||Magenta Terracotta Brick Wall|mods|||A1
+environmental:light_blue_terracotta_brick_wall||Hellblaue Keramikziegelmauer||Light Blue Terracotta Brick Wall|mods|||A1
+environmental:yellow_terracotta_brick_wall||Gelbe Keramikziegelmauer||Yellow Terracotta Brick Wall|mods|||A1
+environmental:lime_terracotta_brick_wall||Hellgrüne Keramikziegelmauer||Lime Terracotta Brick Wall|mods|||A1
+environmental:pink_terracotta_brick_wall||Rosa Keramikziegelmauer||Pink Terracotta Brick Wall|mods|||A1
+environmental:gray_terracotta_brick_wall||Graue Keramikziegelmauer||Gray Terracotta Brick Wall|mods|||A1
+environmental:light_gray_terracotta_brick_wall||Hellgraue Keramikziegelmauer||Light Gray Terracotta Brick Wall|mods|||A1
+environmental:cyan_terracotta_brick_wall||Türkise Keramikziegelmauer||Cyan Terracotta Brick Wall|mods|||A1
+environmental:purple_terracotta_brick_wall||Violette Keramikziegelmauer||Purple Terracotta Brick Wall|mods|||A1
+environmental:blue_terracotta_brick_wall||Blaue Keramikziegelmauer||Blue Terracotta Brick Wall|mods|||A1
+environmental:brown_terracotta_brick_wall||Braune Keramikziegelmauer||Brown Terracotta Brick Wall|mods|||A1
+environmental:green_terracotta_brick_wall||Grüne Keramikziegelmauer||Green Terracotta Brick Wall|mods|||A1
+environmental:red_terracotta_brick_wall||Rote Keramikziegelmauer||Red Terracotta Brick Wall|mods|||A1
+environmental:black_terracotta_brick_wall||Schwarze Keramikziegelmauer||Black Terracotta Brick Wall|mods|||A1
+environmental:chiseled_terracotta_bricks|der|Gemeißelte Keramikziegel||Chiseled Terracotta Bricks|mods|||A1
+environmental:chiseled_white_terracotta_bricks|der|Gemeißelte weiße Keramikziegel||Chiseled White Terracotta Bricks|mods|||A1
+environmental:chiseled_orange_terracotta_bricks|der|Gemeißelte orange Keramikziegel||Chiseled Orange Terracotta Bricks|mods|||A1
+environmental:chiseled_magenta_terracotta_bricks|der|Gemeißelte magenta Keramikziegel||Chiseled Magenta Terracotta Bricks|mods|||A1
+environmental:chiseled_light_blue_terracotta_bricks|der|Gemeißelte hellblaue Keramikziegel||Chiseled Light Blue Terracotta Bricks|mods|||A1
+environmental:chiseled_yellow_terracotta_bricks|der|Gemeißelte gelbe Keramikziegel||Chiseled Yellow Terracotta Bricks|mods|||A1
+environmental:chiseled_lime_terracotta_bricks|der|Gemeißelte hellgrüne Keramikziegel||Chiseled Lime Terracotta Bricks|mods|||A1
+environmental:chiseled_pink_terracotta_bricks|der|Gemeißelte rosa Keramikziegel||Chiseled Pink Terracotta Bricks|mods|||A1
+environmental:chiseled_gray_terracotta_bricks|der|Gemeißelte graue Keramikziegel||Chiseled Gray Terracotta Bricks|mods|||A1
+environmental:chiseled_light_gray_terracotta_bricks|der|Gemeißelte hellgraue Keramikziegel||Chiseled Light Gray Terracotta Bricks|mods|||A1
+environmental:chiseled_cyan_terracotta_bricks|der|Gemeißelte türkise Keramikziegel||Chiseled Cyan Terracotta Bricks|mods|||A1
+environmental:chiseled_purple_terracotta_bricks|der|Gemeißelte violette Keramikziegel||Chiseled Purple Terracotta Bricks|mods|||A1
+environmental:chiseled_blue_terracotta_bricks|der|Gemeißelte blaue Keramikziegel||Chiseled Blue Terracotta Bricks|mods|||A1
+environmental:chiseled_brown_terracotta_bricks|der|Gemeißelte braune Keramikziegel||Chiseled Brown Terracotta Bricks|mods|||A1
+environmental:chiseled_green_terracotta_bricks|der|Gemeißelte grüne Keramikziegel||Chiseled Green Terracotta Bricks|mods|||A1
+environmental:chiseled_red_terracotta_bricks|der|Gemeißelte rote Keramikziegel||Chiseled Red Terracotta Bricks|mods|||A1
+environmental:chiseled_black_terracotta_bricks|der|Gemeißelte schwarze Keramikziegel||Chiseled Black Terracotta Bricks|mods|||A1
+environmental:cattail_sprouts||Rohrkolbensprossen||Cattail Sprouts|mods|||A1
+environmental:cattail|der|Rohrkolben||Cattail|mods|||A1
+environmental:tall_cattail|der|Hoher Rohrkolben||Tall Cattail|mods|||A1
+environmental:potted_cattail|der|Eingetopfter Rohrkolben||Potted Cattail|mods|||A1
+environmental:grass_thatch|der|Grasreetblock||Grass Thatch|mods|||A1
+environmental:grass_thatch_slab|die|Grasreetstufe||Grass Thatch Slab|mods|||A1
+environmental:grass_thatch_stairs||Grasreettreppe||Grass Thatch Stairs|mods|||A1
+environmental:grass_thatch_vertical_slab|die|Vertikale Grasreetstufe||Grass Thatch Vertical Slab|mods|||A1
+environmental:cattail_thatch|der|Rohrkolbenreetblock||Cattail Thatch|mods|||A1
+environmental:cattail_thatch_slab|die|Rohrkolbenreetstufe||Cattail Thatch Slab|mods|||A1
+environmental:cattail_thatch_stairs||Rohrkolbenreettreppe||Cattail Thatch Stairs|mods|||A1
+environmental:cattail_thatch_vertical_slab|die|Vertikale Rohrkolbenreetstufe||Cattail Thatch Vertical Slab|mods|||A1
+environmental:cattail_seed_sack||Rohrkolbensamensack||Cattail Seed Sack|mods|||A1
+environmental:blue_delphinium||Blauer Rittersporn||Blue Delphinium|mods|||A1
+environmental:pink_delphinium||Rosa Rittersporn||Pink Delphinium|mods|||A1
+environmental:purple_delphinium||Violetter Rittersporn||Purple Delphinium|mods|||A1
+environmental:white_delphinium||Weißer Rittersporn||White Delphinium|mods|||A1
+environmental:cartwheel||Riesenbärenklau||Cartwheel|mods|||A1
+environmental:bluebell|das|Blauglöckchen||Bluebell|mods|||A1
+environmental:violet|das|Veilchen||Violet|mods|||A1
+environmental:red_lotus_flower||Roter Lotus||Red Lotus Flower|mods|||A1
+environmental:white_lotus_flower||Weißer Lotus||White Lotus Flower|mods|||A1
+environmental:dianthus||Nelke||Dianthus|mods|||A1
+environmental:bird_of_paradise|die|Paradiesvogelblume||Bird of Paradise|mods|||A1
+environmental:yellow_hibiscus||Gelber Hibiskus||Yellow Hibiscus|mods|||A1
+environmental:orange_hibiscus||Oranger Hibiskus||Orange Hibiscus|mods|||A1
+environmental:red_hibiscus||Roter Hibiskus||Red Hibiscus|mods|||A1
+environmental:pink_hibiscus||Rosa Hibiskus||Pink Hibiscus|mods|||A1
+environmental:magenta_hibiscus||Magenta Hibiskus||Magenta Hibiscus|mods|||A1
+environmental:purple_hibiscus||Violetter Hibiskus||Purple Hibiscus|mods|||A1
+environmental:podzol_path||Podsolpfad||Podzol Path|mods|||A1
+environmental:mycelium_path||Myzelpfad||Mycelium Path|mods|||A1
+environmental:mycelium_sprouts||Myzelsprossen||Mycelium Sprouts|mods|||A1
+environmental:giant_tall_grass|das|Riesiges hohes Gras||Giant Tall Grass|mods|||A1
+environmental:tall_dead_bush||Hoher toter Busch||Tall Dead Bush|mods|||A1
+environmental:large_lily_pad|das|Großes Seerosenblatt||Large Lily Pad|mods|||A1
+environmental:giant_lily_pad|das|Riesiges Seerosenblatt||Giant Lily Pad|mods|||A1
+environmental:plum_crate|die|Kirschkiste||Crate of Plums|mods|||A1
+environmental:yak_hair_block|der|Yakhaarblock||Yak Hair Block|mods|||A1
+environmental:yak_hair_rug||Yakhaarteppich||Yak Hair Rug|mods|||A1
+environmental:duckweed||Wasserlinse||Duckweed|mods|||A1
+environmental:duckweed_thatch|der|Wasserlinsenreetblock||Duckweed Thatch|mods|||A1
+environmental:duckweed_thatch_slab|die|Wasserlinsenreetstufe||Duckweed Thatch Slab|mods|||A1
+environmental:duckweed_thatch_stairs||Wasserlinsenreettreppe||Duckweed Thatch Stairs|mods|||A1
+environmental:duckweed_thatch_vertical_slab|die|Vertikale Wasserlinsenreetstufe||Duckweed Thatch Vertical Slab|mods|||A1
+environmental:twig_nest||Zweignest||Twig Nest|mods|||A1
+environmental:twig_chicken_nest||Zweignest mit Hühnereiern||Twig Chicken Nest|mods|||A1
+environmental:twig_duck_nest||Zweignest mit Enteneiern||Twig Duck Nest|mods|||A1
+environmental:twig_turkey_nest||Zweignest mit Puteneiern||Twig Turkey Nest|mods|||A1
+environmental:hay_nest||Heunest||Hay Nest|mods|||A1
+environmental:hay_chicken_nest||Heunest mit Hühnereiern||Hay Chicken Nest|mods|||A1
+environmental:hay_duck_nest||Heunest mit Enteneiern||Hay Duck Nest|mods|||A1
+environmental:hay_turkey_nest||Heunest mit Puteneiern||Hay Turkey Nest|mods|||A1
+environmental:chicken_egg_crate|die|Hühnereikiste||Chicken Egg Crate|mods|||A1
+environmental:duck_egg_crate|die|Enteneikiste||Duck Egg Crate|mods|||A1
+environmental:turtle_egg_crate|die|Schildkröteneikiste||Turtle Egg Crate|mods|||A1
+environmental:buried_truffle||Trüffelerde||Buried Truffle|mods|||A1
+environmental:truffle_crate|die|Trüffelkiste||Truffle Crate|mods|||A1

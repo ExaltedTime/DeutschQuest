@@ -1,0 +1,12 @@
+# German names for cyberspace (hand-written; the mod itself ships no German). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+cyberspace:cyberblock|der|Cyberblock||Cyberblock|mods|||A1
+cyberspace:terminal|das|Terminal||Terminal|mods|||A1
+cyberspace:virtual_machine_core|der|Kern der virtuellen Maschine||Virtual Machine Core|mods|||A1
+cyberspace:virtual_machine_casing|das|Gehäuse der virtuellen Maschine||Virtual Machine Casing|mods|||A1
+cyberspace:wrench|der|Schraubenschlüssel||Wrench|mods|||A1
+cyberspace:quantum_core|der|Quantenkern||Quantum Core|mods|||A1
+cyberspace:graphene_mesh|das|Graphengitter||Graphene Mesh|mods|||A1
+cyberspace:graphite_fiber|die|Graphitfaser||Graphite Fiber|mods|||A1
+cyberspace:polymer|das|Polymer||Polymer|mods|||A1
+cyberspace:mobile_terminal|das|Mobilterminal||Mobile Terminal|mods|||A1

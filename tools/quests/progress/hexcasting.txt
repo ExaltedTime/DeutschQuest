@@ -1,0 +1,7 @@
+root|Hexcasting: Die Forschung beginnt|Finden Sie in der Tiefe der Erde eine konzentrierte Form von Media, die dort wächst, und beginnen Sie Ihr Studium.
+y_u_no_cast_angy|Ein misslungener Zauber|Versuchen Sie, einen Zauber von einer Schriftrolle zu wirken, und scheitern Sie dabei, denn auch Fehler lehren.
+opened_eyes|Geöffnete Augen|Lassen Sie die Natur einen Teil Ihres Verstandes als Bezahlung für einen Hex nehmen; Sie dürfen danach nachdenken, was geschehen ist.
+enlightenment|Erleuchtung|Durchbrechen Sie eine Barriere, indem Sie einen Hex mit fast der gesamten Gesundheit wirken. Das ist gefährlich, aber lehrreich.
+aaa_wasteful_cast|Verschwendung|Verschwenden Sie beim Wirken eines Hex eine große Menge Media; wer sparsam rechnet, vermeidet das normalerweise.
+aab_big_cast|Ein gewaltiger Zauber|Wirken Sie einen einzelnen Zauber, der wirklich enorm viel Media erfordert.
+lore|Hexcasting-Überlieferungen|Lesen Sie ein Fragment der Überlieferung; es verrät, was die Gelehrten früher über Media wussten.

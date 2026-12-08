@@ -1,6 +1,6 @@
 import os, sys, json, hashlib, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import quest_common as genq, vanilla, icons
+import quest_common as genq, vanilla, icons, chapters, build_progress
 PICK=icons.Picker()
 OUT=os.path.join(genq.ROOT,'src/main/resources/ftbquests/parts.json')
 def hid(*a): return hashlib.sha1('|'.join(a).encode()).hexdigest()[:16].upper()
@@ -25,15 +25,15 @@ OVR={'lesehalle':'bookshelf','ratshaus':'bell','wortturm':'spyglass','wetterstat
      'alle_schwerpunkte':'enchanted_book','erste_schrift':'feather','ratsprotokoll':'paper','rat_der_grenzstadt':'written_book','lagerbericht':'chest_minecart','nachbarn':'villager_spawn_egg','drei_szenarien':'ink_sac','alle_szenarien':'globe_banner_pattern','gefestigt':'experience_bottle','fuenf':'enchanted_golden_apple'}
 assert len(set(OVR.values()))==len(OVR)
 PICK.reserve(set(OVR.values()))
-def icon_for(tasks, chap, key=None):
-    return PICK.pick(tasks, chap, OVR.get(key))
-def quest(qid, title, text, tasks, rewards, deps, chap, mod, key):
-    icon=icon_for(tasks, chap, key)
+def icon_for(tasks, chap, key=None, fixed=None, pool=None):
+    return PICK.pick(tasks, chap, fixed or OVR.get(key), pool)
+def quest(qid, title, text, tasks, rewards, deps, chap, mod, key, marker='', fixed=None, pool=None):
+    icon=icon_for(tasks, chap, key, fixed, pool)
     ts=', '.join(task(t, hid(mod,key,'t',str(i))) for i,t in enumerate(tasks))
     rs=', '.join(reward(r, hid(mod,key,'r',str(i))) for i,r in enumerate(rewards))
     desc=', '.join(q(x) for x in text.split('\n'))
     d=(f'dependencies: [{", ".join(q(x) for x in deps)}], ' if deps else '')
-    return (f'{{ id: "{qid}", title: {q(title)}, icon: "{icon}", x: @X@d, y: @Y@d, description: [{desc}], {d}tasks: [{ts}], rewards: [{rs}] }}')
+    return (marker+f'{{ id: "{qid}", title: {q(title)}, icon: "{icon}", x: @X@d, y: @Y@d, description: [{desc}], {d}tasks: [{ts}], rewards: [{rs}] }}')
 def conv_obj(o):
     p=o.split(':'); k=p[0]
     if k in('deliver','have'): return ('item',f'{p[1]}:{p[2]}',int(p[3]),k=='deliver')
@@ -46,6 +46,7 @@ def conv_rew(r):
     if k[0]=='xp': return ('xp',int(k[1]))
     if k[0]=='item': return ('item',f'{k[1]}:{k[2]}',int(k[3]) if len(k)>3 else 1)
     return None
+MODID={'ati_structures':{'modid':'mr_ati_structuresfabricforge'},'mes':{'modid':'moogs_structures','jar':'MoogsEnd'},'mns':{'modid':'moogs_structures','jar':'MoogsNether'},'mss':{'modid':'moogs_structures','jar':'MoogsSoaring'}}
 def main():
     groups=[]; total=0
     for chap,title,icon in vanilla.CH:
@@ -56,21 +57,42 @@ def main():
             full=text+'\n\n— '+vanilla.SIGN[chap]
             qs.append(quest(hid('minecraft',qid),t,full,tasks,rews,deps,chap,'minecraft',qid))
         groups.append({'chapter':chap,'mod':'minecraft','quests':qs}); total+=len(qs)
-    for mod in genq.MODORDER:
-        if mod=='minecraft': continue
-        fn=f'{genq.SRC}/{mod}.tsv'
-        if not os.path.exists(fn): continue
-        chap=genq.CAT[mod][0]
-        qs=[]; last=hid('minecraft',ANCHOR[chap])
-        for line in open(fn,encoding='utf-8'):
-            if line.startswith('#') or line.startswith('@') or not line.strip(): continue
-            f=line.rstrip('\n').split('|')
-            qid=hid(mod,f[0])
-            tasks=[conv_obj(o) for o in f[4].split(';')]
-            rews=[x for x in (conv_rew(r) for r in f[5].split(',')) if x]
-            qs.append(quest(qid,f[2],genq.clean(f[3],chap),tasks,rews,[last],chap,mod,f[0]))
-            last=qid
-        groups.append({'chapter':chap,'mod':mod,'quests':qs}); total+=len(qs)
+    SIGNER={'alltag':'Die Küchenmeisterin der Akademie','natur':'Die Feldforscherin der Akademie','magie':'Die Archivarin der Akademie','technik':'Die Werkmeisterin der Akademie',
+            'abenteuer':'Der Wachhauptmann der Akademie','welten':'Der Himmelskartograph der Akademie','bauwerke':'Die Kartografin der Akademie'}
+    ANCH={'alltag':'weizen','natur':'wald','magie':'tiefe_kohle','technik':'schreibtisch','abenteuer':'dorf','welten':'portal','bauwerke':'dorf'}
+    chlist=[{'key':k,'title':t,'icon':i,'group':chapters.GROUP_ID['akademie']} for k,t,i in vanilla.CH]
+    for ch in chapters.CH:
+        key,ctitle,cicon,grp,theme,pal,mods=ch
+        sign=SIGNER[grp]; anchor=hid('minecraft',ANCH[grp])
+        first_icon=None
+        for mod in mods:
+            qs=[]
+            fn=f'{genq.SRC}/{mod}.tsv'
+            if os.path.exists(fn):
+                last=anchor; mark=f'@@tree:h_{mod}@@'
+                for line in open(fn,encoding='utf-8'):
+                    if line.startswith('#') or line.startswith('@') or not line.strip(): continue
+                    f=line.rstrip('\n').split('|')
+                    qid=hid(mod,f[0])
+                    tasks=[conv_obj(o) for o in f[4].split(';')]
+                    rews=[x for x in (conv_rew(r) for r in f[5].split(',')) if x]
+                    text=f[3]
+                    for a_,b_ in genq.REP: text=re.sub(a_,b_,text)
+                    qs.append(quest(qid,f[2],text.rstrip()+'\n\n— '+sign,tasks,rews,[last],key,mod,f[0],mark))
+                    last=qid
+            for sec in build_progress.sections(mod):
+                mark='@@%s:p_%s_%s@@'%(sec['kind'],mod,sec['name'])
+                ids={q['id']:hid(mod,'p/'+q['id']) for q in sec['quests']}
+                for q in sec['quests']:
+                    deps=[ids[d] for d in q['deps'] if d in ids]
+                    qs.append(quest(ids[q['id']],q['title'],q['text']+'\n\n— '+sign,q['tasks'],q['rewards'],deps,key,mod,'p/'+q['id'],mark,q.get('icon'),q.get('iconpool')))
+            if qs:
+                g={'chapter':key,'mod':mod,'quests':qs}
+                if mod in MODID: g.update(MODID[mod])
+                groups.append(g); total+=len(qs)
+                if first_icon is None: first_icon=re.search(r'icon: "([^"]+)"',qs[0]).group(1)
+        if any(g['chapter']==key for g in groups):
+            chlist.append({'key':key,'title':ctitle,'icon':cicon or first_icon,'group':chapters.GROUP_ID[grp]})
     # Akademie structures: always present
     ex=[]
     for sid,t,d,xp in [('lesehalle','Die verlassene Lesehalle','Irgendwo in der Welt steht noch die alte Lesehalle der Akademie. Finden Sie sie und lesen Sie das Buch auf dem Lesepult: Hier üben Sie Konnektoren und Nebensätze.',40),
@@ -84,7 +106,9 @@ def main():
                        ('lagerhaus','Das Lagerhaus','Ein langes Lager mit Regalen und Kisten steht draußen in der Welt. Hier üben Sie Relativsätze und Partizipialattribute.',70)]:
         ex.append(quest(hid('akademie',sid),t,d+'\n\n— '+vanilla.SIGN['orte'],[('struct','deutschquest:'+sid)],[('xp',xp),('item','minecraft:emerald',3)],[hid('minecraft','werkbank')],'orte','akademie',sid))
     groups.append({'chapter':'orte','mod':'deutschquest','quests':ex}); total+=9
-    data={'chapters':[{'key':k,'title':t,'icon':i} for k,t,i in vanilla.CH],'groups':groups}
+    for c in chlist:
+        if c['key'] in ('sprache','orte'): c['group']=chapters.GROUP_ID['akademie']
+    data={'chapters':chlist,'chapter_groups':[{'id':chapters.GROUP_ID[k],'title':t} for k,t in chapters.GROUPS],'groups':groups}
     os.makedirs(os.path.dirname(OUT),exist_ok=True)
     json.dump(data,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
     print('quests',total,'groups',len(groups))

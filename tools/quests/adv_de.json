@@ -1,0 +1,1370 @@
+{
+"alexscaves": {
+"alexscaves/abyssal_bucket": {
+"t": "Eimer voller Freude",
+"d": "Fange alle Tiefseebewohner in einem Eimer"
+},
+"alexscaves/acid_create_rust": {
+"t": "Rust-eze!",
+"d": "Roste einen Metallblock, indem du ihn neben Säure platzierst"
+},
+"alexscaves/beholder_far_away": {
+"t": "Augenspion",
+"d": "Verwende einen Betrachter, um einen Ort aus über 1.000 Blöcke Entfernung zu beobachten"
+},
+"alexscaves/bioluminescent_torch": {
+"t": "Leuchtstäbe",
+"d": "Stelle eine Fackel her, die unter Wasser funktioniert"
+},
+"alexscaves/bioluminesscence": {
+"t": "Ein anderer Schleim",
+"d": "Erhalte Biolumineszenz von einem hauchdünnen Wurm"
+},
+"alexscaves/breed_grottoceratops": {
+"t": "Hat es nicht auf die Arche geschafft",
+"d": "Züchte einen Grottezeratops mit Baumsternen"
+},
+"alexscaves/burrowing_arrow": {
+"t": "Klappernde Zähne",
+"d": "Stelle einen Grabpfeil her, der beim Abfeuern mit einem Bogen bis zu fünf Blöcke zerschlagen kann"
+},
+"alexscaves/cave_book": {
+"t": "Es war einmal eine Höhle",
+"d": "Stelle ein Höhlenkompendium her um dein Wissen über seltene Höhlenbiome zu dokumentieren"
+},
+"alexscaves/cave_codex": {
+"t": "Lorem Ipsum",
+"d": "Übersetze eine Höhlentafel mit einem Höhlenforschungstisch"
+},
+"alexscaves/cave_map": {
+"t": "Die Reise beginnt",
+"d": "Stelle eine Höhlenbiomkarte her und begebe dich auf eine Reise..."
+},
+"alexscaves/cave_painting": {
+"t": "Moderne Kunst. Es wird nie von Dauer sein",
+"d": "Erstelle ein Höhlengemälde mit Kohle auf glattem Kalkstein"
+},
+"alexscaves/cave_tablet": {
+"t": "Es gehört in ein Museum",
+"d": "Erhalte eine Höhlentafel aus einer unterirdischen Kabine"
+},
+"alexscaves/cooked_dinosaur_chop": {
+"t": "Schmeckt wie Hühnchen",
+"d": "Brate ein Dinosaurierkotelett"
+},
+"alexscaves/cooked_mussel": {
+"t": "Schlürfe",
+"d": "Koche eine Muschel in einem Ofen"
+},
+"alexscaves/deep_one_items": {
+"t": "Kräfte von Poseidon",
+"d": "Sammle vier verschiedene, mächtige Gegenstände aus dem Handel mit den Tiefen"
+},
+"alexscaves/deep_ones_become_helpful": {
+"t": "Jetzt alle Freunde",
+"d": "Werdebei den Tiefen so angesehen, dass sie dir gelegentlich zu Hilfe kommen"
+},
+"alexscaves/deep_ones_become_neutral": {
+"t": "Nautische Nachbarn",
+"d": "Handel so oft mit den Tiefen, dass sie deiner Anwesenheit nicht länger aus dem Weg gehen"
+},
+"alexscaves/deep_sea_sushi_roll": {
+"t": "Übergebe den Wasabi",
+"d": "Stelle eine Tiefsee-Sushirolle her"
+},
+"alexscaves/deepsight": {
+"t": "Ein Leuchtturm in deinen Augen",
+"d": "Entdecke  den Tiefsichteffekt, indem du mit einem Laternenfisch einen Tiefsichttrank braust"
+},
+"alexscaves/defeat_big_dinosaur": {
+"t": "Wieder ausgestorben",
+"d": "Töte einen großen Dinosaurier"
+},
+"alexscaves/defeat_boundroid": {
+"t": "Wertlos",
+"d": "Besiege einen Boundroiden"
+},
+"alexscaves/defeat_brainiac": {
+"t": "Gehirne und Muskeln",
+"d": "Besiege einen Hirnwahnsinnigen, ein riesiges Monster, das durch Strahlung mutiert ist"
+},
+"alexscaves/defeat_corrodent": {
+"t": "Korrodiert nicht",
+"d": "Töte einen Korrodenten, ein abscheuliches Tunnelnagetier"
+},
+"alexscaves/defeat_forsaken": {
+"t": "Dämonenschlächter",
+"d": "Besiege einen Verlassenen, einen Vesper, der durch dunkle Magie in ein ultimatives Monster verwandelt wurde"
+},
+"alexscaves/defeat_gloomoth": {
+"t": "Hast du Lampen?",
+"d": "Töte eine Düstermotte"
+},
+"alexscaves/defeat_magnetron": {
+"t": "Kein Magnetron mehr",
+"d": "Besiege einen Magnetron und erhalte ein Eisenherz"
+},
+"alexscaves/defeat_mine_guardian": {
+"t": "Das sind keine Ballons...",
+"d": "Töte einen Minenwächter"
+},
+"alexscaves/defeat_notor": {
+"t": "Werbegag",
+"d": "Besiege einen Notor, der deine Position hätte verraten können..."
+},
+"alexscaves/defeat_nucleeper": {
+"t": "Krise abgewendet",
+"d": "Besiege einen Nukleeper, bevor er in einen atomaren Feuerball ausbricht"
+},
+"alexscaves/defeat_watcher": {
+"t": "Das ist mein Boomstick",
+"d": "Besiege einen Beobachter, ein mächtiges Wesen, das von Undereiferen durch ein Düstermottenopfer beschworen wird und das seine Ziele besessen kann"
+},
+"alexscaves/defuse_nuclear_bomb": {
+"t": "Schneide den roten Draht ab",
+"d": "Entschärfe eine Atombombe mit einer Schere"
+},
+"alexscaves/desolate_dagger": {
+"t": "Messer raus",
+"d": "Erhalte einen seltenen Trostlosen Dolch, indem du einen Untereiferen tötest, eine Opferklinge mit einem magischen Angriff..."
+},
+"alexscaves/dinosaur_nugget": {
+"t": "Mama hat es gemacht",
+"d": "Mache einige Dinosauriernuggets... mit echtem Dinosaurierfleisch!"
+},
+"alexscaves/dinosaurs_minecart": {
+"t": "Dinosaurierzug",
+"d": "Platziere fünf verschiedene Dinosaurierarten nebeneinander in Loren"
+},
+"alexscaves/discover_abyssal_chasm": {
+"t": "Jenseits des Meeres",
+"d": "Betrete den Abyssischen Abgrund"
+},
+"alexscaves/discover_abyssal_ruins": {
+"t": "Muschelstadt",
+"d": "Finde den einzigen Ort in der Tiefe, an dem Luft zu sein scheint..."
+},
+"alexscaves/discover_dinosaur": {
+"t": "Das Leben findet einen Weg",
+"d": "Begegne einem Reptil, das schon lange von der Erdoberfläche verschwunden ist... aber nicht darunter"
+},
+"alexscaves/discover_forlorn_hollows": {
+"t": "Der einsamste Tag meines Lebens",
+"d": "Betrete die Verlassenen Höhlen"
+},
+"alexscaves/discover_magnetic_caves": {
+"t": "Gegensätze ziehen sich an",
+"d": "Betrete die Magnetischen Höhlen"
+},
+"alexscaves/discover_primordial_caves": {
+"t": "Die Höhle, die die Zeit vergessen hat",
+"d": "Betrete die Urweltlichen Höhlen"
+},
+"alexscaves/discover_toxic_caves": {
+"t": "Strahlungsstimmung",
+"d": "Betrete die Toxischen Höhlen"
+},
+"alexscaves/discover_underzealot": {
+"t": "Hans Maulmann",
+"d": "Finde einen Untereiferen, einen maulwurfsähnlichen Kultisten im Dienste eines dunklen Wesens..."
+},
+"alexscaves/diving_armor": {
+"t": "Der Zyklop",
+"d": "Erhalte das gesamte Taucherrüstungsset von den Ertrunkenen in der Tiefe"
+},
+"alexscaves/dreadbow": {
+"t": "Verlösche die Sonne",
+"d": "Stelle einen Schreckensbogen her, der einen einzelnen Pfeil in eine ganze Salve dunkler, magischer Pfeile verwandeln kann"
+},
+"alexscaves/eat_darkened_apple": {
+"t": "Finde ein bedeutungsloses Tier",
+"d": "Iss einen verdunkelten Apfel, während der Effekt Inkarnierte Dunkelheit aktiv ist, um seine Dauer zu verlängern"
+},
+"alexscaves/eat_radiation_foods": {
+"t": "Haltbarkeit",
+"d": "Esse alle Lebensmittel, die dich heilen können, wenn du Strahlung ausgesetzt bist"
+},
+"alexscaves/enter_acid_with_armor": {
+"t": "Badebombe",
+"d": "Betrete Säure während du eine Rüstung trägst, die stattdessen den Großteil des Schadens erleidet"
+},
+"alexscaves/feed_gammaroach": {
+"t": "Apokalypsesicher",
+"d": "Füttere einer Gammalake einen Spelunkie"
+},
+"alexscaves/feed_relicheirus": {
+"t": "Holzfällerosaurus",
+"d": "Füttere einen Relicheirus mit Ursuppe, um ihn in einen baumumstürzenden Eifer zu versetzen"
+},
+"alexscaves/fiddlehead": {
+"t": "Wedel wie diese",
+"d": "Sammel einen Geigenkopf, einen jungen Farn, der sprießt, nachdem ein Grottezeratops gefressen hat"
+},
+"alexscaves/finished_quarry": {
+"t": "Grundgestein oder Büste",
+"d": "Lasse einen magnetischen Steinbruch ganz nach unten zerschmettern, bis keine Blöcke mehr zum Zerbrechen übrig sind"
+},
+"alexscaves/floater": {
+"t": "Oberfläche oder Büste",
+"d": "Stelle einen Schweber her, der dich schnell wieder über die Wellen bringen kann"
+},
+"alexscaves/galena_gauntlet_challenge": {
+"t": "Geist über Magnet",
+"d": "Töte eine Kreatur aus über 20 Blöcke Entfernung mit einem Galenahandschuh"
+},
+"alexscaves/guano": {
+"t": "Das ist ein ganz großer Haufen...",
+"d": "Erhalte etwas Guano"
+},
+"alexscaves/hazmat_armor": {
+"t": "Der, der klopft",
+"d": "Stelle das gesamte Gefahrstoffs-Rüstungsset her"
+},
+"alexscaves/hologram_projector": {
+"t": "Du siehst aus wie ein guter Kerl",
+"d": "Stelle einen Hologrammprojektor her"
+},
+"alexscaves/limestone": {
+"t": "Stadt von Grundgestein",
+"d": "Erhalte Kalkstein"
+},
+"alexscaves/magnet": {
+"t": "Magnete, wie funktionieren sie?",
+"d": "Stelle einen Magneten her, der mehrere Metallblöcke herumziehen oder schieben kann"
+},
+"alexscaves/magnetic_levitation_rail": {
+"t": "Schnellzug",
+"d": "Stelle eine Magnetschwebeschiene her"
+},
+"alexscaves/marine_snow": {
+"t": "Flocken fangen",
+"d": "Erhalte Meeresschnee, indem du ein Seeschwein fütterst, der Korallen verjüngen kann"
+},
+"alexscaves/moth_ball": {
+"t": "Insektenschutzmittel",
+"d": "Stelle eine Mottenkugel her, die Düstermotten von Lichtquellen fernhalten kann"
+},
+"alexscaves/mussel": {
+"t": "Bringt die Molluske hervor",
+"d": "Zerbreche eine Muschel"
+},
+"alexscaves/neodymium": {
+"t": "Drücken und Ziehen",
+"d": "Erhalte beide Arten von Neodym"
+},
+"alexscaves/neodymium_ingot": {
+"t": "Eine unvergessliche Legierung",
+"d": "Schmiede aus Neodym und Eisen einen Barren"
+},
+"alexscaves/nuclear_bomb": {
+"t": "Ich bin zum Tod geworden",
+"d": "Stelle eine Atombombe her"
+},
+"alexscaves/nuclear_furnace_component": {
+"t": "3.6 Röntgen",
+"d": "Stelle 8 Nuklearofenkomponente her, die in einem Würfel platziert werden können, um einen Nuklearofen zu erschaffen"
+},
+"alexscaves/pearl": {
+"t": "Diamanten des Meeres",
+"d": "Erhalte eine Perle, indem du eine Muschel zerbrichst"
+},
+"alexscaves/pearl_on_abyssal_altar": {
+"t": "Orden von Dagon",
+"d": "Lege eine Perle als Abgabe auf einen Abgrundaltar"
+},
+"alexscaves/polymer_plate": {
+"t": "Toxische Legierung",
+"d": "Stelle eine Polymerplatte her"
+},
+"alexscaves/primitive_club": {
+"t": "Gesetz von Keule und Reißzahn",
+"d": "Stelle eine Primitive Keule her, eine langsame Waffe, die Ziele betäuben kann"
+},
+"alexscaves/primordial_armor": {
+"t": "Encinomann",
+"d": "Stelle das gesamte Urweltliche Rüstungsset mit Dinosaurierdrops her"
+},
+"alexscaves/quarry": {
+"t": "Tech-It",
+"d": "Stelle einen magnetischen Steinbruch her"
+},
+"alexscaves/radgill_bucket": {
+"t": "Drei Augen auf jeden Fisch",
+"d": "Fange einen Radgill in einem Eimer"
+},
+"alexscaves/radon_bottle": {
+"t": "Vergast",
+"d": "Fülle mit einer Flasche etwas Radon aus einem geothermischen Schlot ab, der grünes Gas ausspuckt"
+},
+"alexscaves/raygun": {
+"t": "Belebe mich wieder, ich habe eine Strahlenpistole",
+"d": "Stelle eine Strahlenpistole her"
+},
+"alexscaves/remote_detonation": {
+"t": "Der große rote Knopf",
+"d": "Aktiviere mit einem Fernzünder Sprengstoffe aus über 100 Blöcke Entfernung"
+},
+"alexscaves/repair_submarine": {
+"t": "Poliere diese Kratzer",
+"d": "Repariere ein U-Boot mit Kupferbarren"
+},
+"alexscaves/resistor_shield": {
+"t": "Komm und schlag zu",
+"d": "Stelle einen Widerstandsschild her, der bei Verwendung einen magnetischen Impuls auslösen kann"
+},
+"alexscaves/ride_nuclear_bomb": {
+"t": "Wir sehen uns wieder",
+"d": "Reite eine Atombombe, kurz bevor sie explodiert. Yee-haw!"
+},
+"alexscaves/ride_submarine": {
+"t": "Kapitän Nemo",
+"d": "Mache eine Fahrt mit einem U-Boot"
+},
+"alexscaves/root": {
+"t": "Alex's Caves",
+"d": "Es gibt eine geheime Welt... komm und entdecke ihre Pracht"
+},
+"alexscaves/seeking_arrow": {
+"t": "R.I.P. Yondu",
+"d": "Stelle einen zielsuchenden Pfeil her"
+},
+"alexscaves/serene_salad": {
+"t": "Ausschließlich medizinische Zwecke",
+"d": "Stelle einen ruhigen Salat her, mit dem du einige der wilderen Bewohner der Urweltlichen Höhlen beruhigen kannst"
+},
+"alexscaves/shadow_armor": {
+"t": "Mal es schwarz",
+"d": "Erstelle eine Kapuze und einen Umhang der Dunkelheit, die es dir in Kombination ermöglichen, gelegentlich zur Inkarnation der Dunkelheit zu werden"
+},
+"alexscaves/shadow_silk": {
+"t": "Schwarzer Samt",
+"d": "Erstelle Schattenseide aus der reinen Dunkelheit, die von einem getöteten Verlassenen freigesetzt wurde"
+},
+"alexscaves/stalked_by_deep_one": {
+"t": "Der Schatten",
+"d": "Siehe etwas, was du nicht sehen solltest..."
+},
+"alexscaves/stop_nuclear_furnace_meltdown": {
+"t": "Totale Kernschmelze",
+"d": "Bringe einen Nuklearofen aus dem kritischen Zustand zurück, indem du den darin gelagerten Abfall in Fässer füllst"
+},
+"alexscaves/sulfur_dust": {
+"t": "Stinkende Situation",
+"d": "Erhalte Schwefelstaub aus Schwefelhaufen"
+},
+"alexscaves/tame_raycat": {
+"t": "Die Strahlenkatzenlösung",
+"d": "Zähme eine Strahlenkatze, indem du es mit Radgill fütterst. Es kann dir helfen, strahlungsfrei zu bleiben!"
+},
+"alexscaves/tame_subterranodon": {
+"t": "Prähistorische Elytren",
+"d": "Zähme einen Subterranodon mit Trilokarisschwänzen"
+},
+"alexscaves/tame_tremorsaurus": {
+"t": "Tyrannenkönig",
+"d": "Zähme einen Tremorsaurus, indem du ihn betäubst und ihm ruhigen Salat fütterst"
+},
+"alexscaves/tame_vallumraptor": {
+"t": "Schlaues Vieh",
+"d": "Zähme einen Vallumraptor, indem du Dinosauriernuggets in einer unbeaufsichtigten Truhe lässt und ihn anschließend mit ruhigen Salat fütterst"
+},
+"alexscaves/telecore": {
+"t": "Teletors Telekern",
+"d": "Erhalte einen Telekern"
+},
+"alexscaves/totem_of_possession": {
+"t": "Ich habe dich verzaubert",
+"d": "Stelle ein Totem des Besitzes her, mit dem du vorübergehend ein Monster deiner Wahl kontrollieren kannst"
+},
+"alexscaves/toxic_paste": {
+"t": "DER SCHLAAAAAMM",
+"d": "Erhalte toxische Paste, indem du eine Gammalake tötest"
+},
+"alexscaves/trade_with_deep_one": {
+"t": "Ein Verständnis",
+"d": "Tausche mit den Tiefen"
+},
+"alexscaves/tree_star": {
+"t": "Baumsterne!!!",
+"d": "Erhalte einen Baumstern, das Lieblingsessen von vielen Dinosauriern"
+},
+"alexscaves/trilocaris_bucket": {
+"t": "Abnormale Garnele",
+"d": "Fange einen Trilokaris in einem Eimer"
+},
+"alexscaves/underzealot_sacrifice": {
+"t": "Die schwarze Parade",
+"d": "Erlebe, wie Untereiferer ihrem profanen Gott eine Kreatur opfern und sehen, wie sie sich in etwas Unheiliges verwandelt..."
+},
+"alexscaves/uranium": {
+"t": "Uranfieber",
+"d": "Baue Uranerz ab"
+},
+"alexscaves/uranium_rod": {
+"t": "Heißer Stab",
+"d": "Stelle einen Uranstab her"
+}
+},
+"autumnity": {
+"husbandry/cure_foul_taste": {
+"t": "Endlich, gutes Essen",
+"d": "Iss etwas gutes, nachdem du Faulbeeren aßt"
+},
+"husbandry/fungivore_diet": {
+"t": "Eine Diät des Fungusfressers",
+"d": "Fütterte eine Schnecke mit jedem Pilz"
+},
+"husbandry/sneaky_protection": {
+"t": "Schleichender Schneckenschutz",
+"d": "Bau ein Schneckenhaus"
+}
+},
+"betterend": {
+"aeternium_anvil": {
+"t": "Das Ende der Schmiedekunst",
+"d": "Fertige einen Ätheramboss an"
+},
+"aeternium_armor": {
+"t": "Hart im Nehmen",
+"d": "Erhalte alle Äther-Rüstungsteile"
+},
+"aeternium_hammer": {
+"t": "Ein guter Hammer",
+"d": "Baue einen Ätherhammer zusammen"
+},
+"aeternium_hammer_head": {
+"t": "Der Gipfel aller Hämmer",
+"d": "Fertige einen Ätherhammerkopf an"
+},
+"aeternium_plate": {
+"t": "Zähe Platte",
+"d": "Schmiede eine Ätherplatte"
+},
+"aeternium_tool": {
+"t": "Äther übernehmen Sie",
+"d": "Baue alle Ätherwerkzeuge und -schwerter zusammen"
+},
+"aeternium_tool_head": {
+"t": "Krone aller Werkzeuge",
+"d": "Finde oder fertige alle Äther-Werkzeugköpfe"
+},
+"all_elytras": {
+"t": "Flugshow",
+"d": "Besitze alle Elytra Varianten"
+},
+"all_the_biomes": {
+"t": "Ein Neues Ende",
+"d": "Besuche alle BetterEnd Biome"
+},
+"all_the_templates": {
+"t": "Endschiemd",
+"d": "Alle Schmiedevorlagen finden"
+},
+"enter_end": {
+"t": "Unendliche Weiten",
+"d": "Pfad der Ewigkeit"
+},
+"hammer": {
+"t": "Der Hammer",
+"d": "Habe irgendeinen Hammer"
+},
+"infusion": {
+"t": "Elementarmagie",
+"d": "Erhalte eine Elementarsockel"
+},
+"infusion_finished": {
+"t": "Unendliche Möglichkeiten",
+"d": "Sei dabei wenn ein Elementarritual abgeschlossen wird."
+},
+"portal": {
+"t": "Die Ewigkeit und zurück",
+"d": "Entdecke ein verlorenes seit Ewigkeiten verlorenes Portal"
+},
+"portal_on": {
+"t": "Wege der Ewigkeit",
+"d": "Entfache ein ewiges Portal"
+},
+"portal_travel": {
+"t": "Ewige Pfade",
+"d": "Reise auf uralten Pfaden und benutze ein ewiges Portal"
+},
+"root": {
+"t": "BetterEnd",
+"d": "Betrete eine Welt mit einem besseren Ende"
+},
+"terminite_anvil": {
+"t": "Terminitschmiede",
+"d": "Fertige einen Terminitamboss an"
+},
+"terminite_armor": {
+"t": "Glänzend mit Terminit",
+"d": "Erhalte ein beliebiges Terminit-Rüstungsteil"
+},
+"terminite_plate": {
+"t": "Platiniertes  Terminit",
+"d": "Schmiede eine Terminitplatte auf einem Amboss"
+},
+"terminite_tool": {
+"t": "Terminit Werkzeugbau",
+"d": "Baue ein Thallasium-Werkzeug oder -Schwert zusammen"
+},
+"terminite_tool_head": {
+"t": "Kopf über Terminit",
+"d": "Finde oder fertige einen Terminit-Werkzeugkopf"
+},
+"thallasium_anvil": {
+"t": "Thallasiumschmiede",
+"d": "Fertige einen Thallasiumamboss"
+},
+"thallasium_armor": {
+"t": "Gekleidet in Thallasium",
+"d": "Erhalte ein beliebiges Thallasium-Rüstungsteil"
+},
+"thallasium_plate": {
+"t": "Platiniertes Thallasium",
+"d": "Schmiede eine Thallasiumplatte auf einem Amboss"
+},
+"thallasium_tool": {
+"t": "Thallasium Werkzeugbau",
+"d": "Baue ein Thallasium-Werkzeug oder -Schwert zusammen"
+},
+"thallasium_tool_head": {
+"t": "Thallasiumspitzen",
+"d": "Finde oder fertige einen Thallasium-Werkzeugkopf"
+},
+"village": {
+"t": "Das Landleben",
+"d": "Im Ende ein Dorf betreten"
+}
+},
+"betternether": {
+"all_the_biomes": {
+"t": "Nur das Beste",
+"d": "Besuche alle BetterNether Biome"
+},
+"blue_obsidian": {
+"t": "Blauer Funkel",
+"d": "Erschaffe blauen Obsidian indem du Lava über Seelensand oder Seelenstein in Obsidian umwandelst"
+},
+"burned_gloomsculk_crystal": {
+"t": "Feuerkristall",
+"d": "Verbrenne einen DР“Сstersculk-Kristall als Brennstoff"
+},
+"cincinnasite_diamond": {
+"t": "Diamond Level",
+"d": "Finde eine Schmiedevorlage für deine Cincinnesitewerkzeuge in einer Beutetruhe im Nethe"
+},
+"cincinnasite_diamond_tools": {
+"t": "Bling",
+"d": "Überziehe alle deine Cincinnasit-Werkzeuge mit Diamanten"
+},
+"cincinnasite_forge": {
+"t": "Verschmiedet Nochmal",
+"d": "Benutze eine Schmiede, um etwas zu schmelzen"
+},
+"cincinnasite_gear": {
+"t": "Glänzend!",
+"d": "Ziehe eine Cincinnasit-Ausrüstung an"
+},
+"cincinnasite_ore": {
+"t": "Cincinnasite Erz",
+"d": "Erhalte einen Cincinnasit-Barren"
+},
+"cincinnasite_tools": {
+"t": "Härter als Gold",
+"d": "Hol dir ein paar glänzende Cincinnasit-Werkzeuge"
+},
+"city": {
+"t": "Eine glorreiche Vergangenheit",
+"d": "Finde eine längst verlassene Nether-Stadt"
+},
+"disturbed_wisp": {
+"t": "Halt, wer da?",
+"d": "Laufe durch ein DР“Сsterirrlicht und bringe es zum Klingen"
+},
+"enter_nether": {
+"t": "Zeit zu schwitzen",
+"d": "Noch mehr Nether"
+},
+"flaming_armor": {
+"t": "Mit Flammen bedeckt",
+"d": "Trage eine Feuerrubinrüstung"
+},
+"flaming_ruby": {
+"t": "Netherfunken",
+"d": "Finde eine Schmiedevorlage für deine Rubinausrüstung in einer Beutetruhe im Nether"
+},
+"flaming_tools": {
+"t": "Obsidian Melter",
+"d": "Schmiede alle Feuerrubinwerkzeuge"
+},
+"make_crying": {
+"t": "Las' sie weinen",
+"d": "Verwende einen Blitzableiter um alle weinenden und schluchzenden Varianten von Obsidian herzustellen"
+},
+"nether_wood": {
+"t": "Ab in den Wald",
+"d": "Sammle alle Netherhölzer"
+},
+"obsidian_blocks": {
+"t": "Obsidian Meister",
+"d": "Stelle alle Obsidian-Varianten her"
+},
+"root": {
+"t": "BetterNether",
+"d": "Betrete eine Welt mit einem besseren Nether"
+},
+"ruby_gear": {
+"t": "Härter als Diamanten",
+"d": "Hülle dich in Rubinausrüstung"
+},
+"ruby_ore": {
+"t": "Rubinerz",
+"d": "Finde im Nether Rubinerz"
+},
+"ruby_tools": {
+"t": "Das Rote Nether",
+"d": "Baue Rubinwerkzeuge aus den Tiefen des Nether"
+},
+"wisp_shed_experience": {
+"t": "Einen Umweg wert",
+"d": "SchР“Сttle Erfahrung aus einem DР“Сsterirrlicht, indem du hindurchlР“В¤ufst"
+}
+},
+"botania": {
+"challenge/root": {
+"t": "Botania-Herausforderungen",
+"d": "Herausforderungen für fortgeschrittene Botaniker"
+},
+"main/root": {
+"t": "Botania",
+"d": "Magie, Technik. Natürlich"
+}
+},
+"create": {
+"andesite_alloy": {
+"t": "Robustere Felsen",
+"d": "Erhalte Andesit-Legierung, die wichtigste Ressource von Create"
+},
+"andesite_casing": {
+"t": "Das Andesitzeitalter",
+"d": "Verwende Andesit-Legierung auf einen entrindeten Stamm, um einen Andesit-Rahmen herzustellen"
+},
+"anvil_plough": {
+"t": "Schmied-Artillerie",
+"d": "Befördere einen Amboss mithilfe eines mechanischen Pflugs in die Luft"
+},
+"arm_blaze_burner": {
+"t": "Verbrenn-inator",
+"d": "Weise einen mechanischen Arm an, einen Lohenbrenner zu befeuern"
+},
+"arm_many_targets": {
+"t": "Organisier-Inator",
+"d": "Programmiere einen mechanischen Arm so, dass er zehn oder mehr Ausgänge hat"
+},
+"backtank": {
+"t": "Druckluft zum Mitnehmen",
+"d": "Stelle eine Kupferne Druckluftflasche her und fülle sie mit Druckluft."
+},
+"belt": {
+"t": "Seetang-Band",
+"d": "Verbinde zwei Wellen mit einem Förderband"
+},
+"belt_funnel_kiss": {
+"t": "Die Papageien und die Klappen",
+"d": "Lasse zwei, an Förderbändern befestigte, Förderbandtrichter, sich küssen\n§7(Ausgeblendeter Fortschritt)"
+},
+"brass": {
+"t": "Echte Legierungen",
+"d": "Verwende Kupfer- und Zinkbarren, in einem beheizten mechanischen Mixer, um Messing herzustellen"
+},
+"brass_casing": {
+"t": "Das Messingzeitalter",
+"d": "Verwende das neu erhaltene Messing und etwas Holz, um einen mehr fortgeschrittenen Rahmen herzustellen"
+},
+"burner": {
+"t": "Lebender Feuerofen",
+"d": "Beschaffe einen Lohen Brenner"
+},
+"cardboard": {
+"t": "Ein fester Bestandteil",
+"d": "Finde oder stelle deine erste Pappe her"
+},
+"cardboard_armor": {
+"t": "Tarnfeld aktiviert",
+"d": "In voller Papprüstung rumschleichen"
+},
+"cardboard_armor_trim": {
+"t": "Kunst und Handwerk",
+"d": "Dekoriere deine Kartonausrüstung mit Schmiedevorlagen § 7 (Versteckter Fortschritt)"
+},
+"cart_pickup": {
+"t": "Muskelpaket",
+"d": "Hebe eine Loren-Vorrichtung auf, die mindestens 200 Blöcke beinhaltet"
+},
+"chained_drain": {
+"t": "Auf Erfolgskurs",
+"d": "Beobachte ein Item, wie es sich über eine Reihe von Abflüssen bewegt.§7\n(Ausgeblendeter Fortschritt)"
+},
+"chocolate_bucket": {
+"t": "Ein Eimer voller Glück",
+"d": "Erhalte einen Eimer mit geschmolzener Schokolade"
+},
+"chute": {
+"t": "Vertikale Logistik",
+"d": "Transportiere Gegenstände mit einem Schacht"
+},
+"clockwork_bearing": {
+"t": "Wie spät ist es?",
+"d": "Montiere eine Struktur auf einem Uhrwerklager"
+},
+"compacting": {
+"t": "Kompakt und handlich",
+"d": "Verwende eine mechanische Presse und ein Becken, um aus mehr Gegenständen weniger zu produzieren"
+},
+"conductor": {
+"t": "Lokführer Anleiter",
+"d": "Gebe einem Lokführer einen Fahrplan"
+},
+"contraption_actors": {
+"t": "Funktionale Maschinen",
+"d": "Erschaffe eine Vorrichtung, die Bohrer, Sägen oder Pflüge beinhaltet"
+},
+"copper": {
+"t": "Härtere Steine",
+"d": "Häufe ein wenig Kupfer an, um es für die Verarbeitung von Flüssigkeiten zu verwenden"
+},
+"copper_casing": {
+"t": "Das Kupferzeitalter",
+"d": "Verwende Kupferbarren und Holz, um einen wasserfesten Rahmen herzustellen"
+},
+"crafter_lazy_000": {
+"t": "Ich hab Zeit",
+"d": "Fahre die Geschwindigkeit einer mechanischen Werkbank drastisch herunter, um beim Ausbau deiner Netzwerkinfrastruktur zu prokrastinieren.\n§7(Ausgeblendeter Fortschritt)"
+},
+"cross_streams": {
+"t": "Auf keinen Fall vermischen!",
+"d": "Beobachte, wie zwei Flüssigkeiten in deinem Rohrnetz aufeinander treffen\n§7(Ausgeblendeter Fortschritt)"
+},
+"crusher_maxed_0000": {
+"t": "Lasst es uns zermahlen",
+"d": "Betreibe ein Paar von Brechrädern mit voller Geschwindigkeit"
+},
+"crushing_wheel": {
+"t": "Walze der Zerstörung",
+"d": "Platziere und nutze Brechräder, um mehr Materialien effizienter zu zermahlen"
+},
+"cuckoo_clock": {
+"t": "Ist es so weit?",
+"d": "Beobachte deine Kuckucksuhr bei der Ankündigung der Schlafenszeit"
+},
+"deployer": {
+"t": "Künstliche Intelligenz",
+"d": "Platziere ein Einsatzgerät und befeure dieses: die perfekte Reflexion von dir selbst"
+},
+"display_board_0": {
+"t": "Dynamischer Fahrplan",
+"d": "Kündige die Ankunft eines Zuges auf einer Anzeigetafel mithilfe eines Anzeige-Links an"
+},
+"display_link": {
+"t": "Alles auf einen Blick",
+"d": "Benutze einen Anzeigen-Link, um Informationen zu visualisieren"
+},
+"diving_suit": {
+"t": "Bereit für die Tiefe",
+"d": "Rüste dich mit einem Tauchhelm und einer Druckluftflasche aus und springe ins Wasser"
+},
+"diving_suit_lava": {
+"t": "Baden mit den Schreitern",
+"d": "Versuche mit deiner Netherite-Tauchausrüstung in Lava zu tauchen"
+},
+"drain": {
+"t": "Kipp' alles rein",
+"d": "Schaue einem Flüssigkeitsgegenstand zu, wie er von einem Abfluss geleert wird"
+},
+"ejector_maxed": {
+"t": "Nur Fliegen ist schöner",
+"d": "Lasse dich von einem gewichteten Werfer mehr als 30 Blöcke weit katapultieren"
+},
+"encased_fan": {
+"t": "Windmacher",
+"d": "Platziere und betreibe einen ummantelten Lüfter"
+},
+"extendo_grip": {
+"t": "Boioioing!",
+"d": "Beschaffe einen Erweiterungsgriff"
+},
+"extendo_grip_dual": {
+"t": "Endlose Reichweiten",
+"d": "Halte einen Extendo-Griff mit einem weiteren Extendo-Griff, um übermenschliche Reichweiten zu erlangen.§7\n(Ausgeblendeter Fortschritt)"
+},
+"factory_gauge": {
+"t": "Hohe Logistik",
+"d": "Löse eine automatische Paketanfrage mit einem Werksmesser aus"
+},
+"fan_processing": {
+"t": "Partikelbeschleunigung",
+"d": "Benutze einen ummantelten Lüfter zur Verarbeitung von Materialien"
+},
+"fist_bump": {
+"t": "Hau darauf, Bruder!",
+"d": "Platziere zwei Einsatzgeräte so, dass sich ihre Fäuste berühren \n§ 7(Ausgeblendeter Fortschritt)"
+},
+"foods": {
+"t": "Ausgewogene Ernährung",
+"d": "Produziere mit Schokolade glasierte Beeren, einen Honigapfel und süße Brötchen mit demselben Ausguss"
+},
+"frogport": {
+"t": "Hungrige Trichter",
+"d": "Fange Pakete von deinem Kettenförderer mit einem Frosch-Anschluss ab"
+},
+"funnel": {
+"t": "Flughafen-Ästhetik",
+"d": "Nehme aus einer Schleuse einen Gegenstand heraus oder lege einen Gegenstand hinein"
+},
+"glass_pipe": {
+"t": "Flussspion",
+"d": "Nutze einen Schraubenschlüssel, um ein Fenster in einem Rohr zu setzen"
+},
+"hand_crank_000": {
+"t": "Mach' mal Pause!",
+"d": "Nutze eine Handkurbel bis zur völligen Erschöpfung \n§7(Ausgeblendeter Fortschritt)"
+},
+"haunted_bell": {
+"t": "Das Schattenspiel",
+"d": "Läute eine Spuk Glocke"
+},
+"honey_drain": {
+"t": "Autonome Imkerei",
+"d": "Benutze Rohre, um Honig aus einem Bienennest oder einem Bienenstock zu ziehen"
+},
+"hose_pulley": {
+"t": "Industrielles Verschütten",
+"d": "Lass eine Schlauchrolle herab und schau ihr zu, wie sie eine Flüssigkeit aufsaugt oder ausgießt"
+},
+"hose_pulley_lava": {
+"t": "Heiße Quelle",
+"d": "Pumpe aus einem Lavasee, der als unendlich zählt"
+},
+"lava_wheel_00000": {
+"t": "Magma-Rad",
+"d": "Das sollte nicht funktioniert haben...§7\n(Ausgeblendeter Fortschritt)"
+},
+"linked_controller": {
+"t": "Ferngesteuerte Aktivierung",
+"d": "Aktiviere eine Redstone-Verbindung mit einer Fernbedienung"
+},
+"long_train": {
+"t": "Wie viele Waggons?... JA!",
+"d": "Erstelle einen Zug mit mindestens 6 Waggons"
+},
+"long_travel": {
+"t": "Wochenendfeldausflug",
+"d": "Fahre in einem Zug mindesten 5000 Blöcke mit, ohne aufzustehen"
+},
+"mechanical_arm": {
+"t": "Beschäftigte Hände",
+"d": "Nutze einen mechanischen Arm, um Gegenstände zu transportieren"
+},
+"mechanical_crafter": {
+"t": "Automatisiertes Handwerk",
+"d": "Platziere und betreibe Fertigungsmaschinen"
+},
+"mechanical_mixer": {
+"t": "Kräftig durchrühren",
+"d": "Kombiniere Items mithilfe eines mechanischen Mixers"
+},
+"mechanical_press": {
+"t": "Presse macht \"Bonk\"!",
+"d": "Nutze eine Presse, um Barren zu Platten zu pressen"
+},
+"mechanical_pump_0": {
+"t": "Unter Druck",
+"d": "Platziere und betreibe eine mechanische Pumpe"
+},
+"millstone": {
+"t": "Mühlrad im Taschenformat",
+"d": "Nutze einen Mühlstein, um Gegenstände zu zermahlen"
+},
+"musical_arm": {
+"t": "DJ Mechanico",
+"d": "Beobachte einen mechanischen Arm dabei, wie er einen Plattenspieler bedient \n§ 7(Versteckter Fortschritt)"
+},
+"package_chute_throw": {
+"t": "Nichts als Netz",
+"d": "Werfe ein Kartonpaket in einen Schacht\n§ 7(Versteckter Fortschritt)"
+},
+"packager": {
+"t": "Postproduktion",
+"d": "Verpacke Items aus einem Behältnis mithilfe des Verpackers"
+},
+"pipe_organ": {
+"t": "Die Orgel",
+"d": "Schließe 12 Dampfpfeifen mit unterschiedlichen Tonhöhen an einen einzigen Tank an \n§ 7(Versteckter Fortschritt)"
+},
+"portable_storage_interface": {
+"t": "Ausladen, befüllen, weiterfahren",
+"d": "Benutze eine Portable Lagerschnittstelle, um Gegenstände aus einer Vorrichtung zu ziehen, bzw. in eine Vorrichtung zu legen"
+},
+"potato_cannon": {
+"t": "Plump!",
+"d": "Besiege einen Gegner mit deiner Kartoffelkanone"
+},
+"potato_cannon_collide": {
+"t": "Vegetarisches Feuerwerk",
+"d": "Lasse zwei Kartoffelkanonenprojektile unterschiedlicher Art miteinander kollidieren"
+},
+"precision_mechanism": {
+"t": "Mikromechanik",
+"d": "Stelle einen Präzisionsmechanismus her"
+},
+"pulley_maxed": {
+"t": "Abseilen in die Tiefe",
+"d": "Lass eine Seilrolle mehr als 200 Blöcke tief ausfahren"
+},
+"red_signal": {
+"t": "Experte am Steuer",
+"d": "Fahre einen Zug über ein rotes Signal \n§7(Ausgeblendeter Fortschritt)"
+},
+"root": {
+"t": "Willkommen zu Create",
+"d": "Zeit für die industrielle Revolution"
+},
+"rose_quartz": {
+"t": "Überladen",
+"d": "Poliere etwas Rosenquarz"
+},
+"saw_processing": {
+"t": "Finger weg!",
+"d": "Benutze eine aufrecht stehende mechanische Säge zur Verarbeitung von Materialien"
+},
+"self_deploying": {
+"t": "Autonomes Fahren",
+"d": "Erschaffe eine Lorenvorrichtung, die ihre eigenen Schienen vor sich platziert"
+},
+"shifting_gears": {
+"t": "Geht das noch schneller?",
+"d": "Verbinde ein großes Zahnrad mit einem kleinen, um die Geschwindigkeit deiner Geräte zu verändern"
+},
+"speed_controller": {
+"t": "Ingenieure hassen diesen einfachen Trick!",
+"d": "Platziere einen Rotationsgeschwindigkeitsregler, um die Geschwindigkeit deiner Geräte perfekt zu regulieren"
+},
+"spout": {
+"t": "Platsch!",
+"d": "Schaue einem Flüssigkeitsgegenstand zu, wie er von einem Ausguss gefüllt wird"
+},
+"steam_engine": {
+"t": "Schall und Rauch",
+"d": "Generiere Drehmoment mit einer Dampfmaschine"
+},
+"steam_engine_maxed": {
+"t": "Volldampf",
+"d": "Betreiber einen Dampfkessel mit der höchstmöglichen Kapazität"
+},
+"steam_whistle": {
+"t": "Die Stimme eines Engels",
+"d": "Aktiviere eine Dampfpfeife"
+},
+"stock_ticker": {
+"t": "Bestellung aufgenommen!",
+"d": "Stelle ein Mob für deinen Lagerticker an und gebe deinen ersten Auftrag auf"
+},
+"stressometer": {
+"t": "Aber wie belastet genau?",
+"d": "Platziere und schalte ein Stressometer ein. Schau es dir durch deine Ingenieursbrille an und lese den genauen Wert ab."
+},
+"stressometer_maxed": {
+"t": "Perfekt ausgelastet",
+"d": "Lasse ein Stressometer genau 100% anzeigen.\n§7(Ausgeblendeter Fortschritt)"
+},
+"sturdy_sheet": {
+"t": "Die härtesten Steine",
+"d": "Stelle ein Robustes Blech her, indem du zerkleinertes Obsidian veredelst"
+},
+"super_glue": {
+"t": "Verbindungsbereich",
+"d": "Benutze Sekundenkleber, um Blöcke zu einer Gruppe zusammenzukleben."
+},
+"table_cloth_shop": {
+"t": "Wir haben geöffnet",
+"d": "Biete mithilfe eines Tischtuchs Items zum Verkauf an"
+},
+"track_0": {
+"t": "Neue Maßstäbe",
+"d": "Beschaffe einige Gleise"
+},
+"track_crafting_factory": {
+"t": "Gleisfabrik",
+"d": "Produziere mehr als 1000 Gleise mit derselben Mechanischen Presse"
+},
+"track_signal": {
+"t": "Sicherheit im Schienenverkehr",
+"d": "Platziere ein Zugsignal"
+},
+"train": {
+"t": "Alles einsteigen!",
+"d": "Baue deinen ersten Zug"
+},
+"train_casing_00": {
+"t": "Zeitalter der Lokomotiven",
+"d": "Verwende ein Robustes Blech, um einen Zugrahmen zu erstellen"
+},
+"train_crash": {
+"t": "Eine holprige Fahrt",
+"d": "Erlebe ein Zugunglück als Passagier\n§7(Ausgeblendeter Fortschritt)"
+},
+"train_crash_backwards": {
+"t": "Toter Winkel",
+"d": "Kollidiere beim rückwärts fahren, mit einem anderen Zug\n§7(Ausgeblendeter Fortschritt)"
+},
+"train_portal": {
+"t": "Interdimensional-Express",
+"d": "Fahre mit einem Zug durch ein Netherportal"
+},
+"train_roadkill": {
+"t": "Haben wir gerade etwas überfahren?",
+"d": "Überfahre einen Gegner mit deinem Zug\n§7(Ausgeblendeter Fortschritt)"
+},
+"train_whistle": {
+"t": "Tschu-tschu!",
+"d": "Bringe eine Dampfpfeife an deinem Zug an und lasse sie während der Fahrt ertönen"
+},
+"water_supply": {
+"t": "Schlürf!",
+"d": "Lasse ein Rohr oder eine mechanische Pumpe Wasser aufsaugen"
+},
+"water_wheel": {
+"t": "Angespannte Hydraulik",
+"d": "Platziere ein Wasserrad und nutze es um Drehmoment zu erzeugen"
+},
+"windmill": {
+"t": "Eine leichte Brise",
+"d": "Baue eine Windmühle und nutze es um Drehmoment zu erzeugen"
+},
+"windmill_maxed": {
+"t": "Eine starke Brise",
+"d": "Baue ein Windrad mit der höchtmöglichen Stärke"
+},
+"wrench_goggles": {
+"t": "Standardausrüstung eines jeden Mechanikers",
+"d": "Rüste dich mit einer Ingenieursbrille und einem Schraubenschlüssel aus"
+}
+},
+"ec_ad": {
+"kill_chorusoatl": {
+"t": "Besiege einen Chorusoatl",
+"d": "Besiege einen Chorusoatl im Kampf!"
+},
+"kill_coralosaur": {
+"t": "Besiege einen Coralosaur",
+"d": "Besiege einen Coralosaur im Kampf!"
+},
+"kill_lushsaur": {
+"t": "Besiege einen Lushsaur",
+"d": "Besiege einen Lushsaur im Kampf!"
+},
+"kill_obsidiceratops": {
+"t": "Besiege einen Obsidiceratops",
+"d": "Besiege einen Obsidiceratops im Kampf!"
+},
+"kill_sculkraptor": {
+"t": "Besiege einen Sculkraptor",
+"d": "Besiege einen Sculkraptor im Kampf!"
+},
+"kill_sculksaur": {
+"t": "Besiege einen Sculksaur",
+"d": "Besiege einen Sculksaur im Kampf!"
+},
+"kill_therimoss": {
+"t": "Besiege einen Therimoss",
+"d": "Besiege einen Therimoss im Kampf!"
+},
+"master_chorusoatl": {
+"t": "Chorusoatl-Meister",
+"d": "Entdecke, besiege, zähme und stelle Ausrüstung her, um den Chorusoatl zu meistern!"
+},
+"master_coralosaur": {
+"t": "Coralosaur-Meister",
+"d": "Entdecke, besiege, zähme und stelle Ausrüstung her, um den Coralosaur zu meistern!"
+},
+"master_lushsaur": {
+"t": "Lushsaur-Meister",
+"d": "Entdecke, besiege, zähme und stelle Ausrüstung her, um den Lushsaur zu meistern!"
+},
+"master_obsidiceratops": {
+"t": "Obsidiceratops-Meister",
+"d": "Entdecke, besiege, zähme und stelle Ausrüstung her, um den Obsidiceratops zu meistern!"
+},
+"master_sculkraptor": {
+"t": "Sculkraptor-Meister",
+"d": "Entdecke, besiege, zähme und stelle Ausrüstung her, um den Sculkraptor zu meistern!"
+},
+"master_sculksaur": {
+"t": "Sculksaur-Meister",
+"d": "Entdecke, besiege und stelle Ausrüstung her, um den Sculksaur zu meistern!"
+},
+"master_therimoss": {
+"t": "Therimoss-Meister",
+"d": "Entdecke, besiege, zähme und stelle Ausrüstung her, um den Therimoss zu meistern!"
+},
+"root": {
+"t": "Archies Dinosaurier",
+"d": "Triff Archie"
+},
+"spot_chorusoatl": {
+"t": "Einen Chorusoatl erspähen",
+"d": "Finde einen Chorusoatl im Ende."
+},
+"spot_coralosaur": {
+"t": "Einen Coralosaur erspähen",
+"d": "Finde einen Coralosaur im Biom „Warmer Ozean“."
+},
+"spot_lushsaur": {
+"t": "Einen Lushsaur erspähen",
+"d": "Finde einen Lushsaur im Biom „Üppige Höhlen“."
+},
+"spot_obsidiceratops": {
+"t": "Einen Obsidiceratops erspähen",
+"d": "Finde einen Obsidiceratops im Biom „Karmesinwald“."
+},
+"spot_sculkraptor": {
+"t": "Einen Sculkraptor erspähen",
+"d": "Finde einen Sculkraptor im Biom „Tiefes Dunkel“."
+},
+"spot_sculksaur": {
+"t": "Einen Sculksaur erspähen",
+"d": "Finde einen Sculksaur in einer antiken Stadt."
+},
+"spot_therimoss": {
+"t": "Einen Therimoss erspähen",
+"d": "Finde einen Therimoss im Biom „Dschungel“."
+},
+"tame_chorusoatl": {
+"t": "Einen Chorusoatl zähmen",
+"d": "Gewinne das Vertrauen eines Chorusoatl, um ihn zu zähmen."
+},
+"tame_coralosaur": {
+"t": "Einen Coralosaur zähmen",
+"d": "Gewinne das Vertrauen eines Coralosaur, um ihn zu zähmen."
+},
+"tame_lushsaur": {
+"t": "Einen Lushsaur zähmen",
+"d": "Gewinne das Vertrauen eines Lushsaur, um ihn zu zähmen."
+},
+"tame_obsidiceratops": {
+"t": "Einen Obsidiceratops zähmen",
+"d": "Gewinne das Vertrauen eines Obsidiceratops, um ihn zu zähmen."
+},
+"tame_sculkraptor": {
+"t": "Einen Sculkraptor zähmen",
+"d": "Gewinne das Vertrauen eines Sculkraptor, um ihn zu zähmen."
+},
+"tame_therimoss": {
+"t": "Einen Therimoss zähmen",
+"d": "Gewinne das Vertrauen eines Therimoss, um ihn zu zähmen."
+}
+},
+"environmental": {
+"husbandry/backpack_slabfish": {
+"t": "Erster Schultag!",
+"d": "Gib einem Slabfisch einen Rucksack"
+}
+},
+"majruszsenchantments": {
+"fishing_fanatic": {
+"t": "Hey, das ist ziemlich gut!",
+"d": "Erreiche die erste Stufe vom Angelfanatiker"
+},
+"fishing_fanatic_rain": {
+"t": "Nichts kann mich aufhalten",
+"d": "Erhalte die nächste Stufe vom Angelfanatiker während es regnet"
+},
+"fishing_fanatic_true": {
+"t": "Tja... Ich bin süchtig",
+"d": "Erhalte die achte Stufe vom Angelfanatiker"
+},
+"scholar": {
+"t": "Gelehrte",
+"d": "Erhalte Erleuchtung II auf allen Rüstungsteilen."
+}
+},
+"mowziesmobs": {
+"kill_ferrous_wroughtnaut": {
+"t": "Je größer sie sind...",
+"d": "Töte einen Eisernen Wroughtnaut"
+},
+"kill_foliaath": {
+"t": "Jennifer hat mich abgelehnt",
+"d": "Töte einen Foliaath"
+},
+"kill_frostmaw": {
+"t": "Unfreundliches Erwachen",
+"d": "Töte einen Frostmaw"
+},
+"kill_grottol": {
+"t": "Du Monster...",
+"d": "Töte einen Grottol"
+},
+"kill_grottol_fortune": {
+"t": "Doppelt oder Nichts!",
+"d": "Töte einen Grottol mit einer Glücksspitzhacke"
+},
+"kill_grottol_silk_touch": {
+"t": "Du kommst mit mir",
+"d": "Töte einen Grottol mit einer Behutsamkeitsspitzhacke"
+},
+"kill_naga": {
+"t": "Wingin' It",
+"d": "Töte eine Naga"
+},
+"root": {
+"t": "Mowzie's Mobs",
+"d": "Willkommen Mowzie's Mobs!"
+},
+"steal_ice_crystal": {
+"t": "Big Brain™ Zeit",
+"d": "Stehle einem Frostmaw seinen Eis Kristall"
+},
+"suns_blessing": {
+"t": "Heliomancer",
+"d": "Erhalte den Segen der Sonne"
+}
+},
+"netherman": {
+"azazel": {
+"t": "Sei gepriesen",
+"d": "Sei stolz"
+},
+"enter_mansion": {
+"t": "Damn...",
+"d": "Nun, das ist Luxus!"
+},
+"enter_maze": {
+"t": "Pscht…",
+"d": "Sei vorsichtig"
+},
+"kill_azazel": {
+"t": "Gott.",
+"d": "Du hast ihn besiegt."
+},
+"tame_ghastly": {
+"t": "Neuer Freund:D",
+"d": "Sind das Bienen?"
+}
+},
+"under_the_moon": {
+"all_puffed_up": {
+"t": "Ganz aufgeblasen",
+"d": "Besorgen Sie sich einen Bovist"
+},
+"blood_blast": {
+"t": "Blutexplosion!",
+"d": "Stelle aus den Überresten des Wendigos ein §4Blutamulett §aher"
+},
+"blood_for_the_blood_god": {
+"t": "Blut für den Blutgott",
+"d": "Stelle aus den Überresten des Wendigos ein §4Schreckliches Messer §aher"
+},
+"doesnt_play_in_the_circus": {
+"t": "Spielt nicht im Zirkus",
+"d": "Zähme ein Alpha-Papset! Jetzt kannst du Pupsets um es herum befehligen, ohne sie zu zähmen!"
+},
+"echoes_through_the_night": {
+"t": "Echos durch die Nacht",
+"d": "Füttere die Echohuk-Mondblumen"
+},
+"fetus_deletus": {
+"t": "Fötus deletus",
+"d": "Stelle das §4Verfluchte Artefakt§a..."
+},
+"ill_be_your_jonny_on_the_spot": {
+"t": "Ich werde Ihr Jonny on the Spot sein",
+"d": "Machen Sie eine Bovistsuppe mit Mondblumen und Bovistpilzen"
+},
+"in_the_pines": {
+"t": "In den Fichten",
+"d": "Betrete den Gruseliger wald"
+},
+"is_it_alive": {
+"t": "Ist es lebendig!?",
+"d": "Erhalte die verfluchte Eichel aus Beute oder Blättern"
+},
+"kill_the_demon_child": {
+"t": "Töte das Dämonenkind",
+"d": "Begegne einem Nadelrücken y und töte es..."
+},
+"logging_into_discord": {
+"t": "Bei Discord anmelden",
+"d": "Füttere einen gewöhnlichen Gepäckkäfer mit einer Goldenen Nestwurzel und verwandle ihn in eine Königin!"
+},
+"meet_the_beatles": {
+"t": "Treffen Sie die Beatles!",
+"d": "Den Eingang eines Gepäckkäfernestes aufbrechen"
+},
+"mooncharm": {
+"t": "Mondzauber",
+"d": "Erhalte einen §bMondstein§a, einen wertvollen Edelstein, der als Beute gefunden werden kann"
+},
+"moth_positive": {
+"t": "Mottenpositiv!",
+"d": "Stelle eine Mondlampe her"
+},
+"peek_no_more": {
+"t": "Nicht mehr gucken",
+"d": "Töte einen Peeker, aber pass auf die Explosion auf!"
+},
+"pest_control": {
+"t": "Seltsamer Grillen-Soundeffekt …",
+"d": "Töte den Echohuk"
+},
+"quillbombed": {
+"t": "Nadelbombe",
+"d": "Baue eine Nadelbombe. Erklärt sich von selbst ..."
+},
+"root": {
+"t": "§b§lUnter dem Mond",
+"d": "Entdecken Sie, was passiert, wenn alle schlafen"
+},
+"sends_quills_down_my_spine": {
+"t": "Nadeln fliegen von meinem Rücken!",
+"d": "Töte einen Stachelrücken, ein gefährliches Tier aus dem Gruseliger Wald"
+},
+"shut_up_ringo": {
+"t": "Halt die Klappe, Ringo!",
+"d": "Töte die Gepäckkäferkönigin"
+},
+"the_bear_minimum": {
+"t": "Das Bärenminimum",
+"d": "Stelle die §bMondklauen§a her. Eine Waffe, die im Kampf zusätzlichen Schaden anrichten kann!"
+},
+"the_hunt_begins": {
+"t": "Die Jagd beginnt...",
+"d": "Beschwöre den Wendigo, indem du ein §4Verfluchtes Artefakt §aauf einen Knochenaltar wirfst"
+},
+"the_hunt_ends": {
+"t": "Die Jagd endet ...",
+"d": "Töte den Wendigo ..."
+},
+"upset_pupset": {
+"t": "Trauriger Papset?",
+"d": "Zähme ein Puppenset mit Echobug Tails"
+},
+"walking_pants": {
+"t": "Wanderhosen",
+"d": "Füttern Sie einen Nachtwandler mit etwas Bovistsuppe und sehen Sie zu, wie er in der Nähe Monster lasert!"
+},
+"whistle_for_the_beetles": {
+"t": "Pfiff für die Käfer",
+"d": "Stelle ein Hilfstotem aus den Tropfen einer Gepäckkäferkönigin her"
+},
+"you_got_blood_on_my_suit": {
+"t": "Du hast Blut auf meinem Anzug",
+"d": "Stelle einen Schneller-Piercer her"
+},
+"youre_adopted": {
+"t": "Du bist adoptiert",
+"d": "Erhalten Sie einen Peeker-Fötus, indem Sie ... einen Peeker töten ..."
+}
+}
+}

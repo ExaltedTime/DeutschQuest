@@ -17,7 +17,7 @@ Built-in data lives in `src/main/resources/data/deutschquest/deutschquest/`. You
 | `gates/*.json` | Progress gates | none enabled |
 | `structure_books.json` | Text of the books in vanilla structure chests | 17 loot-table prefixes |
 | `../structures/*.nbt`, `../worldgen/**`, `../loot_tables/chests/*`, `../loot_modifiers/*` | The nine custom sites and the loot modifier | – |
-| `src/main/resources/ftbquests/parts.json` | **Generated** quest parts installed into FTB Quests | 381 quests (124 vanilla, nine chapters) |
+| `src/main/resources/ftbquests/parts.json` | **Generated** quest parts installed into FTB Quests | ~1,640 quests (124 vanilla, nine chapters; 50 mod chapters), see [QUESTBOOK.md](QUESTBOOK.md) |
 
 ## Vocabulary
 
@@ -98,7 +98,7 @@ id | level | title | German text | objectives | reward
   `build:ns:block:n:radius` (becomes "have n of this item"), `visit:biome|structure|dimension|advancement:ns:id`.
 * `reward`: `item:ns:id:n`, `xp:n`, comma separated.
 * The German text contains villager-era phrasing ("liefern Sie an mich", "Auftraggeber"). `tools/quests/quest_common.py` (`REP`, `clean`) rewrites it and appends the signature of the chapter.
-* The quests of one mod form a chain; the first quest depends on the chapter's anchor quest in the vanilla storyline.
+* The work orders of one mod form a chain; the first quest depends on the chapter's anchor quest in the vanilla storyline. Since 3.5.0 the chain is only one section of the mod's chapter (see [QUESTBOOK.md](QUESTBOOK.md)).
 
 The 124 vanilla quests are not in TSV; they are Python data in `tools/quests/vanilla.py` (id, title, text, tasks, rewards, `needs`).
 `tools/quests/ftbgen2.py` turns both into `ftbquests/parts.json`:
@@ -181,3 +181,12 @@ public final class MyPlugin implements DeutschQuestPlugin {
 * A choice question must have exactly one defensible right answer; distractors should be about as long as the answer.
 * Story entries and structure texts are 3–4 sentences, B2 or C1, and each exercises one grammar topic that the question then tests.
 * A native speaker has **not** reviewed the German texts.
+
+## 3.5.0 additions
+
+* **Compat names** for 13 more mods (`compat/<modid>.tsv`, 50 files): Under The Moon, Autumnity, Environmental, Industrial Foregoing, Hex Casting (from the mods' own German language files, rows equal to English dropped), and hand-written German for Species, Celestisynth, Biomancy, Malum, Forbidden & Arcanus, Regions Unexplored, Windswept and Cyberspace (`tools/content/compat_hand2.py`, checked against the jars' language files).
+* **Structure and biome names** (`tools/content/names_de.py`): about 480 structure names (ATi Structures, Moog's End / Nether / Soaring Structures, AdoraBuild, Piglet and others) and about 190 biome names. They feed the quest book; they are not shown in game tooltips.
+* **236 words** in `vocab/welten_neu.tsv`: architecture, landscapes, machines, space, magic, biology, dungeon and expedition vocabulary.
+* **Exercises**: `focus_extra3.tsv` (about 110 new items, all foci; 1,232 exercises with the reference pack).
+* **Story entries for 314 modded structures**: `tools/lore/gen_modded_structures.py` writes a block into `lore/<modid>.tsv` (marked `BEGIN/END generated structure entries`) from templates per theme (End, Nether, sky, land), with the structure's German name inside the text. They are templates: a player who reads many will see a theme repeat. A reading question never has its answer in the text (a test enforces it).
+* **Industrial Foregoing** work orders (`contracts/industrialforegoing.tsv`, eight orders; the mod's jar was not in the test pack, so the item ids come from its language file and were not checked on a server).

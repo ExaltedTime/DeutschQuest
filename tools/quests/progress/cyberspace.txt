@@ -1,0 +1,2 @@
+cyberspace_visited_achievement|Der Eintritt in den Cyberspace|Betreten Sie den Cyberspace, eine künstliche Welt aus Datenblöcken, in der nichts so ist, wie es scheint.
+virtual_machine_achievement|Die virtuelle Maschine|Bauen Sie die Virtuelle Maschine zusammen; sie ist das Tor zur Welt der Daten.

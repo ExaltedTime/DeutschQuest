@@ -51,7 +51,8 @@ def gear(d, cx, cy, r, color, teeth=8):
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color)
 
 def scene(key):
-    rnd = random.Random(hash(key) & 0xffff or 7)
+    import zlib
+    rnd = random.Random(zlib.crc32(key.encode()))
     if key == 'ankommen':
         im = sky((70, 52, 84), (214, 140, 92), rnd=rnd); d = ImageDraw.Draw(im)
         d.ellipse([190, 70, 222, 102], fill=(255, 214, 140))
@@ -125,8 +126,10 @@ def scene(key):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for key in ['ankommen', 'alltag', 'natur', 'abenteuer', 'tiefe', 'himmel', 'werkstatt', 'sprache', 'orte']:
-        im = scene(key)
+    import chapters, genbg_themes
+    jobs = [(k, scene(k)) for k in ['ankommen', 'alltag', 'natur', 'abenteuer', 'tiefe', 'himmel', 'werkstatt', 'sprache', 'orte']]
+    jobs += [(c['key'], genbg_themes.themed(c['key'], c['theme'], c['pal'])) for c in chapters.CHAPTERS.values()]
+    for key, im in jobs:
         # muted: blend towards dark so that icons and text stay legible, plus a soft vignette
         dark = Image.new('RGB', (W, H), (14, 14, 18)); im = Image.blend(im, dark, 0.38)
         vig = Image.new('L', (W, H), 0); vd = ImageDraw.Draw(vig)

@@ -1,0 +1,113 @@
+# More exercises on buildings, magic, machines and expeditions (3.5.0). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|konnektor|Die Burg wirkt verlassen, ____ brennt in einem Fenster Licht. (Gegensatz)|dennoch/trotzdem||Dennoch und trotzdem drücken einen Gegensatz aus und stehen auf Position 1 mit anschließender Verb-Zweitstellung.|Dennoch and trotzdem express contrast and take position 1 followed by the verb.
+B2|konnektor|____ die Brücke morsch ist, überqueren wir sie vorsichtig. (obwohl, weil, damit)|Obwohl||obwohl leitet einen Nebensatz des Gegensatzes ein; das Verb steht am Ende.|obwohl introduces a concessive subordinate clause; the verb goes to the end.
+B2|konnektor|Wir nehmen Fackeln mit, ____ wir im Dunkeln etwas sehen. (Zweck)|damit||damit leitet einen Finalsatz ein, wenn die Subjekte verschieden oder gleich sind.|damit introduces a purpose clause.
+B2|konnektor|Der Tunnel stürzte ein, ____ musste die Suche abgebrochen werden. (Folge)|daher/deshalb/deswegen/darum||daher, deshalb und deswegen drücken eine Folge aus; danach steht das Verb an zweiter Stelle.|daher, deshalb and deswegen express a consequence.
+C1|konnektor|____ der Magier sehr mächtig war, fürchtete er den Spiegel. (Gegensatz, formell)|Wenngleich/Obgleich/Obwohl||Wenngleich und obgleich sind formelle Varianten von obwohl.|Wenngleich and obgleich are formal variants of obwohl.
+C1|konnektor|Der Turm wurde nicht nur aus Stein, ____ auch aus Holz gebaut. (nicht nur … sondern auch)|sondern||Das zweiteilige Satzglied nicht nur … sondern auch verbindet zwei Aspekte.|Nicht nur … sondern auch links two aspects.
+C1|konnektor|Die Ausgrabung dauerte länger, ____ die Forscher zunächst angenommen hatten. (Vergleich)|als||Nach einem Komparativ steht in einem Vergleichsnebensatz als.|After a comparative a comparison clause starts with als.
+C1|konnektor|Er blieb im Lager, ____ er verletzt war. (Grund, formell)|zumal/da/weil||zumal nennt einen zusätzlichen, verstärkenden Grund; da und weil nennen den Grund.|zumal adds a reinforcing reason; da and weil give the reason.
+B2|nebensatz|Ich weiß nicht, ob die Truhe ____. (offen sein)|offen ist||Ein indirekter Fragesatz mit ob hat das Verb am Ende.|An indirect question with ob has the verb at the end.
+B2|nebensatz|Sie fragte, wann der Zug ____. (abfahren)|abfährt||Ein Nebensatz mit wann verlangt die Verbform am Ende: abfährt.|A subordinate clause with wann takes the verb at the end.
+B2|nebensatz|Der Händler erzählte, dass er das Schwert in einer Höhle ____. (finden, Perfekt)|gefunden hat||Im Nebensatz steht im Perfekt das Hilfsverb hinter dem Partizip: gefunden hat.|In a subordinate clause the auxiliary follows the participle.
+B2|nebensatz|Wenn es dunkel ____, kommen die Monster. (werden)|wird||Der wenn-Satz drückt eine Bedingung oder Zeit aus; das Verb steht am Ende.|The wenn clause expresses a condition or time; the verb is at the end.
+C1|nebensatz|Man sollte nicht tauchen, ohne ____ die Luft zu prüfen. (vorher, Infinitiv)|vorher||ohne … zu + Infinitiv ersetzt einen Nebensatz mit ohne dass, wenn das Subjekt gleich ist.|ohne … zu + infinitive replaces ohne dass when the subject is the same.
+C1|nebensatz|Er bezweifelt, dass der Plan gelingen ____. (Präsens, können)|kann||Nach Verben des Zweifelns steht ein dass-Satz mit Verb am Ende.|After verbs of doubting a dass clause has the verb at the end.
+C1|nebensatz|Sie wollte wissen, wer die Falle ____ hatte. (aufstellen, Plusquamperfekt)|aufgestellt||Im indirekten Fragesatz im Plusquamperfekt steht das Partizip vor dem Hilfsverb.|In an indirect question the participle precedes the auxiliary.
+C1|nebensatz|Das Dorf, ____ Bewohner geflohen sind, liegt im Tal. (Relativpronomen im Genitiv)|dessen||Das Relativpronomen im Genitiv lautet dessen oder deren.|The genitive relative pronoun is dessen or deren.
+B2|nominal|Die Reparatur der Maschine dauert drei Tage. = Es ____ drei Tage, die Maschine zu reparieren. (dauern)|dauert||Nominalstil und Verbalstil lassen sich ineinander umformen.|Nominal and verbal style can be converted into each other.
+C1|nominal|Aufgrund des Einsturzes wurde der Weg gesperrt. = ____ der Weg eingestürzt ist, wurde er gesperrt. (Grund)|Weil/Da||Eine Präpositionalgruppe mit aufgrund lässt sich durch einen Kausalsatz ersetzen.|A prepositional phrase with aufgrund can be replaced by a causal clause.
+C1|nominal|Trotz der Warnung ging er hinein. = ____ er gewarnt worden war, ging er hinein. (Gegensatz)|Obwohl||trotz + Genitiv entspricht einem obwohl-Satz.|trotz + genitive corresponds to an obwohl clause.
+C1|nominal|Zur Verteidigung der Stadt wurden Mauern errichtet. = Um die Stadt ____ , wurden Mauern errichtet. (verteidigen)|zu verteidigen||zur + Nomen kann durch um … zu + Infinitiv ersetzt werden.|zur + noun can be replaced by um … zu + infinitive.
+C1|nominal|Die Entdeckung der Höhle gelang dem Team. = Dem Team gelang es, die Höhle ____. (entdecken)|zu entdecken||Das Nomen Entdeckung wird zum Infinitiv entdecken.|The noun Entdeckung becomes the infinitive entdecken.
+B2|nominal|Bei Regen bleiben wir drinnen. = ____ es regnet, bleiben wir drinnen. (Bedingung)|Wenn||bei + Dativ steht oft für einen wenn-Satz.|bei + dative often stands for a wenn clause.
+C1|nominal|Durch den Einsatz von Fackeln wurde die Höhle hell. = Dadurch, dass man Fackeln ____, wurde die Höhle hell. (einsetzen, Passiv-frei)|einsetzt/einsetzte||durch + Nomen entspricht dadurch, dass + Satz.|durch + noun corresponds to dadurch, dass + clause.
+B2|funktionsverb|Die Gruppe muss eine Entscheidung ____. (treffen)|treffen||eine Entscheidung treffen = entscheiden.|eine Entscheidung treffen = to decide.
+B2|funktionsverb|Der Wächter nahm den Eindringling in ____. (Gewahrsam)|Gewahrsam||in Gewahrsam nehmen = festhalten.|in Gewahrsam nehmen = to take into custody.
+B2|funktionsverb|Die Händler stellen die Preise zur ____. (Diskussion)|Diskussion||zur Diskussion stellen = darüber sprechen lassen.|zur Diskussion stellen = to put up for discussion.
+C1|funktionsverb|Die Ruine steht unter ____. (Denkmalschutz)|Denkmalschutz||unter Denkmalschutz stehen = geschützt sein.|unter Denkmalschutz stehen = to be a listed monument.
+C1|funktionsverb|Der Plan kommt zur ____. (Ausführung)|Ausführung||zur Ausführung kommen = ausgeführt werden.|zur Ausführung kommen = to be carried out.
+C1|funktionsverb|Er brachte die Maschine zum ____. (Stillstand)|Stillstand||zum Stillstand bringen = anhalten.|zum Stillstand bringen = to bring to a halt.
+C1|funktionsverb|Die Brücke ist in Gefahr ____. (geraten)|geraten||in Gefahr geraten = bedroht werden.|in Gefahr geraten = to get into danger.
+B2|konjunktiv1|Der Wächter sagte, die Tür ____ verschlossen. (sein, Konjunktiv I)|sei||Die indirekte Rede steht im Konjunktiv I: sei.|Indirect speech uses subjunctive I: sei.
+B2|konjunktiv1|Er berichtete, er ____ den Schatz nie gesehen. (haben, Konjunktiv I)|habe||habe ist der Konjunktiv I von haben.|habe is the subjunctive I of haben.
+B2|konjunktiv1|Sie meinte, der Weg ____ gefährlich. (werden, Konjunktiv I)|werde||werde ist der Konjunktiv I von werden.|werde is the subjunctive I of werden.
+C1|konjunktiv1|Der Chronist schrieb, die Stadt ____ im Jahr 800 gegründet worden. (Konjunktiv I, sein)|sei||Der Konjunktiv I im Passiv Perfekt wird mit sei + Partizip gebildet.|Subjunctive I passive perfect uses sei + participle.
+C1|konjunktiv1|Die Zeitung meldete, die Forscher ____ eine neue Kammer entdeckt. (Konjunktiv I, haben)|hätten||Wenn der Konjunktiv I dem Indikativ gleicht, nimmt man den Konjunktiv II: hätten.|If subjunctive I equals the indicative, subjunctive II is used: hätten.
+C1|konjunktiv1|Er behauptete, er ____ nichts davon gewusst. (haben, Konjunktiv I)|habe||habe gewusst ist die Konjunktiv-I-Form der Vergangenheit.|habe gewusst is the subjunctive I past form.
+C1|konjunktiv1|Der Reisende erzählte, es ____ dort viele Fallen. (geben, Konjunktiv I)|gebe||gebe ist der Konjunktiv I von geben.|gebe is subjunctive I of geben.
+C1|konjunktiv1|Sie fragte, ob wir den Weg ____. (kennen, Konjunktiv II)|kennten||Der Konjunktiv II von kennen lautet kennten.|The subjunctive II of kennen is kennten.
+B2|konjunktiv2|Wenn ich Zeit ____, würde ich die Höhle erkunden. (haben)|hätte||Der Konjunktiv II von haben lautet hätte.|The subjunctive II of haben is hätte.
+B2|konjunktiv2|Wenn wir Fackeln ____, könnten wir weitergehen. (haben)|hätten||hätten ist der Konjunktiv II von haben im Plural.|hätten is subjunctive II of haben in the plural.
+B2|konjunktiv2|An deiner Stelle ____ ich vorsichtiger. (sein)|wäre||wäre ist der Konjunktiv II von sein.|wäre is subjunctive II of sein.
+B2|konjunktiv2|Er tut, als ____ er nichts bemerkt. (haben)|hätte||als ob/als + Konjunktiv II drückt etwas Unwirkliches aus.|als ob/als + subjunctive II expresses something unreal.
+C1|konjunktiv2|Wäre der Wächter aufmerksam gewesen, ____ der Dieb nicht entkommen. (Konjunktiv II der Vergangenheit, sein)|wäre||Irreale Bedingung in der Vergangenheit: wäre … entkommen.|Unreal past condition: wäre … entkommen.
+C1|konjunktiv2|Hätten wir mehr Vorräte mitgenommen, ____ wir länger bleiben können. (Konjunktiv II Vergangenheit)|hätten||Irreale Bedingung in der Vergangenheit: hätten … können.|Unreal past condition: hätten … können.
+C1|konjunktiv2|Ohne die Karte ____ wir nie hierher gefunden. (haben, Konjunktiv II Vergangenheit)|hätten||ohne + Nomen kann eine irreale Bedingung ersetzen.|ohne + noun can replace an unreal condition.
+C1|konjunktiv2|Es wäre schön, wenn du mir helfen ____. (können, Konjunktiv II)|könntest||Eine höfliche Bitte steht im Konjunktiv II.|A polite request uses subjunctive II.
+B2|zeitform|Gestern ____ wir die Burg. (besuchen, Präteritum)|besuchten||Das Präteritum von besuchen lautet besuchten (wir).|The preterite of besuchen is besuchten.
+B2|zeitform|Nachdem er die Tür ____ hatte, trat er ein. (öffnen, Plusquamperfekt)|geöffnet||Das Plusquamperfekt: hatte + Partizip II.|Past perfect: hatte + participle II.
+B2|zeitform|Morgen ____ wir früh aufbrechen. (werden, Futur)|werden||Das Futur I: werden + Infinitiv.|Future I: werden + infinitive.
+B2|zeitform|Wir ____ gestern lange im Wald. (sein, Präteritum)|waren||war/waren ist das Präteritum von sein.|war/waren is the preterite of sein.
+C1|zeitform|Bis morgen Abend ____ wir die Höhle erkundet haben. (werden, Futur II)|werden||Das Futur II: werden + Partizip + haben/sein.|Future II: werden + participle + haben/sein.
+C1|zeitform|Er sagte, er ____ den Weg schon oft gegangen. (sein, Plusquamperfekt)|sei/wäre||Vergangenheit in indirekter Rede: sei/wäre + Partizip.|Past in indirect speech: sei/wäre + participle.
+C1|zeitform|Als er ankam, ____ die anderen schon abgereist. (sein, Plusquamperfekt)|waren||Das Plusquamperfekt mit sein: waren + Partizip.|Past perfect with sein: waren + participle.
+C1|zeitform|Sobald der Mond aufgegangen ____, beginnt das Ritual. (sein, Perfekt)|ist||Im Nebensatz steht das Hilfsverb am Ende: aufgegangen ist.|In a subordinate clause the auxiliary goes to the end.
+B2|vermutung|Das Licht dort ____ von einer Laterne kommen. (Vermutung, können)|könnte/dürfte||könnte und dürfte drücken eine Vermutung aus.|könnte and dürfte express a supposition.
+B2|vermutung|Der Schlüssel ____ in der Truhe liegen. (Vermutung, müssen)|muss||müssen drückt eine starke Vermutung aus.|müssen expresses a strong supposition.
+B2|vermutung|Sie ____ den Weg wohl vergessen haben. (Vermutung, werden)|wird||werden + Infinitiv Perfekt drückt eine Vermutung über die Vergangenheit aus.|werden + perfect infinitive expresses a supposition about the past.
+C1|vermutung|Er ____ in der Burg gewesen sein, denn seine Spuren sind noch da. (müssen, Vermutung)|muss||muss … gewesen sein: starke Vermutung über die Vergangenheit.|muss … gewesen sein: strong supposition about the past.
+C1|vermutung|Der Dieb ____ nach Norden geflohen sein. (sollen, Gerücht)|soll||sollen kann ein Gerücht wiedergeben.|sollen can report a rumour.
+C1|vermutung|Die Händler ____ den Schatz längst gefunden haben. (wollen, Behauptung)|wollen||wollen gibt eine Behauptung des Subjekts wieder.|wollen reports the subject's own claim.
+C1|vermutung|Das Dorf ____ verlassen sein, denn nirgends brennt Licht. (dürfte)|dürfte||dürfte drückt eine begründete Vermutung aus.|dürfte expresses a reasoned supposition.
+C1|vermutung|Sie ____ gestern noch hier gewesen sein, sagt man. (sollen)|soll||soll + Infinitiv Perfekt gibt ein Gerücht wieder.|soll + perfect infinitive reports a rumour.
+B2|modal|Man ____ hier keine Fackeln anzünden. (dürfen, Verbot)|darf||nicht dürfen drückt ein Verbot aus.|nicht dürfen expresses a prohibition.
+B2|modal|Du ____ nicht in die Höhle gehen, wenn du keine Rüstung hast. (sollen, Rat)|solltest||solltest gibt einen Ratschlag.|solltest gives advice.
+B2|modal|Wir ____ den Zug nicht verpassen, sonst müssen wir laufen. (dürfen)|dürfen||nicht dürfen = Verbot oder Warnung.|nicht dürfen = prohibition or warning.
+B2|modal|Das Tor ____ man nur mit einem Schlüssel öffnen. (können)|kann||können drückt Möglichkeit aus.|können expresses possibility.
+C1|modal|Er ____ seine Schwäche nicht zeigen. (wollen, Verneinung)|wollte/will||nicht wollen drückt Ablehnung aus.|nicht wollen expresses refusal.
+C1|modal|Diese Tür ____ nicht geöffnet werden. (dürfen, Passiv)|darf||Modalverb + Passiv-Infinitiv: darf geöffnet werden.|Modal verb + passive infinitive.
+C1|modal|Man ____ die Anlage sofort stilllegen. (müssen, Notwendigkeit)|muss||müssen drückt Notwendigkeit aus.|müssen expresses necessity.
+C1|modal|Sie ____ gestern schon wieder abreisen. (müssen, Präteritum)|musste||Präteritum von müssen: musste.|Preterite of müssen: musste.
+B2|verbpraep|Wir warten ____ den Händler. (Präposition)|auf||warten auf + Akkusativ.|warten auf + accusative.
+B2|verbpraep|Er ärgert sich ____ den Lärm. (Präposition)|über||sich ärgern über + Akkusativ.|sich ärgern über + accusative.
+B2|verbpraep|Sie interessiert sich ____ Mechanik. (Präposition)|für||sich interessieren für + Akkusativ.|sich interessieren für + accusative.
+B2|verbpraep|Die Gruppe besteht ____ vier Personen. (Präposition)|aus||bestehen aus + Dativ.|bestehen aus + dative.
+C1|verbpraep|Der Erfolg hängt ____ der Vorbereitung ab. (Präposition)|von||abhängen von + Dativ.|abhängen von + dative.
+C1|verbpraep|Wir rechnen ____ starken Regen. (Präposition)|mit||rechnen mit + Dativ.|rechnen mit + dative.
+C1|verbpraep|Er zweifelt ____ der Wahrheit der Legende. (Präposition)|an||zweifeln an + Dativ.|zweifeln an + dative.
+C1|verbpraep|Sie verzichtet ____ den Schatz. (Präposition)|auf||verzichten auf + Akkusativ.|verzichten auf + accusative.
+B2|nomenpraep|Die Angst ____ der Dunkelheit ist verständlich. (Präposition)|vor||die Angst vor + Dativ.|die Angst vor + dative.
+B2|nomenpraep|Er hat Interesse ____ alten Karten. (Präposition)|an||das Interesse an + Dativ.|das Interesse an + dative.
+C1|nomenpraep|Der Bedarf ____ Eisen ist groß. (Präposition)|an||der Bedarf an + Dativ.|der Bedarf an + dative.
+C1|nomenpraep|Ihre Hoffnung ____ Rettung schwand. (Präposition)|auf||die Hoffnung auf + Akkusativ.|die Hoffnung auf + accusative.
+C1|nomenpraep|Die Beschwerde ____ den Lärm blieb erfolglos. (Präposition)|über||die Beschwerde über + Akkusativ.|die Beschwerde über + accusative.
+C1|nomenpraep|Sein Anspruch ____ Entschädigung wurde abgelehnt. (Präposition)|auf||der Anspruch auf + Akkusativ.|der Anspruch auf + accusative.
+B2|passiv|Die Brücke ____ gestern repariert. (werden, Präteritum)|wurde||Das Vorgangspassiv im Präteritum: wurde + Partizip II.|Process passive preterite: wurde + participle II.
+B2|passiv|Die Tür ____ geöffnet. (sein, Zustandspassiv)|ist||Das Zustandspassiv: sein + Partizip II.|Stative passive: sein + participle II.
+B2|passiv|Die Maschine muss gewartet ____. (Passiv-Infinitiv)|werden||Modalverb + Partizip II + werden.|Modal verb + participle II + werden.
+B2|passiv|Der Weg ____ von Wachen gesichert. (werden, Präsens)|wird||Passiv im Präsens: wird + Partizip II.|Passive present: wird + participle II.
+C1|passiv|Die Stadt soll im nächsten Jahr ____ werden. (renovieren, Passiv-Infinitiv)|renoviert||sollen + Partizip II + werden.|sollen + participle II + werden.
+C1|passiv|Das Problem lässt sich leicht ____. (lösen, Ersatzform)|lösen||sich lassen + Infinitiv ersetzt ein Passiv mit können.|sich lassen + infinitive replaces a passive with können.
+C1|passiv|Das Wasser ist trinkbar. = Das Wasser ____ sich trinken. (lassen)|lässt||lässt sich + Infinitiv = Passiv mit können.|lässt sich + infinitive = passive with können.
+C1|passiv|Es wird viel gearbeitet. = ____ arbeitet viel. (unpersönlich)|Man||Das unpersönliche Passiv lässt sich mit man umschreiben.|The impersonal passive can be paraphrased with man.
+B2|partizip|Der ____ Mann sprach leise. (erschöpfen, Partizip II als Attribut)|erschöpfte||Ein Partizip II kann wie ein Adjektiv vor einem Nomen stehen.|A participle II can stand before a noun like an adjective.
+B2|partizip|Das ____ Feuer wärmte die Hütte. (brennen, Partizip I)|brennende||Das Partizip I drückt eine gleichzeitige Handlung aus.|Participle I expresses a simultaneous action.
+C1|partizip|Die von den Händlern ____ Waren waren teuer. (liefern, Partizip II)|gelieferten||Eine erweiterte Partizipialgruppe steht vor dem Nomen.|An extended participial phrase stands before the noun.
+C1|partizip|Die in der Höhle ____ Pilze leuchten. (wachsen, Partizip I)|wachsenden||Partizip I + -d- + Endung: wachsenden.|Participle I + -d- + ending: wachsenden.
+C1|partizip|Der von Wachen ____ Eingang ist gesperrt. (bewachen, Partizip II)|bewachte||Partizip II vor dem Nomen mit Endung.|Participle II before the noun with an ending.
+C1|partizip|Die zu reparierende Brücke = Die Brücke, die ____ werden muss. (reparieren)|repariert||zu + Partizip I = muss/kann + Passiv.|zu + participle I = muss/kann + passive.
+B2|relativ|Das ist der Mann, ____ den Schlüssel gefunden hat. (Relativpronomen)|der||Das Relativpronomen richtet sich nach Genus und Numerus des Bezugswortes und nach dem Kasus im Relativsatz.|The relative pronoun matches gender and number of its antecedent and the case in its clause.
+B2|relativ|Die Truhe, ____ wir gefunden haben, ist leer. (Relativpronomen)|die||die: Akkusativ Femininum.|die: accusative feminine.
+B2|relativ|Der Turm, in ____ der Magier wohnt, ist hoch. (Relativpronomen)|dem||in + Dativ Maskulinum: dem.|in + dative masculine: dem.
+C1|relativ|Die Wächterin, ____ Bruder im Gefängnis sitzt, hilft uns. (Genitiv)|deren||deren = Genitiv Femininum/Plural.|deren = genitive feminine/plural.
+C1|relativ|Alles, ____ wir brauchen, liegt im Lager. (was oder das)|was||Nach alles, etwas, nichts steht was.|After alles, etwas, nichts comes was.
+C1|relativ|Das Dorf, ____ wir lange gesucht haben, liegt im Tal. (Relativpronomen)|das||das: Neutrum, Akkusativ.|das: neuter, accusative.
+B2|wortstellung|Gestern ____ ich eine Höhle gefunden. (haben, Position 2)|habe||Im Aussagesatz steht das Verb auf Position 2, auch nach einer Zeitangabe.|In a statement the verb is in position 2.
+B2|wortstellung|Heute ____ wir die Burg. (besuchen, Präsens)|besuchen||Auf Position 1 steht Heute, das Verb an zweiter Stelle.|Heute in position 1, verb second.
+B2|wortstellung|Weil es regnet, ____ wir drinnen. (bleiben)|bleiben||Nach einem Nebensatz am Satzanfang folgt das Verb direkt.|After a leading subordinate clause the verb follows directly.
+C1|wortstellung|Der Wächter hat den Dieb gesehen. Den Dieb ____ der Wächter gesehen. (haben, Objekt auf Position 1)|hat||Wenn das Objekt auf Position 1 steht, folgt das Verb, dann das Subjekt.|If the object is first, the verb comes second, then the subject.
+C1|wortstellung|Wir treffen uns, ____ es dunkel wird. (sobald)|sobald||sobald leitet einen Temporalsatz ein; das Verb steht am Ende.|sobald introduces a temporal clause; verb at the end.
+C1|wortstellung|Er sagte, dass er den Weg nicht ____ . (kennen)|kenne/kennt||Im dass-Satz steht das Verb am Ende.|In a dass clause the verb is at the end.
+C1|wortstellung|Deshalb ____ der Plan scheitern. (müssen, Position 2)|musste||Nach deshalb folgt das Verb direkt.|After deshalb the verb follows immediately.

@@ -1,0 +1,52 @@
+main/root|Botania: Magie aus Blüten|Botania verbindet Natur und Technik. Beginnen Sie Ihr Studium der Mana-Kunst mit dem ersten Schritt.
+main/flower_pickup|Die erste mystische Blume|Pflücken Sie eine mystische Blume; sie wächst in der Natur, sobald man genau hinsieht.
+main/lexicon_use|Die Lexica Botania|Öffnen Sie die Lexica Botania und lesen Sie, worauf es bei den ersten Schritten ankommt.
+main/generating_flower|Die erste generierende Blume|Stellen Sie in der Blütenapotheke eine generierende Blume her, die Mana erzeugt, anstatt es zu verbrauchen.
+main/mana_pool_pickup|Das Manabecken|Stellen Sie ein Manabecken her, damit die erzeugte Energie nicht verloren geht.
+main/functional_flower|Funktionale Blumen|Stellen Sie eine funktionale Blume her; sie erledigt Aufgaben, solange man sie mit Mana versorgt.
+main/spark_craft|Der Funke|Stellen Sie einen Funken her, der Mana zwischen den Becken transportiert.
+main/bauble_wear|Schmuck mit Wirkung|Stellen Sie ein beliebiges Accessoire her und tragen Sie es; es verleiht dem Träger besondere Fähigkeiten.
+main/enchanter_make|Der Mana-Verzauberer|Stellen Sie einen Mana-Verzauberer her, wenn Sie Verzauberungen besser steuern möchten.
+main/rune_pickup|Die erste Rune|Stellen Sie an einem Runenaltar eine Rune her; viele fortgeschrittene Rezepte setzen sie voraus.
+main/brew_pickup|Die botanische Brauerei|Bauen Sie eine Botanische Brauerei und erzeugen Sie damit ein Gebräu.
+main/mana_blaster_shoot|Der Mana-Blaster|Stellen Sie einen Mana-Blaster her und schießen Sie damit; die Waffe verbraucht Mana statt Munition.
+main/dirt_rod_craft|Die Rute des Landes|Stellen Sie eine Rute des Landes her, mit der man Erde aus der Ferne setzen kann.
+main/crafting_halo_craft|Der Montage-Halo|Stellen Sie einen Montage-Halo her, damit das Herstellen von Gegenständen künftig leichter fällt.
+main/tiny_potato_pet|Die winzige Kartoffel|Stellen Sie eine Winzige Kartoffel her und streicheln Sie sie; sie dankt es mit kleinen Bewegungen.
+main/mana_cookie_eat|Der Keks der Totalität|Infundieren Sie einen Keks mit Mana und essen Sie ihn; er schmeckt besser, als er aussieht.
+main/manaweave_armor_craft|Managewebe-Roben|Stellen Sie Roben aus Managewebe her, denn sie verbessern die Wirkung Ihrer Stäbe.
+main/mana_cart_craft|Die Manabecken-Lore|Stellen Sie eine Manabecken-Lore her, um Mana über weite Strecken zu transportieren.
+main/pollidisiac_pickup|Die Pollidisiac|Stellen Sie eine Pollidisiac her; sie bringt Tiere in Stimmung, sich zu vermehren.
+main/terrasteel_pickup|Terrastahl|Beschwören Sie mit einer Terrestrischen Agglomerationsplatte einen Terrastahlbarren.
+main/terrasteel_weapon_craft|Waffen aus Terrastahl|Bewaffnen Sie sich mit einer Waffe aus Terrastahl, die ihre Kraft aus Mana schöpft.
+main/elf_portal_open|Das Portal nach Alfheim|Öffnen Sie ein Portal zum Reich von Alfheim; die Elfen sind misstrauisch, aber handelseinig.
+main/ender_air_make|Enderluft|Befüllen Sie eine Flasche mit Enderluft, bevor Sie weiterbauen.
+main/bubbell_pickup|Das Blasenglöckchen|Stellen Sie ein Blasenglöckchen her, damit eine Unterwasserbasis möglich wird.
+main/corporea_craft|Das Corporea-Netzwerk|Stellen Sie einen Block her, der das Corporea-Netzwerk benutzt; er ordnet Ihre Vorräte.
+main/luminizer_ride|Beleuchter|Stellen Sie einige Beleuchter her und benutzen Sie diese zum Transport.
+main/gaia_guardian_kill|Der Gaia-Wächter|Rufen Sie einen Gaia-Wächter herbei und besiegen Sie ihn; erst danach wird die Welt vollständig.
+main/dandelifeon_pickup|Der Lebenzahn|Stellen Sie einen Lebenzahn her; er verwandelt ein lebendiges Muster in Mana.
+main/kekimurus_pickup|Die Kekimurus|Stellen Sie eine Kekimurus her, die aus Kuchen große Mengen Mana erzeugt.
+main/heisei_dream_pickup|Der Friedenstraum|Stellen Sie einen Friedenstraum her; wer ihn benutzt, stiftet Chaos unter Kreaturen.
+main/cacophonium_craft|Das Kakofon|Stellen Sie ein Kakofon her, mit dem Sie Ihre Gegner ein wenig ärgern können.
+main/mana_bomb_ignite|Der Manasturm-Sprengsatz|Stellen Sie einen Manasturm-Sprengsatz her und zünden Sie ihn an einem entfernten Ort.
+main/tiara_wings|Die Flügel-Tiara|Stellen Sie eine Flügel-Tiara her und schmücken Sie sie mit Flügeln.
+main/spawner_mover_use|Der Lebensaggregator|Transportieren Sie einen Monsterspawner mit dem Lebensaggregator an einen sicheren Ort.
+challenge/root|Botanische Herausforderungen|Diese Aufgaben sind etwas für fortgeschrittene Botaniker, die schon viel erlebt haben.
+challenge/gaia_guardian_hardmode|Der stärkere Wächter|Rufen Sie einen mächtigeren Gaia-Wächter herbei und besiegen Sie ihn; die Belohnung ist ein besonderes Ritual wert.
+challenge/gaia_guardian_no_armor|Ohne Rüstung|Besiegen Sie einen Gaia-Wächter, ohne währenddessen eine Rüstung zu tragen. Das erfordert Geduld und Geschick.
+challenge/loki_ring|Der Ring des Loki|Lassen Sie sich vom Gaia-Wächter mit dem Ring des Loki belohnen.
+challenge/thor_ring|Der Ring des Thor|Lassen Sie sich vom Gaia-Wächter mit dem Ring des Thor belohnen.
+challenge/odin_ring|Der Ring des Odin|Lassen Sie sich vom Gaia-Wächter mit dem Ring des Odin belohnen.
+challenge/loki_ring_many|Hand in Hand|Platzieren Sie mit dem Ring des Loki mehr als 255 zusätzliche Blöcke auf einmal.
+challenge/infinite_fruit|Die Frucht der Unschuld|Lassen Sie sich mit der Frucht von Grisaia für eine Heldentat belohnen.
+challenge/flugel_eye|Das Auge der Flügel|Lassen Sie sich mit dem Auge der Flügel für eine Heldentat belohnen.
+challenge/king_key|Der Schlüssel des Königs|Lassen Sie sich mit dem Schlüssel für des Königs Gesetz belohnen.
+challenge/pinkinator|Der Pinkinator|Verwenden Sie den Pinkinator; er macht aus jedem Wächter einen Flamingo.
+challenge/old_flower_pickup|Alte Blumen|Entdecken Sie das alte Motiv der Tagesblüte oder des Nachtschattens.
+challenge/alf_portal_bread|Brot für die Elfen|Senden Sie den Elfen Brot durch das Portal, auch wenn es seltsam klingt.
+challenge/all_loonium_mobs|Der König der Monster|Erlegen Sie jedes Monster, das die Loonium erzeugen kann, mindestens einmal.
+challenge/l20_shard_use|Die Scherbe von Laputa|Heben Sie mit einer Scherbe von Laputa der Stärke XX den Boden in den Himmel.
+challenge/rank_ss_pick|Der Terra-Trümmerer|Graben Sie mit einem Terra-Trümmerer vom Rang SS durch die Welt.
+challenge/super_corporea_request|Eine riesige Anfrage|Stellen Sie im Corporea-Netzwerk eine Anfrage für 65536 Stück eines einzigen Gegenstands.
+challenge/tiny_potato_birthday|Der Geburtstag der Kartoffel|Feiern Sie am 19. Juli den Geburtstag der Winzigen Kartoffel; wer den Kalender kennt, ist im Vorteil.

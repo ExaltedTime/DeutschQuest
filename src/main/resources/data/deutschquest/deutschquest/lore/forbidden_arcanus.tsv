@@ -1,0 +1,6 @@
+# forbidden_arcanus: story entries for structures (German, B2/C1). Names from tools/content/names_de.py.
+# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward
+# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)
+structure:forbidden_arcanus:nipa|C1|Nipas Hütte|Das Eigentümliche an „Nipas Hütte“ ist, dass man es zuerst überhaupt nicht bemerkt. Erst wenn man sich umdreht, fällt es einem auf, als hätte es sich gerade erst gezeigt. Wer so etwas baut, muss sein Handwerk verstehen.|Welche Konstruktion steht in „als hätte es sich gerade erst gezeigt“?|Irrealer Vergleichssatz|Irrealer Vergleichssatz/Relativsatz/Zwecksatz/Bedingungssatz|als + Konjunktiv II: irrealer Vergleich.|als + subj. II: unreal comparison.|xp:40
+structure:forbidden_arcanus:nipa_floating|B2|Schwebende Hütte der Nipa|Am Wegesrand liegt „Schwebende Hütte der Nipa“. Es sieht aus, als sei hier schon lange niemand mehr gewesen, doch auf dem Boden findet man frische Spuren. Das ist ein Zeichen dafür, dass der Ort nicht ganz vergessen ist.|Welche Form passt: „Er tut so, als ... er krank.“|wäre|wäre/ist/war/wird|als + Konjunktiv II: irrealer Vergleich.|als + subj. II.|xp:30
+# END generated structure entries

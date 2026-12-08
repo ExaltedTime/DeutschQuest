@@ -8,8 +8,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -25,7 +28,7 @@ import com.google.gson.JsonParser;
  * can never be completed). Rebuilt whenever the mod list or the DeutschQuest version changes; quest ids are stable, so progress is kept.
  */
 public final class QuestInstaller {
-    private static final String VERSION = "8";
+    private static final String VERSION = "9";
     private static final Pattern ID = Pattern.compile("^\\{ id: \"(\\w+)\"");
     private static final Pattern DEPS = Pattern.compile("dependencies: \\[(.*?)\\]");
 
@@ -43,9 +46,8 @@ public final class QuestInstaller {
             JsonObject parts = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
             TreeSet<String> mods = new TreeSet<>();
             for (JsonElement g : parts.getAsJsonArray("groups")) {
-                String mod = g.getAsJsonObject().get("mod").getAsString();
-                if (mod.equals("minecraft") || mod.equals("deutschquest") || Platform.isModLoaded(mod)) {
-                    mods.add(mod);
+                if (enabled(g.getAsJsonObject())) {
+                    mods.add(g.getAsJsonObject().get("mod").getAsString());
                 }
             }
             String stamp = VERSION + ":" + String.join(",", mods);
@@ -59,13 +61,20 @@ public final class QuestInstaller {
             }
             int order = 0;
             int total = 0;
+            Map<String, String> groupTitles = new LinkedHashMap<>();
+            if (parts.has("chapter_groups")) {
+                for (JsonElement g : parts.getAsJsonArray("chapter_groups")) {
+                    groupTitles.put(g.getAsJsonObject().get("id").getAsString(), g.getAsJsonObject().get("title").getAsString());
+                }
+            }
+            Set<String> usedGroups = new LinkedHashSet<>();
             for (JsonElement c : parts.getAsJsonArray("chapters")) {
                 JsonObject ch = c.getAsJsonObject();
                 String key = ch.get("key").getAsString();
                 List<String> quests = new ArrayList<>();
                 for (JsonElement g : parts.getAsJsonArray("groups")) {
                     JsonObject go = g.getAsJsonObject();
-                    if (go.get("chapter").getAsString().equals(key) && mods.contains(go.get("mod").getAsString())) {
+                    if (go.get("chapter").getAsString().equals(key) && enabled(go)) {
                         for (JsonElement q : (JsonArray) go.get("quests")) {
                             quests.add(q.getAsString());
                         }
@@ -77,8 +86,20 @@ public final class QuestInstaller {
                     continue;
                 }
                 total += quests.size();
-                Files.writeString(file, chapter(key, ch.get("title").getAsString(), ch.get("icon").getAsString(), order++, quests), StandardCharsets.UTF_8);
+                String group = ch.has("group") ? ch.get("group").getAsString() : "";
+                if (!groupTitles.containsKey(group)) {
+                    group = "";
+                } else {
+                    usedGroups.add(group);
+                }
+                Files.writeString(file, chapter(key, ch.get("title").getAsString(), ch.get("icon").getAsString(), order++, quests, group), StandardCharsets.UTF_8);
             }
+            StringBuilder gs = new StringBuilder("{\n\tchapter_groups: [\n");
+            for (String id : usedGroups) {
+                gs.append("\t\t{ id: \"").append(id).append("\", title: \"").append(groupTitles.get(id)).append("\" }\n");
+            }
+            gs.append("\t]\n}\n");
+            Files.writeString(root.resolve("chapter_groups.snbt"), gs.toString(), StandardCharsets.UTF_8);
             Files.writeString(marker, stamp, StandardCharsets.UTF_8);
             DeutschQuest.LOGGER.info("Wrote {} quests for FTB Quests into {} (mods: {})", total, root, mods);
         } catch (IOException | RuntimeException e) {
@@ -86,23 +107,52 @@ public final class QuestInstaller {
         }
     }
 
-    private static Map<Integer, Integer> colCounts(List<String> ids, Map<String, Integer> depth) {
-        Map<Integer, Integer> counts = new HashMap<>();
-        for (String id : ids) {
-            counts.merge(depth.getOrDefault(id, 0), 1, Integer::sum);
+    /** A group is written when its mod is installed: by mod id ("modid" when it differs from the namespace), or for mods that share one id by a part of the jar name ("jar"). */
+    static boolean enabled(JsonObject go) {
+        String mod = go.get("mod").getAsString();
+        if (mod.equals("minecraft") || mod.equals("deutschquest")) {
+            return true;
         }
-        return counts;
+        if (go.has("jar")) {
+            String hint = go.get("jar").getAsString().toLowerCase(java.util.Locale.ROOT);
+            try (var files = Files.list(Platform.configDir().getParent().resolve("mods"))) {
+                return files.anyMatch(f -> f.getFileName().toString().toLowerCase(java.util.Locale.ROOT).contains(hint));
+            } catch (IOException | RuntimeException e) {
+                return false;
+            }
+        }
+        return Platform.isModLoaded(go.has("modid") ? go.get("modid").getAsString() : mod);
     }
 
-    /** Lays the quests out as a tree: the column is the distance from the chapter's first quest, the row the position within that column. */
-    static String chapter(String key, String title, String icon, int order, List<String> quests) {
-        Map<String, Integer> depth = new HashMap<>();
-        Map<String, List<String>> deps = new HashMap<>();
+    private static final Pattern MARK = Pattern.compile("^@@(tree|grid(\\d+)):(\\w+)@@");
+
+    /**
+     * Lays the quests out in sections that are stacked from top to bottom. A quest string may start with a marker
+     * "@@tree:name@@" (a tree: the column is the distance from the section's first quest) or "@@grid8:name@@" (free quests in rows of 8);
+     * a quest without a marker belongs to one tree section. Quests that are not installed leave no gaps behind, because the layout is made here.
+     */
+    static String chapter(String key, String title, String icon, int order, List<String> quests, String group) {
         List<String> ids = new ArrayList<>();
-        for (String q : quests) {
+        List<String> sections = new ArrayList<>();
+        List<String> modes = new ArrayList<>();
+        List<String> bodies = new ArrayList<>();
+        Map<String, List<String>> deps = new HashMap<>();
+        for (String raw : quests) {
+            String sec = "main";
+            String mode = "tree";
+            String q = raw;
+            Matcher mm = MARK.matcher(raw);
+            if (mm.find()) {
+                mode = mm.group(1);
+                sec = mm.group(3);
+                q = raw.substring(mm.end());
+            }
             Matcher m = ID.matcher(q);
             String id = m.find() ? m.group(1) : "";
             ids.add(id);
+            sections.add(sec);
+            modes.add(mode);
+            bodies.add(q);
             List<String> d = new ArrayList<>();
             Matcher dm = DEPS.matcher(q);
             if (dm.find()) {
@@ -113,47 +163,79 @@ public final class QuestInstaller {
             }
             deps.put(id, d);
         }
-        for (int pass = 0; pass < quests.size(); pass++) { // longest path, in file order (parents come first)
-            for (String id : ids) {
-                int best = 0;
-                for (String p : deps.get(id)) {
-                    if (depth.containsKey(p)) {
-                        best = Math.max(best, depth.get(p) + 1);
+        Map<String, Double> px = new HashMap<>();
+        Map<String, Double> py = new HashMap<>();
+        List<String> order2 = new ArrayList<>(new LinkedHashSet<>(sections));
+        double top = 0;
+        double maxW = 0;
+        for (String sec : order2) {
+            List<String> sid = new ArrayList<>();
+            String mode = "tree";
+            for (int i = 0; i < ids.size(); i++) {
+                if (sections.get(i).equals(sec)) {
+                    sid.add(ids.get(i));
+                    mode = modes.get(i);
+                }
+            }
+            double height;
+            double width;
+            if (mode.startsWith("grid")) {
+                int cols = Math.max(1, Integer.parseInt(mode.substring(4)));
+                for (int i = 0; i < sid.size(); i++) {
+                    px.put(sid.get(i), (i % cols) * 2.0);
+                    py.put(sid.get(i), top + (i / cols) * 2.0);
+                }
+                width = Math.min(cols, sid.size()) * 2.0;
+                height = ((sid.size() + cols - 1) / cols) * 2.0;
+            } else {
+                Map<String, Integer> depth = new HashMap<>();
+                for (int pass = 0; pass < sid.size(); pass++) { // longest path, in file order (parents come first)
+                    for (String id : sid) {
+                        int best = 0;
+                        for (String p : deps.get(id)) {
+                            if (sid.contains(p) && depth.containsKey(p)) {
+                                best = Math.max(best, depth.get(p) + 1);
+                            }
+                        }
+                        depth.merge(id, best, Math::max);
                     }
                 }
-                depth.merge(id, best, Math::max);
+                Map<Integer, Integer> rows = new HashMap<>();
+                int maxCol = 0;
+                int maxRow = 0;
+                for (String id : sid) {
+                    int col = depth.getOrDefault(id, 0);
+                    int row = rows.merge(col, 1, Integer::sum) - 1;
+                    px.put(id, col * 2.0);
+                    py.put(id, top + row * 2.0);
+                    maxCol = Math.max(maxCol, col);
+                    maxRow = Math.max(maxRow, row);
+                }
+                width = (maxCol + 1) * 2.0;
+                height = (maxRow + 1) * 2.0;
             }
+            maxW = Math.max(maxW, width);
+            top += height + 2.0;
         }
-        Map<Integer, Integer> rows = new HashMap<>();
+        double totalH = Math.max(2.0, top - 2.0);
         StringBuilder sb = new StringBuilder();
         sb.append("{\n id: \"").append(Long.toHexString(Math.abs(("chapter" + key).hashCode() * 0x9E3779B97F4A7C15L)).toUpperCase()).append("\",\n");
-        sb.append(" group: \"\",\n order_index: ").append(order).append(",\n filename: \"").append(key).append("\",\n title: \"").append(title).append("\",\n");
+        sb.append(" group: \"").append(group).append("\",\n order_index: ").append(order).append(",\n filename: \"").append(key).append("\",\n title: \"").append(title).append("\",\n");
         sb.append(" icon: \"").append(icon).append("\",\n");
-        int maxCol = 0;
-        int maxRow = 0;
-        for (String id : ids) {
-            int col = depth.getOrDefault(id, 0);
-            maxCol = Math.max(maxCol, col);
-        }
-        for (int count : colCounts(ids, depth).values()) {
-            maxRow = Math.max(maxRow, count);
-        }
-        // a big backdrop behind the whole tree (centred on it, with a margin); the picture ships with the mod
-        double bw = Math.max(16.0, maxCol * 2.0 + 10.0);
-        double bh = Math.max(10.0, maxRow * 2.0 + 8.0);
+        // a big backdrop behind the whole layout (centred on it, with a margin); the picture ships with the mod
+        double bw = Math.max(16.0, maxW + 10.0);
+        double bh = Math.max(10.0, totalH + 8.0);
         double ratio = 1.6; // the pictures are 1024 x 640
         if (bw / bh < ratio) {
             bw = bh * ratio;
         } else {
             bh = bw / ratio;
         }
-        sb.append(" images: [\n  { x: ").append(maxCol).append(".0d, y: ").append(Math.max(0, maxRow - 1)).append(".0d, width: ").append(bw).append("d, height: ").append(bh)
+        sb.append(" images: [\n  { x: ").append((maxW - 2.0) / 2.0).append("d, y: ").append((totalH - 2.0) / 2.0).append("d, width: ").append(bw).append("d, height: ").append(bh)
                 .append("d, rotation: 0.0d, image: \"deutschquest:textures/quests/bg_").append(key).append(".png\" }\n ],\n quests: [\n");
-        for (int i = 0; i < quests.size(); i++) {
-            int col = depth.getOrDefault(ids.get(i), 0);
-            int row = rows.merge(col, 1, Integer::sum) - 1;
-            String q = quests.get(i).replace("@X@", String.valueOf(col * 2.0)).replace("@Y@", String.valueOf(row * 2.0));
-            sb.append("  ").append(q).append(i + 1 < quests.size() ? ",\n" : "\n");
+        for (int i = 0; i < bodies.size(); i++) {
+            String q = bodies.get(i).replace("@X@", String.valueOf(px.get(ids.get(i)))).replace("@Y@", String.valueOf(py.get(ids.get(i))));
+            sb.append("  ").append(q).append(i + 1 < bodies.size() ? ",\n" : "\n");
         }
         sb.append(" ]\n}\n");
         return sb.toString();

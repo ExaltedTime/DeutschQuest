@@ -1,0 +1,21 @@
+root|Cataclysm: Die großen Gegner|Furchtbare Bauwerke und noch furchtbarere Bosse warten. Beginnen Sie mit der Suche.
+find_cursed_pyramid|Die verfluchte Pyramide|Finden Sie die Verfluchte Pyramide in der Wüste; sie ist mit der Zeit zu einer Falle geworden.
+find_burning_arena|Die brennende Arena|Finden Sie die Brennende Arena im Nether.
+find_frosted_prison|Das Frostgefängnis|Finden Sie das Frostgefängnis; sein Wärter wartet seit langem.
+find_ruined_citadel|Die zerstörte Zitadelle|Finden Sie die Zerstörte Zitadelle im Ende; sie wirkt wie eine zweite Festung.
+find_sunken_city|Die versunkene Stadt|Finden Sie die versunkene Stadt im Meer; dort lauert ein Raubtier der Tiefe.
+find_soul_black_smith|Die Seelenschmiede|Finden Sie die Seelenschmiede im Nether, wo das Ungeheuer aus Netherit entsteht.
+find_ancient_factory|Die uralte Fabrik|Finden Sie die Uralte Fabrik, die so gar nicht in diese Welt passt.
+find_acropolis|Die Akropolis|Finden Sie die Akropolis in der Höhe; man fragt sich, warum sie ausgerechnet im Himmel steht.
+kill_clawdian|Nicht mehr so garnelenhaft|Besiegen Sie einen Clawdian, der aus dem Wasser den Weg an Land gefunden hat.
+kill_scylla|Ruhe nach dem Sturm|Besiegen Sie die Sturmkaiserin Scylla, eine Herrscherin über Wetter und Wellen.
+kill_revenant|Ein unvollkommenes Ding|Töten Sie einen entzündeten Wiedergänger, wenn Sie den Weg zu Ignis freimachen wollen.
+kill_ignis|Das erloschene Feuer|Beschwören und besiegen Sie Ignis, den Herrn der Flammen.
+kill_remnant|Der Tod findet einen Weg|Graben Sie im verdächtigen Sand der Pyramide und erwecken Sie den Überrest, um ihn zu bezwingen.
+kill_ender_golem|Ein anderer Anstrich|Töten Sie einen Endergolem, der wie ein Golem aus Obsidian wirkt.
+kill_ender_guardian|War das nicht ein Shulker?|Besiegen Sie den Enderwächter, den Hüter der Zitadelle.
+kill_maledictus|Kreuzzug gegen den Fluch|Beschwören und besiegen Sie Maledictus, der den Frost bewacht.
+kill_monstrosity|Die Kriegsmaschine des Nethers|Töten Sie die Netherit-Monstrosität, die aus der Schmiede der Seelen stammt.
+kill_harbinger|Das Ding aus alter Zeit|Wecken und besiegen Sie den Herold, den die Fabrik so lange verborgen hat.
+kill_leviathan|Ein Raubtier der Tiefe|Beschwören und besiegen Sie den Leviathan; er verlangt viel Mut und Vorbereitung.
+kill_all_bosses|Der Cataclysm-Reisende|Sie haben den Gipfel von Cataclysm erreicht: Alle großen Gegner sind besiegt.

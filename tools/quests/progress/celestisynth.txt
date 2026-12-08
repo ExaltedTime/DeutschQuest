@@ -1,0 +1,12 @@
+root|Zum Kern der Dinge|Der Beginn einer himmlischen Reise: Beschaffen Sie sich einen Himmelskern, den Ausgangspunkt aller Waffen.
+obtain_supernal_netherite_ingot|Ein Barren aus himmlischem Netherit|Erhalten Sie einen Supernalen Netheritbarren, der für die himmlischen Waffen unverzichtbar ist.
+obtain_celestial_netherite_ingot|Das himmlische Netherit|Erhalten Sie einen Himmlischen Netheritbarren, ein wichtiges Material für die himmlischen Waffen.
+place_celestial_table|Der himmlische Tisch|Stellen Sie einen Himmlischen Tisch auf; er ist die Wurzel aller Waffen von Celestisynth.
+obtain_solaris|Solaris|Stellen Sie die Solaris her, eine Waffe, die so heiß brennt, dass sie ganze Gegnergruppen zurückwirft.
+obtain_crescentia|Crescentia|Stellen Sie die Crescentia her, deren Angriffe an ein Feuerwerk erinnern.
+obtain_breezebreaker|Der Windbrecher|Stellen Sie den Windbrecher her; wer ihn führt, bewegt sich schnell und leise zugleich.
+obtain_frostbound|Frostbound|Stellen Sie die Frostbound her, den Schatz des Boreas, der alles ringsum gefrieren lässt.
+obtain_keres|Keres|Stellen Sie die Keres her, eine hungrige Waffe, die Kraft aus dem Kampf zieht.
+obtain_poltergeist|Der Poltergeist|Stellen Sie die Axt Poltergeist her, die angeblich von einem Geist besessen ist.
+obtain_rainfall_serenity|Regenfall und Gelassenheit|Stellen Sie die Rainfall Serenity her, die weit über die Atmosphäre der Erde hinausreicht.
+obtain_aquaflora|Aquaflora|Stellen Sie die Aquaflora her; sie lässt Blumen blühen, wo sie auch trifft.

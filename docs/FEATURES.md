@@ -138,14 +138,14 @@ K > Einstellungen > *Meine Lerndaten* exports or deletes the skill model and sce
 
 ## Quests
 
-With FTB Quests installed the mod writes nine chapters into `config/ftbquests/quests` (see [INTEGRATIONS.md](INTEGRATIONS.md)):
+With FTB Quests installed the mod writes nine own chapters into `config/ftbquests/quests` and, since 3.5.0, a chapter for each supported mod you have installed (about 50 more, in eight sidebar groups; see [QUESTBOOK.md](QUESTBOOK.md) and [INTEGRATIONS.md](INTEGRATIONS.md)). The nine own chapters:
 
 1. Ankommen (13 vanilla) 2. Alltag und Genuss (14) 3. Natur und Landschaft (14) 4. Abenteuer und Gefahr (16) 5. Tiefe und Geheimnis (12)
 6. Feuer, Himmel und Ende (13) 7. Werkstatt und Wissen (14) 8. Worte und Taten (9: scenarios and secured skills, via the mod's advancements) 9. Die neun Orte (19: the nine sites, their focus practice and their scenarios, and *Alle neun Schwerpunkte*). Every quest has its own icon and every chapter a pixel-art backdrop.
 
 The vanilla tree has a single root ("Brot für das Erntedankfest") and every quest can be reached in vanilla Minecraft, ending with the Ender Dragon and elytra.
-For every supported mod you install, its quest chain is added to the matching chapter on the next start. Each quest is a short German letter from a member
-of the *Akademie der Erkenntnis*.
+For every supported mod you install, its own chapter (or a group chapter with other small mods) appears on the next start: hand-written work orders, a quest for each advancement, one for every structure and one for every biome of the mod. Work orders are short German letters from a member
+of the *Akademie der Erkenntnis*; the other quests are short German descriptions of the place or the achievement.
 
 ## Client extras
 

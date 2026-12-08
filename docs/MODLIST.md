@@ -37,3 +37,17 @@ This is the modpack DeutschQuest is developed against (Forge 1.20.1). Other mods
 | Loot | Lootintegrations (base, Born in Chaos, Cataclysm, Dungeon Crawl, Piglet), RAR-Compat, SomakeSpells, T.O Magic 'n Extras | CurseForge-only; **untested**. Loot tables are read from the registry, so chest questions apply to them as long as the container uses a loot table |
 
 The list the player gave also contains `DeutschQuest 3.0.0`; the current version is newer, replace the jar.
+
+## Mods with a quest chapter (3.5.0)
+
+The third mod list the player supplied is covered by chapters in the quest book: see [QUESTBOOK.md](QUESTBOOK.md) for the full table. Every mod below has its own chapter or shares a group chapter (the mods that add one or two biomes):
+
+* **Alltag und Genuss:** Farmer's Delight; Vinery, Bakery, Candlelight, Beach Party and Herbal Brews (one chapter); Traveler's Backpack and Supplementaries.
+* **Natur und Landschaft:** Biomes O' Plenty, Regions Unexplored, Species, Environmental, Naturalist, Tide, and a group chapter for Windswept, Autumnity and Ecologics.
+* **Magie und Mystik:** Hex Casting, Botania, Iron's Spells 'n Spellbooks (with ISS: Magic From The East), Malum, Forbidden & Arcanus, Biomancy, Under The Moon, Spectrum, Celestisynth.
+* **Technik und Werkstatt:** Create, Industrial Foregoing, Modern Industrialization, Ad Astra, Mythic Metals with Immersive Aircraft, Cyberspace.
+* **Abenteuer und Gefahr:** Mine Cells, Aquamirae, Illager Invasion, Friends & Foes, MR Dungeons, Mowzie's Mobs, Born in Chaos, Cataclysm, Terramity, Alex's Caves, a chapter for Artifacts, Relics and Tombstone, a dungeon chapter (Netherman, Dungeon Crawl, AdventureZ, Call of Yucatan, Awesome Dungeon End) and one for Threateningly Mobs and Caves and Creatures.
+* **Nether, Himmel und Ende:** Otherverse (Pact Magic), Better Nether, Moog's Nether Structures, Aether, Moog's Soaring Structures, Deeper and Darker, Galosphere, Better End, Moog's End Structures, and a chapter for Endermanoverhaul, Stellarity and Eldritch End.
+* **Bauwerke und Strukturen:** ATi Structures, AdoraBuild: Structures, Piglet Structures.
+
+Libraries, performance mods, map mods, Lootintegrations, Waystones (own integration), Jade and other quality-of-life mods have no chapter because they add nothing to learn from. Chapters exist only for mods that are installed. Three mods of the list (Ec Ad, Scorched Guns, Spiral Abyss) are not in a chapter.

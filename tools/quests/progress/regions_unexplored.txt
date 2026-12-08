@@ -1,0 +1,15 @@
+parent|Regions Unexplored: Die Landschaften|Entdecken Sie die vielen neuen Biome und erkunden Sie die Welt; dieses Kapitel hilft Ihnen dabei.
+pioneer|Der Pionier|Erkunden Sie alle Oberflächen-Biome von Regions Unexplored. Das braucht Zeit, weil die Welt groß ist.
+spelunker|Der Höhlenforscher|Finden Sie alle Höhlen-Biome von Regions Unexplored; Fackeln und Geduld sind hier unerlässlich.
+eternal_expedition|Die ewige Expedition|Wagen Sie sich in alle Nether-Biome von Regions Unexplored, auch wenn dort Hitze und Gefahr warten.
+regions_explored|Alle Regionen erkundet|Sie haben alle Biome von Regions Unexplored erkundet. Wer so viel gesehen hat, kann viel erzählen.
+this_tree_bleeds_red|Der blutende Baum|Fällen Sie einen Socotra-Baum; sein rotes Holz verrät, woher der Name kommt.
+got_wood|Holz in allen Farben|Sammeln Sie jeden Baumstamm aus Regions Unexplored. Das Ergebnis ist eine beeindruckende Sammlung.
+mycologist|Der Pilzkundler|Sammeln Sie jede Art von Biopilz, die in den Höhlen wächst.
+ancient_specimens|Uralte Exemplare|Sammeln Sie jeden Stängel der Biopilze, die man sonst kaum findet.
+blind_as_a_bat|Blind wie eine Fledermaus|Essen Sie eine Dunkelmelone; die Höhle lehrt Sie, dass Dunkelheit nicht nur gefährlich ist.
+downer|Ein bitterer Schmerz|Gehen Sie durch eine Dorcel-Blume und nehmen Sie Schaden; die Pflanze schützt sich auf diese Weise.
+every_bit_of_the_rainbow|Alle Farben der Schneeblume|Sammeln oder craften Sie jede Farbe der Schneebellenblume.
+from_the_tree_tops|Von den Baumkronen|Hängen Sie an den Ranken eines Kapok-Baums, wenn Sie wissen möchten, wie der Dschungel von oben aussieht.
+light_as_a_frog|Leicht wie ein Frosch|Gehen oder hüpfen Sie auf einem riesigen Seerosenblatt, ohne einzusinken.
+light_snack|Ein kleiner Imbiss|Essen Sie eine hängende Lichtfrucht, die in den Nether-Biomen wächst.

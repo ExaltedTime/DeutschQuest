@@ -1,0 +1,34 @@
+species/root|Species: Vergessene Tiere|Entdecken Sie eine Welt, in der urzeitliche und seltsame Tiere unter uns leben.
+species/v1/v1|Welle I: Der Anfang|Die erste Welle brachte neue Tiere in die Welt. Beginnen Sie damit, sich einen Überblick zu verschaffen.
+species/v1/shear_wraptor_completely|Ein Wraptor ohne Federn|Scheren Sie einen Wraptor vollständig und tragen Sie die Folgen; so ein Tier verzeiht nicht.
+species/v1/hatch_wraptor|Wraptor-Ei ausbrüten|Brüten Sie ein Wraptor-Ei mit Hilfe eines Ambosses aus; die Methode klingt grob, funktioniert aber.
+species/v1/break_limpet|Der Edelstein der Napfschnecke|Zerbrechen Sie die Schale einer Napfschnecke, um an den Edelstein zu gelangen.
+species/v1/silk_touch_break_limpet|Schale bewahrt|Bewahren Sie die Schale einer Napfschnecke, indem Sie sie mit Behutsamkeit abbauen.
+species/v1/deepfish_in_a_bucket|Ein Tiefseefisch im Eimer|Fangen Sie einen Tiefseefisch mit dem Eimer; er lebt gern dort, wo kein Licht hinkommt.
+species/v1/birt_egg_at_warden|Ein Birt-Ei für den Wächter|Werfen Sie ein Birt-Ei auf einen Wächter und überleben Sie, um davon zu erzählen.
+species/v2/v2|Welle II: Urzeitliche Tiere|Die zweite Welle bringt Tiere, die die Zeit vergessen hat. Suchen Sie die Eier, die sie hinterlassen haben.
+species/v2/ancient_eggs|Alle uralten Eier|Tragen Sie alle uralten Eier gleichzeitig bei sich.
+species/v2/obtain_cruncher_egg|Das Ei des Knabberers|Erhalten Sie ein Cruncher-Ei, dessen Schale auffallend rau ist.
+species/v2/obtain_petrified_egg|Das versteinerte Ei|Erhalten Sie ein versteinertes Ei, das sich kalt und schwer anfühlt.
+species/v2/obtain_springling_egg|Das Ei der Springlinge|Erhalten Sie ein Springling-Ei; was daraus schlüpft, hat einen erstaunlich langen Hals.
+species/v2/feed_cruncher|Den Knabberer füttern|Stillen Sie den Appetit des Cruncher; wer ihn unterschätzt, wird bald nachfüllen müssen.
+species/v2/extend_springling_fully|Der längste Hals|Zähmen Sie einen Springling und strecken Sie seinen Hals vollständig aus.
+species/v2/tickle_goober|Allergiezeit|Bringen Sie einen Goober zum Niesen, sodass die Umgebung mit urzeitlichem Schleim überzogen wird.
+species/v2/burn_treeper_into_place|Einen Treeper festbrennen|Brennen Sie einen Treeper an Ort und Stelle fest, damit er sich nicht mehr bewegen kann.
+species/v2/tame_trooper|Einen Trooper zähmen|Pflanzen Sie einen uralten Tannenzapfen und zähmen Sie den Trooper, der daraus wächst.
+species/v2/look_at_mammutilation|Das Mammut kehrt zurück|Erwecken Sie mit der Kraft eines Blitzes das Mammutilation wieder zum Leben.
+species/v2/turn_mob_into_baby|Zurück in die Kindheit|Verwandeln Sie ein Wesen mit einem Jugendtrank wieder in sein Jungtier. Die Frage nach der Ethik bleibt offen.
+species/v3/v3|Welle III: Ohne Frieden|Die dritte Welle bringt vor allem feindliche Wesen in die Welt. Bereiten Sie sich vor.
+species/v3/survive_ghoul|Grünes Licht|Lassen Sie sich während der Suche eines Ghouls nicht entdecken; wer stillhält, kommt davon.
+species/v3/aggro_ghoul|Rotes Licht|Bewegen Sie sich zur falschen Zeit und ziehen Sie den Angriff eines Ghouls auf sich.
+species/v3/fall_for_hanger|Auf den Hänger hereingefallen|Fallen Sie auf die Falle eines Hängers herein; beim ersten Mal ist das verzeihlich.
+species/v3/fall_for_hanger_twice|Noch einmal hereingefallen|Fallen Sie ein zweites Mal auf die Falle eines Hängers herein, obwohl Sie es hätten besser wissen müssen.
+species/v3/cure_bewereager|Der Tierarzt|Verlangsamen Sie einen verfluchten Bewereager und spalten Sie ihn in seine Bestandteile.
+species/v3/kill_ten_mobs_with_quake|Ein Schlag, zehn Gegner|Töten Sie mit einem einzigen Erdbebenschlag zehn Wesen.
+species/v3/kill_all_prehistoric_mobs_with_quake|Das große Aussterben|Töten Sie mit einem einzigen Erdbebenschlag jedes urzeitliche Wesen des Spiels.
+species/v3/start_spectre_challenge|Die Prüfung der Kammer|Betreten Sie die Prüfung in der Kammer der Spectralibur; sie beginnt, sobald man das Schwert berührt.
+species/v3/summon_spectre|Seele für Seele|Führen Sie die Spectralibur und nutzen Sie die Macht der Seelen.
+species/v3/wicked_stop_haunting|Ein Exorzismus|Bringen Sie einen Wicked dazu, nicht länger ein Wesen heimzusuchen.
+species/v3/wicked_mask_wither|Als Wither verkleidet|Verkleiden Sie sich mit einer Wicked-Maske als Wither; die Wirkung ist verblüffend echt.
+species/v4/v4|Welle IV: Seltsames|Die vierte Welle bringt Wesen, die sich kaum einordnen lassen. Machen Sie sich auf Überraschungen gefasst.
+species/v4/saved_by_pirouette|Eine elegante Landung|Landen Sie nach einer Reise mit einem Flaminco möglichst anmutig.

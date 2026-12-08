@@ -1,0 +1,23 @@
+biomancy/root|Biomancy: Flüstern im Fleisch|Rohes Fleisch ist nützlicher, als man denkt. Beginnen Sie mit den ersten Schritten der Biomantie.
+biomancy/raw_meat_collection|Sammler rohen Fleisches|Sammeln Sie jede Sorte rohes Fleisch: Schwein, Rind, Huhn und Hammel gehören dazu.
+biomancy/craft_primal_core|Der Urkern|Stellen Sie aus rohem Fleisch den Urkern her; ohne ihn geht nichts weiter.
+biomancy/primal_vision|Urzeitliche Sicht|Stellen Sie den Urkern fertig und blicken Sie in den Spiegel der Biomantie.
+biomancy/cradle|Die Wiege des Lebens|Bauen Sie die Urwiege auf, damit Fleisch Gestalt annehmen kann.
+biomancy/raw_meat_sacrifice|Rohes Fleisch opfern|Servieren Sie der Urwiege rohes Fleisch; sie braucht Nahrung.
+biomancy/cooked_meat_sacrifice|Gekochtes Fleisch opfern|Servieren Sie der Urwiege gekochtes Fleisch; es schmeckt ihr offenbar nicht.
+biomancy/healing_activator_sacrifice|Heilung aktivieren|Opfern Sie der Wiege einige Heiltränke, damit der Prozess in Gang kommt.
+biomancy/nether_star_sacrifice|Ein höheres Opfer|Opfern Sie einen Nether-Stern und beobachten Sie, was daraus folgt.
+biomancy/living_flesh|Verrat am Leben|Töten Sie einen unschuldigen Fleischklumpen, um das lebendige Fleisch zu gewinnen.
+biomancy/malignant_growth|Bösartiges Wachstum|Züchten Sie einen Fleischhügel und ernten Sie sein Fleisch; übertriebene Nutzung hat Folgen.
+biomancy/primal_orifice|Löcher im Fleisch|Erkunden Sie Ihren Fleischhügel und ernten Sie die vielfach durchlöcherten Fleischblöcke.
+biomancy/bio_forge|Organisches Schmieden|Stellen Sie die Bio-Schmiede her, in der Teile zu halblebenden Geräten zusammenwachsen.
+biomancy/decomposer|Zersetzer|Stellen Sie einen Zersetzer her; er verwertet, was ein Komposter verschmäht.
+biomancy/digester|Nährpaste|Stellen Sie einen Verdauer her, der Ihren Bio-Konstrukten bessere Nahrung liefert.
+biomancy/bio_lab|Das Biolabor|Stellen Sie ein Biolabor her; es braut Tränke aus organischen Zutaten.
+biomancy/bio_injector|Injektionen|Stellen Sie einen Injektor her, mit dem man Seren in lebende Wesen spritzen kann.
+biomancy/organic_compounds|Organische Verbindungen|Kombinieren Sie organische Sekrete zu Verbindungen und Seren.
+biomancy/exotic_compounds|Exotische Verbindungen|Kombinieren Sie Organisches mit exotischen Verbindungen, um Heil- und Reinigungsflüssigkeiten zu erzeugen.
+biomancy/genetic_compounds|Genetische Verbindungen|Kombinieren Sie Organisches mit genetischen Verbindungen, um Wachstum und Fortpflanzung zu beeinflussen.
+biomancy/greedy_butcher|Gieriger Metzger|Stellen Sie die Plündersichel her, mit der man frische organische Trophäen erntet.
+biomancy/predator_killer|Raubtierjäger|Jagen Sie Raubtiere und sammeln Sie ihre Zähne und Klauen.
+biomancy/organ_trader|Organhändler|Handeln Sie mit Dorfbewohnern, indem Sie ihnen verschiedene Organe anbieten.

@@ -1,0 +1,13 @@
+use_mayan_calendar|Auf der Suche nach dem Mond|Beschaffen Sie sich einen Maya-Kalender, um Himmelsereignisse im Blick zu behalten.
+sacrifice_items|Ich möchte glauben|Opfern Sie einem Idol einen Gegenstand.
+obtain_blessing|Göttliche Gunst|Erhalten Sie einen Segen, indem Sie einem Idol zehnmal ein Opfer bringen.
+consume_xocolatl|Ein Trankopfer|Verlängern Sie einen Ihrer Segen, indem Sie Xocolatl trinken.
+obtain_both_discs|Ruf der Alten|Finden Sie »Echoes of Xibalba« und »Awakening«, die beiden Schallplatten.
+shoot_back_blow_gun|Ein Gegenschlag|Benutzen Sie ein Blasrohr gegen einen Blasrohr-Huracán.
+defeat_boss|Götterbezwinger|Besiegen Sie einen Uralten Gott.
+obtain_both_weapons|Zerstörer der Welten|Sammeln Sie beide Waffen: die Faust des Verderbens und den Stab des Strahlens.
+interact_with_mirror|Drahtlos vernetzt|Benutzen Sie einen Reflektor, der einen Sonnenstrahl umlenkt.
+use_hematite_shield|Manuelle Eingriffe|Lenken Sie Sonnenstrahlen mit Ihrem Hämatitschild aus der Ferne um.
+get_burnt_by_light|Achtung: Hochspannung|Stellen Sie sich vor einen Sonnenstrahl, auch wenn das schmerzhaft ist.
+obtain_jade_armor|Sieht aus wie Smaragd|Stellen Sie eine vollständige Jaderüstung her.
+obtain_pepper_seeds|Würze des Lebens|Finden Sie einen Pfeffersamen, den Schnüffler meist im Dschungel ausgraben.

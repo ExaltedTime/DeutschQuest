@@ -83,3 +83,9 @@ of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it wri
 * 2.13.1: on a test server (seed 424242) `/dqwet` found no water around a located Lesehalle and 7 of 9 wet columns around a spot in an ocean, where `DryStructure` had refused to place one. `/dqgame` started jagd and satz everywhere and tor on land (not in the ocean). Not tested: the chase with a real player, the bed riddle punishment in play, any graphical client.
 * 2.14.0: the answer screen, the notebook button and screen are client code: they compile and the server side builds the packets, but they were **not seen** on a real client. The reading-question rule is covered by `ContentFilesTest`.
 * 3.0.0: all nine sites. `/locate structure deutschquest:<site>` finds each of the six new ones; they generate (not in water, `/dqwet`), get their inhabitant and pet (`/dqinhabit <site> <x y z> <option>`), the dialog lists the focus and its options. Unit tests: `WorldgenFilesTest`, `InhabitantsTest` (one focus per site and scenario, topics exist, at least 30 exercises per focus). Layouts were checked as block data (lectern, containers, entrance), not by eye.
+
+## 3.5.0
+
+* 153 unit tests pass (`./gradlew test`): new checks in `QuestBookTest` (no leftover layout markers, unique positions, groups and icons valid, icon diversity per chapter) and `ContentFilesTest` (vocabulary, compat, story entries, exercises).
+* Server with the test pack and `-Ddq.test=true`: boots, writes 18 chapters / 555 quests, FTB Quests loads 5 chapter groups, `questcheck` 971 ids / 0 unknown (seven Terramity advancements that do not load were dropped).
+* Not tested: the other ~40 chapters on a server (their mods are not in the test pack or are CurseForge-only), ATi Structures on 1.20.1 (the jar read was a datapack-style build), the Eldritch End jar (Fabric build), anything in a graphical client (chapter look, backdrops, tall layouts, the sidebar groups).

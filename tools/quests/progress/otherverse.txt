@@ -1,0 +1,16 @@
+awakening|Paktmagie: Der Anfang|Erhalten Sie die »Essentials«, ein Handbuch mit allem, was ein Praktizierender wissen muss.
+diagram|Die Sprache der Geister|Beginnen Sie damit, Ihr erstes Diagramm zu zeichnen.
+bind|Der erste Pakt|Binden Sie ein Wesen an sich.
+contract|Der erste Vertrag|Schließen Sie einen Vertrag mit einem Wesen.
+fleshbind|Ich wähle dich|Binden Sie ein Wesen durch Fleisch an sich.
+hallow|Heilige Welt|Weihen Sie ein Gebiet.
+demesnes|Herrschaftsgebiet|Beanspruchen Sie erfolgreich ein Herrschaftsgebiet.
+famulus|Der Famulus|Verbinden Sie sich mit einem Vertrauten.
+implementum|Das Werkzeug|Verbinden Sie sich mit einem Werkzeug.
+ruins|Wenigstens nicht der Abgrund|Betreten Sie die Ruinen.
+fresh_air|Frische Luft für hohle Lungen|Retten Sie einen Teil des Hohlen Mannes aus dem Fegefeuer, damit er Ihnen treu wird.
+bind_hullbreaker|Rumpfbrecher gebunden|Binden Sie einen Rumpfbrecher an sich.
+bind_warden|Wer ist jetzt der Wächter?|Binden Sie den Wächter an sich.
+bind_wither|Das Mal des Withers|Binden Sie den Wither an sich.
+bind_end|Das Ende gebunden|Binden Sie den Enderdrachen an sich.
+karma|Karma|Sterben Sie durch ein Wesen, das Sie selbst gebunden haben.

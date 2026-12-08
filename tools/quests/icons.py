@@ -40,6 +40,7 @@ POOL = {
  'orte': 'filled_map compass clock spyglass lightning_rod water_bucket hay_block barrel sandstone packed_ice bookshelf name_tag'.split(),
 }
 EVERYTHING = [i for p in POOL.values() for i in p]
+UGLY = set(['air', 'debug_stick', 'command_block', 'chain_command_block', 'repeating_command_block', 'command_block_minecart', 'barrier', 'light', 'structure_void', 'structure_block', 'jigsaw', 'bedrock', 'knowledge_book', 'spawner', 'reinforced_deepslate', 'petrified_oak_slab', 'frogspawn', 'budding_amethyst', 'dragon_egg', 'farmland', 'dirt_path', 'end_portal_frame', 'infested_stone'])
 
 
 def load_valid():
@@ -76,8 +77,8 @@ class Picker:
     def ok(self, i):
         return self.valid is None or i.split(':',1)[1] in self.valid or i.split(':')[0] != 'minecraft'
 
-    def pick(self, tasks, chap, fixed=None):
-        """tasks: list of tuples (kind, id, ...). Returns 'ns:item'."""
+    def pick(self, tasks, chap, fixed=None, pool=None):
+        """tasks: list of tuples (kind, id, ...). Returns 'ns:item'. Icons are distinct within a chapter."""
         cands = []
         if fixed: cands.append(fixed)
         for t in tasks:
@@ -86,10 +87,11 @@ class Picker:
             kind = {'struct': 'struct', 'biome': 'biome', 'dim': 'dimension', 'adv': 'adv', 'kill': 'kill'}.get(t[0])
             if kind: cands += candidates(kind, t[1])
         # an item from a mod keeps its full id; vanilla ids are bare here
-        for c in cands + POOL.get(chap, []) + EVERYTHING:
+        extra = sorted(self.valid - UGLY) if self.valid else []
+        for c in cands + (pool or []) + POOL.get(chap, []) + EVERYTHING + extra:
             full = c if ':' in c else 'minecraft:' + c
-            if full in self.used or not self.ok(full): continue
+            if (chap, full) in self.used or not self.ok(full): continue
             if full in self.reserved and not (fixed and (full == fixed or full == 'minecraft:' + fixed)): continue
-            self.used[full] = 1
+            self.used[(chap, full)] = 1
             return full
         return 'minecraft:paper'

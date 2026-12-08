@@ -1,0 +1,6 @@
+# call_of_yucutan: story entries for structures (German, B2/C1). Names from tools/content/names_de.py.
+# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward
+# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)
+structure:call_of_yucutan:deadly_crypt|C1|Tödliche Krypta|Die Archivare behaupten, „Tödliche Krypta“ sei der Ursprung aller Legenden dieser Gegend. Ob das stimmt, lässt sich schwer prüfen. Fest steht nur, dass die ältesten Geschichten alle dort beginnen. Wer genau hinsieht, entdeckt hier immer noch ein Detail, das beim ersten Besuch verborgen geblieben ist.|Wie lautet der Konjunktiv I von „haben“ (er)?|habe|habe/hat/hatte/hätte|Konjunktiv I: er habe.|Subjunctive I: er habe.|xp:40
+structure:call_of_yucutan:overgrown_temple|B2|Überwucherter Tempel|Nachdem man „Überwucherter Tempel“ eine Weile erkundet hat, fällt einem eine Kleinigkeit auf: Alle Türen sind etwas zu niedrig. Entweder waren die Bewohner klein, oder sie haben sich gern gebückt.|Welche Form passt: „Nachdem sie gegessen ..., gingen wir los.“|hatten|hatten/haben/hätten/waren|nachdem + Plusquamperfekt: hatten + Partizip.|nachdem + past perfect.|xp:30
+# END generated structure entries

@@ -69,7 +69,11 @@ the Waystones flow (see [TESTING.md](TESTING.md)).
 
 | Generator | Writes | Run |
 |---|---|---|
-| `tools/quests/vanilla.py` + `quest_common.py` + `ftbgen2.py` | `src/main/resources/ftbquests/parts.json` | `python3 tools/quests/ftbgen2.py` |
+| `tools/quests/vanilla.py` + `quest_common.py` + `ftbgen2.py` + `chapters.py` + `build_progress.py` (+ `progress/*.txt`, `registry.json`) | `src/main/resources/ftbquests/parts.json` | `python3 tools/quests/ftbgen2.py` |
+| `tools/quests/genbg.py` + `genbg_themes.py` | `assets/deutschquest/textures/quests/bg_*.png` | `python3 tools/quests/genbg.py` |
+| `tools/content/names_de.py` | German structure and biome names (read by `build_progress.py` and the lore generator) | – |
+| `tools/content/compat_hand2.py` | hand-written compat names for 8 mods | `python3 tools/content/compat_hand2.py <dir of lang_<ns>.json>` |
+| `tools/lore/gen_modded_structures.py` | block of structure story entries in `lore/<modid>.tsv` | `python3 tools/lore/gen_modded_structures.py` |
 | `tools/quests/vstruct.py` + `genstruct.py` + `structure_stories_extra.tsv` | `lore/deutschquest.tsv` (three own ruins + 24 vanilla structures, 62 entries), `structure_books.json` | `python3 tools/quests/genstruct.py` |
 | `tools/structures/sg.py` + `build.py` | the three original `structures/*.nbt` | `pip install nbtlib && python3 tools/structures/build.py` |
 | `tools/structures/variants.py` | `structures/<name>_1..5.nbt` and `worldgen/template_pool/*.json` | `cd tools/structures && python3 variants.py` |

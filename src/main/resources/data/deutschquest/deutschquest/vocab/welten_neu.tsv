@@ -1,0 +1,238 @@
+# Buildings, landscapes, machines, magic, the body, the night, dungeons and expeditions (3.5.0). Written for this mod.
+# mc_id | article | German | plural | English | category | example | example translation | level
+|der|Bergfried|Bergfriede|keep, main tower of a castle|bloecke|Im [[Bergfried]] wurden früher die Vorräte der Burg gelagert.|The supplies of the castle used to be stored in the keep.|B2
+|die|Zugbrücke|Zugbrücken|drawbridge|bloecke|Abends wurde die [[Zugbrücke]] hochgezogen.|In the evening the drawbridge was raised.|B2
+|der|Burggraben|Burggräben|moat|bloecke|Der [[Burggraben]] war einst mit Wasser gefüllt.|The moat was once filled with water.|B2
+|die|Zinne|Zinnen|battlement|bloecke|Hinter den [[Zinnen]] standen Bogenschützen.|Archers stood behind the battlements.|C1
+|der|Wehrgang|Wehrgänge|rampart walk|bloecke|Wachen patrouillierten auf dem [[Wehrgang]].|Guards patrolled along the rampart walk.|C1
+|die|Ringmauer|Ringmauern|curtain wall|bloecke|Die [[Ringmauer]] umschließt die gesamte Anlage.|The curtain wall surrounds the entire complex.|C1
+|der|Torbogen|Torbögen|archway|bloecke|Unter dem [[Torbogen]] ist es angenehm kühl.|It is pleasantly cool under the archway.|B2
+|die|Krypta|Krypten|crypt|bloecke|In der [[Krypta]] liegen die Gräber der Gründer.|The graves of the founders lie in the crypt.|C1
+|die|Kuppel|Kuppeln|dome|bloecke|Die [[Kuppel]] ist mit Kupfer gedeckt.|The dome is covered with copper.|B2
+|das|Mauerwerk|Mauerwerke|masonry|bloecke|Das [[Mauerwerk]] weist deutliche Risse auf.|The masonry shows clear cracks.|C1
+|der|Giebel|Giebel|gable|bloecke|Der [[Giebel]] des Hauses ist reich verziert.|The gable of the house is richly decorated.|C1
+|der|Innenhof|Innenhöfe|inner courtyard|bloecke|Im [[Innenhof]] stand ein alter Brunnen.|There was an old well in the inner courtyard.|B2
+|der|Erker|Erker|bay window, oriel|bloecke|Vom [[Erker]] aus überblickt man die ganze Straße.|From the bay window you can see the whole street.|C1
+|die|Empore|Emporen|gallery, balcony (in a hall)|bloecke|Die Orgel steht auf der [[Empore]].|The organ stands in the gallery.|C1
+|das|Kirchenschiff|Kirchenschiffe|nave|bloecke|Das [[Kirchenschiff]] ist erstaunlich hoch.|The nave is astonishingly tall.|C1
+|der|Glockenturm|Glockentürme|bell tower|bloecke|Vom [[Glockenturm]] schlägt es zwölf.|Twelve strikes from the bell tower.|B2
+|die|Wendeltreppe|Wendeltreppen|spiral staircase|bloecke|Die [[Wendeltreppe]] führt bis zur Turmspitze.|The spiral staircase leads up to the top of the tower.|B2
+|der|Kamin|Kamine|fireplace, chimney|bloecke|Im [[Kamin]] knistert ein Feuer.|A fire crackles in the fireplace.|B2
+|das|Fachwerk|Fachwerke|half-timbering|bloecke|Das [[Fachwerk]] prägt das Stadtbild.|Half-timbering shapes the look of the town.|C1
+|die|Schindel|Schindeln|shingle|bloecke|Das Dach ist mit [[Schindeln]] gedeckt.|The roof is covered with shingles.|C1
+|der|Dachstuhl|Dachstühle|roof truss|bloecke|Der [[Dachstuhl]] muss dringend erneuert werden.|The roof truss urgently needs to be replaced.|C1
+|die|Scheune|Scheunen|barn|bloecke|Das Heu lagert in der [[Scheune]].|The hay is stored in the barn.|B2
+|der|Stall|Ställe|stable, barn (for animals)|bloecke|Die Pferde stehen im [[Stall]].|The horses are in the stable.|B2
+|der|Schornstein|Schornsteine|chimney|bloecke|Aus dem [[Schornstein]] steigt Rauch auf.|Smoke rises from the chimney.|B2
+|das|Wahrzeichen|Wahrzeichen|landmark, emblem|bloecke|Der Turm ist das [[Wahrzeichen]] der Stadt.|The tower is the landmark of the town.|B2
+|der|Torturm|Tortürme|gatehouse|bloecke|Am [[Torturm]] wird der Zoll erhoben.|The toll is collected at the gatehouse.|C1
+|die|Bastion|Bastionen|bastion|bloecke|Die [[Bastion]] schützte die Stadt über Jahrhunderte.|The bastion protected the town for centuries.|C1
+|die|Schießscharte|Schießscharten|arrow slit|bloecke|Durch die [[Schießscharte]] fällt nur wenig Licht.|Only little light falls through the arrow slit.|C1
+|das|Bollwerk|Bollwerke|bulwark|bloecke|Die Mauer galt als uneinnehmbares [[Bollwerk]].|The wall was considered an impregnable bulwark.|C1
+|die|Baufälligkeit||dilapidation|bloecke|Wegen der [[Baufälligkeit]] wurde das Haus gesperrt.|The house was closed because of its dilapidation.|C1
+|das|Anwesen|Anwesen|estate, property|bloecke|Das [[Anwesen]] liegt versteckt hinter hohen Bäumen.|The estate lies hidden behind tall trees.|B2
+|die|Schenke|Schenken|tavern|bloecke|In der [[Schenke]] erzählt man sich Geschichten.|People tell stories in the tavern.|B2
+|der|Pranger|Pranger|pillory|bloecke|Früher stand der Dieb am [[Pranger]].|In former times the thief stood in the pillory.|C1
+|der|Steinmetz|Steinmetze|stonemason|arbeit|Der [[Steinmetz]] meißelt ein Wappen in den Sturz.|The stonemason chisels a coat of arms into the lintel.|C1
+|der|Baumeister|Baumeister|master builder|arbeit|Der [[Baumeister]] prüfte die Pläne noch einmal.|The master builder checked the plans once more.|B2
+|der|Zimmermann|Zimmerleute|carpenter|arbeit|Ein [[Zimmermann]] repariert den Balken.|A carpenter repairs the beam.|B2
+|das|Baugerüst|Baugerüste|building scaffold|arbeit|Das [[Baugerüst]] wurde gestern abgebaut.|The building scaffold was taken down yesterday.|B2
+|die|Sanierung|Sanierungen|renovation, restoration|arbeit|Die [[Sanierung]] des Daches dauert mehrere Monate.|The restoration of the roof takes several months.|C1
+|die|Denkmalpflege||preservation of historic buildings|gesellschaft|Die [[Denkmalpflege]] achtet auf originalgetreue Materialien.|Heritage conservation insists on authentic materials.|C1
+|die|Heide|Heiden|heath|natur|Im Spätsommer blüht die [[Heide]] violett.|In late summer the heath blooms purple.|B2
+|die|Hochebene|Hochebenen|plateau|natur|Die [[Hochebene]] liegt auf 2000 Metern Höhe.|The plateau lies at an altitude of 2000 metres.|C1
+|die|Klippe|Klippen|cliff|natur|Von der [[Klippe]] sieht man das offene Meer.|From the cliff you can see the open sea.|B2
+|das|Geröll|Geröllhalden|scree|natur|Auf dem [[Geröll]] rutscht man leicht aus.|It is easy to slip on scree.|C1
+|das|Flussbett|Flussbetten|riverbed|natur|Im Sommer fällt das [[Flussbett]] fast trocken.|In summer the riverbed almost dries up.|C1
+|die|Mündung|Mündungen|river mouth|natur|An der [[Mündung]] fließt der Bach in den See.|At the mouth the stream flows into the lake.|C1
+|die|Brandung|Brandungen|surf, breakers|natur|Die [[Brandung]] schlägt gegen die Felsen.|The surf crashes against the rocks.|C1
+|das|Riff|Riffe|reef|natur|Am [[Riff]] leben unzählige Fische.|Countless fish live at the reef.|B2
+|der|Fjord|Fjorde|fjord|natur|Der [[Fjord]] schneidet tief ins Land ein.|The fjord cuts deep into the land.|C1
+|die|Lagune|Lagunen|lagoon|natur|In der [[Lagune]] ist das Wasser ruhig und warm.|In the lagoon the water is calm and warm.|C1
+|das|Unterholz|Unterhölzer|undergrowth|natur|Im dichten [[Unterholz]] verlor er die Orientierung.|He lost his bearings in the thick undergrowth.|C1
+|der|Hain|Haine|grove|natur|Ein heiliger [[Hain]] umgibt den Tempel.|A sacred grove surrounds the temple.|C1
+|der|Weiher|Weiher|pond|natur|Am [[Weiher]] sitzen die Angler.|The anglers sit by the pond.|B2
+|die|Düne|Dünen|dune|natur|Der Wind formt die [[Dünen]] täglich neu.|The wind shapes the dunes anew every day.|B2
+|der|Gletscher|Gletscher|glacier|natur|Der [[Gletscher]] zieht sich jedes Jahr zurück.|The glacier retreats every year.|B2
+|die|Tundra|Tundren|tundra|natur|In der [[Tundra]] herrscht ewiger Frost im Boden.|There is permafrost in the ground in the tundra.|C1
+|das|Ödland||wasteland|natur|Das [[Ödland]] erstreckt sich bis zum Horizont.|The wasteland stretches to the horizon.|C1
+|die|Hügelkette|Hügelketten|range of hills|natur|Hinter der [[Hügelkette]] beginnt das Meer.|The sea begins behind the range of hills.|C1
+|die|Talsohle|Talsohlen|valley floor|natur|In der [[Talsohle]] liegt dichter Nebel.|Dense fog lies on the valley floor.|C1
+|die|Verwitterung||weathering|wissenschaft|Die [[Verwitterung]] zersetzt den Fels langsam.|Weathering slowly breaks down the rock.|C1
+|die|Erosion|Erosionen|erosion|wissenschaft|Die [[Erosion]] hat die Küste stark verändert.|Erosion has greatly changed the coast.|C1
+|die|Vegetation|Vegetationen|vegetation|wissenschaft|Die [[Vegetation]] ändert sich mit der Höhe.|The vegetation changes with altitude.|C1
+|das|Mikroklima|Mikroklimata|microclimate|wissenschaft|Im Tal herrscht ein eigenes [[Mikroklima]].|The valley has its own microclimate.|C1
+|der|Lebensraum|Lebensräume|habitat|wissenschaft|Das Moor ist der [[Lebensraum]] seltener Pflanzen.|The bog is the habitat of rare plants.|B2
+|die|Antriebswelle|Antriebswellen|drive shaft|werkzeuge|Die [[Antriebswelle]] verbindet Motor und Rad.|The drive shaft connects motor and wheel.|C1
+|das|Drehmoment|Drehmomente|torque|wissenschaft|Ein hohes [[Drehmoment]] ist beim Anfahren wichtig.|High torque is important when starting off.|C1
+|das|Ventil|Ventile|valve|werkzeuge|Das [[Ventil]] regelt den Durchfluss.|The valve regulates the flow.|B2
+|der|Schmierstoff|Schmierstoffe|lubricant|werkzeuge|Ohne [[Schmierstoff]] laufen die Lager heiß.|Without lubricant the bearings overheat.|C1
+|der|Verschleiß||wear and tear|wissenschaft|Der [[Verschleiß]] zeigt sich zuerst an den Zähnen.|The wear and tear shows first on the teeth.|C1
+|die|Wartung|Wartungen|maintenance|arbeit|Regelmäßige [[Wartung]] verlängert die Lebensdauer.|Regular maintenance extends the service life.|B2
+|das|Fließband|Fließbänder|assembly line|arbeit|Am [[Fließband]] wiederholt sich jeder Handgriff.|On the assembly line every movement is repeated.|B2
+|die|Legierung|Legierungen|alloy|wissenschaft|Bronze ist eine [[Legierung]] aus Kupfer und Zinn.|Bronze is an alloy of copper and tin.|C1
+|die|Schmelze|Schmelzen|melt|wissenschaft|Die [[Schmelze]] wird in Formen gegossen.|The melt is poured into moulds.|C1
+|die|Gießerei|Gießereien|foundry|arbeit|In der [[Gießerei]] ist es unerträglich heiß.|It is unbearably hot in the foundry.|B2
+|das|Walzwerk|Walzwerke|rolling mill|arbeit|Im [[Walzwerk]] wird Stahl zu Blechen gewalzt.|In the rolling mill steel is rolled into sheets.|C1
+|die|Federung|Federungen|suspension|werkzeuge|Die [[Federung]] dämpft jeden Stoß.|The suspension absorbs every shock.|C1
+|die|Spindel|Spindeln|spindle|werkzeuge|Die [[Spindel]] dreht sich mit hoher Drehzahl.|The spindle turns at high speed.|C1
+|die|Achse|Achsen|axle, axis|werkzeuge|Die [[Achse]] ist gebrochen.|The axle is broken.|B2
+|der|Schaltkreis|Schaltkreise|circuit|werkzeuge|Der [[Schaltkreis]] wurde durch Wasser beschädigt.|The circuit was damaged by water.|C1
+|die|Stromquelle|Stromquellen|power source|werkzeuge|Eine [[Stromquelle]] liefert die nötige Energie.|A power source supplies the necessary energy.|B2
+|der|Generator|Generatoren|generator|werkzeuge|Der [[Generator]] springt bei Stromausfall an.|The generator starts when the power fails.|B2
+|das|Schwungrad|Schwungräder|flywheel|werkzeuge|Das [[Schwungrad]] speichert die Bewegungsenergie.|The flywheel stores the kinetic energy.|C1
+|der|Behälter|Behälter|container|werkzeuge|Der [[Behälter]] fasst zehn Liter.|The container holds ten litres.|B2
+|das|Rohrleitungssystem|Rohrleitungssysteme|piping system|werkzeuge|Das [[Rohrleitungssystem]] versorgt die gesamte Anlage.|The piping system supplies the entire plant.|C1
+|die|Drehzahl|Drehzahlen|rotational speed|wissenschaft|Bei hoher [[Drehzahl]] wird der Motor laut.|At high rotational speed the engine gets loud.|C1
+|der|Wirkungsgrad|Wirkungsgrade|efficiency (technical)|wissenschaft|Der [[Wirkungsgrad]] liegt bei achtzig Prozent.|The efficiency is eighty percent.|C1
+|die|Reibung||friction|wissenschaft|Die [[Reibung]] erzeugt Wärme.|Friction produces heat.|B2
+|die|Schwerkraft||gravity|wissenschaft|Auf dem Mond ist die [[Schwerkraft]] geringer.|On the moon gravity is lower.|B2
+|die|Umlaufbahn|Umlaufbahnen|orbit|wissenschaft|Der Satellit tritt in die [[Umlaufbahn]] ein.|The satellite enters orbit.|C1
+|das|Sternbild|Sternbilder|constellation|natur|Der Große Wagen ist ein bekanntes [[Sternbild]].|The Big Dipper is a well-known constellation.|B2
+|die|Finsternis|Finsternisse|darkness, eclipse|natur|Die [[Finsternis]] dauerte nur wenige Minuten.|The eclipse lasted only a few minutes.|C1
+|das|Mondlicht||moonlight|natur|Im [[Mondlicht]] glänzt der Schnee.|The snow glistens in the moonlight.|B2
+|der|Bannkreis|Bannkreise|magic circle, ward|ausdruecke|Niemand durfte den [[Bannkreis]] verlassen.|Nobody was allowed to leave the magic circle.|C1
+|der|Talisman|Talismane|talisman|werkzeuge|Der [[Talisman]] soll vor Unglück schützen.|The talisman is said to protect against misfortune.|B2
+|die|Alchemie||alchemy|wissenschaft|Die [[Alchemie]] ist die Vorläuferin der Chemie.|Alchemy is the forerunner of chemistry.|B2
+|das|Elixier|Elixiere|elixir|essen|Das [[Elixier]] färbte sich beim Rühren violett.|The elixir turned purple when stirred.|B2
+|die|Rune|Runen|rune|ausdruecke|Auf dem Stein waren [[Runen]] eingeritzt.|Runes were carved into the stone.|B2
+|die|Opfergabe|Opfergaben|offering|gesellschaft|Auf dem Altar lag eine [[Opfergabe]].|An offering lay on the altar.|C1
+|die|Verzauberung|Verzauberungen|enchantment|werkzeuge|Die [[Verzauberung]] macht das Schwert schärfer.|The enchantment makes the sword sharper.|B2
+|der|Zaubertrank|Zaubertränke|potion|essen|Der [[Zaubertrank]] schmeckt bitter.|The potion tastes bitter.|B2
+|der|Dämon|Dämonen|demon|monster|Der [[Dämon]] wurde in einen Spiegel gebannt.|The demon was banished into a mirror.|B2
+|der|Zauberlehrling|Zauberlehrlinge|sorcerer's apprentice|arbeit|Der [[Zauberlehrling]] vergaß das Wort für den Besen.|The sorcerer's apprentice forgot the word for the broom.|C1
+|die|Manaquelle|Manaquellen|mana source|ausdruecke|Die [[Manaquelle]] versiegt allmählich.|The mana source is gradually running dry.|C1
+|das|Weltbild|Weltbilder|worldview|gefuehle|Das mittelalterliche [[Weltbild]] war geprägt von Magie.|The medieval worldview was shaped by magic.|C1
+|das|Organ|Organe|organ|wissenschaft|Die Leber ist das größte innere [[Organ]].|The liver is the largest internal organ.|B2
+|der|Knorpel|Knorpel|cartilage|wissenschaft|Der [[Knorpel]] dämpft die Bewegung im Gelenk.|Cartilage cushions the movement in the joint.|C1
+|die|Zelle|Zellen|cell|wissenschaft|Jede [[Zelle]] enthält Erbinformation.|Every cell contains genetic information.|B2
+|das|Erbgut||genetic material|wissenschaft|Das [[Erbgut]] wurde vollständig entschlüsselt.|The genetic material was completely decoded.|C1
+|der|Stoffwechsel||metabolism|wissenschaft|Der [[Stoffwechsel]] verlangsamt sich im Alter.|Metabolism slows down with age.|C1
+|der|Parasit|Parasiten|parasite|wissenschaft|Ein [[Parasit]] lebt auf Kosten seines Wirts.|A parasite lives at the expense of its host.|C1
+|die|Wucherung|Wucherungen|growth, proliferation|wissenschaft|Die [[Wucherung]] wurde entfernt.|The growth was removed.|C1
+|die|Drüse|Drüsen|gland|wissenschaft|Die [[Drüse]] produziert ein Sekret.|The gland produces a secretion.|C1
+|das|Sekret|Sekrete|secretion|wissenschaft|Das [[Sekret]] ist leicht giftig.|The secretion is slightly poisonous.|C1
+|das|Gegengift|Gegengifte|antidote|wissenschaft|Nur ein [[Gegengift]] kann ihn retten.|Only an antidote can save him.|B2
+|die|Seuche|Seuchen|epidemic, plague|gesellschaft|Die [[Seuche]] breitete sich rasch aus.|The plague spread quickly.|C1
+|der|Erreger|Erreger|pathogen|wissenschaft|Der [[Erreger]] wurde im Labor isoliert.|The pathogen was isolated in the lab.|C1
+|das|Verlies|Verliese|dungeon|bloecke|Im [[Verlies]] ist es feucht und dunkel.|It is damp and dark in the dungeon.|B2
+|der|Kerker|Kerker|dungeon, prison cell|bloecke|Er wurde in den [[Kerker]] geworfen.|He was thrown into the dungeon.|B2
+|die|Rüstkammer|Rüstkammern|armoury|bloecke|In der [[Rüstkammer]] hängen alte Schilde.|Old shields hang in the armoury.|C1
+|das|Duell|Duelle|duel|ausdruecke|Das [[Duell]] endete unentschieden.|The duel ended in a draw.|B2
+|die|Gefolgschaft||retinue, followers|gesellschaft|Der Ritter reiste mit großer [[Gefolgschaft]].|The knight travelled with a large retinue.|C1
+||erkunden||to explore|verben|Sie [[erkundeten]] die Höhle bis zum Ende.|They explored the cave to the end.|B2
+||durchstöbern||to rummage through|verben|Er [[durchstöberte]] die Truhen nach brauchbaren Dingen.|He rummaged through the chests for useful things.|C1
+||ausfindig machen||to locate|verben|Wir konnten das Versteck nicht [[ausfindig machen]].|We could not locate the hideout.|C1
+||einkreisen||to encircle|verben|Die Wachen [[kreisten]] den Eindringling [[ein]].|The guards encircled the intruder.|C1
+||überwältigen||to overpower|verben|Mehrere Gegner [[überwältigten]] ihn.|Several opponents overpowered him.|C1
+||verschanzen||to entrench|verben|Sie [[verschanzten]] sich hinter der Mauer.|They entrenched themselves behind the wall.|C1
+||abwehren||to fend off|verben|Der Ritter [[wehrte]] den Angriff mit seinem Schild [[ab]].|The knight fended off the attack with his shield.|B2
+||aufrüsten||to arm, to upgrade|verben|Die Stadt [[rüstete]] ihre Verteidigung [[auf]].|The town upgraded its defences.|C1
+||belagern||to besiege|verben|Das Heer [[belagerte]] die Burg monatelang.|The army besieged the castle for months.|C1
+||erobern||to conquer|verben|Sie [[eroberten]] die Festung im Morgengrauen.|They conquered the fortress at dawn.|B2
+||plündern||to plunder|verben|Räuber [[plünderten]] das Dorf.|Robbers plundered the village.|B2
+||verbarrikadieren||to barricade|verben|Er [[verbarrikadierte]] die Tür mit einem Schrank.|He barricaded the door with a cupboard.|C1
+||ausspähen||to spy out|verben|Ein Kundschafter [[spähte]] das Lager [[aus]].|A scout spied out the camp.|C1
+||auskundschaften||to scout out|verben|Sie [[kundschafteten]] den Weg zuvor [[aus]].|They scouted out the route beforehand.|C1
+||sich einschleichen||to sneak in|verben|Er [[schlich]] sich unbemerkt in die Burg [[ein]].|He sneaked into the castle unnoticed.|C1
+||entschärfen||to defuse|verben|Er [[entschärfte]] die Falle in letzter Sekunde.|He defused the trap at the last second.|C1
+||bergen||to recover, to salvage|verben|Taucher [[bargen]] die Truhe vom Meeresgrund.|Divers recovered the chest from the seabed.|C1
+||einlösen||to redeem, to fulfil|verben|Er [[löste]] sein Versprechen [[ein]].|He kept his promise.|C1
+||verzaubern||to enchant|verben|Der Zauberer [[verzauberte]] das Schwert.|The wizard enchanted the sword.|B2
+||bannen||to banish|verben|Der Priester [[bannte]] den Dämon.|The priest banished the demon.|C1
+||aufladen||to charge|verben|Der Magier [[lud]] den Kristall mit Energie [[auf]].|The mage charged the crystal with energy.|B2
+||anreichern||to enrich|verben|Man [[reichert]] das Wasser mit Mineralien [[an]].|The water is enriched with minerals.|C1
+||destillieren||to distil|verben|Der Alchemist [[destillierte]] eine klare Flüssigkeit.|The alchemist distilled a clear liquid.|C1
+||aufbrühen||to brew|verben|Sie [[brühte]] einen starken Tee [[auf]].|She brewed a strong tea.|B2
+||züchten||to breed, to grow|verben|Er [[züchtet]] seltene Pilze.|He grows rare mushrooms.|B2
+||veredeln||to refine|verben|Man [[veredelt]] das Erz zu reinem Metall.|The ore is refined into pure metal.|C1
+||drosseln||to throttle, to reduce|verben|Das Ventil [[drosselt]] den Durchfluss.|The valve throttles the flow.|C1
+||ankurbeln||to boost|verben|Neue Maschinen [[kurbeln]] die Produktion [[an]].|New machines boost production.|C1
+||speisen||to feed, to supply|verben|Ein Bach [[speist]] den Teich.|A stream feeds the pond.|C1
+||einspeisen||to feed in|verben|Das Kraftwerk [[speist]] Strom ins Netz [[ein]].|The power plant feeds electricity into the grid.|C1
+||umleiten||to divert|verben|Man [[leitete]] den Fluss [[um]].|The river was diverted.|B2
+||aufstauen||to dam up|verben|Biber [[stauen]] den Bach [[auf]].|Beavers dam up the stream.|C1
+||instandhalten||to maintain|verben|Die Brücke muss regelmäßig [[instand gehalten]] werden.|The bridge must be maintained regularly.|C1
+||versiegen||to dry up|verben|Die Quelle [[versiegte]] im Sommer.|The spring dried up in summer.|C1
+||überfluten||to flood|verben|Das Wasser [[überflutete]] die Felder.|The water flooded the fields.|B2
+||einstürzen||to collapse|verben|Die Decke des Stollens [[stürzte]] [[ein]].|The ceiling of the tunnel collapsed.|B2
+||verschütten||to bury, to spill|verben|Eine Lawine [[verschüttete]] den Pfad.|An avalanche buried the path.|C1
+||aufgehen||to rise, to open|verben|Die Sonne [[geht]] im Osten [[auf]].|The sun rises in the east.|B2
+||zerfallen||to decay, to fall apart|verben|Das Gebäude [[zerfällt]] zusehends.|The building is visibly falling apart.|C1
+||ausharren||to hold out|verben|Sie [[harrten]] die ganze Nacht im Regen [[aus]].|They held out in the rain all night.|C1
+||lauern||to lurk|verben|In den Schatten [[lauert]] Gefahr.|Danger lurks in the shadows.|C1
+||schleichen||to creep|verben|Der Wolf [[schlich]] um das Lager.|The wolf crept around the camp.|B2
+||flackern||to flicker|verben|Die Fackel [[flackerte]] im Wind.|The torch flickered in the wind.|B2
+||widerhallen||to echo|verben|Seine Schritte [[hallten]] im Gewölbe [[wider]].|His steps echoed in the vault.|C1
+||verhallen||to fade away (sound)|verben|Der Ruf [[verhallte]] in der Dunkelheit.|The call faded away in the darkness.|C1
+||glimmen||to glimmer|verben|In der Asche [[glimmte]] noch Glut.|Embers still glowed in the ashes.|C1
+||erlöschen||to go out, to expire|verben|Das Feuer [[erlosch]] allmählich.|The fire gradually went out.|B2
+||aufflammen||to flare up|verben|Der Streit [[flammte]] plötzlich [[auf]].|The quarrel suddenly flared up.|C1
+||verheerend||devastating|adjektive|Der Sturm hatte [[verheerende]] Folgen.|The storm had devastating consequences.|C1
+||trügerisch||deceptive|adjektive|Die Ruhe war [[trügerisch]].|The calm was deceptive.|C1
+||baufällig||dilapidated|adjektive|Die Brücke ist [[baufällig]].|The bridge is dilapidated.|C1
+||morsch||rotten, decayed|adjektive|Die Bretter waren [[morsch]].|The boards were rotten.|B2
+||brüchig||brittle, crumbling|adjektive|Das Gestein ist [[brüchig]].|The rock is crumbling.|C1
+||undurchdringlich||impenetrable|adjektive|Das Dickicht war [[undurchdringlich]].|The thicket was impenetrable.|C1
+||uneinnehmbar||impregnable|adjektive|Die Festung galt als [[uneinnehmbar]].|The fortress was considered impregnable.|C1
+||verwahrlost||neglected, run-down|adjektive|Das Haus wirkte [[verwahrlost]].|The house looked neglected.|C1
+||verwildert||overgrown, gone wild|adjektive|Der Garten ist völlig [[verwildert]].|The garden is completely overgrown.|C1
+||zerklüftet||rugged, fissured|adjektive|Die Küste ist [[zerklüftet]].|The coast is rugged.|C1
+||ehrfürchtig||awed, reverent|adjektive|Sie sahen [[ehrfürchtig]] zum Gipfel.|They looked up at the summit in awe.|C1
+||geheimnisvoll||mysterious|adjektive|Ein [[geheimnisvoller]] Fremder betrat die Schenke.|A mysterious stranger entered the tavern.|B2
+||furchterregend||terrifying|adjektive|Das Wesen war [[furchterregend]].|The creature was terrifying.|C1
+||hartnäckig||persistent, stubborn|adjektive|Der Gegner war [[hartnäckig]].|The opponent was persistent.|B2
+||tückisch||treacherous|adjektive|Das Eis ist [[tückisch]].|The ice is treacherous.|C1
+||gefräßig||voracious|adjektive|Das Wesen ist [[gefräßig]].|The creature is voracious.|C1
+||bedrohlich||threatening|adjektive|Dunkle Wolken zogen [[bedrohlich]] auf.|Dark clouds gathered threateningly.|B2
+||kostbar||precious|adjektive|Das Amulett ist [[kostbar]].|The amulet is precious.|B2
+||vergänglich||transient|adjektive|Alles Irdische ist [[vergänglich]].|Everything earthly is transient.|C1
+||unermesslich||immeasurable|adjektive|Der Schatz war von [[unermesslichem]] Wert.|The treasure was of immeasurable value.|C1
+||sagenumwoben||legendary, fabled|adjektive|Die [[sagenumwobene]] Stadt wurde nie gefunden.|The fabled city was never found.|C1
+||gigantisch||gigantic|adjektive|Ein [[gigantischer]] Drache kreiste am Himmel.|A gigantic dragon circled in the sky.|B2
+||winzig||tiny|adjektive|Die Tür war [[winzig]].|The door was tiny.|B2
+|das|Wagnis|Wagnisse|venture, risk|gefuehle|Die Expedition war ein [[Wagnis]].|The expedition was a venture.|C1
+|der|Zoll|Zölle|customs duty|gesellschaft|An der Grenze wird [[Zoll]] erhoben.|Customs duty is charged at the border.|B2
+|die|Steuerlast|Steuerlasten|tax burden|gesellschaft|Die [[Steuerlast]] drückt die Bauern.|The tax burden weighs on the farmers.|C1
+|die|Hungersnot|Hungersnöte|famine|gesellschaft|Eine [[Hungersnot]] zwang viele zur Flucht.|A famine forced many to flee.|C1
+|der|Erdrutsch|Erdrutsche|landslide|natur|Der [[Erdrutsch]] sperrte die Straße.|The landslide blocked the road.|B2
+|die|Wetterlage|Wetterlagen|weather situation|natur|Die [[Wetterlage]] bleibt vorerst stabil.|The weather situation remains stable for now.|C1
+|das|Unwetter|Unwetter|severe storm|natur|Das [[Unwetter]] zog schnell vorüber.|The severe storm passed quickly.|B2
+|die|Furcht||fear|gefuehle|Die [[Furcht]] lähmte ihn.|Fear paralysed him.|B2
+|die|Entschlossenheit||determination|gefuehle|Mit [[Entschlossenheit]] stellte sie sich dem Gegner.|With determination she faced the opponent.|C1
+|die|Wachsamkeit||vigilance|gefuehle|Nachts ist [[Wachsamkeit]] überlebenswichtig.|At night vigilance is vital.|C1
+|die|Ehrfurcht||awe, reverence|gefuehle|Er stand voller [[Ehrfurcht]] vor dem Altar.|He stood in awe before the altar.|C1
+|der|Überlebende|Überlebende|survivor|gesellschaft|Es gab nur wenige [[Überlebende]].|There were only few survivors.|C1
+|der|Kundschafter|Kundschafter|scout|arbeit|Der [[Kundschafter]] kehrte mit Neuigkeiten zurück.|The scout returned with news.|C1
+|der|Gelehrte|Gelehrte|scholar|arbeit|Ein [[Gelehrter]] übersetzte die Inschrift.|A scholar translated the inscription.|C1
+|der|Chronist|Chronisten|chronicler|arbeit|Der [[Chronist]] hielt jedes Ereignis fest.|The chronicler recorded every event.|C1
+|die|Überlieferung|Überlieferungen|tradition, handed-down account|gesellschaft|Nach der [[Überlieferung]] schlief hier ein Riese.|According to tradition a giant once slept here.|C1
+|das|Relikt|Relikte|relic|gesellschaft|Das [[Relikt]] stammt aus der Bronzezeit.|The relic dates from the Bronze Age.|C1
+|das|Artefakt|Artefakte|artefact|gesellschaft|Das [[Artefakt]] wurde im Museum ausgestellt.|The artefact was exhibited in the museum.|C1
+|die|Ausgrabung|Ausgrabungen|excavation|wissenschaft|Bei der [[Ausgrabung]] fand man Tonscherben.|Potsherds were found during the excavation.|C1
+|die|Epoche|Epochen|era|wissenschaft|Diese [[Epoche]] gilt als Blütezeit der Kunst.|This era is considered the heyday of art.|B2
+|die|Hinterlassenschaft|Hinterlassenschaften|legacy, remains|gesellschaft|Die [[Hinterlassenschaften]] der Alten sind überall zu sehen.|The remains of the ancients can be seen everywhere.|C1
+|die|Weitsicht||foresight|gefuehle|Die Baumeister bewiesen [[Weitsicht]].|The builders showed foresight.|C1
+|die|Vorsicht||caution|gefuehle|Hier ist größte [[Vorsicht]] geboten.|Great caution is called for here.|B2
+|der|Leichtsinn||recklessness|gefuehle|Sein [[Leichtsinn]] wurde ihm zum Verhängnis.|His recklessness proved his undoing.|C1
+|das|Verhängnis||doom, undoing|gefuehle|Die Gier wurde ihr zum [[Verhängnis]].|Greed became her undoing.|C1
+|die|Gier||greed|gefuehle|Die [[Gier]] trieb ihn in den Ruin.|Greed drove him to ruin.|B2
+|der|Verrat||betrayal|gesellschaft|Der [[Verrat]] kam aus den eigenen Reihen.|The betrayal came from within their own ranks.|B2
+|die|Strapaze|Strapazen|hardship|alltag|Die Reise war eine einzige [[Strapaze]].|The journey was one single hardship.|C1
+|das|Nachtlager|Nachtlager|night camp|alltag|Wir schlugen ein [[Nachtlager]] am Fluss auf.|We pitched a night camp by the river.|B2
+|der|Proviant||provisions|essen|Der [[Proviant]] reichte für drei Tage.|The provisions lasted for three days.|B2
+|der|Pfad|Pfade|path|natur|Ein schmaler [[Pfad]] führt durch den Wald.|A narrow path leads through the forest.|B2
+|die|Furt|Furten|ford|natur|Man kann den Fluss an der [[Furt]] durchqueren.|You can cross the river at the ford.|C1
+|die|Überfahrt|Überfahrten|crossing|alltag|Die [[Überfahrt]] dauerte eine Stunde.|The crossing took one hour.|B2
+|der|Hafen|Häfen|harbour|alltag|Im [[Hafen]] lagen drei Schiffe vor Anker.|Three ships lay at anchor in the harbour.|B2
+|die|Mannschaft|Mannschaften|crew|arbeit|Die [[Mannschaft]] arbeitete rund um die Uhr.|The crew worked around the clock.|B2
+|der|Schiffbruch|Schiffbrüche|shipwreck|alltag|Nach dem [[Schiffbruch]] strandeten sie auf einer Insel.|After the shipwreck they were stranded on an island.|C1
+|die|Giftigkeit||toxicity|wissenschaft|Die [[Giftigkeit]] der Pilze wird oft unterschätzt.|The toxicity of the mushrooms is often underestimated.|C1
+|der|Kristall|Kristalle|crystal|wissenschaft|Der [[Kristall]] funkelt im Lichtschein.|The crystal sparkles in the light.|B2
+|das|Erz|Erze|ore|wissenschaft|Im Berg lagert wertvolles [[Erz]].|Valuable ore is stored in the mountain.|B2
+|die|Ader|Adern|vein (ore, body)|wissenschaft|Eine [[Ader]] aus Gold durchzieht den Fels.|A vein of gold runs through the rock.|C1
+|die|Lagerstätte|Lagerstätten|deposit|wissenschaft|Die [[Lagerstätte]] ist fast erschöpft.|The deposit is almost exhausted.|C1
+|der|Stollen|Stollen|tunnel, gallery (mine)|bloecke|Der [[Stollen]] führt tief in den Berg.|The tunnel leads deep into the mountain.|B2
+|die|Grube|Gruben|pit, mine|bloecke|Die [[Grube]] wurde vor Jahren stillgelegt.|The mine was closed down years ago.|B2
+|die|Kaverne|Kavernen|cavern|natur|In der [[Kaverne]] leuchten Pilze.|Mushrooms glow in the cavern.|C1
+|die|Tropfsteinformation|Tropfsteinformationen|dripstone formation|natur|Die [[Tropfsteinformation]] ist über tausend Jahre alt.|The dripstone formation is over a thousand years old.|C1

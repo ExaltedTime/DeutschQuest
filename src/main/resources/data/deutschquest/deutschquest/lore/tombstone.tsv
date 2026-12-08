@@ -1,0 +1,6 @@
+# tombstone: story entries for structures (German, B2/C1). Names from tools/content/names_de.py.
+# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward
+# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)
+structure:tombstone:abandoned_grave_land|B2|Verlassenes Grab|Rund um „Verlassenes Grab“ wachsen Pflanzen, die man sonst nirgends sieht. Es lohnt sich, ein paar davon zu sammeln. Man sollte allerdings darauf achten, nicht alles zu pflücken. Wer genau hinsieht, entdeckt hier immer noch ein Detail, das beim ersten Besuch verborgen geblieben ist.|Welche Präposition passt: „Wir sprechen ... das Wetter.“|über|über/auf/an/für|sprechen über + Akkusativ.|sprechen über.|xp:30
+structure:tombstone:abandoned_grave_ocean|C1|Verlassenes Grab im Meer|Die Wände von „Verlassenes Grab im Meer“ erzählen von Zeiten, in denen hier mehr los war. Kaum ein Stein liegt noch an seinem ursprünglichen Platz. Wären die Erbauer zurückgekehrt, sie würden den Ort kaum wiedererkennen.|Welche Form passt: „Wenn ich Zeit hätte, ... ich länger bleiben.“ (bleiben)|bliebe|bliebe/bleibe/blieb/bleibt|Konjunktiv II von bleiben: bliebe.|Subjunctive II: bliebe.|xp:40
+# END generated structure entries

@@ -1,0 +1,22 @@
+terramity_parent_advancement|Terramity: Der Anfang|Beginnen Sie Ihre Reise durch eine Welt, in der Technik, Zufall und Chaos nebeneinander bestehen.
+first_step_advancement|Der erste Schritt|Stellen Sie eine Pappkarton-Halskette her; auch große Reisen beginnen klein.
+elite_rifle_advancement|Globale Offensive|Erwerben Sie ein Elitegewehr; es setzt Rüstung und Entschlossenheit voraus.
+yeah_bit_magnets|Magnete!|Erwerben Sie ein Schienengewehr, dessen Wirkung man nur schwer vergisst.
+excalibur_advancement|Held der Sage|Erlangen Sie Excalibur, das Schwert aus den alten Geschichten.
+stone_mask_advancement|Ich verwerfe meine Menschlichkeit|Finden Sie eine uralte Steinmaske; ihr Träger verändert sich.
+warden_soul_advancement|Die dunkle Seele|Töten Sie einen Wächter und beanspruchen Sie seine Seele.
+fairy_advancement|Böse Absichten|Töten Sie eine Fee und sammeln Sie ihren Staub auf.
+prismatic_jewel_advancement|Der bunte Kristall|Erwerben Sie ein prismatisches Juwel, das viele neue Rezepte öffnet.
+angel_feather_advancement|Dritter Einschlag|Töten Sie einen Engel und ernten Sie seine Federn.
+ocarina_advancement|Hey, hören Sie!|Stellen Sie eine Okarina der Macht her.
+opaline_moonstone_advancement|Der Mond wird gebraucht|Sprengen Sie ein wertvolles Stück vom Mond ab.
+frenzied_flame_advancement|Rasende Flamme|Erlangen Sie einen Profanum-Barren, der beim Schmieden bedrohlich glüht.
+microcosm_advancement|Ein gefährliches Unterfangen|Werfen Sie leere Essenz in ein schwarzes Loch.
+bomb_flower_advancement|Lampenöl, Seil und Bomben?|Pflanzen Sie eine Bombenblume; sie sieht harmlos aus.
+antimatter_advancement|Eine tragbare Supernova|Erwerben Sie eine Antimaterie-Bombe.
+stairway_to_heaven_advancement|Treppe zum Himmel|Steigen Sie auf, und zwar in mehr als einer Hinsicht.
+most_gamblers_quit_advancement|Spielsucht|Die meisten Spieler hören kurz vor dem großen Gewinn auf. Versuchen Sie es trotzdem am Spielautomaten.
+lucky_sevens_advancement|Glückssieben|Gewinnen Sie am Spielautomaten.
+lucky_cherries_advancement|Ernsthafte Kirschen|Erzielen Sie am Spielautomaten ausschließlich Kirschen.
+when_life_gives_you_lemons|Wenn das Leben Zitronen gibt|Erzielen Sie am Spielautomaten ausschließlich Zitronen.
+dumbest_person_alive_advancement|Der dümmste Mensch|Verspielen Sie das Drachenei. Das ist natürlich keine Empfehlung.

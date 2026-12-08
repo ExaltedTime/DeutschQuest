@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.5.0
+* **A chapter for every mod.** The quest book now has 60 chapters (about 1,640 quests with the whole pack): the nine own chapters stay, and each supported mod gets its own chapter, or a shared one when it adds only one or two biomes (Windswept, Autumnity and Ecologics; the Genuss mods; and so on). They are sorted into eight sidebar groups. Each mod chapter holds the hand-written work orders, a quest tree for the mod's advancements, a grid of its structures and a grid of its biomes. See `docs/QUESTBOOK.md`.
+* **German texts for the quests**: hand-written titles and descriptions for about 260 advancements of Botania, Hex Casting, Celestisynth, Species, Regions Unexplored, Environmental, Biomancy, Iron's Spells, Cataclysm, Terramity, Call of Yucatan and Otherverse; the mods that ship German use their own. German names for about 480 structures and 190 biomes (`tools/content/names_de.py`).
+* **New quest layout**: sections stacked in one chapter (trees for work orders and advancements, grids for structures and biomes), one themed backdrop per chapter (40 themes), distinct icons per chapter. Installer version 9 rewrites the quest files once.
+* **Story entries for 314 modded structures** (End, Nether, sky and land templates, B2/C1, one question each), and **compat names** for 13 more mods (Hex Casting, Environmental, Industrial Foregoing, Under The Moon, Autumnity, Species, Celestisynth, Biomancy, Malum, Forbidden & Arcanus, Regions Unexplored, Windswept, Cyberspace).
+* **Content:** 236 new words (`welten_neu.tsv`), about 110 new exercises (`focus_extra3.tsv`), eight Industrial Foregoing work orders.
+* **Docs:** new `QUESTBOOK.md`; MODLIST, INTEGRATIONS, FEATURES, CONTENT, TESTING and README updated.
+* Checked with the test pack: boots, FTB Quests loads 5 groups / 18 chapters / 555 quests, `questcheck` 0 unknown. **Not checked:** the other chapters on a server, anything in a graphical client, ATi Structures 1.20.1, Eldritch End (Fabric jar). German texts are machine-assisted and should be reviewed by a native speaker. Structure books for modded chests were not added.
+
+
 ## 3.4.0
 * **Sneaking is no longer a way round a question.** Opening a loot chest or trading while sneaking used to skip the question. Now only sneaking *with something in hand* (placing a block against the chest, which vanilla also does instead of opening it) skips it; an empty-handed sneak opens the chest and asks, and trading asks whether you sneak or not.
 * **55 new words** (`vocab/forschung.tsv`): caves and geology, magnetism, radiation and protection, deep sea, dinosaurs, sweets, magic and cults, expeditions and safety. Words already in the dictionary were left out. 5,270 words with the full pack (4,451 without mod names).

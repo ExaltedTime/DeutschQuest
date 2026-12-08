@@ -35,3 +35,16 @@ scguns
 in2bubble_flying_unicorns
 tombstone
 relics
+under_the_moon
+autumnity
+environmental
+industrialforegoing
+hexcasting
+species
+celestisynth
+biomancy
+malum
+forbidden_arcanus
+regions_unexplored
+windswept
+cyberspace

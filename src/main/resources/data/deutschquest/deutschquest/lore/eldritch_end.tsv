@@ -1,0 +1,5 @@
+# eldritch_end: story entries for structures (German, B2/C1). Names from tools/content/names_de.py.
+# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward
+# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)
+structure:eldritch_end:primordial_tree_big|C1|Großer Urbaum|In den Aufzeichnungen der Gelehrten wird „Großer Urbaum“ nur beiläufig erwähnt. Gerade deshalb weckt es den Verdacht, dass man etwas verbergen wollte. Wäre es unbedeutend gewesen, hätte man es sicher ausführlicher beschrieben.|Was drückt „Wäre es unbedeutend gewesen, hätte man ...“ aus?|Eine irreale Bedingung der Vergangenheit|Eine irreale Bedingung der Vergangenheit/Einen Befehl/Eine Gewohnheit/Eine Zukunftsprognose|Konjunktiv II der Vergangenheit für Irreales.|Subjunctive II past for unreal.|xp:40
+# END generated structure entries

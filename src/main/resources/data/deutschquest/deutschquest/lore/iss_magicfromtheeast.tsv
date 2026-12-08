@@ -1,0 +1,6 @@
+# iss_magicfromtheeast: story entries for structures (German, B2/C1). Names from tools/content/names_de.py.
+# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward
+# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)
+structure:iss_magicfromtheeast:onmyoji_shrine|B2|Onmyoji-Schrein|Rund um „Onmyoji-Schrein“ wachsen Pflanzen, die man sonst nirgends sieht. Es lohnt sich, ein paar davon zu sammeln. Man sollte allerdings darauf achten, nicht alles zu pflücken. Wer genau hinsieht, entdeckt hier immer noch ein Detail, das beim ersten Besuch verborgen geblieben ist.|Welche Präposition passt: „Wir sprechen ... das Wetter.“|über|über/auf/an/für|sprechen über + Akkusativ.|sprechen über.|xp:30
+structure:iss_magicfromtheeast:taoist_house|B2|Taoistisches Haus|Am Wegesrand liegt „Taoistisches Haus“. Es sieht aus, als sei hier schon lange niemand mehr gewesen, doch auf dem Boden findet man frische Spuren. Das ist ein Zeichen dafür, dass der Ort nicht ganz vergessen ist.|Welche Form passt: „Er tut so, als ... er krank.“|wäre|wäre/ist/war/wird|als + Konjunktiv II: irrealer Vergleich.|als + subj. II.|xp:30
+# END generated structure entries

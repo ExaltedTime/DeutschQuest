@@ -1,0 +1,12 @@
+husbandry/saddle_pig|Ein Sattel für die Sau|Legen Sie einem Schwein einen Sattel an, bevor Sie weiter ausprobieren.
+husbandry/throw_mud_at_pig|Schlamm für das Schwein|Werfen Sie einen Schlammball auf ein Schwein, damit es sich schmutzig fühlt.
+husbandry/plant_on_muddy_pig|Ein Garten auf dem Schwein|Platzieren Sie eine Dekoration auf einem verschlammten Schwein.
+husbandry/truffle_shuffle|Die Trüffelsuche|Lassen Sie ein Schwein durch eine Goldene Karotte eine vergrabene Trüffel erschnüffeln.
+husbandry/find_truffle|Trüffel ausgraben|Graben Sie eine vergrabene Trüffel aus; die Mühe lohnt sich geschmacklich.
+husbandry/when_pigs_fly|Wenn Schweine fliegen|Reiten Sie ein Schwein mit einem Sattel und lassen Sie es beim Reiten Fallschaden erleiden.
+husbandry/backpack_slabfish|Der erste Schultag|Geben Sie einem gezähmten Plattenfisch einen Rucksack mit.
+husbandry/tame_all_slabfish|Bunte Gene|Zähmen Sie alle Arten des Plattenfischs.
+husbandry/feed_deer_flower|Die Blume blüht|Füttern Sie ein Reh erst mit einem Apfel und dann mit einer Blume, damit die Blume sich vermehrt.
+husbandry/shear_cattail|Flauschige Fracht|Scheren Sie den Kolben einer Rohrkolbenpflanze, damit sie weiterwachsen kann.
+husbandry/shear_yak_with_pants|Scheren mit Hose|Scheren Sie ein Yak, während Sie eine Yak-Hose tragen, damit es nicht wütend wird.
+husbandry/place_koi_in_village|Koi im Dorf|Setzen Sie einen Eimer Koi in einem Dorf aus, um die Dorfbewohner vor Monstern zu schützen.

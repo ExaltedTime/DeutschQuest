@@ -6,7 +6,7 @@ village or a stronghold), and being wrong has in-world consequences (a tutoring 
 
 * Questions **pause the game** in single-player (a client screen, like the Esc menu) and are graded on the server.
 * **~4,450 words, ~660 grammar and practice items, ~930 story entries ("Fundstücke")**, real-life texts, and the wording of real German law (BGB, Grundgesetz).
-* **124 vanilla quests** for FTB Quests in nine chapters (every quest has its own icon, every chapter a pixel-art backdrop; the last chapter *Die neun Orte* walks you through the nine sites, their focus and their scenario), plus quest chains that are added automatically for every supported mod you install.
+* **About 1,640 quests in 60 chapters** for FTB Quests: 124 vanilla quests in nine chapters (every quest has its own icon, every chapter a pixel-art backdrop; the last chapter *Die neun Orte* walks you through the nine sites, their focus and their scenario), plus **a chapter of its own for every supported mod** (or a shared chapter for small ones) with work orders, the mod's advancements, every structure and every biome; they appear automatically for every mod you install, sorted into eight sidebar groups ([docs/QUESTBOOK.md](docs/QUESTBOOK.md)).
 * **Long C1 tasks (scenarios):** read or listen, decide, write; a council session, a storage report built from a real chest, a radio message, a weather report, a harvest plan, an expedition, a market dispute, a missing caravan, a building application. Named people live in the Akademie ruins and offer them ([docs/INHABITANTS.md](docs/INHABITANTS.md)). Written answers are judged by an optional LLM (Groq) and always have an offline fallback. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
 * **Progress follows you from world to world** (same game folder): cards and the skill model are kept in the config folder and merged into each new world.
 * **Adaptive learning:** a skill model with spaced review chooses what you practise next; the K menu shows skills and trends.
@@ -50,6 +50,7 @@ Players never need a command. The chat commands that exist (`/deutsch …`) are 
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `settings.json`, the in-game menu, key bindings, operator commands, per-player options |
 | [docs/CONTENT.md](docs/CONTENT.md) | Data formats (vocabulary, grammar, practice, story entries, quests, gates, structures) and how to add your own content |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | FTB Quests, Waystones, Jade, loot modifier, Corail Tombstone and the mods that were checked but not integrated |
+| [docs/QUESTBOOK.md](docs/QUESTBOOK.md) | The quest book: chapters per mod, groups, layout, backdrops, regeneration |
 | [docs/MODLIST.md](docs/MODLIST.md) | The reference modpack: every mod, its version and how DeutschQuest treats it |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code tour: every class, the question lifecycle, networking, persistence, startup order |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Building, the ForgeGradle 7 notes, running a real test server, regenerating data, adding an integration |
