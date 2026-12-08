@@ -28,7 +28,7 @@ import com.google.gson.JsonParser;
  * can never be completed). Rebuilt whenever the mod list or the DeutschQuest version changes; quest ids are stable, so progress is kept.
  */
 public final class QuestInstaller {
-    private static final String VERSION = "10";
+    private static final String VERSION = "11";
     private static final Pattern ID = Pattern.compile("^\\{ id: \"(\\w+)\"");
     private static final Pattern DEPS = Pattern.compile("dependencies: \\[(.*?)\\]");
 

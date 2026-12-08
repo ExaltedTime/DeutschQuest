@@ -1,6 +1,6 @@
 # The quest book (FTB Quests)
 
-Since 3.5.0 every supported mod of the current list has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1615 quests in 45 chapters**; a chapter only appears when its mod is installed.
+Since 3.5.0 every supported mod of the current list has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1632 quests in 46 chapters**; a chapter only appears when its mod is installed.
 
 ## Sidebar groups
 
@@ -85,6 +85,7 @@ Only mods of the current mod list have a chapter. <!-- CHAPTERS -->
 | ATi Structures · Burgen und Ruinen | ati_structures | 55 |
 | AdoraBuild · Häuser und Hütten | adorabuild_structures | 100 |
 | Piglet Structures · Schweinereien | piglet_structures | 80 |
+| Bloxy's Structures · Das Abenteuerreich | bloxysstructures | 17 |
 <!-- /CHAPTERS -->
 
 ## Layout and backdrops

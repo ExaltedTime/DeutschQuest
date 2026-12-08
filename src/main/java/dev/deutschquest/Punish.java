@@ -52,7 +52,7 @@ public final class Punish {
             // Alex's Caves: radioactive/explosive or mining-machine mobs and ones that need their own cave to behave
             "alexscaves:nucleeper", "alexscaves:gumbeeper", "alexscaves:boundroid_winch", "alexscaves:mine_guardian", "alexscaves:radgill",
             // Terramity: decoys are helper entities; Cult of Azazel and Piglet Structures have scripted encounters
-            "terramity:decoy", "netherman:*", "piglet_structures:*", "summoners:*");
+            "terramity:decoy", "netherman:*", "piglet_structures:*", "summoners:*", "bloxysstructures:*");
 
     private record Candidate(EntityType<?> type, float health, String ns) {}
 

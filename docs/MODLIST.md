@@ -38,7 +38,7 @@ This is the modpack DeutschQuest is developed against (Forge 1.20.1). Other mods
 
 The list the player gave also contains `DeutschQuest 3.0.0`; the current version is newer, replace the jar.
 
-## Mods with a quest chapter (3.5.1)
+## Mods with a quest chapter (3.5.3)
 
 The chapters follow the **current** mod list (checked again for 3.5.1: mods that are no longer in it, such as Farmer's Delight, the Let's Do mods, Biomes O' Plenty, Create-adjacent industry mods like Modern Industrialization, Ad Astra, Spectrum, Aether, Deeper and Darker, Galosphere, Better End, Mine Cells, Aquamirae, Illager Invasion, Friends & Foes, MR Dungeons, Mythic Metals, Immersive Aircraft and others, lost their chapters; their names, story entries and old work orders stay in the jar and load only when the mod is installed). See [QUESTBOOK.md](QUESTBOOK.md) for the table. Each mod below has its own chapter, or shares one with a mod that adds only a biome or two:
 
@@ -47,7 +47,7 @@ The chapters follow the **current** mod list (checked again for 3.5.1: mods that
 * **Technik und Werkstatt:** Create, Industrial Foregoing, Scorched Guns (115 advancements, 6 structures), Cyberspace.
 * **Abenteuer und Gefahr:** Mowzie's Mobs, Born in Chaos, Cataclysm, Terramity, Alex's Caves, Archie's Dinosaurs (`ec_ad`), Artifacts + Relics + Tombstone, Cult of Azazel + Dungeon Crawl + Call of Yucatan + Awesome Dungeon: The End, Threateningly Mobs + Caves and Creatures, Pact Magic (Otherverse), and a group chapter for Saloon and Majrusz's Enchantments.
 * **Nether, Himmel und Ende:** Better Nether, Moog's Nether / Soaring / End Structures (three chapters), Eldritch End.
-* **Bauwerke und Strukturen:** ATi Structures, AdoraBuild: Structures, Piglet Structures.
+* **Bauwerke und Strukturen:** ATi Structures, AdoraBuild: Structures, Piglet Structures, Bloxy's Structures (9 structures, the Adventure Realm dimension, 14 mobs; the mod's single advancement is a credits entry and has no quest).
 
 **In the list but without a chapter:**
 * Libraries, performance, map, enchantment-helper and quality-of-life mods (Lootintegrations, Waystones with its own integration, Jade, and the rest) add nothing to learn from.

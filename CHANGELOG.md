@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.3
+* **Bloxy's Structures** (Forge 1.20.1, version 1.18): a chapter of its own in the group *Bauwerke und Strukturen* with seven work orders (portal igniter, the Adventure Realm dimension, Cowlin, golem, Mushroom King and three boss items), a quest for each of its nine structures and its biome, German names for its mobs and items (29), and story entries for its structures. Its mobs are excluded from punishments (several are scripted bosses). Quest installer version 11.
+* Checked with the jar on a test server (see `docs/QUESTBOOK.md`). The mod also adds structures to the vanilla village tag, so with No Structure Overlap installed it suffers like the others.
+
 ## 3.5.2
 * **Warning for No Structure Overlap.** A measurement showed that the mod removes most structures (see `docs/INTEGRATIONS.md`, "No Structure Overlap"). DeutschQuest now logs a warning at start-up when it is installed. The recommendation is to remove it from the modpack.
 

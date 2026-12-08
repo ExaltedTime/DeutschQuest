@@ -61,6 +61,7 @@ CH = [
  ('scguns', 'Scorched Guns · Die Waffenschmiede', None, 'technik', 'forge', ((60, 50, 50), (30, 25, 30), (255, 150, 60)), ['scguns']),
  ('fangs_n_claws', 'Fangs \'n Claws · Jagd und Zähmung', None, 'natur', 'savanna', ((220, 180, 120), (110, 80, 50), (250, 240, 200)), ['fangs_n_claws']),
  ('ergaenzungen', 'Kleine Ergänzungen · Saloon und Verzauberungen', None, 'abenteuer', 'village', ((200, 170, 120), (110, 80, 60), (250, 220, 150)), ['saloon', 'majruszsenchantments']),
+ ('bloxysstructures', 'Bloxy\'s Structures · Das Abenteuerreich', None, 'bauwerke', 'dungeon', ((40, 30, 60), (110, 70, 130), (240, 200, 90)), ['bloxysstructures']),
 ]
 CHAPTERS = {c[0]: dict(key=c[0], title=c[1], icon=c[2], group=c[3], theme=c[4], pal=c[5], mods=c[6]) for c in CH}
 MOD2CHAP = {m: c[0] for c in CH for m in c[6]}

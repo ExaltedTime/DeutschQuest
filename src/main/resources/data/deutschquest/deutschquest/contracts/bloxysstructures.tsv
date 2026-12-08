@@ -1,0 +1,10 @@
+# Bloxy's Structures: work orders (German, B2/C1). Ids from the mod jar 1.18.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Entdecker Brandt|minecraft:cartographer
+feuerzeug|B2|Feuerstein und Diamant|Das Abenteuerreich lässt sich nur öffnen, wenn man das Portal entzündet. Dafür braucht man ein besonderes Feuerzeug aus Feuerstein und Diamant. Stellen Sie eines her und zeigen Sie es uns.|have:bloxysstructures:adventure_realm:1|item:minecraft:emerald:4,xp:40
+reich|B2|Das Abenteuerreich betreten|Hinter dem Portal liegt ein eigenes Reich mit eigenen Gesetzen. Betreten Sie es, sehen Sie sich in Ruhe um und kehren Sie mit einem genauen Bericht zurück.|visit:dimension:bloxysstructures:adventure_realm|item:minecraft:emerald:6,xp:60
+kuhlin|B2|Die Kuhlin-Plage|In den Ebenen des Abenteuerreichs treiben Kuhlins ihr Unwesen. Sie greifen Reisende ohne Vorwarnung an. Besiegen Sie drei von ihnen, damit die Wege wieder sicher werden.|kill:bloxysstructures:cowlin:3|item:minecraft:emerald:5,xp:50
+golem|B2|Der Wächter der Ebene|Ein riesiger Golem bewacht die Ebene. Obwohl er langsam ist, richtet er mit einem einzigen Schlag großen Schaden an. Besiegen Sie ihn mit Geduld und Vorsicht.|kill:bloxysstructures:adventure_realm_golem:1|item:minecraft:emerald:6,xp:60
+pilz|C1|Der Pilzkönig|Im Pilzwald regiert ein König, der seine Untertanen mit giftigen Sporen verteidigt. Stellen Sie sich dem Kampf am Altar und besiegen Sie ihn; wir erwarten einen ausführlichen Bericht.|kill:bloxysstructures:mushroom_king:1|item:minecraft:diamond:2,xp:80
+schild|C1|Der Schild des Infernos|Wer den Schild des Infernos trägt, setzt jeden Angreifer in Brand, der ihn schlägt. Bringen Sie uns einen solchen Schild; wir möchten prüfen, ob die Legende stimmt.|have:bloxysstructures:shield_of_inferno:1|item:minecraft:diamond:3,xp:90
+sense|C1|Die Sense von Bloxy|Die Sense lässt sich werfen und kehrt zu ihrem Besitzer zurück. Bringen Sie uns eine, damit wir ihre Wirkung untersuchen können. Seien Sie bei der Handhabung vorsichtig.|have:bloxysstructures:bloxys_scythe:1|item:minecraft:diamond:3,xp:90

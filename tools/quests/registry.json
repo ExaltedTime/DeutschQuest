@@ -18801,5 +18801,42 @@
 "snowy_pine_totem",
 "village_frozen"
 ]
+},
+"bloxysstructures": {
+"adv": {},
+"biomes": [
+"adventure_realm_plains"
+],
+"dims": [
+"adventure_realm"
+],
+"has_de": false,
+"entities": [
+"adventure_realm_golem",
+"bloxy",
+"cowlin",
+"cowlin_brute",
+"igris_dormant",
+"igris_shadow",
+"inferno_hydra",
+"mushroom_king",
+"prince_of_darkness",
+"quantum_guardian",
+"quantum_mage",
+"treemoo",
+"void_walkers",
+"whalkyr"
+],
+"structures": [
+"ancient_city_adventure_realm",
+"battletower",
+"catacombs",
+"forgottenruins",
+"illager_castle_big",
+"illager_village",
+"mothership",
+"ruined_adventure_realm_portal",
+"underground_structure"
+]
 }
 }

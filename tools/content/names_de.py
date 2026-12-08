@@ -360,6 +360,18 @@ STRUCT['saloon'] = lines('''
 saloon=Saloon
 ''')
 
+STRUCT['bloxysstructures'] = lines('''
+ancient_city_adventure_realm=Uralte Stadt im Abenteuerreich
+battletower=Kampfturm
+catacombs=Katakomben
+forgottenruins=Vergessene Ruinen
+illager_castle_big=Große Illager-Burg
+illager_village=Illager-Dorf
+mothership=Mutterschiff
+ruined_adventure_realm_portal=Zerfallenes Abenteuerreich-Portal
+underground_structure=Unterirdisches Bauwerk
+''')
+
 def structure_name(mod, sid):
     if mod == 'adorabuild_structures':
         return adora(sid)
@@ -375,6 +387,7 @@ import json as _json, os as _os
 _BN = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'quests', 'biome_names_de.json')
 BIOME_LANG = _json.load(open(_BN, encoding='utf-8')) if _os.path.exists(_BN) else {}
 BIOME_MOD = lines('''
+bloxysstructures:adventure_realm_plains=Ebene des Abenteuerreichs
 alexscaves:candy_cavity=Zuckerhöhle
 betterend:flower_islets=Blumeninselchen
 betterend:waterfall_ponds=Wasserfallteiche
