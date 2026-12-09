@@ -107,6 +107,15 @@ public final class Commands {
                                 .executes(ctx -> list(player(ctx), StringArgumentType.getString(ctx, "kategorie")))))
                 .then(literal("kategorien").requires(OP).executes(ctx -> categories(player(ctx))))
                 .then(literal("stats").requires(OP).executes(ctx -> stats(player(ctx))))
+                .then(literal("speicher").requires(OP).executes(ctx -> {
+                    ctx.getSource().sendSystemMessage(Component.literal("Optimization: " + dev.deutschquest.perf.OptimizationCheck.summary()).withStyle(ChatFormatting.AQUA));
+                    var report = dev.deutschquest.perf.OptimizationCheck.reportPath();
+                    if (report != null) {
+                        ctx.getSource().sendSystemMessage(Component.literal("Report: " + report).withStyle(ChatFormatting.GRAY));
+                    }
+                    ctx.getSource().sendSystemMessage(Component.literal("Memory: " + dev.deutschquest.perf.MemoryWatch.summary()).withStyle(ChatFormatting.AQUA));
+                    return 1;
+                }))
                 .then(literal("auto").requires(OP)
                         .then(argument("minuten", IntegerArgumentType.integer(0, 240)).executes(ctx -> {
                             ServerPlayer p = player(ctx);

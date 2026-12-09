@@ -35,6 +35,10 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `structureGuardMargin` | `1` | Blocks of clearance kept around the pieces. |
 | `structureGuardProtect` | `5` | A kind of which fewer than this many have been kept in a dimension is never cancelled for touching a more common one. |
 | `structureGuardReach` | `160` | A landmark that is due within this many blocks of a new structure is worked out ahead of time, so the new structure can give way. |
+| `optimizationCheck` | `true` | Write `config/deutschquest/optimization-report.txt` at start (conflicts between performance mods, memory-saving settings that are off); changes nothing. See PERFORMANCE.md. |
+| `memoryWatch` | `true` | Take a memory census (what is in memory, by class and mod) into `logs/deutschquest-memory-*.txt` when memory stays high; one full garbage collection each time. |
+| `memoryWatchPercent` | `80` | Percent of the memory limit still in use after the last garbage collection at which the census is taken (50 to 98). |
+| `memoryWatchAfterLeaving` | `true` | Also take a census 25 seconds after leaving a world (client), to see whether the world was released. |
 | `structureGuardLandmarkArea` | `900` | A kind with one placement point per this many chunks squared (spacing squared divided by frequency) or more is a landmark (900 = one per 30 x 30 chunks). |
 | `structureGuardLandmarks` | villages, ancient city, mansion, monument, stronghold, outpost, fortress, bastion, end city, trail ruins, `deutschquest:*`, `cataclysm:*` | Kinds that always count as landmarks; `*` is a wildcard. |
 | `structureGuardCommon` | empty | Kinds that always count as common. |

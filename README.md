@@ -11,6 +11,7 @@ village or a stronghold), and being wrong has in-world consequences (a tutoring 
 * **Progress follows you from world to world** (same game folder): cards and the skill model are kept in the config folder and merged into each new world.
 * **Adaptive learning:** a skill model with spaced review chooses what you practise next; the K menu shows skills and trends.
 * **Speaking and listening (optional):** push-to-talk transcription and local text-to-speech, off by default. See [docs/VOICE.md](docs/VOICE.md).
+* **Resource use** (3.7.0): a start-up report of conflicts between performance mods and memory-saving settings that are off, and a memory census that says what is in memory when it runs high ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)).
 * **A calm start, and structures that do not grow into each other** (3.6.0): nothing is asked for the first minutes in a new world, and a built-in guard cancels a structure only when its pieces would really touch another's, keeping every kind and never the rare ones ([docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)).
 * **Every ruin is different:** the three Akademie ruins come in several layouts with different books, and each new structure of a kind tells a story you have not read yet.
 * **Nine sites, nine grammar focuses:** each ruin teaches one focus (Konnektoren, Nominalstil, Konjunktiv I and II, Zeitformen, Vermutungen, Präpositionen, Passiv, Relativsätze) and offers one scenario through the person who lives there; the lectern only explains the focus.

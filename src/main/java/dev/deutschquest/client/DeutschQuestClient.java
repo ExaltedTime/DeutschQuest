@@ -84,6 +84,16 @@ public final class DeutschQuestClient {
     @Mod.EventBusSubscriber(modid = DeutschQuest.MOD_ID, value = Dist.CLIENT)
     public static final class ForgeBus {
         @SubscribeEvent
+        public static void loggedIn(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingIn e) {
+            dev.deutschquest.perf.MemoryWatch.worldEntered();
+        }
+
+        @SubscribeEvent
+        public static void loggedOut(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) {
+            dev.deutschquest.perf.MemoryWatch.worldLeft();
+        }
+
+        @SubscribeEvent
         public static void tick(TickEvent.ClientTickEvent e) {
             if (e.phase != TickEvent.Phase.END) {
                 return;

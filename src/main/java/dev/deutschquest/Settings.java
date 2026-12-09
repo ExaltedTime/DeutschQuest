@@ -88,6 +88,15 @@ public final class Settings {
     /** Kinds that always count as common, however far apart they are placed. */
     public static java.util.List<String> structureGuardCommon = new java.util.ArrayList<>();
 
+    /** At start-up, look at the installed performance mods for conflicts and memory-saving settings that are off (report in config/deutschquest/optimization-report.txt). */
+    public static boolean optimizationCheck = true;
+    /** Take a memory census (what is in memory, by class and mod) when memory stays high and after leaving a world; written to logs/deutschquest-memory-*.txt. */
+    public static boolean memoryWatch = true;
+    /** Percent of the memory limit still in use after the last garbage collection at which the census is taken. */
+    public static int memoryWatchPercent = 80;
+    /** Also take a census 25 seconds after leaving a world (client), to see whether the world was really released. */
+    public static boolean memoryWatchAfterLeaving = true;
+
     private Settings() {}
 
     public static void load() {
@@ -131,6 +140,10 @@ public final class Settings {
                         structureGuardCommon = new java.util.ArrayList<>();
                         o.getAsJsonArray("structureGuardCommon").forEach(e -> structureGuardCommon.add(e.getAsString()));
                     }
+                    optimizationCheck = o.has("optimizationCheck") ? o.get("optimizationCheck").getAsBoolean() : optimizationCheck;
+                    memoryWatch = o.has("memoryWatch") ? o.get("memoryWatch").getAsBoolean() : memoryWatch;
+                    memoryWatchPercent = o.has("memoryWatchPercent") ? Math.max(50, Math.min(98, o.get("memoryWatchPercent").getAsInt())) : memoryWatchPercent;
+                    memoryWatchAfterLeaving = o.has("memoryWatchAfterLeaving") ? o.get("memoryWatchAfterLeaving").getAsBoolean() : memoryWatchAfterLeaving;
                     bossHealth = o.has("bossHealth") ? o.get("bossHealth").getAsFloat() : bossHealth;
                     punishLevel = o.has("punishLevel") ? o.get("punishLevel").getAsInt() : punishLevel;
                     punishMaxHealth = o.has("punishMaxHealth") ? o.get("punishMaxHealth").getAsFloat() : punishMaxHealth;
@@ -176,6 +189,10 @@ public final class Settings {
                           "structureGuardLandmarkArea": 900,
                           "structureGuardLandmarks": ["minecraft:village_*", "minecraft:ancient_city", "minecraft:mansion", "minecraft:monument", "minecraft:stronghold", "minecraft:pillager_outpost", "minecraft:fortress", "minecraft:bastion_remnant", "minecraft:end_city", "minecraft:trail_ruins", "deutschquest:*", "cataclysm:*"],
                           "structureGuardCommon": [],
+                          "optimizationCheck": true,
+                          "memoryWatch": true,
+                          "memoryWatchPercent": 80,
+                          "memoryWatchAfterLeaving": true,
                           "bossHealth": 100,
                           "punishLevel": 2,
                           "punishMaxHealth": 40,

@@ -46,6 +46,11 @@ public class DeutschQuest {
             dev.deutschquest.worldgen.StructureGuard.enabled = true;
             LOGGER.info("Structure guard on: structures that would grow into another one are cancelled, the rarer kind wins (settings: structureGuard*)");
         }
+        boolean client = net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient();
+        if (Settings.optimizationCheck) {
+            dev.deutschquest.perf.OptimizationCheck.start(client);
+        }
+        dev.deutschquest.perf.MemoryWatch.start(client);
         Vocab.ensureLoaded();
         Packs.loadExternal();
         Lore.load();
@@ -62,6 +67,7 @@ public class DeutschQuest {
         Fishing.selfCheck();
         if (System.getProperty("dq.test") != null) {
             QuestCheck.run(e.getServer());
+            dev.deutschquest.perf.MemoryWatch.takeCensus("test run", false);
         }
         Packs.validate(e.getServer());
         Lore.validate(e.getServer());
