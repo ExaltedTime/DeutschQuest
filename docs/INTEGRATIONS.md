@@ -134,4 +134,34 @@ The mod (`nostructureoverlap` 1.0) mixes into `Structure.generate`. Before a str
 | DeutschQuest sites | 2 | 63 |
 | AdoraBuild / Moog's Soaring | 0 / 0 | 52 / 16 |
 
-It also hides structures from the quest book (a quest for a structure that never generates cannot be completed) and, for DeutschQuest, the nine sites that the learning loop relies on. **Recommendation: remove the mod.** Without it, structures can overlap where two mods place things near each other; that is cosmetic. DeutschQuest logs a warning at start-up when the mod is installed.
+It also hides structures from the quest book (a quest for a structure that never generates cannot be completed) and, for DeutschQuest, the nine sites that the learning loop relies on. **Recommendation: remove the mod** and use DeutschQuest's own structure guard (next section). DeutschQuest logs a warning at start-up when the mod is installed, and keeps its guard off while it is there.
+
+## Structure guard (3.6.0)
+
+Without No Structure Overlap, structures from different mods can grow into each other. In the measured area (same seed and pack as above, 22,201 chunks, 2,004 structures of 152 kinds) 119 pairs of structures had pieces on the same blocks, mostly underground (Terramity shrines with fairy fountains, mineshafts and Netherman mazes; Alex's Caves cabins with mineshafts and dungeons). The guard removes most of them and keeps every kind.
+
+**What it does.** A mixin on `ChunkGenerator` (`ChunkGeneratorMixin`) wraps the call `Structure.generate` inside `tryGenerateStructure`. `worldgen.StructureGuard` then looks at the new structure's pieces:
+
+1. It compares the box of every piece (plus one block of clearance, all three axes) with the pieces of the structures already kept in this dimension (`worldgen.Ledger`, a grid of 64-block cells; stored in `data/deutschquest_structures.dat` of the dimension on every save, read again when the level loads).
+2. If they touch, the **rarer kind wins** (`Tiers`): a *landmark* is never cancelled; a kind of which fewer than five have been kept in the dimension is never cancelled for touching a commoner one; otherwise the structure that was generated first stays and the new one is dropped (the game then simply has no structure there; `/locate` and the quest book skip it).
+3. A landmark can be generated *after* the common structure that stands where it will go, and the common one cannot be removed then. So before a non-landmark is accepted, the guard asks every landmark placement (`StructurePlacement` of the set: random spread, concentric rings, or any custom type through `isStructureChunk`) for its next points within 160 blocks and, where the biome fits, **runs the landmark's own generator for that chunk** (the game's selection loop, copied, with the same seed, so it gets the result the game will get later; remembered per point). If the predicted pieces would touch the new structure, the new structure gives way.
+
+**What is a landmark.** A set whose placement area (`spacing² / frequency`, in chunks) is at least `structureGuardLandmarkArea` (900), strongholds (concentric rings), and anything matching `structureGuardLandmarks` (villages, ancient city, mansion, ocean monument, pillager outpost, fortress, bastion, end city, trail ruins, `deutschquest:*`, `cataclysm:*`). Areas below 150 are *common* (ruins, shrines, cabins), the rest in between.
+
+**Measured** (seed 424242, radius 1000 around 0,0 with Chunky, same jars, region files read afterwards; `tools` scripts in the session notes of 3.6.0, see TESTING.md):
+
+| | No guard | With guard |
+|---|---|---|
+| Structure starts | 2,004 | 1,912 |
+| Different kinds | 152 | 152 |
+| Kinds with at most 5 structures: starts | 188 | 183 |
+| Landmarks (villages, ancient cities, DeutschQuest sites, ...) | 2 + 1 + 2 + 38 | the same |
+| Pairs of structures with pieces on the same blocks | 119 | 28 |
+| Cancelled | – | 132 for touching, 40 for lying where a landmark is due |
+| 28 let through | – | rarer structures that overlapped a commoner one that was already there |
+
+Opening the world again remembered all 1,912; extending the area to radius 1160 gave 2,484 structures of 177 kinds and 50 overlapping pairs in total. World generation was not slower (7:41 without, 6:45 with the guard for the same 16,129 chunks).
+
+**Limits.** The 28 remaining pairs are mostly a scarce kind that came after a commoner one (the commoner cannot be removed once stored). A structure whose pieces are generated later than the start (a few mods) is compared by the pieces it has at start. Structures that exist before the guard was installed are not in the ledger. Mods that call `Structure.generate` themselves instead of going through the chunk generator are not seen. The biome test for a predicted landmark is approximate (the biome in the middle of the chunk, at y 64 and y -16); a landmark that would not really have appeared can still make a common structure give way.
+
+**Settings** are listed in CONFIGURATION.md (`structureGuard*`). `-Ddq.test=true` adds the cancelled kinds to the log line written when the level unloads.

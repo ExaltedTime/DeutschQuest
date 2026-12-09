@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.deutschquest.mixin",
+  "refmap": "deutschquest.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ChunkGeneratorMixin",
+    "StructureManagerAccessor",
+    "StructurePlacementAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

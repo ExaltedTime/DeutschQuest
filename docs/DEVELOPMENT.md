@@ -87,6 +87,8 @@ Other data (vocabulary, grammar, practice, story entries, contracts) is hand-mai
 
 ## Common tasks
 
+**Mixins.** The jar carries one mixin config (`deutschquest.mixins.json`, in the manifest as `MixinConfigs`): `ChunkGeneratorMixin` and two accessors in `dev.deutschquest.mixin`. The build uses the Mixin annotation processor (`annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'`) and Renamer's `enableMixinRefmaps` plus `mappings renamer.mixin.generatedMappings`, so the refmap in the finished jar maps the official names used in the source to the SRG names of the game (check with `unzip -p build/libs/deutschquest-<version>.jar deutschquest.refmap.json`). The development run configuration passes `--mixin.config`. Mixin classes must not be called from other code except the accessor interfaces. A mixin that fails to apply stops the game at start-up (`defaultRequire` 1), which is wanted: a silent failure would leave the structure guard half working.
+
 **Add a setting.** Add a `public static` field to `Settings`, parse it in `Settings.load`, add it to the default JSON text, document it in `docs/CONFIGURATION.md`.
 
 **Add a per-player field.** Add it to `PlayerData`, write it in `toNbt`, read it in `fromNbt` **with a default for old saves**.

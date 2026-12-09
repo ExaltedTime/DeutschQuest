@@ -31,6 +31,13 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `punishSeconds` | `90` | Lifetime of a tutoring monster. |
 | `punishModMobs` | `true` | Use hostile mobs from other mods too. |
 | `punishBlocklist` | vex, guardian, blaze, evoker | Mob ids never used (unless they are in `punishAllow`); `*` matches any text, so `somemod:*` leaves out a whole mod. A built-in list also leaves out helper variants of some mods and a few mobs of Alex's Caves, Terramity, Cult of Azazel and Piglet Structures that explode or have scripted encounters. Older settings files may still list silverfish and endermite; `punishAllow` wins. |
+| `structureGuard` | `true` | The structure guard (see INTEGRATIONS.md): a new structure is cancelled when its pieces would touch another structure; the rarer kind wins. Switched off automatically while No Structure Overlap is installed. |
+| `structureGuardMargin` | `1` | Blocks of clearance kept around the pieces. |
+| `structureGuardProtect` | `5` | A kind of which fewer than this many have been kept in a dimension is never cancelled for touching a more common one. |
+| `structureGuardReach` | `160` | A landmark that is due within this many blocks of a new structure is worked out ahead of time, so the new structure can give way. |
+| `structureGuardLandmarkArea` | `900` | A kind with one placement point per this many chunks squared (spacing squared divided by frequency) or more is a landmark (900 = one per 30 x 30 chunks). |
+| `structureGuardLandmarks` | villages, ancient city, mansion, monument, stronghold, outpost, fortress, bastion, end city, trail ruins, `deutschquest:*`, `cataclysm:*` | Kinds that always count as landmarks; `*` is a wildcard. |
+| `structureGuardCommon` | empty | Kinds that always count as common. |
 | `punishAllow` | slime, magma_cube, hoglin, wither_skeleton, giant, endermite, silverfish | Mob ids that are always used, even if the name filter, the blocklist, the class check or the strength limit would exclude them. Slimes and magma cubes are spawned at size 2; a mob needs enough free headroom for its height (a giant needs 12 blocks of air), otherwise another one is tried. |
 
 ## In-game menu

@@ -68,6 +68,26 @@ public final class Settings {
     public static java.util.Set<String> punishAllow = new java.util.HashSet<>(java.util.List.of(
             "minecraft:slime", "minecraft:magma_cube", "minecraft:hoglin", "minecraft:wither_skeleton", "minecraft:giant", "minecraft:endermite", "minecraft:silverfish"));
 
+    /**
+     * Cancels a structure only when its real pieces would touch another structure's (see worldgen.StructureGuard). The rarer kind wins.
+     * Off automatically when "No Structure Overlap" is installed (which it replaces).
+     */
+    public static boolean structureGuard = true;
+    /** A kind of which fewer than this many have been kept in a dimension is scarce, and never cancelled for touching a more common one. */
+    public static int structureGuardProtect = 5;
+    /** Blocks of clearance kept around the pieces of a structure. */
+    public static int structureGuardMargin = 1;
+    /** A landmark that is due within this many blocks of a new structure is worked out ahead of time, so the new one can give way if it would touch it. */
+    public static int structureGuardReach = 160;
+    /** A kind that has one placement point per this many chunks squared (spacing squared over frequency) or more counts as a landmark. 900 = one per 30 x 30 chunks. */
+    public static int structureGuardLandmarkArea = 900;
+    /** Kinds that always count as landmarks, whatever their spacing ({@code *} is a wildcard). */
+    public static java.util.List<String> structureGuardLandmarks = new java.util.ArrayList<>(java.util.List.of(
+            "minecraft:village_*", "minecraft:ancient_city", "minecraft:mansion", "minecraft:monument", "minecraft:stronghold", "minecraft:pillager_outpost",
+            "minecraft:fortress", "minecraft:bastion_remnant", "minecraft:end_city", "minecraft:trail_ruins", "deutschquest:*", "cataclysm:*"));
+    /** Kinds that always count as common, however far apart they are placed. */
+    public static java.util.List<String> structureGuardCommon = new java.util.ArrayList<>();
+
     private Settings() {}
 
     public static void load() {
@@ -98,6 +118,19 @@ public final class Settings {
                     crossWorldProfile = o.has("crossWorldProfile") ? o.get("crossWorldProfile").getAsBoolean() : crossWorldProfile;
                     structureBooks = o.has("structureBooks") ? o.get("structureBooks").getAsBoolean() : structureBooks;
                     structureBookChance = o.has("structureBookChance") ? o.get("structureBookChance").getAsDouble() : structureBookChance;
+                    structureGuard = o.has("structureGuard") ? o.get("structureGuard").getAsBoolean() : structureGuard;
+                    structureGuardMargin = o.has("structureGuardMargin") ? Math.max(0, o.get("structureGuardMargin").getAsInt()) : structureGuardMargin;
+                    structureGuardProtect = o.has("structureGuardProtect") ? Math.max(0, o.get("structureGuardProtect").getAsInt()) : structureGuardProtect;
+                    structureGuardReach = o.has("structureGuardReach") ? Math.max(0, o.get("structureGuardReach").getAsInt()) : structureGuardReach;
+                    structureGuardLandmarkArea = o.has("structureGuardLandmarkArea") ? Math.max(150, o.get("structureGuardLandmarkArea").getAsInt()) : structureGuardLandmarkArea;
+                    if (o.has("structureGuardLandmarks")) {
+                        structureGuardLandmarks = new java.util.ArrayList<>();
+                        o.getAsJsonArray("structureGuardLandmarks").forEach(e -> structureGuardLandmarks.add(e.getAsString()));
+                    }
+                    if (o.has("structureGuardCommon")) {
+                        structureGuardCommon = new java.util.ArrayList<>();
+                        o.getAsJsonArray("structureGuardCommon").forEach(e -> structureGuardCommon.add(e.getAsString()));
+                    }
                     bossHealth = o.has("bossHealth") ? o.get("bossHealth").getAsFloat() : bossHealth;
                     punishLevel = o.has("punishLevel") ? o.get("punishLevel").getAsInt() : punishLevel;
                     punishMaxHealth = o.has("punishMaxHealth") ? o.get("punishMaxHealth").getAsFloat() : punishMaxHealth;
@@ -136,6 +169,13 @@ public final class Settings {
                           "crossWorldProfile": true,
                           "structureBooks": true,
                           "structureBookChance": 0.35,
+                          "structureGuard": true,
+                          "structureGuardMargin": 1,
+                          "structureGuardProtect": 5,
+                          "structureGuardReach": 160,
+                          "structureGuardLandmarkArea": 900,
+                          "structureGuardLandmarks": ["minecraft:village_*", "minecraft:ancient_city", "minecraft:mansion", "minecraft:monument", "minecraft:stronghold", "minecraft:pillager_outpost", "minecraft:fortress", "minecraft:bastion_remnant", "minecraft:end_city", "minecraft:trail_ruins", "deutschquest:*", "cataclysm:*"],
+                          "structureGuardCommon": [],
                           "bossHealth": 100,
                           "punishLevel": 2,
                           "punishMaxHealth": 40,

@@ -68,6 +68,7 @@ public class Events {
         Quiz.forget(p.getUUID());
         Minigames.forget(p);
         CrossWorld.onLogin(p);
+        Calm.onJoin(p.getUUID(), !DeutschQuest.data(p).stampGiven, System.currentTimeMillis());
         WELCOME_PENDING.add(p.getUUID());
         AUTO_SECONDS.put(p.getUUID(), 0);
     }
@@ -110,6 +111,7 @@ public class Events {
         }
         Net.forget(id);
         Moments.forget(id);
+        Calm.forget(id);
         WELCOME_PENDING.remove(id);
         AUTO_SECONDS.remove(id);
     }
@@ -357,8 +359,9 @@ public class Events {
         // periodic vocabulary pop-up quiz (not while focusing)
         if (d.autoMinutes > 0 && !Quiz.hasPending(id)) {
             int secs = AUTO_SECONDS.merge(id, 1, Integer::sum);
-            if (secs >= d.autoMinutes * 60) {
+            if (secs >= d.autoMinutes * 60 && Calm.ready(id, System.currentTimeMillis())) {
                 AUTO_SECONDS.put(id, 0);
+                Calm.asked(id, System.currentTimeMillis());
                 p.sendSystemMessage(Msg.bi("Zeit für eine Vokabel!", "Time for a word!", ChatFormatting.GOLD));
                 Quiz.next(p, null);
             }

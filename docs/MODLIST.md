@@ -57,4 +57,4 @@ The chapters follow the **current** mod list (checked again for 3.5.1: mods that
 
 ## Mods that hurt the game
 
-* **No Structure Overlap 1.0 (remove it).** Measured on the test pack: with it, a 2,400 x 2,400 block area of a fresh world held 419 structures of 25 kinds; without it, 2,660 structures of 178 kinds. It also removed nearly all villages and the temples, outposts and shipwrecks of vanilla, and 61 of the 63 sites of DeutschQuest. Details in [INTEGRATIONS.md](INTEGRATIONS.md).
+* **No Structure Overlap 1.0 (remove it).** Measured on the test pack: with it, a 2,400 x 2,400 block area of a fresh world held 419 structures of 25 kinds; without it, 2,660 structures of 178 kinds. It also removed nearly all villages and the temples, outposts and shipwrecks of vanilla, and 61 of the 63 sites of DeutschQuest. Details in [INTEGRATIONS.md](INTEGRATIONS.md). DeutschQuest 3.6.0 has its own structure guard that only cancels structures whose pieces really touch (it keeps all 152 kinds of the test area and cuts the overlapping pairs from 119 to 28); it stays off while No Structure Overlap is installed.

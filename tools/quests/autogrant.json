@@ -1,0 +1,29 @@
+{
+ "adorabuild_structures": [
+  "overworld_structures"
+ ],
+ "apprenticecodex": [
+  "apprentice_codex/enchant_max_level"
+ ],
+ "born_in_chaos_v1": [
+  "bornin_chaos"
+ ],
+ "cataclysm": [
+  "root"
+ ],
+ "fangs_n_claws": [
+  "root"
+ ],
+ "hexcasting": [
+  "grant_patchi_book"
+ ],
+ "mowziesmobs": [
+  "root"
+ ],
+ "terramity": [
+  "terramity_parent_advancement"
+ ],
+ "under_the_moon": [
+  "root"
+ ]
+}

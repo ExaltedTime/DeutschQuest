@@ -79,6 +79,8 @@ The menu (key **K**, or right-click the stamp) is the only thing players need.
 
 ## The learning system
 
+* **A calm start** (since 3.6.0, `Calm`). Things that are already true when you arrive (advancements a mod grants at once, your biome and dimension, the starting kit) never become story entries in that session. Questions nobody asked for (story entries, "new find", the periodic word) wait five minutes in a new character and 90 seconds when you return, then come at most every 90 seconds. Questions you start yourself and the near-death and boss moments are not delayed.
+* **Structure guard** (since 3.6.0). Structures from different mods that would grow into each other are cancelled, the rarer kind staying; see INTEGRATIONS.md.
 * **Progress follows you into new worlds** (since 3.2.0). Cards, the skill model, asked-about mod names, totals and study preferences are kept in `config/deutschquest/profile/<uuid>.json` and merged into any world of the same game folder on login. Scenarios, stories and visited structures stay with their world. The stamp menu's data deletion also deletes the profile; `crossWorldProfile: false` turns the feature off.
 
 * **Spaced repetition** with six Leitner boxes. Intervals in minutes: box 2 = 10, box 3 = 60, box 4 = 1 day, box 5 = 3 days, box 6 = 7 days. A correct answer

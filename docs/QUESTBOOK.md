@@ -1,6 +1,6 @@
 # The quest book (FTB Quests)
 
-Since 3.5.0 every supported mod of the current list has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1632 quests in 46 chapters**; a chapter only appears when its mod is installed.
+Since 3.5.0 every supported mod of the current list has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1627 quests in 46 chapters**; a chapter only appears when its mod is installed.
 
 ## Sidebar groups
 
@@ -15,7 +15,7 @@ Each chapter is a vertical stack of sections, in this order:
 3. **Structures** (grid of 8 columns, no dependencies): one quest for every structure the mod adds (names from `tools/content/names_de.py`), grouped by kind (temple, castle, tower, village, camp, ship, dungeon, ruin, ...). The text says in German what kind of place it is; the task is the structure itself.
 4. **Biomes** (grid): one quest for every biome the mod adds (names from the mod's language file or `names_de.py`).
 
-Structure, biome and advancement ids were read from the mod jars (`tools/quests/registry.json`). Quests for mods that are not part of the test server (for example the CurseForge-only ones) could not be checked against a running game.
+Advancements that every player has on the first tick (the root advancement of a mod, `minecraft:tick` trigger or no criteria) get no quest, otherwise the chapter would start with a finished quest and everything below it unlocked; `tools/quests/autogrant.py` finds them in the jars and writes `autogrant.json`, which `build_progress.py` reads (five in the current list: Under the Moon, Mowzie's Mobs, Cataclysm, Terramity, Fangs 'n Claws). Structure, biome and advancement ids were read from the mod jars (`tools/quests/registry.json`). Quests for mods that are not part of the test server (for example the CurseForge-only ones) could not be checked against a running game.
 
 ## Chapters
 

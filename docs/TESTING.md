@@ -84,6 +84,13 @@ of the build (`GROQ_API_KEY=... ./gradlew test --tests '*LiveGroqTest'`); it wri
 * 2.14.0: the answer screen, the notebook button and screen are client code: they compile and the server side builds the packets, but they were **not seen** on a real client. The reading-question rule is covered by `ContentFilesTest`.
 * 3.0.0: all nine sites. `/locate structure deutschquest:<site>` finds each of the six new ones; they generate (not in water, `/dqwet`), get their inhabitant and pet (`/dqinhabit <site> <x y z> <option>`), the dialog lists the focus and its options. Unit tests: `WorldgenFilesTest`, `InhabitantsTest` (one focus per site and scenario, topics exist, at least 30 exercises per focus). Layouts were checked as block data (lectern, containers, entrance), not by eye.
 
+## 3.6.0
+
+* Unit tests: `CalmTest` (quiet time, pacing, baseline window), `LedgerTest` (piece-level overlap, vertical axis, margin, add/remove/replace, storage round trip, tier thresholds).
+* Structure guard on a real server (test pack plus ATi, AdoraBuild, Moog's, Awesome Dungeon: The End, Call of Yucatan, Bloxy's; Forge 47.4.29, reobfuscated jar, so the refmap is exercised): `/chunky` radius 1000 around 0,0 with seed 424242, then `python3 tools/test/structures_report.py <world> --kinds` on the saved world. Guard off: 2,004 structures, 152 kinds, 119 overlapping pairs. Guard on: 1,912, 152 kinds, 28 pairs. The world was then opened again (the log says "1912 kept structures remembered") and extended to radius 1160: 2,484 structures, 177 kinds, 50 pairs. The same area generated in 7:41 (off) and 6:45 (on). The log line "Structure guard: kept ... cancelled ..." is written when the overworld unloads (with `-Ddq.test` followed by the cancelled kinds).
+* Server boots with installer version 12: FTB Quests loads 6 groups and 24 chapters of the test pack, `questcheck` 1,445 ids and 0 unknown.
+* **Not checked:** the calm start in a running game (no client was available; the logic is covered by unit tests and the code paths were read, not played), the structure guard in the Nether, the End and modded dimensions (the overworld only), No Structure Overlap installed together with the guard (the guard stays off then; not run), and a world that already had structures before the guard was installed.
+
 ## 3.5.0
 
 * 153 unit tests pass (`./gradlew test`): new checks in `QuestBookTest` (no leftover layout markers, unique positions, groups and icons valid, icon diversity per chapter) and `ContentFilesTest` (vocabulary, compat, story entries, exercises).

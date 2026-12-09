@@ -701,9 +701,10 @@ public final class Minigames {
         PlayerData d = DeutschQuest.data(p);
         long now = System.currentTimeMillis();
         Long last = LAST_LOOT.get(id);
-        if (busy(p, d) || (last != null && now - last < 30_000L)) {
+        if (busy(p, d) || (last != null && now - last < 30_000L) || !Calm.ready(id, now)) {
             return;
         }
+        Calm.asked(id, now);
         LAST_LOOT.put(id, now);
         p.sendSystemMessage(Msg.bi("Neuer Fund! Weißt du, wie man das auf Deutsch sagt?", "New find! Do you know the German word?", ChatFormatting.LIGHT_PURPLE));
         oneshot(p, id, new Object[] {now + 20_000L, (Runnable) () -> p.sendSystemMessage(Msg.bi("Zeit abgelaufen.", "Time is up.", ChatFormatting.GRAY))});

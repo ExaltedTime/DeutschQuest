@@ -113,6 +113,8 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `Punish` | Tutoring monsters: discovery of the mob pool, spawning (retries other candidates), tracking, escalation, removal of strays saved in chunks |
 | `CrossWorld` | The per-player profile in the config folder that carries cards and the skill model between worlds (merge on login, save on logout and every five minutes) |
 | `Stempel` | The paper stamp and the in-game menu |
+| `Calm` | The quiet start: baseline of what is already true on arrival, quiet time, pacing of questions nobody asked for (used by `Lore`, `Minigames.discoveryQuestion`, the periodic word) |
+| `worldgen.StructureGuard`, `Ledger`, `Tiers` | The structure guard: piece-level overlap check per dimension, rarity tiers from the placements, ahead-of-time prediction of landmarks. Called from `mixin.ChunkGeneratorMixin` (hooks `ChunkGenerator.createStructures` and the `Structure.generate` call in `tryGenerateStructure`); `mixin.StructureManagerAccessor` and `StructurePlacementAccessor` read two private fields |
 | `Gates` | Data-driven locks |
 | `Lore`, `Journal` | Story entries (triggers, polling, rewards; one unread story per new structure instance) and the notebook (`Journal` sends the found entries; client: `NotebookScreen`, `NotebookButton`; without the client mod, one written book per mod) |
 | `ScenarioService`, `ScenarioTestDriver`, `StorageReport`, `Milestones` | Scenario state machine on the server (stages, judging, rewards, data packs, listening stage), the test driver, the chest scan for the storage report, the milestone advancements |

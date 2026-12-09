@@ -54,8 +54,10 @@ public final class Lore {
     public static final java.util.Set<String> NEAR = new java.util.HashSet<>();
 
     private static final Map<UUID, ArrayDeque<Entry>> QUEUE = new HashMap<>();
-    private static final Map<UUID, Long> LAST_SHOWN = new HashMap<>();
-    private static final long GAP_MS = 25_000L;
+    /** Triggers that were already true shortly after login (see {@link Calm}); they do not become story entries in this session. */
+    private static final Map<UUID, java.util.Set<String>> BASELINE = new HashMap<>();
+    /** Never more than this many entries waiting: the rest are picked up by later polls, one at a time. */
+    private static final int MAX_QUEUE = 3;
     private static boolean loaded = false;
 
     private Lore() {}
@@ -214,15 +216,30 @@ public final class Lore {
             return;
         }
         PlayerData d = DeutschQuest.data(p);
+        if (stateTrigger(trigger)) {
+            java.util.Set<String> base = BASELINE.computeIfAbsent(p.getUUID(), k -> new java.util.HashSet<>());
+            if (Calm.baselining(p.getUUID(), System.currentTimeMillis())) {
+                base.add(trigger); // already true on arrival, not news
+            }
+            if (base.contains(trigger)) {
+                return;
+            }
+        }
         for (Entry e : list) {
             if (d.lore.contains(e.key())) {
                 continue;
             }
             ArrayDeque<Entry> q = QUEUE.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
-            if (!q.contains(e)) {
+            if (!q.contains(e) && q.size() < MAX_QUEUE) {
                 q.add(e);
             }
         }
+    }
+
+    /** Triggers that describe a state (still true on every poll) rather than an event. */
+    static boolean stateTrigger(String trigger) {
+        return trigger.startsWith("advancement:") || trigger.startsWith("biome:") || trigger.startsWith("dimension:")
+                || trigger.startsWith("obtain:") || trigger.startsWith("near:");
     }
 
     public static void onKill(ServerPlayer p, net.minecraft.world.entity.Entity victim) {
@@ -261,8 +278,7 @@ public final class Lore {
             return;
         }
         long now = System.currentTimeMillis();
-        Long last = LAST_SHOWN.get(p.getUUID());
-        if (last != null && now - last < GAP_MS) {
+        if (!Calm.ready(p.getUUID(), now)) {
             return;
         }
         if (p.isCreative() || p.isSpectator() || Quiz.hasPending(p.getUUID()) || Minigames.active(p.getUUID())
@@ -273,6 +289,7 @@ public final class Lore {
         if (d.lore.contains(e.key())) {
             return;
         }
+        Calm.asked(p.getUUID(), now);
         show(p, d, e);
     }
 
@@ -406,7 +423,6 @@ public final class Lore {
     // ================================================================== showing an entry
 
     private static void show(ServerPlayer p, PlayerData d, Entry e) {
-        LAST_SHOWN.put(p.getUUID(), System.currentTimeMillis());
         Component intro = Component.literal("Fundstück · " + e.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                 .append(Component.literal("   (" + modName(e.mod()) + ")").withStyle(ChatFormatting.GRAY));
         boolean ok = Quiz.ask(p, e.item(), false, intro, v -> {
@@ -472,6 +488,6 @@ public final class Lore {
 
     public static void forget(UUID id) {
         QUEUE.remove(id);
-        LAST_SHOWN.remove(id);
+        BASELINE.remove(id);
     }
 }

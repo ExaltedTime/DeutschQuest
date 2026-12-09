@@ -57,7 +57,7 @@ public final class Punish {
     private record Candidate(EntityType<?> type, float health, String ns) {}
 
     /** True if the id equals a pattern or fits one with {@code *} wildcards (for example {@code somemod:*} or {@code somemod:*_minion}). */
-    static boolean matches(Iterable<String> patterns, String id) {
+    public static boolean matches(Iterable<String> patterns, String id) {
         for (String pat : patterns) {
             if (pat.equals(id)) {
                 return true;

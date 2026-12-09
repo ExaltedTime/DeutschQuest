@@ -33,6 +33,9 @@ DEAD = {'opposing_force': {'grow_slug', 'tame_slug', 'warden_challenge'},
         'terramity': {'angel_feather_advancement', 'fairy_advancement', 'frenzied_flame_advancement', 'microcosm_advancement', 'ocarina_advancement',
                       'opaline_moonstone_advancement', 'prismatic_jewel_advancement'}}
 
+# advancements everybody has on the first tick (see autogrant.py): no quest, or the chapter would start already completed
+AUTO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'autogrant.json')))
+
 def adv_quests(mod):
     reg = REG.get(mod)
     if not reg or not reg['adv']: return []
@@ -41,7 +44,7 @@ def adv_quests(mod):
     inc = {}
     order = []
     for aid, x in reg['adv'].items():
-        if aid in DEAD.get(mod, ()):
+        if aid in DEAD.get(mod, ()) or aid in AUTO.get(mod, ()):
             continue
         if aid in texts:
             t, d = texts[aid]

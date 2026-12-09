@@ -28,6 +28,7 @@ public class DeutschQuest {
         MinecraftForge.EVENT_BUS.register(new Events());
         MinecraftForge.EVENT_BUS.register(new Moments());
         MinecraftForge.EVENT_BUS.register(new Fishing());
+        MinecraftForge.EVENT_BUS.register(new dev.deutschquest.worldgen.StructureGuard.Events());
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -39,7 +40,11 @@ public class DeutschQuest {
         }
         if (Platform.isModLoaded("nostructureoverlap")) {
             LOGGER.warn("No Structure Overlap is installed: it cancels every structure that lies within 160 blocks of a structure of another kind, in all dimensions at once. "
-                    + "In a test with a large modded pack it removed about 85% of all structures, including DeutschQuest's nine sites and most villages. Remove it for normal structure density.");
+                    + "In a test with a large modded pack it removed about 85% of all structures, including DeutschQuest's nine sites and most villages. "
+                    + "DeutschQuest has its own overlap guard that only cancels structures whose pieces really touch, so the guard stays off while No Structure Overlap is installed. Remove that mod for normal structure density.");
+        } else if (Settings.structureGuard) {
+            dev.deutschquest.worldgen.StructureGuard.enabled = true;
+            LOGGER.info("Structure guard on: structures that would grow into another one are cancelled, the rarer kind wins (settings: structureGuard*)");
         }
         Vocab.ensureLoaded();
         Packs.loadExternal();
