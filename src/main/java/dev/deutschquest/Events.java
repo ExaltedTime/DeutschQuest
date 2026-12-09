@@ -50,7 +50,7 @@ public class Events {
     private static final Map<UUID, Integer> AUTO_SECONDS = new HashMap<>();
     private static int tickCounter = 0;
 
-    private static final Map<UUID, ServerPlayer> OLD_PLAYER = new HashMap<>();
+    private static final Map<UUID, java.lang.ref.WeakReference<ServerPlayer>> OLD_PLAYER = new HashMap<>();
 
     // ---- join / leave
     @SubscribeEvent
@@ -76,7 +76,7 @@ public class Events {
     @SubscribeEvent
     public void onClone(PlayerEvent.Clone e) {
         if (e.getOriginal() instanceof ServerPlayer old && e.getEntity() instanceof ServerPlayer neu) {
-            OLD_PLAYER.put(neu.getUUID(), old);
+            OLD_PLAYER.put(neu.getUUID(), new java.lang.ref.WeakReference<>(old));
         }
     }
 
@@ -86,7 +86,8 @@ public class Events {
         if (!(e.getEntity() instanceof ServerPlayer neu)) {
             return;
         }
-        ServerPlayer old = OLD_PLAYER.remove(neu.getUUID());
+        java.lang.ref.WeakReference<ServerPlayer> ref = OLD_PLAYER.remove(neu.getUUID());
+        ServerPlayer old = ref == null ? null : ref.get();
         if (old != null) {
             Minigames.forget(old);
         }
@@ -114,6 +115,7 @@ public class Events {
         Calm.forget(id);
         WELCOME_PENDING.remove(id);
         AUTO_SECONDS.remove(id);
+        OLD_PLAYER.remove(id);
     }
 
     // ---- ticker

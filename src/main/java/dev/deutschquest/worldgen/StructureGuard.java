@@ -49,8 +49,37 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class StructureGuard {
     /** What the mixin knows about the chunk being generated, on the generating thread. */
-    private record Ctx(RegistryAccess registries, ChunkGeneratorStructureState state, StructureManager manager, ChunkGenerator generator,
-            StructureTemplateManager templates, ChunkAccess chunk) {}
+    private static final class Ctx {
+        // weak, so that a generating thread which never reached leave() (an exception in the generator) cannot keep a world, its chunks and its
+        // registries alive after the player has left; the generating call itself holds the real references for as long as it runs
+        private final java.lang.ref.WeakReference<RegistryAccess> registries;
+        private final java.lang.ref.WeakReference<ChunkGeneratorStructureState> state;
+        private final java.lang.ref.WeakReference<StructureManager> manager;
+        private final java.lang.ref.WeakReference<ChunkGenerator> generator;
+        private final java.lang.ref.WeakReference<StructureTemplateManager> templates;
+        private final java.lang.ref.WeakReference<ChunkAccess> chunk;
+
+        Ctx(RegistryAccess registries, ChunkGeneratorStructureState state, StructureManager manager, ChunkGenerator generator, StructureTemplateManager templates,
+                ChunkAccess chunk) {
+            this.registries = new java.lang.ref.WeakReference<>(registries);
+            this.state = new java.lang.ref.WeakReference<>(state);
+            this.manager = new java.lang.ref.WeakReference<>(manager);
+            this.generator = new java.lang.ref.WeakReference<>(generator);
+            this.templates = new java.lang.ref.WeakReference<>(templates);
+            this.chunk = new java.lang.ref.WeakReference<>(chunk);
+        }
+
+        RegistryAccess registries() { return registries.get(); }
+        ChunkGeneratorStructureState state() { return state.get(); }
+        StructureManager manager() { return manager.get(); }
+        ChunkGenerator generator() { return generator.get(); }
+        StructureTemplateManager templates() { return templates.get(); }
+        ChunkAccess chunk() { return chunk.get(); }
+
+        boolean alive() {
+            return registries() != null && state() != null && manager() != null && generator() != null && templates() != null && chunk() != null;
+        }
+    }
 
     private static final ThreadLocal<Ctx> CTX = new ThreadLocal<>();
     private static final Map<ResourceKey<Level>, Ledger> LEDGERS = new ConcurrentHashMap<>();
@@ -84,7 +113,7 @@ public final class StructureGuard {
     /** Called with every structure the game just generated for a chunk; returns the start itself, or {@link StructureStart#INVALID_START} to drop it. */
     public static StructureStart review(Structure structure, StructureStart start, ChunkPos chunk) {
         Ctx c = CTX.get();
-        if (c == null || !enabled || start == null || !start.isValid()) {
+        if (c == null || !enabled || start == null || !start.isValid() || !c.alive()) {
             return start;
         }
         try {

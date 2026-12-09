@@ -2,6 +2,7 @@
 
 ## 3.6.1
 * **`docs/PERFORMANCE.md`**: what the AllTheLeaks "90% memory usage" message means (a memory warning with chunk counts, not a DeutschQuest leak), measured heap of the pack on a server (DeutschQuest about 13 MB of 867 MB; loaded structure templates about 110 MB), the heaviest mods by model, texture and template data, and ranked changes (render and simulation distance, ModernFix dynamic resources, memory limit and flags, video settings). Not measured: the client.
+* The structure guard no longer holds the world it is generating for in a thread-local, and the respawn bookkeeping holds the old player weakly, so neither can keep a world in memory after it is left.
 * The cache of predicted landmarks in the structure guard is capped at 4,096 entries.
 
 ## 3.6.0
