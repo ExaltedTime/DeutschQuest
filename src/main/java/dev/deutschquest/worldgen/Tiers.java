@@ -6,7 +6,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 import dev.deutschquest.Punish;
 import dev.deutschquest.mixin.StructurePlacementAccessor;
@@ -52,7 +51,14 @@ public final class Tiers {
     public record Landmark(int index, StructureSet set, StructurePlacement placement, List<HolderSet<Biome>> biomes) {}
 
     /** The pieces a landmark would get at one placement point (an empty array: nothing is generated there). */
-    private final Map<Long, BoundingBox[][]> predicted = new ConcurrentHashMap<>();
+    private static final int MAX_PREDICTED = 4096;
+    /** Least recently used first; bounded so that a long journey does not keep every landmark ever predicted. */
+    private final Map<Long, BoundingBox[][]> predicted = java.util.Collections.synchronizedMap(new java.util.LinkedHashMap<>(256, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Long, BoundingBox[][]> eldest) {
+            return size() > MAX_PREDICTED;
+        }
+    });
     private static final BoundingBox[][] NOTHING = new BoundingBox[0][];
 
     /** Everything needed to work out a structure start ahead of time, as the game itself would later. */

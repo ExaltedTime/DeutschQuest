@@ -51,6 +51,7 @@ Players never need a command. The chat commands that exist (`/deutsch …`) are 
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `settings.json`, the in-game menu, key bindings, operator commands, per-player options |
 | [docs/CONTENT.md](docs/CONTENT.md) | Data formats (vocabulary, grammar, practice, story entries, quests, gates, structures) and how to add your own content |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | FTB Quests, Waystones, Jade, loot modifier, Corail Tombstone and the mods that were checked but not integrated |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | What the "90% memory usage" message means, measured memory of the pack and what to change to lower it |
 | [docs/QUESTBOOK.md](docs/QUESTBOOK.md) | The quest book: chapters per mod, groups, layout, backdrops, regeneration |
 | [docs/MODLIST.md](docs/MODLIST.md) | The reference modpack: every mod, its version and how DeutschQuest treats it |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code tour: every class, the question lifecycle, networking, persistence, startup order |
