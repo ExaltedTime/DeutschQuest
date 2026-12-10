@@ -74,6 +74,28 @@ T['sky'] = [
  ('B2', 'Wer „{N}“ besucht, sollte sich nicht scheuen, nach dem Weg zu fragen. Die Menschen dort sind freundlich und erklären gern. Nur sollte man nicht zu viel auf einmal verlangen.',
   'Welche Präposition passt: „sich nicht scheuen, ... dem Weg zu fragen“?', 'nach', 'auf', 'über', 'für', 'fragen nach + Dativ.', 'fragen nach + dative.'),
 ]
+T['sea'] = [
+ ('B2', 'Tief unter der Wasseroberfläche liegt „{N}“. Das Licht fällt nur noch als blasser Schimmer herab, und die Strömung trägt jedes Geräusch weit fort. Taucher, die einmal dort waren, erzählen gern davon, auch wenn ihnen die Luft knapp wurde.',
+  'Welche Konjunktion drückt einen Gegensatz aus: „... es regnet, gehen wir spazieren.“', 'Obwohl', 'Weil', 'Damit', 'Sobald', 'obwohl leitet einen Gegensatz ein; das Verb steht am Ende.', 'obwohl = although; verb at the end.'),
+ ('B2', 'Wer „{N}“ finden will, braucht eine gute Karte und noch mehr Geduld. Die Strömung treibt Boote ab, bevor man es merkt. Darum binden erfahrene Seeleute ein Seil an den Anker.',
+  'Welches Wort passt: „Es ist spät. ... gehen wir nach Hause.“ (Folge)', 'Deshalb', 'Obwohl', 'Weil', 'Damit', 'deshalb drückt eine Folge aus; danach steht das Verb an zweiter Stelle.', 'deshalb = therefore; verb in second position.'),
+ ('C1', 'Von „{N}“ heißt es, die Flut habe es vor Jahrhunderten verschlungen. Ob das stimmt, kann niemand sagen; sicher ist nur, dass die Fischer es meiden. Wer dennoch hinabtaucht, bringt oft seltsame Geschichten mit.',
+  'Welche Form steht im Konjunktiv I: „Er sagt, sie ... krank.“', 'sei', 'ist', 'war', 'wäre gewesen', 'Konjunktiv I von sein: sie sei.', 'Subjunctive I of sein: sie sei.'),
+ ('B2', 'Nachdem man „{N}“ eine Weile erkundet hat, fällt einem auf, wie still es ist. Nur das ferne Rauschen der Wellen dringt bis hierher. Mancher Besucher fühlt sich dabei seltsam geborgen.',
+  'Welche Form passt: „Nachdem wir gegessen ..., gingen wir schwimmen.“', 'hatten', 'haben', 'hätten', 'waren', 'nachdem + Plusquamperfekt: hatten + Partizip II.', 'nachdem + past perfect: hatten + participle.'),
+ ('C1', 'Hätte man „{N}“ nicht so tief im Meer gebaut, wäre es längst geplündert worden. So aber blieb es über Generationen unberührt. Dass die Erbauer so weit vorausdachten, nötigt jedem Entdecker Respekt ab.',
+  'Wie lautet das Passiv Perfekt von „Man hat das Schiff gefunden.“?', 'Das Schiff ist gefunden worden.', 'Das Schiff wurde gefunden worden.', 'Das Schiff hat gefunden worden.', 'Das Schiff wird gefunden worden.', 'Passiv Perfekt: sein + Partizip II + worden.', 'Passive perfect: sein + participle + worden.'),
+ ('B2', 'Rund um „{N}“ schwimmen Fische in dichten Schwärmen. Wer ruhig bleibt, kann sie beobachten, ohne sie zu stören. Man sollte allerdings darauf achten, nicht zu schnell aufzutauchen.',
+  'Welche Präposition passt: „Wir sprechen ... das Wetter.“', 'über', 'auf', 'an', 'für', 'sprechen über + Akkusativ.', 'sprechen über + accusative.'),
+ ('C1', 'Die Wände von „{N}“ sind von Muscheln und Algen überzogen. Jede Schicht erzählt von einer Zeit, in der hier noch Menschen lebten. Wer sie sorgfältig abträgt, findet darunter Inschriften, deren Sinn bis heute ungeklärt ist.',
+  'Welches Relativpronomen passt: „Das ist der Mann, ... Tochter Ärztin ist.“', 'dessen', 'deren', 'dem', 'der', 'Genitiv Maskulinum: dessen.', 'Genitive masculine: dessen.'),
+ ('B2', 'Um „{N}“ zu erreichen, muss man zuerst durch dichte Tangwälder tauchen. Manche Taucher nehmen ein Messer mit, damit sie sich nicht verfangen. Das ist keine schlechte Idee.',
+  'Welche Konstruktion ersetzt „damit er nicht friert“, wenn das Subjekt gleich bleibt?', 'um nicht zu frieren', 'ohne zu frieren', 'statt zu frieren', 'damit zu frieren', 'damit → um … zu, wenn beide Subjekte gleich sind.', 'damit → um … zu with the same subject.'),
+ ('C1', 'Wäre „{N}“ nur ein Märchen, hätte niemand so viele Boote verloren. Die Küstenbewohner sprechen ungern darüber, und wer fragt, bekommt meist nur ein Achselzucken zur Antwort. Gerade das macht den Ort so reizvoll.',
+  'Welche Form passt: „Wenn ich mehr Geld hätte, ... ich ein Boot kaufen.“', 'würde', 'wurde', 'werde', 'wird', 'Konjunktiv II mit würde + Infinitiv.', 'Subjunctive II with würde + infinitive.'),
+ ('B2', 'In der Nähe von „{N}“ liegen die Wracks vieler Schiffe, die den Hafen nie erreichten. Wer taucht, entdeckt Kisten, Anker und manchmal sogar eine Flaschenpost. Es lohnt sich, die Fundstücke genau anzusehen.',
+  'Welche Form ist korrekt: „Das ist das Boot, mit ... wir gefahren sind.“', 'dem', 'das', 'der', 'den', 'mit + Dativ: mit dem Boot.', 'mit + dative: mit dem.'),
+]
 T['land'] = [
  ('B2', 'Am Wegesrand liegt „{N}“. Es sieht aus, als sei hier schon lange niemand mehr gewesen, doch auf dem Boden findet man frische Spuren. Das ist ein Zeichen dafür, dass der Ort nicht ganz vergessen ist.',
   'Welche Form passt: „Es sieht aus, als ... hier lange niemand gewesen.“', 'sei', 'ist', 'war', 'wäre sein', 'als sei: Konjunktiv I/II für den Eindruck.', 'als sei = as if.'),
@@ -134,7 +156,7 @@ QFIX = {
  'Welche Konjunktion nennt das Mittel: „Man erreicht den Ort, ... man dem Fluss folgt.“': ('Welches Wort passt: „Je mehr man übt, ... besser wird man.“', 'desto', 'als', 'wie', 'sodass', 'je … desto + Komparativ.', 'je … desto.'),
 }
 
-THEME = {'mes': 'end', 'mns': 'nether', 'mss': 'sky', 'eldritch_end': 'end', 'awesomedungeonend': 'end', 'betterend': 'end',
+THEME = {'mos': 'sea', 'mes': 'end', 'mns': 'nether', 'mss': 'sky', 'eldritch_end': 'end', 'awesomedungeonend': 'end', 'betterend': 'end',
          'betternether': 'nether', 'netherman': 'nether', 'cataclysm': 'land'}
 
 import re
@@ -158,16 +180,16 @@ def pick(theme, sid, name):
         return lv, txt, q, a, w1, w2, w3, rd, re_
     raise SystemExit('no variant for ' + sid)
 
-MODID = {'mes': 'moogs_structures', 'mns': 'moogs_structures', 'mss': 'moogs_structures', 'ati_structures': 'mr_ati_structuresfabricforge'}
+MODID = {'mos': 'mos', 'mes': 'moogs_structures', 'mns': 'moogs_structures', 'mss': 'moogs_structures', 'ati_structures': 'mr_ati_structuresfabricforge'}
 BEGIN = '# BEGIN generated structure entries (tools/lore/gen_modded_structures.py)'
 END = '# END generated structure entries'
 HEAD = '# trigger | level | title | text | question | answer | options | rule DE | rule EN | reward'
 
-def main():
+def main(only):
     root = os.path.join(os.path.dirname(__file__), '..', '..', 'src/main/resources/data/deutschquest/deutschquest/lore')
     per = {}
     for ns, d in names_de.STRUCT.items():
-        if ns == 'misc':
+        if ns == 'misc' or ns not in only:
             continue
         theme = THEME.get(ns, 'land')
         for path, name in sorted(d.items()):
@@ -192,4 +214,10 @@ def main():
     open(os.path.join(root, 'index.txt'), 'w', encoding='utf-8').write('\n'.join(x for x in idx if x) + '\n')
     print(total, 'entries in', len(per), 'files')
 
-main()
+if __name__ == '__main__':
+    # Name the namespaces to (re)generate, e.g.  python3 tools/lore/gen_modded_structures.py mos
+    # Without names nothing is written: Cataclysm, Alex's Caves, Terramity, Born in Chaos, Iron's Spells, Mowzie's Mobs,
+    # Call of Yucatan, ISS and Cult of Azazel have hand-written entries (tools/content/lore_*.py) that these templates must not touch.
+    if len(sys.argv) < 2:
+        raise SystemExit('usage: gen_modded_structures.py <namespace> [<namespace> ...]')
+    main(set(sys.argv[1:]))

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.10.4
+* **Moog's Ocean Structures (`mos`) gets story entries:** 27 entries, one for each of its structures (ship wrecks, Atlantis ruins, ocean temples, the conduit arch, dragon skeletons, rafts, the underwater garden and shrine, ...), with German names and a new set of sea-themed texts and grammar questions (the earlier templates talk about torches and rivers, which does not fit the seabed). Triggers were checked against the mod's jar (1.2.0) on a test server.
+* The structure-entry generator (`tools/lore/gen_modded_structures.py`) now only writes the namespaces named on the command line; before, running it would have overwritten the hand-written entries of the content mods with generic ones.
+* Not done for Moog's Ocean Structures: quests in the quest book (the Moog's structures chapter is generated separately).
+
 ## 3.10.3
 * **Fishing questions now work with rods from other mods.** After a correct answer the bobber is reeled in with the held rod; this only recognised the vanilla rod, so with an Aquaculture 2 rod nothing was reeled in. Any `FishingRodItem` counts now. Checked against the jars of Aquaculture 2 2.5.7 (bobber extends the vanilla `FishingHook`, rod extends `FishingRodItem`) and Tide 2.1.1 (rod extends `FishingRodItem`; **its bobber extends `Projectile`, not `FishingHook`, and has its own bite flag, so the bite question may not appear with Tide; not tested in the game**).
 

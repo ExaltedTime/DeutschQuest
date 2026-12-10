@@ -670,6 +670,36 @@ def piglet(sid):
     raise KeyError(sid)
 
 _old_structure_name = structure_name
+STRUCT['mos'] = lines('''
+atlantis_tribune=Atlantis-Tribüne
+buried_treasure=Schatz am Meeresgrund
+conduit_arch=Aquisator-Bogen
+dragon_skeleton=Drachenskelett
+hauling_ship_1=Lastschiff
+long_ship=Langschiff
+magma_block_ravine=Magmablock-Schlucht
+nether_portal_archway=Netherportal-Torbogen
+ocean_decor=Meeresschmuck
+ocean_temple=Meerestempel
+prismarine_dog_statue=Prismarin-Hundestatue
+rare_travel_ship=Seltenes Reiseschiff
+ruined_archway=Zerfallener Torbogen
+ruined_castle=Zerfallene Burg
+ruined_church=Zerfallene Kirche
+ruined_house=Zerfallenes Haus
+ruins_atlantis=Ruinen von Atlantis
+sea_dragon_skeleton=Seedrachenskelett
+ship_small=Kleines Schiff
+ship_wreck_dark_oak=Schwarzeichen-Schiffswrack
+ship_wreck_oak=Eichen-Schiffswrack
+ship_wreck_spruce=Fichten-Schiffswrack
+small_ocean_temple=Kleiner Meerestempel
+sunken_ship=Gesunkenes Schiff
+underwater_garden=Unterwassergarten
+underwater_shrine=Unterwasserschrein
+wanderer_raft=Floß des Wanderers
+''')
+
 SKIP = {'betternether:portals', 'betternether:respawn_points', 'betternether:spawn_altar_ladder', 'spiral_abyss:ruined_portal', 'terrablender:x'}
 def structure_name(mod, sid):
     if mod == 'piglet_structures':
