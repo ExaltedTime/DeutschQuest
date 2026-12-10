@@ -1,6 +1,7 @@
 package dev.deutschquest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -38,7 +39,9 @@ class QuestStyleTest {
     void iconBecomesALayeredPlateAndKeepsTheItem() {
         String out = QuestStyle.apply(quest("{ id: \"t\", type: \"item\", item: \"minecraft:bread\" }"), false, false);
         assertTrue(out.contains("id: \"ftbquests:custom_icon\""), out);
-        assertTrue(out.contains("plate_item.png+item:minecraft:bread;padding=3"), out);
+        assertTrue(out.contains("plate_item.png + item:minecraft:bread; padding=3"), out);
+        // FTB Library 2001.2.x splits layers on " + " and properties on "; " (with the spaces); without them the whole text becomes one texture path and the game crashes when the quest icon is drawn
+        assertFalse(out.contains(".png+") || out.contains(";padding"), out);
         assertTrue(out.contains("shape: \"square\""), out);
         assertTrue(out.contains("x: @X@d, y: @Y@d, description"), "position placeholders stay intact");
         String start = QuestStyle.apply(quest("{ id: \"t\", type: \"item\", item: \"minecraft:bread\" }"), true, false);

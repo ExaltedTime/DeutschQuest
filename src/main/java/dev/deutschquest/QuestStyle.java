@@ -78,7 +78,7 @@ final class QuestStyle {
         String plate = goal ? "goal" : start ? "start" : kind.equals("checkmark") ? "check" : kind;
         String shape = goal ? "gear" : start ? "hexagon" : shape(kind);
         String size = goal ? "1.5d" : start ? "1.25d" : kind.equals("item") ? "1.0d" : "1.1d";
-        String icon = "icon: { id: \"ftbquests:custom_icon\", Count: 1b, tag: { Icon: \"" + PLATES + plate + ".png+item:" + item + ";padding=3\" } },"
+        String icon = "icon: { id: \"ftbquests:custom_icon\", Count: 1b, tag: { Icon: \"" + PLATES + plate + ".png + item:" + item + "; padding=3\" } },"
                 + " shape: \"" + shape + "\", size: " + size;
         return body.substring(0, m.start()) + icon + body.substring(m.end());
     }

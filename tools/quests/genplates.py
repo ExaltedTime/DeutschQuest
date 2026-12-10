@@ -1,7 +1,7 @@
 """Icon plates for the quest book: a small pixel-art medal that is drawn under the item of a quest, one colour per kind of quest, richer for chapter starts and
 milestones. Needs Pillow. Writes src/main/resources/assets/deutschquest/textures/quests/icons/plate_<kind>.png (32 x 32).
 
-The quest book writes the icon of a quest as `deutschquest:textures/quests/icons/plate_<kind>.png+item:<id>` (see QuestStyle); FTB Library layers the two."""
+The quest book writes the icon of a quest as `deutschquest:textures/quests/icons/plate_<kind>.png + item:<id>` (see QuestStyle); FTB Library layers the two."""
 import os, math, random
 from PIL import Image, ImageDraw
 
