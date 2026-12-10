@@ -99,9 +99,11 @@ public class Fishing {
                 }
                 return;
             }
-            ItemStack rod = p.getMainHandItem().is(Items.FISHING_ROD) ? p.getMainHandItem() : p.getOffhandItem();
-            InteractionHand hand = p.getMainHandItem().is(Items.FISHING_ROD) ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
-            if (rod.is(Items.FISHING_ROD)) {
+            // any fishing rod counts, not only the vanilla one: rods of other mods (Aquaculture 2 and others) are subclasses of FishingRodItem
+            boolean mainRod = p.getMainHandItem().getItem() instanceof net.minecraft.world.item.FishingRodItem;
+            ItemStack rod = mainRod ? p.getMainHandItem() : p.getOffhandItem();
+            InteractionHand hand = mainRod ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+            if (rod.getItem() instanceof net.minecraft.world.item.FishingRodItem) {
                 rod.getItem().use(world, p, hand); // reels the bobber in with the normal vanilla catch
             }
             if (v == Verdict.CORRECT && RNG.nextInt(100) < 40) {

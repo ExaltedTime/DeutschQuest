@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.10.3
+* **Fishing questions now work with rods from other mods.** After a correct answer the bobber is reeled in with the held rod; this only recognised the vanilla rod, so with an Aquaculture 2 rod nothing was reeled in. Any `FishingRodItem` counts now. Checked against the jars of Aquaculture 2 2.5.7 (bobber extends the vanilla `FishingHook`, rod extends `FishingRodItem`) and Tide 2.1.1 (rod extends `FishingRodItem`; **its bobber extends `Projectile`, not `FishingHook`, and has its own bite flag, so the bite question may not appear with Tide; not tested in the game**).
+
 ## 3.10.2
 * **Fixed a crash when a quest is completed (and whenever its icon is drawn):** the layered quest icon was written as `plate.png+item:<id>;padding=3`, but FTB Library 2001.2.13 only splits layers on `" + "` and properties on `"; "` (with spaces). Without them the whole text was handed to Minecraft as one texture path and it threw `ResourceLocationException: Non [a-z0-9/._-] character in path`, seen as a crash in the quest toast. The icon is now `plate.png + item:<id>; padding=3`. A test keeps the spaces in place. This was in every release since the plates were introduced; it was missed because no graphical client was available to look at the quest book. `QuestInstaller.VERSION` is 16, so the quest files of existing worlds are rewritten on the next start.
 
