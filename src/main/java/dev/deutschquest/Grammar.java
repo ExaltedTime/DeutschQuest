@@ -21,7 +21,7 @@ public final class Grammar {
     public static final Map<String, String> TOPICS = new LinkedHashMap<>();
 
     private static final String[] BUILTIN = {"grammar.tsv", "grammar_advanced.tsv", "practice_alltag.tsv", "practice_text.tsv", "practice_umformung.tsv", "practice_fehler.tsv", "practice_gesetz.tsv", "practice_synonym.tsv",
-            "focus_konnektoren.tsv", "focus_nominalstil.tsv", "focus_konjunktiv1.tsv", "focus_konjunktiv2.tsv", "focus_zeitformen.tsv", "focus_vermutung.tsv", "focus_passiv.tsv", "focus_satzbau.tsv", "focus_extra.tsv", "focus_extra2.tsv", "focus_extra3.tsv"};
+            "focus_konnektoren.tsv", "focus_nominalstil.tsv", "focus_konjunktiv1.tsv", "focus_konjunktiv2.tsv", "focus_zeitformen.tsv", "focus_vermutung.tsv", "focus_passiv.tsv", "focus_satzbau.tsv", "focus_extra.tsv", "focus_extra2.tsv", "focus_extra3.tsv", "focus_extra4.tsv"};
     private static boolean loaded = false;
 
     static {

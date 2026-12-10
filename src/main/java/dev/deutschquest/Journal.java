@@ -24,12 +24,19 @@ public final class Journal {
         if (!Net.supportsScreen(p)) {
             return;
         }
+        if (selected.startsWith(Bestiary.ROOT)) {
+            Net.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), Bestiary.page(p, selected));
+            return;
+        }
         PlayerData d = DeutschQuest.data(p);
         java.util.TreeMap<String, String> mods = new java.util.TreeMap<>(); // by display name, so the chapters are in alphabetical order
         for (Lore.Entry e : Lore.BY_ID.values()) {
             mods.putIfAbsent(Platform.modName(e.mod()).toLowerCase(java.util.Locale.ROOT) + "|" + e.mod(), e.mod());
         }
         List<Net.NbSection> sections = new ArrayList<>();
+        if (!Bestiary.ALL.isEmpty()) {
+            sections.add(new Net.NbSection(Bestiary.ROOT, "Bestiarium", Bestiary.seenCount(d), Bestiary.ALL.size()));
+        }
         int total = 0;
         int foundAll = 0;
         for (String mod : mods.values()) {

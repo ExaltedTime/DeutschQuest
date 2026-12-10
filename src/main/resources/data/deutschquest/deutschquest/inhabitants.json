@@ -302,6 +302,60 @@
     ]
    },
    "offers": {}
+  },
+  {
+   "id": "torwaerter",
+   "structure": "deutschquest:torhalle",
+   "title": "Torwärter",
+   "profession": "mason",
+   "centre": true,
+   "names": [
+    "Konrad Weiß",
+    "Heinrich Brandt",
+    "Anton Fuchs",
+    "Otto Lindner",
+    "Emil Schuster"
+   ],
+   "greetings": [
+    "Drei Tore, ein Wort, ein Artikel. Mehr braucht man hier nicht.",
+    "Willkommen in der Torhalle! Wer den richtigen Artikel kennt, kommt hindurch.",
+    "Der, die oder das? Das ist hier die Frage, jeden Tag.",
+    "Bitte nicht auf die Tore setzen. Sie sind frisch gestrichen.",
+    "Schön, dass Sie kommen. Die Tore warten schon lange auf jemanden, der sie benutzt."
+   ],
+   "story": "Ich kenne eine Geschichte über diese Halle. Möchten Sie sie hören?",
+   "storyDone": "Alles, was ich über diese Halle weiß, habe ich erzählt. Vielleicht kennt eine andere Halle noch eine Geschichte.",
+   "games": {
+    "tor": "Artikel-Tore spielen"
+   },
+   "offers": {}
+  },
+  {
+   "id": "huehnerhirtin",
+   "structure": "deutschquest:jagdhof",
+   "title": "Hühnerhirtin",
+   "profession": "farmer",
+   "centre": true,
+   "names": [
+    "Liesel Baumann",
+    "Frieda Roth",
+    "Berta Koch",
+    "Emma Hartmann",
+    "Hanna Seidel"
+   ],
+   "greetings": [
+    "Die Hühner kennen jedes Wort, nur verraten sie es nicht.",
+    "Willkommen auf dem Jagdhof! Aber bitte keine Eier zerbrechen.",
+    "Ein Huhn, ein Wort. Das ist die ganze Regel.",
+    "Passen Sie auf: Die Tiere sind klüger, als sie aussehen.",
+    "Gut, dass Sie da sind. Die Körner gehen mir aus, und die Wörter auch."
+   ],
+   "story": "Ich weiß noch eine Geschichte über den Hof. Möchten Sie sie hören?",
+   "storyDone": "Mehr Geschichten habe ich nicht. Der Rest steht den Hühnern ins Gefieder geschrieben.",
+   "games": {
+    "jagd": "Wortjagd spielen"
+   },
+   "offers": {}
   }
  ]
 }

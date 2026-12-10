@@ -109,7 +109,8 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `Events` | Most Forge event handlers; the per-second ticker; welcome message; teacher villager |
 | `Moments` | Boss riddles, near-death call, portal question, weather report, lecterns |
 | `Chests`, `Trading`, `Fishing` | The three "built into the action" hooks |
-| `Minigames` | Artikel-Tore, Wortjagd, Satzbau, bonus questions, sleep riddle, victory speech |
+| `Minigames` | Artikel-Tore, Wortjagd, Satzbau (centred, pausing), bonus questions, sleep riddle, victory speech |
+| `Bestiary` | The notebook's creature chapter: registry scan, sightings, kills, observed loot, pages for the notebook packet |
 | `Punish` | Tutoring monsters: discovery of the mob pool, spawning (retries other candidates), tracking, escalation, removal of strays saved in chunks |
 | `CrossWorld` | The per-player profile in the config folder that carries cards and the skill model between worlds (merge on login, save on logout and every five minutes) |
 | `Stempel` | The paper stamp and the in-game menu |

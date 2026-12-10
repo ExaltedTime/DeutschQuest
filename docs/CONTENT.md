@@ -7,12 +7,13 @@ Built-in data lives in `src/main/resources/data/deutschquest/deutschquest/`. You
 
 | Path | Content | Records |
 |---|---|---|
-| `vocab/minecraft.tsv`, `general.tsv`, `advanced.tsv`, `dictionary.tsv`, `vanilla_labels.tsv`, `orte.tsv`, `welt.tsv`, `c1_mehr.tsv`, `alltag_mehr.tsv`, `forschung.tsv` | Vocabulary | ~4,450 |
+| `vocab/minecraft.tsv`, `general.tsv`, `advanced.tsv`, `dictionary.tsv`, `vanilla_labels.tsv`, `orte.tsv`, `welt.tsv`, `c1_mehr.tsv`, `alltag_mehr.tsv`, `forschung.tsv`, `welten_neu.tsv`, `c1_neu.tsv` | Vocabulary | ~5,550 |
 | `compat/<modid>.tsv` + `compat/index.txt` | German names for other mods' items, blocks, mobs | per mod |
 | `grammar.tsv`, `grammar_advanced.tsv` | Grammar exercises (gap or choice) | ~390 |
 | `focus_*.tsv` (incl. `focus_extra.tsv`, `focus_extra2.tsv`) | Exercises of the nine focus sites (topic-tagged; counted in the grammar total) | ~1,040 |
 | `practice_alltag.tsv`, `_text`, `_umformung`, `_fehler`, `_gesetz`, `_synonym` | Real-life situations, texts, rewriting, errors, law, synonyms | ~200 |
-| `lore/<modid>.tsv` + `lore/index.txt` | Story entries (Fundstücke) | ~930 |
+| `lore/<modid>.tsv` + `lore/index.txt` | Story entries (Fundstücke) | ~960 |
+| `bestiary.tsv` | Hand-written bestiary texts: id, description, habitat, tip | 53 |
 | `contracts/<modid>.tsv` + `contracts/index.txt` | **Source data for the quest chains** (legacy "work order" format) | ~270 |
 | `gates/*.json` | Progress gates | none enabled |
 | `structure_books.json` | Text of the books in vanilla structure chests | 17 loot-table prefixes |
@@ -190,3 +191,11 @@ public final class MyPlugin implements DeutschQuestPlugin {
 * **Exercises**: `focus_extra3.tsv` (about 110 new items, all foci; 1,232 exercises with the reference pack).
 * **Story entries for 314 modded structures**: `tools/lore/gen_modded_structures.py` writes a block into `lore/<modid>.tsv` (marked `BEGIN/END generated structure entries`) from templates per theme (End, Nether, sky, land), with the structure's German name inside the text. They are templates: a player who reads many will see a theme repeat. A reading question never has its answer in the text (a test enforces it).
 * **Industrial Foregoing** work orders (`contracts/industrialforegoing.tsv`, eight orders; the mod's jar was not in the test pack, so the item ids come from its language file and were not checked on a server).
+
+## 3.9.0 additions
+
+* **`focus_extra4.tsv`** (about 85 exercises: Genitiv, n-Deklination, Wortbildung, Adjektivendungen, Komparativ, reflexive and trennbare Verben, Futur, Imperativ, Negation, Pronomen, Plural, Kasus, Artikel, Partizipien; mostly typed gap-fills, so they cannot be solved by guessing among options).
+* **Story entries:** `lore/legendarycreatures.tsv`, `lore/opposing_force.tsv`, `lore/in2bubble_flying_unicorns.tsv` (16 entries), and 8 for the new Torhalle and Jagdhof.
+* **`vocab/c1_neu.tsv`** (23 words; most of the first 100 candidates were already in the vocabulary, which is why it is small).
+* **`bestiary.tsv`**, see FEATURES.md.
+* Not checked with LanguageTool, and not reviewed by a native speaker.

@@ -1,0 +1,86 @@
+# More exercises for the thin topics: genitive, n-declension, word formation, adjective endings, comparison, reflexives, future, imperative, negation, separable verbs, plural (3.8.0). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|genitiv|Die Wände ____ alten Burg sind dick. (die alte Burg)|der||Der Genitiv Femininum und Plural lautet im Artikel „der“: die Wände der alten Burg.|Genitive feminine and plural: der.
+B2|genitiv|Der Preis ____ Buches ist hoch. (das Buch)|des|des/dem/das/den|Genitiv Maskulinum und Neutrum: des; das Nomen bekommt oft -(e)s: des Buches.|Genitive masculine and neuter: des, usually with -(e)s on the noun.
+B2|genitiv|Wegen ____ Sturms blieb die Fähre im Hafen. (der Sturm)|des||„wegen“ steht mit dem Genitiv: wegen des Sturms.|„wegen“ takes the genitive.
+B2|genitiv|Die Bewohner ____ Dorfes feiern jedes Jahr ein Fest. (das Dorf)|des||Besitz und Zugehörigkeit zeigt der Genitiv: die Bewohner des Dorfes.|The genitive shows belonging.
+C1|genitiv|Trotz ____ starken Regens fand das Konzert statt. (der starke Regen)|des||„trotz“ steht mit dem Genitiv; das Adjektiv endet auf -en: trotz des starken Regens.|„trotz“ takes the genitive; the adjective ends in -en.
+C1|genitiv|Die Mitglieder der Delegation, ____ Leiter gestern abreiste, sind noch hier.|deren||Das Relativpronomen im Genitiv für feminine Nomen und den Plural heißt „deren“.|Genitive relative pronoun for feminine and plural: deren.
+C1|genitiv|Der Autor, ____ Buch ich gelesen habe, kommt aus Wien.|dessen||Das Relativpronomen im Genitiv für maskuline und neutrale Nomen heißt „dessen“; danach steht kein Artikel.|Genitive relative pronoun for masculine and neuter: dessen, with no article after it.
+B2|genitiv|Das Haus meines ____ steht am See. (der Onkel)|Onkels||Maskuline Nomen bekommen im Genitiv meist -s: des Onkels.|Masculine nouns usually take -s in the genitive.
+C1|genitiv|Angesichts ____ Lage bleibt uns keine Wahl. (schwierig)|der schwierigen||„angesichts“ verlangt den Genitiv; feminin: der schwierigen Lage.|„angesichts“ takes the genitive.
+B2|ndeklination|Ich habe gestern einen netten ____ kennengelernt. (der Student)|Studenten||n-Deklination: Außer im Nominativ Singular endet das Nomen auf -(e)n.|n-declension: except in the nominative singular the noun ends in -(e)n.
+B2|ndeklination|Wir danken dem ____ für seine Hilfe. (der Nachbar)|Nachbarn||Nachbar gehört zur n-Deklination: dem Nachbarn.|Nachbar is an n-declension noun.
+C1|ndeklination|Das Gutachten des ____ war eindeutig. (der Experte)|Experten||Experte: des Experten (n-Deklination).|n-declension: des Experten.
+C1|ndeklination|Der Name des ____ war nirgends zu finden. (der Journalist)|Journalisten||Journalist: des Journalisten.|n-declension.
+B2|ndeklination|Sie schenkte dem ____ ein Buch. (der Junge)|Jungen||Junge: dem Jungen.|n-declension.
+C1|ndeklination|Die Rede des ____ dauerte zwei Stunden. (der Präsident)|Präsidenten||Präsident: des Präsidenten.|n-declension.
+C1|ndeklination|Der Respekt vor dem ____ ist die Grundlage des Zusammenlebens. (der Mensch)|Menschen||Mensch: dem Menschen.|n-declension.
+B2|wortbildung|Aus „entscheiden“ wird das Nomen: die ____.|Entscheidung||Die Endung -ung macht aus Verben feminine Nomen.|The ending -ung makes feminine nouns from verbs.
+B2|wortbildung|Aus „schnell“ wird das Nomen: die ____.|Schnelligkeit||Die Endungen -keit und -igkeit machen aus Adjektiven feminine Nomen.|-keit and -igkeit make feminine nouns from adjectives.
+B2|wortbildung|Aus „frei“ wird das Nomen: die ____.|Freiheit||Die Endung -heit macht aus Adjektiven feminine Nomen.|-heit makes feminine nouns from adjectives.
+C1|wortbildung|Das Gegenteil von „möglich“ lautet: ____.|unmöglich||Die Vorsilbe un- verneint ein Adjektiv.|The prefix un- negates an adjective.
+C1|wortbildung|Wer etwas erfindet, ist ein ____. (erfinden)|Erfinder||Die Endung -er bildet Personenbezeichnungen aus Verben.|-er forms agent nouns from verbs.
+C1|wortbildung|Aus „der Wald“ und „der Brand“ entsteht ein zusammengesetztes Nomen: der ____.|Waldbrand||Das Grundwort steht hinten und bestimmt den Artikel.|The last part decides the article.
+C1|wortbildung|Aus „lesen“ wird ein Adjektiv mit der Bedeutung „man kann es lesen“: ____.|lesbar||Die Endung -bar bedeutet „man kann …“.|-bar means „can be …“.
+C1|wortbildung|Ein Mensch ohne Sorgen ist ____. (Sorge)|sorglos||Die Endung -los bedeutet „ohne“.|-los means „without“.
+C1|wortbildung|Aus „vergessen“ wird ein Adjektiv für einen Menschen, der oft vergisst: ____.|vergesslich||Die Endung -lich bildet Adjektive mit der Neigung zu etwas.|-lich forms adjectives.
+B2|adjektivendung|Er trägt einen neu____ Mantel.|en||Akkusativ maskulin nach „einen“: -en.|Accusative masculine after einen: -en.
+B2|adjektivendung|Das ist ein sehr interessant____ Buch.|es||Nominativ Neutrum nach „ein“: -es.|Nominative neuter after ein: -es.
+B2|adjektivendung|Mit dem alt____ Wagen fahren wir nicht weiter.|en||Dativ nach „dem“: -en.|Dative after dem: -en.
+C1|adjektivendung|Trotz des schlecht____ Wetters gingen wir spazieren.|en||Genitiv nach „des“: -en.|Genitive after des: -en.
+B2|adjektivendung|Sie kaufte eine rot____ Jacke.|e||Akkusativ feminin nach „eine“: -e.|Accusative feminine after eine: -e.
+C1|adjektivendung|Ich lese gern spannend____ Romane.|e||Akkusativ Plural ohne Artikel: -e.|Accusative plural without an article: -e.
+B2|adjektivendung|Die neu____ Nachbarn sind sehr freundlich.|en||Nominativ Plural nach „die“: -en.|Nominative plural after die: -en.
+C1|adjektivendung|Mit groß____ Sorgfalt prüfte er den Vertrag.|er||Dativ feminin ohne Artikel: -er.|Dative feminine without an article: -er.
+B2|komparativ|Je länger wir warteten, ____ nervöser wurde er.|desto/umso||„je … desto/umso“ + Komparativ.|je … desto + comparative.
+B2|komparativ|In diesem Jahr war der Sommer ____ als im letzten. (heiß)|heißer||Komparativ mit -er und „als“.|Comparative with -er and als.
+B2|komparativ|Das ist das ____ Haus der Stadt. (alt)|älteste||Superlativ mit Umlaut: alt – älter – am ältesten.|Superlative with umlaut.
+B2|komparativ|Von allen Bergen ist dieser am ____ . (hoch)|höchsten||Hoch bildet: hoch – höher – am höchsten.|hoch – höher – am höchsten.
+C1|komparativ|Je ____ man übt, desto besser wird man. (viel)|mehr||Komparativ von „viel“ ist „mehr“.|Comparative of viel is mehr.
+B2|komparativ|Sie läuft ____ als ihr Bruder. (schnell)|schneller||Komparativ mit „als“ vergleicht zwei Personen.|Comparative with als.
+B2|komparativ|Ich esse ____ Fisch als Fleisch. (gern)|lieber||Unregelmäßige Steigerung: gern – lieber – am liebsten.|Irregular: gern – lieber – am liebsten.
+B2|reflexiv|Ich interessiere ____ für Geschichte.|mich||„sich interessieren für“ ist reflexiv; hier steht der Akkusativ.|Reflexive verb with accusative.
+B2|reflexiv|Er hat ____ über den Lärm geärgert.|sich||Dritte Person: „sich“.|Third person: sich.
+B2|reflexiv|Wir treffen ____ morgen um acht.|uns||Erste Person Plural: „uns“.|First person plural: uns.
+C1|reflexiv|Hast du ____ schon überlegt, wohin du reisen willst?|dir||„sich etwas überlegen“ steht mit dem Dativ: dir.|„sich etwas überlegen“ takes the dative.
+C1|reflexiv|Ich habe ____ das Bein gebrochen.|mir||Bei Körperteilen steht das Reflexivpronomen im Dativ: Ich habe mir das Bein gebrochen.|With body parts the reflexive pronoun is dative.
+B2|reflexiv|Sie freut ____ auf den Urlaub.|sich||„sich freuen auf“ + Akkusativ.|„sich freuen auf“ + accusative.
+C1|reflexiv|Bitte setzen Sie ____ .|sich||Höfliche Aufforderung: „sich setzen“.|Polite request: sich setzen.
+C1|reflexiv|Das kann ich ____ nicht leisten.|mir||„sich etwas leisten“ steht mit dem Dativ.|„sich etwas leisten“ takes the dative.
+B2|futur|Morgen ____ es wahrscheinlich regnen. (werden)|wird||Futur I: werden + Infinitiv.|Future I: werden + infinitive.
+C1|futur|Bis Freitag ____ wir das Projekt abgeschlossen haben. (werden)|werden||Futur II: werden + Partizip II + haben/sein.|Future II.
+C1|futur|Er ____ jetzt wohl zu Hause sein. (werden, Vermutung)|wird||Futur I kann eine Vermutung über die Gegenwart ausdrücken.|Future I can express a guess about the present.
+B2|futur|Nächstes Jahr ____ ich nach Berlin ziehen. (werden)|werde||Erste Person Singular: ich werde.|ich werde.
+C1|futur|Sie ____ den Zug längst verpasst haben. (werden, Vermutung)|wird||Futur II kann eine Vermutung über die Vergangenheit ausdrücken.|Future II can express a guess about the past.
+B2|imperativ|____ bitte die Tür! (schließen, Sie)|Schließen Sie||Höflichkeitsform: Infinitiv + Sie.|Polite imperative: infinitive + Sie.
+B2|imperativ|____ leise, das Baby schläft! (sein, ihr)|Seid||Imperativ Plural von „sein“: seid.|Plural imperative of sein: seid.
+B2|imperativ|____ mir bitte das Salz! (geben, du)|Gib||Starke Verben mit e–i-Wechsel: gib!|Strong verbs with e–i change: gib!
+C1|imperativ|____ nicht so schnell! (fahren, du)|Fahr/Fahre||Imperativ du: Stamm ohne Umlaut, oft ohne -e.|du-imperative: stem without umlaut.
+B2|imperativ|____ dich, wir müssen gehen! (sich beeilen, du)|Beeil/Beeile||Reflexive Verben im Imperativ: Beeil dich!|Reflexive imperative.
+B2|negation|Ich habe leider ____ Zeit.|keine||Nomen ohne Artikel oder mit unbestimmtem Artikel verneint man mit „kein“.|Negate nouns with kein.
+B2|negation|Das ist ____ mein Auto, sondern das meines Bruders.|nicht||„nicht … sondern“ korrigiert eine Aussage.|nicht … sondern corrects.
+C1|negation|Sie ist ____ nur klug, sondern auch hilfsbereit.|nicht||„nicht nur … sondern auch“.|nicht nur … sondern auch.
+B2|trennbar|Wir ____ morgen früh um sechs auf. (aufstehen)|stehen||Trennbare Verben: Das Präfix steht am Satzende.|Separable verbs: prefix at the end.
+B2|trennbar|Ich rufe dich morgen ____ . (anrufen)|an||Das trennbare Präfix steht am Ende des Satzes.|The separable prefix goes last.
+C1|trennbar|Er hat die Aufgabe schon ____ . (abgeben)|abgegeben||Partizip II trennbarer Verben: ab + ge + geben.|Participle II of separable verbs.
+B2|trennbar|Der Zug ____ pünktlich ab. (abfahren)|fährt||Trennbare Verben: Die Personalform steht an Position 2, das Präfix am Ende.|Separable verbs: finite verb in position 2, prefix last.
+B2|pronomen|Das Buch gehört nicht mir, sondern ____ . (er)|ihm||„gehören“ steht mit dem Dativ.|gehören takes the dative.
+B2|pronomen|Ich gebe ____ das Buch gleich. (Sie, höflich)|Ihnen||Dativ der Höflichkeitsform: Ihnen.|Dative of Sie: Ihnen.
+C1|pronomen|Er sprach lange darüber, ____ er sich fürchtete. (Pronominaladverb)|wovor||„sich fürchten vor“: Fragewort „wovor“.|sich fürchten vor: wovor.
+B2|plural|Der Plural von „das Museum“ lautet: die ____.|Museen||Fremdwörter auf -um: -en im Plural.|Plural of -um words: -en.
+B2|plural|Der Plural von „der Park“ lautet: die ____.|Parks||Viele Fremdwörter bilden den Plural mit -s.|Many loanwords take -s.
+B2|plural|Der Plural von „das Thema“ lautet: die ____.|Themen||Griechische Wörter auf -a: Themen.|Greek words in -a.
+C1|plural|Der Plural von „der Index“ lautet: die ____.|Indizes/Indexe||Lateinische Fremdwörter haben oft zwei Pluralformen.|Latin loanwords often have two plurals.
+C1|plural|Der Plural von „das Visum“ lautet: die ____.|Visa/Visen||Fremdwörter auf -um haben oft Plural auf -a oder -en.|-um words: -a or -en.
+B2|plural|Der Plural von „die Stadt“ lautet: die ____.|Städte||Umlaut und -e: Städte.|Umlaut and -e.
+B2|plural|Der Plural von „das Kind“ lautet: die ____.|Kinder||Plural auf -er.|Plural in -er.
+B2|kasus|Er hilft ____ Frau über die Straße. (die alte)|der alten||„helfen“ steht mit dem Dativ; feminin: der alten Frau.|helfen takes the dative.
+B2|kasus|Sie dankte ____ Lehrer für die Hilfe. (der Lehrer)|dem||„danken“ steht mit dem Dativ.|danken takes the dative.
+C1|kasus|Man gedachte ____ Opfer. (die Opfer)|der||„gedenken“ steht mit dem Genitiv.|gedenken takes the genitive.
+C1|kasus|Das Gesetz bedarf ____ Änderung. (eine)|einer||„bedürfen“ steht mit dem Genitiv.|bedürfen takes the genitive.
+B2|artikel|Wir fahren im Sommer in ____ Schweiz. (die Schweiz)|die||Richtung: in + Akkusativ.|Direction: in + accusative.
+B2|artikel|Sie wohnt seit Jahren in ____ Schweiz. (die Schweiz)|der||Ort: in + Dativ.|Place: in + dative.
+C1|partizip|Die gestern ____ Waren sind noch nicht da. (liefern)|gelieferten||Partizip II als Attribut: die gestern gelieferten Waren.|Participle II as attribute.
+C1|partizip|Die ____ Kinder störten niemanden. (spielen)|spielenden||Partizip I als Attribut: Infinitiv + d.|Participle I as attribute.
+C1|partizip|Der von allen ____ Chef trat zurück. (respektieren)|respektierte||Partizip II als Attribut vor dem Nomen.|Participle II before the noun.

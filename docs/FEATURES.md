@@ -46,15 +46,25 @@ Notes:
 
 ## Minigames and bonus questions
 
-Minigames pop up by themselves every 7 to 14 minutes (`minigameMinMinutes`, `minigameMaxMinutes`):
+Since 3.9.0 only one minigame pops up by itself (every 7 to 14 minutes, `minigameMinMinutes`, `minigameMaxMinutes`), because the two real-time ones do not fit while you are busy with something else:
 
-* **Artikel-Tore:** coloured gates (der = blue, die = red, das = green) appear; run through the one with the right article.
-* **Wortjagd:** chickens carry words as name tags; kill the one that matches the English meaning.
-* **Satzbau:** put the pieces of a real sentence into order.
+* **Satzbau** (pops up): put the pieces of a real sentence into order. It is shown on a centred screen and **the game is paused** while it is open, with no time limit (in the chat fallback, for players without the mod on the client, it keeps a 75 second limit).
+* **Artikel-Tore** (a place): coloured gates (der = blue, die = red, das = green) appear; run through the one with the right article. Played at the **Torhalle**, a walled courtyard with three arches. Talk to the Torwärter and choose *Artikel-Tore spielen*.
+* **Wortjagd** (a place): chickens carry words as name tags; kill the one that matches the English meaning. Played at the **Jagdhof**, a fenced pen with a barn. Talk to the Hühnerhirtin and choose *Wortjagd spielen*.
 * **Siegesrede:** killing a boss starts a victory-speech minigame.
 * Finding a new modded item can ask about the German name of that item (*discovery question*).
 
-Minigames are real-time and keep running while their screen is open. They are started by operators with `/deutsch minispiel`.
+Artikel-Tore and Wortjagd are real-time and keep running while their screen is open. Operators can still start any of the three anywhere with `/deutsch minispiel [tor|jagd|satz]`.
+
+## The bestiary (Bestiarium)
+
+The notebook has a **Bestiarium** chapter on its cover. Every living creature of every installed mod is in it, found by reading the game's registries (`Bestiary`), so modded creatures need no list: the reference pack gives 484 creatures from 16 mods. Like in Terraria the entries fill in as you play:
+
+* **Seen** (in sight within 24 blocks, or hit): name (the German word with article if the vocabulary has it, otherwise the game's own name), kind (Monster, Tier, Wassertier, Boss, ...), the mod, and the written description if there is one (53 hand-written texts for vanilla mobs in `bestiary.tsv`: description, habitat, tip). Unseen creatures show as `???`.
+* **Defeated:** health points (and hearts), damage, armour, speed, size, how often you defeated it, the tip, and the **loot actually seen dropping** (not read from a loot table, so it is right for every mod). Creatures without a hand-written text get a generated line with their values.
+* A word list at the bottom of every entry (`die Lebenspunkte = health points`, `die Beute = loot`, the creature's own word) makes reading the bestiary practice.
+
+A new entry only shows a line in the action bar; nothing is asked and the game is never paused. The chapter list, per-mod pages and entry pages are sent in the same packet as the story chapters (`~b`, `~b:<modid>` as the chapter id). Not available to players without the mod on the client (no chat fallback). Progress is saved with the player (`beastSeen`, `beastKills`, `beastDrops`). Test aid: `/dqbestiary` (with `-Ddq.test=true`).
 
 ## Consequences
 

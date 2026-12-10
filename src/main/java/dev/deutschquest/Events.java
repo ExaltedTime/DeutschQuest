@@ -188,6 +188,7 @@ public class Events {
     public void onAttack(AttackEntityEvent e) {
         if (e.getEntity() instanceof ServerPlayer sp) {
             discover(sp, BuiltInRegistries.ENTITY_TYPE.getKey(e.getTarget().getType()).toString());
+            Bestiary.see(sp, DeutschQuest.data(sp), BuiltInRegistries.ENTITY_TYPE.getKey(e.getTarget().getType()).toString());
         }
     }
 
@@ -197,11 +198,21 @@ public class Events {
         if (e.getSource().getEntity() instanceof ServerPlayer sp && !(entity instanceof Player)) {
             discover(sp, BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
             Lore.onKill(sp, entity);
+            if (!entity.getTags().contains(Punish.TAG)) {
+                Bestiary.onKill(sp, entity);
+            }
             if (entity.getTags().contains(Punish.TAG)) {
                 Punish.onKilled(sp, entity);
                 return;
             }
             Minigames.onKill(sp, entity);
+        }
+    }
+
+    @SubscribeEvent
+    public void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+        if (e.getSource().getEntity() instanceof ServerPlayer sp && !(e.getEntity() instanceof Player) && !e.getEntity().getTags().contains(Punish.TAG)) {
+            Bestiary.onDrops(sp, e.getEntity(), e.getDrops());
         }
     }
 
@@ -343,6 +354,9 @@ public class Events {
         Minigames.tick(p, d);
         announceBiome(p);
         Lore.tick(p, d, scanInventory);
+        if (scanInventory) {
+            Bestiary.tick(p, d);
+        }
         Moments.tick(p, d);
         if (d.bonusUntil > System.currentTimeMillis()) { // reward for reaching the daily goal
             p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 60, 0, false, false, true));

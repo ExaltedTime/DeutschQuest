@@ -146,9 +146,9 @@ public final class Minigames {
             NEXT.put(id, now + 20_000);
             return;
         }
-        String[] order = {"tor", "jagd", "satz"};
-        String first = order[RNG.nextInt(order.length)];
-        if (!start(p, d, first) && !start(p, d, "satz")) {
+        // Only the sentence builder interrupts by itself: it is a centred screen that freezes the game. The two real-time games (gates, word hunt)
+        // need the player's hands, so they are played at their own places (see Inhabitants: Torhalle and Jagdhof).
+        if (!start(p, d, "satz")) {
             NEXT.put(id, now + 30_000);
         }
     }
@@ -551,30 +551,46 @@ public final class Minigames {
             do {
                 Collections.shuffle(shuffled, RNG);
             } while (shuffled.equals(tokens) && guard++ < 10);
-            end = System.currentTimeMillis() + 75_000L;
-            p.sendSystemMessage(Component.literal("\n── ").withStyle(ChatFormatting.DARK_GRAY)
-                    .append(Msg.bi(victory ? "Siegesrede!" : "Satzbau!", victory ? "Victory speech!" : "Sentence builder!", ChatFormatting.GOLD)));
-            p.sendSystemMessage(Msg.bi("Klicke die Wörter in der richtigen Reihenfolge:", "Click the words in the right order:", ChatFormatting.YELLOW)
-                    .append(Component.literal("\n  " + word.exampleEnClean()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)));
-            show(p);
+            // On a client with the mod the sentence is built on a centred screen that freezes the game, so there is no time limit; in the chat there is one
+            end = Net.supportsScreen(p) ? Long.MAX_VALUE : System.currentTimeMillis() + 75_000L;
             Msg.sound(p, SoundEvents.BELL_BLOCK, 1.1f);
-            return true;
+            return ask(p, "");
         }
 
-        void show(ServerPlayer p) {
+        /** One step: the words so far and the words that are left as buttons on the centred screen (or in the chat). */
+        boolean ask(ServerPlayer p, String note) {
             StringBuilder sofar = new StringBuilder();
             for (int i : used) {
                 sofar.append(shuffled.get(i)).append(' ');
             }
-            MutableComponent line = Component.literal(" ▶ " + sofar).withStyle(ChatFormatting.GREEN);
-            p.sendSystemMessage(line);
-            MutableComponent row = Component.literal(" ");
+            List<Component> lines = new ArrayList<>();
+            lines.add(Component.literal("── ").withStyle(ChatFormatting.DARK_GRAY)
+                    .append(Msg.bi(victory ? "Siegesrede!" : "Satzbau!", victory ? "Victory speech!" : "Sentence builder!", ChatFormatting.GOLD)));
+            lines.add(Msg.bi("Wähle die Wörter in der richtigen Reihenfolge:", "Pick the words in the right order:", ChatFormatting.YELLOW));
+            lines.add(Component.literal("  " + word.exampleEnClean()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            lines.add(Component.literal(" ▶ " + sofar + "…").withStyle(ChatFormatting.GREEN));
+            if (!note.isEmpty()) {
+                lines.add(Component.literal(note).withStyle(ChatFormatting.RED));
+            }
+            List<Integer> left = new ArrayList<>();
+            List<String> labels = new ArrayList<>();
             for (int i = 0; i < shuffled.size(); i++) {
                 if (!used.contains(i)) {
-                    row.append(Msg.button(shuffled.get(i), "/deutsch satz " + (i + 1), "Anklicken", ChatFormatting.AQUA)).append(Component.literal(" "));
+                    left.add(i);
+                    labels.add(shuffled.get(i));
                 }
             }
-            p.sendSystemMessage(row);
+            return Net.dialog(p, lines, labels, idx -> {
+                if (done) {
+                    return;
+                }
+                if (idx < 0 || idx >= left.size()) { // the screen cannot be abandoned
+                    ask(p, note);
+                    return;
+                }
+                click(p, DeutschQuest.data(p), left.get(idx));
+                settle(p);
+            });
         }
 
         void click(ServerPlayer p, PlayerData d, int idx) {
@@ -585,12 +601,11 @@ public final class Minigames {
             if (!shuffled.get(idx).equals(expected)) {
                 errors++;
                 Msg.sound(p, SoundEvents.NOTE_BLOCK_BASS, 0.8f);
-                p.sendSystemMessage(Msg.bi("✘ Nicht an dieser Stelle (" + errors + "/3).", "Not in this position.", ChatFormatting.RED));
                 if (errors >= 3) {
                     done = true;
                     lose(p, "So lautet der Satz: " + word.exampleFull(), d);
                 } else {
-                    show(p);
+                    ask(p, "✘ Nicht an dieser Stelle (" + errors + "/3).");
                 }
                 return;
             }
@@ -604,12 +619,15 @@ public final class Minigames {
                     Quiz.give(p, new ItemStack(Items.DIAMOND, 2));
                 }
             } else {
-                show(p);
+                ask(p, "");
             }
         }
 
         @Override
         void tick(ServerPlayer p, PlayerData d, long now) {
+            if (end == Long.MAX_VALUE) {
+                return; // the centred screen has no time limit
+            }
             long left = (end - now + 999) / 1000;
             if (left > 0) {
                 if (left % 15 == 0) {
@@ -625,9 +643,8 @@ public final class Minigames {
     /** /deutsch satz N : the player clicked a word button. */
     public static void satzClick(ServerPlayer p, int number) {
         Game g = GAMES.get(p.getUUID());
-        if (g instanceof SatzGame sg) {
-            sg.click(p, DeutschQuest.data(p), number - 1);
-            settle(p);
+        if (g instanceof SatzGame) {
+            p.sendSystemMessage(Msg.bi("Die Wörter wählst du auf dem Bildschirm in der Mitte.", "Pick the words on the screen in the middle.", ChatFormatting.YELLOW));
         } else {
             p.sendSystemMessage(Msg.bi("Gerade läuft kein Satzbau.", "No sentence game is running.", ChatFormatting.YELLOW));
         }

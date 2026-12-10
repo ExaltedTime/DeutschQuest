@@ -6,7 +6,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 
 | Key | Default | Meaning |
 |---|---|---|
-| `minigameMinMinutes` / `minigameMaxMinutes` | `7` / `14` | A minigame pops up after a random time in this range. |
+| `minigameMinMinutes` / `minigameMaxMinutes` | `7` / `14` | The Satzbau minigame pops up after a random time in this range (Artikel-Tore and Wortjagd are played at the Torhalle and the Jagdhof). |
 | `lootQuestionChance` | `0.25` | Chance that mining an ore, harvesting a crop or killing a mob asks a bonus question. |
 | `lootQuestionCooldownSeconds` | `90` | Minimum time between two bonus questions. |
 | `sleepChallenge` | `true` | A good-night riddle before you may sleep. |

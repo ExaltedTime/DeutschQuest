@@ -68,6 +68,10 @@ public final class PlayerData {
     public final java.util.Set<String> seenMods = new java.util.HashSet<>();
     /** Story entries (Fundstücke) already read. */
     public final java.util.Set<String> lore = new java.util.HashSet<>();
+    /** Bestiary: creatures seen, defeated counts and the loot seen dropping (entity id to item ids). */
+    public final java.util.Set<String> beastSeen = new java.util.HashSet<>();
+    public final java.util.Map<String, Integer> beastKills = new java.util.HashMap<>();
+    public final java.util.Map<String, java.util.Set<String>> beastDrops = new java.util.HashMap<>();
     /** Structure instances (id@chunk) already visited; each new one tells a new story. Insertion-ordered so the oldest can be dropped. */
     public final java.util.Set<String> structuresSeen = new java.util.LinkedHashSet<>();
     /** The supervisor villager has been placed for this player. */
@@ -222,6 +226,25 @@ public final class PlayerData {
             loreList.add(net.minecraft.nbt.StringTag.valueOf(x));
         }
         n.put("lore", loreList);
+        ListTag beastList = new ListTag();
+        for (String x : beastSeen) {
+            beastList.add(net.minecraft.nbt.StringTag.valueOf(x));
+        }
+        n.put("beastSeen", beastList);
+        CompoundTag kills = new CompoundTag();
+        for (Map.Entry<String, Integer> e : beastKills.entrySet()) {
+            kills.putInt(e.getKey(), e.getValue());
+        }
+        n.put("beastKills", kills);
+        CompoundTag drops = new CompoundTag();
+        for (Map.Entry<String, java.util.Set<String>> e : beastDrops.entrySet()) {
+            ListTag l = new ListTag();
+            for (String s : e.getValue()) {
+                l.add(net.minecraft.nbt.StringTag.valueOf(s));
+            }
+            drops.put(e.getKey(), l);
+        }
+        n.put("beastDrops", drops);
         ListTag seenList = new ListTag();
         for (String x : structuresSeen) {
             seenList.add(net.minecraft.nbt.StringTag.valueOf(x));
@@ -285,6 +308,21 @@ public final class PlayerData {
         d.stampGiven = n.getBoolean("stampGiven");
         for (Tag el : n.getList("lore", Tag.TAG_STRING)) {
             d.lore.add(el.getAsString());
+        }
+        for (Tag el : n.getList("beastSeen", Tag.TAG_STRING)) {
+            d.beastSeen.add(el.getAsString());
+        }
+        CompoundTag kl = n.getCompound("beastKills");
+        for (String k : kl.getAllKeys()) {
+            d.beastKills.put(k, kl.getInt(k));
+        }
+        CompoundTag dl = n.getCompound("beastDrops");
+        for (String k : dl.getAllKeys()) {
+            java.util.Set<String> set = new java.util.LinkedHashSet<>();
+            for (Tag el : dl.getList(k, Tag.TAG_STRING)) {
+                set.add(el.getAsString());
+            }
+            d.beastDrops.put(k, set);
         }
         for (Tag el : n.getList("structuresSeen", Tag.TAG_STRING)) {
             d.structuresSeen.add(el.getAsString());

@@ -51,7 +51,7 @@ public final class Inhabitants {
 
     public record Pet(String type, List<String> names) {}
     public record Role(String id, String structure, String title, String profession, List<String> names, List<String> greetings, String story, String storyDone, Pet pet,
-                       Map<String, String> offers) {}
+                       Map<String, String> offers, Map<String, String> games, boolean centre) {}
 
     private static final List<Role> ROLES = new ArrayList<>();
     /** Structure instances that were checked this session (the inhabitants stood there or were placed). */
@@ -90,8 +90,14 @@ public final class Inhabitants {
             if (j.has("offers")) {
                 j.getAsJsonObject("offers").entrySet().forEach(e -> offers.put(e.getKey(), e.getValue().getAsString()));
             }
+            // games: the real-time minigames this person starts on request ("tor", "jagd"), mapped to the menu text; centre: the person stands in the middle of the place
+            Map<String, String> games = new LinkedHashMap<>();
+            if (j.has("games")) {
+                j.getAsJsonObject("games").entrySet().forEach(e -> games.put(e.getKey(), e.getValue().getAsString()));
+            }
             ROLES.add(new Role(j.get("id").getAsString(), j.get("structure").getAsString(), j.get("title").getAsString(), j.get("profession").getAsString(),
-                    strings(j.getAsJsonArray("names")), strings(j.getAsJsonArray("greetings")), j.get("story").getAsString(), j.get("storyDone").getAsString(), pet, offers));
+                    strings(j.getAsJsonArray("names")), strings(j.getAsJsonArray("greetings")), j.get("story").getAsString(), j.get("storyDone").getAsString(), pet, offers,
+                    games, j.has("centre") && j.get("centre").getAsBoolean()));
         }
     }
 
@@ -121,7 +127,11 @@ public final class Inhabitants {
 
     static String placeName(String structure) {
         Foci.Focus f = Foci.forStructure(structure);
-        return f != null ? f.place() : structure;
+        if (f != null) {
+            return f.place();
+        }
+        String name = structure.substring(structure.indexOf(':') + 1);
+        return name.isEmpty() ? structure : Character.toUpperCase(name.charAt(0)) + name.substring(1);
     }
 
     // ------------------------------------------------------------------ the world
@@ -230,7 +240,7 @@ public final class Inhabitants {
         boolean complete = true;
         for (Role r : roles) {
             if (!present.contains(r.id())) {
-                BlockPos spot = findSpot(level, start, rng, used);
+                BlockPos spot = r.centre() ? centreSpot(level, start) : findSpot(level, start, rng, used);
                 if (spot == null) {
                     complete = false;
                     continue;
@@ -269,6 +279,31 @@ public final class Inhabitants {
                 BlockPos feet = new BlockPos(x, y, z);
                 if (standable(level, feet) && used.stream().noneMatch(u -> u.distSqr(feet) < 6.25)) {
                     return feet;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** The cell in the middle of the ruin (an arena: the games put their gates or chickens around the player, so the person stands where there is room on every side). */
+    static BlockPos centreSpot(ServerLevel level, StructureStart start) {
+        // the first piece, not the whole start: the start's box is padded for the terrain adaptation (12 blocks on every side)
+        BoundingBox b = start.getPieces().isEmpty() ? start.getBoundingBox() : start.getPieces().get(0).getBoundingBox();
+        int cx = (b.minX() + b.maxX()) / 2;
+        int cz = (b.minZ() + b.maxZ()) / 2;
+        // the middle itself, else the nearest free floor cell around it (a hay bale or a trough may stand there)
+        for (int r = 0; r <= 4; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
+                        continue;
+                    }
+                    for (int y = b.minY(); y <= b.minY() + 4; y++) {
+                        BlockPos feet = new BlockPos(cx + dx, y, cz + dz);
+                        if (standable(level, feet)) {
+                            return feet;
+                        }
+                    }
                 }
             }
         }
@@ -388,6 +423,14 @@ public final class Inhabitants {
                 p.sendSystemMessage(speaker(e, r).append(Component.literal(r.storyDone()).withStyle(ChatFormatting.WHITE)));
             }
         });
+        for (Map.Entry<String, String> g : r.games().entrySet()) {
+            opts.add(g.getValue());
+            actions.add(() -> {
+                if (!Minigames.start(p, d, g.getKey())) {
+                    p.sendSystemMessage(speaker(e, r).append(Component.literal("Gerade geht das nicht: Hier muss rundherum Platz sein, und keine Frage darf offen sein.").withStyle(ChatFormatting.WHITE)));
+                }
+            });
+        }
         Foci.Focus focus = Foci.forStructure(structure);
         if (focus != null) {
             int total = Foci.items(focus).size();

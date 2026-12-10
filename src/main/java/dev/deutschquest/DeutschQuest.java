@@ -72,6 +72,7 @@ public class DeutschQuest {
         Packs.validate(e.getServer());
         Lore.validate(e.getServer());
         Punish.discover(e.getServer());
+        Bestiary.init(e.getServer());
         Punish.cleanLeftovers(e.getServer());
     }
 
@@ -173,6 +174,24 @@ public class DeutschQuest {
                     }
                 }
                 LOGGER.info("[test:punish] monsters now: {}", n);
+                return 1;
+            }));
+            e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqbestiary").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                var lvl = ctx.getSource().getServer().overworld();
+                var fp = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("dqs-bestiary".getBytes()), "Dqbestiary"));
+                PlayerData d = data(fp);
+                Bestiary.see(fp, d, "minecraft:cow");
+                Bestiary.see(fp, d, "minecraft:zombie");
+                d.beastKills.put("minecraft:zombie", 3);
+                d.beastDrops.put("minecraft:zombie", new java.util.LinkedHashSet<>(java.util.List.of("minecraft:rotten_flesh", "minecraft:iron_ingot")));
+                var root = Bestiary.page(fp, Bestiary.ROOT);
+                LOGGER.info("[test:bestiary] stats '{}' sections {}", root.stats(), root.sections().stream().map(x -> x.name() + " " + x.found() + "/" + x.total()).toList());
+                var mc = Bestiary.page(fp, Bestiary.ROOT + ":minecraft");
+                for (var en : mc.entries().stream().limit(3).toList()) {
+                    LOGGER.info("[test:bestiary] {} | {} | {} | drops={} | {}", en.title(), en.level(), en.text().replace('\n', '/'), en.answer(), en.rule());
+                }
+                LOGGER.info("[test:bestiary] minecraft entries {} (first unseen at {})", mc.entries().size(), mc.entries().stream().filter(x -> x.title().equals("???")).findFirst().map(x -> mc.entries().indexOf(x)).orElse(-1));
+                var cover = Journal.class.getName();
                 return 1;
             }));
             e.getDispatcher().register(net.minecraft.commands.Commands.literal("dqinhabit").requires(s -> s.hasPermission(2)).then(

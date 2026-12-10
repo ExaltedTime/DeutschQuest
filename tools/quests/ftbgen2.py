@@ -19,7 +19,7 @@ def task(t, tid):
 def reward(r, rid):
     if r[0]=='xp': return f'{{ id: "{rid}", type: "xp", xp: {r[1]} }}'
     return f'{{ id: "{rid}", type: "item", item: {{ id: "{r[1]}", Count: 1b }}, count: {r[2]} }}'
-OVR={'lesehalle':'bookshelf','ratshaus':'bell','wortturm':'spyglass','wetterstation':'lightning_rod','bergstation':'packed_ice','karawanserei':'sandstone','brunnen':'water_bucket','kornspeicher':'hay_block','lagerhaus':'barrel',
+OVR={'lesehalle':'bookshelf','ratshaus':'bell','wortturm':'spyglass','wetterstation':'lightning_rod','bergstation':'packed_ice','karawanserei':'sandstone','brunnen':'water_bucket','kornspeicher':'hay_block','lagerhaus':'barrel','torhalle':'light_blue_banner','jagdhof':'egg',
      'f_konnektoren':'lectern','f_nominalstil':'filled_map','f_konjunktiv1':'ender_pearl','f_konjunktiv2':'sunflower','f_zeitformen':'clock','f_vermutungen':'compass','f_praepositionen':'bucket','f_passiv':'golden_hoe','f_satzbau':'book',
      's_konnektoren':'writable_book','s_nominalstil':'name_tag','s_konjunktiv1':'goat_horn','s_konjunktiv2':'oak_boat','s_zeitformen':'recovery_compass','s_vermutungen':'saddle','s_praepositionen':'flower_pot','s_passiv':'wheat_seeds','s_satzbau':'trapped_chest',
      'alle_schwerpunkte':'enchanted_book','erste_schrift':'feather','ratsprotokoll':'paper','rat_der_grenzstadt':'written_book','lagerbericht':'chest_minecart','nachbarn':'villager_spawn_egg','drei_szenarien':'ink_sac','alle_szenarien':'globe_banner_pattern','gefestigt':'experience_bottle','fuenf':'enchanted_golden_apple'}
@@ -103,9 +103,11 @@ def main():
                        ('bergstation','Die Bergstation','Eine Hütte in den Bergen dient Wanderern als Rastplatz. Hier üben Sie die Zeitformen: Präteritum, Perfekt, Plusquamperfekt und Futur.',70),
                        ('karawanserei','Die Karawanserei','Ein Rasthof mit Innenhof und Brunnen wartet in der Wüste. Hier üben Sie Vermutungen und Gerüchte mit Modalverben.',70),
                        ('kornspeicher','Der Kornspeicher','Ein Speicher auf Stelzen bewahrt das Korn vor Nässe. Hier üben Sie das Passiv und seine Ersatzformen.',70),
-                       ('lagerhaus','Das Lagerhaus','Ein langes Lager mit Regalen und Kisten steht draußen in der Welt. Hier üben Sie Relativsätze und Partizipialattribute.',70)]:
+                       ('lagerhaus','Das Lagerhaus','Ein langes Lager mit Regalen und Kisten steht draußen in der Welt. Hier üben Sie Relativsätze und Partizipialattribute.',70),
+                       ('torhalle','Die Torhalle','Ein Hof mit drei farbigen Torbögen steht draußen in der Welt. Der Torwärter dort spielt mit Ihnen Artikel-Tore: Lauf zum Tor mit dem richtigen Artikel, ganz ohne Hast.',50),
+                       ('jagdhof','Der Jagdhof','Ein umzäunter Hof voller Hühner mit Wörtern am Hals. Die Hühnerhirtin dort startet die Wortjagd: Finden Sie das Huhn mit dem passenden Wort.',50)]:
         ex.append(quest(hid('akademie',sid),t,d+'\n\n— '+vanilla.SIGN['orte'],[('struct','deutschquest:'+sid)],[('xp',xp),('item','minecraft:emerald',3)],[hid('minecraft','werkbank')],'orte','akademie',sid))
-    groups.append({'chapter':'orte','mod':'deutschquest','quests':ex}); total+=9
+    groups.append({'chapter':'orte','mod':'deutschquest','quests':ex}); total+=11
     for c in chlist:
         if c['key'] in ('sprache','orte'): c['group']=chapters.GROUP_ID['akademie']
     data={'chapters':chlist,'chapter_groups':[{'id':chapters.GROUP_ID[k],'title':t} for k,t in chapters.GROUPS],'groups':groups}
