@@ -97,6 +97,9 @@ public final class Settings {
     /** Also take a census 25 seconds after leaving a world (client), to see whether the world was really released. */
     public static boolean memoryWatchAfterLeaving = true;
 
+    /** Where the notebook button goes on the inventory screen: "auto" (against the inventory panel, clear of other widgets), "corner" (top left of the screen, beside the FTB sidebar) or "hidden" (the K menu still has the notebook). */
+    public static String notebookButton = "auto";
+
     private Settings() {}
 
     public static void load() {
@@ -139,6 +142,10 @@ public final class Settings {
                     if (o.has("structureGuardCommon")) {
                         structureGuardCommon = new java.util.ArrayList<>();
                         o.getAsJsonArray("structureGuardCommon").forEach(e -> structureGuardCommon.add(e.getAsString()));
+                    }
+                    notebookButton = o.has("notebookButton") ? o.get("notebookButton").getAsString().toLowerCase(java.util.Locale.ROOT) : notebookButton;
+                    if (!java.util.List.of("auto", "corner", "hidden").contains(notebookButton)) {
+                        notebookButton = "auto";
                     }
                     optimizationCheck = o.has("optimizationCheck") ? o.get("optimizationCheck").getAsBoolean() : optimizationCheck;
                     memoryWatch = o.has("memoryWatch") ? o.get("memoryWatch").getAsBoolean() : memoryWatch;
@@ -189,6 +196,7 @@ public final class Settings {
                           "structureGuardLandmarkArea": 900,
                           "structureGuardLandmarks": ["minecraft:village_*", "minecraft:ancient_city", "minecraft:mansion", "minecraft:monument", "minecraft:stronghold", "minecraft:pillager_outpost", "minecraft:fortress", "minecraft:bastion_remnant", "minecraft:end_city", "minecraft:trail_ruins", "deutschquest:*", "cataclysm:*"],
                           "structureGuardCommon": [],
+                          "notebookButton": "auto",
                           "optimizationCheck": true,
                           "memoryWatch": true,
                           "memoryWatchPercent": 80,

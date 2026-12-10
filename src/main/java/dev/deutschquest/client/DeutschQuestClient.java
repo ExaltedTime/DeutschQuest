@@ -6,6 +6,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.deutschquest.DeutschQuest;
 import dev.deutschquest.Net;
+import dev.deutschquest.Settings;
 import dev.deutschquest.Vocab;
 import dev.deutschquest.Word;
 import net.minecraft.ChatFormatting;
@@ -115,23 +116,37 @@ public final class DeutschQuestClient {
         }
 
         /**
-         * The notebook button in the top left corner of the inventory screen, right beside the sidebar buttons of FTB Library / FTB Quests (the quest tab) when they are there.
-         * Their group is one widget; the new button goes to its right, at the same height. Without it: the corner itself, next to where one button would be.
+         * The notebook button on the inventory screen. By default ("auto") it sits against the inventory panel, in the first of a few places that is on the screen and
+         * does not touch another widget (see {@link ButtonPlacement}): the screen corner belongs to the sidebars of FTB Library / FTB Quests and to JEI's bookmark list.
+         * Setting {@code notebookButton}: "corner" is the old place (top left, beside the FTB sidebar), "hidden" leaves it out (the K menu still has the notebook).
          */
         @SubscribeEvent
         public static void inventoryButton(net.minecraftforge.client.event.ScreenEvent.Init.Post e) {
-            if (e.getScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen) {
-                int x = 2;
-                int y = 2;
-                for (var w : e.getListenersList()) {
-                    if (w instanceof net.minecraft.client.gui.components.AbstractWidget aw && aw.getClass().getName().contains("SidebarGroupGuiButton")) {
+            if (!(e.getScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen screen)) {
+                return;
+            }
+            String mode = Settings.notebookButton;
+            if (mode.equals("hidden")) {
+                return;
+            }
+            java.util.List<ButtonPlacement.Rect> others = new java.util.ArrayList<>();
+            int x = 2;
+            int y = 2;
+            for (var w : e.getListenersList()) {
+                if (w instanceof net.minecraft.client.gui.components.AbstractWidget aw && aw.visible) {
+                    others.add(new ButtonPlacement.Rect(aw.getX(), aw.getY(), aw.getWidth(), aw.getHeight()));
+                    if (aw.getClass().getName().contains("SidebarGroupGuiButton") && x == 2) {
                         x = aw.getX() + Math.max(aw.getWidth(), 17) + 4;
                         y = aw.getY();
-                        break;
                     }
                 }
-                e.addListener(new NotebookButton(x, y));
             }
+            if (!mode.equals("corner")) {
+                int[] at = ButtonPlacement.choose(screen.width, screen.height, screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize(), others);
+                x = at[0];
+                y = at[1];
+            }
+            e.addListener(new NotebookButton(x, y));
         }
 
         @SubscribeEvent

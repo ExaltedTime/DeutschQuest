@@ -35,6 +35,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `structureGuardMargin` | `1` | Blocks of clearance kept around the pieces. |
 | `structureGuardProtect` | `5` | A kind of which fewer than this many have been kept in a dimension is never cancelled for touching a more common one. |
 | `structureGuardReach` | `160` | A landmark that is due within this many blocks of a new structure is worked out ahead of time, so the new structure can give way. |
+| `notebookButton` | `auto` | Where the notebook button goes on the inventory screen: `auto` puts it against the inventory panel, above, below or beside it, in the first place that does not touch another widget; `corner` is the old top-left place beside the FTB sidebar; `hidden` leaves it out (the K menu still has the notebook). |
 | `optimizationCheck` | `true` | Write `config/deutschquest/optimization-report.txt` at start (conflicts between performance mods, memory-saving settings that are off); changes nothing. See PERFORMANCE.md. |
 | `memoryWatch` | `true` | Take a memory census (what is in memory, by class and mod) into `logs/deutschquest-memory-*.txt` when memory stays high; one full garbage collection each time. |
 | `memoryWatchPercent` | `80` | Percent of the memory limit still in use after the last garbage collection at which the census is taken (50 to 98). |
