@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -28,7 +29,7 @@ import com.google.gson.JsonParser;
  * can never be completed). Rebuilt whenever the mod list or the DeutschQuest version changes; quest ids are stable, so progress is kept.
  */
 public final class QuestInstaller {
-    private static final String VERSION = "12";
+    private static final String VERSION = "13";
     private static final Pattern ID = Pattern.compile("^\\{ id: \"(\\w+)\"");
     private static final Pattern DEPS = Pattern.compile("dependencies: \\[(.*?)\\]");
 
@@ -165,6 +166,12 @@ public final class QuestInstaller {
         }
         Map<String, Double> px = new HashMap<>();
         Map<String, Double> py = new HashMap<>();
+        Set<String> starts = new HashSet<>();
+        Set<String> ends = new HashSet<>();
+        Set<String> hasKids = new HashSet<>();
+        for (List<String> d : deps.values()) {
+            hasKids.addAll(d);
+        }
         List<String> order2 = new ArrayList<>(new LinkedHashSet<>(sections));
         double top = 0;
         double maxW = 0;
@@ -211,6 +218,15 @@ public final class QuestInstaller {
                     maxCol = Math.max(maxCol, col);
                     maxRow = Math.max(maxRow, row);
                 }
+                for (String id : sid) {
+                    boolean root = deps.get(id).stream().noneMatch(sid::contains);
+                    if (root && hasKids.contains(id) && sid.size() >= 3) {
+                        starts.add(id);
+                    }
+                    if (!hasKids.contains(id) && depth.getOrDefault(id, 0) == maxCol && maxCol >= 2 && sid.size() >= 4) {
+                        ends.add(id);
+                    }
+                }
                 width = (maxCol + 1) * 2.0;
                 height = (maxRow + 1) * 2.0;
             }
@@ -234,7 +250,7 @@ public final class QuestInstaller {
         sb.append(" images: [\n  { x: ").append((maxW - 2.0) / 2.0).append("d, y: ").append((totalH - 2.0) / 2.0).append("d, width: ").append(bw).append("d, height: ").append(bh)
                 .append("d, rotation: 0.0d, image: \"deutschquest:textures/quests/bg_").append(key).append(".png\" }\n ],\n quests: [\n");
         for (int i = 0; i < bodies.size(); i++) {
-            String q = bodies.get(i).replace("@X@", String.valueOf(px.get(ids.get(i)))).replace("@Y@", String.valueOf(py.get(ids.get(i))));
+            String q = QuestStyle.apply(bodies.get(i), starts.contains(ids.get(i)), ends.contains(ids.get(i))).replace("@X@", String.valueOf(px.get(ids.get(i)))).replace("@Y@", String.valueOf(py.get(ids.get(i))));
             sb.append("  ").append(q).append(i + 1 < bodies.size() ? ",\n" : "\n");
         }
         sb.append(" ]\n}\n");
