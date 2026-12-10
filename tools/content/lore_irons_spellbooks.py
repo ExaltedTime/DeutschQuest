@@ -48,6 +48,6 @@ add('structure:irons_spellbooks:evoker_fort','B2','Das Beschwörer-Fort',
  'Wofür belohnt der Mod das Befreien der Gefangenen?','Mit dem Ruf bei den Dorfbewohnern','Mit einem Schwert','Mit einem Haus','Mit Gold',
  'Relativsatz mit „wer“; Passiv-Ersatz; „zufallen“.','„verdienen“ = to earn.')
 add('structure:irons_spellbooks:ice_spider_den','B2','Die Eisspinnenhöhle',
- 'Die Eisspinnenhöhle ist eine Struktur des Mods. Die Eisspinne hat 50 Lebenspunkte und lässt neben Fäden und Arkaner Essenz einen Eiszahn fallen. Er gehört zur Beute dieses Wesens, und zwar neben den Fäden, die schon Spinnen anderer Art liefern. Wer die Höhle betritt, sollte also warm gekleidet sein.',
+ 'Ein lange verlassenes Steinfort in eisigen Biomen verbirgt die Eisspinnenhöhle, die vom Keller abzweigt und erntbare Eier enthält, wie die Seite des Mods beschreibt. Die Eisspinne hat 50 Lebenspunkte und lässt neben Fäden und Arkaner Essenz einen Eiszahn fallen. Er gehört zur Beute dieses Wesens, und zwar neben den Fäden, die schon Spinnen anderer Art liefern.',
  'Was lässt die Eisspinne außer Fäden fallen?','Einen Zahn aus Eis','Einen Knochen','Eine Perle','Eine Feder',
  'Relativsatz; „neben“ + Dativ; „daraus“.','„neben“ = besides.')

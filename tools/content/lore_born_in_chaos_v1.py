@@ -28,7 +28,7 @@ add(B+'lifeturnedouttobeacomedy','B2','Das Leben wurde zur Komödie',
  'Worin besteht das Wortspiel im Titel?','Aus einem Clown wird etwas Gruseliges','Aus einem Zombie wird ein Held','Aus einem Buch wird ein Film','Aus einem Dorf wird ein Zirkus',
  'Relativsatz; Doppelpunkt; „im Wortsinn“.','„im Wortsinn“ = literally.')
 add(B+'pumpkin_sir','B2','Kürbis-Herr',
- 'Der Fortschritt „Kürbis-Herr“ verlangt, Sir Kürbiskopf zu besiegen. Der Gegner gehört zum Halloween-Event und erscheint nur vom 25. Oktober bis zum 5. November; mit einer Spielregel kann man ihn für immer einschalten. Reitet er auf einem Pferd, gibt es auch eine Form ohne Pferd.',
+ 'Der Fortschritt „Kürbis-Herr“ verlangt, Sir Kürbiskopf zu besiegen. Der Gegner gehört zum Halloween-Event und erscheint von selbst nur vom 25. Oktober bis zum 5. November, lässt sich aber auch durch einen besonderen, von Kerzen umgebenen Kürbis rufen; mit einer Spielregel kann man ihn für immer einschalten. Reitet er auf einem Pferd, gibt es auch eine Form ohne Pferd.',
  'Wann erscheint Sir Kürbiskopf von selbst?','Nur in einer Zeitspanne zwischen Oktober und November','Im Sommer','Nur bei Vollmond','Jeden Tag',
  'Temporalangabe; Relativsatz; Konjunktiv im Bedingungssatz.','„vom … bis zum …“ = from … to …')
 add(B+'pumpkin_lord','C1','Die letzte Nacht',
@@ -36,7 +36,7 @@ add(B+'pumpkin_lord','C1','Die letzte Nacht',
  'Was fällt von Lord Kürbiskopf nicht herunter?','Ein Diamant','Eine Lampe','Ein Hut','Eine Tüte Süßigkeiten',
  'Verneinte Frage; Relativsatz; „bis dahin“.','„nicht“ in Fragen = not.')
 add(B+'wrong_santa','C1','Falscher Weihnachtsmann',
- 'Der Krampus kommt nur, wenn man genug Unfug getrieben hat. Schlechte Taten sammeln Unartigkeitspunkte, und ab einer Schwelle erscheint er: Der Fortschritt „Unartiges Kind“ gehört dazu. Wer ihn besiegt, bekommt den Fortschritt „Falscher Weihnachtsmann“, dazu Birkenzweige, sein Horn, seinen Sack und Dauerfrostsplitter.',
+ 'Der Krampus erscheint vor allem, wenn man genug Unfug getrieben hat, sehr selten auch in kalten Biomen. Schlechte Taten sammeln Unartigkeitspunkte, und ab einer Schwelle erscheint er: Der Fortschritt „Unartiges Kind“ gehört dazu. Wer ihn besiegt, bekommt den Fortschritt „Falscher Weihnachtsmann“, dazu Birkenzweige, sein Horn, seinen Sack und Dauerfrostsplitter.',
  'Wann erscheint der Krampus?','Wenn man genug Unartigkeitspunkte gesammelt hat','Nur an Weihnachten','Wenn man ein Dorf betritt','Wenn man schläft',
  'Perfekt im Nebensatz; Relativsatz; „ab einer Schwelle“.','„ab“ + Dativ = from … on.')
 add(B+'guidetothenextworld','B2','Der Tag der Toten',

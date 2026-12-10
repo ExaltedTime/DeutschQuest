@@ -16,6 +16,8 @@ ANCHOR = hashlib.sha1('|'.join(['minecraft', 'dorf']).encode()).hexdigest()[:16]
 GIVER = {'call_of_yucutan': '@giver|Forscherin Itzel|minecraft:cartographer', 'iss_magicfromtheeast': '@giver|Gelehrter Wen|minecraft:librarian'}
 CHAPTER = {'call_of_yucutan': 'verliese', 'iss_magicfromtheeast': 'irons_spellbooks'}
 
+REMOVE = [('mowziesmobs', 'sculptor')]  # quests that were wrong (the Sculptor is a parkour test, not a fight)
+
 # mod | id | level | title | icons (first that exists and is unused wins) | entity | count | text | reward
 R = []
 def add(mod, qid, lvl, title, icons, entity, n, text, reward='xp:35'):
@@ -65,8 +67,8 @@ add(m, 'umvuthi', 'C1', 'Der Sonnenvogel', 'mowziesmobs:sol_visage', 'mowziesmob
     'Umvuthi, der Sonnenvogel, ist der Schöpfer der Umvuthana. Er sitzt unbeweglich auf seinem Thron in einem Savannenhain und wirft Sonnenschläge und Sonnenfackeln, später sogar einen Sonnenstrahl und eine Supernova. Wir bitten Sie, ihn zu besiegen; er lässt die Sonnenmaske fallen.', D + '2,xp:75')
 add(m, 'frostmaw_kill', 'C1', 'Der Atem des Winters', 'mowziesmobs:ice_crystal', 'mowziesmobs:frostmaw', 1,
     'Der Frostmaw ist ein gewaltiges, schnelles Eiswesen, das selten in verschneiten Gebieten vorkommt. Sein Atem friert Gegner ein. Wer ihn besiegt, erhält einen Eiskristall, der reine Winterenergie freisetzen kann. Bitte kommen Sie warm angezogen.', D + '2,xp:75')
-add(m, 'sculptor', 'C1', 'Der letzte Mönch', 'mowziesmobs:sculptor_staff mowziesmobs:sculptor_spawn_egg', 'mowziesmobs:sculptor', 1,
-    'Der Bildhauer ist der letzte Mönch der Erdsprenger und lebt im Hof eines Klosters. Er fordert Besucher zu einem Kletterparcours heraus. Wir möchten wissen, ob man ihn besiegen kann; als Belohnung wartet angeblich der Erdsprenger-Handschuh.', D + '2,xp:75')
+add(m, 'sculptor_pruefung', 'C1', 'Die Prüfung des letzten Mönchs', 'mowziesmobs:sculptor_staff mowziesmobs:sculptor_spawn_egg', 'adv:mowziesmobs:sculptor_challenge', 1,
+    'Der Bildhauer Tongbi ist der letzte Mönch der Erdsprenger und wartet im Hof eines verlassenen Klosters. Er stellt Besucher auf die Probe: Die Prüfung beginnt, wenn man ihm eine Blaff-Rute gibt, und besteht aus einem Kletterparcours. Bisher soll sie noch niemand bis zum Gipfel geschafft haben. Wer sie besteht, erhält den Erdsprenger-Handschuh.', D + '2,xp:75')
 
 # ---------------------------------------------------------------- Alex's Caves
 a = 'alexscaves'
@@ -147,11 +149,11 @@ add(b, 'missionar', 'C1', 'Der dunkle Schöpfer', 'born_in_chaos_v1:missioner_sp
 add(b, 'albtraumjaeger', 'C1', 'Albträume bekämpfen', 'born_in_chaos_v1:nightmare_stalker_spawn_egg', 'born_in_chaos_v1:nightmare_stalker', 1,
     'Der Alptraum-Jäger lässt Monsterfleisch, Monsterhaut, eine Klaue und einen Schädel fallen. Der Fortschritt „Albträume bekämpfen“ verlangt, ihn zu besiegen. Mit der vollen Alptraum-Rüstung bekommt man „Eins mit der Dunkelheit“.', D + '2,xp:75')
 add(b, 'sirkuerbiskopf', 'C1', 'Der Kürbis-Herr', 'born_in_chaos_v1:sir_pumpkinhead_spawn_egg', 'born_in_chaos_v1:sir_pumpkinhead', 1,
-    'Sir Kürbiskopf ist ein Halloween-Gegner und taucht nur vom 25. Oktober bis zum 5. November auf. Der Fortschritt „Kürbis-Herr“ verlangt, ihn zu besiegen. Er ist die Vorstufe zu Lord Kürbiskopf. Wer ihn verpasst, muss ein Jahr warten.', D + '2,xp:75')
+    'Sir Kürbiskopf ist ein Halloween-Gegner und taucht nur vom 25. Oktober bis zum 5. November auf. Der Fortschritt „Kürbis-Herr“ verlangt, ihn zu besiegen. Er ist die Vorstufe zu Lord Kürbiskopf. Man kann ihn auch rufen, indem man einen besonderen, von Kerzen umgebenen Kürbis zerstört.', D + '2,xp:75')
 add(b, 'lordkuerbiskopf', 'C1', 'Die letzte Nacht', 'born_in_chaos_v1:lord_pumpkinhead_spawn_egg', 'born_in_chaos_v1:lord_pumpkinhead', 1,
     'Lord Kürbiskopf ist der stärkste Gegner des Halloween-Events. Der Fortschritt „Letzte Nacht“ verlangt, ihn zu besiegen. Er lässt eine Süßigkeitentasche, seine Lampe und seinen Hut fallen; mit dem Hut bekommt man „Infernaler Musketier“.', D + '3,xp:100')
 add(b, 'krampus', 'C1', 'Der falsche Weihnachtsmann', 'born_in_chaos_v1:krampus_spawn_egg', 'born_in_chaos_v1:krampus', 1,
-    'Der Krampus kommt nur, wenn man genug Unfug getrieben hat: Schlechte Taten sammeln Unartigkeitspunkte, bis er auftaucht. Der Fortschritt „Falscher Weihnachtsmann“ verlangt, ihn zu besiegen. Er lässt Birkenzweige, sein Horn, seinen Sack und Dauerfrostsplitter fallen.', D + '3,xp:100')
+    'Der Krampus erscheint, wenn man genug Unfug getrieben hat: Schlechte Taten sammeln Unartigkeitspunkte, bis er auftaucht. Sehr selten begegnet man ihm auch in kalten Biomen. Der Fortschritt „Falscher Weihnachtsmann“ verlangt, ihn zu besiegen. Er lässt Birkenzweige, sein Horn, seinen Sack und Dauerfrostsplitter fallen.', D + '3,xp:100')
 
 # ---------------------------------------------------------------- Call of Yucatán (chapter "Verliese")
 y = 'call_of_yucutan'
@@ -210,6 +212,11 @@ def reward(r, rid):
         return f'{{ id: "{rid}", type: "xp", xp: {p[1]} }}'
     return f'{{ id: "{rid}", type: "item", item: {{ id: "{p[1]}:{p[2]}", Count: 1b }}, count: {p[3]} }}'
 
+def task_snbt(tid, entity, n):
+    if entity.startswith('adv:'):
+        return f'{{ id: "{tid}", type: "advancement", advancement: "{entity[4:]}" }}'
+    return f'{{ id: "{tid}", type: "kill", entity: "{entity}", value: {n}L }}'
+
 def main():
     items = set(open(sys.argv[1]).read().split())
     used = set(open(sys.argv[2]).read().split())
@@ -219,6 +226,16 @@ def main():
     added = 0
     for mod in dict.fromkeys(r[0] for r in R):
         rows = [r for r in R if r[0] == mod]
+        for (rm_mod, rm_id) in REMOVE:
+            if rm_mod == mod:
+                rm_sid = hid(mod, rm_id)
+                if os.path.exists(os.path.join(CON, mod + '.tsv')):
+                    fn_ = os.path.join(CON, mod + '.tsv')
+                    ls_ = [l for l in open(fn_, encoding='utf8').read().split('\n') if not l.startswith(rm_id + '|')]
+                    open(fn_, 'w', encoding='utf8').write('\n'.join(ls_))
+                for g_ in parts['groups']:
+                    if g_['mod'] == mod:
+                        g_['quests'] = [x for x in g_['quests'] if f'id: "{rm_sid}"' not in x[:140]]
         # contracts file: append rows (and a giver line for a mod that has no work orders yet)
         fn = os.path.join(CON, mod + '.tsv')
         existing = open(fn, encoding='utf8').read() if os.path.exists(fn) else ''
@@ -230,7 +247,8 @@ def main():
             out += '\n'
         for (_, qid, lvl, title, icons, entity, n, text, rew) in rows:
             if qid not in have:
-                out += f'{qid}|{lvl}|{title}|{text}|kill:{entity}:{n}|{rew}\n'
+                objective = ('visit:advancement:' + entity[4:]) if entity.startswith('adv:') else f'kill:{entity}:{n}'
+                out += f'{qid}|{lvl}|{title}|{text}|{objective}|{rew}\n'
         open(fn, 'w', encoding='utf8').write(out)
         # quest-book group
         g = groups.get(mod)
@@ -253,7 +271,7 @@ def main():
                 last = sid
                 continue
             icon = None
-            ns_, nm_ = entity.split(':')
+            ns_, nm_ = entity.replace('adv:', '').split(':')
             icons = icons + [f'{ns_}:{nm_}_spawn_egg', f'{ns_}:spawn_egg_{nm_}']
             for c_ in icons:
                 if c_ in used:
@@ -273,7 +291,7 @@ def main():
             rs = ', '.join(reward(r.strip(), hid(mod, qid, 'r', str(k))) for k, r in enumerate(rew.split(',')))
             desc = ', '.join(q(x) for x in (text, '', '— ' + SIGNER.get(mod, DEFAULT_SIGNER)))
             g['quests'].append(marker + f'{{ id: "{sid}", title: {q(title)}, icon: "{icon}", x: @X@d, y: @Y@d, description: [{desc}], dependencies: ["{last}"], '
-                               f'tasks: [{{ id: "{tid}", type: "kill", entity: "{entity}", value: {n}L }}], rewards: [{rs}] }}')
+                               f'tasks: [{task_snbt(tid, entity, n)}], rewards: [{rs}] }}')
             last = sid
             added += 1
     json.dump(parts, open(PARTS, 'w', encoding='utf8'), ensure_ascii=False, indent=0)

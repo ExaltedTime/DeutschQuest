@@ -33,3 +33,5 @@ if __name__ == '__main__':
         '# trigger | level | title | text | question | answer | options (a/b/c/d) | rule DE | rule EN | reward'])
     run('lore_iss_magicfromtheeast', 'iss_magicfromtheeast', ['# Magic From The East: story entries (German, B2/C1). Facts: the mod\'s guide book, advancements, structures and loot tables from the jar; built by tools/content/build_lore.py.',
         '# trigger | level | title | text | question | answer | options (a/b/c/d) | rule DE | rule EN | reward'])
+    run('lore_netherman', 'netherman', ['# Cult of Azazel (netherman): story entries (German, B2/C1). Facts: advancements, language files, structure files, loot tables and item tooltips of the jar 1.1.4.12 and the Modrinth page; built by tools/content/build_lore.py.',
+        '# trigger | level | title | text | question | answer | options (a/b/c/d) | rule DE | rule EN | reward'])
