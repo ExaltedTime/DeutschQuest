@@ -200,6 +200,12 @@ public final class MyPlugin implements DeutschQuestPlugin {
 * **`bestiary.tsv`**, see FEATURES.md.
 * Not checked with LanguageTool, and not reviewed by a native speaker.
 
+## 3.10.0 additions
+* **Facts come from the mod jars.** `tools/content/beast_facts.py MODS_DIR BEASTS_TXT OUT` reads the jars (biome files, biome modifiers, tags, loot tables) and writes `bestiary_facts.tsv` (`id | biomes ; | loot items ;`, `*` = a biome filter too complex to list). `Bestiary` shows these facts in the notebook next to the hand-written text; `{@biome.<ns>.<path>}` and `{@item.<ns>.<path>}` tokens are translated on the client by `NotebookScreen.expand`.
+* **`bestiary.tsv`** is merged by id (269 hand-written rows); a row whose habitat could not be confirmed leaves the habitat empty.
+* **Story entries for Cataclysm, Mowzie's Mobs, Alex's Caves, Terramity, Born in Chaos, Call of Yucatán, Iron's Spells and ISS Magic from the East** are written by `tools/content/build_lore.py` from `tools/content/lore_<mod>.py` (the script also checks that no answer is copied from its text and that every text has at least 30 words). Running it overwrites those eight `lore/<mod>.tsv` files, so the generated structure templates of `gen_modded_structures.py` are no longer in them; do not run that script for these mods.
+* **Field-study quests** are rows of `tools/quests/content_quests.py`; running it appends them to `contracts/<mod>.tsv` and to `ftbquests/parts.json` (ids that exist are skipped). `contracts/call_of_yucutan.tsv` and `contracts/iss_magicfromtheeast.tsv` are new. Icons are picked from drops of the creature, falling back to its spawn egg.
+
 ## 3.9.1 additions
 
 * `focus_extra5.tsv`, `focus_extra6.tsv`, `practice_more.tsv` (about 360 exercises, see CHANGELOG), `vocab/c2_neu.tsv` (117 words), `bestiary.tsv` (149 creature texts), 34 more story entries for kill triggers.

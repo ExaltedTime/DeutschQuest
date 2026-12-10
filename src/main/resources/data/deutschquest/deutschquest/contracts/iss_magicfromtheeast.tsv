@@ -1,0 +1,6 @@
+# iss_magicfromtheeast: field-study work orders (German, B2/C1). Facts from the mod jar, see tools/quests/content_quests.py
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Gelehrter Wen|minecraft:librarian
+jiangshi|B2|Der hüpfende Untote|Der Jiangshi ist ein hüpfender Untoter der östlichen Mythologie. Er lässt Blutphiole, Jade, einen Jiangshi-Hut und faules Fleisch fallen. Bitte besiegen Sie zwei Jiangshi und halten Sie fest, wie sie sich fortbewegen.|kill:iss_magicfromtheeast:jiangshi:2|item:minecraft:emerald:4,xp:45
+daoist|B2|Der Zauberer des Ostens|Der Daoist ist ein Zauberer des Ostens. Er lässt Arkane Essenz, eine Schriftrolle und eine Symmetrie-Rune fallen. Bitte besiegen Sie einen Daoisten und bringen Sie die Rune zur Prüfung in die Akademie.|kill:iss_magicfromtheeast:taoist:1|item:minecraft:emerald:4,xp:45
+onmyoji|B2|Der Onmyoji|Der Onmyoji ist ein weiterer Zauberer des Ostens. Er lässt Arkane Essenz, eine Schriftrolle und eine Geister-Rune fallen. Bitte besiegen Sie einen Onmyoji und vergleichen Sie seine Beute mit der des Daoisten.|kill:iss_magicfromtheeast:onmyoji:1|item:minecraft:emerald:4,xp:45

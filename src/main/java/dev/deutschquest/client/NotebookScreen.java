@@ -73,6 +73,26 @@ public class NotebookScreen extends Screen {
         return s.startsWith("@") ? Component.translatable(s.substring(1)).getString() : s;
     }
 
+    /** Replaces inline "{@translation.key}" parts of a text by their translation; a key without a translation falls back to its readable last part. */
+    private static String expand(String text) {
+        if (!text.contains("{@")) {
+            return text;
+        }
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\{@([^}]+)\\}").matcher(text);
+        StringBuilder out = new StringBuilder();
+        while (m.find()) {
+            String key = m.group(1);
+            String shown = Component.translatable(key).getString();
+            if (shown.equals(key)) {
+                String last = key.substring(key.lastIndexOf('.') + 1).replace('_', ' ');
+                shown = last.isEmpty() ? key : Character.toUpperCase(last.charAt(0)) + last.substring(1);
+            }
+            m.appendReplacement(out, java.util.regex.Matcher.quoteReplacement(shown));
+        }
+        m.appendTail(out);
+        return out.toString();
+    }
+
     private int rows() {
         return Math.max(3, (bookH - 74) / 15);
     }
@@ -255,7 +275,7 @@ public class NotebookScreen extends Screen {
     /** Draws wrapped text and returns the y position under it. */
     private int wrapped(GuiGraphics g, String text, int x, int y, int w, int color) {
         int yy = y;
-        for (FormattedCharSequence line : font.split(Component.literal(text), w)) {
+        for (FormattedCharSequence line : font.split(Component.literal(expand(text)), w)) {
             g.drawString(font, line, x, yy, color, false);
             yy += 10;
         }

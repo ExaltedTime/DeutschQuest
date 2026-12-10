@@ -1,6 +1,6 @@
 # The quest book (FTB Quests)
 
-Since 3.5.0 every supported mod of the current list has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1629 quests in 46 chapters**; a chapter only appears when its mod is installed.
+Since 3.5.0 every supported mod of the current list has **its own chapter**, or shares a **group chapter** with other small mods (a mod that adds one or two biomes). The nine vanilla / DeutschQuest chapters stay as they were. With the whole reference pack the quest book holds **1703 quests in 46 chapters**; a chapter only appears when its mod is installed.
 
 ## Sidebar groups
 

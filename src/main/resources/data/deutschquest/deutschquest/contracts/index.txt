@@ -49,3 +49,5 @@ malum
 forbidden_arcanus
 cyberspace
 bloxysstructures
+call_of_yucutan
+iss_magicfromtheeast

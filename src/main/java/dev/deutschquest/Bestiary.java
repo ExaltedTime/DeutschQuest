@@ -49,6 +49,9 @@ public final class Bestiary {
 
     public static final Map<String, Beast> ALL = new LinkedHashMap<>();
     public static final Map<String, Text> TEXTS = new LinkedHashMap<>();
+    /** Facts read from the mod jars at build time (tools/content/beast_facts.py): where a creature spawns and what its loot table can hold. */
+    public record Facts(List<String> biomes, List<String> loot) {}
+    public static final Map<String, Facts> FACTS = new LinkedHashMap<>();
 
     /** Entities that are projectiles, effects or helpers rather than creatures (names like beam, bomb, ring, shockwave). */
     private static final java.util.regex.Pattern NOT_A_CREATURE = java.util.regex.Pattern.compile(
@@ -61,6 +64,7 @@ public final class Bestiary {
 
     public static void init(MinecraftServer server) {
         loadTexts();
+        loadFacts();
         ALL.clear();
         List<EntityType<?>> types = new ArrayList<>();
         for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) {
@@ -123,6 +127,44 @@ public final class Bestiary {
         } catch (Exception ex) {
             DeutschQuest.LOGGER.warn("Bestiary texts could not be read: {}", ex.toString());
         }
+    }
+
+    private static void loadFacts() {
+        FACTS.clear();
+        try (InputStream in = Bestiary.class.getResourceAsStream("/data/deutschquest/deutschquest/bestiary_facts.tsv")) {
+            if (in == null) {
+                return;
+            }
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) {
+                if (line.isBlank() || line.startsWith("#")) {
+                    continue;
+                }
+                String[] p = line.split("\\|", -1);
+                if (p.length == 3) {
+                    FACTS.put(p[0].trim(), new Facts(split(p[1]), split(p[2])));
+                }
+            }
+        } catch (Exception ex) {
+            DeutschQuest.LOGGER.warn("Bestiary facts could not be read: {}", ex.toString());
+        }
+    }
+
+    private static List<String> split(String s) {
+        List<String> out = new ArrayList<>();
+        for (String x : s.split(";")) {
+            if (!x.isBlank()) {
+                out.add(x.trim());
+            }
+        }
+        return out;
+    }
+
+    /** "{@key}" is translated by the client inside a text; the key of a biome is biome.namespace.path. */
+    private static String biomeToken(String biomeId) {
+        int c = biomeId.indexOf(':');
+        return "{@biome." + biomeId.substring(0, c) + "." + biomeId.substring(c + 1) + "}";
     }
 
     private static Map<String, List<Beast>> byMod() {
@@ -320,9 +362,16 @@ public final class Bestiary {
         Word w = Vocab.BY_MC.get(b.id());
         String modName = Platform.modName(b.ns());
         StringBuilder text = new StringBuilder();
+        Facts f = FACTS.get(b.id());
         if (t != null) {
             text.append(t.description());
-            if (!t.habitat().isEmpty()) {
+            if (f != null && !f.biomes().isEmpty() && !f.biomes().contains("*")) {
+                List<String> names = new ArrayList<>();
+                for (String biome : f.biomes()) {
+                    names.add(biomeToken(biome));
+                }
+                text.append("\n\nLebensraum (laut Spieldaten): ").append(String.join(", ", names));
+            } else if (!t.habitat().isEmpty()) {
                 text.append("\n\nLebensraum: ").append(t.habitat());
             }
         } else if (kills > 0) {
@@ -346,6 +395,18 @@ public final class Bestiary {
         }
         if (t != null && !t.tip().isEmpty() && kills > 0) {
             text.append("\n\nTipp: ").append(t.tip());
+        }
+        if (f != null && !f.loot().isEmpty() && kills > 0) {
+            List<String> names = new ArrayList<>();
+            for (String item : f.loot()) {
+                if (!item.equals("minecraft:air") && BuiltInRegistries.ITEM.containsKey(new ResourceLocation(item))) {
+                    String n = itemName(item);
+                    names.add(n.startsWith("@") ? "{" + n + "}" : n);
+                }
+            }
+            if (!names.isEmpty()) {
+                text.append("\n\nMögliche Beute (laut Spieldaten): ").append(String.join(", ", names));
+            }
         }
         String drops = "";
         if (kills > 0) {
