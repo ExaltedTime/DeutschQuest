@@ -58,9 +58,9 @@ Artikel-Tore and Wortjagd are real-time and keep running while their screen is o
 
 ## The bestiary (Bestiarium)
 
-The notebook has a **Bestiarium** chapter on its cover. Every living creature of every installed mod is in it, found by reading the game's registries (`Bestiary`), so modded creatures need no list: the reference pack gives 484 creatures from 16 mods. Like in Terraria the entries fill in as you play:
+The notebook has a **Bestiarium** chapter on its cover. Every living creature of every installed mod is in it, found by reading the game's registries (`Bestiary`), so modded creatures need no list: the reference pack gives 404 creatures from 16 mods. Like in Terraria the entries fill in as you play:
 
-* **Seen** (in sight within 24 blocks, or hit): name (the German word with article if the vocabulary has it, otherwise the game's own name), kind (Monster, Tier, Wassertier, Boss, ...), the mod, and the written description if there is one (53 hand-written texts for vanilla mobs in `bestiary.tsv`: description, habitat, tip). Unseen creatures show as `???`.
+* **Seen** (in sight within 24 blocks, or hit): name (the German word with article if the vocabulary has it, otherwise the game's own name), kind (Monster, Tier, Wassertier, Boss, ...), the mod, and the written description if there is one (149 hand-written texts in `bestiary.tsv`, vanilla mobs and creatures of a dozen mods: description, habitat, tip). Unseen creatures show as `???`.
 * **Defeated:** health points (and hearts), damage, armour, speed, size, how often you defeated it, the tip, and the **loot actually seen dropping** (not read from a loot table, so it is right for every mod). Creatures without a hand-written text get a generated line with their values.
 * A word list at the bottom of every entry (`die Lebenspunkte = health points`, `die Beute = loot`, the creature's own word) makes reading the bestiary practice.
 

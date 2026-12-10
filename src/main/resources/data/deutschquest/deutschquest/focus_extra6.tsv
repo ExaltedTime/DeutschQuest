@@ -1,0 +1,52 @@
+# 3.9.1: more focus-site exercises (presumptions, connectors, subjunctives, passive, nominal style). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|vermutung|Er ist nicht da. Er ____ wohl krank sein. (müssen)|muss||Starke Vermutung: muss + Infinitiv.|Expressing a presumption.
+B2|vermutung|Das Licht brennt noch. Sie ____ noch wach sein. (dürfte)|dürfte||Vorsichtige Vermutung: dürfte.|Expressing a presumption.
+B2|vermutung|Sie ____ schon abgereist sein, denn ihr Zimmer ist leer. (müssen)|muss||Vermutung über die Vergangenheit: muss + Infinitiv Perfekt.|Expressing a presumption.
+B2|vermutung|Der Zug ____ Verspätung haben. (können)|könnte||Mögliche Vermutung: könnte.|Expressing a presumption.
+B2|vermutung|Er ____ den Schlüssel verloren haben. (wohl)|wohl||„wohl“ drückt eine Vermutung aus.|Expressing a presumption.
+B2|vermutung|Es klingelt. Das ____ der Postbote sein. (dürfte)|dürfte||Vorsichtige Vermutung.|Expressing a presumption.
+B2|vermutung|Der Weg ist matschig. Es ____ letzte Nacht geregnet haben. (müssen)|muss||Vermutung über Vergangenes.|Expressing a presumption.
+B2|vermutung|Sie hat nicht geantwortet. Sie ____ vielleicht noch schlafen. (können)|könnte||Möglichkeit.|Expressing a presumption.
+B2|konnektor|Er hat hart gearbeitet. ____ hat er die Prüfung bestanden. (deshalb/obwohl)|Deshalb|Deshalb/Obwohl/Weil/Falls|„deshalb“ leitet die Folge ein; Verb an Position 2.|Connector.
+B2|konnektor|Das Wetter war schlecht, ____ gingen wir wandern. (trotzdem/deshalb)|trotzdem|trotzdem/deshalb/weil/damit|„trotzdem“ = Gegensatz.|Connector.
+B2|konnektor|Ich lerne Deutsch, ____ ich in Wien studieren kann. (damit/weil)|damit|damit/weil/obwohl/ob|Zweck: damit.|Connector.
+B2|konnektor|____ er krank war, kam er zur Arbeit. (Obwohl/Weil)|Obwohl|Obwohl/Weil/Damit/Falls|Gegensatz: obwohl.|Connector.
+B2|konnektor|Er arbeitet nicht nur viel, ____ auch gründlich. (sondern/aber)|sondern|sondern/aber/doch/oder|nicht nur … sondern auch.|Connector.
+B2|konnektor|Sie bleibt zu Hause, ____ sie sich ausruhen kann. (damit/obwohl)|damit|damit/obwohl/falls/nachdem|Zweck: damit.|Connector.
+B2|konnektor|Er ist reich, ____ unglücklich. (aber/weil)|aber|aber/weil/dass/ob|Gegensatz mit „aber“.|Connector.
+B2|konnektor|____ du fertig bist, rufst du mich an. (Sobald/Obwohl)|Sobald|Sobald/Obwohl/Weil/Ob|zeitlich: sobald.|Connector.
+B2|konnektor|Er blieb, ____ er müde war. (obwohl/damit)|obwohl|obwohl/damit/weil/falls|Gegensatz.|Connector.
+B2|konnektor|Wir gehen schwimmen, ____ es nicht regnet. (vorausgesetzt, dass/obwohl)|vorausgesetzt, dass|vorausgesetzt, dass/obwohl/damit/seit|Bedingung.|Connector.
+B2|konnektor|Ich habe keine Zeit, ____ kann ich nicht kommen. (deswegen/obwohl)|deswegen|deswegen/obwohl/weil/falls|Folge.|Connector.
+B2|konnektor|____ ich ihn kenne, vertraue ich ihm. (Weil/Obwohl)|Weil|Weil/Obwohl/Damit/Falls|Grund.|Connector.
+B2|konjunktiv2|Wenn er mehr Zeit ____, würde er reisen. (haben)|hätte||Konjunktiv II von haben: hätte.|Subjunctive II.
+B2|konjunktiv2|Wenn ich du ____, würde ich es tun. (sein)|wäre||Konjunktiv II von sein: wäre.|Subjunctive II.
+B2|konjunktiv2|Ich ____ gern ein Eis. (möchten)|möchte||Höflicher Wunsch.|Subjunctive II.
+B2|konjunktiv2|Wenn es nicht so kalt ____, gingen wir spazieren. (sein)|wäre||Irreal: wäre.|Subjunctive II.
+B2|konjunktiv2|Er tut, ____ er alles wüsste. (als ob)|als ob||als ob + Konjunktiv II.|Subjunctive II.
+B2|konjunktiv2|Wenn ich ein Vogel ____, könnte ich fliegen. (sein)|wäre||Irreal.|Subjunctive II.
+C1|konjunktiv2|Er ____ es getan, wenn er gekonnt hätte. (haben)|hätte||Irreale Vergangenheit.|Subjunctive II.
+C1|konjunktiv1|Er sagt, er ____ müde. (sein)|sei||Indirekte Rede: Konjunktiv I.|Reported speech.
+C1|konjunktiv1|Der Arzt sagte, der Patient ____ stabil. (sein)|sei||Indirekte Rede: Konjunktiv I.|Reported speech.
+C1|konjunktiv1|Sie behauptet, sie ____ nichts gewusst. (haben)|habe||Indirekte Rede: Konjunktiv I.|Reported speech.
+C1|konjunktiv1|Er meinte, er ____ morgen kommen. (können)|könne||Indirekte Rede: Konjunktiv I.|Reported speech.
+C1|konjunktiv1|Sie erklärte, sie ____ gern mit. (kommen)|komme||Indirekte Rede: Konjunktiv I.|Reported speech.
+C1|konjunktiv1|Er sagte, die Wirtschaft ____ sich erholt. (haben)|habe||Indirekte Rede: Konjunktiv I.|Reported speech.
+C1|konjunktiv1|Die Zeitung berichtet, der Minister ____ zurückgetreten. (sein)|sei||Indirekte Rede: Konjunktiv I.|Reported speech.
+B2|passiv|Das Essen ____ jetzt serviert. (werden)|wird||Vorgangspassiv Präsens.|Passive.
+B2|passiv|Das Haus ____ vor drei Jahren renoviert. (werden)|wurde||Präteritum Passiv.|Passive.
+B2|passiv|Der Brief ist schon ____ worden. (schreiben)|geschrieben||Perfekt Passiv: ist geschrieben worden.|Passive.
+B2|passiv|Die Aufgaben müssen heute noch ____ werden. (erledigen)|erledigt||Modal + Passiv.|Passive.
+B2|passiv|Der Zug ____ von einem Techniker repariert. (werden)|wird||Präsens Passiv.|Passive.
+B2|passiv|Das Fenster ist ____. (öffnen, Zustand)|geöffnet||Zustandspassiv: ist geöffnet.|Passive.
+B2|passiv|Das Museum ____ montags geschlossen. (sein)|ist||Zustandspassiv: ist geschlossen.|Passive.
+B2|passiv|Hier ____ nicht geraucht. (dürfen/werden)|darf||Passiv mit Modalverb: darf nicht geraucht werden.|Passive.
+B2|passiv|Es ____ viel gelacht. (werden)|wurde||Unpersönliches Passiv.|Passive.
+B2|passiv|Der Vertrag soll morgen ____ werden. (unterschreiben)|unterschrieben||Modal + Passiv.|Passive.
+C1|nominal|Er sprach laut, um gehört zu werden. → Er sprach laut, damit man ihn ____. (hören)|hört||Zweck.|Nominal style.
+C1|nominal|Nach der Ankunft des Zuges … = Nachdem der Zug ____ ist, … (ankommen)|angekommen||Nominalisierung → Nebensatz.|Nominal style.
+C1|nominal|Bei Regen fällt das Fest aus. = Wenn es ____, fällt das Fest aus. (regnen)|regnet||Konditional.|Nominal style.
+C1|nominal|Er hat die Prüfung bestanden. → Das Bestehen der Prüfung ____ ihn froh. (machen)|machte||Nominalstil.|Nominal style.
+C1|nominal|Wir führen eine Besprechung durch. = Wir ____ etwas. (besprechen)|besprechen||Nominalstil → Verb.|Nominal style.
+C1|nominal|Sie nimmt Rücksicht auf andere. = Sie ist ____. (rücksichtsvoll)|rücksichtsvoll||Funktionsverbgefüge → Adjektiv.|Nominal style.

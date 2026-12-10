@@ -52,3 +52,99 @@ minecraft:frog|Der Frosch frisst kleine Schleime und lässt Froschlicht fallen. 
 minecraft:allay|Der Allay ist ein kleiner, hilfsbereiter Geist, der Dinge sammelt, die seinem Besitzer gefallen, und gern Musik hört. Manche sitzen als Gefangene in Käfigen.|Plünderer-Außenposten und Waldanwesen|Gib ihm einen Gegenstand und er sucht danach.
 minecraft:camel|Das Kamel trägt zwei Reiter und kann kurz sprinten. Es hält lange durch.|Wüstendörfer|Mit Kakteen lässt es sich füttern.
 minecraft:sniffer|Der Schnüffler gräbt alte Samen aus. Sein feiner Geruchssinn findet Samen, die vor langer Zeit verloren gingen.|Warme Ozeanruinen|Gib ihm Zeit, er buddelt langsam.
+minecraft:cod|Der Kabeljau schwimmt in Schwärmen durch kalte Meere und Flüsse. Er ist harmlos und eine einfache Nahrungsquelle für Taucher und Angler.|Kalte Ozeane und Flüsse|Gebraten sättigt er mehr als roh.
+minecraft:salmon|Der Lachs schwimmt gegen die Strömung, um flussaufwärts zu laichen. Wer ihn fängt, bekommt eine nahrhafte Mahlzeit.|Flüsse und kalte Ozeane|Ein Eimer fängt ihn lebendig.
+minecraft:pufferfish|Der Kugelfisch bläht sich auf, sobald ihm jemand zu nahe kommt, und vergiftet dann den Angreifer. Sein Gift ist Grundstoff für Wassertränke.|Warme Ozeane|Iss ihn nie roh, wenn du dein Leben liebst.
+minecraft:tropical_fish|Der Tropenfisch glänzt in vielen Farben und Mustern. Er lebt in Schwärmen in den warmen Korallenriffen.|Warme Ozeane und Riffe|Mit einem Eimer lässt er sich für ein Aquarium fangen.
+minecraft:glow_squid|Der Leuchttintenfisch schwebt in den dunklen Höhlen unter dem Meeresspiegel und leuchtet sanft. Seine Tinte lässt Schilder erstrahlen.|Unterwasserhöhlen|Mit seiner Tinte kann man Schilder zum Leuchten bringen.
+minecraft:donkey|Der Esel ist genügsam und trägt Taschen voller Vorräte. Er ist langsamer als das Pferd, aber ausdauernd.|Ebenen und Dörfer|Mit einer Kiste kann er Gepäck befördern.
+minecraft:mule|Das Maultier ist eine Kreuzung aus Pferd und Esel. Es kann nicht gezüchtet werden, ist aber robust und trägt viel.|Entsteht durch Züchtung von Pferd und Esel|Es lässt sich satteln und beladen.
+minecraft:rabbit|Das Kaninchen hoppelt durch Wüsten, Wälder und Schneelandschaften. Sein Fell ändert sich mit der Umgebung, und es flieht vor jedem Raubtier.|Wüsten, Taiga und verschneite Gebiete|Eine Karotte lockt es an.
+minecraft:parrot|Der Papagei sitzt auf der Schulter seines Besitzers und ahmt die Geräusche der Umgebung nach. Er tanzt, sobald Musik spielt.|Dschungel|Mit Samen lässt er sich zähmen.
+minecraft:ocelot|Der Ozelot streift scheu durch den Dschungel. Wer Fisch in der Hand hält und ruhig bleibt, kann ihn zu einer Hauskatze machen.|Dschungel|Bewege dich langsam und gib ihm rohen Fisch.
+minecraft:goat|Die Ziege springt mühelos auf steile Berghänge und rammt alles, was ihr im Weg steht. Ihr Horn ist ein Instrument.|Gebirge und Berggipfel|Weiche ihrem Rammstoß rechtzeitig aus.
+minecraft:mooshroom|Die Pilzkuh lebt nur auf Pilzinseln. Sie gibt Pilzsuppe und lässt sich mit einer Schere in eine gewöhnliche Kuh verwandeln.|Pilzinseln|Mit einer Schüssel erhältst du Pilzsuppe.
+minecraft:magma_cube|Der Magmawürfel hüpft durch die Lavahöhlen des Nether und zerfällt wie der Schleim in kleinere Stücke. Seine Creme macht dich feuerfest.|Basaltdeltas und Netherfestungen|Greife mit Wasser oder Feuerschutz an.
+minecraft:elder_guardian|Der Große Wächter ist der Anführer der Ozeanmonumente. Er verursacht Müdigkeit, die das Abbauen fast unmöglich macht.|Ozeanmonumente|Nimm Milch mit, denn sie hebt den Effekt auf.
+minecraft:zoglin|Der Zoglin ist ein Hoglin, der in der Oberwelt zu einem Zombie wurde. Er greift alles an, was sich bewegt.|Entsteht, wenn ein Hoglin in die Oberwelt gerät|Kämpfe mit Abstand und schlage ihn zurück.
+minecraft:piglin_brute|Der Piglin-Brutalo bewacht die Bastionsruinen und greift jeden an, auch wenn man Gold trägt. Er schwingt eine Goldaxt.|Bastionsruinen|Bereite dich gut vor und halte den Schild hoch.
+minecraft:zombified_piglin|Der Zombie-Piglin ist friedlich, bis man ihn schlägt. Dann greift die ganze Gruppe an.|Die Oberwelt-Portale und das Netherödland|Lass ihn in Ruhe, wenn du allein bist.
+minecraft:vex|Der Plagegeist fliegt durch Wände und greift mit einem Schwert an. Der Magier ruft ihn zu Hilfe. Er löst sich nach kurzer Zeit auf.|Von Magiern gerufen|Besiege den Magier, dann verschwinden sie.
+minecraft:illusioner|Der Illusionist erschafft Doppelgänger und macht den Spieler blind. Er ist in der normalen Welt nicht zu finden, nur in besonderen Abenteuern.|Nur durch Befehle oder in Abenteuerkarten|Tränke gegen Blindheit helfen.
+minecraft:wandering_trader|Der fahrende Händler zieht mit zwei Lamas von Ort zu Ort und verkauft seltene Dinge. Nachts trinkt er einen Unsichtbarkeitstrank.|Überall in der Oberwelt|Schütze ihn vor Zombies, dann kommt er wieder.
+minecraft:zombie_villager|Der Zombie-Dorfbewohner war einmal ein Mensch. Mit einem goldenen Apfel und einem Schwächetrank kann man ihn heilen.|Oberwelt bei Nacht|Heile ihn, dann gibt der Dorfbewohner bessere Preise.
+minecraft:skeleton_horse|Das Skelettpferd erscheint bei Gewitter und trägt einen Reiter, der eine Falle auslöst. Gezähmt ist es ein ausdauerndes Reittier.|Gewitter und Moore|Setze einen Blitzableiter in der Nähe ein.
+minecraft:zombie_horse|Das Zombiepferd ist ein untoter Begleiter. In der normalen Welt kommt es nur durch Befehle vor.|Nur durch Befehle|Es lässt sich nicht zähmen, aber reiten.
+minecraft:tadpole|Die Kaulquappe schwimmt im flachen Wasser und wird nach einiger Zeit zu einem Frosch. Der Frosch frisst sie gern.|Sümpfe und Mangroven|Mit einem Eimer kann man sie fangen.
+minecraft:trader_llama|Das Händlerlama begleitet den fahrenden Händler und trägt seine Waren. Wird der Händler angegriffen, wehren sich die Lamas.|Beim fahrenden Händler|Greife die Lamas nicht an, sonst spucken sie.
+minecraft:giant|Der Riese ist ein riesiger Zombie, den es in der normalen Welt nicht gibt. Er ist nur für Spielleiter mit Befehlen erreichbar.|Nur durch Befehle|Er ist nicht für den Alltag gedacht.
+mowziesmobs:foliaath|Der Foliaath ist eine fleischfressende Pflanze, die an einem Ort festgewachsen ist. Wer ihren Biss spürt, vergisst ihn nicht so schnell. Sie wächst im Dschungel.|Dschungel|Bleibe außerhalb der Reichweite ihrer Zähne.
+mowziesmobs:baby_foliaath|Der junge Foliaath ist klein und harmlos. Er knabbert an allem, was er erreicht, wächst aber zu einer gefährlichen Pflanze heran.|Dschungel|Er ist leicht zu besiegen, solange er klein ist.
+mowziesmobs:ferrous_wroughtnaut|Der Eisenwächter ist ein schwer gepanzerter Gegner mit einer riesigen Axt. Wer ihm den Rücken zukehrt, spürt seine Wucht.|Eisenwächter-Kammern|Weiche seinen Axtschlägen seitlich aus.
+mowziesmobs:umvuthana|Die Umvuthana tragen Masken und dienen ihrem Sonnenhäuptling. Sie leben in Dörfern und beschwören die Kraft der Sonne.|Sonnentempel und Dörfer|Gehe vorsichtig vor, denn sie kämpfen im Rudel.
+mowziesmobs:umvuthi|Der Umvuthi ist der große Sonnenhäuptling der Umvuthana. Er ruft Feuer und Sonne herbei und verteidigt sein Volk.|Sonnentempel|Besiege ihn zu zweit oder mit guter Rüstung.
+mowziesmobs:frostmaw|Der Frostmaw ist ein gewaltiges Eiszeittier und der Herrscher der gefrorenen Gletscher. Sein Brüllen lässt den Schnee beben.|Gletscher und Eisberge|Bring Feuerschutz und Heilung mit.
+mowziesmobs:grottol|Der Grottol ist ein steinernes Wesen, das tief in den Höhlen schläft. Er ist neugierig auf Erze und frisst sie manchmal.|Höhlen|Lass ihn in Ruhe, wenn du das Erz behalten willst.
+mowziesmobs:naga|Die Naga ist eine geschmeidige Schlangenfrau, die in Feuchtgebieten haust. Sie bewegt sich schnell und beißt hart.|Feuchtgebiete|Bleibe in Bewegung und nutze Fernwaffen.
+mowziesmobs:sculptor|Der Bildhauer prüft Besucher in der Wüste. Wer seine Prüfung besteht, erhält eine Belohnung.|Wüstentempel|Nimm dir Zeit und beobachte seine Muster.
+mowziesmobs:lantern|Die Laterne schwebt durch dunkle Höhlen und leuchtet. Sie ist harmlos und weist den Weg.|Dunkle Höhlen|Folge ihrem Licht, wenn du dich verirrt hast.
+alexscaves:teletor|Der Teletor ist ein magnetisches Wesen, das sich blitzschnell an einen anderen Ort versetzt. Seine Kräfte stammen vom Magnetfeld der Höhle.|Magnetische Höhlen|Halte Abstand, denn er taucht plötzlich neben dir auf.
+alexscaves:magnetron|Der Magnetron bewegt sich unter dem Einfluss seiner Magnetfelder. Er zieht Metall an und stößt es wieder ab.|Magnetische Höhlen|Trage keine Rüstung aus Eisen, wenn du ihn bekämpfst.
+alexscaves:subterranodon|Der Subterranodon ist ein fliegender Dinosaurier, der in den Urzeithöhlen kreist. Er fängt Fische und kleine Tiere.|Urzeithöhlen|Er lässt sich mit Fisch anlocken.
+alexscaves:vallumraptor|Der Vallumraptor jagt im Rudel. Seine schnellen Beine und scharfen Krallen machen ihn für Einzelgänger gefährlich.|Urzeithöhlen|Kämpfe mit dem Rücken zur Wand.
+alexscaves:grottoceratops|Der Grottoceratops ist ein gepanzerter Pflanzenfresser mit Hörnern. Er ist friedlich, solange man seine Herde in Ruhe lässt.|Urzeithöhlen|Greife nie eine Herde an.
+alexscaves:tremorsaurus|Der Tremorsaurus ist ein gewaltiger Jäger der Urzeit. Sein Biss ist stark, und seine Schritte lassen den Boden beben.|Urzeithöhlen|Ein Köder aus Fleisch lenkt ihn ab.
+alexscaves:luxtructosaurus|Der Luxtructosaurus ist der Herrscher der Urzeit, ein riesiger Räuber, der alles überragt. Selbst erfahrene Abenteurer meiden ihn.|Urzeithöhlen|Nähere dich ihm nur mit voller Ausrüstung.
+alexscaves:atlatitan|Der Atlatitan ist ein riesiger, langhalsiger Pflanzenfresser. Er ist friedlich, aber seine Größe macht ihn zu einem gefährlichen Nachbarn.|Urzeithöhlen|Bleibe nicht unter seinen Füßen stehen.
+alexscaves:nucleeper|Der Nucleeper ist ein Creeper der radioaktiven Höhlen. Seine Explosion verstrahlt das Gelände.|Radioaktive Höhlen|Trage einen Schutz und halte Abstand.
+alexscaves:brainiac|Der Brainiac ist ein radioaktives Wesen, das mit seinen Tentakeln greift. Er lebt in Höhlen voller Strahlung.|Radioaktive Höhlen|Meide seine Reichweite.
+alexscaves:hullbreaker|Der Rumpfbrecher ist ein riesiger Tiefseefisch, der Schiffe zerstört und Taucher verschlingt.|Tiefsee-Höhlen|Meide die Tiefsee ohne Atemtrank.
+alexscaves:deep_one|Die Tiefen sind Wesen der dunklen Meere, die in Gruppen angreifen. Ihre Herkunft ist rätselhaft.|Tiefsee|Greife sie nur an Land an.
+alexscaves:forsaken|Der Verlassene ist ein gewaltiger Wächter der Dunkelheit. Er greift jeden an, der seine Höhle betritt.|Dunkle Höhlen|Bring viel Licht mit.
+alexscaves:gummy_bear|Der Gummibär ist ein süßes Wesen der Zuckerlandschaften. Er ist freundlich, aber manche seiner Verwandten sind es nicht.|Zuckerhöhlen|Mit Süßigkeiten lässt er sich anlocken.
+alexscaves:gingerbread_man|Der Lebkuchenmann spaziert durch die Zuckerlandschaft und erschreckt Besucher. Er zerbröselt, wenn er besiegt wird.|Zuckerhöhlen|Ein Schlag genügt oft.
+cataclysm:ignis|Der Ignis ist der Wächter der Seelenschmiede. Er schwingt ein riesiges Schwert und verbrennt, was ihm in den Weg kommt.|Seelenschmiede im Nether|Bring Feuerschutz mit und halte Abstand.
+cataclysm:the_harbinger|Der Herold ist ein mechanischer Wächter, der Energie sammelt. Er schießt Strahlen auf alles, was sich nähert.|Wüstenruinen|Weiche seinen Strahlen im Zickzack aus.
+cataclysm:netherite_monstrosity|Das Netherit-Ungeheuer ist ein glühender Koloss aus Netherit. Es bewacht die Seelenschmiede und schmettert Gegner zu Boden.|Seelenschmiede|Kämpfe nur mit bester Ausrüstung.
+cataclysm:ender_guardian|Der Ender-Wächter bewacht das Ende. Er ist schnell und schwer zu treffen.|Im Ende|Halte den Schild hoch.
+cataclysm:ancient_remnant|Der Uralte Überrest ist ein Wächter des Wüstenlandes, der aus Sand erwacht. Er hat gewaltige Kräfte.|Wüstenruinen|Lass dich nicht in die Enge treiben.
+cataclysm:the_leviathan|Der Leviathan ist ein riesiges Meereswesen, das die versunkene Stadt beherrscht. Er verschlingt alles, was ihm zu nahe kommt.|Versunkene Stadt|Bring genug Luft mit.
+cataclysm:scylla|Skylla ist eine gewaltige Meereshexe, die Stürme herbeiruft. Wer ihr entgegentritt, braucht Mut und Geduld.|Ozean|Nutze Blitzableiter gegen ihre Blitze.
+cataclysm:draugr|Der Draugr ist ein untoter Seemann, der auf gesunkenen Schiffen umgeht. Er trägt rostige Waffen.|Schiffswracks|Greife ihn an, bevor er sein Schwert hebt.
+cataclysm:koboleton|Der Koboleton ist ein kleines Skelett aus dem Wüstenlabyrinth. Er ist klein, aber flink und listig.|Wüstenruinen|Er fällt schon bei wenigen Schlägen.
+cataclysm:wadjet|Der Wadjet ist ein Wächter der Wüstenpyramide. Er ist giftig und schnell.|Wüstenruinen|Nimm Milch gegen das Gift mit.
+cataclysm:maledictus|Der Maledictus ist ein verfluchter Geist, der durch Ruinen spukt. Wer ihn besiegt, nimmt etwas von seiner Macht mit.|Verfluchte Ruinen|Greife aus der Ferne an.
+cataclysm:ender_golem|Der Endergolem ist ein steinerner Wächter des Ende-Gebiets. Er ist langsam, aber sehr stark.|Ende-Ruinen|Lass dich nicht von seinen Schlägen treffen.
+cataclysm:deepling|Der Tiefling ist ein Bewohner der Tiefsee-Ruinen. Er sieht im Dunkeln und jagt in Gruppen.|Tiefsee-Ruinen|Benutze Licht, um ihn zu blenden.
+irons_spellbooks:pyromancer|Der Pyromant ist ein Feuermagier, der Feuerbälle schleudert und Brände legt. Er lebt in verlassenen Türmen.|Magiertürme und Ruinen|Nimm Wasser mit.
+irons_spellbooks:cryomancer|Der Kryomant ist ein Eismagier, der Gegner einfriert. Seine Zauber verlangsamen jeden, der ihn bekämpft.|Magiertürme|Trage warme Rüstung.
+irons_spellbooks:necromancer|Der Nekromant ruft Skelette und Zombies zu Hilfe. Er bleibt meist im Hintergrund und lässt andere kämpfen.|Ruinen und Verliese|Töte ihn zuerst.
+irons_spellbooks:dead_king|Der Tote König ist der Herrscher der Katakomben. Er ruft seine Diener zurück und kämpft mit dunkler Magie.|Katakomben|Zerstöre zuerst seine Diener.
+irons_spellbooks:priest|Der Priester heilt seine Verbündeten und stärkt sie mit Segen. Man sollte ihn zuerst ausschalten.|Zitadellen und Tempel|Greife ihn zuerst an.
+irons_spellbooks:apothecarist|Der Apotheker braut Tränke und wirft sie auf seine Gegner. Er ist schwach im Nahkampf.|Magierhütten|Komme nahe heran, bevor er wirft.
+legendarycreatures:mantis|Die Gottesanbeterin lauert regungslos im hohen Gras und schlägt blitzschnell zu. Sie ist im Nahkampf gefährlich.|Wiesen und Wälder|Greife sie von hinten an.
+legendarycreatures:scorpion|Der Skorpion lebt in der Wüste und sticht mit einem giftigen Stachel zu. Tagsüber versteckt er sich im Sand.|Wüsten|Ein Gegenmittel gegen Gift ist hilfreich.
+legendarycreatures:hound|Der Hund ist ein treuer Begleiter und Jäger. Er folgt seinem Besitzer und warnt vor Gefahren.|Wälder und Dörfer|Gib ihm Knochen, um ihn zu zähmen.
+legendarycreatures:scarecrow|Die Vogelscheuche steht still auf dem Feld, bis jemand zu nahe kommt. Dann erwacht sie zum Leben.|Felder|Brenne sie nieder, sie ist leicht entflammbar.
+legendarycreatures:peacock_spider|Die Pfauenspinne tanzt vor ihrer Beute und zeigt ihr buntes Muster. Sie ist klein, aber giftig.|Wüsten|Beobachte ihren Tanz und halte Abstand.
+legendarycreatures:ladybug|Der Marienkäfer ist ein harmloses, buntes Insekt, das Blattläuse frisst. Er bringt angeblich Glück.|Wiesen und Gärten|Lass ihn in Ruhe, er schadet nicht.
+legendarycreatures:butterfly|Der Schmetterling flattert über die Blumen und sammelt Nektar. Er ist ein friedlicher Anblick.|Wiesen und Wälder|Er verschwindet bei der kleinsten Berührung.
+opposing_force:dicer|Der Würfler ist ein Wesen aus Metall, das scharfe Klingen schleudert. Wer ihm den Rücken zukehrt, hat schon verloren.|Gebirge|Benutze einen großen Schild.
+opposing_force:skyvern|Der Himmelswurm ist ein langes Wesen aus vielen Gliedern, das über den Wolken kreist. Jedes Glied muss fallen, bevor der Kopf verwundbar wird.|Hoher Himmel|Fernwaffen sind hier unverzichtbar.
+opposing_force:volt|Der Volt ist ein elektrisches Wesen, das Funken versprüht. Wer ihn berührt, bekommt einen Schlag.|Gewitterlandschaften|Trage Gummi oder Holz, kein Metall.
+opposing_force:terror|Der Schrecken ist ein riesiges Wesen, das aus dem Nichts auftaucht und Angst verbreitet.|Dunkle Höhlen|Behalte einen kühlen Kopf.
+born_in_chaos_v1:decaying_zombie|Der verwesende Zombie ist ein Untoter, dessen Körper langsam zerfällt. Er ist zäher als der gewöhnliche Zombie.|Verfluchte Wälder|Nutze Feuer gegen ihn.
+born_in_chaos_v1:skeleton_thrasher|Der Skelett-Drescher schwingt wild zwei Knochenwaffen. Er ist schnell und gefährlich im Nahkampf.|Dunkle Wälder|Behalte Abstand und nutze einen Bogen.
+born_in_chaos_v1:pumpkin_bomb|Die Kürbisbombe rollt auf Spieler zu und explodiert. Sie sieht lustig aus, ist aber tödlich.|Feldmarken bei Nacht|Schieße sie aus der Ferne ab.
+born_in_chaos_v1:phantom_creeper|Der Phantom-Creeper erscheint und verschwindet. Er ist schwer zu erkennen, aber nicht weniger gefährlich als sein Verwandter.|Nächtliche Wälder|Horche auf das Zischen.
+born_in_chaos_v1:krampus|Der Krampus ist ein gehörntes Winterwesen, das böse Kinder holt. Er tritt nur in der Weihnachtszeit auf.|Verschneite Gebiete|Er greift Böse an, nicht Nette.
+born_in_chaos_v1:nightmare_stalker|Der Alptraum-Jäger schleicht sich im Dunkeln an seine Opfer heran. Man hört ihn kaum.|Dunkle Gebiete|Licht und ein offener Blick helfen.
+born_in_chaos_v1:mother_spider|Die Spinnenmutter bewacht ihre Brut. Wer ihrem Nest zu nahe kommt, spürt ihren Zorn.|Spinnennester|Bringe Feuer mit.
+call_of_yucutan:ah_puch|Ah Puch ist der Gott des Todes. Seine Macht ist gewaltig, und sein Anblick lässt die Luft gefrieren.|Maya-Ruinen|Bereite dich gründlich vor.
+call_of_yucutan:kukulkan|Kukulkan ist die gefiederte Schlange, ein mächtiger Wächter alter Tempel. Er verteidigt die Geheimnisse seines Volkes.|Maya-Tempel|Nutze Pfeile aus sicherer Entfernung.
+call_of_yucutan:chaac|Chaac ist der Regengott der Maya. Er beherrscht Blitz und Regen und verteidigt seine Tempel.|Maya-Tempel|Ein Gewitterschutz hilft.
+terramity:duskrok|Der Duskrok ist ein steinerner Wächter der Dämmerung. Seine Schläge sind hart, seine Haut aus Fels.|Dunkle Höhlen|Bringe starke Waffen mit.
+terramity:gob|Der Gob ist ein riesiger Boss aus Terramity. Er ist stark, hartnäckig und sehr zäh.|Boss-Arenen|Bereite dich lange vor.
+terramity:uvogre|Der Uvogre ist ein riesiger Oger, der mit gewaltigen Fäusten zuschlägt. Er ist langsam, aber stark.|Bergregionen|Weiche seinen Schlägen aus.
+terramity:cave_gnome|Der Höhlengnom ist ein kleiner Bewohner der Höhlen, der Schätze sammelt. Er ist scheu und flieht vor Gefahr.|Höhlen|Er lässt manchmal etwas fallen.
+terramity:blue_fairy|Die blaue Fee schwebt als Lichtpunkt durch die Nacht. Sie ist friedlich und leuchtet sanft.|Nachtwälder|Sie ist hilfreich, nicht gefährlich.

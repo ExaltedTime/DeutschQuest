@@ -199,3 +199,8 @@ public final class MyPlugin implements DeutschQuestPlugin {
 * **`vocab/c1_neu.tsv`** (23 words; most of the first 100 candidates were already in the vocabulary, which is why it is small).
 * **`bestiary.tsv`**, see FEATURES.md.
 * Not checked with LanguageTool, and not reviewed by a native speaker.
+
+## 3.9.1 additions
+
+* `focus_extra5.tsv`, `focus_extra6.tsv`, `practice_more.tsv` (about 360 exercises, see CHANGELOG), `vocab/c2_neu.tsv` (117 words), `bestiary.tsv` (149 creature texts), 34 more story entries for kill triggers.
+* Rewrite exercises (`umformung`) accept several answers separated by `/`; a duplicate exercise (same topic, passage, prompt and first answer) stops the game from loading, so run the unit tests after adding rows.

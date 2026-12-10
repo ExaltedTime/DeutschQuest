@@ -50,6 +50,11 @@ public final class Bestiary {
     public static final Map<String, Beast> ALL = new LinkedHashMap<>();
     public static final Map<String, Text> TEXTS = new LinkedHashMap<>();
 
+    /** Entities that are projectiles, effects or helpers rather than creatures (names like beam, bomb, ring, shockwave). */
+    private static final java.util.regex.Pattern NOT_A_CREATURE = java.util.regex.Pattern.compile(
+            "(^|_)(beam|bomb|ring|projectile|shockwave|black_hole|supernova|visual|blast|kamehameha|galick|seat|summon|dormant|winch|dummy|marker|hand|turret|"
+                    + "copy|assistant|minion|controlled|not_despawn|head|laser|puzzle|statue|book|debug|cloud|vortex|entity)($|_)");
+
     private Bestiary() {}
 
     // ------------------------------------------------------------------ setup
@@ -67,7 +72,8 @@ public final class Bestiary {
             try {
                 @SuppressWarnings("unchecked")
                 EntityType<? extends LivingEntity> lt = (EntityType<? extends LivingEntity>) t;
-                if (id.equals("minecraft:player") || id.equals("minecraft:armor_stand") || !DefaultAttributes.hasSupplier(lt)) {
+                if (id.equals("minecraft:player") || id.equals("minecraft:armor_stand") || !DefaultAttributes.hasSupplier(lt)
+                        || NOT_A_CREATURE.matcher(key.getPath()).find()) {
                     continue;
                 }
                 AttributeSupplier a = DefaultAttributes.getSupplier(lt);
@@ -75,9 +81,17 @@ public final class Bestiary {
                 double dmg = a.hasAttribute(Attributes.ATTACK_DAMAGE) ? a.getBaseValue(Attributes.ATTACK_DAMAGE) : -1;
                 double armor = a.hasAttribute(Attributes.ARMOR) ? a.getBaseValue(Attributes.ARMOR) : 0;
                 double speed = a.hasAttribute(Attributes.MOVEMENT_SPEED) ? a.getBaseValue(Attributes.MOVEMENT_SPEED) : 0;
+                if (hp <= 0 || (t.getCategory() == MobCategory.MISC && hp < 100)) {
+                    continue; // helpers and effects
+                }
                 ALL.put(id, new Beast(id, key.getNamespace(), t.getCategory(), hp, dmg, armor, speed, t.getWidth(), t.getHeight()));
             } catch (Throwable ex) {
                 DeutschQuest.LOGGER.debug("Bestiary: skipped {} ({})", id, ex.toString());
+            }
+        }
+        if (System.getProperty("dq.test") != null) {
+            for (Beast b : ALL.values()) {
+                DeutschQuest.LOGGER.info("[test:beast] {} {} hp={} dmg={} {}", b.id(), b.category(), b.health(), b.damage(), Vocab.BY_MC.containsKey(b.id()) ? "vocab" : "-");
             }
         }
         int known = 0;
