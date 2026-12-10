@@ -168,10 +168,7 @@ public final class Quiz {
             boolean mc = g.choiceOnly() || (g.hasOptions() && fresh);
             q.kind = mc ? Kind.G_MC : Kind.G_TYPE;
             if (mc) {
-                List<String> opts = new ArrayList<>(g.options());
-                if (q.hard) {
-                    padOptions(g, opts);
-                }
+                List<String> opts = Options.minable(g) ? Options.balance(g, Grammar.ALL, q.hard ? 5 : 4, RNG) : new ArrayList<>(g.options());
                 Collections.shuffle(opts, RNG);
                 q.options.addAll(opts);
                 q.correct = q.options.indexOf(g.firstAnswer());
@@ -196,12 +193,12 @@ public final class Quiz {
         q.kind = pool.get(RNG.nextInt(pool.size()));
         switch (q.kind) {
             case MC_TO_DE -> {
-                List<String> opts = distractors(w, q.hard ? 4 : 3).stream().map(Word::full).collect(Collectors.toList());
+                List<String> opts = distractors(w, q.hard ? 4 : 3, q.hard, false).stream().map(Word::full).collect(Collectors.toList());
                 opts.add(w.full());
                 fillOptions(q, opts, w.full());
             }
             case MC_TO_EN -> {
-                List<String> opts = distractors(w, q.hard ? 4 : 3).stream().map(Word::primaryEn).collect(Collectors.toList());
+                List<String> opts = distractors(w, q.hard ? 4 : 3, q.hard, true).stream().map(Word::primaryEn).collect(Collectors.toList());
                 opts.add(w.primaryEn());
                 fillOptions(q, opts, w.primaryEn());
             }
@@ -219,7 +216,7 @@ public final class Quiz {
     /**
      * Distractors that give nothing away: same word class, the same article for nouns, a similar length and level.
      */
-    private static List<Word> distractors(Word w, int n) {
+    private static List<Word> distractors(Word w, int n, boolean lookAlike, boolean english) {
         List<Word> sibs = Vocab.siblings(w);
         java.util.function.Predicate<Word> similar = o -> !sibs.contains(o) && o != w
                 && o.isNoun() == w.isNoun()
@@ -236,73 +233,30 @@ public final class Quiz {
             pool = Vocab.ALL.stream().filter(o -> !sibs.contains(o) && o != w).collect(Collectors.toList());
         }
         Collections.shuffle(pool, RNG);
+        if (lookAlike) { // hard mode: words that look like the right one (same start or ending, same number of words) tempt more than words that merely have the same class
+            String target = english ? w.primaryEn() : w.de();
+            pool.sort((a, b) -> Integer.compare(resemblance(target, english ? b.primaryEn() : b.de()), resemblance(target, english ? a.primaryEn() : a.de())));
+            int top = Math.min(pool.size(), Math.max(n * 3, 12));
+            List<Word> head = new ArrayList<>(pool.subList(0, top));
+            Collections.shuffle(head, RNG);
+            return new ArrayList<>(head.subList(0, n));
+        }
         return new ArrayList<>(pool.subList(0, n));
     }
 
-    private static Map<String, List<GrammarItem>> choiceByTopic;
-
-    /** Hard mode: sentence-like choices get up to five options; the extra ones are right answers of other questions of the same kind and similar length. */
-    private static void padOptions(GrammarItem g, List<String> opts) {
-        int avg = opts.stream().mapToInt(String::length).sum() / Math.max(1, opts.size());
-        if (avg < 14 || opts.size() >= 5) {
-            return; // short form choices (der/die/das, verb forms) stay as written
+    /** How much two words look alike: letters shared at the start and at the end, and the same number of words. */
+    static int resemblance(String a, String b) {
+        String x = a.toLowerCase();
+        String y = b.toLowerCase();
+        int pre = 0;
+        while (pre < x.length() && pre < y.length() && x.charAt(pre) == y.charAt(pre)) {
+            pre++;
         }
-        if (choiceByTopic == null) {
-            Map<String, List<GrammarItem>> m = new HashMap<>();
-            for (dev.deutschquest.Item it : Catalog.all()) {
-                if (it instanceof GrammarItem gi && gi.hasOptions() && gi.choiceOnly()) {
-                    m.computeIfAbsent(gi.topic(), k -> new ArrayList<>()).add(gi);
-                }
-            }
-            choiceByTopic = m;
+        int suf = 0;
+        while (suf < x.length() - pre && suf < y.length() - pre && x.charAt(x.length() - 1 - suf) == y.charAt(y.length() - 1 - suf)) {
+            suf++;
         }
-        String right = g.firstAnswer();
-        int target = right.length();
-        List<String> cands = new ArrayList<>();
-        for (GrammarItem o : choiceByTopic.getOrDefault(g.topic(), List.of())) {
-            String a = o.firstAnswer();
-            if (o.id().equals(g.id()) || opts.contains(a) || g.answers().contains(a) || g.context().contains(a)) {
-                continue;
-            }
-            if (a.length() >= target * 0.8 && a.length() <= target * 1.5) {
-                cands.add(a);
-            }
-        }
-        // prefer candidates that sound like they belong to this passage: they share words with it, which makes them tempting
-        String hay = (g.context() + " " + g.prompt()).toLowerCase();
-        Collections.shuffle(cands, RNG);
-        cands.sort((a, b) -> Integer.compare(sharedWords(b, hay), sharedWords(a, hay)));
-        // wrong answers that are much shorter than the right one are a giveaway: swap them for matched ones
-        List<String> shortWrong = new ArrayList<>();
-        for (String o : opts) {
-            if (!o.equals(right) && o.length() < target * 0.7) {
-                shortWrong.add(o);
-            }
-        }
-        int keepAtLeast = 1;
-        int removable = Math.max(0, (opts.size() - 1) - keepAtLeast); // wrong options minus the ones we keep
-        for (String o : shortWrong) {
-            if (removable > 0 && cands.size() >= (5 - (opts.size() - 1))) {
-                opts.remove(o);
-                removable--;
-            }
-        }
-        for (String c : cands) {
-            if (opts.size() >= 5) {
-                break;
-            }
-            opts.add(c);
-        }
-    }
-
-    private static int sharedWords(String candidate, String hay) {
-        int n = 0;
-        for (String w : candidate.toLowerCase().split("[^\\p{L}]+")) {
-            if (w.length() >= 5 && hay.contains(w)) {
-                n++;
-            }
-        }
-        return n;
+        return pre * 2 + suf * 2 + (x.split("\\s+").length == y.split("\\s+").length ? 1 : 0);
     }
 
     private static void fillOptions(Question q, List<String> options, String correct) {

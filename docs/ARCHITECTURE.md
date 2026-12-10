@@ -47,7 +47,7 @@ player answers ──► Net.Answer / chat / /deutsch pick ────┘
 `Question.reading` is the hard-mode first phase (passage alone, one button).
 
 `Quiz.build` decides the question kind from the Leitner box (one box higher in hard mode, except for brand-new words): box 1 is a choice (German↔English), box 2 adds the article question and cloze, box 3 is mostly typed (plus article and cloze), box 4 and above are typed or cloze. In hard mode the article question is dropped.
-`distractors` and `padOptions` implement the hard-mode option rules (same word class/article/length; answers of related questions that share words with the passage).
+`Quiz.distractors` (vocabulary: same word class/article/length/level; in hard mode also words that look like the right one) and `Options.balance` (reading questions of the topics `chronik` and `text`: wrong options are the right answers of other entries, taken from the same theme/mod first, starting the same way, of similar length and echoing the passage; the right option is never the only longest or shortest; applies in both modes, five options in hard mode, four otherwise) implement the option rules. Questions of other topics keep their own options.
 
 ## Networking (`Net`)
 

@@ -29,7 +29,7 @@ import com.google.gson.JsonParser;
  * can never be completed). Rebuilt whenever the mod list or the DeutschQuest version changes; quest ids are stable, so progress is kept.
  */
 public final class QuestInstaller {
-    private static final String VERSION = "13";
+    private static final String VERSION = "14";
     private static final Pattern ID = Pattern.compile("^\\{ id: \"(\\w+)\"");
     private static final Pattern DEPS = Pattern.compile("dependencies: \\[(.*?)\\]");
 
@@ -93,14 +93,14 @@ public final class QuestInstaller {
                 } else {
                     usedGroups.add(group);
                 }
-                Files.writeString(file, chapter(key, ch.get("title").getAsString(), ch.get("icon").getAsString(), order++, quests, group), StandardCharsets.UTF_8);
+                Files.writeString(file, safeIds(chapter(key, ch.get("title").getAsString(), ch.get("icon").getAsString(), order++, quests, group)), StandardCharsets.UTF_8);
             }
             StringBuilder gs = new StringBuilder("{\n\tchapter_groups: [\n");
             for (String id : usedGroups) {
                 gs.append("\t\t{ id: \"").append(id).append("\", title: \"").append(groupTitles.get(id)).append("\" }\n");
             }
             gs.append("\t]\n}\n");
-            Files.writeString(root.resolve("chapter_groups.snbt"), gs.toString(), StandardCharsets.UTF_8);
+            Files.writeString(root.resolve("chapter_groups.snbt"), safeIds(gs.toString()), StandardCharsets.UTF_8);
             Files.writeString(marker, stamp, StandardCharsets.UTF_8);
             DeutschQuest.LOGGER.info("Wrote {} quests for FTB Quests into {} (mods: {})", total, root, mods);
         } catch (IOException | RuntimeException e) {
@@ -123,6 +123,28 @@ public final class QuestInstaller {
             }
         }
         return Platform.isModLoaded(go.has("modid") ? go.get("modid").getAsString() : mod);
+    }
+
+    private static final Pattern HEX_ID = Pattern.compile("\"([0-9A-F]{16})\"");
+
+    /**
+     * FTB Quests reads an id with {@code Long.parseLong(text, 16)}, which is signed: an id whose first hex digit is 8 to F does not parse, and FTB then
+     * gives the object a random id instead. A quest with such an id lost every dependency that pointed at it and its progress at every rewrite of the
+     * files. Ids are therefore written with the top bit cleared (ids that already began with 0 to 7 are not changed, so existing progress keeps working).
+     */
+    static String safeIds(String snbt) {
+        Matcher m = HEX_ID.matcher(snbt);
+        StringBuilder out = new StringBuilder();
+        while (m.find()) {
+            String id = m.group(1);
+            char first = id.charAt(0);
+            if (first >= '8') {
+                id = Character.toUpperCase(Character.forDigit(Character.digit(first, 16) - 8, 16)) + id.substring(1);
+            }
+            m.appendReplacement(out, "\"" + id + "\"");
+        }
+        m.appendTail(out);
+        return out.toString();
     }
 
     private static final Pattern MARK = Pattern.compile("^@@(tree|grid(\\d+)):(\\w+)@@");

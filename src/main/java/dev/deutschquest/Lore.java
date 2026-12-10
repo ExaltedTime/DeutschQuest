@@ -126,7 +126,7 @@ public final class Lore {
                 }
                 String id = "lore:" + Integer.toHexString((mod + trigger + title).hashCode());
                 GrammarItem gi = new GrammarItem(id, level.toUpperCase(), "chronik", question, List.of(answer), options,
-                        f[7].trim(), f[8].trim(), text);
+                        f[7].trim(), f[8].trim(), text, mod);
                 Entry e = new Entry(id, trigger, title, gi, f[9].trim(), mod);
                 if (BY_ID.containsKey(id) || !Grammar.addExternal(gi)) {
                     throw new IllegalArgumentException("duplicate entry '" + title + "'");

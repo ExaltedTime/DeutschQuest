@@ -13,7 +13,13 @@ public record GrammarItem(
         String ruleDe,
         String ruleEn,
         /** Optional real-life text shown before the question (a situation, an e-mail, a law). */
-        String context) implements Item {
+        String context,
+        /** Where the exercise belongs thematically (the mod of a story entry); wrong options are taken from the same theme first. */
+        String theme) implements Item {
+
+    public GrammarItem(String id, String level, String topic, String prompt, List<String> answers, List<String> options, String ruleDe, String ruleEn, String context) {
+        this(id, level, topic, prompt, answers, options, ruleDe, ruleEn, context, "");
+    }
 
     public boolean hasBlank() {
         return prompt.contains("____");

@@ -15,7 +15,7 @@ village or a stronghold), and being wrong has in-world consequences (a tutoring 
 * **A calm start, and structures that do not grow into each other** (3.6.0): nothing is asked for the first minutes in a new world, and a built-in guard cancels a structure only when its pieces would really touch another's, keeping every kind and never the rare ones ([docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)).
 * **Every ruin is different:** the three Akademie ruins come in several layouts with different books, and each new structure of a kind tells a story you have not read yet.
 * **Nine sites, nine grammar focuses:** each ruin teaches one focus (Konnektoren, Nominalstil, Konjunktiv I and II, Zeitformen, Vermutungen, Präpositionen, Passiv, Relativsätze) and offers one scenario through the person who lives there; the lectern only explains the focus.
-* Questions are **hard by default** (passages vanish before the question, five options with matched distractors, typed answers sooner).
+* Questions are **hard by default** (passages vanish before the question, five options with matched look-alike distractors, typed answers sooner).
 
 > Status: playable and tested on a real Forge 1.20.1 (47.4.29) dedicated server with a scripted client. The client side (pausing screen, key, Jade
 > tooltip) has not been exercised in a graphical client yet. See [docs/TESTING.md](docs/TESTING.md) for exactly what was and was not verified.
