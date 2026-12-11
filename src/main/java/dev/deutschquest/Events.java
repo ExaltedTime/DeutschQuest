@@ -196,6 +196,9 @@ public class Events {
     @SubscribeEvent
     public void onDeath(LivingDeathEvent e) {
         net.minecraft.world.entity.LivingEntity entity = e.getEntity();
+        if (entity instanceof ServerPlayer dead) {
+            Quiz.unstick(dead.getUUID()); // killed inside a question: the death screen closes it, so it must not stay open on the server
+        }
         if (e.getSource().getEntity() instanceof ServerPlayer sp && !(entity instanceof Player)) {
             discover(sp, BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
             Lore.onKill(sp, entity);

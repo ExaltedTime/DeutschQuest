@@ -214,8 +214,20 @@ public final class Commands {
                     p.sendSystemMessage(Msg.bi("Vokabel-Fortschritt zurückgesetzt.", "Vocabulary progress reset.", ChatFormatting.RED));
                     return 1;
                 }));
+        root.then(literal("unscrew").executes(ctx -> unscrew(player(ctx))));
+        dispatcher.register(literal("unscrew").executes(ctx -> unscrew(player(ctx))));
         LiteralCommandNode<CommandSourceStack> node = dispatcher.register(root);
         dispatcher.register(literal("dq").requires(OP).executes(ctx -> help(player(ctx))).redirect(node));
+    }
+
+    /** Emergency exit: if a question, dialog or minigame ever hangs (no more questions load), this clears all of it. Open to everyone on purpose. */
+    private static int unscrew(ServerPlayer p) {
+        Quiz.unstick(p.getUUID());
+        Minigames.forget(p);
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundContainerClosePacket(0)); // closes any screen of ours that is still open on the client
+        p.sendSystemMessage(Msg.bi("Alles zurückgesetzt: offene Fragen, Dialoge und Minispiele sind beendet. Die nächste Frage kommt wie gewohnt.",
+                "Everything cleared: open questions, dialogs and minigames are ended. The next question comes as usual.", ChatFormatting.GREEN));
+        return 1;
     }
 
     private static int help(ServerPlayer p) {

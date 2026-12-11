@@ -81,6 +81,7 @@ Every command except the chat fallbacks needs permission level 2. Players are ne
 | `/deutsch tore` | Show the progress gates |
 | `/deutsch lehrer` | Spawn the teacher villager "Herr Müller" (a five-question round when right-clicked) |
 | `/deutsch reset` | Clear your deck and streak |
+| `/unscrew` (or `/deutsch unscrew`) | Emergency exit for every player: ends an open question, dialog or minigame that hangs |
 | `/dq` | Alias for `/deutsch` |
 
 Chat fallbacks usable by everyone (they only answer a question that is already open): `/deutsch wahl N`, `/deutsch pick N`, `/deutsch antwort <text>`,

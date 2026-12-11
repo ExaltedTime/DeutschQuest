@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.10.6
+* **Dying inside a question no longer blocks all further questions.** The death screen replaces the question screen on the client, so the answer could never arrive while the server still waited for it (and refused to start anything else until you answered by typing in chat). A player's open question, answer screen, dialogs and writing task are now dropped when they die.
+* **New command `/unscrew`** (also `/deutsch unscrew`, open to every player): clears open questions, dialogs, writing tasks and minigames of the player who types it and closes any DeutschQuest screen that is still open on the client. For any other way the question flow might hang.
+* **Hidden item tags, checked again:** this mod writes item data in exactly four places: the Aufgabenstempel (paper with `dq_stamp`, a name and lore, given once), the Vokabelheft (`/deutsch buch`), the Fundstücke journal books and the structure books found in chests (all three written books). Rewards, fishing results and double loot are plain items or the game's own drops; there is no item mixin; the German label is a client-side tooltip line only.
+* Not played in a running game: the death case and the command were compiled and the commands registered, but nobody died inside a question in a real session.
+
 ## 3.10.5
 **Checked in a real client this time:** a Forge 1.20.1 client (80 mods, software rendering) was started, the quest book opened and every chapter photographed. That showed the cause of "everything is upside down and way too large": the layered plate-plus-item icons added in 3.10.0. They are gone.
 * **Quest book:** every quest now has one plain item icon plus a button shape and size (hexagon start, gear goal, octagon structure, circle biome, diamond dimension, pentagon kill, ...). Icons are chosen from what the quest is about (368 changed, among them all former sign icons); the chapters of the exploration packs have their own mod-typical icons. Long trees are wrapped into side-by-side columns and sections sit closer together. Installer stamp is now 18, so existing worlds are rewritten once.

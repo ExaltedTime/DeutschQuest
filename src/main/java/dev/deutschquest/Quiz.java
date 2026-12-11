@@ -83,6 +83,17 @@ public final class Quiz {
         LAST_ITEM.remove(id);
     }
 
+    /**
+     * Drops every open question, answer screen, choice dialog and writing task of this player. Used when the player dies inside a question (the death screen replaces the
+     * question screen, so the answer can never arrive and nothing else would start) and by /unscrew.
+     */
+    public static void unstick(UUID id) {
+        forget(id);
+        Net.forget(id);
+        ScenarioService.forget(id);
+        VoiceService.forget(id);
+    }
+
     // ================================================================== asking
 
     /** Starts a round of {@code n} questions in a row. */
