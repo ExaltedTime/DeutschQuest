@@ -36,7 +36,7 @@ public class QuestionScreen extends Screen {
         this.lines = lines;
         this.options = options;
         this.canHint = canHint;
-        this.single = options.size() == 1 && options.get(0).equals("Weiter") && !canHint;
+        this.single = (options.size() == 1 || options.size() == 2) && options.get(0).equals("Weiter") && !canHint; // an answer screen: "Weiter", sometimes with one more button
     }
 
     public void setHint(Component hint) {
@@ -97,7 +97,7 @@ public class QuestionScreen extends Screen {
         optionBoxes.clear();
         top = 8;
         if (single) {
-            top = Math.max(8, (height - (textHeight() + 6 + 24 + 8)) / 2);
+            top = Math.max(8, (height - (textHeight() + 6 + 24 * options.size() + 8)) / 2);
         }
         int ow = optionWidth();
         int y = textBottom() + 6;
@@ -141,15 +141,15 @@ public class QuestionScreen extends Screen {
         sent = true;
         Net.CHANNEL.sendToServer(new Net.Answer(text));
         CursorKeeper.remember();
-        closeOrWait();
+        closeOrWait(text);
     }
 
     /**
      * Closing at once would unpause the game for the time the next screen needs to arrive (and for good if none comes). A question therefore stays open, greyed out, until the
      * server's next screen replaces it, and closes by itself after a short real-time wait if none does. A result screen ("Weiter") closes at once.
      */
-    private void closeOrWait() {
-        if (single) {
+    private void closeOrWait(String given) {
+        if (single && !"2".equals(given.trim())) { // "Weiter" ends here; the second button of an answer screen starts the next screen, which replaces this one
             onClose();
             return;
         }
@@ -179,7 +179,7 @@ public class QuestionScreen extends Screen {
         Net.CHANNEL.sendToServer(new Net.Action(a));
         if (a == 1) {
             CursorKeeper.remember();
-            closeOrWait();
+            closeOrWait("");
         }
     }
 
@@ -224,7 +224,7 @@ public class QuestionScreen extends Screen {
             int x0 = width / 2 - w / 2 - 12;
             int x1 = width / 2 + w / 2 + 12;
             int y0 = top - 10;
-            int y1 = top + textHeight() + 6 + 24 + 6;
+            int y1 = top + textHeight() + 6 + 24 * options.size() + 6;
             ctx.fill(x0, y0, x1, y1, 0xCC101010);
             ctx.renderOutline(x0, y0, x1 - x0, y1 - y0, border);
         }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.10.8
+* **Story pop-ups: you see how many are waiting and can go through them all.** A story entry ("Fundstück") now says how many more are queued ("Noch 2 weitere Fundstücke warten."). On the answer screen of such an entry a second button appears while others are waiting: "Alle N wartenden Fundstücke jetzt durchgehen". It shows the next one at once (ignoring the usual pause between pop-ups); the next answer screen offers the rest, until the queue is empty. Every question still has to be answered; there is no skip. "Weiter" (or Enter) behaves as before. The queue holds at most 3 entries, as before.
+* The answer screen can now carry two buttons (layout checked in a real client); the game stays paused when the second button is used.
+* Not played end to end: a real queue of three story entries was not provoked; only the screen layout and the compile/test run were checked.
+
 ## 3.10.7
 * **The game no longer runs for a moment between two screens.** Answering a question closed its screen at once, which un-paused the game until the next screen (usually the result) arrived. The question now stays open, greyed out, until the server's next screen replaces it (or for at most 0.7 s if none comes). Checked in a real client with a one-question probe: the answer was handled while the old screen was open and the next screen replaced it with nothing in between. A result screen ("Weiter") still closes at once.
 * **Note on question screens when the game cannot be paused.** Minecraft only pauses a single-player world that is not open to LAN; on a server or after "Open to LAN" (until the game is restarted) nothing can stop the game, whatever the mod does. The question screen now says so in yellow instead of leaving the cause a mystery.

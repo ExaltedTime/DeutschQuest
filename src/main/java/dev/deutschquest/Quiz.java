@@ -56,6 +56,19 @@ public final class Quiz {
     }
 
     private static final Map<UUID, Question> PENDING = new HashMap<>();
+    /** A second button for the answer screen of the next question of this player (label shown when the screen is built; null label = none). */
+    public record Offer(java.util.function.Supplier<String> label, Runnable action) {}
+
+    private static final Map<UUID, Offer> OFFER = new HashMap<>();
+
+    /** Set before {@link #ask}; consumed by the answer screen of that question. */
+    public static void offerOnResult(UUID id, Offer offer) {
+        OFFER.put(id, offer);
+    }
+
+    public static void withdrawOffer(UUID id) {
+        OFFER.remove(id);
+    }
     /** {questions remaining, right, total} */
     private static final Map<UUID, int[]> ROUNDS = new HashMap<>();
     private static final Map<UUID, Integer> COMBO = new HashMap<>();
@@ -77,6 +90,7 @@ public final class Quiz {
 
     public static void forget(UUID id) {
         PENDING.remove(id);
+        OFFER.remove(id);
         ROUNDS.remove(id);
         COMBO.remove(id);
         CATEGORY.remove(id);
@@ -661,9 +675,11 @@ public final class Quiz {
                 afterQuestion(p, d, v, q);
             }
         };
+        Offer offer = OFFER.remove(id);
         if (screen != null) {
             screen.add(Component.literal(" "));
-            if (Net.result(p, screen, next)) {
+            String extraLabel = offer == null ? null : offer.label().get();
+            if (Net.result(p, screen, extraLabel, offer == null ? null : offer.action(), next)) {
                 return; // continues when the player closes the screen
             }
         }

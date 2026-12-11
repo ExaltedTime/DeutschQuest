@@ -448,6 +448,16 @@ public final class Lore {
                 intro = intro.copy().append(Component.literal("\n" + e.item().context()).withStyle(ChatFormatting.WHITE));
             }
         }
+        ArrayDeque<Entry> waiting = QUEUE.get(p.getUUID());
+        int more = waiting == null ? 0 : (int) waiting.stream().filter(w -> !d.lore.contains(w.key()) && w != e).count();
+        if (more > 0) {
+            intro = intro.copy().append(Component.literal("\n" + (more == 1 ? "Noch 1 weiteres Fundstück wartet." : "Noch " + more + " weitere Fundstücke warten.")).withStyle(ChatFormatting.DARK_AQUA));
+        }
+        // after the answer the player may go through everything that is waiting at once instead of one every minute or so
+        Quiz.offerOnResult(p.getUUID(), new Quiz.Offer(() -> {
+            int n = waitingCount(p.getUUID(), d);
+            return n == 0 ? null : n == 1 ? "Das wartende Fundstück jetzt ansehen" : "Alle " + n + " wartenden Fundstücke jetzt durchgehen";
+        }, () -> showNext(p, d)));
         boolean ok = Quiz.ask(p, asked, false, intro, v -> {
             d.lore.add(e.key());
             Journal.update(p, d, e.mod(), modName(e.mod()));
@@ -464,8 +474,27 @@ public final class Lore {
         if (ok) {
             d.loreQs.add(qk);
         } else {
+            Quiz.withdrawOffer(p.getUUID());
             ArrayDeque<Entry> q = QUEUE.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
             q.addFirst(e);
+        }
+    }
+
+    private static int waitingCount(UUID id, PlayerData d) {
+        ArrayDeque<Entry> q = QUEUE.get(id);
+        return q == null ? 0 : (int) q.stream().filter(w -> !d.lore.contains(w.key())).count();
+    }
+
+    /** The player asked to go through the waiting entries now: the next one is shown at once (its own answer screen offers the rest). */
+    private static void showNext(ServerPlayer p, PlayerData d) {
+        ArrayDeque<Entry> q = QUEUE.get(p.getUUID());
+        while (q != null && !q.isEmpty()) {
+            Entry next = q.poll();
+            if (!d.lore.contains(next.key())) {
+                Calm.asked(p.getUUID(), System.currentTimeMillis());
+                show(p, d, next);
+                return;
+            }
         }
     }
 

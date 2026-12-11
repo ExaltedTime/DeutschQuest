@@ -373,16 +373,27 @@ public final class Net {
      * Returns false (nothing shown, {@code after} not run) when the player has no screen, another dialog is open, or a test driver is active.
      */
     public static boolean result(ServerPlayer p, List<Component> lines, Runnable after) {
+        return result(p, lines, null, null, after);
+    }
+
+    /**
+     * As {@link #result(ServerPlayer, List, Runnable)}, with a second button (label, action) next to "Weiter" when {@code extraLabel} is not null; the action runs after {@code after}.
+     */
+    public static boolean result(ServerPlayer p, List<Component> lines, String extraLabel, Runnable extra, Runnable after) {
         UUID id = p.getUUID();
         if (testDriver != null || !supportsScreen(p) || DIALOGS.containsKey(id) || RESULTS.contains(id)) {
             return false;
         }
         RESULTS.add(id);
+        boolean two = extraLabel != null && extra != null;
         DIALOGS.put(id, idx -> {
             RESULTS.remove(id);
             after.run();
+            if (two && idx == 1) {
+                extra.run();
+            }
         });
-        sendQuestion(p, lines, List.of("Weiter"), false);
+        sendQuestion(p, lines, two ? List.of("Weiter", extraLabel) : List.of("Weiter"), false);
         return true;
     }
 

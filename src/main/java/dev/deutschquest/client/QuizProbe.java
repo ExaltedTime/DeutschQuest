@@ -1,7 +1,12 @@
 package dev.deutschquest.client;
 
 import java.lang.reflect.Method;
+import java.io.File;
+import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import dev.deutschquest.Net;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
@@ -14,7 +19,7 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = "deutschquest", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class QuizProbe {
-    private static final boolean ON = Boolean.getBoolean("dq.probe");
+    private static final boolean ON = Boolean.getBoolean("dq.probe") || System.getProperty("dq.probe.layout") != null;
     private static int ticks = 0;
     private static int phase = 0;
     private static int since = 0;
@@ -33,6 +38,18 @@ public final class QuizProbe {
             return;
         }
         ticks++;
+        String shotDir = System.getProperty("dq.probe.layout");
+        if (shotDir != null) { // layout check: an answer screen with a second button, photographed
+            if (ticks == 250) {
+                Net.clientQuestion.accept(new Net.Question(List.of(Component.literal(" "), Component.literal("✔ Richtig!").withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD),
+                        Component.literal("Regel: Nach \"dass\" steht das Verb am Ende."), Component.literal(" ")), List.of("Weiter", "Alle 3 wartenden Fundstücke jetzt durchgehen"), false));
+            } else if (ticks == 330) {
+                Screenshot.grab(new File(shotDir), "answer_two_buttons.png", mc.getMainRenderTarget(), c -> {});
+            } else if (ticks == 380) {
+                mc.stop();
+            }
+            return;
+        }
         if (ticks == 240 && mc.getSingleplayerServer() != null) {
             var srv = mc.getSingleplayerServer();
             var profile = mc.player.getGameProfile();
