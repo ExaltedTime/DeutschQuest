@@ -62,6 +62,12 @@ public final class QuizProbe {
         } else if (phase == 1 && mc.screen instanceof QuestionScreen qs) {
             System.out.println("[dq-probe] question open, paused=" + mc.isPaused() + " single=" + mc.hasSingleplayerServer());
             last = qs;
+            if (Boolean.getBoolean("dq.probe.lose")) { // as if a container closing packet had closed it
+                mc.setScreen(null);
+                System.out.println("[dq-probe] screen closed from outside");
+                phase = 2;
+                return;
+            }
             try {
                 Method m = QuestionScreen.class.getDeclaredMethod("answer", String.class);
                 m.setAccessible(true);

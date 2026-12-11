@@ -43,6 +43,22 @@ public class QuestionScreen extends Screen {
         this.hint = hint;
     }
 
+    /** Set when the server replaces this screen with its next one: that is not a loss. */
+    boolean replaced;
+
+    /**
+     * If this screen goes away without an answer and without a successor, something else closed it (a container closing packet, another mod's screen, ...): tell the
+     * server, which is still waiting for the answer, to show it again.
+     */
+    @Override
+    public void removed() {
+        super.removed();
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        if (!sent && !replaced && mc.level != null && mc.player != null && mc.getConnection() != null) {
+            Net.CHANNEL.sendToServer(new Net.Action(3));
+        }
+    }
+
     @Override
     public boolean isPauseScreen() {
         return true;

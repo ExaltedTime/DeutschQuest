@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.10.9
+* **Fixed: the bestiary sections did not open.** The notebook page packet allowed only 8 characters for an entry's label, the bestiary writes "kind · mod" (for example "Monster · Alex's Caves") or "Unbekannt" there, so the page could not be encoded and never reached the screen. The limit is 120 now, and every field of that packet is cut to its limit instead of failing, so no notebook page can vanish for a too long text. New test `NotebookCodecTest`.
+* **A question screen that something else closes is shown again.** If the client loses its question screen without an answer (a container closing packet, another mod's screen), it tells the server and the same question is sent again (at most once per 1.5 s and six times in a row). Checked in a real client by closing the screen from outside: it came back after about 0.3 s. The likely cause of the hang when travelling by Waystone is that the Waystones menu closes itself right after the question opens and took the question screen with it; that exact sequence was not reproduced with the real Waystones menu, so if it still hangs, `/unscrew` remains the way out and I would like to know the details.
+* Dev aid: `QuizProbe` got a layout and a lost-screen mode (dev only).
+
 ## 3.10.8
 * **Story pop-ups: you see how many are waiting and can go through them all.** A story entry ("Fundstück") now says how many more are queued ("Noch 2 weitere Fundstücke warten."). On the answer screen of such an entry a second button appears while others are waiting: "Alle N wartenden Fundstücke jetzt durchgehen". It shows the next one at once (ignoring the usual pause between pop-ups); the next answer screen offers the rest, until the queue is empty. Every question still has to be answered; there is no skip. "Weiter" (or Enter) behaves as before. The queue holds at most 3 entries, as before.
 * The answer screen can now carry two buttons (layout checked in a real client); the game stays paused when the second button is used.

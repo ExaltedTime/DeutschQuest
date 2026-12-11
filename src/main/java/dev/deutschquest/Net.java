@@ -186,39 +186,7 @@ public final class Net {
             });
             ctx.get().setPacketHandled(true);
         }, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(id++, NotebookData.class, (m, b) -> {
-            b.writeUtf(m.selected(), 80);
-            b.writeUtf(m.stats(), 300);
-            b.writeVarInt(m.sections().size());
-            for (NbSection x : m.sections()) {
-                b.writeUtf(x.id(), 80);
-                b.writeUtf(x.name(), 120);
-                b.writeVarInt(x.found());
-                b.writeVarInt(x.total());
-            }
-            b.writeVarInt(m.entries().size());
-            for (NbEntry x : m.entries()) {
-                b.writeUtf(x.title(), 200);
-                b.writeUtf(x.level(), 8);
-                b.writeUtf(x.text(), 4000);
-                b.writeUtf(x.answer(), 1000);
-                b.writeUtf(x.rule(), 1000);
-            }
-        }, b -> {
-            String sel = b.readUtf(80);
-            String stats = b.readUtf(300);
-            int n = b.readVarInt();
-            List<NbSection> secs = new java.util.ArrayList<>();
-            for (int i = 0; i < n; i++) {
-                secs.add(new NbSection(b.readUtf(80), b.readUtf(120), b.readVarInt(), b.readVarInt()));
-            }
-            int k = b.readVarInt();
-            List<NbEntry> ents = new java.util.ArrayList<>();
-            for (int i = 0; i < k; i++) {
-                ents.add(new NbEntry(b.readUtf(200), b.readUtf(8), b.readUtf(4000), b.readUtf(1000), b.readUtf(1000)));
-            }
-            return new NotebookData(sel, stats, secs, ents);
-        }, (m, ctx) -> handle(ctx, () -> clientNotebook.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, NotebookData.class, NotebookCodec::encode, NotebookCodec::decode, (m, ctx) -> handle(ctx, () -> clientNotebook.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /** Asks the player's client to read a text aloud. In tests the text is only logged. */
@@ -290,6 +258,7 @@ public final class Net {
         if (player == null) {
             return;
         }
+        RESENT.remove(player.getUUID());
         java.util.function.Consumer<String> td = TEXT_DIALOGS.remove(player.getUUID());
         if (td != null) {
             td.accept(text);
@@ -314,6 +283,11 @@ public final class Net {
         if (player == null) {
             return;
         }
+        if (action == 3) { // the client lost the question screen (something else closed it): show the same question again
+            resend(player);
+            return;
+        }
+        RESENT.remove(player.getUUID());
         java.util.function.Consumer<String> td = TEXT_DIALOGS.remove(player.getUUID());
         if (td != null) {
             td.accept(null);
@@ -413,6 +387,8 @@ public final class Net {
 
     public static void forget(UUID id) {
         DIALOGS.remove(id);
+        LAST.remove(id);
+        RESENT.remove(id);
         RESULTS.remove(id);
         CHAT_DIALOGS.remove(id);
         SCREEN.remove(id);
@@ -420,8 +396,35 @@ public final class Net {
         WRITERS.remove(id);
     }
 
+    /** The last question screen sent to each player, so it can be shown again if the client loses it. */
+    private static final Map<UUID, Question> LAST = new java.util.concurrent.ConcurrentHashMap<>();
+    /** {time of the last resend, resends since the last answer}: a screen that keeps being closed must not be reopened forever. */
+    private static final Map<UUID, long[]> RESENT = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static void sendQuestion(ServerPlayer p, List<Component> lines, List<String> options, boolean canHint) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Question(lines, options, canHint));
+        Question q = new Question(lines, options, canHint);
+        LAST.put(p.getUUID(), q);
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), q);
+    }
+
+    /**
+     * The client reports that its question screen was closed without an answer (another mod or a container closing packet, e.g. from the Waystones menu, can do that).
+     * If the server is still waiting for that answer the same screen is sent again, at most once every 1.5 seconds and six times in a row.
+     */
+    static void resend(ServerPlayer p) {
+        UUID id = p.getUUID();
+        Question q = LAST.get(id);
+        if (q == null || !(Quiz.hasPending(id) || DIALOGS.containsKey(id) || TEXT_DIALOGS.containsKey(id))) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        long[] r = RESENT.computeIfAbsent(id, k -> new long[] {0L, 0L});
+        if (now - r[0] < 1500L || r[1] >= 6) {
+            return;
+        }
+        r[0] = now;
+        r[1]++;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), q);
     }
 
     public static void sendHint(ServerPlayer p, Component hint) {
