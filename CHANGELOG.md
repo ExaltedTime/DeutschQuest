@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.10.7
+* **The game no longer runs for a moment between two screens.** Answering a question closed its screen at once, which un-paused the game until the next screen (usually the result) arrived. The question now stays open, greyed out, until the server's next screen replaces it (or for at most 0.7 s if none comes). Checked in a real client with a one-question probe: the answer was handled while the old screen was open and the next screen replaced it with nothing in between. A result screen ("Weiter") still closes at once.
+* **Note on question screens when the game cannot be paused.** Minecraft only pauses a single-player world that is not open to LAN; on a server or after "Open to LAN" (until the game is restarted) nothing can stop the game, whatever the mod does. The question screen now says so in yellow instead of leaving the cause a mystery.
+* Dev aid: `client/QuizProbe` (needs `-Ddq.probe=true`), not active in normal play.
+
 ## 3.10.6
 * **Dying inside a question no longer blocks all further questions.** The death screen replaces the question screen on the client, so the answer could never arrive while the server still waited for it (and refused to start anything else until you answered by typing in chat). A player's open question, answer screen, dialogs and writing task are now dropped when they die.
 * **New command `/unscrew`** (also `/deutsch unscrew`, open to every player): clears open questions, dialogs, writing tasks and minigames of the player who types it and closes any DeutschQuest screen that is still open on the client. For any other way the question flow might hang.

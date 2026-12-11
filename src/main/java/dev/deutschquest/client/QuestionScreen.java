@@ -23,6 +23,9 @@ public class QuestionScreen extends Screen {
     private Component hint;
     private EditBox field;
     private boolean sent;
+    /** Real time at which the answer was sent; until the server's next screen replaces this one (or this runs out) the screen stays, so the game does not run in between. */
+    private long waitingSince;
+    private static final long WAIT_MS = 700;
     private final List<int[]> optionBoxes = new ArrayList<>(); // x, y, w, h
     /** Result or message screen (one "Weiter" button): centred, in a framed panel, no skip button; Enter, Space or 1 continue. */
     private final boolean single;
@@ -48,6 +51,12 @@ public class QuestionScreen extends Screen {
     @Override
     public boolean shouldCloseOnEsc() {
         return false;
+    }
+
+    /** True when a pausing screen really stops the game: only in a single-player world that is not opened to LAN (Minecraft's own rule). */
+    private static boolean gameStops() {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        return mc.hasSingleplayerServer() && mc.getSingleplayerServer() != null && !mc.getSingleplayerServer().isPublished();
     }
 
     private int textHeight() {
@@ -132,7 +141,32 @@ public class QuestionScreen extends Screen {
         sent = true;
         Net.CHANNEL.sendToServer(new Net.Answer(text));
         CursorKeeper.remember();
-        onClose();
+        closeOrWait();
+    }
+
+    /**
+     * Closing at once would unpause the game for the time the next screen needs to arrive (and for good if none comes). A question therefore stays open, greyed out, until the
+     * server's next screen replaces it, and closes by itself after a short real-time wait if none does. A result screen ("Weiter") closes at once.
+     */
+    private void closeOrWait() {
+        if (single) {
+            onClose();
+            return;
+        }
+        waitingSince = System.currentTimeMillis();
+        for (var child : children()) {
+            if (child instanceof net.minecraft.client.gui.components.AbstractWidget w) {
+                w.active = false;
+            }
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (waitingSince > 0 && System.currentTimeMillis() - waitingSince > WAIT_MS) {
+            onClose();
+        }
     }
 
     private void action(int a) {
@@ -145,7 +179,7 @@ public class QuestionScreen extends Screen {
         Net.CHANNEL.sendToServer(new Net.Action(a));
         if (a == 1) {
             CursorKeeper.remember();
-            onClose();
+            closeOrWait();
         }
     }
 
@@ -203,6 +237,13 @@ public class QuestionScreen extends Screen {
                 y += 10;
             }
             y += 2;
+        }
+        if (!gameStops()) {
+            Component note = Component.literal("Hinweis: Auf einem Server oder in einer für LAN geöffneten Welt kann das Spiel nicht angehalten werden.").withStyle(net.minecraft.ChatFormatting.YELLOW);
+            int ny = height - 10;
+            for (FormattedCharSequence o : tr.split(note, w)) {
+                centered(ctx, o, width / 2, ny - 10);
+            }
         }
         if (hint != null) {
             List<FormattedCharSequence> hl = new ArrayList<>(tr.split(hint, w));
