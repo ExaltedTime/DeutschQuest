@@ -21,7 +21,7 @@ public final class Grammar {
     public static final Map<String, String> TOPICS = new LinkedHashMap<>();
 
     private static final String[] BUILTIN = {"grammar.tsv", "grammar_advanced.tsv", "practice_alltag.tsv", "practice_text.tsv", "practice_umformung.tsv", "practice_fehler.tsv", "practice_gesetz.tsv", "practice_synonym.tsv",
-            "focus_konnektoren.tsv", "focus_nominalstil.tsv", "focus_konjunktiv1.tsv", "focus_konjunktiv2.tsv", "focus_zeitformen.tsv", "focus_vermutung.tsv", "focus_passiv.tsv", "focus_satzbau.tsv", "focus_extra.tsv", "focus_extra2.tsv", "focus_extra3.tsv", "focus_extra4.tsv", "focus_extra5.tsv", "practice_more.tsv", "focus_extra6.tsv"};
+            "focus_konnektoren.tsv", "focus_nominalstil.tsv", "focus_konjunktiv1.tsv", "focus_konjunktiv2.tsv", "focus_zeitformen.tsv", "focus_vermutung.tsv", "focus_passiv.tsv", "focus_satzbau.tsv", "focus_extra.tsv", "focus_extra2.tsv", "focus_extra3.tsv", "focus_extra4.tsv", "focus_extra5.tsv", "practice_more.tsv", "focus_extra6.tsv", "focus_extra7.tsv"};
     private static boolean loaded = false;
 
     static {
@@ -149,6 +149,15 @@ public final class Grammar {
         }
         ALL.add(g);
         BY_ID.put(g.id(), g);
+    }
+
+    /** Registers an exercise so that its card can be found, but keeps it out of the pool the random questions are drawn from (a question that another entry already asks). */
+    public static boolean addHidden(GrammarItem g) {
+        if (BY_ID.containsKey(g.id())) {
+            return false;
+        }
+        BY_ID.put(g.id(), g);
+        return true;
     }
 
     public static boolean addExternal(GrammarItem g) {

@@ -55,6 +55,23 @@ class CrossWorldTest {
     }
 
     @Test
+    void storyEntriesAlreadyShownAreCarriedToTheNextWorldAndMergedWhenWriting() {
+        PlayerData old = new PlayerData();
+        old.lore.add("obtain:artifacts:any");
+        JsonObject profile = CrossWorld.export(old);
+        PlayerData fresh = new PlayerData();
+        CrossWorld.apply(fresh, profile, id -> true);
+        assertTrue(fresh.lore.contains("obtain:artifacts:any"), "the first-artifact entry must not come back in a new world");
+
+        PlayerData other = new PlayerData();
+        other.lore.add("structure:cataclysm:burning_arena");
+        JsonObject merged = CrossWorld.merge(profile, CrossWorld.export(other));
+        PlayerData third = new PlayerData();
+        CrossWorld.apply(third, merged, id -> true);
+        assertTrue(third.lore.contains("obtain:artifacts:any") && third.lore.contains("structure:cataclysm:burning_arena"), "two worlds' entries are united");
+    }
+
+    @Test
     void cardsThatNoLongerExistAreNotImported() {
         JsonObject profile = CrossWorld.export(withCard("w:Gone", 3, 3, 0));
         PlayerData fresh = new PlayerData();

@@ -29,7 +29,7 @@ import com.google.gson.JsonParser;
  * can never be completed). Rebuilt whenever the mod list or the DeutschQuest version changes; quest ids are stable, so progress is kept.
  */
 public final class QuestInstaller {
-    private static final String VERSION = "16";
+    private static final String VERSION = "18";
     private static final Pattern ID = Pattern.compile("^\\{ id: \"(\\w+)\"");
     private static final Pattern DEPS = Pattern.compile("dependencies: \\[(.*?)\\]");
 
@@ -147,6 +147,11 @@ public final class QuestInstaller {
         return out.toString();
     }
 
+    /** Distance between two quests (a button is 1 to 1.5 wide), the gap between two sections, and the most quests in one column. */
+    static final double STEP = 1.6;
+    static final double GAP = 1.2;
+    static final int MAX_ROWS = 6;
+
     private static final Pattern MARK = Pattern.compile("^@@(tree|grid(\\d+)):(\\w+)@@");
 
     /**
@@ -211,11 +216,11 @@ public final class QuestInstaller {
             if (mode.startsWith("grid")) {
                 int cols = Math.max(1, Integer.parseInt(mode.substring(4)));
                 for (int i = 0; i < sid.size(); i++) {
-                    px.put(sid.get(i), (i % cols) * 2.0);
-                    py.put(sid.get(i), top + (i / cols) * 2.0);
+                    px.put(sid.get(i), (i % cols) * STEP);
+                    py.put(sid.get(i), top + (i / cols) * STEP);
                 }
-                width = Math.min(cols, sid.size()) * 2.0;
-                height = ((sid.size() + cols - 1) / cols) * 2.0;
+                width = Math.min(cols, sid.size()) * STEP;
+                height = ((sid.size() + cols - 1) / cols) * STEP;
             } else {
                 Map<String, Integer> depth = new HashMap<>();
                 for (int pass = 0; pass < sid.size(); pass++) { // longest path, in file order (parents come first)
@@ -229,33 +234,44 @@ public final class QuestInstaller {
                         depth.merge(id, best, Math::max);
                     }
                 }
-                Map<Integer, Integer> rows = new HashMap<>();
-                int maxCol = 0;
+                // one column per depth, but a depth with many quests is wrapped into several columns side by side, so a chapter never becomes a tower
+                Map<Integer, Integer> perDepth = new HashMap<>();
+                int maxDepth = 0;
+                for (String id : sid) {
+                    perDepth.merge(depth.getOrDefault(id, 0), 1, Integer::sum);
+                    maxDepth = Math.max(maxDepth, depth.getOrDefault(id, 0));
+                }
+                int[] offset = new int[maxDepth + 2];
+                for (int dp = 0; dp <= maxDepth; dp++) {
+                    int subs = Math.max(1, (perDepth.getOrDefault(dp, 0) + MAX_ROWS - 1) / MAX_ROWS);
+                    offset[dp + 1] = offset[dp] + subs;
+                }
+                Map<Integer, Integer> seen = new HashMap<>();
+                int maxCol = Math.max(0, offset[maxDepth + 1] - 1);
                 int maxRow = 0;
                 for (String id : sid) {
-                    int col = depth.getOrDefault(id, 0);
-                    int row = rows.merge(col, 1, Integer::sum) - 1;
-                    px.put(id, col * 2.0);
-                    py.put(id, top + row * 2.0);
-                    maxCol = Math.max(maxCol, col);
-                    maxRow = Math.max(maxRow, row);
+                    int dp = depth.getOrDefault(id, 0);
+                    int k = seen.merge(dp, 1, Integer::sum) - 1;
+                    px.put(id, (offset[dp] + k / MAX_ROWS) * STEP);
+                    py.put(id, top + (k % MAX_ROWS) * STEP);
+                    maxRow = Math.max(maxRow, k % MAX_ROWS);
                 }
                 for (String id : sid) {
                     boolean root = deps.get(id).stream().noneMatch(sid::contains);
                     if (root && hasKids.contains(id) && sid.size() >= 3) {
                         starts.add(id);
                     }
-                    if (!hasKids.contains(id) && depth.getOrDefault(id, 0) == maxCol && maxCol >= 2 && sid.size() >= 4) {
+                    if (!hasKids.contains(id) && depth.getOrDefault(id, 0) == maxDepth && maxDepth >= 2 && sid.size() >= 4) {
                         ends.add(id);
                     }
                 }
-                width = (maxCol + 1) * 2.0;
-                height = (maxRow + 1) * 2.0;
+                width = (maxCol + 1) * STEP;
+                height = (maxRow + 1) * STEP;
             }
             maxW = Math.max(maxW, width);
-            top += height + 2.0;
+            top += height + GAP;
         }
-        double totalH = Math.max(2.0, top - 2.0);
+        double totalH = Math.max(STEP, top - GAP);
         StringBuilder sb = new StringBuilder();
         sb.append("{\n id: \"").append(Long.toHexString(Math.abs(("chapter" + key).hashCode() * 0x9E3779B97F4A7C15L)).toUpperCase()).append("\",\n");
         sb.append(" group: \"").append(group).append("\",\n order_index: ").append(order).append(",\n filename: \"").append(key).append("\",\n title: \"").append(title).append("\",\n");
@@ -269,7 +285,7 @@ public final class QuestInstaller {
         } else {
             bh = bw / ratio;
         }
-        sb.append(" images: [\n  { x: ").append((maxW - 2.0) / 2.0).append("d, y: ").append((totalH - 2.0) / 2.0).append("d, width: ").append(bw).append("d, height: ").append(bh)
+        sb.append(" images: [\n  { x: ").append((maxW - STEP) / 2.0).append("d, y: ").append((totalH - STEP) / 2.0).append("d, width: ").append(bw).append("d, height: ").append(bh)
                 .append("d, rotation: 0.0d, image: \"deutschquest:textures/quests/bg_").append(key).append(".png\" }\n ],\n quests: [\n");
         for (int i = 0; i < bodies.size(); i++) {
             String q = QuestStyle.apply(bodies.get(i), starts.contains(ids.get(i)), ends.contains(ids.get(i))).replace("@X@", String.valueOf(px.get(ids.get(i)))).replace("@Y@", String.valueOf(py.get(ids.get(i))));

@@ -1,0 +1,7 @@
+# Caves and Creatures: work orders (German, B2/C1). Names from the mod; the texts only describe the task.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Tierforscher Emil|minecraft:shepherd
+froschfledermaus|B2|Zwischen Frosch und Fledermaus|Die Froschfledermaus wird in der Dämmerung aktiv und hängt tagsüber in Höhlen. Wir wollen mehr über sie lernen. Bitte finden Sie eine Froschfledermaus und beobachten Sie sie aus sicherer Entfernung.|near:caves_and_creatures:frogbat|item:minecraft:emerald:3,xp:30
+liopleurodon|C1|Der Räuber der Tiefsee|Das Liopleurodon ist ein riesiger Meeresräuber aus der Urzeit. Wer in seinem Revier schwimmt, geht ein hohes Risiko ein. Wir bitten Sie, es zu beobachten oder, wenn es sein muss, zu bekämpfen.|kill:caves_and_creatures:liopleurodon:1|item:minecraft:diamond:1,xp:70
+meganeura|B2|Libellen so groß wie Möwen|Die Meganeura ist eine Urzeitlibelle, die im Sumpf lebt und durch ihre Größe auffällt. Bitte erlegen Sie zwei Tiere für die Sammlung.|kill:caves_and_creatures:meganeura:2|item:minecraft:emerald:4,xp:40
+leuchtfisch|B2|Leuchtende Fische|In dunklen Gewässern gibt es Fische, die in verschiedenen Farben leuchten. Wir möchten sie in einem Aquarium ausstellen. Bitte bringen Sie uns einen grünen Leuchtfisch.|near:caves_and_creatures:green_glowfish|item:minecraft:emerald:3,xp:30

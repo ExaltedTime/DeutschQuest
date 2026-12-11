@@ -49,3 +49,12 @@ regions_unexplored
 windswept
 cyberspace
 bloxysstructures
+aquaculture
+ec_ad
+call_of_yucutan
+eldritch_end
+fangs_n_claws
+otherverse
+stardew_fishing
+caves_and_creatures
+threateningly_mobs

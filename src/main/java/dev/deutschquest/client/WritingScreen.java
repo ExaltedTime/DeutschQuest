@@ -64,6 +64,7 @@ public class WritingScreen extends Screen {
 
     @Override
     protected void init() {
+        CursorKeeper.restore();
         int w = Math.min(width - 40, 460);
         int top = textHeight() + 4;
         int h = Math.max(60, height - top - 50);
@@ -132,6 +133,7 @@ public class WritingScreen extends Screen {
         }
         sent = true;
         Net.CHANNEL.sendToServer(new Net.Submit(action, box.getValue()));
+        CursorKeeper.remember();
         onClose();
     }
 

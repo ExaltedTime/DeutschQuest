@@ -48,6 +48,7 @@ public final class Inhabitants {
     private static final String AT = "dq_at:";
     private static final String ROLE = "dq_role:";
     private static final String PET = "dq_pet";
+    private static final String HOME = "dq_home:";
 
     public record Pet(String type, List<String> names) {}
     public record Role(String id, String structure, String title, String profession, List<String> names, List<String> greetings, String story, String storyDone, Pet pet,
@@ -150,6 +151,11 @@ public final class Inhabitants {
         if (!CHECKED.contains(key) && populate(level, structure, start, key)) {
             CHECKED.add(key);
         }
+        BoundingBox home = start.getBoundingBox();
+        for (Mob pet : level.getEntitiesOfClass(Mob.class, new AABB(home.minX() - 60, home.minY() - 40, home.minZ() - 60, home.maxX() + 61, home.maxY() + 41, home.maxZ() + 61),
+                e -> e.getTags().contains(PET) && e.getTags().contains(AT + key))) {
+            keepAtHome(pet, home);
+        }
         ambient(p, level, structure);
         List<Villager> folk = near(level, p.blockPosition(), 20, key);
         for (Villager v : folk) {
@@ -222,7 +228,8 @@ public final class Inhabitants {
             return true;
         }
         BoundingBox box = start.getBoundingBox();
-        AABB area = new AABB(box.minX() - 2, box.minY() - 2, box.minZ() - 2, box.maxX() + 3, box.maxY() + 3, box.maxZ() + 3);
+        // wide on purpose: a pet that has wandered off (older versions let them) must be found and brought back, not replaced by a new one
+        AABB area = new AABB(box.minX() - 60, box.minY() - 40, box.minZ() - 60, box.maxX() + 61, box.maxY() + 41, box.maxZ() + 61);
         Set<String> present = new HashSet<>();
         List<BlockPos> used = new ArrayList<>();
         for (Mob m : level.getEntitiesOfClass(Mob.class, area, e -> e.getTags().contains(AT + key))) {
@@ -233,6 +240,7 @@ public final class Inhabitants {
             }
             if (m.getTags().contains(PET)) {
                 present.add("pet:" + roleIdOfPet(m));
+                keepAtHome(m, box);
             }
             used.add(m.blockPosition());
         }
@@ -252,7 +260,7 @@ public final class Inhabitants {
                 BlockPos spot = findSpot(level, start, rng, used);
                 if (spot != null) {
                     used.add(spot);
-                    spawnPet(level, r, spot, key, rng);
+                    spawnPet(level, r, spot, key, rng, box);
                 }
             }
         }
@@ -336,7 +344,7 @@ public final class Inhabitants {
         DeutschQuest.LOGGER.info("Inhabitant placed: {} {} at {} ({})", r.title(), name, spot.toShortString(), key);
     }
 
-    private static void spawnPet(ServerLevel level, Role r, BlockPos spot, String key, Random rng) {
+    private static void spawnPet(ServerLevel level, Role r, BlockPos spot, String key, Random rng, BoundingBox box) {
         var type = EntityType.byString(r.pet().type()).orElse(null);
         if (type == null || !(type.create(level) instanceof Mob m)) {
             return;
@@ -349,7 +357,54 @@ public final class Inhabitants {
         m.addTag(PET);
         m.addTag(AT + key);
         m.addTag("dq_petof:" + r.id());
+        BlockPos c = box.getCenter();
+        m.addTag(HOME + c.getX() + "," + c.getY() + "," + c.getZ() + "," + homeRadius(box));
+        keepAtHome(m, box);
         level.addFreshEntity(m);
+    }
+
+    /** A pet that is loaded again (restart, chunk loaded) gets its limit back at once, before any player stands in the ruin. */
+    public static void restoreHome(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof net.minecraft.world.entity.PathfinderMob pm) || !e.getTags().contains(PET)) {
+            return;
+        }
+        for (String t : e.getTags()) {
+            if (t.startsWith(HOME)) {
+                String[] v = t.substring(HOME.length()).split(",");
+                if (v.length == 4) {
+                    try {
+                        pm.restrictTo(new BlockPos(Integer.parseInt(v[0]), Integer.parseInt(v[1]), Integer.parseInt(v[2])), Integer.parseInt(v[3]));
+                    } catch (NumberFormatException ignored) {
+                        // a damaged tag: onStructure sets the limit later
+                    }
+                }
+            }
+        }
+    }
+
+    /** How far from the middle of its ruin a pet may wander. */
+    private static int homeRadius(BoundingBox box) {
+        return Math.max(box.getXSpan(), box.getZSpan()) / 2 + 3;
+    }
+
+    /**
+     * A pet belongs to its ruin: it may wander about inside it but not leave it. The restriction is not saved with the entity, so it is set again every time the ruin is looked after;
+     * a pet that was already outside (older versions had no limit) is set down inside again.
+     */
+    private static void keepAtHome(Mob m, BoundingBox box) {
+        if (!(m instanceof net.minecraft.world.entity.PathfinderMob pm)) {
+            return;
+        }
+        BlockPos centre = box.getCenter();
+        int radius = homeRadius(box);
+        pm.restrictTo(centre, radius);
+        double dx = m.getX() - centre.getX();
+        double dz = m.getZ() - centre.getZ();
+        if (dx * dx + dz * dz > (double) (radius + 4) * (radius + 4) && m.level() instanceof ServerLevel level) {
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, centre.getX(), centre.getZ());
+            m.teleportTo(centre.getX() + 0.5, y, centre.getZ() + 0.5);
+            m.getNavigation().stop();
+        }
     }
 
     private static VillagerProfession profession(String name) {

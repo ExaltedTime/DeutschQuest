@@ -1,0 +1,81 @@
+# German names for aquaculture (hand-written; the mod itself ships no German). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+aquaculture:atlantic_cod|der|Atlantische Kabeljau||Atlantic Cod|mods|||A1
+aquaculture:blackfish|der|Schwarzfisch||Blackfish|mods|||A1
+aquaculture:pacific_halibut|der|Pazifische Heilbutt||Pacific Halibut|mods|||A1
+aquaculture:atlantic_halibut|der|Atlantische Heilbutt||Atlantic Halibut|mods|||A1
+aquaculture:atlantic_herring|der|Atlantische Hering||Atlantic Herring|mods|||A1
+aquaculture:pink_salmon|der|Buckellachs||Pink Salmon|mods|||A1
+aquaculture:pollock|der|Pollack||Pollock|mods|||A1
+aquaculture:rainbow_trout|die|Regenbogenforelle||Rainbow Trout|mods|||A1
+aquaculture:bayad|der|Bayad||Bayad|mods|||A1
+aquaculture:boulti|der|Boulti||Boulti|mods|||A1
+aquaculture:capitaine|der|Nilbarsch||Capitaine|mods|||A1
+aquaculture:synodontis|der|Fiederbartwels||Synodontis|mods|||A1
+aquaculture:smallmouth_bass|der|Schwarzbarsch||Smallmouth Bass|mods|||A1
+aquaculture:bluegill|der|Blauer Sonnenbarsch||Bluegill|mods|||A1
+aquaculture:brown_trout|die|Bachforelle||Brown Trout|mods|||A1
+aquaculture:carp|der|Karpfen||Carp|mods|||A1
+aquaculture:catfish|der|Wels||Catfish|mods|||A1
+aquaculture:gar|der|Knochenhecht||Gar|mods|||A1
+aquaculture:minnow|die|Elritze||Minnow|mods|||A1
+aquaculture:muskellunge|der|Muskellunge||Muskellunge|mods|||A1
+aquaculture:perch|der|Flussbarsch||Perch|mods|||A1
+aquaculture:arapaima|der|Arapaima||Arapaima|mods|||A1
+aquaculture:piranha|der|Piranha||Piranha|mods|||A1
+aquaculture:tambaqui|der|Tambaqui||Tambaqui|mods|||A1
+aquaculture:brown_shrooma|der|Braune Pilzfisch||Brown Shrooma|mods|||A1
+aquaculture:red_shrooma|der|Rote Pilzfisch||Red Shrooma|mods|||A1
+aquaculture:jellyfish|die|Qualle||Jellyfish|mods|||A1
+aquaculture:red_grouper|der|Rote Zackenbarsch||Red Grouper|mods|||A1
+aquaculture:tuna|der|Thunfisch||Tuna|mods|||A1
+aquaculture:box_turtle|die|Dosenschildkröte||Box Turtle|mods|||A1
+aquaculture:arrau_turtle|die|Arrauschildkröte||Arrau Turtle|mods|||A1
+aquaculture:starshell_turtle|die|Sternschildkröte||Starshell Turtle|mods|||A1
+aquaculture:leech|der|Blutegel||Leech|mods|||A1
+aquaculture:goldfish|der|Goldfisch||Goldfish|mods|||A1
+aquaculture:worm|der|Wurm||Worm|mods|||A1
+aquaculture:iron_fishing_rod|die|Eiserne Angel||Iron Fishing Rod|mods|||A1
+aquaculture:gold_fishing_rod|die|Goldene Angel||Golden Fishing Rod|mods|||A1
+aquaculture:diamond_fishing_rod|die|Diamantangel||Diamond Fishing Rod|mods|||A1
+aquaculture:neptunium_fishing_rod|die|Neptunium-Angel||Neptunium Fishing Rod|mods|||A1
+aquaculture:iron_hook|der|Eisenhaken||Iron Hook|mods|||A1
+aquaculture:gold_hook|der|Goldhaken||Gold Hook|mods|||A1
+aquaculture:diamond_hook|der|Diamanthaken||Diamond Hook|mods|||A1
+aquaculture:light_hook|der|Leichte Haken||Light Hook|mods|||A1
+aquaculture:heavy_hook|der|Schwere Haken||Heavy Hook|mods|||A1
+aquaculture:double_hook|der|Doppelhaken||Double Hook|mods|||A1
+aquaculture:redstone_hook|der|Redstone-Haken||Redstone Hook|mods|||A1
+aquaculture:note_hook|der|Notenhaken||Note Hook|mods|||A1
+aquaculture:obsidian_hook|der|Obsidianhaken||Obsidian Hook|mods|||A1
+aquaculture:glowstone_hook|der|Glowstone-Haken||Glowstone Hook|mods|||A1
+aquaculture:nether_star_hook|der|Netherstern-Haken||Nether Star Hook|mods|||A1
+aquaculture:quartz_hook|der|Quarzhaken||Quartz Hook|mods|||A1
+aquaculture:soul_sand_hook|der|Seelensandhaken||Soul Sand Hook|mods|||A1
+aquaculture:fishing_line|die|Angelschnur||Fishing Line|mods|||A1
+aquaculture:bobber|der|Schwimmer||Bobber|mods|||A1
+aquaculture:fish_fillet_raw|das|Rohe Fischfilet||Raw Fish Fillet|mods|||A1
+aquaculture:fish_fillet_cooked|das|Gebratene Fischfilet||Cooked Fish Fillet|mods|||A1
+aquaculture:turtle_soup|die|Schildkrötensuppe||Turtle Soup|mods|||A1
+aquaculture:sushi|das|Sushi||Sushi|mods|||A1
+aquaculture:wooden_fillet_knife|das|Filetiermesser aus Holz||Wooden Fillet Knife|mods|||A1
+aquaculture:iron_fillet_knife|das|Filetiermesser aus Eisen||Iron Fillet Knife|mods|||A1
+aquaculture:diamond_fillet_knife|das|Filetiermesser aus Diamant||Diamond Fillet Knife|mods|||A1
+aquaculture:algae|die|Alge||Algae|mods|||A1
+aquaculture:driftwood|das|Treibholz||Driftwood|mods|||A1
+aquaculture:tin_can|die|Blechdose||Tin Can|mods|||A1
+aquaculture:fish_bones|die|Fischgräten||Fish Bones|mods|||A1
+aquaculture:message_in_a_bottle|die|Flaschenpost||Message In A Bottle|mods|||A1
+aquaculture:box|die|Kiste||Box|mods|||A1
+aquaculture:lockbox|die|Schatulle||Lockbox|mods|||A1
+aquaculture:treasure_chest|die|Schatztruhe||Treasure Chest|mods|||A1
+aquaculture:oak_fish_mount|die|Fischhalterung aus Eiche||Oak Fish Mount|mods|||A1
+aquaculture:neptunium_ingot|der|Neptunium-Barren||Neptunium Ingot|mods|||A1
+aquaculture:neptunium_nugget|der|Neptunium-Klumpen||Neptunium Nugget|mods|||A1
+aquaculture:neptunium_pickaxe|die|Neptunium-Spitzhacke||Neptunium Pickaxe|mods|||A1
+aquaculture:neptunium_sword|das|Neptunium-Schwert||Neptunium Sword|mods|||A1
+aquaculture:neptunium_bow|der|Neptunium-Bogen||Neptunium Bow|mods|||A1
+aquaculture:neptunium_block|der|Neptuniumblock||Neptunium Block|mods|||A1
+aquaculture:neptunes_bounty|die|Gabe des Neptun||Neptune's Bounty|mods|||A1
+aquaculture:tackle_box|die|Angelkiste||Tackle Box|mods|||A1
+aquaculture:worm_farm|die|Wurmfarm||Worm Farm|mods|||A1

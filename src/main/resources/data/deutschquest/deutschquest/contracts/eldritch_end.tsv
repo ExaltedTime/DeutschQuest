@@ -1,0 +1,6 @@
+# Eldritch End: work orders (German, B2/C1). Names from the mod; the story is only retold in general terms.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Archivarin Cassandra|minecraft:librarian
+tentakel|B2|Etwas bewegt sich im Dunkeln|Im Ende sind seltsame Tentakel aufgetaucht, die offenbar zu einem größeren Wesen gehören. Wir wissen nicht, was sie wollen, und deshalb ist Vorsicht geboten. Bitte vernichten Sie drei davon und bringen Sie uns einen Bericht.|kill:eldritch_end:tentacle:3|item:minecraft:emerald:5,xp:50
+abscheulichkeit|C1|Die Abscheulichkeit|Das Archiv beschreibt ein Wesen, das aus der Leere gekommen sein soll und dessen Anblick viele nicht ertragen. Wer es besiegt, dem winken wertvolle Materialien. Gehen Sie nicht unvorbereitet in den Kampf; nehmen Sie reichlich Heilung und Rüstung mit.|kill:eldritch_end:aberration:1|item:minecraft:diamond:2,xp:80
+etyr|B2|Das fremde Metall|Die Gelehrten sprechen von einem Erz, das nur an einem entlegenen Ort vorkommt. Bitte bringen Sie uns drei Barren Etyr, damit wir die Eigenschaften des Metalls untersuchen können.|have:eldritch_end:etyr_ingot:3|item:minecraft:emerald:6,xp:60

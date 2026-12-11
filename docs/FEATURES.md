@@ -70,7 +70,7 @@ A new entry only shows a line in the action bar; nothing is asked and the game i
 
 **Tutoring monsters (Nachhilfe-Monster).** A wrong answer to a normal quiz question, a chest, a Waystones or haggling question, a boss riddle, a
 portal question or a story entry summons a hostile mob 2 to 10 blocks from you. It wears the word you missed as a glowing name tag. Killing it
-shows the word again and gives 8 XP; otherwise it despawns after `punishSeconds` (default 90). There is **no cap** on how many can be waiting.
+shows the word again and gives 8 XP. It is an ordinary monster otherwise: it does not time out, is not removed when another question is answered wrong, stays when you leave and is still there (and still counts as a tutor) after a restart. There is **no cap** on how many can be waiting.
 
 * The pool is discovered at server start: every hostile ground mob of every installed mod, sorted into mild / medium / strong tiers by max health
   (`punishMaxHealth` caps it; creepers, bosses, flyers, water mobs, explosive or very strong mobs and the `punishBlocklist` are excluded).

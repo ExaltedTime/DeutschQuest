@@ -1,0 +1,82 @@
+# German names for ec_ad: taken from the mod's own German translation; the article from the gender of the head noun (empty if unknown). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+ec_ad:archie||Archie||Archie|mods|||A1
+ec_ad:chorusoatl||Chorusoatl||Chorusoatl|mods|||A1
+ec_ad:chorusoatl_spit|die|Chorusoatl-Spucke||Chorusoatl Spit|mods|||A1
+ec_ad:coralosaur||Coralosaur||Coralosaur|mods|||A1
+ec_ad:lushsaur||Lushsaur||Lushsaur|mods|||A1
+ec_ad:obsidiceratops||Obsidiceratops||Obsidiceratops|mods|||A1
+ec_ad:sculkraptor||Sculkraptor||Sculkraptor|mods|||A1
+ec_ad:sculkraptor_spit|die|Sculkraptor-Spucke||Sculkraptor Projectile|mods|||A1
+ec_ad:sculksaur||Sculksaur||Sculksaur|mods|||A1
+ec_ad:therimoss||Therimoss||Therimoss|mods|||A1
+ec_ad:amber|der|Bernstein||Amber|mods|||A1
+ec_ad:chorus_fossil|das|Chorusfossil||Chorus Fossil|mods|||A1
+ec_ad:chorus_scythe|die|Chorussense||Chorus Scythe|mods|||A1
+ec_ad:chorusoatl_boots||Chorusoatl-Stiefel||Chorusoatl Boots|mods|||A1
+ec_ad:chorusoatl_chestplate||Chorusoatl-Brustplatte||Chorusoatl Chestplate|mods|||A1
+ec_ad:chorusoatl_helmet|der|Chorusoatl-Helm||Chorusoatl Helmet|mods|||A1
+ec_ad:chorusoatl_leggings|der|Chorusoatl-Beinschutz||Chorusoatl Leggings|mods|||A1
+ec_ad:coral_rib|die|Korallenrippe||Coral Rib|mods|||A1
+ec_ad:coral_stew|der|Koralleneintopf||Coral Stew|mods|||A1
+ec_ad:coralosaur_boots||Coralosaur-Stiefel||Coralosaur Boots|mods|||A1
+ec_ad:coralosaur_chestplate||Coralosaur-Brustplatte||Coralosaur Chestplate|mods|||A1
+ec_ad:coralosaur_helmet|der|Coralosaur-Helm||Coralosaur Helmet|mods|||A1
+ec_ad:coralosaur_leggings|der|Coralosaur-Beinschutz||Coralosaur Leggings|mods|||A1
+ec_ad:guidebook||Archies Reiseführer||Archie's Guidebook|mods|||A1
+ec_ad:lush_core||Üppiger Kern||Lush Core|mods|||A1
+ec_ad:lush_mace|der|Üppiger Streitkolben||Lush Mace|mods|||A1
+ec_ad:lushsaur_boots||Lushsaur-Stiefel||Lushsaur Boots|mods|||A1
+ec_ad:lushsaur_chestplate||Lushsaur-Brustplatte||Lushsaur Chestplate|mods|||A1
+ec_ad:lushsaur_helmet|der|Lushsaur-Helm||Lushsaur Helmet|mods|||A1
+ec_ad:lushsaur_leggings|der|Lushsaur-Beinschutz||Lushsaur Leggings|mods|||A1
+ec_ad:mossy_claw|die|Moosige Klaue||Mossy Claw|mods|||A1
+ec_ad:obsidian_horn||Obsidianhorn||Obsidian Horn|mods|||A1
+ec_ad:obsidiceratops_boots||Obsidiceratops-Stiefel||Obsidiceratops Boots|mods|||A1
+ec_ad:obsidiceratops_chestplate||Obsidiceratops-Brustplatte||Obsidiceratops Chestplate|mods|||A1
+ec_ad:obsidiceratops_helmet|der|Obsidiceratops-Helm||Obsidiceratops Helmet|mods|||A1
+ec_ad:obsidiceratops_leggings|der|Obsidiceratops-Beinschutz||Obsidiceratops Leggings|mods|||A1
+ec_ad:raptor_talon||Raptorkralle||Raptor Talon|mods|||A1
+ec_ad:rib_bow|der|Rippenbogen||Rib Bow|mods|||A1
+ec_ad:scorching_horn||Sengendes Horn||Scorching Horn|mods|||A1
+ec_ad:sculk_bow|der|Sculk-Bogen||Sculk Bow|mods|||A1
+ec_ad:sculk_toxin||Sculk-Toxin||Sculk Toxin|mods|||A1
+ec_ad:sculksaur_boots||Sculksaur-Stiefel||Sculksaur Boots|mods|||A1
+ec_ad:sculksaur_chestplate||Sculksaur-Brustplatte||Sculksaur Chestplate|mods|||A1
+ec_ad:sculksaur_helmet|der|Sculksaur-Helm||Sculksaur Helmet|mods|||A1
+ec_ad:sculksaur_leggings|der|Sculksaur-Beinschutz||Sculksaur Leggings|mods|||A1
+ec_ad:theri_claw_copper||Kupferne Theri-Klauen||Copper Theri Claws|mods|||A1
+ec_ad:theri_claw_diamond||Diamantene Theri-Klauen||Diamond Theri Claws|mods|||A1
+ec_ad:theri_claw_gold||Goldene Theri-Klauen||Golden Theri Claws|mods|||A1
+ec_ad:theri_claw_iron||Eiserne Theri-Klauen||Iron Theri Claws|mods|||A1
+ec_ad:theri_claw_netherite||Netherit-Theri-Klauen||Netherite Theri Claws|mods|||A1
+ec_ad:therimoss_boots||Therimoss-Stiefel||Therimoss Boots|mods|||A1
+ec_ad:therimoss_chestplate||Therimoss-Brustplatte||Therimoss Chestplate|mods|||A1
+ec_ad:therimoss_helmet|der|Therimoss-Helm||Therimoss Helmet|mods|||A1
+ec_ad:therimoss_leggings|der|Therimoss-Beinschutz||Therimoss Leggings|mods|||A1
+ec_ad:amber_brick_slab|die|Bernsteinziegelstufe||Amber Brick Slab|mods|||A1
+ec_ad:amber_brick_stairs|die|Bernsteinziegeltreppe||Amber Brick Stairs|mods|||A1
+ec_ad:amber_brick_wall|die|Bernsteinziegelmauer||Amber Brick Wall|mods|||A1
+ec_ad:amber_bricks|der|Bernsteinziegel||Amber Bricks|mods|||A1
+ec_ad:amber_chain|die|Bernsteinkette||Amber Chain|mods|||A1
+ec_ad:amber_lamp|die|Bernsteinlaterne||Amber Lamp|mods|||A1
+ec_ad:amber_ore||Bernsteinerz||Amber Ore|mods|||A1
+ec_ad:burning_totem|das|Brennendes Totem||Burning Totem|mods|||A1
+ec_ad:carved_amber|der|Gemeißelter Bernstein||Carved Amber|mods|||A1
+ec_ad:chorusoatl_egg|das|Chorusoatl-Ei||Chorusoatl Egg|mods|||A1
+ec_ad:cracked_amber_bricks|der|Rissige Bernsteinziegel||Cracked Amber Bricks|mods|||A1
+ec_ad:echo_totem|das|Echo-Totem||Echo Totem|mods|||A1
+ec_ad:fearful_totem|das|Furchterregendes Totem||Fearful Totem|mods|||A1
+ec_ad:lush_totem|das|Üppiges Totem||Lush Totem|mods|||A1
+ec_ad:lushsaur_egg|das|Lushsaur-Ei||Lushsaur Egg|mods|||A1
+ec_ad:obsidiceratops_egg|das|Obsidiceratops-Ei||Obsidiceratops Egg|mods|||A1
+ec_ad:polished_amber|der|Polierter Bernstein||Polished Amber|mods|||A1
+ec_ad:polished_amber_slab|die|Polierte Bernsteinstufe||Polished Amber Slab|mods|||A1
+ec_ad:polished_amber_stairs|die|Polierte Bernsteintreppe||Polished Amber Stairs|mods|||A1
+ec_ad:polished_amber_wall||Polierte Bernsteinmauer||Polished Amber Wall|mods|||A1
+ec_ad:raw_amber_block|der|Bernsteinblock||Raw Amber|mods|||A1
+ec_ad:sculkraptor_egg|das|Sculkraptor-Ei||Sculkraptor Egg|mods|||A1
+ec_ad:soaring_totem|das|Schwebendes Totem||Soaring Totem|mods|||A1
+ec_ad:therimoss_egg|das|Therimoss-Ei||Therimoss Egg|mods|||A1
+ec_ad:tidal_totem|das|Gezeiten-Totem||Tidal Totem|mods|||A1
+ec_ad:tropic_totem|das|Tropen-Totem||Tropic Totem|mods|||A1

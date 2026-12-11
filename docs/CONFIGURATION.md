@@ -28,7 +28,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `bossHealth` | `100` | A hostile mob with at least this much max health counts as a boss (riddles at 2/3 and 1/3 health). |
 | `punishLevel` | `2` | Default for new players: 0 off, 1 mild only, 2 up to medium, 3 up to strong. |
 | `punishMaxHealth` | `40` | Mobs with more max health are never used as tutoring monsters. |
-| `punishSeconds` | `90` | Lifetime of a tutoring monster. |
+| `punishSeconds` | `90` | No longer used (since 3.10.5): a tutoring monster stays until it is killed. |
 | `punishModMobs` | `true` | Use hostile mobs from other mods too. |
 | `punishBlocklist` | vex, guardian, blaze, evoker | Mob ids never used (unless they are in `punishAllow`); `*` matches any text, so `somemod:*` leaves out a whole mod. A built-in list also leaves out helper variants of some mods and a few mobs of Alex's Caves, Terramity, Cult of Azazel and Piglet Structures that explode or have scripted encounters. Older settings files may still list silverfish and endermite; `punishAllow` wins. |
 | `structureGuard` | `true` | The structure guard (see INTEGRATIONS.md): a new structure is cancelled when its pieces would touch another structure; the rarer kind wins. Switched off automatically while No Structure Overlap is installed. |

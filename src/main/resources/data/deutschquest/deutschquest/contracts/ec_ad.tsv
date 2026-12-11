@@ -1,0 +1,8 @@
+# Archies Dinosaurs: work orders (German, B2/C1). Names from the mod; the texts only describe the task.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Paläontologin Dr. Lindner|minecraft:librarian
+chorusoatl|B2|Ein Urzeittier im Endland|Im Ende wurde ein Chorusoatl gesichtet, das sich vor allem von Chorusfrüchten ernähren soll. Wir wollen seine Lebensweise besser verstehen. Bitte erlegen Sie ein Tier und bringen Sie uns die Knochen für die Sammlung.|kill:ec_ad:chorusoatl:1|item:minecraft:emerald:5,xp:50
+coralosaur|B2|Ein Saurier mit Korallen|Das Coralosaur lebt dort, wo warmes Wasser die Korallen wachsen lässt. Wir möchten es für die Forschung dokumentieren. Bitte erlegen Sie ein Tier und kehren Sie mit den Knochen zurück.|kill:ec_ad:coralosaur:1|item:minecraft:emerald:5,xp:50
+lushsaur|B2|Der Saurier der Tropfsteinhöhlen|Das Lushsaur wurde in üppigen Höhlen mit Moos und Tropfsteinen beobachtet. Bitte besiegen Sie ein Tier und beschreiben Sie, wie es sich im Kampf verhält.|kill:ec_ad:lushsaur:1|item:minecraft:emerald:5,xp:50
+sculkraptor|C1|Der Räuber der Stille|Der Sculkraptor lebt in der Dunkelheit der Tiefen und reagiert auf jedes Geräusch. Er ist schnell und erscheint häufig in Gruppen. Gehen Sie leise vor, sonst bekommen Sie mehr Gegner, als Ihnen lieb ist.|kill:ec_ad:sculkraptor:2|item:minecraft:diamond:1,xp:65
+obsidiceratops|C1|Panzer aus Obsidian|Das Obsidiceratops gilt als besonders widerstandsfähig und trägt einen Panzer, der selbst Spitzhacken standhält. Wer es besiegt, hat sich einen Platz in unserer Chronik verdient.|kill:ec_ad:obsidiceratops:1|item:minecraft:diamond:2,xp:75

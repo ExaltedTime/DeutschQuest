@@ -73,7 +73,6 @@ public class DeutschQuest {
         Lore.validate(e.getServer());
         Punish.discover(e.getServer());
         Bestiary.init(e.getServer());
-        Punish.cleanLeftovers(e.getServer());
     }
 
     /** The saved data is migrated in memory when it is loaded; keep a copy of the file as it was before the adaptive model, once. */

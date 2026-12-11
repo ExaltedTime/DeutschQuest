@@ -10,7 +10,6 @@ import java.util.regex.Pattern;
 final class QuestStyle {
     private static final Pattern ICON = Pattern.compile("icon: \"([^\"]+:[^\"]+)\"");
     private static final Pattern TYPE = Pattern.compile("type: \"(\\w+)\"");
-    private static final String PLATES = "deutschquest:textures/quests/icons/plate_";
 
     private QuestStyle() {
     }
@@ -63,7 +62,9 @@ final class QuestStyle {
     }
 
     /**
-     * Rewrites "icon: \"ns:item\"" into a layered custom icon and adds shape and size.
+     * Adds shape and size to a quest: the item of the quest stays its icon (a single layer), the frame tells the kind of task.
+     * (Earlier versions layered a coloured plate under the item with FTB Library's "plate + item" syntax; FTB Library 2001.2.13 draws such layered icons
+     * far too large and upside down inside the quest book, so the plates are not used any more.)
      * @param start the first quest of a chain that others build on
      * @param end the last quest of a long chain
      */
@@ -72,14 +73,10 @@ final class QuestStyle {
         if (!m.find()) {
             return body;
         }
-        String item = m.group(1);
         String kind = kind(body);
         boolean goal = end || boss(body);
-        String plate = goal ? "goal" : start ? "start" : kind.equals("checkmark") ? "check" : kind;
         String shape = goal ? "gear" : start ? "hexagon" : shape(kind);
         String size = goal ? "1.5d" : start ? "1.25d" : kind.equals("item") ? "1.0d" : "1.1d";
-        String icon = "icon: { id: \"ftbquests:custom_icon\", Count: 1b, tag: { Icon: \"" + PLATES + plate + ".png + item:" + item + "; padding=3\" } },"
-                + " shape: \"" + shape + "\", size: " + size;
-        return body.substring(0, m.start()) + icon + body.substring(m.end());
+        return body.substring(0, m.end()) + ", shape: \"" + shape + "\", size: " + size + body.substring(m.end());
     }
 }

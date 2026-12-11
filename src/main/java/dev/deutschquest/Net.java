@@ -92,6 +92,9 @@ public final class Net {
     private static final java.util.Set<UUID> SCREEN = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** Set by the client code to open the screen. */
+    /** An option that starts with this text is shown greyed out and cannot be picked (used by the sentence builder, which keeps every word in place). */
+    public static final String USED_PREFIX = "✔ ";
+
     public static java.util.function.Consumer<Question> clientQuestion = q -> {};
     public static java.util.function.Consumer<Hint> clientHint = h -> {};
     public static java.util.function.Consumer<Write> clientWrite = w -> {};

@@ -19,8 +19,9 @@ import net.minecraft.server.level.ServerPlayer;
  * would start from nothing; this keeps a copy per player UUID in {@code config/deutschquest/profile/} and merges it back in on login.
  *
  * <p>Carried: the vocabulary and exercise cards (box, due time, right and wrong counts), the adaptive skill model, the modded names already asked about,
- * totals and best streak, and (only into a world where the player has not answered anything yet) the study preferences. Not carried: scenarios,
- * stories read, structures visited, the stamp. Those belong to a world, and a fresh world is meant to show them again.
+ * the story entries (Fundstücke) already shown, totals and best streak, and (only into a world where the player has not answered anything yet) the
+ * study preferences. A story entry such as the one for the first artifact would otherwise come back in every new world, which is just repetition.
+ * Not carried: scenarios, structures visited (each instance tells its own story), the stamp.
  *
  * <p>Merging is a union: a card present on both sides keeps the side with more answers, so two worlds played in turn do not overwrite each other.
  * Switch off with {@code crossWorldProfile: false}.
@@ -53,6 +54,12 @@ public final class CrossWorld {
         JsonArray seen = new JsonArray();
         d.seenMods.forEach(seen::add);
         o.add("seenMods", seen);
+        JsonArray lore = new JsonArray();
+        d.lore.forEach(lore::add);
+        o.add("lore", lore);
+        JsonArray loreQs = new JsonArray();
+        d.loreQs.forEach(loreQs::add);
+        o.add("loreQs", loreQs);
         o.addProperty("totalRight", d.totalRight);
         o.addProperty("totalWrong", d.totalWrong);
         o.addProperty("bestStreak", d.bestStreak);
@@ -110,15 +117,17 @@ public final class CrossWorld {
             out.add("learning", file.get("learning"));
             out.add("evidence", file.get("evidence"));
         }
-        java.util.Set<String> seen = new java.util.TreeSet<>();
-        for (JsonObject src : new JsonObject[] {file, mine}) {
-            if (src.has("seenMods")) {
-                src.getAsJsonArray("seenMods").forEach(x -> seen.add(x.getAsString()));
+        for (String key : new String[] {"seenMods", "lore", "loreQs"}) {
+            java.util.Set<String> union = new java.util.TreeSet<>();
+            for (JsonObject src : new JsonObject[] {file, mine}) {
+                if (src.has(key)) {
+                    src.getAsJsonArray(key).forEach(x -> union.add(x.getAsString()));
+                }
             }
+            JsonArray arr = new JsonArray();
+            union.forEach(arr::add);
+            out.add(key, arr);
         }
-        JsonArray sm = new JsonArray();
-        seen.forEach(sm::add);
-        out.add("seenMods", sm);
         for (String k : new String[] {"totalRight", "totalWrong", "bestStreak"}) {
             if (file.has(k)) {
                 out.addProperty(k, Math.max(file.get(k).getAsInt(), mine.get(k).getAsInt()));
@@ -161,6 +170,12 @@ public final class CrossWorld {
         }
         if (p.has("seenMods")) {
             p.getAsJsonArray("seenMods").forEach(x -> d.seenMods.add(x.getAsString()));
+        }
+        if (p.has("lore")) {
+            p.getAsJsonArray("lore").forEach(x -> d.lore.add(x.getAsString()));
+        }
+        if (p.has("loreQs")) {
+            p.getAsJsonArray("loreQs").forEach(x -> d.loreQs.add(x.getAsString()));
         }
         d.totalRight = Math.max(d.totalRight, p.has("totalRight") ? p.get("totalRight").getAsInt() : 0);
         d.totalWrong = Math.max(d.totalWrong, p.has("totalWrong") ? p.get("totalWrong").getAsInt() : 0);
@@ -206,11 +221,15 @@ public final class CrossWorld {
             return;
         }
         try {
-            int added = apply(DeutschQuest.data(p), prof, Catalog::exists);
-            if (added > 0) {
-                DeutschQuest.LOGGER.info("Learning profile of {}: {} cards carried over from other worlds", p.getGameProfile().getName(), added);
+            PlayerData data = DeutschQuest.data(p);
+            int storiesBefore = data.lore.size();
+            int added = apply(data, prof, Catalog::exists);
+            int stories = data.lore.size() - storiesBefore;
+            if (added > 0 || stories > 0) {
+                DeutschQuest.LOGGER.info("Learning profile of {}: {} cards and {} story entries carried over from other worlds", p.getGameProfile().getName(), added, stories);
                 p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                        "Ihr Lernstand aus anderen Welten wurde übernommen (" + added + " Karten). / Your progress from other worlds was carried over (" + added + " cards).")
+                        "Ihr Lernstand aus anderen Welten wurde übernommen (" + added + " Karten, " + stories + " Fundstücke). / Your progress from other worlds was carried over ("
+                                + added + " cards, " + stories + " finds).")
                         .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
             }
         } catch (RuntimeException e) {

@@ -84,6 +84,7 @@ public class QuestionScreen extends Screen {
 
     @Override
     protected void init() {
+        CursorKeeper.restore();
         optionBoxes.clear();
         top = 8;
         if (single) {
@@ -96,8 +97,9 @@ public class QuestionScreen extends Screen {
             for (int i = 0; i < options.size(); i++) {
                 final int n = i + 1;
                 int h = optionHeight(n + "   " + options.get(i));
-                addRenderableWidget(Button.builder(Component.empty(), b -> answer(String.valueOf(n)))
-                        .bounds(cx - ow / 2, y, ow, h).build());
+                Button ob = Button.builder(Component.empty(), b -> answer(String.valueOf(n))).bounds(cx - ow / 2, y, ow, h).build();
+                ob.active = !options.get(i).startsWith(Net.USED_PREFIX); // a word of the sentence builder that is already placed
+                addRenderableWidget(ob);
                 optionBoxes.add(new int[] {cx - ow / 2, y, ow, h});
                 y += h + 3;
             }
@@ -129,6 +131,7 @@ public class QuestionScreen extends Screen {
         }
         sent = true;
         Net.CHANNEL.sendToServer(new Net.Answer(text));
+        CursorKeeper.remember();
         onClose();
     }
 
@@ -141,6 +144,7 @@ public class QuestionScreen extends Screen {
         }
         Net.CHANNEL.sendToServer(new Net.Action(a));
         if (a == 1) {
+            CursorKeeper.remember();
             onClose();
         }
     }
@@ -156,7 +160,9 @@ public class QuestionScreen extends Screen {
             return true;
         }
         if (!options.isEmpty() && keyCode >= 49 && keyCode < 49 + Math.min(options.size(), 9)) { // 1..9
-            answer(String.valueOf(keyCode - 48));
+            if (!options.get(keyCode - 49).startsWith(Net.USED_PREFIX)) {
+                answer(String.valueOf(keyCode - 48));
+            }
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
@@ -209,10 +215,15 @@ public class QuestionScreen extends Screen {
         super.render(ctx, mouseX, mouseY, delta);
         for (int i = 0; i < optionBoxes.size(); i++) {
             int[] b = optionBoxes.get(i);
+            boolean taken = options.get(i).startsWith(Net.USED_PREFIX);
             List<FormattedCharSequence> wrapped = tr.split(Component.literal((i + 1) + "   " + options.get(i)), b[2] - 16);
             int ty = b[1] + 4;
             for (FormattedCharSequence o : wrapped) {
-                centered(ctx, o, b[0] + b[2] / 2, ty);
+                if (taken) {
+                    ctx.drawString(font, o, b[0] + b[2] / 2 - font.width(o) / 2, ty, 0xFF6F9F6F, false); // dimmed green: placed
+                } else {
+                    centered(ctx, o, b[0] + b[2] / 2, ty);
+                }
                 ty += 10;
             }
         }

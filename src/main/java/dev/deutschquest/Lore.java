@@ -53,6 +53,7 @@ public final class Lore {
     /** Entity types that trigger an entry when one is seen within about 14 blocks. */
     public static final java.util.Set<String> NEAR = new java.util.HashSet<>();
 
+    private static final java.util.Set<String> POOL_QUESTIONS = new java.util.HashSet<>();
     private static final Map<UUID, ArrayDeque<Entry>> QUEUE = new HashMap<>();
     /** Triggers that were already true shortly after login (see {@link Calm}); they do not become story entries in this session. */
     private static final Map<UUID, java.util.Set<String>> BASELINE = new HashMap<>();
@@ -128,7 +129,9 @@ public final class Lore {
                 GrammarItem gi = new GrammarItem(id, level.toUpperCase(), "chronik", question, List.of(answer), options,
                         f[7].trim(), f[8].trim(), text, mod);
                 Entry e = new Entry(id, trigger, title, gi, f[9].trim(), mod);
-                if (BY_ID.containsKey(id) || !Grammar.addExternal(gi)) {
+                // many generated entries share one question; only the first goes into the pool of random questions, so that question is not drawn dozens of times as often
+                boolean firstOfItsQuestion = POOL_QUESTIONS.add(question);
+                if (BY_ID.containsKey(id) || !(firstOfItsQuestion ? Grammar.addExternal(gi) : Grammar.addHidden(gi))) {
                     throw new IllegalArgumentException("duplicate entry '" + title + "'");
                 }
                 BY_ID.put(id, e);
@@ -422,10 +425,30 @@ public final class Lore {
 
     // ================================================================== showing an entry
 
+    static String questionKey(GrammarItem g) {
+        return Integer.toHexString(g.prompt().hashCode());
+    }
+
     private static void show(ServerPlayer p, PlayerData d, Entry e) {
         Component intro = Component.literal("Fundstück · " + e.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                 .append(Component.literal("   (" + modName(e.mod()) + ")").withStyle(ChatFormatting.GRAY));
-        boolean ok = Quiz.ask(p, e.item(), false, intro, v -> {
+        // the same question must not come back again and again (generated entries share a few): once it has been asked, a fresh question follows the story
+        dev.deutschquest.Item asked = e.item();
+        String qk = questionKey(e.item());
+        if (d.loreQs.contains(qk)) {
+            for (int tries = 0; tries < 30; tries++) {
+                dev.deutschquest.Item alt = Quiz.randomItem(d, false, null);
+                if (alt instanceof GrammarItem g && (d.loreQs.contains(questionKey(g)) || g.id().startsWith("lore:"))) {
+                    continue;
+                }
+                asked = alt;
+                break;
+            }
+            if (asked != e.item()) {
+                intro = intro.copy().append(Component.literal("\n" + e.item().context()).withStyle(ChatFormatting.WHITE));
+            }
+        }
+        boolean ok = Quiz.ask(p, asked, false, intro, v -> {
             d.lore.add(e.key());
             Journal.update(p, d, e.mod(), modName(e.mod()));
             if (v == Verdict.CORRECT || v == Verdict.ALMOST) {
@@ -438,7 +461,9 @@ public final class Lore {
                 p.sendSystemMessage(Component.literal(e.item().context()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             }
         });
-        if (!ok) {
+        if (ok) {
+            d.loreQs.add(qk);
+        } else {
             ArrayDeque<Entry> q = QUEUE.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
             q.addFirst(e);
         }

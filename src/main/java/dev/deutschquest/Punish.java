@@ -188,7 +188,7 @@ public final class Punish {
 
     public static void forget(UUID id) {
         WRONG_STREAK.remove(id);
-        ACTIVE.values().removeIf(a -> a[0].equals(id));
+        // monsters that are already out stay (and stay tracked, so a kill still counts): they are ordinary monsters now
     }
 
     /** A question was answered wrong. {@code label} is shown as the monster's name (the word you missed). */
@@ -224,28 +224,23 @@ public final class Punish {
         fallback(p, streak, "kein Monster konnte erscheinen, siehe Log");
     }
 
-    /** True for a tutoring monster this session does not know (loaded from a chunk saved earlier): it must not stay. */
-    public static boolean isStray(Entity e) {
-        return e.getTags().contains(TAG) && !ACTIVE.containsKey(e.getUUID());
+    /**
+     * A tutoring monster that was saved with the world (the game was closed while it was out) joins the level again. It is not removed: it is
+     * tracked again from the owner and word saved on it, so it keeps chasing and a kill still counts; one without that data just becomes an ordinary monster.
+     */
+    public static void adopt(Entity e) {
+        if (!e.getTags().contains(TAG) || ACTIVE.containsKey(e.getUUID())) {
+            return;
+        }
+        var data = e.getPersistentData();
+        if (data.hasUUID("dq_owner") && data.contains("dq_label")) {
+            ACTIVE.put(e.getUUID(), new Object[] {data.getUUID("dq_owner"), data.getString("dq_label"), System.currentTimeMillis()});
+        } else {
+            e.removeTag(TAG);
+        }
     }
 
     private static final Map<String, Integer> FAILURES = new HashMap<>();
-
-    /** Monsters that survived a restart or a crash are not tracked any more and would stay forever: remove them. Called once the server has started. */
-    public static void cleanLeftovers(MinecraftServer server) {
-        int n = 0;
-        for (ServerLevel w : server.getAllLevels()) {
-            for (Entity e : w.getAllEntities()) {
-                if (e.getTags().contains(TAG) && !ACTIVE.containsKey(e.getUUID())) {
-                    e.discard();
-                    n++;
-                }
-            }
-        }
-        if (n > 0) {
-            DeutschQuest.LOGGER.info("Removed {} leftover tutoring monsters from an earlier session", n);
-        }
-    }
 
     private static Candidate pick(int tier) {
         for (int t = tier; t >= 0; t--) {
@@ -281,9 +276,10 @@ public final class Punish {
             e.setCustomNameVisible(true);
             e.setGlowingTag(true);
             e.addTag(TAG);
+            e.getPersistentData().putUUID("dq_owner", p.getUUID());
+            e.getPersistentData().putString("dq_label", label);
             if (e instanceof Mob m) {
                 m.setPersistenceRequired();
-                widenFollowRange(m);
                 m.setTarget(p);
             }
             ACTIVE.put(e.getUUID(), new Object[] {p.getUUID(), label, System.currentTimeMillis()}); // before joining, so the stray check below knows it
@@ -354,9 +350,11 @@ public final class Punish {
 
     // ================================================================== lifecycle
 
-    /** Called every second: removes monsters that have been around for too long or whose owner left. */
+    /**
+     * Called every second: keeps the tutoring monsters after their owner. There is no timeout and no removal: a monster stays until it is killed (or dies
+     * the way any monster can); only the bookkeeping of monsters that are gone is dropped.
+     */
     public static void tick(MinecraftServer server) {
-        long now = System.currentTimeMillis();
         ACTIVE.entrySet().removeIf(en -> {
             Entity e = null;
             for (ServerLevel w : server.getAllLevels()) {
@@ -365,12 +363,11 @@ public final class Punish {
                     break;
                 }
             }
-            boolean ownerOnline = server.getPlayerList().getPlayer((UUID) en.getValue()[0]) != null;
-            if (e == null || e.isRemoved()) {
-                return true;
+            if (e == null) {
+                // not loaded right now (its chunk is away): keep the entry, the monster may come back
+                return false;
             }
-            if (!ownerOnline || now - (Long) en.getValue()[2] > Settings.punishSeconds * 1000L) {
-                e.discard();
+            if (e.isRemoved()) {
                 return true;
             }
             if (e instanceof Mob m && e.level() instanceof ServerLevel sl) {
@@ -383,32 +380,16 @@ public final class Punish {
         });
     }
 
-    /** Mobs normally notice a player only within their follow range (about 16-40 blocks); a tutoring monster must find its player wherever they are. */
-    private static void widenFollowRange(Mob m) {
-        var inst = m.getAttribute(Attributes.FOLLOW_RANGE);
-        if (inst != null) {
-            inst.setBaseValue(Math.max(inst.getBaseValue(), 128.0));
-        }
-    }
-
-    /** Called every second: re-target the owner, walk towards them, and bring the monster back if it is hopelessly far away or in another dimension. */
+    /**
+     * Called every second: a tutoring monster that has lost its target goes for its owner again while the owner is within reach. Otherwise it is an ordinary
+     * monster: no teleporting after the player, no wider sight, no timeout.
+     */
     private static void keepChasing(Mob m, ServerPlayer owner, ServerLevel level) {
-        if (owner.level() != level) {
-            return; // the owner changed dimension: the monster is removed on expiry
+        if (owner.level() != level || owner.isCreative() || owner.isSpectator() || m.distanceTo(owner) > 40) {
+            return;
         }
-        widenFollowRange(m);
-        if (!owner.isCreative() && !owner.isSpectator() && m.getTarget() != owner) {
+        if (m.getTarget() == null) {
             m.setTarget(owner);
-        }
-        double dist = m.distanceTo(owner);
-        if (dist > 48) {
-            BlockPos spot = findSpot(owner, level, (int) Math.ceil(m.getBbHeight()));
-            if (spot != null) {
-                m.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, m.getYRot(), 0f);
-                m.getNavigation().stop();
-            }
-        } else if (dist > 4 && m.getNavigation().isDone()) {
-            m.getNavigation().moveTo(owner, 1.15);
         }
     }
 

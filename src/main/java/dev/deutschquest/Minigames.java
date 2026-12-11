@@ -519,6 +519,8 @@ public final class Minigames {
 
     /** Click the words into the right order to rebuild a real sentence. */
     private static final class SatzGame extends Game {
+        /** Prefix of the label of a word that is already placed; the question screen shows such an option greyed out and does not accept a click on it. */
+        static final String USED = Net.USED_PREFIX;
         final boolean victory;
         List<String> tokens;
         List<String> shuffled;
@@ -568,27 +570,29 @@ public final class Minigames {
                     .append(Msg.bi(victory ? "Siegesrede!" : "Satzbau!", victory ? "Victory speech!" : "Sentence builder!", ChatFormatting.GOLD)));
             lines.add(Msg.bi("Wähle die Wörter in der richtigen Reihenfolge:", "Pick the words in the right order:", ChatFormatting.YELLOW));
             lines.add(Component.literal("  " + word.exampleEnClean()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-            lines.add(Component.literal(" ▶ " + sofar + "…").withStyle(ChatFormatting.GREEN));
-            if (!note.isEmpty()) {
-                lines.add(Component.literal(note).withStyle(ChatFormatting.RED));
+            // the line has the same length at every step (blanks for the words still missing), and the note line is always there, so the buttons below
+            // never move up or down while the sentence is built
+            StringBuilder missing = new StringBuilder();
+            for (int k = used.size(); k < tokens.size(); k++) {
+                missing.append("_".repeat(Math.max(1, tokens.get(k).length()))).append(' ');
             }
-            List<Integer> left = new ArrayList<>();
+            lines.add(Component.literal(" ▶ " + sofar).withStyle(ChatFormatting.GREEN).append(Component.literal(missing.toString().trim()).withStyle(ChatFormatting.DARK_GRAY)));
+            lines.add(note.isEmpty() ? Component.literal("\u00a0") : Component.literal(note).withStyle(ChatFormatting.RED));
+            // every word keeps its number and its place on the screen for the whole sentence; a word that is placed stays in the list, marked with a tick
+            // (the screen greys it out), so the player can click quickly without looking for where a word went
             List<String> labels = new ArrayList<>();
             for (int i = 0; i < shuffled.size(); i++) {
-                if (!used.contains(i)) {
-                    left.add(i);
-                    labels.add(shuffled.get(i));
-                }
+                labels.add(used.contains(i) ? USED + shuffled.get(i) : shuffled.get(i));
             }
             return Net.dialog(p, lines, labels, idx -> {
                 if (done) {
                     return;
                 }
-                if (idx < 0 || idx >= left.size()) { // the screen cannot be abandoned
+                if (idx < 0 || idx >= shuffled.size() || used.contains(idx)) { // the screen cannot be abandoned; a word that is already placed does nothing
                     ask(p, note);
                     return;
                 }
-                click(p, DeutschQuest.data(p), left.get(idx));
+                click(p, DeutschQuest.data(p), idx);
                 settle(p);
             });
         }

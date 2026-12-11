@@ -1,0 +1,90 @@
+# 3.10.5: more focus-site exercises (case, adjective endings, relative clauses, subjunctives, passive, connectors, word order, function verbs). Written for this mod.
+# level | topic | prompt | accepted answers (/) | options (/) | rule (German) | rule (English)
+B2|adjektivendung|Wir wohnen in einem ____ Haus am Waldrand. (alt)|alten|alten/alte/altes/alter|Dativ Neutrum nach „einem“: -en.|Dative neuter after „einem“: -en.
+B2|adjektivendung|Das ist der Schlüssel des ____ Mannes. (jung)|jungen|jungen/junge/junger/jungem|Genitiv Maskulinum nach Artikel: -en.|Genitive masculine after an article: -en.
+C1|adjektivendung|Bei ____ Wetter bleiben wir zu Hause. (schlecht)|schlechtem|schlechtem/schlechten/schlechter/schlechtes|Dativ ohne Artikel: Endung wie der Artikel, also -em.|Dative without an article takes the article’s ending: -em.
+C1|adjektivendung|Er trank ____ Kaffee mit Milch. (stark)|starken|starken/starke/starker/starkes|Ohne Artikel im Akkusativ Maskulinum: -en.|Without an article, accusative masculine: -en.
+B2|adjektivendung|Die ____ Schüler schrieben den Test. (fleißig)|fleißigen|fleißigen/fleißige/fleißiger/fleißigem|Nominativ Plural nach „die“: -en.|Nominative plural after „die“: -en.
+B2|kasus|Er hilft ____ Nachbarin beim Umzug. (die)|der|der/die/den/dem|„helfen“ verlangt den Dativ; Femininum: der.|„helfen“ takes the dative; feminine: der.
+B2|kasus|Wir gedenken ____ Opfer der Katastrophe. (die Opfer)|der|der/die/den/dem|„gedenken“ steht mit dem Genitiv.|„gedenken“ takes the genitive.
+B2|kasus|Sie dankt ____ Lehrer für die Hilfe. (der Lehrer)|dem|dem/den/des/der|„danken“ verlangt den Dativ.|„danken“ takes the dative.
+C1|kasus|Das Gericht bezichtigte ihn ____ Betrugs. (der Betrug)|des|des/dem/den/der|„jemanden einer Sache bezichtigen“: Genitiv.|„bezichtigen“ takes the genitive of the offence.
+B2|praeposition|Sie wartet ____ den Bus. (auf)|auf|auf/an/für/bei|„warten auf“ + Akkusativ.|„warten auf“ + accusative.
+B2|praeposition|Er interessiert sich ____ Geschichte. (für)|für|für/an/über/von|„sich interessieren für“.|„sich interessieren für“.
+B2|praeposition|Ich freue mich ____ das Wochenende. (Vorfreude)|auf|auf/über/an/für|Vorfreude: „sich freuen auf“; über = etwas Gegenwärtiges.|Anticipation: „sich freuen auf“; „über“ is for something present.
+C1|verbpraep|Die Firma verfügt ____ große Rücklagen. (über)|über|über/mit/von/an|„verfügen über“ + Akkusativ.|„verfügen über“ + accusative.
+C1|verbpraep|Die Firma setzt sich ____ den Umweltschutz ein. (für)|für|für/auf/an/über|„sich einsetzen für“ + Akkusativ.|„sich einsetzen für“ + accusative.
+C1|verbpraep|Der Erfolg beruht ____ harter Arbeit. (auf)|auf|auf/an/in/von|„beruhen auf“.|„beruhen auf“.
+B2|relativ|Der Mann, ____ ich helfe, ist mein Onkel. (Relativpronomen)|dem|dem/den/der/dessen|„helfen“ + Dativ Maskulinum: dem.|„helfen“ + dative masculine: dem.
+B2|relativ|Die Frau, ____ Auto vor dem Haus steht, ist neu hier. (Relativpronomen)|deren|deren/dessen/der/die|Genitiv Femininum: deren.|Genitive feminine: deren.
+C1|relativ|Das ist das Dorf, in ____ ich aufgewachsen bin. (Relativpronomen)|dem|dem/das/dessen/denen|Präposition „in“ + Dativ Neutrum: in dem.|Preposition „in“ + dative neuter: in dem.
+C1|relativ|Alles, ____ er sagte, war gelogen. (Relativpronomen)|was|was/das/dass/welches|Nach „alles“ steht „was“.|After „alles“ the relative pronoun is „was“.
+C1|relativ|Die Kollegen, mit ____ ich zusammenarbeite, sind sehr hilfsbereit. (Relativpronomen)|denen|denen/die/deren/den|Dativ Plural nach Präposition: denen.|Dative plural after a preposition: denen.
+B2|nebensatz|Ich weiß nicht, ____ er heute kommt. (ob / dass)|ob|ob/dass/weil/damit|Indirekte Ja/Nein-Frage: ob.|Indirect yes/no question: ob.
+B2|nebensatz|Sie sagte, ____ sie müde sei. (dass / ob)|dass|dass/ob/weil/wenn|Aussagesatz nach „sagen“: dass.|Reported statement: dass.
+B2|nebensatz|Er bleibt im Bett, ____ er Fieber hat. (Grund)|weil|weil/obwohl/damit/bevor|weil nennt den Grund.|weil gives the reason.
+C1|nebensatz|Er erklärt es langsam, ____ alle es verstehen. (Zweck)|damit|damit/weil/ob/dass|damit nennt den Zweck; das Subjekt des Nebensatzes ist ein anderes.|damit expresses purpose; the subject of the clause differs.
+C1|nebensatz|____ du pünktlich bist, fangen wir an. (Bedingung)|Falls|Falls/Obwohl/Damit/Weil|falls = Bedingung.|falls = condition.
+B2|konnektor|Er war müde, ____ ging er nicht schlafen. (Gegensatz, Hauptsatz)|trotzdem|trotzdem/obwohl/weil/damit|trotzdem ist ein Adverb; danach steht das Verb auf Position 2.|trotzdem is an adverb; the verb follows in second position.
+B2|konnektor|Es regnete stark, ____ blieben wir zu Hause. (Folge, Hauptsatz)|deshalb|deshalb/obwohl/weil/falls|deshalb verbindet Hauptsätze und nennt eine Folge.|deshalb links main clauses and gives a consequence.
+C1|konnektor|____ er viel Erfahrung hatte, scheiterte das Projekt. (Konzession)|Obwohl|Obwohl/Weil/Sodass/Damit|obwohl = Gegengrund.|obwohl = concession.
+C1|konnektor|Sie hat nicht nur Medizin studiert, ____ auch Philosophie. (Doppelkonnektor)|sondern|sondern/aber/denn/oder|nicht nur … sondern auch.|nicht nur … sondern auch.
+C1|konnektor|Er ist ____ klug noch fleißig. (weder … noch)|weder|weder/nicht/kein/entweder|weder … noch.|weder … noch.
+C1|konnektor|Das Wetter war schlecht; ____ fiel die Veranstaltung aus. (Folge)|folglich|folglich/obwohl/dennoch/sondern|folglich = deshalb (Folge).|folglich = therefore (consequence).
+B2|wortstellung|Heute ____ ich den Arzt besuchen. (wollen)|will|will/wollen/wollte/wollt|Position 2: das konjugierte Verb; Subjekt ich: will.|Verb in second position, subject „ich“: will.
+B2|wortstellung|Wähle den richtigen Satz.|Gestern habe ich den Film gesehen.|Gestern habe ich den Film gesehen./Gestern ich habe den Film gesehen./Gestern den Film habe ich gesehen./Ich gestern habe den Film gesehen.|Das konjugierte Verb steht an Position 2.|The conjugated verb stands in second position.
+C1|wortstellung|Wähle den richtigen Nebensatz: „Er sagt, dass ...“|er das Buch gelesen hat|er das Buch gelesen hat/er hat das Buch gelesen/er hat gelesen das Buch/er das Buch hat gelesen|Im Nebensatz steht das konjugierte Verb am Ende.|In subordinate clauses the conjugated verb goes at the end.
+C1|wortstellung|Wähle die richtige Reihenfolge: Sie hat ____ geschenkt.|ihm das Buch|ihm das Buch/das Buch ihm/dem ihm Buch/Buch das ihm|Dativ vor Akkusativ bei Nomen und Pronomen: ihm das Buch.|Dative before accusative: ihm das Buch.
+B2|trennbar|Der Zug ____ um 8 Uhr ____. (abfahren)|fährt ab|fährt ab/abfährt/fahrt ab/ab fährt|Trennbares Verb im Hauptsatz: Präfix am Ende.|Separable verb in a main clause: prefix at the end.
+B2|trennbar|Ich habe das Licht ____. (ausmachen)|ausgemacht|ausgemacht/gemacht aus/ausgemachen/ausmachte|Perfekt trennbarer Verben: aus-ge-macht.|Perfect of separable verbs: aus-ge-macht.
+B2|trennbar|Er versucht, pünktlich ____. (ankommen)|anzukommen|anzukommen/zu ankommen/ankommen zu/zuankommen|Trennbare Verben: zu steht zwischen Präfix und Verb.|Separable verbs: zu goes between prefix and verb.
+B2|perfekt|Gestern ____ wir ins Kino gegangen. (sein / haben)|sind|sind/haben/waren/hatten|Bewegung mit Ortswechsel: Perfekt mit „sein“.|Movement with a change of place: perfect with „sein“.
+B2|perfekt|Sie ____ den ganzen Tag gearbeitet. (haben / sein)|hat|hat/ist/hatte/war|„arbeiten“ bildet das Perfekt mit „haben“.|„arbeiten“ forms the perfect with „haben“.
+B2|perfekt|Partizip II von „bringen“:|gebracht|gebracht/gebringt/gebrungen/bracht|Unregelmäßig gemischt: bringen – brachte – gebracht.|Mixed verb: bringen – brachte – gebracht.
+B2|praeteritum|Als ich ein Kind war, ____ wir oft am See. (spielen)|spielten|spielten/spielen/spielte/gespielt|Präteritum, 1. Person Plural: spielten.|Simple past, 1st person plural: spielten.
+B2|praeteritum|Er ____ gestern den ganzen Tag im Garten. (sein)|war|war/ist/wäre/wurde|Präteritum von „sein“: war.|Simple past of „sein“: war.
+C1|zeitform|Nachdem er gegessen ____, ging er spazieren. (haben)|hatte|hatte/hat/hätte/habe|Vorzeitigkeit in der Vergangenheit: Plusquamperfekt.|Anteriority in the past: past perfect.
+C1|zeitform|Bis nächstes Jahr wird sie das Studium abgeschlossen ____. (Futur II)|haben|haben/sein/werden/hat|Futur II: werden + Partizip II + haben.|Future perfect: werden + participle II + haben.
+B2|futur|Morgen ____ es wahrscheinlich regnen. (Futur I)|wird|wird/würde/wurde/will|Futur I: werden + Infinitiv.|Future I: werden + infinitive.
+B2|konjunktiv2|Wenn ich mehr Zeit ____, würde ich öfter reisen. (haben)|hätte|hätte/habe/hatte/würde haben|Irrealer Wunsch: Konjunktiv II von „haben“: hätte.|Unreal condition: subjunctive II of „haben“: hätte.
+B2|konjunktiv2|____ du mir bitte helfen? (höfliche Bitte, können)|Könntest|Könntest/Kannst/Konntest/Könnest|Höfliche Bitte: Konjunktiv II.|Polite request: subjunctive II.
+C1|konjunktiv2|Er tut so, als ____ er alles wüsste. (Vergleich)|ob|ob/wenn/dass/weil|„als ob“ + Konjunktiv II.|„als ob“ + subjunctive II.
+B2|konjunktiv1|Er behauptet, sie ____ keine Zeit. (haben, indirekte Rede)|habe|habe/hat/hätte/hatte|Konjunktiv I von „haben“: habe.|Subjunctive I of „haben“: habe.
+C1|konjunktiv1|Der Sprecher erklärte, man ____ alles getan. (haben, indirekte Rede)|habe|habe/hat/hatte/hätte|Konjunktiv I; Singular: habe … getan.|Subjunctive I; singular: habe … getan.
+C1|konjunktiv1|Sie meinte, die Kinder ____ sehr müde. (sein, indirekte Rede)|seien|seien/sind/wären/waren|Konjunktiv I, 3. Person Plural von „sein“: seien.|Subjunctive I, 3rd person plural of „sein“: seien.
+B2|passiv|Das Auto ____ gestern repariert. (werden)|wurde|wurde/wird/worden/wurden|Vorgangspassiv im Präteritum: wurde + Partizip II.|Passive in the simple past: wurde + participle II.
+B2|passiv|Die Tür ____ geschlossen. (Zustandspassiv, sein)|ist|ist/wird/wurde/worden|Zustandspassiv: sein + Partizip II.|State passive: sein + participle II.
+B2|passiv|Der Brief ist schon geschrieben ____. (Perfekt Passiv)|worden|worden/geworden/wurde/werden|Perfekt Passiv: Partizip II + worden.|Perfect passive: participle II + worden.
+C1|passiv|Das Problem muss sofort ____ werden. (lösen)|gelöst|gelöst/lösen/löste/zu lösen|Passiv mit Modalverb: Partizip II + werden.|Passive with a modal verb: participle II + werden.
+C1|passiv|Es ____ hier nicht geraucht. (Passiv, Präsens)|wird|wird/wurde/ist/werden|Unpersönliches Passiv: es wird + Partizip II.|Impersonal passive: es wird + participle II.
+C1|passiv|Die Regel lässt sich leicht ____. (anwenden, Passiversatz)|anwenden|anwenden/angewendet/anzuwenden/wendet an|sich lassen + Infinitiv ersetzt das Passiv mit können.|sich lassen + infinitive replaces the passive with können.
+B2|funktionsverb|Er hat mir einen Rat ____. (erteilen)|erteilt|erteilt/gemacht/getroffen/gestellt|„einen Rat erteilen“.|„einen Rat erteilen“.
+C1|funktionsverb|Die Behörde hat den Antrag in Erwägung ____. (ziehen)|gezogen|gezogen/genommen/gestellt/gesetzt|„etwas in Erwägung ziehen“.|„etwas in Erwägung ziehen“.
+C1|funktionsverb|Der Verein stellt hohe Anforderungen an seine Mitglieder; er ____ Wert auf Pünktlichkeit. (legen)|legt|legt/macht/setzt/stellt|„Wert auf etwas legen“.|„Wert auf etwas legen“.
+C1|funktionsverb|Das Gesetz trat gestern in Kraft; es ____ nun in Kraft. (sein/stehen)|ist|ist/hat/wird/kommt|„in Kraft sein“ = gelten.|„in Kraft sein“ = to be in force.
+C1|nominal|Man ersetzt „weil er krank war“ durch „wegen seiner ____“. (Krankheit/krank)|Krankheit|Krankheit/Kranken/kranke/Kranksein|Nominalstil: Substantiv statt Nebensatz.|Nominal style: noun instead of a clause.
+C1|nominal|„Nachdem sie angekommen war“ → „Nach ihrer ____“. (Ankunft)|Ankunft|Ankunft/Ankommen/Angekommen/Ankömmling|Nominalisierung von „ankommen“: die Ankunft.|Nominalisation of „ankommen“: die Ankunft.
+C1|nominal|„Obwohl es regnete“ → „____ des Regens“. (Gegengrund)|Trotz|Trotz/Wegen/Dank/Infolge|Trotz + Genitiv = Gegengrund.|Trotz + genitive = concession.
+B2|modal|Du ____ hier nicht parken. (Verbot)|darfst|darfst/musst/kannst/sollst|Verbot: nicht dürfen.|Prohibition: nicht dürfen.
+B2|modal|Sie ____ gestern nicht kommen, weil sie krank war. (können, Präteritum)|konnte|konnte/kann/könnte/gekonnt|Präteritum von „können“: konnte.|Simple past of „können“: konnte.
+C1|modal|Er ____ den Unfall gesehen haben. (Behauptung, wollen)|will|will/muss/soll/kann|„wollen“ + Perfektinfinitiv = er behauptet, es getan zu haben.|„wollen“ + perfect infinitive = he claims to have done it.
+C1|vermutung|Der Zug hat Verspätung. Er ____ im Stau gestanden haben. (Vermutung, dürfte)|dürfte|dürfte/darf/soll/will|„dürfte“ + Perfektinfinitiv = wahrscheinliche Vermutung über die Vergangenheit.|„dürfte“ + perfect infinitive = probable presumption about the past.
+B2|komparativ|Der Rhein ist ____ als die Elbe. (lang)|länger|länger/langer/längster/am längsten|Komparativ mit Umlaut: länger.|Comparative with umlaut: länger.
+B2|imperativ|____ bitte die Tür zu! (du, machen)|Mach|Mach/Machst/Macht/Machen|Imperativ 2. Person Singular: Mach.|Imperative 2nd person singular: Mach.
+B2|reflexiv|Ich muss ____ beeilen. (sich beeilen)|mich|mich/mir/dich/sich|1. Person Singular, Akkusativ: mich.|1st person singular accusative: mich.
+B2|reflexiv|Er hat ____ das Bein gebrochen. (Dativ, sich)|sich|sich/ihn/ihm/mich|Körperteile: Dativ-Reflexivpronomen „sich“.|Body parts: dative reflexive pronoun „sich“.
+B2|plural|Der Plural von „das Museum“ lautet:|die Museen|die Museen/die Museums/die Musen/die Museume|Fremdwörter auf -um bilden den Plural auf -en.|Loanwords in -um form the plural in -en.
+B2|wortbildung|Aus „fahren“ + „Zeug“ entsteht:|das Fahrzeug|das Fahrzeug/der Fahrzeug/die Fahrzeug/das Fahrzeuge|Das Grundwort bestimmt Artikel: das Zeug.|The head noun determines the article: das Zeug.
+C1|wortbildung|Das Adjektiv zu „die Gefahr“ lautet:|gefährlich|gefährlich/gefahrig/gefahrlich/gefährig|Umlaut + -lich: gefährlich.|Umlaut + -lich: gefährlich.
+B2|negation|Ich habe ____ Geld dabei. (kein / nicht)|kein|kein/nicht/keine/keinen|Negation von Nomen ohne Artikel: kein.|Negating a noun without an article: kein.
+B2|negation|Er kommt ____ heute. (nicht / kein)|nicht|nicht/kein/keine/nichts|Verb negieren: nicht.|Negating the verb: nicht.
+B2|nomenpraep|Die Angst ____ dem Tod ist weit verbreitet. (vor)|vor|vor/an/auf/über|„Angst vor“ + Dativ.|„Angst vor“ + dative.
+B2|nomenpraep|Er hat großes Interesse ____ Kunst. (an)|an|an/für/auf/bei|„Interesse an“ + Dativ.|„Interesse an“ + dative.
+C1|nomenpraep|Das Verständnis ____ andere Kulturen wächst. (für)|für|für/von/an/über|„Verständnis für“.|„Verständnis für“.
+B2|partizip|Das ____ Kind spielt im Garten. (lachen, Partizip I)|lachende|lachende/gelachte/lachte/lachend|Partizip I als Adjektiv: lachend + Endung.|Participle I as an adjective: lachend + ending.
+C1|partizip|Der von der Polizei ____ Täter wurde gestern verurteilt. (festnehmen, Partizip II)|festgenommene|festgenommene/festnehmende/festgenommenen/festgenommener|Partizip II als Attribut: festgenommen + Endung.|Participle II as an attribute: festgenommen + ending.
+B2|pronomen|Das Geschenk ist für ____. (ich)|mich|mich/mir/ich/meiner|„für“ + Akkusativ.|„für“ + accusative.
+B2|ndeklination|Ich kenne den ____ gut. (der Student)|Studenten|Studenten/Student/Studentin/Studente|n-Deklination: Akkusativ Singular -en.|n-declension: accusative singular -en.
+B2|ndeklination|Sie gab dem ____ ein Buch. (der Junge)|Jungen|Jungen/Junge/Junges/Jungs|n-Deklination: Dativ Singular -n.|n-declension: dative singular -n.
+C1|genitiv|Wegen des schlechten ____ blieben wir zu Hause. (das Wetter)|Wetters|Wetters/Wetter/Wetterns/Wettern|Genitiv Neutrum auf -s: des Wetters.|Genitive neuter in -s: des Wetters.
+B2|genitiv|Das Auto ____ Lehrers steht vor der Schule. (der Lehrer)|des|des/dem/den/der|Genitiv Maskulinum: des Lehrers.|Genitive masculine: des Lehrers.

@@ -1,0 +1,67 @@
+# German names for threateningly_mobs (hand-written; the mod itself ships no German). Label only.
+# mc_id | article | German | plural | English | category | example | translation | level
+threateningly_mobs:fire_lizard|die|Feuerechse||Fire lizard|mods|||A1
+threateningly_mobs:ice_fairy_guardian|der|Eisfeen-Wächter||Ice fairy guardian|mods|||A1
+threateningly_mobs:lich_re|der|Lich||Lich|mods|||A1
+threateningly_mobs:titan_rabbit_re|das|Titankaninchen||Titan rabbit|mods|||A1
+threateningly_mobs:re_rock_snail|der|Naturgeist||Nature spirit|mods|||A1
+threateningly_mobs:dracoscorpius|der|Dracoscorpius||Dracoscorpius|mods|||A1
+threateningly_mobs:beast_horsehoe_crab|der|Bestien-Pfeilschwanzkrebs||Beast horsehoecrab|mods|||A1
+threateningly_mobs:knowledge_fairy|die|Wissensfee||Knowledge Fairy|mods|||A1
+threateningly_mobs:tide_specter|das|Gezeitengespenst||Tide specter|mods|||A1
+threateningly_mobs:flame_horn_re|das|Flammenhorn||Flamehorn|mods|||A1
+threateningly_mobs:ferox_iceworm|der|Wilde Eiswurm||Ferox iceworm|mods|||A1
+threateningly_mobs:icefairy|die|Eisfee||Icefairy|mods|||A1
+threateningly_mobs:guardian_statue|die|Wächterstatue||Guardian Statue|mods|||A1
+threateningly_mobs:solscarab_maximus|der|Sonnenskarabäus Maximus||Solscarab maximus|mods|||A1
+threateningly_mobs:castylosaurus|der|Castylosaurus||Castylosaurus|mods|||A1
+threateningly_mobs:mega_aphid|die|Riesenblattlaus||Mega Aphid|mods|||A1
+threateningly_mobs:frostbite|der|Frostbiss||Frostbite|mods|||A1
+threateningly_mobs:terra_dragon_re|der|Erddrache||Terradragon|mods|||A1
+threateningly_mobs:basalt_wyvern|die|Basaltwyverne||Basalt wyvern|mods|||A1
+threateningly_mobs:elite_zombie_warrior|der|Elite-Zombiekrieger||Elite zombie warrior|mods|||A1
+threateningly_mobs:abyss_fang|der|Abgrundzahn||Abyss fang|mods|||A1
+threateningly_mobs:moon_priest|der|Mondpriester||Moon priest|mods|||A1
+threateningly_mobs:riptooth|der|Reißzahn||Riptooth|mods|||A1
+threateningly_mobs:hydra|die|Hydra||Hydra|mods|||A1
+threateningly_mobs:cave_hunter|der|Höhlenjäger||Cave Hunter|mods|||A1
+threateningly_mobs:hypocritical_saint|der|Scheinheilige Heilige||Hypocritical saint|mods|||A1
+threateningly_mobs:nature_fairy|die|Naturfee||Nature fairy|mods|||A1
+threateningly_mobs:skeleton_minion|der|Skelettdiener||Skeleton Minion|mods|||A1
+threateningly_mobs:sandworm|der|Sandwurm||Sandworm|mods|||A1
+threateningly_mobs:flamelarva|die|Flammenlarve||Flamelarva|mods|||A1
+threateningly_mobs:flamestorm|der|Flammensturm||Flamestorm|mods|||A1
+threateningly_mobs:the_inferno|das|Inferno||Inferno|mods|||A1
+threateningly_mobs:shadow_spider|die|Schattenspinne||Shadow spider|mods|||A1
+threateningly_mobs:ore_drill|der|Erdbohrer||Earthdrill|mods|||A1
+threateningly_mobs:the_regalhart|der|Königshirsch||Regalhart|mods|||A1
+threateningly_mobs:diplocaulus|der|Diplocaulus||Diplocaulus|mods|||A1
+threateningly_mobs:giant_seacucumber|die|Riesenseegurke||Giant seacucumber|mods|||A1
+threateningly_mobs:the_earthloong|der|Erddrache Loong||Earthloong|mods|||A1
+threateningly_mobs:steelboar|das|Stahlschwein||Steelboar|mods|||A1
+threateningly_mobs:shadowmoon_butterfly|der|Schattenmond-Schmetterling||Shadowmoon butterfly|mods|||A1
+threateningly_mobs:dungeon_guardian|der|Verlieswächter||Dungeon Guardian|mods|||A1
+threateningly_mobs:cannon_crab|die|Kanonenkrabbe||Cannon crab|mods|||A1
+threateningly_mobs:skeleton_predator|der|Skelett-Räuber||Skeleton predator|mods|||A1
+threateningly_mobs:nibbler|der|Knabberer||Nibbler|mods|||A1
+threateningly_mobs:devourer|der|Verschlinger||Devourer|mods|||A1
+threateningly_mobs:holy_coffin|der|Heilige Sarg||Holy Coffin|mods|||A1
+threateningly_mobs:undead_paladin|der|Untote Paladin||Undead paladin|mods|||A1
+threateningly_mobs:corrupted_heroicsoul|die|Verderbte Heldenseele||Corrupted heroic soul|mods|||A1
+threateningly_mobs:forest_drake|der|Waldlindwurm||Forest drake|mods|||A1
+threateningly_mobs:scorch_golem|der|Sengegolem||Scorch Golem|mods|||A1
+threateningly_mobs:healing_fairy|die|Heilfee||Healing Fairy|mods|||A1
+threateningly_mobs:blastrock|der|Sprengfels||Blastrock|mods|||A1
+threateningly_mobs:mega_blastrock|der|Riesensprengfels||Megablastrock|mods|||A1
+threateningly_mobs:hydra_cub|das|Hydrajunge||Hydra cub|mods|||A1
+threateningly_mobs:tall_mouse|die|Hochmaus||Tall mouse|mods|||A1
+threateningly_mobs:louxia|die|Louxia||Louxia|mods|||A1
+threateningly_mobs:ferox_death_worm|der|Wilde Todeswurm||Ferox deathworm|mods|||A1
+threateningly_mobs:lindworm|der|Lindwurm||Lindworm|mods|||A1
+threateningly_mobs:red_triplefish|der|Rote Dreifisch||Red triplefish|mods|||A1
+threateningly_mobs:hippo_fish|der|Nilpferdfisch||Hippofish|mods|||A1
+threateningly_mobs:ice_brood_mother|die|Eis-Brutmutter||Ice broodmother|mods|||A1
+threateningly_mobs:ice_weaver|der|Eisweber||Ice weaver|mods|||A1
+threateningly_mobs:executioner|der|Henker||Executioner|mods|||A1
+threateningly_mobs:plague_bird|der|Seuchenvogel||Plague bird|mods|||A1
+threateningly_mobs:snow_servent|der|Schneediener||Snow servent|mods|||A1

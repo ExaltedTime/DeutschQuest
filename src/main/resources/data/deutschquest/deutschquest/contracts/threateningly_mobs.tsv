@@ -1,0 +1,9 @@
+# Threateningly Mobs: field-study work orders (German, B2/C1). Names from the mod; the texts only describe the task.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Jägermeister Konrad|minecraft:weaponsmith
+sandwurm|C1|Der Wurm unter dem Sand|In der Wüste soll ein Sandwurm sein Unwesen treiben, der sich unbemerkt unter der Oberfläche bewegt und plötzlich zuschlägt. Karawanen weichen der Gegend schon großräumig aus. Bitte besiegen Sie ihn.|kill:threateningly_mobs:sandworm:1|item:minecraft:diamond:2,xp:80
+hydra|C1|Die Hydra von nebenan|Die Hydra ist ein Wesen mit mehreren Köpfen, das in der Sage nur schwer zu töten war. Der Gelehrte aus der Stadt hat Zweifel, ob es das Tier überhaupt gibt. Bitte erbringen Sie den Beweis.|kill:threateningly_mobs:hydra:1|item:minecraft:diamond:2,xp:85
+hoehlenjaeger|B2|Jäger in der Dunkelheit|Im Berg sind Höhlenjäger unterwegs, die Bergleute angreifen, sobald sie die Fackeln löschen. Bitte erlegen Sie drei von ihnen.|kill:threateningly_mobs:cave_hunter:3|item:minecraft:emerald:4,xp:40
+schattenspinne|B2|Schatten in den Ecken|Die Schattenspinnen sind kaum zu sehen, bis sie angreifen. Sie leben in dunklen Gewölben und verstecken sich in Spalten. Erlegen Sie drei Tiere, damit die Bibliothek wieder gefahrlos betreten werden kann.|kill:threateningly_mobs:shadow_spider:3|item:minecraft:emerald:4,xp:40
+paladin|C1|Der untote Paladin|Einst war er ein Ritter und schwor, Menschen zu beschützen; heute wandert er als Untoter durch alte Gräber. Wer ihn besiegt, gibt ihm endlich Ruhe. Bitte nehmen Sie einen Schild mit.|kill:threateningly_mobs:undead_paladin:1|item:minecraft:diamond:1,xp:70
+mondpriester|C1|Der Mondpriester|Der Mondpriester ist ein Magier, der nachts seine Kräfte entfaltet. Wer ihn bei Tag aufsucht, hat bessere Chancen. Bitte besiegen Sie ihn und bringen Sie uns, was er bei sich trägt.|kill:threateningly_mobs:moon_priest:1|item:minecraft:diamond:2,xp:80

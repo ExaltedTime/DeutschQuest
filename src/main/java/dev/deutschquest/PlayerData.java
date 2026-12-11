@@ -68,6 +68,8 @@ public final class PlayerData {
     public final java.util.Set<String> seenMods = new java.util.HashSet<>();
     /** Story entries (Fundstücke) already read. */
     public final java.util.Set<String> lore = new java.util.HashSet<>();
+    /** Questions (hash of the prompt) that a story entry has already asked: the same question is never asked by a second story entry. Oldest first. */
+    public final java.util.Set<String> loreQs = new java.util.LinkedHashSet<>();
     /** Bestiary: creatures seen, defeated counts and the loot seen dropping (entity id to item ids). */
     public final java.util.Set<String> beastSeen = new java.util.HashSet<>();
     public final java.util.Map<String, Integer> beastKills = new java.util.HashMap<>();
@@ -226,6 +228,15 @@ public final class PlayerData {
             loreList.add(net.minecraft.nbt.StringTag.valueOf(x));
         }
         n.put("lore", loreList);
+        ListTag loreQList = new ListTag();
+        int skip = Math.max(0, loreQs.size() - 600); // keep the newest 600
+        int idx = 0;
+        for (String x : loreQs) {
+            if (idx++ >= skip) {
+                loreQList.add(net.minecraft.nbt.StringTag.valueOf(x));
+            }
+        }
+        n.put("loreQs", loreQList);
         ListTag beastList = new ListTag();
         for (String x : beastSeen) {
             beastList.add(net.minecraft.nbt.StringTag.valueOf(x));
@@ -308,6 +319,9 @@ public final class PlayerData {
         d.stampGiven = n.getBoolean("stampGiven");
         for (Tag el : n.getList("lore", Tag.TAG_STRING)) {
             d.lore.add(el.getAsString());
+        }
+        for (Tag el : n.getList("loreQs", Tag.TAG_STRING)) {
+            d.loreQs.add(el.getAsString());
         }
         for (Tag el : n.getList("beastSeen", Tag.TAG_STRING)) {
             d.beastSeen.add(el.getAsString());

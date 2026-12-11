@@ -36,31 +36,22 @@ class QuestStyleTest {
     }
 
     @Test
-    void iconBecomesALayeredPlateAndKeepsTheItem() {
+    void iconStaysASingleItemAndShapeAndSizeAreAdded() {
         String out = QuestStyle.apply(quest("{ id: \"t\", type: \"item\", item: \"minecraft:bread\" }"), false, false);
-        assertTrue(out.contains("id: \"ftbquests:custom_icon\""), out);
-        assertTrue(out.contains("plate_item.png + item:minecraft:bread; padding=3"), out);
-        // FTB Library 2001.2.x splits layers on " + " and properties on "; " (with the spaces); without them the whole text becomes one texture path and the game crashes when the quest icon is drawn
-        assertFalse(out.contains(".png+") || out.contains(";padding"), out);
-        assertTrue(out.contains("shape: \"square\""), out);
+        // FTB Library draws layered "plate + item" icons far too large and upside down in the quest book: the icon must stay one plain item
+        assertTrue(out.contains("icon: \"minecraft:bread\", shape: \"square\", size: 1.0d"), out);
+        assertFalse(out.contains("custom_icon") || out.contains(".png"), out);
         assertTrue(out.contains("x: @X@d, y: @Y@d, description"), "position placeholders stay intact");
         String start = QuestStyle.apply(quest("{ id: \"t\", type: \"item\", item: \"minecraft:bread\" }"), true, false);
-        assertTrue(start.contains("plate_start.png") && start.contains("shape: \"hexagon\"") && start.contains("size: 1.25d"), start);
+        assertTrue(start.contains("shape: \"hexagon\"") && start.contains("size: 1.25d"), start);
         String end = QuestStyle.apply(quest("{ id: \"t\", type: \"item\", item: \"minecraft:bread\" }"), false, true);
-        assertTrue(end.contains("plate_goal.png") && end.contains("shape: \"gear\""), end);
+        assertTrue(end.contains("shape: \"gear\""), end);
         String dragon = QuestStyle.apply(quest("{ id: \"t\", type: \"kill\", entity: \"minecraft:ender_dragon\" }"), false, false);
-        assertTrue(dragon.contains("plate_goal.png"), dragon);
+        assertTrue(dragon.contains("shape: \"gear\""), dragon);
     }
 
     @Test
-    void everyPlateShips() {
-        for (String k : new String[] {"structure", "biome", "dimension", "kill", "advance", "item", "check", "start", "goal"}) {
-            assertNotNull(QuestStyleTest.class.getResourceAsStream("/assets/deutschquest/textures/quests/icons/plate_" + k + ".png"), k);
-        }
-    }
-
-    @Test
-    void theRealBookGetsVariedShapesAndOnlyShippedPlates() throws Exception {
+    void theRealBookGetsVariedShapesAndNoLayeredIcons() throws Exception {
         JsonObject parts = JsonParser.parseReader(new InputStreamReader(QuestStyleTest.class.getResourceAsStream("/ftbquests/parts.json"), StandardCharsets.UTF_8)).getAsJsonObject();
         Map<String, Integer> shapes = new HashMap<>();
         int n = 0;
@@ -78,10 +69,7 @@ class QuestStyleTest {
                 shapes.merge(m.group(1), 1, Integer::sum);
                 n++;
             }
-            Matcher p = Pattern.compile("plate_(\\w+)\\.png").matcher(snbt);
-            while (p.find()) {
-                assertNotNull(QuestStyleTest.class.getResourceAsStream("/assets/deutschquest/textures/quests/icons/plate_" + p.group(1) + ".png"), p.group(1));
-            }
+            assertFalse(snbt.contains("custom_icon") || snbt.contains(" + item:"), "layered icons draw far too large in " + key);
             assertEquals(snbt.chars().filter(x -> x == '{').count(), snbt.chars().filter(x -> x == '}').count(), "braces in " + key);
         }
         System.out.println("quest shapes: " + shapes);

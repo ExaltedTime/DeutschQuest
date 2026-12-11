@@ -1,0 +1,6 @@
+# Otherverse: work orders (German, B2/C1). Names from the mod; the texts only describe the task.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Alchemist Valentin|minecraft:cleric
+salz|B2|Salz für die Rituale|Für die Schutzzeichen unseres Hauses brauchen wir Salz und Kreide. Beides findet man nicht überall, aber wer gründlich sucht, wird fündig. Bitte bringen Sie uns vier Stück Salz, damit die Arbeit endlich beginnen kann.|have:otherverse:salt:4|item:minecraft:emerald:3,xp:30
+schwefel|B2|Schwefel aus der Tiefe|Der Schwefel riecht unangenehm, ist aber für viele Mischungen unverzichtbar. Er bildet sich dort, wo es heiß ist, und liegt oft unter der Erde. Bitte besorgen Sie uns drei Stücke.|have:otherverse:sulfur:3|item:minecraft:emerald:3,xp:30
+banshee|C1|Das Klagen der Banshee|Seit Tagen hören die Dorfbewohner nachts ein Heulen, das nicht von Menschen stammt. Es soll von einer Banshee kommen, die hoch oben ihre Kreise zieht. Wir bitten Sie, das Wesen zu vertreiben, und danken im Voraus für Ihren Mut.|kill:otherverse:banshee:1|item:minecraft:diamond:1,xp:60

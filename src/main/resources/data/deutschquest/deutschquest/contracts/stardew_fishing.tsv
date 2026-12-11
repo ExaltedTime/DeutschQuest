@@ -1,0 +1,7 @@
+# Stardew Fishing: work orders (German, B2/C1). Fish names from the mod; the texts only describe the task.
+# @giver|Name|profession ; then: id | level | title | German order | objectives | reward
+@giver|Fischer Otto|minecraft:fisherman
+zackenbarsch|B2|Ein Riese im Meer|Der Riesenzackenbarsch ist ein schwerer Fisch, der gern in der Nähe von Riffen lebt. Wir brauchen ein Exemplar für die Ausstellung der Fischerzunft. Bringen Sie uns einen frischen Fang; die Belohnung ist angemessen.|deliver:stardew_fishing:goliath_grouper:1|item:minecraft:emerald:4,xp:40
+tarpon|C1|Der Fisch, der den Sturm liebt|Der Sturm-Tarpon zeigt sich nur bei Gewitter und kämpft härter als jeder andere Fisch der Gegend. Bringen Sie uns einen und beweisen Sie damit, dass Sie dem Wetter und dem Fisch gewachsen sind.|deliver:stardew_fishing:storm_tarpon:1|item:minecraft:diamond:1,xp:60
+schlangenkopf|C1|Fisch aus Kristall|Der Kristall-Schlangenkopffisch lebt in kühlen Höhlenseen und glitzert im Licht der Fackeln. Er ist selten, weshalb der Sammler gut dafür bezahlt. Bitte bringen Sie uns einen frischen Fang.|deliver:stardew_fishing:crystalline_snakehead:1|item:minecraft:diamond:1,xp:60
+schwimmer|B2|Der richtige Schwimmer|Wer sich als Angler versuchen will, braucht den passenden Schwimmer. Bitte stellen Sie einen Korkschwimmer her und zeigen Sie ihn der Zunft.|have:stardew_fishing:cork_bobber:1|item:minecraft:emerald:3,xp:30

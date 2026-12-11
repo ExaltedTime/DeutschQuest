@@ -55,8 +55,9 @@ public class Events {
     // ---- join / leave
     @SubscribeEvent
     public void onEntityJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
-        if (!e.getLevel().isClientSide() && Punish.isStray(e.getEntity())) {
-            e.setCanceled(true); // a tutoring monster saved in an older session: drop it
+        if (!e.getLevel().isClientSide()) {
+            Punish.adopt(e.getEntity()); // a tutoring monster saved with the world: it stays, tracked again
+            Inhabitants.restoreHome(e.getEntity()); // a ruin's pet stays within its ruin
         }
     }
 
