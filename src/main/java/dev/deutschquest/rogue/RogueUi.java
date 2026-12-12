@@ -32,13 +32,18 @@ public final class RogueUi {
         if (Net.hasDialog(p.getUUID())) {
             return true;
         }
+        if (d.tier < Camp.minTier(st)) {
+            p.sendSystemMessage(Component.literal("Das gibt es erst ab Lagerstufe " + Camp.minTier(st) + ". Bau das Lager am Ausbau aus.").withStyle(ChatFormatting.YELLOW));
+            return true;
+        }
         switch (st) {
             case Camp.RESEARCH -> openResearch(p, d);
             case Camp.ARMORY -> Loadout.openArmory(p, d);
             case Camp.STASH -> Loadout.openStash(p, d);
             case Camp.BOARD -> openBoard(p, d);
             case Camp.UPGRADE -> openUpgrade(p, d);
-            case Camp.BENCH_DESK -> Bench.open(p, d);
+            case Camp.HALL -> Hall.open(p, d);
+            case Camp.SHOP -> Shop.open(p, d);
             case Camp.INFIRMARY -> {
                 p.setHealth(p.getMaxHealth());
                 p.getFoodData().setFoodLevel(20);
@@ -104,12 +109,15 @@ public final class RogueUi {
                         Ui.gray("Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."))
                 .card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
                         Ui.gray("Die KI beurteilt deine Beschreibungen. Hier richtest du sie ein und testest sie."))
+                .card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), dev.deutschquest.Settings.testMode ? Ui.green("an") : Ui.gray("aus"),
+                        TestMode.may(p), Ui.gray("Kreativmodus, alles kostenlos, nichts geht verloren: zum Ausprobieren."))
                 .button("Schließen", 0).build();
         Net.panel(p, pn, i -> {
             switch (i) {
                 case 0 -> intelMenu(p, d);
                 case 1 -> Enchants.open(p, d);
                 case 2 -> AiSetup.open(p, () -> openResearch(p, d));
+                case 3 -> TestMode.open(p, d);
                 default -> { }
             }
         });
@@ -248,6 +256,7 @@ public final class RogueUi {
             case 2 -> List.of(new Cost(Items.IRON_INGOT, 32), new Cost(Items.GOLD_INGOT, 12));
             case 3 -> List.of(new Cost(Items.DIAMOND, 8), new Cost(Items.EMERALD, 24));
             case 4 -> List.of(new Cost(Items.NETHERITE_INGOT, 2), new Cost(Items.DIAMOND, 16));
+            case 5 -> List.of(new Cost(Items.NETHERITE_INGOT, 4), new Cost(Items.DIAMOND, 32), new Cost(Items.EMERALD, 64));
             default -> List.of();
         };
     }
@@ -257,27 +266,30 @@ public final class RogueUi {
             case 2 -> 40;
             case 3 -> 120;
             case 4 -> 300;
+            case 5 -> 600;
             default -> 0;
         };
     }
 
     public static void openUpgrade(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
-        if (d.tier >= 4) {
+        if (d.tier >= Camp.MAX_TIER) {
             Net.panel(p, Panel.of(Component.literal("Ausbau")).sub(Ui.green("Das Lager ist voll ausgebaut."))
-                    .text(Ui.gray("Rüstkammer 27 Plätze, Lager 54 Plätze, Lazarett, Werkstatt und Peilstation stehen bereit.")).button("Schließen", 1).build(), i -> { });
+                    .text(Ui.gray("Rüstkammer 36 Plätze, Lager 54 Plätze, Lazarett, Werkstatt, Peilstation und die Lagerhalle mit Fernterminal stehen bereit.")).button("Schließen", 1).build(), i -> { });
             return;
         }
         int to = d.tier + 1;
-        boolean can = r.wissen >= wissenCost(to);
+        boolean test = dev.deutschquest.Settings.testMode;
+        boolean can = test || r.wissen >= wissenCost(to);
         for (Cost c : costs(to)) {
-            can &= Loadout.countInStash(r, c.item()) >= c.n();
+            can &= test || Loadout.countInStash(r, c.item()) >= c.n();
         }
         Panel.Builder b = Panel.of(Component.literal("Ausbau auf Stufe " + to)).sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : Ui.red("Dir fehlt noch etwas: Material ins Lager legen oder Wissen sammeln"));
         b.text(Ui.white(switch (to) {
             case 2 -> "14 Plätze in der Rüstkammer, 36 im Lager. Neu: Lazarett (heilt vor dem Aufbruch). Aufträge der Stufe 3 erscheinen.";
-            case 3 -> "18 Plätze in der Rüstkammer, 45 im Lager, mehr Bauland. Neu: Werkstatt (repariert Ausrüstung).";
-            default -> "27 Plätze in der Rüstkammer, 54 im Lager, mehr Bauland. Neu: Peilstation (jeder Einsatz bekommt einen Kompass).";
+            case 3 -> "18 Plätze in der Rüstkammer, 45 im Lager, mehr Bauland. Neu: Werkstatt (repariert Ausrüstung), Handwerksterminal in der Lagerhalle.";
+            case 4 -> "27 Plätze in der Rüstkammer, 54 im Lager, mehr Bauland. Neu: Peilstation (jeder Einsatz bekommt einen Kompass), Funkterminal.";
+            default -> "36 Plätze in der Rüstkammer, mehr Bauland. Neu: Fernterminal und Leuchtfeuer an der Lagerhalle. Die Gefahrenstufen der Aufträge bleiben bei 4.";
         }));
         b.text(Ui.gray("Kosten (das Material wird dem Lager entnommen):"));
         for (Cost c : costs(to)) {
@@ -286,7 +298,7 @@ public final class RogueUi {
             b.card(new ItemStack(c.item(), Math.min(c.n(), 64)), Component.literal(c.n() + " × ").append(Component.translatable(c.item().getDescriptionId())).withStyle(ChatFormatting.WHITE),
                     Component.literal(ok ? "✔ " + have : "✘ " + have + "/" + c.n()).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED), false, Ui.gray("im Lager: " + have));
         }
-        boolean wok = r.wissen >= wissenCost(to);
+        boolean wok = test || r.wissen >= wissenCost(to);
         b.card(Ui.icon(Items.EXPERIENCE_BOTTLE), Component.literal(wissenCost(to) + " Wissen").withStyle(ChatFormatting.WHITE),
                 Component.literal(wok ? "✔ " + r.wissen : "✘ " + r.wissen + "/" + wissenCost(to)).withStyle(wok ? ChatFormatting.GREEN : ChatFormatting.RED), false,
                 Ui.gray("Wissen bekommst du durch Expeditionen und Forschung."));
@@ -297,10 +309,12 @@ public final class RogueUi {
         b.button("Schließen", 0);
         Net.panel(p, b.build(), i -> {
             if (i == 0 && affordable) {
-                for (Cost c : costs(to)) {
-                    Loadout.takeFromStash(r, c.item(), c.n());
+                if (!test) {
+                    for (Cost c : costs(to)) {
+                        Loadout.takeFromStash(r, c.item(), c.n());
+                    }
+                    r.wissen -= wissenCost(to);
                 }
-                r.wissen -= wissenCost(to);
                 d.tier = to;
                 d.setDirty();
                 ServerLevel camp = Camp.level(p.server);

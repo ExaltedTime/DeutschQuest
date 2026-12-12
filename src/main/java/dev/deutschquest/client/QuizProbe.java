@@ -19,6 +19,8 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = "deutschquest", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class QuizProbe {
+    private static final String TITLE_DIR = System.getProperty("dq.probe.title");
+    private static int titleTicks = 0;
     private static final boolean ON = Boolean.getBoolean("dq.probe") || System.getProperty("dq.probe.rogue") != null || System.getProperty("dq.probe.layout") != null;
     private static int ticks = 0;
     private static int phase = 0;
@@ -51,6 +53,18 @@ public final class QuizProbe {
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
+        if (TITLE_DIR != null && e.phase == TickEvent.Phase.END) { // the main menu: a picture of it, then quit
+            Minecraft m = Minecraft.getInstance();
+            if (m.level == null && m.screen instanceof net.minecraft.client.gui.screens.TitleScreen) {
+                titleTicks++;
+                if (titleTicks == 150) {
+                    System.out.println("[dq-probe] title screen is " + m.screen.getClass().getName());
+                    Screenshot.grab(new File(TITLE_DIR), "title.png", m.getMainRenderTarget(), c -> {});
+                } else if (titleTicks == 190) {
+                    m.stop();
+                }
+            }
+        }
         if (!ON || e.phase != TickEvent.Phase.END) {
             return;
         }

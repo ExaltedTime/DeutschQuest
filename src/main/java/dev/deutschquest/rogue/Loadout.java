@@ -28,7 +28,8 @@ public final class Loadout {
             case 1 -> 9;
             case 2 -> 14;
             case 3 -> 18;
-            default -> 27;
+            case 4 -> 27;
+            default -> 36;
         };
     }
 

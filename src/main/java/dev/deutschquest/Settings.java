@@ -107,6 +107,12 @@ public final class Settings {
     public static boolean rogueRetireQuestBook = true;
     /** The original DeutschQuest features around the roguelite (pop-up questions, minigames, punishment monsters, bonus questions, gates, Akademie people). Off by default. */
     public static boolean classicFeatures = false;
+    /** Test mode: creative game mode, no costs and no losses, so every feature can be tried without the work. Never on unless the player turns it on. */
+    public static boolean testMode = false;
+    /** Client: DeutschQuest's own main menu instead of the vanilla title screen. */
+    public static boolean customTitleScreen = true;
+    /** The key recipes of the storage mods (Tom's Storage terminals, Sophisticated Storage tier and stack upgrades) are removed, so the camp's progression cannot be bypassed. */
+    public static boolean lockStorageRecipes = true;
 
     /** Where the notebook button goes on the inventory screen: "auto" (against the inventory panel, clear of other widgets), "corner" (top left of the screen, beside the FTB sidebar) or "hidden" (the K menu still has the notebook). */
     public static String notebookButton = "auto";

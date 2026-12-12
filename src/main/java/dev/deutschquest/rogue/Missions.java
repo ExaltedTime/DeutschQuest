@@ -221,7 +221,8 @@ public final class Missions {
         Random rnd = new Random(d.offerSeed * 31 + 7);
         List<Offer> out = new ArrayList<>();
         Set<String> used = new HashSet<>();
-        for (int want : new int[] {Math.max(1, d.tier - 1), d.tier, Math.min(4, d.tier + 1)}) {
+        int ct = Math.min(4, d.tier); // the danger tiers stop at 4, however far the camp has grown
+        for (int want : new int[] {Math.max(1, ct - 1), ct, Math.min(4, ct + 1)}) {
             List<Site> pool = new ArrayList<>();
             for (Site s : all) {
                 if (s.tier() == want && !used.contains(s.id())) {
@@ -666,6 +667,9 @@ public final class Missions {
         Run st = RUNS.remove(p.getUUID());
         if (st == null && r.mission.isEmpty()) {
             return; // nothing open: never touch the inventory
+        }
+        if (how == End.DEATH && dev.deutschquest.Settings.testMode) {
+            how = End.ABORT; // the test mode loses nothing
         }
         List<Component> lines = new ArrayList<>();
         int wissen = 0;

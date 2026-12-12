@@ -79,6 +79,7 @@ public final class RogueEvents {
             WELCOME.put(p.getUUID(), 0);
         }
         Enchants.sync(p, d);
+        TestMode.apply(p);
     }
 
     /** Players who just arrived for the first time: the welcome menu opens a little later, when their screen is up. */
@@ -134,6 +135,26 @@ public final class RogueEvents {
         }
     }
 
+    /** The camp is wood and always a fine day: a thunderstorm in the world's weather must not set it alight. */
+    @SubscribeEvent
+    public void lightning(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide && e.getEntity() instanceof net.minecraft.world.entity.LightningBolt && Camp.inCamp(e.getLevel())) {
+            e.setCanceled(true);
+        }
+    }
+
+    /** The shopkeeper does not trade the vanilla way: a right click opens the camp's shop. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void talk(PlayerInteractEvent.EntityInteract e) {
+        if (e.getTarget().getTags().contains(Shop.TAG)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (e.getEntity() instanceof ServerPlayer p && e.getHand() == InteractionHand.MAIN_HAND && !dev.deutschquest.Net.hasDialog(p.getUUID())) {
+                Shop.open(p, RogueData.get(p.server));
+            }
+        }
+    }
+
     @SubscribeEvent
     public void breakBlock(BlockEvent.BreakEvent e) {
         if (e.getPlayer() instanceof ServerPlayer p && Dims.isRun(p.level().dimension()) && Missions.isExtractionBlock(e.getPos())) {
@@ -155,6 +176,9 @@ public final class RogueEvents {
 
     private static boolean protectedSpot(ServerPlayer p, net.minecraft.core.BlockPos pos) {
         RogueData d = RogueData.get(p.server);
+        if (Hall.mayPlace(d, pos)) {
+            return false; // the hall's floor is for more barrels and cables
+        }
         boolean no = Camp.inCore(pos) || !Camp.inPlot(pos, d.tier);
         if (no) {
             dev.deutschquest.Msg.actionbar(p, Component.literal(Camp.inCore(pos) ? "Das Lager selbst bleibt, wie es ist. Bau außerhalb des Zauns." : "Hier endet das Bauland.").withStyle(ChatFormatting.YELLOW));
@@ -191,6 +215,9 @@ public final class RogueEvents {
     public void tick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && ++tick % 20 == 0) {
             Missions.tick(e.getServer());
+            if (tick % 100 == 0) {
+                Shop.keep(e.getServer());
+            }
             for (var it = WELCOME.entrySet().iterator(); it.hasNext();) {
                 var en = it.next();
                 ServerPlayer p = e.getServer().getPlayerList().getPlayer(en.getKey());

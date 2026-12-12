@@ -26,6 +26,17 @@ public final class RogueData extends SavedData {
     public int tier = 1;
     public boolean built;
     public int builtTier;
+    /** Which layout of the camp is built (the layout changed in 4.3.0 and is rebuilt once). */
+    public int campVersion;
+    /** The storage hall (Tom's Storage network): its barrels, connector, terminal and the box in which players may add barrels. */
+    public final java.util.List<BlockPos> hallBarrels = new java.util.ArrayList<>();
+    public BlockPos hallConnector;
+    public BlockPos hallTerminal;
+    /** Where the shopkeeper stands and which way they look. */
+    public BlockPos shopNpc;
+    public float shopYaw;
+    public int hallFacing; // horizontal index of the direction the terminal points (toward the connector)
+    public net.minecraft.world.level.levelgen.structure.BoundingBox hallInterior;
     public long runCounter;
     public long offerSeed = 1;
     public final Map<String, BlockPos> stations = new LinkedHashMap<>();
@@ -34,6 +45,12 @@ public final class RogueData extends SavedData {
     /** One player's roguelite record. */
     public static final class Rec {
         public int wissen;
+        /** Münzen from the shop. */
+        public int coins;
+        /** Storage kits already claimed, one bit per camp tier. */
+        public int kits;
+        /** Terminals already handed over, bit 4 = wireless, bit 5 = advanced wireless. */
+        public int terminals;
         /** Stash and loadout: item lists with a "Slot" byte. */
         public ListTag stash = new ListTag();
         public ListTag loadout = new ListTag();
@@ -69,6 +86,25 @@ public final class RogueData extends SavedData {
         d.tier = Math.max(1, n.getInt("tier"));
         d.built = n.getBoolean("built");
         d.builtTier = n.getInt("builtTier");
+        d.campVersion = n.getInt("campVersion");
+        for (long l : n.getLongArray("hallBarrels")) {
+            d.hallBarrels.add(BlockPos.of(l));
+        }
+        if (n.contains("hallConnector")) {
+            d.hallConnector = BlockPos.of(n.getLong("hallConnector"));
+        }
+        if (n.contains("hallTerminal")) {
+            d.hallTerminal = BlockPos.of(n.getLong("hallTerminal"));
+        }
+        d.hallFacing = n.getInt("hallFacing");
+        if (n.contains("shopNpc")) {
+            d.shopNpc = BlockPos.of(n.getLong("shopNpc"));
+        }
+        d.shopYaw = n.getFloat("shopYaw");
+        int[] hi = n.getIntArray("hallInterior");
+        if (hi.length == 6) {
+            d.hallInterior = new net.minecraft.world.level.levelgen.structure.BoundingBox(hi[0], hi[1], hi[2], hi[3], hi[4], hi[5]);
+        }
         d.runCounter = n.getLong("runCounter");
         d.offerSeed = n.contains("offerSeed") ? n.getLong("offerSeed") : 1;
         CompoundTag st = n.getCompound("stations");
@@ -82,6 +118,9 @@ public final class RogueData extends SavedData {
             CompoundTag c = (CompoundTag) el;
             Rec r = new Rec();
             r.wissen = c.getInt("wissen");
+            r.coins = c.getInt("coins");
+            r.kits = c.getInt("kits");
+            r.terminals = c.getInt("terminals");
             r.stash = c.getList("stash", Tag.TAG_COMPOUND);
             r.loadout = c.getList("loadout", Tag.TAG_COMPOUND);
             r.away = c.getList("away", Tag.TAG_COMPOUND);
@@ -115,6 +154,22 @@ public final class RogueData extends SavedData {
         n.putInt("tier", tier);
         n.putBoolean("built", built);
         n.putInt("builtTier", builtTier);
+        n.putInt("campVersion", campVersion);
+        n.putLongArray("hallBarrels", hallBarrels.stream().mapToLong(BlockPos::asLong).toArray());
+        if (hallConnector != null) {
+            n.putLong("hallConnector", hallConnector.asLong());
+        }
+        if (hallTerminal != null) {
+            n.putLong("hallTerminal", hallTerminal.asLong());
+        }
+        n.putInt("hallFacing", hallFacing);
+        if (shopNpc != null) {
+            n.putLong("shopNpc", shopNpc.asLong());
+        }
+        n.putFloat("shopYaw", shopYaw);
+        if (hallInterior != null) {
+            n.putIntArray("hallInterior", new int[] {hallInterior.minX(), hallInterior.minY(), hallInterior.minZ(), hallInterior.maxX(), hallInterior.maxY(), hallInterior.maxZ()});
+        }
         n.putLong("runCounter", runCounter);
         n.putLong("offerSeed", offerSeed);
         CompoundTag st = new CompoundTag();
@@ -126,6 +181,9 @@ public final class RogueData extends SavedData {
             CompoundTag c = new CompoundTag();
             c.putUUID("uuid", e.getKey());
             c.putInt("wissen", r.wissen);
+            c.putInt("coins", r.coins);
+            c.putInt("kits", r.kits);
+            c.putInt("terminals", r.terminals);
             c.put("stash", r.stash);
             c.put("loadout", r.loadout);
             c.put("away", r.away);

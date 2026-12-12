@@ -239,6 +239,9 @@ public final class Commands {
                         case "research" -> dev.deutschquest.rogue.RogueUi.openResearch(p, d);
                         case "upgrade" -> dev.deutschquest.rogue.RogueUi.openUpgrade(p, d);
                         case "bench" -> dev.deutschquest.rogue.Bench.open(p, d);
+                        case "shop" -> dev.deutschquest.rogue.Shop.open(p, d);
+                        case "hall" -> dev.deutschquest.rogue.Hall.open(p, d);
+                        case "test" -> dev.deutschquest.rogue.TestMode.open(p, d);
                         case "enchants" -> dev.deutschquest.rogue.Enchants.open(p, d);
                         case "armory" -> dev.deutschquest.rogue.Loadout.openArmory(p, d);
                         case "stash" -> dev.deutschquest.rogue.Loadout.openStash(p, d);
@@ -256,7 +259,7 @@ public final class Commands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Expedition beendet (Mitgenommenes verloren)."), false);
                     return 1;
                 }))
-                .then(literal("tier").then(net.minecraft.commands.Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 4)).executes(ctx -> {
+                .then(literal("tier").then(net.minecraft.commands.Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, dev.deutschquest.rogue.Camp.MAX_TIER)).executes(ctx -> {
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     d.tier = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "tier");
                     d.setDirty();
@@ -264,6 +267,17 @@ public final class Commands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Lagerstufe " + d.tier), false);
                     return 1;
                 })))
+                .then(literal("test")
+                        .then(literal("on").executes(ctx -> testMode(ctx.getSource(), true)))
+                        .then(literal("off").executes(ctx -> testMode(ctx.getSource(), false))))
+                .then(literal("rebuild").executes(ctx -> {
+                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
+                    d.campVersion = 0;
+                    d.setDirty();
+                    dev.deutschquest.rogue.Camp.ensure(ctx.getSource().getServer());
+                    ctx.getSource().sendSuccess(() -> Component.literal("Lager neu gebaut"), false);
+                    return 1;
+                }))
                 .then(literal("give").then(net.minecraft.commands.Commands.argument("wissen", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100000)).executes(ctx -> {
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     d.of(player(ctx).getUUID()).wissen += com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wissen");
@@ -272,6 +286,12 @@ public final class Commands {
         dispatcher.register(literal("unscrew").executes(ctx -> unscrew(player(ctx))));
         LiteralCommandNode<CommandSourceStack> node = dispatcher.register(root);
         dispatcher.register(literal("dq").requires(OP).executes(ctx -> help(player(ctx))).redirect(node));
+    }
+
+    private static int testMode(CommandSourceStack src, boolean on) {
+        dev.deutschquest.rogue.TestMode.set(src.getServer(), on);
+        src.sendSuccess(() -> Component.literal("Testmodus " + (Settings.testMode ? "an" : "aus")), false);
+        return 1;
     }
 
     /** Emergency exit: if a question, dialog or minigame ever hangs (no more questions load), this clears all of it. Open to everyone on purpose. */
