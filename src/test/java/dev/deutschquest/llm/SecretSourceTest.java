@@ -20,13 +20,22 @@ class SecretSourceTest {
     }
 
     @Test
-    void anOwnerOnlyFileIsUsedAndAWorldReadableOneIsRefused(@TempDir Path dir) throws Exception {
+    void anOwnerOnlyFileIsUsedAndAWorldReadableOneIsTightenedThenUsed(@TempDir Path dir) throws Exception {
         Path f = dir.resolve("key");
         Files.writeString(f, "file-key\n");
         Files.setPosixFilePermissions(f, PosixFilePermissions.fromString("rw-------"));
         assertEquals("file-key", new SecretSource(k -> null, f).key().orElseThrow());
         Files.setPosixFilePermissions(f, PosixFilePermissions.fromString("rw-r--r--"));
-        assertTrue(new SecretSource(k -> null, f).key().isEmpty(), "a key that others can read is not used");
+        assertEquals("file-key", new SecretSource(k -> null, f).key().orElseThrow(), "a key file made with an editor (mode 644) is used");
+        assertEquals(PosixFilePermissions.fromString("rw-------"), Files.getPosixFilePermissions(f), "and made owner-only");
+    }
+
+    @Test
+    void saveWritesAnOwnerOnlyFile(@TempDir Path dir) throws Exception {
+        Path f = dir.resolve("sub").resolve("groq.key");
+        SecretSource.save(f, "  gsk_abc  ");
+        assertEquals("gsk_abc", new SecretSource(k -> null, f).key().orElseThrow());
+        assertEquals(PosixFilePermissions.fromString("rw-------"), Files.getPosixFilePermissions(f));
     }
 
     @Test

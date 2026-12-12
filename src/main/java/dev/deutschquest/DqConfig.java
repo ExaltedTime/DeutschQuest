@@ -22,6 +22,7 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 public final class DqConfig {
     private static final List<Runnable> SYNC = new ArrayList<>();
     private static ForgeConfigSpec spec;
+    private static ForgeConfigSpec.ConfigValue<String> backendValue;
 
     private DqConfig() {}
 
@@ -31,7 +32,7 @@ public final class DqConfig {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
 
         b.comment("Language model that judges free-text answers (research, scenarios).").push("llm");
-        str(b, "backend", Settings.llmBackend, "OFF = rules only, CLOUD = Groq (key in GROQ_API_KEY or config/deutschquest/groq.key), LOCAL = an OpenAI-compatible server on this machine, TEST = built-in offline stand-in",
+        backendValue = str(b, "backend", Settings.llmBackend, "OFF = rules only, CLOUD = Groq (key in GROQ_API_KEY or config/deutschquest/groq.key), LOCAL = an OpenAI-compatible server on this machine, TEST = built-in offline stand-in",
                 List.of("OFF", "CLOUD", "LOCAL", "TEST"), v -> Settings.llmBackend = v);
         str(b, "model", Settings.llmModel, "Model name sent to the backend", null, v -> Settings.llmModel = v);
         str(b, "localUrl", Settings.llmBaseUrl, "Base URL of the LOCAL backend, e.g. http://localhost:11434/v1 for Ollama", null, v -> Settings.llmBaseUrl = v);
@@ -58,6 +59,7 @@ public final class DqConfig {
         b.comment("The roguelite layer (camp, expeditions, research).").push("rogue");
         bool(b, "cleanBreak", Settings.rogueCleanBreak, "On the first login after the change, back up and reset learning progress (once per player)", v -> Settings.rogueCleanBreak = v);
         bool(b, "retireQuestBook", Settings.rogueRetireQuestBook, "Move the old FTB quest chapters to the backup folder (once) and stop installing them", v -> Settings.rogueRetireQuestBook = v);
+        bool(b, "classicFeatures", Settings.classicFeatures, "Switch the original DeutschQuest back on: pop-up questions, minigames, punishment monsters, bonus questions, progress gates, the Akademie people. Off = only the roguelite", v -> Settings.classicFeatures = v);
         b.pop();
 
         b.comment("The world and its people.").push("world");
@@ -150,7 +152,22 @@ public final class DqConfig {
         SYNC.add(() -> set.accept(v.get()));
     }
 
-    private static void str(ForgeConfigSpec.Builder b, String path, String def, String comment, List<String> allowed, Consumer<String> set) {
+    /** Picks the language-model backend from the in-game menu and writes it to settings.toml. */
+    public static void setBackend(String backend) {
+        Settings.llmBackend = backend;
+        Settings.llmEnabled = !"OFF".equals(backend);
+        LlmService.shutdown();
+        try {
+            if (backendValue != null) {
+                backendValue.set(backend);
+                backendValue.save();
+            }
+        } catch (RuntimeException e) {
+            DeutschQuest.LOGGER.warn("Could not save llm.backend to settings.toml: {}", e.toString());
+        }
+    }
+
+    private static ForgeConfigSpec.ConfigValue<String> str(ForgeConfigSpec.Builder b, String path, String def, String comment, List<String> allowed, Consumer<String> set) {
         ForgeConfigSpec.ConfigValue<String> v = allowed == null
                 ? b.comment(comment).define(path, def)
                 : b.comment(comment + " (" + String.join(", ", allowed) + ")").define(path, def, o -> o instanceof String s && allowed.contains(s.toUpperCase(java.util.Locale.ROOT)) || o instanceof String s2 && allowed.contains(s2));
@@ -158,6 +175,7 @@ public final class DqConfig {
             String s = v.get();
             set.accept(allowed != null && !allowed.contains(s) ? allowed.stream().filter(a -> a.equalsIgnoreCase(s)).findFirst().orElse(def) : s);
         });
+            return v;
     }
 
     private static void list(ForgeConfigSpec.Builder b, String path, List<String> def, String comment, Consumer<List<String>> set) {

@@ -58,7 +58,7 @@ public class Fishing {
 
     @SubscribeEvent
     public void onTick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || !Settings.fishingQuestions) {
+        if (e.phase != TickEvent.Phase.END || !Settings.classicFeatures || !Settings.fishingQuestions) {
             return;
         }
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {

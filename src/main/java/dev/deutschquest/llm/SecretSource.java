@@ -26,12 +26,16 @@ public final class SecretSource {
         return new SecretSource(System::getenv, file);
     }
 
+    public Path file() {
+        return file;
+    }
+
     public Optional<String> key() {
         String v = env.apply("GROQ_API_KEY");
         if (v != null && !v.isBlank()) {
             return Optional.of(v.strip());
         }
-        if (file != null && Files.isRegularFile(file) && ownerOnly(file)) {
+        if (file != null && Files.isRegularFile(file) && (ownerOnly(file) || tighten(file))) {
             try {
                 String s = Files.readString(file, StandardCharsets.UTF_8).strip();
                 return s.isEmpty() ? Optional.empty() : Optional.of(s);
@@ -51,6 +55,42 @@ public final class SecretSource {
         } catch (UnsupportedOperationException | IOException e) {
             return true;
         }
+    }
+
+    /** A key file made with a text editor is usually readable by others (mode 644). Instead of silently ignoring it, make it owner-only; false if that is not possible. */
+    static boolean tighten(Path f) {
+        try {
+            Files.setPosixFilePermissions(f, Set.of(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE));
+            return ownerOnly(f);
+        } catch (UnsupportedOperationException | IOException e) {
+            return false;
+        }
+    }
+
+    /** Writes the key to the file (owner-only) and nothing else; used by the in-game key field on a single-player machine. */
+    public static void save(Path file, String key) throws IOException {
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, key.strip() + "\n", StandardCharsets.UTF_8);
+        try {
+            Files.setPosixFilePermissions(file, Set.of(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE));
+        } catch (UnsupportedOperationException e) {
+            // Windows: the user profile is the protection
+        }
+    }
+
+    /** Where the key was found, or why not (never the key itself). */
+    public String where() {
+        String v = env.apply("GROQ_API_KEY");
+        if (v != null && !v.isBlank()) {
+            return "Umgebungsvariable GROQ_API_KEY";
+        }
+        if (file == null || !Files.exists(file)) {
+            return "keine Schlüsseldatei (" + (file == null ? "?" : file.toString()) + ")";
+        }
+        if (key().isPresent()) {
+            return "Schlüsseldatei " + file;
+        }
+        return "Schlüsseldatei " + file + " ist leer oder nicht lesbar";
     }
 
     /** A status line for the player's menu: says only whether a key exists. */

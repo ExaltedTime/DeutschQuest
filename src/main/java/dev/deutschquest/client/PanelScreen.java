@@ -70,6 +70,16 @@ public class PanelScreen extends Screen {
         if (sent) {
             return;
         }
+        int bi = index - panel.cards().size();
+        if (index >= 0 && bi >= 0 && bi < panel.buttons().size() && panel.buttons().get(bi).style() == 3) {
+            replaced = true; // the key field takes this screen's place; when it closes it reports the pick, the server shows the menu again
+            Minecraft.getInstance().setScreen(new KeyScreen(() -> {
+                Net.CHANNEL.sendToServer(new Net.Answer(String.valueOf(index + 1)));
+                Minecraft.getInstance().setScreen(null);
+            }));
+            sent = true;
+            return;
+        }
         sent = true;
         if (index < 0) {
             Net.CHANNEL.sendToServer(new Net.Action(1));
@@ -378,6 +388,7 @@ public class PanelScreen extends Screen {
             int base = switch (btn.style()) {
                 case 1 -> 0xFF2E7040;
                 case 2 -> 0xFF8A2E2E;
+                case 3 -> 0xFF2E5A7A;
                 default -> 0xFF3A3A4C;
             };
             int col = i == hb ? shade(base, 1.35) : base;

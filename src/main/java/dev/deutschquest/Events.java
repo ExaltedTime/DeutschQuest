@@ -174,6 +174,9 @@ public class Events {
         if (!(e.getPlayer() instanceof ServerPlayer sp)) {
             return;
         }
+        if (!Settings.classicFeatures) {
+            return;
+        }
         if (Gates.denyBreak(sp, e.getState().getBlock())) {
             e.setCanceled(true);
             return;
@@ -187,7 +190,7 @@ public class Events {
 
     @SubscribeEvent
     public void onAttack(AttackEntityEvent e) {
-        if (e.getEntity() instanceof ServerPlayer sp) {
+        if (Settings.classicFeatures && e.getEntity() instanceof ServerPlayer sp) {
             discover(sp, BuiltInRegistries.ENTITY_TYPE.getKey(e.getTarget().getType()).toString());
             Bestiary.see(sp, DeutschQuest.data(sp), BuiltInRegistries.ENTITY_TYPE.getKey(e.getTarget().getType()).toString());
         }
@@ -199,7 +202,7 @@ public class Events {
         if (entity instanceof ServerPlayer dead) {
             Quiz.unstick(dead.getUUID()); // killed inside a question: the death screen closes it, so it must not stay open on the server
         }
-        if (e.getSource().getEntity() instanceof ServerPlayer sp && !(entity instanceof Player)) {
+        if (Settings.classicFeatures && e.getSource().getEntity() instanceof ServerPlayer sp && !(entity instanceof Player)) {
             discover(sp, BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
             Lore.onKill(sp, entity);
             if (!entity.getTags().contains(Punish.TAG)) {
@@ -215,7 +218,7 @@ public class Events {
 
     @SubscribeEvent
     public void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
-        if (e.getSource().getEntity() instanceof ServerPlayer sp && !(e.getEntity() instanceof Player) && !e.getEntity().getTags().contains(Punish.TAG)) {
+        if (Settings.classicFeatures && e.getSource().getEntity() instanceof ServerPlayer sp && !(e.getEntity() instanceof Player) && !e.getEntity().getTags().contains(Punish.TAG)) {
             Bestiary.onDrops(sp, e.getEntity(), e.getDrops());
         }
     }
@@ -226,7 +229,7 @@ public class Events {
         Player player = e.getEntity();
         Entity entity = e.getTarget();
         InteractionHand hand = e.getHand();
-        if (player.level().isClientSide) {
+        if (player.level().isClientSide || !Settings.classicFeatures) {
             return;
         }
         if (entity.getTags().contains(TEACHER_TAG)) {
@@ -297,6 +300,9 @@ public class Events {
             return;
         }
         BlockHitResult hit = e.getHitVec();
+        if (!Settings.classicFeatures) {
+            return;
+        }
         if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer csp) {
             InteractionResult report = ScenarioService.onContainer(csp, world, hit.getBlockPos());
             if (report != null) {
@@ -349,6 +355,10 @@ public class Events {
         UUID id = p.getUUID();
         PlayerData d = DeutschQuest.data(p);
 
+        if (!Settings.classicFeatures) {
+            WELCOME_PENDING.remove(id);
+            return; // only the roguelite: no word notices, lore, minigames, gates or pop-up quizzes
+        }
         if (WELCOME_PENDING.contains(id) && p.tickCount > 60) {
             WELCOME_PENDING.remove(id);
             welcome(p, d);

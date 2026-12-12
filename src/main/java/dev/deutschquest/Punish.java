@@ -193,6 +193,9 @@ public final class Punish {
 
     /** A question was answered wrong. {@code label} is shown as the monster's name (the word you missed). */
     public static void onWrong(ServerPlayer p, PlayerData d, String label) {
+        if (!Settings.classicFeatures) {
+            return; // punishment monsters are off
+        }
         int streak = WRONG_STREAK.merge(p.getUUID(), 1, Integer::sum);
         int level = d.punishLevel < 0 ? Settings.punishLevel : d.punishLevel;   // 0 off, 1 mild, 2 normal, 3 hard
         if (level <= 0 || p.isCreative() || p.isSpectator() || Minigames.active(p.getUUID())) {

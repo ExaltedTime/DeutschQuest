@@ -37,7 +37,7 @@ public final class Chests {
 
     /** Returns FAIL if the use was swallowed by a question, or null to let the normal interaction go on. */
     public static InteractionResult onUse(ServerPlayer p, Level world, BlockHitResult hit) {
-        if (!Settings.chestQuestions || p.isCreative() || p.isSpectator() || placingBlock(p)) {
+        if (!Settings.classicFeatures || !Settings.chestQuestions || p.isCreative() || p.isSpectator() || placingBlock(p)) {
             return null;
         }
         PlayerData d = DeutschQuest.data(p);

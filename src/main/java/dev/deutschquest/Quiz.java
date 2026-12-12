@@ -314,6 +314,14 @@ public final class Quiz {
     }
 
     public static boolean ask(ServerPlayer p, dev.deutschquest.Item it, boolean typed, Component intro, java.util.function.Consumer<Verdict> callback) {
+        if (!Settings.classicFeatures) {
+            return false; // the original pop-up questions are switched off
+        }
+        return askResearch(p, it, typed, intro, callback);
+    }
+
+    /** A question the player asked for (research at the camp): works whether or not the original pop-up questions are on. */
+    public static boolean askResearch(ServerPlayer p, dev.deutschquest.Item it, boolean typed, Component intro, java.util.function.Consumer<Verdict> callback) {
         if (hasPending(p.getUUID()) || dev.deutschquest.rogue.Dims.isRun(p.level().dimension())) {
             return false; // no questions on an expedition
         }

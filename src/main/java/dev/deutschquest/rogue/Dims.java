@@ -91,7 +91,13 @@ public final class Dims {
 
     /** Sets the border of one of our dimensions (each has its own). */
     public static void border(net.minecraft.server.level.ServerLevel level, double cx, double cz, double size) {
-        level.getWorldBorder().setCenter(cx, cz);
-        level.getWorldBorder().setSize(size);
+        net.minecraft.world.level.border.WorldBorder wb = level.getWorldBorder();
+        wb.setCenter(cx, cz);
+        wb.setSize(size);
+        // an ordinary Minecraft border: a wall that cannot be walked through, with the usual red warning at the edge and no damage at all
+        wb.setDamagePerBlock(0);
+        wb.setDamageSafeZone(5);
+        wb.setWarningBlocks(8);
+        wb.setWarningTime(15);
     }
 }

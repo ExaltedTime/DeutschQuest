@@ -156,8 +156,8 @@ public final class Minigames {
     /** Starts a minigame by name: tor, jagd or satz. */
     public static boolean start(ServerPlayer p, PlayerData d, String name) {
         UUID id = p.getUUID();
-        if (GAMES.containsKey(id) || Quiz.hasPending(id) || dev.deutschquest.rogue.Dims.isRun(p.level().dimension())) {
-            return false; // no minigames on an expedition
+        if (!Settings.classicFeatures || GAMES.containsKey(id) || Quiz.hasPending(id) || dev.deutschquest.rogue.Dims.isRun(p.level().dimension())) {
+            return false; // minigames are off (and never on an expedition)
         }
         Game g = switch (name) {
             case "tor" -> new TorGame();
@@ -503,6 +503,9 @@ public final class Minigames {
         if (p.isCreative()) {
             return;
         }
+        if (!Settings.classicFeatures) {
+            return;
+        }
         if (victim.getMaxHealth() >= Settings.bossHealth && !GAMES.containsKey(p.getUUID()) && !Quiz.hasPending(p.getUUID())) {
             Game speech = new SatzGame(true);
             if (speech.start(p, d)) {
@@ -679,6 +682,9 @@ public final class Minigames {
 
     private static void lootQuestion(ServerPlayer p, PlayerData d, ServerLevel world, BlockPos pos, BlockState state, BlockEntity be, float mobHealth) {
         UUID id = p.getUUID();
+        if (!Settings.classicFeatures) {
+            return;
+        }
         long now = System.currentTimeMillis();
         Long last = LAST_LOOT.get(id);
         if (GAMES.containsKey(id) || Quiz.hasPending(id) || RNG.nextDouble() >= Settings.lootQuestionChance
@@ -742,7 +748,7 @@ public final class Minigames {
 
     /** Returns true if sleeping is allowed right now; otherwise starts the riddle. */
     public static boolean allowSleep(ServerPlayer p) {
-        if (!Settings.sleepChallenge || p.isCreative()) {
+        if (!Settings.classicFeatures || !Settings.sleepChallenge || p.isCreative()) {
             return true;
         }
         PlayerData d = DeutschQuest.data(p);

@@ -10,7 +10,9 @@ import dev.deutschquest.learning.Skills;
 import dev.deutschquest.llm.GroqProvider;
 import dev.deutschquest.llm.LanguageProvider;
 import dev.deutschquest.llm.TestProvider;
+import dev.deutschquest.llm.LlmException;
 import dev.deutschquest.llm.LlmGateway;
+import dev.deutschquest.llm.Message;
 import dev.deutschquest.llm.PlayClock;
 import dev.deutschquest.llm.PlayPacer;
 import dev.deutschquest.llm.QuotaLedger;
@@ -75,6 +77,50 @@ public final class LlmService {
             DeutschQuest.LOGGER.info("LLM feedback is on ({}){}", provider.name(), cloud ? "; the daily budget is paced over about " + Settings.llmHoursToExhaust + " hours of play" : "");
         }
         return gateway;
+    }
+
+    /**
+     * A single tiny request to the chosen backend that says, in German, what works or exactly what does not (no key, key refused, no network, unknown model ...).
+     * The reply never contains the key. {@code done} runs on a worker thread.
+     */
+    public static void check(java.util.function.Consumer<String> done) {
+        String backend = Settings.llmBackend;
+        if ("OFF".equals(backend)) {
+            done.accept("Das Sprachmodell ist ausgeschaltet. Wähle Groq, Lokal oder Test.");
+            return;
+        }
+        if ("TEST".equals(backend)) {
+            done.accept("Testmodus: der eingebaute Ersatz antwortet ohne Netz. Er prüft nur Wortübereinstimmung, keine echte Sprache.");
+            return;
+        }
+        boolean cloud = "CLOUD".equals(backend);
+        if (cloud && secrets().key().isEmpty()) {
+            done.accept("Kein Schlüssel gefunden: " + secrets().where() + ". Gib den Schlüssel im Menü ein (nur im Einzelspieler) oder setze GROQ_API_KEY auf dem Rechner, auf dem das Spiel läuft.");
+            return;
+        }
+        LanguageProvider provider = cloud
+                ? new GroqProvider(GroqProvider.newClient(), GroqProvider.DEFAULT_BASE, () -> secrets().key().orElse(""), Settings.llmModel, "whisper-large-v3-turbo", Duration.ofSeconds(15))
+                : new GroqProvider(GroqProvider.newClient(), Settings.llmBaseUrl, () -> secrets().key().orElse("local"), Settings.llmModel, "whisper-large-v3-turbo", Duration.ofSeconds(30));
+        String where = cloud ? "api.groq.com" : Settings.llmBaseUrl;
+        long t0 = System.currentTimeMillis();
+        provider.chat(List.of(new Message("user", "Antworte nur mit dem Wort OK.")), null, null, 200).whenComplete((r, err) -> {
+            long ms = System.currentTimeMillis() - t0;
+            if (err == null) {
+                done.accept("Verbindung steht: " + Settings.llmModel + " hat in " + ms + " ms geantwortet. Schlüssel: " + (cloud ? secrets().where() : "nicht nötig") + ".");
+                return;
+            }
+            LlmException e = GroqProvider.unwrap(err);
+            String http = e.getMessage() == null ? "" : e.getMessage();
+            done.accept(switch (e.kind()) {
+                case AUTH -> "Der Schlüssel wurde abgelehnt (" + http + "). Er ist falsch kopiert, abgelaufen oder gelöscht: Erzeuge auf console.groq.com einen neuen und gib ihn noch einmal ein.";
+                case NETWORK -> "Keine Verbindung zu " + where + " (" + http + "). Läuft das Internet? Blockieren Firewall, VPN oder Proxy den Zugriff? Bei LOCAL: läuft der Server (zum Beispiel Ollama)?";
+                case TIMEOUT -> "Keine Antwort von " + where + " innerhalb von " + (cloud ? 15 : 30) + " Sekunden.";
+                case RATE_LIMITED -> "Verbindung und Schlüssel sind in Ordnung, aber das Anfragelimit ist gerade erreicht (" + http + "). Später noch einmal.";
+                case SERVER_ERROR -> where + " meldet einen Fehler (" + http + "). Später noch einmal versuchen.";
+                case BAD_REQUEST, OUTPUT_INVALID -> "Der Anbieter hat die Anfrage abgelehnt (" + http + "). Meist stimmt der Modellname nicht: llm.model ist „" + Settings.llmModel + "“.";
+                default -> "Fehlgeschlagen: " + e.kind() + " " + http;
+            });
+        });
     }
 
     /** One line for the menu: whether the service is on, the key found, the remaining budget and the pace. Never shows the key. */

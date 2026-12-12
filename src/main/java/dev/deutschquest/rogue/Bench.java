@@ -61,16 +61,19 @@ public final class Bench {
 
     public static void open(ServerPlayer p, RogueData d) {
         Panel pn = Panel.of(Component.literal("Prüfstand")).sub(Ui.gray(LlmService.statusLine()))
-                .text(Ui.gray("Hier siehst du, wie gut die Prüfung deutscher Texte arbeitet. Das Sprachmodell wählst du in den Einstellungen (llm.backend; mit dem Mod Configured auch im Spiel)."))
+                .text(Ui.gray("Hier siehst du, wie gut die Prüfung deutscher Texte arbeitet. Das Sprachmodell richtest du unten ein."))
                 .card(Ui.icon(net.minecraft.world.item.Items.WRITABLE_BOOK), Ui.white("Eigene Erklärung prüfen lassen"), Ui.aqua("Probe"),
                         Ui.gray("Beschreibe eine Verzauberung und sieh, was das Sprachmodell und die Stichwort-Prüfung dazu sagen."))
                 .card(Ui.icon(net.minecraft.world.item.Items.COMPARATOR), Ui.white("Testlauf mit bekannten Antworten"), Ui.aqua(samples().size() + " Antworten"),
                         Ui.gray("Lässt alle Beispielantworten prüfen und zeigt, wie oft das Urteil mit dem erwarteten übereinstimmt."))
+                .card(Ui.icon(net.minecraft.world.item.Items.ENDER_EYE), Ui.white("Sprachmodell einrichten"), Ui.aqua("KI"),
+                        Ui.gray("Backend wählen, Schlüssel eingeben, Verbindung testen."))
                 .button("Schließen", 0).build();
         Net.panel(p, pn, i -> {
             switch (i) {
                 case 0 -> pickEnchant(p, d);
                 case 1 -> run(p, d);
+                case 2 -> AiSetup.open(p, () -> open(p, d));
                 default -> { }
             }
         });

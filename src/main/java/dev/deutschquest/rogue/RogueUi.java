@@ -102,11 +102,14 @@ public final class RogueUi {
                         Ui.gray("Lies die Akte zu einem Ziel und beantworte die Frage. Mehr Aufklärung heißt: Kompass, Vorräte, bessere Belohnung."))
                 .card(Ui.icon(Items.ENCHANTED_BOOK), Ui.white("Verzauberungen erforschen"), fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu"),
                         Ui.gray("Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."))
+                .card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
+                        Ui.gray("Die KI beurteilt deine Beschreibungen. Hier richtest du sie ein und testest sie."))
                 .button("Schließen", 0).build();
         Net.panel(p, pn, i -> {
             switch (i) {
                 case 0 -> intelMenu(p, d);
                 case 1 -> Enchants.open(p, d);
+                case 2 -> AiSetup.open(p, () -> openResearch(p, d));
                 default -> { }
             }
         });
@@ -161,7 +164,7 @@ public final class RogueUi {
         Component intro = Component.literal("Akte · " + e.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                 .append(Component.literal("   (Ziel: " + o.title() + ")").withStyle(ChatFormatting.GRAY));
         final String site = o.site();
-        boolean ok = Quiz.ask(p, e.item(), false, intro, v -> {
+        boolean ok = Quiz.askResearch(p, e.item(), false, intro, v -> {
             int now = r.intel.getOrDefault(site, 0);
             if (v == dev.deutschquest.Answers.Verdict.CORRECT && now == level) {
                 r.intel.put(site, Math.min(3, level + 1));

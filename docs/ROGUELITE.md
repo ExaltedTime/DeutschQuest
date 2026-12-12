@@ -1,4 +1,4 @@
-# The roguelite layer (4.1.0)
+# The roguelite layer (4.2.0)
 
 DeutschQuest is now played as a small roguelite: a **camp** that grows, **expeditions** that are won or lost, and German that is used for **research**, not as an interruption.
 
@@ -38,6 +38,8 @@ The **Prüfstand** (a hut east of the camp) is for trying this out: judge your o
 
 ## What changed for the old features
 
+Since 4.2.0 all of the following are **off** unless `[rogue] classicFeatures = true`: questions of every kind outside the camp's research, minigames, punishment monsters, word/lore/bestiary notices, progress gates, the Akademie people.
+
 * Questions, story entries, minigames and punishment monsters are **off during expeditions** and work as before in the camp.
 * Waystones teleport normally (no question) and are blocked on expeditions. Corail Tombstone is not involved because death on an expedition is handled by this mod.
 * CEFR levels (B2, C1) are no longer shown to the player; the content keeps its labels internally.
@@ -45,7 +47,7 @@ The **Prüfstand** (a hut east of the camp) is for trying this out: judge your o
 
 ## Settings and commands
 
-Everything is in `config/deutschquest/settings.toml` (editable in game with the Configured mod). There are no player commands. Operator tools: `/deutsch rogue probe <structure>` (generate the structure in the arena, report the time, wipe it), `rogue endrun` (emergency: closes the current expedition), `rogue camp`, `rogue tier <1-4>`, `rogue give <wissen>`, `rogue ui <board|research|upgrade|bench|enchants|armory|stash>`, and with `-Ddq.test=true` `rogue selftest` (the whole loop, logged as PASS/FAIL).
+The language model is set up in game (Prüfstand or Forschungstisch: backend, key field in single-player, connection test). Everything else is in `config/deutschquest/settings.toml` (editable in game with the Configured mod). There are no player commands. Operator tools: `/deutsch rogue probe <structure>` (generate the structure in the arena, report the time, wipe it), `rogue endrun` (emergency: closes the current expedition), `rogue camp`, `rogue tier <1-4>`, `rogue give <wissen>`, `rogue ui <board|research|upgrade|bench|enchants|armory|stash>`, and with `-Ddq.test=true` `rogue selftest` (the whole loop, logged as PASS/FAIL).
 
 ## Menus
 

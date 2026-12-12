@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.2.0 – roguelite only, AI setup in the game
+* **The original DeutschQuest features are off by default** (`[rogue] classicFeatures = false`): pop-up and periodic questions, bonus questions for ores/mobs/chests/trades/fishing/sleep, minigames, punishment monsters, word-of-the-day greeting, word/biome/bestiary/lore notices, progress gates, and the Akademie people. The camp's research (dossier questions, enchantment descriptions) still works, and a wrong research answer never summons a monster. Set the option to `true` to get everything back.
+* **Language model setup in the game** (Prüfstand and Forschungstisch, card "Sprachmodell"): choose Off / Groq / Local / Test (saved to settings.toml), type the Groq key into a hidden field (single-player only; it is written to an owner-only `groq.key` on your computer and goes nowhere else), and press "Verbindung testen" for a plain-German result: no key found (and where it looked), key refused, no network, timeout, rate limit, wrong model name.
+* **A hand-made `groq.key` is no longer ignored** because of its file mode (mode 644 was silently refused before, a likely reason for "the AI does not work"); it is made owner-only and used.
+* **Ordinary border:** the camp and the expedition area use a plain Minecraft world border: a wall with the usual red warning and no damage.
+* Verified: the AI menu, key field, test messages (no key, no network) and the Esc/back flow in a real client; 35/35 selftest with the classic features off; `gradlew test build`. Not verified: a real Groq call (no key was available here), the Local backend against a real server, and what exactly failed on your machine (I could not see it).
+
 ## 4.1.0 – a calmer arena, prettier menus
 * **No more runtime dimensions.** Expeditions use one ordinary datapack dimension (`deutschquest:expedition`) whose generator builds a single structure on demand and no others; a world border fences a few chunks around it and the land beyond is plain terrain. The black, unlit dimension of 4.0.0 is gone, a job starts in 1–4 s instead of 5–25 s, and the reflection hack is removed.
 * **Quit and come back:** an expedition is saved and resumed; the Rückholstein cannot be broken or blown up; a guaranteed loot chest in *Beute sichern*; arrival protection and delayed menus so you never fall through unloaded ground; no notices or word pop-ups on expeditions.

@@ -15,7 +15,7 @@ public record Panel(Component title, Component subtitle, List<Component> body, L
     /** One pickable entry. {@code tag} is a short label at the right (a tier, a price), coloured by its own style. */
     public record Card(ItemStack icon, Component title, List<Component> lines, Component tag, boolean enabled) {}
 
-    /** A button: style 0 plain, 1 main action (green), 2 dangerous (red). */
+    /** A button: style 0 plain, 1 main action (green), 2 dangerous (red), 3 opens the key field on this computer (single-player), then reports the pick. */
     public record Btn(Component label, int style) {}
 
     public static Builder of(Component title) {
