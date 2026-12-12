@@ -91,7 +91,16 @@ public final class Msg {
         p.connection.send(new ClientboundSetTitleTextPacket(title));
     }
 
+    /** Action-bar line; stays silent on an expedition (nothing may interrupt a mission). */
     public static void actionbar(ServerPlayer p, Component t) {
+        if (dev.deutschquest.rogue.Dims.isRun(p.level().dimension())) {
+            return;
+        }
+        p.displayClientMessage(t, true);
+    }
+
+    /** Action-bar line that is shown everywhere, including expeditions (for the roguelite's own hints). */
+    public static void actionbarAlways(ServerPlayer p, Component t) {
         p.displayClientMessage(t, true);
     }
 

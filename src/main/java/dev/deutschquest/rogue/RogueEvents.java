@@ -27,10 +27,14 @@ public final class RogueEvents {
     private long tick;
 
     @SubscribeEvent
+    public void aboutToStart(net.minecraftforge.event.server.ServerAboutToStartEvent e) {
+        Dims.scrub(e.getServer());
+    }
+
+    @SubscribeEvent
     public void started(ServerStartedEvent e) {
         try {
             dev.deutschquest.rogue.Enchants.load();
-            Dims.scrubOld(e.getServer());
             Camp.ensure(e.getServer());
         } catch (RuntimeException ex) {
             DeutschQuest.LOGGER.error("[rogue] the camp could not be set up", ex);
@@ -39,11 +43,9 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void stopping(ServerStoppingEvent e) {
-        for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
-            if (Missions.inRun(p.getUUID())) {
-                Missions.end(p, Missions.End.RECOVER);
-            }
-        }
+        // an open run is kept: its state is in the player's record and the arena keeps its land (see Dims.mark)
+        Missions.forgetAll();
+        WELCOME.clear();
     }
 
     @SubscribeEvent
@@ -55,25 +57,35 @@ public final class RogueEvents {
         RogueData.Rec r = d.of(p.getUUID());
         Migration.player(p, r);
         if (!r.mission.isEmpty() && !Missions.inRun(p.getUUID())) {
-            Missions.end(p, Missions.End.RECOVER);
-            p.sendSystemMessage(Component.literal("Deine letzte Expedition wurde unterbrochen: Mitgenommenes und Gefundenes ist verloren, dein Lager ist unberührt.").withStyle(ChatFormatting.RED));
+            if (Missions.resume(p)) {
+                p.sendSystemMessage(Component.literal("Deine Expedition geht weiter, genau dort, wo du aufgehört hast.").withStyle(ChatFormatting.GREEN));
+            } else {
+                Missions.end(p, Missions.End.RECOVER);
+                p.sendSystemMessage(Component.literal("Deine letzte Expedition konnte nicht fortgesetzt werden: Mitgenommenes und Gefundenes ist verloren, dein Lager ist unberührt.").withStyle(ChatFormatting.RED));
+            }
         }
         if (Camp.level(p.server) != null && !Camp.inCamp(p.level()) && !Dims.isRun(p.level().dimension())) {
             Camp.teleportHome(p);
-            if (!r.campSpawnDone) {
-                r.campSpawnDone = true;
-                d.setDirty();
-                p.sendSystemMessage(Component.literal("Willkommen im Lager. Am Forschungstisch bereitest du Einsätze vor, an der Einsatztafel brichst du auf.").withStyle(ChatFormatting.GOLD));
-            }
+        }
+        if (!r.starterGiven && r.stash.isEmpty() && r.loadout.isEmpty()) {
+            Camp.starterKit(r);
+            r.starterGiven = true;
+            d.setDirty();
+        }
+        if (!r.campSpawnDone) {
+            r.campSpawnDone = true;
+            d.setDirty();
+            WELCOME.put(p.getUUID(), 0);
         }
         Enchants.sync(p, d);
     }
 
+    /** Players who just arrived for the first time: the welcome menu opens a little later, when their screen is up. */
+    private static final java.util.Map<java.util.UUID, Integer> WELCOME = new java.util.concurrent.ConcurrentHashMap<>();
+
     @SubscribeEvent
     public void logout(PlayerEvent.PlayerLoggedOutEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && Missions.inRun(p.getUUID())) {
-            Missions.end(p, Missions.End.RECOVER);
-        }
+        WELCOME.remove(e.getEntity().getUUID());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -120,6 +132,11 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void breakBlock(BlockEvent.BreakEvent e) {
+        if (e.getPlayer() instanceof ServerPlayer p && Dims.isRun(p.level().dimension()) && Missions.isExtractionBlock(e.getPos())) {
+            e.setCanceled(true);
+            dev.deutschquest.Msg.actionbarAlways(p, Component.literal("Der Rückholstein lässt sich nicht abbauen.").withStyle(ChatFormatting.YELLOW));
+            return;
+        }
         if (e.getPlayer() instanceof ServerPlayer p && Camp.inCamp(p.level()) && !p.isCreative() && protectedSpot(p, e.getPos())) {
             e.setCanceled(true);
         }
@@ -145,6 +162,8 @@ public final class RogueEvents {
     public void explosion(ExplosionEvent.Detonate e) {
         if (Camp.inCamp(e.getLevel())) {
             e.getAffectedBlocks().removeIf(Camp::inCore);
+        } else if (Dims.isRun(e.getLevel().dimension())) {
+            e.getAffectedBlocks().removeIf(Missions::isExtractionBlock);
         }
     }
 
@@ -168,6 +187,16 @@ public final class RogueEvents {
     public void tick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && ++tick % 20 == 0) {
             Missions.tick(e.getServer());
+            for (var it = WELCOME.entrySet().iterator(); it.hasNext();) {
+                var en = it.next();
+                ServerPlayer p = e.getServer().getPlayerList().getPlayer(en.getKey());
+                if (p == null) {
+                    it.remove();
+                } else if (en.setValue(en.getValue() + 1) >= 3 && Camp.inCamp(p.level())) {
+                    it.remove();
+                    Camp.welcome(p);
+                }
+            }
         }
     }
 }

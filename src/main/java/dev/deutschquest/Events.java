@@ -356,6 +356,9 @@ public class Events {
 
         Gates.checkDimension(p, d);
         Minigames.tick(p, d);
+        if (dev.deutschquest.rogue.Dims.isRun(p.level().dimension())) {
+            return; // an expedition is never interrupted: no word, biome, lore or bestiary notices
+        }
         announceBiome(p);
         Lore.tick(p, d, scanInventory);
         if (scanInventory) {

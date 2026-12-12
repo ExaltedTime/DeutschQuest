@@ -14,8 +14,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import dev.deutschquest.Net;
 
 /** The camp's two containers: the stash (safe at all times) and the loadout (what goes on the next expedition). Both are saved when the window closes. */
 public final class Loadout {
@@ -141,6 +143,22 @@ public final class Loadout {
             this.usable = usable;
             this.onClose = onClose;
             this.box = box;
+            for (int i = usable; i < rows * 9; i++) { // slots that cannot be used yet: nothing goes in, nothing comes out
+                Slot old = this.slots.get(i);
+                Slot locked = new Slot(box, i, old.x, old.y) {
+                    @Override
+                    public boolean mayPlace(ItemStack s) {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean mayPickup(Player pl) {
+                        return false;
+                    }
+                };
+                locked.index = i;
+                this.slots.set(i, locked);
+            }
         }
 
         @Override
@@ -172,13 +190,11 @@ public final class Loadout {
         };
     }
 
-    private static void open(ServerPlayer p, Component title, ListTag content, int usable, java.util.function.Consumer<ListTag> save) {
+    private static void open(ServerPlayer p, Component title, Component sub, int accent, ListTag content, int usable, java.util.function.Consumer<ListTag> save) {
         int rows = Math.max(1, Math.min(6, (usable + 8) / 9));
         SimpleContainer box = new SimpleContainer(rows * 9);
         fromList(content, box);
-        for (int i = usable; i < rows * 9; i++) {
-            box.setItem(i, lock());
-        }
+        Net.sendChestStyle(p, new Net.ChestStyle(usable, title, sub, accent));
         p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new Locked(type(rows), id, inv, box, rows, usable, () -> {
             // items past the usable range (from an earlier, larger tier cannot happen; tiers only grow) are kept by the list only if within range
             save.accept(toList(box, usable));
@@ -187,7 +203,7 @@ public final class Loadout {
 
     public static void openStash(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
-        open(p, Component.literal("Lager – hier ist alles sicher"), r.stash, stashSlots(d.tier), l -> {
+        open(p, Component.literal("Lager"), Component.literal("Hier ist alles sicher, auch bei Tod."), 0xFF4FA3C7, r.stash, stashSlots(d.tier), l -> {
             r.stash = l;
             d.setDirty();
         });
@@ -195,7 +211,7 @@ public final class Loadout {
 
     public static void openArmory(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
-        open(p, Component.literal("Rüstkammer – das nimmst du mit (" + loadoutSlots(d.tier) + " Plätze)"), r.loadout, loadoutSlots(d.tier), l -> {
+        open(p, Component.literal("Rüstkammer"), Component.literal("Das nimmst du mit. Es kann verloren gehen."), 0xFFE0B040, r.loadout, loadoutSlots(d.tier), l -> {
             r.loadout = l;
             d.setDirty();
         });

@@ -12,6 +12,7 @@ import java.util.Map;
 
 import dev.deutschquest.DeutschQuest;
 import dev.deutschquest.Net;
+import dev.deutschquest.Panel;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
@@ -105,35 +106,45 @@ public final class Enchants {
         RogueData.Rec r = d.of(p.getUUID());
         List<String> ids = new ArrayList<>(r.experienced.keySet());
         ids.removeAll(r.known);
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal("Verzauberungen erforschen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        Panel.Builder b = Panel.of(Component.literal("Verzauberungen erforschen")).sub(Ui.aqua(r.known.size() + " erforscht"));
         if (ids.isEmpty()) {
-            lines.add(Component.literal("Nichts zu erforschen. Nimm verzauberte Ausrüstung auf eine Expedition mit: Was du dort erlebst, kannst du hier beschreiben."));
-            lines.add(Component.literal("Bereits erforscht: " + r.known.size()).withStyle(ChatFormatting.GRAY));
-            Net.dialog(p, lines, List.of("Zurück"), i -> RogueUi.openResearch(p, d));
-            return;
+            b.text(Ui.white("Nichts zu erforschen. Nimm verzauberte Ausrüstung auf eine Expedition mit: Was du dort erlebst, kannst du hier beschreiben."));
+        } else {
+            b.text(Ui.gray("Diese Verzauberungen hast du auf einer Expedition getragen. Beschreibe auf Deutsch, was eine davon bewirkt, dann kennst du ihren Namen und ihre Beschreibung."));
         }
-        lines.add(Component.literal("Diese Verzauberungen hast du auf einer Expedition getragen. Beschreibe auf Deutsch, was eine davon bewirkt: dann kennst du ihren Namen und ihre Beschreibung."));
-        List<String> options = new ArrayList<>();
-        int shown = Math.min(5, ids.size());
+        int shown = Math.min(40, ids.size());
         for (int i = 0; i < shown; i++) {
-            options.add("Unbekannte Verzauberung " + (i + 1));
+            String item = r.experienced.get(ids.get(i));
+            net.minecraft.world.item.Item it = item == null ? null : itemOfDescription(item);
+            b.card(new net.minecraft.world.item.ItemStack(it == null ? net.minecraft.world.item.Items.ENCHANTED_BOOK : it),
+                    Component.literal("xxxxxxxxxx xxx").withStyle(net.minecraft.network.chat.Style.EMPTY.withFont(new ResourceLocation("minecraft", "alt")).withObfuscated(true).withColor(ChatFormatting.DARK_PURPLE)),
+                    Component.literal("unbekannt").withStyle(ChatFormatting.LIGHT_PURPLE),
+                    Component.literal("Getragen auf: ").append(Component.translatable(item == null ? "item.minecraft.air" : item)).withStyle(ChatFormatting.GRAY));
         }
-        options.add("Zurück");
-        Net.dialog(p, lines, options, i -> {
+        b.button("Zurück", 0);
+        Net.panel(p, b.build(), i -> {
             if (i >= 0 && i < shown) {
                 ask(p, d, ids.get(i));
-            } else {
+            } else if (i >= 0) {
                 RogueUi.openResearch(p, d);
             }
         });
     }
 
+    private static net.minecraft.world.item.Item itemOfDescription(String descriptionId) {
+        for (net.minecraft.world.item.Item it : BuiltInRegistries.ITEM) {
+            if (descriptionId.equals(it.getDescriptionId())) {
+                return it;
+            }
+        }
+        return null;
+    }
+
     private static void ask(ServerPlayer p, RogueData d, String id) {
         Info info = info(id);
         if (info == null && dev.deutschquest.LlmService.gateway() == null) {
-            Net.result(p, List.of(Component.literal("Keine Vergleichsbeschreibung").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                    Component.literal("Für diese Verzauberung gibt es keine Beschreibung zum Vergleichen. Ohne Sprachmodell kann deine Erklärung nicht geprüft werden (Einstellung llm.backend).")), () -> open(p, d));
+            Ui.result(p, Component.literal("Keine Vergleichsbeschreibung").withStyle(ChatFormatting.GOLD),
+                    List.of(Ui.white("Für diese Verzauberung gibt es keine Beschreibung zum Vergleichen. Ohne Sprachmodell kann deine Erklärung nicht geprüft werden (Einstellung llm.backend).")), () -> open(p, d));
             return;
         }
         RogueData.Rec r = d.of(p.getUUID());
@@ -171,6 +182,7 @@ public final class Enchants {
         RogueData.Rec r = d.of(p.getUUID());
         List<Component> lines = new ArrayList<>();
         Info info = info(id);
+        Component title;
         if (res.accepted()) {
             r.known.add(id);
             r.experienced.remove(id);
@@ -178,23 +190,23 @@ public final class Enchants {
             r.wissen += w;
             d.setDirty();
             sync(p, d);
-            lines.add(Component.literal("Erforscht: " + name(id)).withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+            title = Component.literal("Erforscht: " + name(id)).withStyle(ChatFormatting.GREEN);
             if (info != null) {
-                lines.add(Component.literal(info.description()).withStyle(ChatFormatting.WHITE));
+                lines.add(Ui.white(info.description()));
             }
-            lines.add(Component.literal("+" + w + " Wissen").withStyle(ChatFormatting.AQUA));
+            lines.add(Ui.aqua("+" + w + " Wissen"));
         } else {
-            lines.add(Component.literal("Noch nicht erforscht").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
-            lines.add(Component.literal("Das trifft es noch nicht. Beobachte die Verzauberung auf der nächsten Expedition genauer; du kannst es jederzeit wieder versuchen."));
+            title = Component.literal("Noch nicht erforscht").withStyle(ChatFormatting.YELLOW);
+            lines.add(Ui.white("Das trifft es noch nicht. Beobachte die Verzauberung auf der nächsten Expedition genauer; du kannst es jederzeit wieder versuchen."));
         }
         if (!res.explanation().isBlank()) {
-            lines.add(Component.literal(res.explanation()).withStyle(ChatFormatting.GRAY));
+            lines.add(Ui.gray(res.explanation()));
         }
         if (!res.corrected().isBlank() && res.verdict() != dev.deutschquest.llm.Verdict.CORRECT) {
-            lines.add(Component.literal("Korrekturvorschlag: " + res.corrected()).withStyle(ChatFormatting.GREEN));
+            lines.add(Ui.green("Korrekturvorschlag: " + res.corrected()));
         }
         lines.add(Component.literal("Geprüft von: " + res.backend()).withStyle(ChatFormatting.DARK_GRAY));
-        Net.result(p, lines, () -> open(p, d));
+        Ui.result(p, title, lines, () -> open(p, d));
     }
 
     /** Tells the client which enchantments are known (everything else is shown in glyphs). */

@@ -46,8 +46,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -87,6 +86,10 @@ public final class Missions {
         public BlockPos center;
         public BoundingBox box;
         public BlockPos extract;
+        public double half;
+        public float facing;
+        public BlockPos cache;
+        public net.minecraft.world.level.ChunkPos startChunk;
         public int intel;
         public int need;
         final Set<BlockPos> opened = new HashSet<>();
@@ -97,7 +100,13 @@ public final class Missions {
     }
 
     public static final Map<UUID, Run> RUNS = new ConcurrentHashMap<>();
-    private static final List<ResourceKey<Level>> TO_REMOVE = new ArrayList<>();
+    /** Menus that wait for the client to finish loading the land after a change of dimension: {seconds left, task}, per player. */
+    private static final Map<UUID, Object[]> LATER = new ConcurrentHashMap<>();
+
+    /** Runs {@code task} in {@code seconds} seconds if the player is still online (menus right after a change of dimension would pause the game before the land has arrived). */
+    static void later(ServerPlayer p, int seconds, Runnable task) {
+        LATER.put(p.getUUID(), new Object[] {seconds, task});
+    }
 
     private Missions() {}
 
@@ -215,6 +224,16 @@ public final class Missions {
         return out;
     }
 
+    /** The picture of a job on a menu card. */
+    public static ItemStack iconOf(Offer o) {
+        return new ItemStack(o.type() == Type.LOOT ? Items.CHEST : Items.IRON_SWORD);
+    }
+
+    /** A readable name for a mod id (its display name if the mod is loaded, otherwise the id). */
+    public static String modName(String modId) {
+        return net.minecraftforge.fml.ModList.get().getModContainerById(modId).map(c -> c.getModInfo().getDisplayName()).orElse(modId);
+    }
+
     // ------------------------------------------------------------------ starting
 
     /** Starts an expedition. Returns an error text in German, or null on success. */
@@ -228,6 +247,13 @@ public final class Missions {
         if (!Camp.inCamp(p.level())) {
             return "Aufbrechen kannst du nur vom Lager aus.";
         }
+        ServerLevel arena = server.getLevel(Dims.ARENA);
+        if (arena == null) {
+            return "Das Expeditionsgebiet fehlt. Ist das Datenpaket des Mods geladen?";
+        }
+        if (!RUNS.isEmpty() || !arena.players().isEmpty()) {
+            return "Das Expeditionsgebiet ist gerade belegt. Warte, bis die andere Expedition zu Ende ist.";
+        }
         ResourceLocation rl = ResourceLocation.tryParse(o.site());
         Structure structure = rl == null ? null : server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(rl);
         if (structure == null) {
@@ -235,30 +261,28 @@ public final class Missions {
         }
         long n = ++d.runCounter;
         d.setDirty();
-        ResourceKey<Level> key = Dims.runKey(n);
-        ServerLevel run = Dims.create(server, key, server.overworld().getChunkSource().getGenerator());
         Run st = new Run();
         st.player = p.getUUID();
-        st.key = key;
+        st.key = Dims.ARENA;
         st.offer = o;
         st.intel = r.intel.getOrDefault(o.site(), 0);
         try {
-            if (!locate(run, structure, st)) {
-                Dims.remove(server, run);
-                return "In diesem Gelände wurde das Ziel nicht gefunden. Versuche es noch einmal.";
-            }
-            if (!spawnPoint(run, st)) {
-                Dims.remove(server, run);
-                return "Kein sicherer Landeplatz gefunden. Versuche es noch einmal.";
+            String err = prepare(arena, structure, st);
+            if (err != null) {
+                wipe(arena);
+                return err;
             }
         } catch (RuntimeException ex) {
             DeutschQuest.LOGGER.error("[rogue] preparing the expedition failed", ex);
-            Dims.remove(server, run);
+            wipe(arena);
             return "Die Expedition konnte nicht vorbereitet werden (siehe Protokoll).";
         }
-        st.need = o.type() == Type.LOOT ? 1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0) : 0;
+        int area = st.box.getXSpan() * st.box.getZSpan();
+        st.need = o.type() == Type.LOOT ? Math.min(1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0), 1 + area / 900) : 0;
         if (o.type() == Type.HUNT) {
-            spawnTarget(run, st);
+            spawnTarget(arena, st);
+        } else {
+            placeCache(arena, st);
         }
 
         // what the player brings: only the loadout; everything else stays safe in camp
@@ -275,61 +299,100 @@ public final class Missions {
             p.removeAllEffects();
         }
         if (st.intel >= 1 || d.tier >= 4) {
-            giveCompass(p, key, st.center);
+            giveCompass(p, Dims.ARENA, st.center);
         }
-        buildExtraction(run, st);
+        buildExtraction(arena, st);
         RUNS.put(p.getUUID(), st);
+        persist(p, st);
+        Dims.mark(server, true);
         TELEPORTING.add(p.getUUID());
         try {
-            p.teleportTo(run, st.extract.getX() + 0.5, st.extract.getY() + 1, st.extract.getZ() + 0.5, 0f, 0f);
+            p.teleportTo(arena, st.extract.getX() + 0.5, st.extract.getY() + 1, st.extract.getZ() + 0.5, st.facing, 5f);
         } finally {
             TELEPORTING.remove(p.getUUID());
         }
-        brief(p, st);
-        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {})", n, o.type(), o.site(), o.tier(), st.intel);
+        // the client is still loading the land: a menu now would pause the game before the ground arrives, and a fall through not yet loaded ground must not hurt
+        p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 160, 4, false, false, false));
+        p.fallDistance = 0;
+        later(p, 3, () -> brief(p, st));
+        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half);
         return null;
     }
 
-    private static boolean locate(ServerLevel run, Structure structure, Run st) {
-        Registry<Structure> reg = run.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        Holder<Structure> holder = reg.wrapAsHolder(structure);
+    /**
+     * Sets the arena up for one mission: finds untouched land whose biome suits the structure, lets the structure be generated there by the normal world generator
+     * (the arena generator is told where its start is), fences the area with the world border and picks the landing place at its edge. Returns an error text or null.
+     */
+    static String prepare(ServerLevel arena, Structure structure, Run st) {
+        ChunkGenerator gen = arena.getChunkSource().getGenerator();
+        java.util.function.Predicate<Holder<Biome>> fits = b -> structure.biomes().contains(b);
         Random rnd = new Random();
-        for (int attempt = 0; attempt < 6; attempt++) {
-            BlockPos origin = new BlockPos((rnd.nextInt(2_000_000) - 1_000_000) & ~15, 64, (rnd.nextInt(2_000_000) - 1_000_000) & ~15);
-            Pair<BlockPos, Holder<Structure>> found = run.getChunkSource().getGenerator().findNearestMapStructure(run, HolderSet.direct(holder), origin, attempt < 3 ? 48 : 100, false);
+        StructureStart start = null;
+        long t0 = System.currentTimeMillis();
+        for (int attempt = 0; attempt < 8 && start == null && (attempt == 0 || System.currentTimeMillis() - t0 < 9_000); attempt++) {
+            BlockPos origin = new BlockPos((rnd.nextInt(500_000) - 250_000) & ~15, 64, (rnd.nextInt(500_000) - 250_000) & ~15);
+            Pair<BlockPos, Holder<Biome>> found = arena.findClosestBiome3d(fits, origin, attempt < 2 ? 1200 : attempt < 5 ? 2400 : 4800, 64, 64);
             if (found == null) {
                 continue;
             }
             ChunkPos cp = new ChunkPos(found.getFirst());
-            ChunkAccess ca = run.getChunk(cp.x, cp.z, ChunkStatus.STRUCTURE_STARTS);
-            StructureStart start = ca.getStartForStructure(structure);
-            if (start == null || !start.isValid()) {
+            StructureStart s = structure.generate(arena.registryAccess(), gen, gen.getBiomeSource(), arena.getChunkSource().randomState(), arena.getStructureManager(), arena.getSeed(), cp, 0, arena,
+                    attempt < 5 ? fits : b -> true);
+            if (s.isValid()) {
+                start = s;
+            }
+        }
+        if (start == null) {
+            return "Für dieses Ziel wurde kein passendes Gelände gefunden. Versuche es noch einmal.";
+        }
+        ArenaGenerator.plan(new ArenaGenerator.Plan(structure, start));
+        st.startChunk = start.getChunkPos();
+        st.box = start.getBoundingBox();
+        st.center = st.box.getCenter();
+        int span = Math.max(st.box.getXSpan(), st.box.getZSpan());
+        st.half = span / 2.0 + 40 + 16 * st.offer.tier();
+        Dims.border(arena, st.center.getX() + 0.5, st.center.getZ() + 0.5, 2 * st.half);
+        arena.getChunk(st.center.getX() >> 4, st.center.getZ() >> 4); // generates the middle of the structure, so the target has ground
+        if (!spawnPoint(arena, st)) {
+            return "Kein sicherer Landeplatz gefunden. Versuche es noch einmal.";
+        }
+        return null;
+    }
+
+    /** The landing place: on the ground near the edge of the fenced area, facing the structure. */
+    private static boolean spawnPoint(ServerLevel arena, Run st) {
+        Random rnd = new Random();
+        double r = st.half - 14;
+        for (int i = 0; i < 24; i++) {
+            double a = rnd.nextDouble() * Math.PI * 2;
+            int x = st.center.getX() + (int) (Math.cos(a) * r);
+            int z = st.center.getZ() + (int) (Math.sin(a) * r);
+            if (st.box.isInside(x, st.box.minY(), z)) {
                 continue;
             }
-            st.box = start.getBoundingBox();
-            st.center = st.box.getCenter();
-            run.getChunk(st.center.getX() >> 4, st.center.getZ() >> 4); // generate the middle so the target has ground
+            arena.getChunk(x >> 4, z >> 4);
+            BlockPos g = arena.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+            if (g.getY() <= arena.getMinBuildHeight() + 2 || arena.getBlockState(g.below()).getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) {
+                continue;
+            }
+            st.extract = g;
+            st.facing = (float) (Math.toDegrees(Math.atan2(-(st.center.getX() - x), st.center.getZ() - z)));
             return true;
         }
         return false;
     }
 
-    private static boolean spawnPoint(ServerLevel run, Run st) {
-        Random rnd = new Random();
-        int dist = 220 + 90 * st.offer.tier();
-        for (int i = 0; i < 16; i++) {
-            double a = rnd.nextDouble() * Math.PI * 2;
-            int x = st.center.getX() + (int) (Math.cos(a) * dist);
-            int z = st.center.getZ() + (int) (Math.sin(a) * dist);
-            run.getChunk(x >> 4, z >> 4);
-            BlockPos g = run.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
-            if (g.getY() <= run.getMinBuildHeight() + 2 || !run.getBlockState(g.below()).getFluidState().isEmpty() || !run.getBlockState(g).getFluidState().isEmpty()) {
-                continue;
+    /** Ends the mission's use of the arena: nothing of it stays (the area is forgotten, creatures are removed, the border is wide again). */
+    static void wipe(ServerLevel arena) {
+        ArenaGenerator.plan(null);
+        List<net.minecraft.world.entity.Entity> all = new ArrayList<>();
+        arena.getAllEntities().forEach(all::add);
+        for (net.minecraft.world.entity.Entity e : all) {
+            if (!(e instanceof net.minecraft.world.entity.player.Player)) {
+                e.discard();
             }
-            st.extract = g;
-            return true;
         }
-        return false;
+        Dims.border(arena, 0, 0, 59_999_968);
     }
 
     private static void buildExtraction(ServerLevel run, Run st) {
@@ -419,15 +482,40 @@ public final class Missions {
     }
 
     private static void brief(ServerPlayer p, Run st) {
-        p.sendSystemMessage(Component.literal("══ Expedition: " + st.offer.title() + " ══").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        p.sendSystemMessage(Component.literal(st.offer.type().label + " · Stufe " + st.offer.tier()).withStyle(ChatFormatting.YELLOW));
+        ServerLevel arena = p.server.getLevel(Dims.ARENA);
+        dev.deutschquest.Panel.Builder b = dev.deutschquest.Panel.of(Component.literal(st.offer.title()))
+                .sub(Component.literal(st.offer.type().label + "  ·  Stufe " + st.offer.tier()).withStyle(Ui.tierColor(st.offer.tier())));
         if (st.offer.type() == Type.LOOT) {
-            p.sendSystemMessage(Component.literal("Öffne " + st.need + (st.need == 1 ? " Behälter" : " Behälter") + " in der Anlage, dann kehre zum Rückholstein zurück.").withStyle(ChatFormatting.WHITE));
+            b.text(Ui.white("Öffne die Beutetruhe in der Mitte der Anlage" + (st.need > 0 ? " (oder " + st.need + (st.need == 1 ? " Behälter" : " Behälter") + " darin)" : "") + ". Kehre dann zum Rückholstein zurück, dort landest du jetzt."));
         } else {
-            p.sendSystemMessage(Component.literal("Finde und besiege ").append(Component.translatable(st.targetType)).append(Component.literal(" (" + st.targetName + "), dann kehre zum Rückholstein zurück.")).withStyle(ChatFormatting.WHITE));
+            b.text(Component.literal("Finde und besiege ").append(Component.translatable(st.targetType)).append(Component.literal(" in der Mitte der Anlage. Kehre dann zum Rückholstein zurück, dort landest du jetzt.")).withStyle(ChatFormatting.WHITE));
         }
-        p.sendSystemMessage(Component.literal(st.intel >= 1 ? "Dein Kompass zeigt zur Anlage." : "Keine Aufklärung: Du musst die Anlage selbst finden.").withStyle(ChatFormatting.GRAY));
-        p.sendSystemMessage(Component.literal("Wer stirbt, verliert alles, was er mitgenommen oder gefunden hat. Beute ist erst am Rückholstein sicher.").withStyle(ChatFormatting.RED));
+        String where = "Die Anlage liegt ungefähr in der Mitte des abgesperrten Gebiets.";
+        if (arena != null) {
+            int surface = arena.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, st.center).getY();
+            if (st.box.maxY() < surface - 6) {
+                where += " Sie liegt unter der Erde, etwa auf Höhe " + st.center.getY() + ": Suche einen Eingang oder grabe dich hinunter.";
+            } else if (st.box.minY() > surface + 8) {
+                where += " Sie liegt hoch über dem Boden.";
+            }
+        }
+        b.text(Ui.gray(where));
+        b.text(Ui.gray(st.intel >= 1 || st.center == null ? "Dein Kompass zeigt zur Anlage." : "Ohne Aufklärung hast du keinen Kompass."));
+        b.text(Ui.red("Wer stirbt, verliert alles, was er mitgenommen oder gefunden hat. Beute ist erst am Rückholstein sicher. Mit Rechtsklick auf den Stein siehst du, wie weit du bist."));
+        b.button("Los", 1);
+        dev.deutschquest.Net.panel(p, b.build(), i -> { });
+    }
+
+    /** A chest with the mission's loot in the middle of the structure: opening it completes a loot mission, so a structure without chests cannot trap the player. */
+    private static void placeCache(ServerLevel arena, Run st) {
+        BlockPos at = floorIn(arena, st);
+        arena.setBlock(at, Blocks.CHEST.defaultBlockState(), 2);
+        if (arena.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            String[] tables = {"chests/simple_dungeon", "chests/abandoned_mineshaft", "chests/woodland_mansion", "chests/ancient_city"};
+            chest.setLootTable(new ResourceLocation("minecraft", tables[st.offer.tier() - 1]), arena.getRandom().nextLong());
+            chest.setCustomName(Component.literal("Expeditionsbeute").withStyle(ChatFormatting.GOLD));
+        }
+        st.cache = at.immutable();
     }
 
     // ------------------------------------------------------------------ the hunt
@@ -493,11 +581,16 @@ public final class Missions {
     /** A container was opened inside the structure. */
     public static void onContainerOpened(ServerPlayer p, BlockPos pos) {
         Run st = RUNS.get(p.getUUID());
-        if (st == null || st.done || st.offer.type() != Type.LOOT || !st.key.equals(p.level().dimension()) || !st.box.isInside(pos)) {
+        if (st == null || st.done || st.offer.type() != Type.LOOT || !st.key.equals(p.level().dimension())) {
             return;
         }
-        if (st.opened.add(pos.immutable())) {
+        if (pos.equals(st.cache)) {
+            complete(p, st);
+            return;
+        }
+        if (st.box.isInside(pos) && st.opened.add(pos.immutable())) {
             p.sendSystemMessage(Component.literal("Behälter " + st.opened.size() + " von " + st.need + " geöffnet.").withStyle(ChatFormatting.YELLOW));
+            persist(p, st);
             if (st.opened.size() >= st.need) {
                 complete(p, st);
             }
@@ -517,6 +610,7 @@ public final class Missions {
 
     private static void complete(ServerPlayer p, Run st) {
         st.done = true;
+        persist(p, st);
         p.sendSystemMessage(Component.literal("✔ Auftrag erfüllt. Kehre jetzt zum Rückholstein zurück, erst dort ist die Beute sicher.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
         retargetCompass(p, st.extract);
     }
@@ -530,13 +624,16 @@ public final class Missions {
         if (st.done) {
             end(p, End.SUCCESS);
         } else {
-            dev.deutschquest.Net.dialog(p, List.of(Component.literal("Rückholstein").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                    Component.literal("Der Auftrag ist noch nicht erfüllt. Wer jetzt zurückkehrt, behält Ausrüstung und Beute, bekommt aber keine Belohnung.")),
-                    List.of("Abbrechen und zurück ins Lager", "Weitermachen"), i -> {
-                        if (i == 0 && RUNS.get(p.getUUID()) == st) {
-                            end(p, End.ABORT);
-                        }
-                    });
+            dev.deutschquest.Panel pn = dev.deutschquest.Panel.of(Component.literal("Rückholstein"))
+                    .sub(Ui.yellow("Der Auftrag ist noch nicht erfüllt"))
+                    .text(Ui.white(st.offer.type() == Type.LOOT ? "Öffne die Beutetruhe in der Mitte der Anlage" + (st.need > 0 ? " oder noch " + Math.max(0, st.need - st.opened.size()) + " Behälter darin." : ".") : "Das Jagdziel lebt noch."))
+                    .text(Ui.gray("Wer jetzt zurückkehrt, behält Ausrüstung und Beute, bekommt aber keine Belohnung."))
+                    .button("Abbrechen, zurück ins Lager", 2).button("Weitermachen", 1).build();
+            dev.deutschquest.Net.panel(p, pn, i -> {
+                if (i == 0 && RUNS.get(p.getUUID()) == st) {
+                    end(p, End.ABORT);
+                }
+            });
         }
         return true;
     }
@@ -547,25 +644,17 @@ public final class Missions {
         RogueData d = RogueData.get(p.server);
         RogueData.Rec r = d.of(p.getUUID());
         Run st = RUNS.remove(p.getUUID());
+        if (st == null && r.mission.isEmpty()) {
+            return; // nothing open: never touch the inventory
+        }
         List<Component> lines = new ArrayList<>();
         int wissen = 0;
+        List<ItemStack> shownStacks = new ArrayList<>();
+        Component title;
+        Component sub = Component.empty();
+        Component tag = Ui.green("");
         if (how == End.SUCCESS || how == End.ABORT) {
-            List<ItemStack> back = new ArrayList<>();
-            for (ItemStack s : p.getInventory().items) {
-                if (!s.isEmpty() && !(s.hasTag() && s.getTag().getBoolean("dq_compass"))) {
-                    back.add(s.copy());
-                }
-            }
-            for (ItemStack s : p.getInventory().armor) {
-                if (!s.isEmpty()) {
-                    back.add(s.copy());
-                }
-            }
-            for (ItemStack s : p.getInventory().offhand) {
-                if (!s.isEmpty()) {
-                    back.add(s.copy());
-                }
-            }
+            List<ItemStack> back = new ArrayList<>(carried(p));
             if (how == End.SUCCESS && st != null) {
                 for (ItemStack reward : rewardItems(st)) {
                     back.add(reward);
@@ -588,44 +677,64 @@ public final class Missions {
                     p.drop(s, false);
                 }
             }
-            lines.add(Component.literal(how == End.SUCCESS ? "Expedition gelungen" : "Expedition abgebrochen").withStyle(how == End.SUCCESS ? ChatFormatting.GREEN : ChatFormatting.YELLOW, ChatFormatting.BOLD));
-            lines.add(Component.literal("Ausrüstung und Beute liegen im Lager." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste, hast du bei dir.")));
-            if (how == End.SUCCESS) {
-                lines.add(Component.literal("+" + wissen + " Wissen").withStyle(ChatFormatting.AQUA));
-            }
+            shownStacks = back;
+            title = Component.literal(how == End.SUCCESS ? "Expedition gelungen" : "Expedition abgebrochen").withStyle(how == End.SUCCESS ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
+            sub = how == End.SUCCESS ? Ui.aqua("+" + wissen + " Wissen") : Ui.gray("ohne Belohnung");
+            lines.add(Ui.white("Ausrüstung und Beute liegen jetzt im Lager." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste, hast du bei dir.")));
         } else {
+            shownStacks = carried(p);
             p.getInventory().clearContent();
             restoreAway(p, r);
+            tag = Ui.red("");
             if (how == End.DEATH) {
                 r.deaths++;
-                lines.add(Component.literal("Expedition gescheitert").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
-                lines.add(Component.literal("Alles, was du mitgenommen oder gefunden hattest, ist verloren. Deine Sachen im Lager sind unberührt."));
+                title = Component.literal("Expedition gescheitert").withStyle(ChatFormatting.RED);
+                sub = Ui.red("Verloren");
+                lines.add(Ui.white("Alles, was du mitgenommen oder gefunden hattest, ist verloren. Deine Sachen im Lager sind unberührt."));
             } else {
-                lines.add(Component.literal("Expedition abgebrochen").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
-                lines.add(Component.literal("Die Expedition wurde unterbrochen; Ausrüstung und Beute sind verloren. Deine Sachen im Lager sind unberührt."));
+                title = Component.literal("Expedition abgebrochen").withStyle(ChatFormatting.RED);
+                sub = Ui.red("Verloren");
+                lines.add(Ui.white("Die Expedition wurde unterbrochen; Ausrüstung und Beute sind verloren. Deine Sachen im Lager sind unberührt."));
             }
         }
         r.mission = "";
         d.offerSeed++;
         d.setDirty();
-        ResourceKey<Level> key = st != null ? st.key : p.level().dimension();
-        if (how != End.RECOVER) {
+        ServerLevel arena = p.server.getLevel(Dims.ARENA);
+        if (how != End.RECOVER || Dims.isRun(p.level().dimension())) {
             Camp.teleportHome(p);
         }
+        r.run = new CompoundTag();
+        Dims.mark(p.server, false);
         p.setHealth(p.getMaxHealth());
         p.getFoodData().setFoodLevel(20);
         p.removeAllEffects();
         p.clearFire();
         p.fallDistance = 0;
-        synchronized (TO_REMOVE) {
-            if (Dims.isRun(key) && !TO_REMOVE.contains(key)) {
-                TO_REMOVE.add(key);
-            }
+        if (arena != null) {
+            wipe(arena);
         }
         if (how != End.RECOVER) {
             final List<Component> shown = lines;
-            p.server.execute(() -> dev.deutschquest.Net.result(p, shown, () -> { }));
+            final List<ItemStack> items = shownStacks;
+            final Component t = title;
+            final Component sb = sub;
+            final Component tg = tag;
+            later(p, 2, () -> Ui.summary(p, t, sb, shown, items, tg, () -> { }));
         }
+    }
+
+    /** Everything the player has on them except the expedition compass. */
+    private static List<ItemStack> carried(ServerPlayer p) {
+        List<ItemStack> out = new ArrayList<>();
+        for (List<ItemStack> part : List.of(p.getInventory().items, p.getInventory().armor, p.getInventory().offhand)) {
+            for (ItemStack s : part) {
+                if (!s.isEmpty() && !(s.hasTag() && s.getTag().getBoolean("dq_compass"))) {
+                    out.add(s.copy());
+                }
+            }
+        }
+        return out;
     }
 
     private static void restoreAway(ServerPlayer p, RogueData.Rec r) {
@@ -647,58 +756,168 @@ public final class Missions {
         return out;
     }
 
-    /** For operators and tests: creates a fresh dimension, locates the structure in it and reports what was found, then throws the dimension away. */
+    /** For operators and tests: sets an arena up for the structure, reports what was found and how long it took, then wipes it. */
     public static String probe(MinecraftServer server, String structureId) {
         ResourceLocation rl = ResourceLocation.tryParse(structureId);
         Structure structure = rl == null ? null : server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(rl);
         if (structure == null) {
             return "unknown structure " + structureId;
         }
-        RogueData d = RogueData.get(server);
-        long n = ++d.runCounter;
-        d.setDirty();
+        ServerLevel arena = server.getLevel(Dims.ARENA);
+        if (arena == null) {
+            return "[rogue probe] the expedition dimension is missing";
+        }
+        if (!RUNS.isEmpty() || !arena.players().isEmpty()) {
+            return "[rogue probe] the arena is in use";
+        }
         long t0 = System.currentTimeMillis();
-        ServerLevel run = Dims.create(server, Dims.runKey(n), server.overworld().getChunkSource().getGenerator());
         try {
             Run st = new Run();
             st.offer = new Offer(structureId, structureId, Type.LOOT, 1, "");
-            boolean found = locate(run, structure, st);
-            String r = found ? "found " + structureId + " box " + st.box + " in " + (System.currentTimeMillis() - t0) + " ms; spawn point "
-                    + (spawnPoint(run, st) ? st.extract.toShortString() : "none") : "not found in " + (System.currentTimeMillis() - t0) + " ms";
-            return "[rogue probe] " + r + "; level count " + server.levelKeys().size();
+            String err = prepare(arena, structure, st);
+            long ms = System.currentTimeMillis() - t0;
+            return "[rogue probe] " + (err == null ? "ready " + structureId + " box " + st.box + ", border " + (int) (2 * st.half) + ", landing " + st.extract.toShortString() + " in " + ms + " ms" : err + " (" + ms + " ms)");
         } finally {
-            Dims.remove(server, run);
+            wipe(arena);
         }
     }
 
-    /** Called when a dimension that must be closed still holds a player. */
-    static void kickOut(ServerPlayer p) {
-        if (RUNS.containsKey(p.getUUID())) {
-            end(p, End.RECOVER);
-        }
-        Camp.teleportHome(p);
-    }
-
-    /** Server tick: closes expedition dimensions once nobody is in them. */
+    /** Server tick: a player in the expedition dimension without a mission (a leftover of a crash) is sent home. */
     public static void tick(MinecraftServer server) {
-        List<ResourceKey<Level>> due = new ArrayList<>();
-        synchronized (TO_REMOVE) {
-            for (ResourceKey<Level> k : TO_REMOVE) {
-                ServerLevel l = server.getLevel(k);
-                if (l == null) {
-                    due.add(k);
-                } else if (l.players().isEmpty()) {
-                    due.add(k);
-                }
-            }
-            TO_REMOVE.removeAll(due);
-        }
-        for (ResourceKey<Level> k : due) {
-            ServerLevel l = server.getLevel(k);
-            if (l != null) {
-                Dims.remove(server, l);
+        for (var it = LATER.entrySet().iterator(); it.hasNext();) {
+            var en = it.next();
+            Object[] v = en.getValue();
+            if (server.getPlayerList().getPlayer(en.getKey()) == null) {
+                it.remove();
+            } else if ((int) v[0] - 1 <= 0) {
+                it.remove();
+                ((Runnable) v[1]).run();
+            } else {
+                v[0] = (int) v[0] - 1;
             }
         }
+        ServerLevel arena = server.getLevel(Dims.ARENA);
+        if (arena == null || arena.players().isEmpty()) {
+            return;
+        }
+        for (ServerPlayer p : List.copyOf(arena.players())) {
+            if (!RUNS.containsKey(p.getUUID())) {
+                Camp.teleportHome(p);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ keeping a run across a quit
+
+    /** Writes the state of a run into the player's record, so the run survives leaving the game (the world keeps the arena while a run is open). */
+    static void persist(ServerPlayer p, Run st) {
+        RogueData d = RogueData.get(p.server);
+        RogueData.Rec r = d.of(p.getUUID());
+        CompoundTag t = new CompoundTag();
+        t.putString("offer", st.offer.code());
+        t.putString("title", st.offer.title());
+        t.putString("mod", st.offer.mod());
+        t.putIntArray("box", new int[] {st.box.minX(), st.box.minY(), st.box.minZ(), st.box.maxX(), st.box.maxY(), st.box.maxZ()});
+        t.putIntArray("extract", new int[] {st.extract.getX(), st.extract.getY(), st.extract.getZ()});
+        if (st.cache != null) {
+            t.putIntArray("cache", new int[] {st.cache.getX(), st.cache.getY(), st.cache.getZ()});
+        }
+        t.putIntArray("start", new int[] {st.startChunk.x, st.startChunk.z});
+        t.putDouble("half", st.half);
+        t.putInt("intel", st.intel);
+        t.putInt("need", st.need);
+        t.putBoolean("done", st.done);
+        long[] opened = st.opened.stream().mapToLong(BlockPos::asLong).toArray();
+        t.putLongArray("opened", opened);
+        if (st.target != null) {
+            t.putUUID("target", st.target);
+        }
+        t.putString("targetName", st.targetName);
+        t.putString("targetType", st.targetType);
+        r.run = t;
+        d.setDirty();
+    }
+
+    /**
+     * Takes a run up again after the game was closed and opened: the player is still in the arena, the arena still holds the land. Returns false if that is not so
+     * (the caller then treats the run as lost).
+     */
+    public static boolean resume(ServerPlayer p) {
+        RogueData d = RogueData.get(p.server);
+        RogueData.Rec r = d.of(p.getUUID());
+        CompoundTag t = r.run;
+        ServerLevel arena = p.server.getLevel(Dims.ARENA);
+        if (t == null || t.isEmpty() || arena == null || !Dims.isRun(p.level().dimension()) || !RUNS.isEmpty()) {
+            return false;
+        }
+        try {
+            String[] c = t.getString("offer").split("\\|");
+            Offer o = new Offer(c[0], t.getString("title"), Type.valueOf(c[1]), Integer.parseInt(c[2]), t.getString("mod"));
+            Run st = new Run();
+            st.player = p.getUUID();
+            st.key = Dims.ARENA;
+            st.offer = o;
+            int[] b = t.getIntArray("box");
+            st.box = new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]);
+            st.center = st.box.getCenter();
+            int[] e = t.getIntArray("extract");
+            st.extract = new BlockPos(e[0], e[1], e[2]);
+            if (t.contains("cache")) {
+                int[] k = t.getIntArray("cache");
+                st.cache = new BlockPos(k[0], k[1], k[2]);
+            }
+            int[] sc = t.getIntArray("start");
+            st.startChunk = new ChunkPos(sc[0], sc[1]);
+            st.half = t.getDouble("half");
+            st.intel = t.getInt("intel");
+            st.need = t.getInt("need");
+            st.done = t.getBoolean("done");
+            for (long l : t.getLongArray("opened")) {
+                st.opened.add(BlockPos.of(l));
+            }
+            if (t.hasUUID("target")) {
+                st.target = t.getUUID("target");
+            }
+            st.targetName = t.getString("targetName");
+            st.targetType = t.getString("targetType");
+            // the structure is generated again the same way (it is deterministic for the same place and seed), so land that has not been generated yet still gets its parts
+            ResourceLocation rl = ResourceLocation.tryParse(o.site());
+            Structure structure = rl == null ? null : p.server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(rl);
+            if (structure == null) {
+                return false;
+            }
+            ChunkGenerator gen = arena.getChunkSource().getGenerator();
+            StructureStart start = structure.generate(arena.registryAccess(), gen, gen.getBiomeSource(), arena.getChunkSource().randomState(), arena.getStructureManager(), arena.getSeed(), st.startChunk, 0, arena, h -> true);
+            if (!start.isValid()) {
+                return false;
+            }
+            ArenaGenerator.plan(new ArenaGenerator.Plan(structure, start));
+            Dims.border(arena, st.center.getX() + 0.5, st.center.getZ() + 0.5, 2 * st.half);
+            RUNS.put(p.getUUID(), st);
+            DeutschQuest.LOGGER.info("[rogue] expedition of {} taken up again: {} {}", p.getGameProfile().getName(), o.type(), o.site());
+            return true;
+        } catch (RuntimeException ex) {
+            DeutschQuest.LOGGER.warn("[rogue] a saved expedition could not be taken up: {}", ex.toString());
+            return false;
+        }
+    }
+
+    /** True for the extraction stone of the current run: it may not be broken or blown up. */
+    public static boolean isExtractionBlock(BlockPos pos) {
+        for (Run st : RUNS.values()) {
+            if (pos.equals(st.extract)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Forgets all runs without ending them (the game closes; the next start takes them up again). */
+    public static void forgetAll() {
+        RUNS.clear();
+        LATER.clear();
+        TELEPORTING.clear();
+        ArenaGenerator.plan(null);
     }
 
     /** Public state for tests and the status command. */

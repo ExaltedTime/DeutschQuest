@@ -14,6 +14,7 @@ import java.util.Map;
 
 import dev.deutschquest.DeutschQuest;
 import dev.deutschquest.LlmService;
+import dev.deutschquest.Panel;
 import dev.deutschquest.Net;
 import dev.deutschquest.Platform;
 import dev.deutschquest.Settings;
@@ -59,11 +60,14 @@ public final class Bench {
     }
 
     public static void open(ServerPlayer p, RogueData d) {
-        List<Component> lines = List.of(
-                Component.literal("Prüfstand").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                Component.literal(LlmService.statusLine()).withStyle(ChatFormatting.GRAY),
-                Component.literal("Hier siehst du, wie gut die Prüfung deutscher Texte arbeitet. Das Sprachmodell wird in den Einstellungen gewählt (llm.backend, mit dem Mod Configured auch im Spiel)."));
-        Net.dialog(p, lines, List.of("Eigene Erklärung prüfen lassen", "Testlauf mit bekannten Antworten (" + samples().size() + ")", "Zurück"), i -> {
+        Panel pn = Panel.of(Component.literal("Prüfstand")).sub(Ui.gray(LlmService.statusLine()))
+                .text(Ui.gray("Hier siehst du, wie gut die Prüfung deutscher Texte arbeitet. Das Sprachmodell wählst du in den Einstellungen (llm.backend; mit dem Mod Configured auch im Spiel)."))
+                .card(Ui.icon(net.minecraft.world.item.Items.WRITABLE_BOOK), Ui.white("Eigene Erklärung prüfen lassen"), Ui.aqua("Probe"),
+                        Ui.gray("Beschreibe eine Verzauberung und sieh, was das Sprachmodell und die Stichwort-Prüfung dazu sagen."))
+                .card(Ui.icon(net.minecraft.world.item.Items.COMPARATOR), Ui.white("Testlauf mit bekannten Antworten"), Ui.aqua(samples().size() + " Antworten"),
+                        Ui.gray("Lässt alle Beispielantworten prüfen und zeigt, wie oft das Urteil mit dem erwarteten übereinstimmt."))
+                .button("Schließen", 0).build();
+        Net.panel(p, pn, i -> {
             switch (i) {
                 case 0 -> pickEnchant(p, d);
                 case 1 -> run(p, d);
@@ -82,13 +86,16 @@ public final class Bench {
 
     private static void pickEnchant(ServerPlayer p, RogueData d) {
         List<String> ids = sampleEnchants();
-        List<String> opts = new ArrayList<>();
+        Panel.Builder pb = Panel.of(Component.literal("Welche Verzauberung beschreibst du?")).sub(Ui.gray("Du beschreibst, das Ergebnis siehst du danach"));
         for (String id : ids) {
-            opts.add(Enchants.name(id));
+            pb.card(Ui.icon(net.minecraft.world.item.Items.ENCHANTED_BOOK), Ui.white(Enchants.name(id)), Component.empty());
         }
-        opts.add("Zurück");
-        Net.dialog(p, List.of(Component.literal("Welche Verzauberung beschreibst du?").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)), opts, i -> {
-            if (i < 0 || i >= ids.size()) {
+        pb.button("Zurück", 0);
+        Net.panel(p, pb.build(), i -> {
+            if (i < 0) {
+                return;
+            }
+            if (i >= ids.size()) {
                 open(p, d);
                 return;
             }
@@ -114,7 +121,7 @@ public final class Bench {
                         out.add(line("Korrekturvorschlag", res.corrected()));
                     }
                     out.add(line("Stichwort-Prüfung zum Vergleich", verdict(loc.verdict()) + (loc.verdict() == res.verdict() ? " (gleich)" : " (anders)")));
-                    Net.result(p, out, () -> open(p, d));
+                    Ui.result(p, out.get(0), out.subList(1, out.size()), () -> open(p, d));
                 });
             });
         });
@@ -149,7 +156,7 @@ public final class Bench {
     private static void run(ServerPlayer p, RogueData d) {
         List<Sample> all = samples();
         if (all.isEmpty()) {
-            Net.result(p, List.of(Component.literal("Keine bekannten Antworten gefunden.")), () -> open(p, d));
+            Ui.result(p, Component.literal("Keine Antworten"), List.of(Ui.white("Keine bekannten Antworten gefunden.")), () -> open(p, d));
             return;
         }
         Msg(p, "Testlauf läuft: 0 von " + all.size());
@@ -221,6 +228,6 @@ public final class Bench {
         } catch (java.io.IOException e) {
             DeutschQuest.LOGGER.warn("[rogue] could not write bench-report.txt: {}", e.toString());
         }
-        Net.result(p, out, () -> open(p, d));
+        Ui.result(p, out.get(0), out.subList(1, out.size()), () -> open(p, d));
     }
 }

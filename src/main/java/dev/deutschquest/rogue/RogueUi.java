@@ -5,6 +5,7 @@ import java.util.List;
 
 import dev.deutschquest.Lore;
 import dev.deutschquest.Net;
+import dev.deutschquest.Panel;
 import dev.deutschquest.Quiz;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -88,11 +89,21 @@ public final class RogueUi {
 
     public static void openResearch(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
-        List<Component> lines = List.of(
-                Component.literal("Forschungstisch").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                Component.literal("Wissen: " + r.wissen + " · Verzauberungen erforscht: " + r.known.size() + " · Expeditionen: " + r.runs + " (gelungen " + r.wins + ", gescheitert " + r.deaths + ")").withStyle(ChatFormatting.AQUA),
-                Component.literal("Hier bereitest du dich auf Einsätze vor und erforschst, was du erlebt hast. Alles geschieht auf Deutsch, und nichts davon stört dich unterwegs."));
-        Net.dialog(p, lines, List.of("Einsatzaufklärung", "Verzauberungen erforschen"), i -> {
+        int fresh = 0;
+        for (String id : r.experienced.keySet()) {
+            if (!r.known.contains(id)) {
+                fresh++;
+            }
+        }
+        Panel pn = Panel.of(Component.literal("Forschungstisch"))
+                .sub(Ui.aqua("Wissen " + r.wissen + "  ·  " + r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
+                .text(Ui.gray("Hier bereitest du dich vor und wertest aus, was du erlebt hast. Alles geschieht auf Deutsch, und unterwegs stört dich nichts davon."))
+                .card(Ui.icon(Items.FILLED_MAP), Ui.white("Einsatzaufklärung"), Ui.aqua("Akten"),
+                        Ui.gray("Lies die Akte zu einem Ziel und beantworte die Frage. Mehr Aufklärung heißt: Kompass, Vorräte, bessere Belohnung."))
+                .card(Ui.icon(Items.ENCHANTED_BOOK), Ui.white("Verzauberungen erforschen"), fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu"),
+                        Ui.gray("Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."))
+                .button("Schließen", 0).build();
+        Net.panel(p, pn, i -> {
             switch (i) {
                 case 0 -> intelMenu(p, d);
                 case 1 -> Enchants.open(p, d);
@@ -104,18 +115,19 @@ public final class RogueUi {
     private static void intelMenu(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
         List<Missions.Offer> offers = Missions.offers(p.server, d);
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal("Einsatzaufklärung").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal("Lies die Akte zu einem Ziel und beantworte die Frage dazu. Jede richtig beantwortete Akte erhöht die Aufklärung (bis 3): 1 Kompass zum Ziel · 2 Vorratskiste am Rückholstein · 3 Ziel leuchtet, mehr Wissen als Belohnung."));
-        List<String> opts = new ArrayList<>();
+        Panel.Builder b = Panel.of(Component.literal("Einsatzaufklärung"))
+                .sub(Ui.aqua("Stufe 1: Kompass  ·  2: Vorratskiste am Rückholstein  ·  3: Ziel leuchtet, mehr Wissen"))
+                .text(Ui.gray("Wähle ein Ziel von der Einsatztafel, lies seine Akte und beantworte die Frage dazu. Jede richtige Antwort erhöht die Aufklärung um eine Stufe."));
         for (Missions.Offer o : offers) {
-            opts.add(o.title() + " · Aufklärung " + r.intel.getOrDefault(o.site(), 0) + "/3");
+            int lv = r.intel.getOrDefault(o.site(), 0);
+            b.card(Missions.iconOf(o), Ui.white(o.title()), Component.literal(Ui.stars(lv, 3)).withStyle(lv >= 3 ? ChatFormatting.GREEN : ChatFormatting.AQUA), lv < 3,
+                    Ui.gray(o.type().label + " · Stufe " + o.tier() + (lv >= 3 ? " · vollständig aufgeklärt" : "")));
         }
-        opts.add("Zurück");
-        Net.dialog(p, lines, opts, i -> {
+        b.button("Zurück", 0);
+        Net.panel(p, b.build(), i -> {
             if (i >= 0 && i < offers.size()) {
                 dossier(p, d, offers.get(i));
-            } else {
+            } else if (i >= 0) {
                 openResearch(p, d);
             }
         });
@@ -125,7 +137,7 @@ public final class RogueUi {
         RogueData.Rec r = d.of(p.getUUID());
         int level = r.intel.getOrDefault(o.site(), 0);
         if (level >= 3) {
-            Net.result(p, List.of(Component.literal("Die Aufklärung zu „" + o.title() + "“ ist vollständig.").withStyle(ChatFormatting.GREEN)), () -> intelMenu(p, d));
+            Ui.result(p, Component.literal("Schon vollständig").withStyle(ChatFormatting.GREEN), List.of(Ui.white("Die Aufklärung zu „" + o.title() + "“ ist vollständig.")), () -> intelMenu(p, d));
             return;
         }
         List<Lore.Entry> entries = Lore.BY_TRIGGER.getOrDefault("structure:" + o.site(), List.of());
@@ -170,19 +182,21 @@ public final class RogueUi {
     public static void openBoard(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
         List<Missions.Offer> offers = Missions.offers(p.server, d);
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal("Einsatztafel").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal("Lagerstufe " + d.tier + " · Wissen " + r.wissen).withStyle(ChatFormatting.AQUA));
+        Panel.Builder b = Panel.of(Component.literal("Einsatztafel"))
+                .sub(Ui.aqua("Lagerstufe " + d.tier + "  ·  Wissen " + r.wissen));
         if (offers.isEmpty()) {
-            lines.add(Component.literal("Zurzeit hängt kein Auftrag aus."));
-            Net.dialog(p, lines, List.of("Zurück"), i -> { });
-            return;
+            b.text(Ui.gray("Zurzeit hängt kein Auftrag aus."));
+        } else {
+            b.text(Ui.gray("Drei Aufträge hängen aus. Nach jeder Expedition kommen neue."));
         }
-        List<String> opts = new ArrayList<>();
         for (Missions.Offer o : offers) {
-            opts.add(o.title() + " · " + o.type().label + " · Stufe " + o.tier());
+            int lv = r.intel.getOrDefault(o.site(), 0);
+            b.card(Missions.iconOf(o), Ui.white(o.title()), Component.literal("Stufe " + o.tier()).withStyle(Ui.tierColor(o.tier())),
+                    Ui.yellow(o.type().label),
+                    Ui.gray("Aufklärung " + Ui.stars(lv, 3) + (o.mod().isBlank() ? "" : "  ·  " + Missions.modName(o.mod()))));
         }
-        Net.dialog(p, lines, opts, i -> {
+        b.button("Schließen", 0);
+        Net.panel(p, b.build(), i -> {
             if (i >= 0 && i < offers.size()) {
                 detail(p, d, offers.get(i));
             }
@@ -192,20 +206,31 @@ public final class RogueUi {
     private static void detail(ServerPlayer p, RogueData d, Missions.Offer o) {
         RogueData.Rec r = d.of(p.getUUID());
         int intel = r.intel.getOrDefault(o.site(), 0);
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal(o.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal(o.type().label + " · Stufe " + o.tier() + " · Aufklärung " + intel + "/3").withStyle(ChatFormatting.YELLOW));
-        lines.add(Component.literal("Du nimmst nur mit, was in der Rüstkammer liegt (" + r.loadout.size() + " Gegenstände). Wer stirbt, verliert alles Mitgenommene und alles Gefundene. Beute ist erst am Rückholstein sicher."));
-        if (intel == 0 && d.tier < 4) {
-            lines.add(Component.literal("Ohne Aufklärung bekommst du keinen Kompass.").withStyle(ChatFormatting.GRAY));
+        int carried = r.loadout.size();
+        int need = 1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0);
+        Panel.Builder b = Panel.of(Component.literal(o.title()))
+                .sub(Component.literal(o.type().label + "  ·  Stufe " + o.tier()).withStyle(Ui.tierColor(o.tier())));
+        b.text(Ui.white(o.type() == Missions.Type.LOOT
+                ? "Finde die Anlage und öffne " + need + (need == 1 ? " Behälter" : " Behälter") + " darin. Kehre dann zum Rückholstein zurück."
+                : "Finde und besiege das Jagdziel in der Anlage. Kehre dann zum Rückholstein zurück."));
+        b.text(Ui.gray("Aufklärung " + Ui.stars(intel, 3) + (intel == 0 ? "  –  kein Kompass, du suchst die Anlage selbst." : intel == 1 ? "  –  Kompass zur Anlage." : intel == 2 ? "  –  Kompass und Vorratskiste am Rückholstein." : "  –  Kompass, Vorratskiste, das Ziel leuchtet.")));
+        if (d.tier >= 4) {
+            b.text(Ui.gray("Die Peilstation gibt dir immer einen Kompass."));
         }
-        Net.dialog(p, lines, List.of("Aufbrechen", "Zurück"), i -> {
+        b.text(carried == 0
+                ? Ui.red("Deine Rüstkammer ist leer: Du würdest ohne Ausrüstung aufbrechen.")
+                : Ui.green("Du nimmst " + carried + " Gegenstände aus der Rüstkammer mit."));
+        b.text(Ui.red("Wer stirbt, verliert alles Mitgenommene und alles Gefundene. Beute ist erst am Rückholstein sicher."));
+        b.button(carried == 0 ? "Trotzdem aufbrechen" : "Aufbrechen", carried == 0 ? 2 : 1);
+        b.button("Zurück", 0);
+        Net.panel(p, b.build(), i -> {
             if (i == 0) {
+                dev.deutschquest.Msg.actionbar(p, Component.literal("Die Expedition wird vorbereitet …").withStyle(ChatFormatting.AQUA));
                 String err = Missions.start(p, o);
                 if (err != null) {
-                    p.sendSystemMessage(Component.literal(err).withStyle(ChatFormatting.RED));
+                    Ui.result(p, Component.literal("Aufbruch nicht möglich").withStyle(ChatFormatting.RED), List.of(Ui.white(err)), () -> openBoard(p, d));
                 }
-            } else {
+            } else if (i == 1) {
                 openBoard(p, d);
             }
         });
@@ -236,28 +261,38 @@ public final class RogueUi {
     public static void openUpgrade(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
         if (d.tier >= 4) {
-            Net.result(p, List.of(Component.literal("Das Lager ist voll ausgebaut.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD)), () -> { });
+            Net.panel(p, Panel.of(Component.literal("Ausbau")).sub(Ui.green("Das Lager ist voll ausgebaut."))
+                    .text(Ui.gray("Rüstkammer 27 Plätze, Lager 54 Plätze, Lazarett, Werkstatt und Peilstation stehen bereit.")).button("Schließen", 1).build(), i -> { });
             return;
         }
         int to = d.tier + 1;
         boolean can = r.wissen >= wissenCost(to);
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal("Ausbau auf Stufe " + to).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal(switch (to) {
-            case 2 -> "Mehr Platz: 14 Plätze in der Rüstkammer, 36 im Lager. Neu: Lazarett (heilt vor dem Aufbruch), Aufträge der Stufe 3.";
+        for (Cost c : costs(to)) {
+            can &= Loadout.countInStash(r, c.item()) >= c.n();
+        }
+        Panel.Builder b = Panel.of(Component.literal("Ausbau auf Stufe " + to)).sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : Ui.red("Dir fehlt noch etwas: Material ins Lager legen oder Wissen sammeln"));
+        b.text(Ui.white(switch (to) {
+            case 2 -> "14 Plätze in der Rüstkammer, 36 im Lager. Neu: Lazarett (heilt vor dem Aufbruch). Aufträge der Stufe 3 erscheinen.";
             case 3 -> "18 Plätze in der Rüstkammer, 45 im Lager, mehr Bauland. Neu: Werkstatt (repariert Ausrüstung).";
             default -> "27 Plätze in der Rüstkammer, 54 im Lager, mehr Bauland. Neu: Peilstation (jeder Einsatz bekommt einen Kompass).";
         }));
+        b.text(Ui.gray("Kosten (das Material wird dem Lager entnommen):"));
         for (Cost c : costs(to)) {
             int have = Loadout.countInStash(r, c.item());
-            can &= have >= c.n();
-            lines.add(Component.literal((have >= c.n() ? "✔ " : "✘ ") + c.n() + " × ").append(Component.translatable(c.item().getDescriptionId())).append(" (im Lager: " + have + ")")
-                    .withStyle(have >= c.n() ? ChatFormatting.GREEN : ChatFormatting.RED));
+            boolean ok = have >= c.n();
+            b.card(new ItemStack(c.item(), Math.min(c.n(), 64)), Component.literal(c.n() + " × ").append(Component.translatable(c.item().getDescriptionId())).withStyle(ChatFormatting.WHITE),
+                    Component.literal(ok ? "✔ " + have : "✘ " + have + "/" + c.n()).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED), false, Ui.gray("im Lager: " + have));
         }
-        lines.add(Component.literal((r.wissen >= wissenCost(to) ? "✔ " : "✘ ") + wissenCost(to) + " Wissen (du hast " + r.wissen + ")")
-                .withStyle(r.wissen >= wissenCost(to) ? ChatFormatting.GREEN : ChatFormatting.RED));
+        boolean wok = r.wissen >= wissenCost(to);
+        b.card(Ui.icon(Items.EXPERIENCE_BOTTLE), Component.literal(wissenCost(to) + " Wissen").withStyle(ChatFormatting.WHITE),
+                Component.literal(wok ? "✔ " + r.wissen : "✘ " + r.wissen + "/" + wissenCost(to)).withStyle(wok ? ChatFormatting.GREEN : ChatFormatting.RED), false,
+                Ui.gray("Wissen bekommst du durch Expeditionen und Forschung."));
         boolean affordable = can;
-        Net.dialog(p, lines, affordable ? List.of("Ausbauen", "Zurück") : List.of("Zurück"), i -> {
+        if (affordable) {
+            b.button("Ausbauen", 1);
+        }
+        b.button("Schließen", 0);
+        Net.panel(p, b.build(), i -> {
             if (i == 0 && affordable) {
                 for (Cost c : costs(to)) {
                     Loadout.takeFromStash(r, c.item(), c.n());
@@ -268,7 +303,7 @@ public final class RogueUi {
                 ServerLevel camp = Camp.level(p.server);
                 Camp.build(camp, d);
                 Dims.border(camp, 0, 0, 2 * (Camp.plotRadius(d.tier) + 8));
-                p.sendSystemMessage(Component.literal("Das Lager wurde auf Stufe " + to + " ausgebaut.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+                Ui.result(p, Component.literal("Lager ausgebaut: Stufe " + to).withStyle(ChatFormatting.GREEN), List.of(Ui.white("Das Lager ist gewachsen. Neue Plätze und Einrichtungen stehen bereit.")), () -> { });
             }
         });
     }

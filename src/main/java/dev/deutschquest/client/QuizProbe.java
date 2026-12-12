@@ -28,6 +28,27 @@ public final class QuizProbe {
     private QuizProbe() {
     }
 
+    private static String clientTop(Minecraft mc) {
+        int x = mc.player.getBlockX();
+        int z = mc.player.getBlockZ();
+        if (!mc.level.hasChunkAt(new net.minecraft.core.BlockPos(x, 0, z))) {
+            return "nochunk";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int y = 110; y > -60; y--) {
+            if (!mc.level.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir()) {
+                sb.append(y).append(':').append(mc.level.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock().getDescriptionId().replace("block.minecraft.", ""));
+                if (++n2 >= 1) {
+                    break;
+                }
+            }
+        }
+        n2 = 0;
+        return sb.toString();
+    }
+
+    private static int n2 = 0;
+
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
         if (!ON || e.phase != TickEvent.Phase.END) {
@@ -46,7 +67,10 @@ public final class QuizProbe {
                 srv.execute(() -> srv.getPlayerList().op(profile));
             } else if (ticks == 300) {
                 Screenshot.grab(new File(rogueDir), "camp_1.png", mc.getMainRenderTarget(), c -> {});
-            } else if (System.getProperty("dq.probe.script") != null) { // a script: cmd:<command> | shot:<name> | ans:<option number>, one step every 50 ticks
+            } else if (System.getProperty("dq.probe.script") != null) {
+                if (ticks >= 330 && ticks % 10 == 0) {
+                    System.out.println("[dq-probe] pos " + String.format("%.1f %.1f %.1f", mc.player.getX(), mc.player.getY(), mc.player.getZ()) + " " + mc.level.dimension().location() + " hp=" + mc.player.getHealth() + " clientTop=" + clientTop(mc) + " screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()));
+                } // a script: cmd:<command> | shot:<name> | ans:<option number>, one step every 50 ticks
                 String[] steps = System.getProperty("dq.probe.script").split(";");
                 int i = (ticks - 330) / 50;
                 if (ticks >= 330 && (ticks - 330) % 50 == 0 && i < steps.length) {
@@ -63,6 +87,10 @@ public final class QuizProbe {
                         } catch (ReflectiveOperationException ex) {
                             ex.printStackTrace();
                         }
+                    } else if (st.startsWith("ans:") && mc.screen instanceof PanelScreen ps) {
+                        ps.pick(Integer.parseInt(st.substring(4)) - 1);
+                    } else if (st.equals("esc") && mc.screen != null) {
+                        mc.screen.keyPressed(256, 0, 0);
                     } else if (st.equals("close")) {
                         mc.setScreen(null);
                     }

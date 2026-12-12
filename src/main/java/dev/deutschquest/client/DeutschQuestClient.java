@@ -58,6 +58,14 @@ public final class DeutschQuestClient {
                 }
                 mc.setScreen(new QuestionScreen(q.lines(), q.options(), q.canHint()));
             };
+            Net.clientChest = CampChestScreen.Hook::announce;
+            Net.clientPanel = pn -> {
+                Minecraft mc = Minecraft.getInstance();
+                if (mc.screen instanceof PanelScreen old) {
+                    old.replaced = true;
+                }
+                mc.setScreen(new PanelScreen(pn));
+            };
             Net.clientWrite = w -> Minecraft.getInstance().setScreen(new WritingScreen(w.title(), w.lines(), w.minWords(), w.maxWords(), w.initial(), w.voice()));
             EnchantMask.init();
             Net.clientSpeak = m -> Tts.speak(m.text(), m.rate());

@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.1.0 – a calmer arena, prettier menus
+* **No more runtime dimensions.** Expeditions use one ordinary datapack dimension (`deutschquest:expedition`) whose generator builds a single structure on demand and no others; a world border fences a few chunks around it and the land beyond is plain terrain. The black, unlit dimension of 4.0.0 is gone, a job starts in 1–4 s instead of 5–25 s, and the reflection hack is removed.
+* **Quit and come back:** an expedition is saved and resumed; the Rückholstein cannot be broken or blown up; a guaranteed loot chest in *Beute sichern*; arrival protection and delayed menus so you never fall through unloaded ground; no notices or word pop-ups on expeditions.
+* **Prettier menus, and Esc works everywhere:** one panel design for all roguelite screens (cards with item icons, buttons, keys, scrolling); the Rüstkammer and Lager are themed chest windows. The mission board could not be closed before; it can now.
+* **Starter kit and welcome panel** for new players; operator emergency command `/deutsch rogue endrun`.
+* Verified and not verified: see docs/ROGUELITE.md.
+
 ## 4.0.0 – the roguelite
 DeutschQuest is now a roguelite: a camp you upgrade, expeditions into fresh dimensions, German used for research. See docs/ROGUELITE.md for the whole design, the rules and what was and was not verified.
 * **Camp** (own dimension, prebuilt core with stations, 4 tiers, free building land), **loadout** (only what you bring is at risk), **stash**, **mission board** with two mission types (secure loot, hunt a target) against the structures of the installed mods, **extraction** (loot is safe only at the Rückholstein), **death** (loadout and loot gone, camp gear untouched).

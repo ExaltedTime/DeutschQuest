@@ -20,8 +20,13 @@ public class DeutschQuest {
     private static final net.minecraftforge.registries.DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraftforge.common.loot.IGlobalLootModifier>> LOOT =
             net.minecraftforge.registries.DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MOD_ID);
 
+    private static final net.minecraftforge.registries.DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraft.world.level.chunk.ChunkGenerator>> GENERATORS =
+            net.minecraftforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.CHUNK_GENERATOR, MOD_ID);
+
     public DeutschQuest() {
         DqConfig.register();
+        GENERATORS.register("arena", () -> dev.deutschquest.rogue.ArenaGenerator.CODEC);
+        GENERATORS.register(FMLJavaModLoadingContext.get().getModEventBus());
         FMLJavaModLoadingContext.get().getModEventBus().register(new DqConfig.Events());
         LOOT.register("structure_books", StructureBooks.CODEC);
         LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());

@@ -45,6 +45,9 @@ public final class RogueData extends SavedData {
         /** Intel level (0..3) per structure id. */
         public final Map<String, Integer> intel = new HashMap<>();
         public String mission = "";
+        /** State of the open expedition (empty if none), so it can be taken up again after leaving the game. */
+        public CompoundTag run = new CompoundTag();
+        public boolean starterGiven;
         public int runs;
         public int wins;
         public int deaths;
@@ -94,6 +97,8 @@ public final class RogueData extends SavedData {
                 r.intel.put(k, in.getInt(k));
             }
             r.mission = c.getString("mission");
+            r.run = c.getCompound("run");
+            r.starterGiven = c.getBoolean("starterGiven");
             r.runs = c.getInt("runs");
             r.wins = c.getInt("wins");
             r.deaths = c.getInt("deaths");
@@ -134,6 +139,8 @@ public final class RogueData extends SavedData {
             r.intel.forEach(in::putInt);
             c.put("intel", in);
             c.putString("mission", r.mission);
+            c.put("run", r.run);
+            c.putBoolean("starterGiven", r.starterGiven);
             c.putInt("runs", r.runs);
             c.putInt("wins", r.wins);
             c.putInt("deaths", r.deaths);

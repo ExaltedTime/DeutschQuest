@@ -74,6 +74,19 @@ public final class RogueSelfTest {
         check(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE), "the chestplate was put on");
         check(r.experienced.containsKey("minecraft:sharpness"), "the enchantment was noted as experienced");
         check(r.loadout.isEmpty() && !r.away.isEmpty(), "loadout and left-behind gear are recorded");
+        Missions.Run s1 = Missions.RUNS.get(p.getUUID());
+        var arena = (net.minecraft.server.level.ServerLevel) p.level();
+        check(s1 != null && s1.cache != null && arena.getBlockState(s1.cache).is(net.minecraft.world.level.block.Blocks.CHEST), "the loot chest stands in the middle of the structure");
+        check(arena.getWorldBorder().getSize() < 2000, "the area is fenced (border " + (int) arena.getWorldBorder().getSize() + ")");
+        check(s1 != null && Missions.isExtractionBlock(s1.extract), "the extraction stone is protected");
+        check(s1 != null && !r.run.isEmpty(), "the run is saved in the player's record");
+        // leaving the game and coming back: the run is taken up again from the record
+        Missions.forgetAll();
+        check(!Missions.inRun(p.getUUID()), "(the game was closed)");
+        check(Missions.resume(p) && Missions.inRun(p.getUUID()), "the run is taken up again");
+        s1 = Missions.RUNS.get(p.getUUID());
+        Missions.onContainerOpened(p, s1.cache);
+        check(s1.done, "opening the loot chest completes a loot mission");
         p.getInventory().add(new ItemStack(Items.DIAMOND, 3)); // loot found in the run
         p.hurt(p.damageSources().genericKill(), 10_000f);
         check(Camp.inCamp(p.level()), "after death the player is back in the camp");
@@ -81,6 +94,7 @@ public final class RogueSelfTest {
         check(p.getHealth() > 0 && !p.isDeadOrDying(), "the player is alive");
         check(r.mission.isEmpty() && r.deaths == deaths0 + 1, "the mission is closed and counted as a death");
         check(Loadout.countInStash(r, Items.DIAMOND) == 0, "the loot of a failed run is not in the stash");
+        check(arena.getWorldBorder().getSize() > 1_000_000 && r.run.isEmpty(), "after the run the border is wide again and the saved run is gone");
 
         // run 2: succeed
         r.loadout = Loadout.toList(lo, 9);

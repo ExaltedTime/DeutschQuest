@@ -59,24 +59,49 @@ public final class Camp {
         return server.getLevel(Dims.CAMP);
     }
 
-    /** Creates the camp dimension (on every start) and builds or extends the camp. */
+    /** Sets the camp up on every start: the border and, if needed, the buildings. The dimension itself comes from the data pack. */
     public static void ensure(MinecraftServer server) {
-        var biomes = server.registryAccess().registryOrThrow(Registries.BIOME);
-        var plains = biomes.getHolderOrThrow(Biomes.PLAINS);
-        FlatLevelGeneratorSettings s = new FlatLevelGeneratorSettings(Optional.of(HolderSet.direct()), plains, List.of());
-        s.getLayersInfo().add(new FlatLayerInfo(1, Blocks.BEDROCK));
-        s.getLayersInfo().add(new FlatLayerInfo(124, Blocks.STONE));
-        s.getLayersInfo().add(new FlatLayerInfo(3, Blocks.DIRT));
-        s.getLayersInfo().add(new FlatLayerInfo(1, Blocks.GRASS_BLOCK));
-        s.updateLayers();
-        Holder<DimensionType> type = server.registryAccess().registryOrThrow(Registries.DIMENSION_TYPE)
-                .getHolder(ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(Dims.NS, "camp"))).orElse(null);
-        ServerLevel camp = Dims.create(server, Dims.CAMP, new FlatLevelSource(s), type);
+        ServerLevel camp = level(server);
+        if (camp == null) {
+            DeutschQuest.LOGGER.error("[rogue] the camp dimension is missing: is the mod's data pack loaded?");
+            return;
+        }
         RogueData d = RogueData.get(server);
         Dims.border(camp, 0, 0, 2 * (plotRadius(d.tier) + 8));
         if (!d.built || d.builtTier < d.tier) {
             build(camp, d);
         }
+    }
+
+    /** What a new player finds: the first nine pieces are already in the armory (ready for a first expedition), the rest is in the stash. */
+    public static void starterKit(RogueData.Rec r) {
+        net.minecraft.world.item.Item[] kit = {net.minecraft.world.item.Items.STONE_SWORD, net.minecraft.world.item.Items.STONE_PICKAXE, net.minecraft.world.item.Items.BOW,
+                net.minecraft.world.item.Items.LEATHER_HELMET, net.minecraft.world.item.Items.LEATHER_CHESTPLATE, net.minecraft.world.item.Items.LEATHER_LEGGINGS};
+        net.minecraft.world.item.ItemStack[] more = {new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW, 16), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD, 12),
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TORCH, 16)};
+        net.minecraft.world.SimpleContainer box = new net.minecraft.world.SimpleContainer(9);
+        for (net.minecraft.world.item.Item i : kit) {
+            box.addItem(new net.minecraft.world.item.ItemStack(i));
+        }
+        for (net.minecraft.world.item.ItemStack s : more) {
+            box.addItem(s);
+        }
+        r.loadout = Loadout.toList(box, 9);
+        net.minecraft.world.SimpleContainer rest = new net.minecraft.world.SimpleContainer(27);
+        rest.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER_BOOTS));
+        r.stash = Loadout.toList(rest, 27);
+    }
+
+    /** The first-arrival menu. */
+    public static void welcome(ServerPlayer p) {
+        dev.deutschquest.Panel pn = dev.deutschquest.Panel.of(Component.literal("Willkommen im Lager"))
+                .sub(Component.literal("Von hier aus brichst du auf, und hierher kehrst du zurück").withStyle(net.minecraft.ChatFormatting.AQUA))
+                .text(Component.literal("Rüstkammer (Schmiedetisch): Was hier liegt, nimmst du auf die Expedition mit. Nur das geht mit, und nur das kann verloren gehen. Ein erstes Set liegt schon bereit.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .text(Component.literal("Lager (Fass): Hier ist alles sicher, auch wenn du stirbst. Beute aus gelungenen Expeditionen landet hier.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .text(Component.literal("Einsatztafel (Kartentisch): Such dir einen Auftrag aus. Du kehrst über den Rückholstein zurück, erst dort ist die Beute sicher.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .text(Component.literal("Forschungstisch (Lesepult): Auf Deutsch zu Akten antworten und Verzauberungen erklären. Das bringt Aufklärung und Wissen, mit dem du das Lager ausbaust.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .button("Los geht's", 1).build();
+        dev.deutschquest.Net.panel(p, pn, i -> { });
     }
 
     // ------------------------------------------------------------------ building

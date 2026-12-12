@@ -1,0 +1,138 @@
+package dev.deutschquest;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * A menu of the camp: a title, some text, cards the player can pick (each with an item as its picture) and buttons at the bottom. It can always be closed with Esc, which
+ * answers {@code -1}. The answer to a pick is the index: cards count first, then the buttons.
+ */
+public record Panel(Component title, Component subtitle, List<Component> body, List<Card> cards, List<Btn> buttons) {
+    /** One pickable entry. {@code tag} is a short label at the right (a tier, a price), coloured by its own style. */
+    public record Card(ItemStack icon, Component title, List<Component> lines, Component tag, boolean enabled) {}
+
+    /** A button: style 0 plain, 1 main action (green), 2 dangerous (red). */
+    public record Btn(Component label, int style) {}
+
+    public static Builder of(Component title) {
+        return new Builder(title);
+    }
+
+    /** All entries in answer order, as plain text (for clients without the screen: chat buttons). */
+    public List<String> flatOptions() {
+        List<String> out = new ArrayList<>();
+        for (Card c : cards) {
+            out.add(c.title().getString() + (c.tag().getString().isBlank() ? "" : " · " + c.tag().getString()));
+        }
+        for (Btn b : buttons) {
+            out.add(b.label().getString());
+        }
+        return out;
+    }
+
+    public List<Component> flatLines() {
+        List<Component> out = new ArrayList<>();
+        out.add(title);
+        if (!subtitle.getString().isBlank()) {
+            out.add(subtitle);
+        }
+        out.addAll(body);
+        for (Card c : cards) {
+            out.addAll(c.lines());
+        }
+        return out;
+    }
+
+    public void encode(FriendlyByteBuf b) {
+        b.writeComponent(title);
+        b.writeComponent(subtitle);
+        b.writeVarInt(body.size());
+        body.forEach(b::writeComponent);
+        b.writeVarInt(cards.size());
+        for (Card c : cards) {
+            b.writeItem(c.icon());
+            b.writeComponent(c.title());
+            b.writeVarInt(c.lines().size());
+            c.lines().forEach(b::writeComponent);
+            b.writeComponent(c.tag());
+            b.writeBoolean(c.enabled());
+        }
+        b.writeVarInt(buttons.size());
+        for (Btn x : buttons) {
+            b.writeComponent(x.label());
+            b.writeByte(x.style());
+        }
+    }
+
+    public static Panel decode(FriendlyByteBuf b) {
+        Component title = b.readComponent();
+        Component sub = b.readComponent();
+        int n = Math.min(b.readVarInt(), 64);
+        List<Component> body = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            body.add(b.readComponent());
+        }
+        int m = Math.min(b.readVarInt(), 64);
+        List<Card> cards = new ArrayList<>();
+        for (int i = 0; i < m; i++) {
+            ItemStack icon = b.readItem();
+            Component t = b.readComponent();
+            int k = Math.min(b.readVarInt(), 32);
+            List<Component> lines = new ArrayList<>();
+            for (int j = 0; j < k; j++) {
+                lines.add(b.readComponent());
+            }
+            cards.add(new Card(icon, t, lines, b.readComponent(), b.readBoolean()));
+        }
+        int q = Math.min(b.readVarInt(), 8);
+        List<Btn> btns = new ArrayList<>();
+        for (int i = 0; i < q; i++) {
+            btns.add(new Btn(b.readComponent(), b.readByte()));
+        }
+        return new Panel(title, sub, body, cards, btns);
+    }
+
+    public static final class Builder {
+        private final Component title;
+        private Component subtitle = Component.empty();
+        private final List<Component> body = new ArrayList<>();
+        private final List<Card> cards = new ArrayList<>();
+        private final List<Btn> buttons = new ArrayList<>();
+
+        Builder(Component title) {
+            this.title = title;
+        }
+
+        public Builder sub(Component c) {
+            this.subtitle = c;
+            return this;
+        }
+
+        public Builder text(Component c) {
+            body.add(c);
+            return this;
+        }
+
+        public Builder card(ItemStack icon, Component title, Component tag, boolean enabled, Component... lines) {
+            cards.add(new Card(icon, title, List.of(lines), tag, enabled));
+            return this;
+        }
+
+        public Builder card(ItemStack icon, Component title, Component tag, Component... lines) {
+            return card(icon, title, tag, true, lines);
+        }
+
+        public Builder button(String label, int style) {
+            buttons.add(new Btn(Component.literal(label), style));
+            return this;
+        }
+
+        public Panel build() {
+            return new Panel(title, subtitle, List.copyOf(body), List.copyOf(cards), List.copyOf(buttons));
+        }
+    }
+}

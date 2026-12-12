@@ -104,6 +104,10 @@ public final class Net {
     /** Server -> client: the enchantments this player has researched (everything else is shown in glyphs). */
     public record Known(List<String> ids) {}
     public static java.util.function.Consumer<Known> clientKnown = m -> {};
+    public static java.util.function.Consumer<Panel> clientPanel = m -> {};
+    /** Server -> client, just before a camp chest window opens: how to draw it (usable slots, title, subtitle, accent colour). */
+    public record ChestStyle(int usable, Component title, Component sub, int accent) {}
+    public static java.util.function.Consumer<ChestStyle> clientChest = m -> {};
     private static final Map<UUID, java.util.function.Consumer<String>> TEXT_DIALOGS = new HashMap<>();
     private static final Map<UUID, java.util.function.BiConsumer<Integer, String>> WRITERS = new HashMap<>();
 
@@ -201,6 +205,46 @@ public final class Net {
             }
             return new Known(ids);
         }, (m, ctx) -> handle(ctx, () -> clientKnown.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, ChestStyle.class, (m, b) -> {
+            b.writeVarInt(m.usable());
+            b.writeComponent(m.title());
+            b.writeComponent(m.sub());
+            b.writeInt(m.accent());
+        }, b -> new ChestStyle(b.readVarInt(), b.readComponent(), b.readComponent(), b.readInt()), (m, ctx) -> handle(ctx, () -> clientChest.accept(m)),
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Panel.class, Panel::encode, Panel::decode, (m, ctx) -> handle(ctx, () -> clientPanel.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    /**
+     * Shows a camp menu; the handler gets the index of what was picked (cards first, then buttons) or -1 if the player closed it with Esc. Another open menu is replaced.
+     * Without the client screen the same entries come as chat buttons.
+     */
+    public static boolean panel(ServerPlayer p, Panel panel, IntConsumer handler) {
+        if (Quiz.hasPending(p.getUUID())) {
+            return false;
+        }
+        if (testDriver != null) {
+            handler.accept(testDriver.choose(panel.flatLines(), panel.flatOptions()));
+            return true;
+        }
+        if (!supportsScreen(p)) {
+            return dialog(p, panel.flatLines(), panel.flatOptions(), handler);
+        }
+        DIALOGS.put(p.getUUID(), handler);
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), panel);
+        return true;
+    }
+
+    /** A menu with one "Weiter" button; Esc counts as Weiter. {@code after} runs once. */
+    public static boolean panelResult(ServerPlayer p, Panel panel, Runnable after) {
+        return panel(p, panel, i -> after.run());
+    }
+
+    /** Tells the client how to draw the chest window that opens next. */
+    public static void sendChestStyle(ServerPlayer p, ChestStyle style) {
+        if (supportsScreen(p)) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), style);
+        }
     }
 
     /** Tells the client which enchantments are researched. */

@@ -250,6 +250,12 @@ public final class Commands {
                     dev.deutschquest.rogue.Camp.teleportHome(player(ctx));
                     return 1;
                 }))
+                .then(literal("endrun").executes(ctx -> {
+                    var p = player(ctx);
+                    dev.deutschquest.rogue.Missions.end(p, dev.deutschquest.rogue.Missions.End.RECOVER);
+                    ctx.getSource().sendSuccess(() -> Component.literal("Expedition beendet (Mitgenommenes verloren)."), false);
+                    return 1;
+                }))
                 .then(literal("tier").then(net.minecraft.commands.Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 4)).executes(ctx -> {
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     d.tier = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "tier");
