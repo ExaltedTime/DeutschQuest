@@ -59,6 +59,7 @@ public final class DeutschQuestClient {
                 mc.setScreen(new QuestionScreen(q.lines(), q.options(), q.canHint()));
             };
             Net.clientWrite = w -> Minecraft.getInstance().setScreen(new WritingScreen(w.title(), w.lines(), w.minWords(), w.maxWords(), w.initial(), w.voice()));
+            EnchantMask.init();
             Net.clientSpeak = m -> Tts.speak(m.text(), m.rate());
             Net.clientTranscript = t -> {
                 if (Minecraft.getInstance().screen instanceof WritingScreen ws) {
@@ -98,6 +99,7 @@ public final class DeutschQuestClient {
         @SubscribeEvent
         public static void loggedOut(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) {
             dev.deutschquest.perf.MemoryWatch.worldLeft();
+            EnchantMask.reset();
         }
 
         @SubscribeEvent

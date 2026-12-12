@@ -30,7 +30,7 @@ public final class Settings {
     /** A biting fish asks a question: right = extra treasure chance, wrong = the fish escapes. */
     public static boolean fishingQuestions = true;
     /** Waystones: a teleport asks a question instead of costing XP (right = free, wrong = the normal cost). */
-    public static boolean waystoneQuestions = true;
+    public static boolean waystoneQuestions = false;
     /** Vanilla structure chests sometimes hold a German book about that structure. */
     public static boolean structureBooks = true;
     /** Choose the next question by weakness, review urgency, transfer gap and novelty instead of at random. */
@@ -100,6 +100,11 @@ public final class Settings {
     public static int memoryWatchPercent = 80;
     /** Also take a census 25 seconds after leaving a world (client), to see whether the world was really released. */
     public static boolean memoryWatchAfterLeaving = true;
+
+    /** Roguelite: on the first login after the change, learning progress (cards, skills, story entries) is backed up to config/deutschquest/backup_pre_roguelite and started afresh. */
+    public static boolean rogueCleanBreak = true;
+    /** Roguelite: the old FTB quest chapters are moved to the backup folder once (the camp and the research table replace them). */
+    public static boolean rogueRetireQuestBook = true;
 
     /** Where the notebook button goes on the inventory screen: "auto" (against the inventory panel, clear of other widgets), "corner" (top left of the screen, beside the FTB sidebar) or "hidden" (the K menu still has the notebook). */
     public static String notebookButton = "auto";

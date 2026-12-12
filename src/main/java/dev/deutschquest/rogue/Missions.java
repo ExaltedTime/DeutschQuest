@@ -1,0 +1,714 @@
+package dev.deutschquest.rogue;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+import com.mojang.datafixers.util.Pair;
+
+import dev.deutschquest.DeutschQuest;
+import dev.deutschquest.Lore;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+
+/**
+ * Expeditions. Each one is a fresh dimension that is thrown away afterwards: the structure to find is located in unvisited land, the player is dropped some
+ * distance away with only the loadout, and nothing asks a question. The run ends with the objective done and a return through the extraction stone (loot is
+ * safe then), with an abort at the stone (loot is safe, no reward) or with death (loadout and loot are gone, the gear left in camp is untouched).
+ */
+public final class Missions {
+    public static final Set<UUID> TELEPORTING = ConcurrentHashMap.newKeySet();
+
+    public enum Type {
+        LOOT("Beute sichern"), HUNT("Jagdziel erlegen");
+
+        public final String label;
+
+        Type(String label) {
+            this.label = label;
+        }
+    }
+
+    /** One job on the board. */
+    public record Offer(String site, String title, Type type, int tier, String mod) {
+        public String code() {
+            return site + "|" + type.name() + "|" + tier;
+        }
+    }
+
+    public enum End { SUCCESS, ABORT, DEATH, RECOVER }
+
+    public static final class Run {
+        public UUID player;
+        public ResourceKey<Level> key;
+        public Offer offer;
+        public BlockPos center;
+        public BoundingBox box;
+        public BlockPos extract;
+        public int intel;
+        public int need;
+        final Set<BlockPos> opened = new HashSet<>();
+        public UUID target;
+        public String targetName = "";
+        public String targetType = "";
+        public boolean done;
+    }
+
+    public static final Map<UUID, Run> RUNS = new ConcurrentHashMap<>();
+    private static final List<ResourceKey<Level>> TO_REMOVE = new ArrayList<>();
+
+    private Missions() {}
+
+    public static boolean inRun(UUID id) {
+        return RUNS.containsKey(id);
+    }
+
+    public static boolean inRunDimension(net.minecraft.world.entity.Entity e) {
+        return Dims.isRun(e.level().dimension());
+    }
+
+    // ------------------------------------------------------------------ the board
+
+    private record Site(String id, String title, int tier, String mod) {}
+
+    private static List<Site> sitesCache;
+
+    /** Structures with a German dossier (a story entry) that the overworld generator can actually place. */
+    private static synchronized List<Site> sites(MinecraftServer server) {
+        if (sitesCache != null) {
+            return sitesCache;
+        }
+        List<Site> out = new ArrayList<>();
+        ServerLevel ow = server.overworld();
+        Registry<Structure> reg = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        Set<Holder<Biome>> possible = ow.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+        for (var e : Lore.BY_TRIGGER.entrySet()) {
+            if (!e.getKey().startsWith("structure:")) {
+                continue;
+            }
+            String id = e.getKey().substring("structure:".length());
+            ResourceLocation rl = ResourceLocation.tryParse(id);
+            if (rl == null || e.getValue().isEmpty()) {
+                continue;
+            }
+            Structure s = reg.get(rl);
+            if (s == null) {
+                continue;
+            }
+            boolean overworld = false;
+            for (Holder<Biome> b : s.biomes()) {
+                if (possible.contains(b)) {
+                    overworld = true;
+                    break;
+                }
+            }
+            if (!overworld) {
+                continue;
+            }
+            Lore.Entry le = e.getValue().get(0);
+            out.add(new Site(id, le.title(), tierOf(id), le.mod()));
+        }
+        sitesCache = out;
+        DeutschQuest.LOGGER.info("[rogue] {} structures can be mission targets", out.size());
+        return out;
+    }
+
+    /** A rough danger tier for a structure: known deep or boss sites are higher, small ruins lower, everything else by a stable hash. */
+    static int tierOf(String id) {
+        String p = id.substring(id.indexOf(':') + 1);
+        String all = id;
+        int base;
+        if (all.startsWith("minecraft:")) {
+            base = switch (p) {
+                case "ancient_city", "end_city", "stronghold" -> 4;
+                case "mansion", "monument", "fortress", "bastion_remnant" -> 3;
+                case "jungle_pyramid", "desert_pyramid", "pillager_outpost", "mineshaft", "trail_ruins" -> 2;
+                default -> 1;
+            };
+        } else {
+            base = 1 + Math.floorMod(id.hashCode(), 3);
+        }
+        for (String w : new String[] {"boss", "castle", "citadel", "fortress", "lair", "palace", "temple", "cathedral", "sanctum", "tower", "dungeon", "ruins_of"}) {
+            if (p.contains(w)) {
+                base++;
+                break;
+            }
+        }
+        if (id.startsWith("cataclysm:")) {
+            base = Math.max(base, 3);
+        }
+        return Math.max(1, Math.min(4, base));
+    }
+
+    /** The board: three jobs, one a tier easier than the camp, one level, one harder. New jobs appear after every expedition. */
+    public static List<Offer> offers(MinecraftServer server, RogueData d) {
+        List<Site> all = sites(server);
+        if (all.isEmpty()) {
+            return List.of();
+        }
+        Random rnd = new Random(d.offerSeed * 31 + 7);
+        List<Offer> out = new ArrayList<>();
+        Set<String> used = new HashSet<>();
+        for (int want : new int[] {Math.max(1, d.tier - 1), d.tier, Math.min(4, d.tier + 1)}) {
+            List<Site> pool = new ArrayList<>();
+            for (Site s : all) {
+                if (s.tier() == want && !used.contains(s.id())) {
+                    pool.add(s);
+                }
+            }
+            if (pool.isEmpty()) { // no site of that tier: the nearest one
+                for (Site s : all) {
+                    if (!used.contains(s.id()) && Math.abs(s.tier() - want) <= 1) {
+                        pool.add(s);
+                    }
+                }
+            }
+            if (pool.isEmpty()) {
+                continue;
+            }
+            Site s = pool.get(rnd.nextInt(pool.size()));
+            used.add(s.id());
+            out.add(new Offer(s.id(), s.title(), rnd.nextBoolean() ? Type.LOOT : Type.HUNT, Math.max(1, Math.min(4, s.tier())), s.mod()));
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ starting
+
+    /** Starts an expedition. Returns an error text in German, or null on success. */
+    public static String start(ServerPlayer p, Offer o) {
+        MinecraftServer server = p.server;
+        RogueData d = RogueData.get(server);
+        RogueData.Rec r = d.of(p.getUUID());
+        if (RUNS.containsKey(p.getUUID()) || !r.mission.isEmpty()) {
+            return "Du bist schon auf einer Expedition.";
+        }
+        if (!Camp.inCamp(p.level())) {
+            return "Aufbrechen kannst du nur vom Lager aus.";
+        }
+        ResourceLocation rl = ResourceLocation.tryParse(o.site());
+        Structure structure = rl == null ? null : server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(rl);
+        if (structure == null) {
+            return "Dieses Ziel gibt es in dieser Welt nicht.";
+        }
+        long n = ++d.runCounter;
+        d.setDirty();
+        ResourceKey<Level> key = Dims.runKey(n);
+        ServerLevel run = Dims.create(server, key, server.overworld().getChunkSource().getGenerator());
+        Run st = new Run();
+        st.player = p.getUUID();
+        st.key = key;
+        st.offer = o;
+        st.intel = r.intel.getOrDefault(o.site(), 0);
+        try {
+            if (!locate(run, structure, st)) {
+                Dims.remove(server, run);
+                return "In diesem Gelände wurde das Ziel nicht gefunden. Versuche es noch einmal.";
+            }
+            if (!spawnPoint(run, st)) {
+                Dims.remove(server, run);
+                return "Kein sicherer Landeplatz gefunden. Versuche es noch einmal.";
+            }
+        } catch (RuntimeException ex) {
+            DeutschQuest.LOGGER.error("[rogue] preparing the expedition failed", ex);
+            Dims.remove(server, run);
+            return "Die Expedition konnte nicht vorbereitet werden (siehe Protokoll).";
+        }
+        st.need = o.type() == Type.LOOT ? 1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0) : 0;
+        if (o.type() == Type.HUNT) {
+            spawnTarget(run, st);
+        }
+
+        // what the player brings: only the loadout; everything else stays safe in camp
+        r.away = p.getInventory().save(new ListTag());
+        noteEnchants(r, r.loadout);
+        p.getInventory().clearContent();
+        giveLoadout(p, r.loadout);
+        r.loadout = new ListTag();
+        r.mission = o.code() + "|" + n;
+        r.runs++;
+        if (d.tier >= 2) {
+            p.setHealth(p.getMaxHealth());
+            p.getFoodData().setFoodLevel(20);
+            p.removeAllEffects();
+        }
+        if (st.intel >= 1 || d.tier >= 4) {
+            giveCompass(p, key, st.center);
+        }
+        buildExtraction(run, st);
+        RUNS.put(p.getUUID(), st);
+        TELEPORTING.add(p.getUUID());
+        try {
+            p.teleportTo(run, st.extract.getX() + 0.5, st.extract.getY() + 1, st.extract.getZ() + 0.5, 0f, 0f);
+        } finally {
+            TELEPORTING.remove(p.getUUID());
+        }
+        brief(p, st);
+        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {})", n, o.type(), o.site(), o.tier(), st.intel);
+        return null;
+    }
+
+    private static boolean locate(ServerLevel run, Structure structure, Run st) {
+        Registry<Structure> reg = run.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        Holder<Structure> holder = reg.wrapAsHolder(structure);
+        Random rnd = new Random();
+        for (int attempt = 0; attempt < 6; attempt++) {
+            BlockPos origin = new BlockPos((rnd.nextInt(2_000_000) - 1_000_000) & ~15, 64, (rnd.nextInt(2_000_000) - 1_000_000) & ~15);
+            Pair<BlockPos, Holder<Structure>> found = run.getChunkSource().getGenerator().findNearestMapStructure(run, HolderSet.direct(holder), origin, attempt < 3 ? 48 : 100, false);
+            if (found == null) {
+                continue;
+            }
+            ChunkPos cp = new ChunkPos(found.getFirst());
+            ChunkAccess ca = run.getChunk(cp.x, cp.z, ChunkStatus.STRUCTURE_STARTS);
+            StructureStart start = ca.getStartForStructure(structure);
+            if (start == null || !start.isValid()) {
+                continue;
+            }
+            st.box = start.getBoundingBox();
+            st.center = st.box.getCenter();
+            run.getChunk(st.center.getX() >> 4, st.center.getZ() >> 4); // generate the middle so the target has ground
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean spawnPoint(ServerLevel run, Run st) {
+        Random rnd = new Random();
+        int dist = 220 + 90 * st.offer.tier();
+        for (int i = 0; i < 16; i++) {
+            double a = rnd.nextDouble() * Math.PI * 2;
+            int x = st.center.getX() + (int) (Math.cos(a) * dist);
+            int z = st.center.getZ() + (int) (Math.sin(a) * dist);
+            run.getChunk(x >> 4, z >> 4);
+            BlockPos g = run.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+            if (g.getY() <= run.getMinBuildHeight() + 2 || !run.getBlockState(g.below()).getFluidState().isEmpty() || !run.getBlockState(g).getFluidState().isEmpty()) {
+                continue;
+            }
+            st.extract = g;
+            return true;
+        }
+        return false;
+    }
+
+    private static void buildExtraction(ServerLevel run, Run st) {
+        BlockPos c = st.extract;
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                for (int y = 1; y <= 3; y++) {
+                    run.setBlock(c.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                }
+                run.setBlock(c.offset(x, -1, z), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), 2);
+                run.setBlock(c.offset(x, 0, z), Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+        run.setBlock(c, Blocks.LODESTONE.defaultBlockState(), 2);
+        for (int[] p : new int[][] {{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
+            run.setBlock(c.offset(p[0], 0, p[1]), Blocks.POLISHED_BLACKSTONE_BRICK_WALL.defaultBlockState(), 2);
+            run.setBlock(c.offset(p[0], 1, p[1]), Blocks.SOUL_LANTERN.defaultBlockState(), 2);
+        }
+        if (st.intel >= 2) {
+            BlockPos cp = c.offset(3, 0, 0);
+            run.setBlock(cp, Blocks.CHEST.defaultBlockState(), 2);
+            if (run.getBlockEntity(cp) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+                chest.setItem(0, new ItemStack(Items.BREAD, 8 + 4 * st.offer.tier()));
+                chest.setItem(1, new ItemStack(Items.GOLDEN_CARROT, 4));
+                chest.setItem(2, healing(2 + st.offer.tier() / 2));
+                chest.setItem(3, new ItemStack(Items.ARROW, 16));
+            }
+        }
+    }
+
+    private static ItemStack healing(int n) {
+        ItemStack s = new ItemStack(Items.POTION, n);
+        net.minecraft.world.item.alchemy.PotionUtils.setPotion(s, net.minecraft.world.item.alchemy.Potions.STRONG_HEALING);
+        return s;
+    }
+
+    private static void giveCompass(ServerPlayer p, ResourceKey<Level> key, BlockPos target) {
+        ItemStack c = new ItemStack(Items.COMPASS);
+        CompoundTag t = c.getOrCreateTag();
+        t.put("LodestonePos", net.minecraft.nbt.NbtUtils.writeBlockPos(target));
+        t.putString("LodestoneDimension", key.location().toString());
+        t.putBoolean("LodestoneTracked", false);
+        t.putBoolean("dq_compass", true);
+        c.setHoverName(Component.literal("Expeditionskompass").withStyle(ChatFormatting.AQUA));
+        p.getInventory().add(c);
+    }
+
+    private static void retargetCompass(ServerPlayer p, BlockPos target) {
+        for (ItemStack s : p.getInventory().items) {
+            if (s.is(Items.COMPASS) && s.hasTag() && s.getTag().getBoolean("dq_compass")) {
+                s.getTag().put("LodestonePos", net.minecraft.nbt.NbtUtils.writeBlockPos(target));
+            }
+        }
+    }
+
+    private static void giveLoadout(ServerPlayer p, ListTag list) {
+        for (Tag el : list) {
+            ItemStack s = ItemStack.of((CompoundTag) el);
+            if (s.isEmpty()) {
+                continue;
+            }
+            EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(s);
+            if (slot.getType() == EquipmentSlot.Type.ARMOR && p.getItemBySlot(slot).isEmpty()) {
+                p.setItemSlot(slot, s);
+            } else if (slot == EquipmentSlot.OFFHAND && p.getOffhandItem().isEmpty() && !(s.getItem() instanceof net.minecraft.world.item.BlockItem)) {
+                p.setItemSlot(slot, s);
+            } else if (!p.getInventory().add(s)) {
+                p.drop(s, false);
+            }
+        }
+    }
+
+    private static void noteEnchants(RogueData.Rec r, ListTag loadout) {
+        for (Tag el : loadout) {
+            ItemStack s = ItemStack.of((CompoundTag) el);
+            Map<Enchantment, Integer> m = EnchantmentHelper.getEnchantments(s);
+            if (m.isEmpty() && s.is(Items.ENCHANTED_BOOK)) {
+                m = EnchantmentHelper.deserializeEnchantments(net.minecraft.world.item.EnchantedBookItem.getEnchantments(s));
+            }
+            for (Enchantment e : m.keySet()) {
+                ResourceLocation id = BuiltInRegistries.ENCHANTMENT.getKey(e);
+                if (id != null && !r.known.contains(id.toString())) {
+                    r.experienced.putIfAbsent(id.toString(), s.getDescriptionId());
+                }
+            }
+        }
+    }
+
+    private static void brief(ServerPlayer p, Run st) {
+        p.sendSystemMessage(Component.literal("══ Expedition: " + st.offer.title() + " ══").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        p.sendSystemMessage(Component.literal(st.offer.type().label + " · Stufe " + st.offer.tier()).withStyle(ChatFormatting.YELLOW));
+        if (st.offer.type() == Type.LOOT) {
+            p.sendSystemMessage(Component.literal("Öffne " + st.need + (st.need == 1 ? " Behälter" : " Behälter") + " in der Anlage, dann kehre zum Rückholstein zurück.").withStyle(ChatFormatting.WHITE));
+        } else {
+            p.sendSystemMessage(Component.literal("Finde und besiege ").append(Component.translatable(st.targetType)).append(Component.literal(" (" + st.targetName + "), dann kehre zum Rückholstein zurück.")).withStyle(ChatFormatting.WHITE));
+        }
+        p.sendSystemMessage(Component.literal(st.intel >= 1 ? "Dein Kompass zeigt zur Anlage." : "Keine Aufklärung: Du musst die Anlage selbst finden.").withStyle(ChatFormatting.GRAY));
+        p.sendSystemMessage(Component.literal("Wer stirbt, verliert alles, was er mitgenommen oder gefunden hat. Beute ist erst am Rückholstein sicher.").withStyle(ChatFormatting.RED));
+    }
+
+    // ------------------------------------------------------------------ the hunt
+
+    private static final List<List<String>> TARGETS = List.of(
+            List.of("minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:husk"),
+            List.of("minecraft:vindicator", "minecraft:pillager", "minecraft:stray", "minecraft:witch"),
+            List.of("minecraft:ravager", "minecraft:wither_skeleton", "minecraft:piglin_brute", "minecraft:evoker"),
+            List.of("minecraft:ravager", "minecraft:wither_skeleton", "minecraft:evoker", "minecraft:vindicator"));
+
+    private static void spawnTarget(ServerLevel run, Run st) {
+        Random rnd = new Random();
+        List<String> pool = TARGETS.get(st.offer.tier() - 1);
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(pool.get(rnd.nextInt(pool.size()))));
+        var e = type.create(run);
+        if (!(e instanceof Mob m)) {
+            return;
+        }
+        BlockPos at = floorIn(run, st);
+        m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
+        m.finalizeSpawn(run, run.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+        m.setPersistenceRequired();
+        double[] mult = {4, 5, 6, 8};
+        var hp = m.getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null) {
+            hp.setBaseValue(hp.getBaseValue() * mult[st.offer.tier() - 1]);
+            m.setHealth(m.getMaxHealth());
+        }
+        var dmg = m.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dmg != null) {
+            dmg.setBaseValue(dmg.getBaseValue() * (1 + 0.25 * st.offer.tier()));
+        }
+        st.targetName = "das Jagdziel in „" + st.offer.title() + "“";
+        st.targetType = m.getType().getDescriptionId();
+        m.setCustomName(Component.literal("Jagdziel: ").append(Component.translatable(st.targetType)).withStyle(ChatFormatting.DARK_RED));
+        m.setCustomNameVisible(true);
+        if (st.intel >= 3) {
+            m.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
+        }
+        m.addTag("dq_target");
+        run.addFreshEntity(m);
+        st.target = m.getUUID();
+    }
+
+    /** A standing place inside the structure box nearest its middle: solid floor with two free blocks above; otherwise the surface above the middle. */
+    private static BlockPos floorIn(ServerLevel run, Run st) {
+        BlockPos c = st.center;
+        run.getChunk(c.getX() >> 4, c.getZ() >> 4);
+        for (int dy = 0; dy < Math.max(1, st.box.getYSpan()); dy++) {
+            for (int sign : new int[] {1, -1}) {
+                BlockPos p = c.offset(0, sign * dy, 0);
+                if (st.box.isInside(p) && !run.getBlockState(p.below()).isAir() && run.getBlockState(p).isAir() && run.getBlockState(p.above()).isAir()
+                        && run.getBlockState(p.below()).getFluidState().isEmpty()) {
+                    return p;
+                }
+            }
+        }
+        return run.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c);
+    }
+
+    // ------------------------------------------------------------------ events during a run
+
+    /** A container was opened inside the structure. */
+    public static void onContainerOpened(ServerPlayer p, BlockPos pos) {
+        Run st = RUNS.get(p.getUUID());
+        if (st == null || st.done || st.offer.type() != Type.LOOT || !st.key.equals(p.level().dimension()) || !st.box.isInside(pos)) {
+            return;
+        }
+        if (st.opened.add(pos.immutable())) {
+            p.sendSystemMessage(Component.literal("Behälter " + st.opened.size() + " von " + st.need + " geöffnet.").withStyle(ChatFormatting.YELLOW));
+            if (st.opened.size() >= st.need) {
+                complete(p, st);
+            }
+        }
+    }
+
+    public static void onKill(ServerPlayer killerOrNull, net.minecraft.world.entity.Entity victim) {
+        for (Run st : RUNS.values()) {
+            if (victim.getUUID().equals(st.target) && !st.done) {
+                ServerPlayer p = victim.getServer().getPlayerList().getPlayer(st.player);
+                if (p != null) {
+                    complete(p, st);
+                }
+            }
+        }
+    }
+
+    private static void complete(ServerPlayer p, Run st) {
+        st.done = true;
+        p.sendSystemMessage(Component.literal("✔ Auftrag erfüllt. Kehre jetzt zum Rückholstein zurück, erst dort ist die Beute sicher.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+        retargetCompass(p, st.extract);
+    }
+
+    /** Right click on the extraction stone. Returns true if the click was ours. */
+    public static boolean onExtractionClick(ServerPlayer p, BlockPos pos) {
+        Run st = RUNS.get(p.getUUID());
+        if (st == null || !st.key.equals(p.level().dimension()) || !pos.equals(st.extract)) {
+            return false;
+        }
+        if (st.done) {
+            end(p, End.SUCCESS);
+        } else {
+            dev.deutschquest.Net.dialog(p, List.of(Component.literal("Rückholstein").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+                    Component.literal("Der Auftrag ist noch nicht erfüllt. Wer jetzt zurückkehrt, behält Ausrüstung und Beute, bekommt aber keine Belohnung.")),
+                    List.of("Abbrechen und zurück ins Lager", "Weitermachen"), i -> {
+                        if (i == 0 && RUNS.get(p.getUUID()) == st) {
+                            end(p, End.ABORT);
+                        }
+                    });
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------ ending
+
+    public static void end(ServerPlayer p, End how) {
+        RogueData d = RogueData.get(p.server);
+        RogueData.Rec r = d.of(p.getUUID());
+        Run st = RUNS.remove(p.getUUID());
+        List<Component> lines = new ArrayList<>();
+        int wissen = 0;
+        if (how == End.SUCCESS || how == End.ABORT) {
+            List<ItemStack> back = new ArrayList<>();
+            for (ItemStack s : p.getInventory().items) {
+                if (!s.isEmpty() && !(s.hasTag() && s.getTag().getBoolean("dq_compass"))) {
+                    back.add(s.copy());
+                }
+            }
+            for (ItemStack s : p.getInventory().armor) {
+                if (!s.isEmpty()) {
+                    back.add(s.copy());
+                }
+            }
+            for (ItemStack s : p.getInventory().offhand) {
+                if (!s.isEmpty()) {
+                    back.add(s.copy());
+                }
+            }
+            if (how == End.SUCCESS && st != null) {
+                for (ItemStack reward : rewardItems(st)) {
+                    back.add(reward);
+                }
+                wissen = (int) Math.round((st.offer.type() == Type.HUNT ? 18 : 12) * st.offer.tier() * (st.intel >= 3 ? 1.5 : 1.0));
+                r.wissen += wissen;
+                r.wins++;
+            }
+            p.getInventory().clearContent();
+            restoreAway(p, r);
+            List<ItemStack> overflow = new ArrayList<>();
+            for (ItemStack s : back) {
+                ItemStack left = Loadout.addToStash(r, d.tier, s);
+                if (!left.isEmpty()) {
+                    overflow.add(left);
+                }
+            }
+            for (ItemStack s : overflow) {
+                if (!p.getInventory().add(s)) {
+                    p.drop(s, false);
+                }
+            }
+            lines.add(Component.literal(how == End.SUCCESS ? "Expedition gelungen" : "Expedition abgebrochen").withStyle(how == End.SUCCESS ? ChatFormatting.GREEN : ChatFormatting.YELLOW, ChatFormatting.BOLD));
+            lines.add(Component.literal("Ausrüstung und Beute liegen im Lager." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste, hast du bei dir.")));
+            if (how == End.SUCCESS) {
+                lines.add(Component.literal("+" + wissen + " Wissen").withStyle(ChatFormatting.AQUA));
+            }
+        } else {
+            p.getInventory().clearContent();
+            restoreAway(p, r);
+            if (how == End.DEATH) {
+                r.deaths++;
+                lines.add(Component.literal("Expedition gescheitert").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+                lines.add(Component.literal("Alles, was du mitgenommen oder gefunden hattest, ist verloren. Deine Sachen im Lager sind unberührt."));
+            } else {
+                lines.add(Component.literal("Expedition abgebrochen").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+                lines.add(Component.literal("Die Expedition wurde unterbrochen; Ausrüstung und Beute sind verloren. Deine Sachen im Lager sind unberührt."));
+            }
+        }
+        r.mission = "";
+        d.offerSeed++;
+        d.setDirty();
+        ResourceKey<Level> key = st != null ? st.key : p.level().dimension();
+        if (how != End.RECOVER) {
+            Camp.teleportHome(p);
+        }
+        p.setHealth(p.getMaxHealth());
+        p.getFoodData().setFoodLevel(20);
+        p.removeAllEffects();
+        p.clearFire();
+        p.fallDistance = 0;
+        synchronized (TO_REMOVE) {
+            if (Dims.isRun(key) && !TO_REMOVE.contains(key)) {
+                TO_REMOVE.add(key);
+            }
+        }
+        if (how != End.RECOVER) {
+            final List<Component> shown = lines;
+            p.server.execute(() -> dev.deutschquest.Net.result(p, shown, () -> { }));
+        }
+    }
+
+    private static void restoreAway(ServerPlayer p, RogueData.Rec r) {
+        p.getInventory().load(r.away);
+        r.away = new ListTag();
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    private static List<ItemStack> rewardItems(Run st) {
+        int t = st.offer.tier();
+        List<ItemStack> out = new ArrayList<>();
+        out.add(new ItemStack(Items.EMERALD, (st.offer.type() == Type.HUNT ? 3 : 2) * t));
+        if (st.offer.type() == Type.HUNT) {
+            out.add(new ItemStack(Items.DIAMOND, t));
+        }
+        if (st.intel >= 3) {
+            out.add(new ItemStack(Items.EXPERIENCE_BOTTLE, 4 * t));
+        }
+        return out;
+    }
+
+    /** For operators and tests: creates a fresh dimension, locates the structure in it and reports what was found, then throws the dimension away. */
+    public static String probe(MinecraftServer server, String structureId) {
+        ResourceLocation rl = ResourceLocation.tryParse(structureId);
+        Structure structure = rl == null ? null : server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(rl);
+        if (structure == null) {
+            return "unknown structure " + structureId;
+        }
+        RogueData d = RogueData.get(server);
+        long n = ++d.runCounter;
+        d.setDirty();
+        long t0 = System.currentTimeMillis();
+        ServerLevel run = Dims.create(server, Dims.runKey(n), server.overworld().getChunkSource().getGenerator());
+        try {
+            Run st = new Run();
+            st.offer = new Offer(structureId, structureId, Type.LOOT, 1, "");
+            boolean found = locate(run, structure, st);
+            String r = found ? "found " + structureId + " box " + st.box + " in " + (System.currentTimeMillis() - t0) + " ms; spawn point "
+                    + (spawnPoint(run, st) ? st.extract.toShortString() : "none") : "not found in " + (System.currentTimeMillis() - t0) + " ms";
+            return "[rogue probe] " + r + "; level count " + server.levelKeys().size();
+        } finally {
+            Dims.remove(server, run);
+        }
+    }
+
+    /** Called when a dimension that must be closed still holds a player. */
+    static void kickOut(ServerPlayer p) {
+        if (RUNS.containsKey(p.getUUID())) {
+            end(p, End.RECOVER);
+        }
+        Camp.teleportHome(p);
+    }
+
+    /** Server tick: closes expedition dimensions once nobody is in them. */
+    public static void tick(MinecraftServer server) {
+        List<ResourceKey<Level>> due = new ArrayList<>();
+        synchronized (TO_REMOVE) {
+            for (ResourceKey<Level> k : TO_REMOVE) {
+                ServerLevel l = server.getLevel(k);
+                if (l == null) {
+                    due.add(k);
+                } else if (l.players().isEmpty()) {
+                    due.add(k);
+                }
+            }
+            TO_REMOVE.removeAll(due);
+        }
+        for (ResourceKey<Level> k : due) {
+            ServerLevel l = server.getLevel(k);
+            if (l != null) {
+                Dims.remove(server, l);
+            }
+        }
+    }
+
+    /** Public state for tests and the status command. */
+    public static Map<UUID, String> active() {
+        Map<UUID, String> m = new HashMap<>();
+        RUNS.forEach((k, v) -> m.put(k, v.offer.code()));
+        return m;
+    }
+
+    static Item itemOf(String id) {
+        return BuiltInRegistries.ITEM.get(new ResourceLocation(id));
+    }
+}

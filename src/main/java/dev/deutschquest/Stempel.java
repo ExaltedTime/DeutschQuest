@@ -108,11 +108,7 @@ public final class Stempel {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal("Fortschritt").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         lines.add(Component.literal("Heute: " + Msg.bar(d.todayRight, Math.max(1, d.dailyGoal), 20) + " " + d.todayRight + "/" + d.dailyGoal).withStyle(ChatFormatting.AQUA));
-        lines.add(Component.literal("Lernbereich " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax) + " · Serie " + d.streak + " Tage (Rekord " + d.bestStreak + ")").withStyle(ChatFormatting.WHITE));
-        for (int lv = Math.max(0, d.levelMin); lv <= d.levelMax && lv < Levels.NAMES.length; lv++) {
-            int[] pr = Levels.progress(d, lv);
-            lines.add(Component.literal(Levels.name(lv) + "  " + Msg.bar(pr[0], Math.max(1, pr[1]), 20) + " " + pr[0] + "/" + pr[1] + " gelernt").withStyle(ChatFormatting.GOLD));
-        }
+        lines.add(Component.literal("Serie " + d.streak + " Tage (Rekord " + d.bestStreak + ")").withStyle(ChatFormatting.WHITE));
         lines.add(Component.literal("Wörter im Deck: " + d.cards.size() + " / " + Vocab.ALL.size() + " · fällig " + d.dueCount()
                 + " · richtig " + d.totalRight + " / falsch " + d.totalWrong).withStyle(ChatFormatting.GRAY));
         lines.add(Component.literal("Minispiele gewonnen: " + d.wins).withStyle(ChatFormatting.GRAY));
@@ -143,7 +139,7 @@ public final class Stempel {
         String[] punNames = {"aus", "mild", "normal", "hart"};
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal("Einstellungen").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal("Lernbereich: " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax) + " · Strafmonster: "
+        lines.add(Component.literal("Strafmonster: "
                 + punNames[Math.max(0, Math.min(3, pun))]).withStyle(ChatFormatting.WHITE));
         lines.add(Component.literal("Fragen: " + (d.hardQuestions ? "schwer (Texte verschwinden, mehr Antworten, früher tippen)" : "normal")).withStyle(ChatFormatting.WHITE));
         boolean voiceOffered = Settings.voiceUpload && Settings.llmEnabled;
@@ -151,7 +147,7 @@ public final class Stempel {
             lines.add(Component.literal("Sprachaufnahme: " + (d.voiceConsent ? "erlaubt" : "aus") + " (nur beim Schreiben, nur auf Knopfdruck; die Aufnahme wird zur Texterkennung an den KI-Dienst gesendet und nicht gespeichert)")
                     .withStyle(ChatFormatting.WHITE));
         }
-        List<String> options = new ArrayList<>(List.of("Lernbereich B2 bis C1", "Nur B2", "Nur C1", "Strafmonster: aus", "Strafmonster: mild", "Strafmonster: normal",
+        List<String> options = new ArrayList<>(List.of("Strafmonster: aus", "Strafmonster: mild", "Strafmonster: normal",
                 "Strafmonster: hart", d.hardQuestions ? "Fragen: auf normal stellen" : "Fragen: auf schwer stellen"));
         int voiceIdx = voiceOffered ? options.size() : -1;
         if (voiceOffered) {
@@ -168,11 +164,8 @@ public final class Stempel {
                 return;
             } else {
                 switch (idx) {
-                    case 0 -> setRange(d, "B2", "C1");
-                    case 1 -> setRange(d, "B2", "B2");
-                    case 2 -> setRange(d, "C1", "C1");
-                    case 3, 4, 5, 6 -> d.punishLevel = idx - 3;
-                    case 7 -> d.hardQuestions = !d.hardQuestions;
+                    case 0, 1, 2, 3 -> d.punishLevel = idx;
+                    case 4 -> d.hardQuestions = !d.hardQuestions;
                     default -> {
                         use(p);
                         return;

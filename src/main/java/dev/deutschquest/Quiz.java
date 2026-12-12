@@ -314,8 +314,8 @@ public final class Quiz {
     }
 
     public static boolean ask(ServerPlayer p, dev.deutschquest.Item it, boolean typed, Component intro, java.util.function.Consumer<Verdict> callback) {
-        if (hasPending(p.getUUID())) {
-            return false;
+        if (hasPending(p.getUUID()) || dev.deutschquest.rogue.Dims.isRun(p.level().dimension())) {
+            return false; // no questions on an expedition
         }
         PlayerData d = DeutschQuest.data(p);
         boolean fresh = !d.cards.containsKey(it.id());
@@ -452,7 +452,6 @@ public final class Quiz {
             t.append(Component.literal(w.plural().isEmpty() ? "  (kein Plural)" : "  (Pl.: die " + w.plural() + ")").withStyle(ChatFormatting.GRAY));
         }
         t.append(Component.literal("  =  " + w.en()).withStyle(ChatFormatting.YELLOW));
-        t.append(Component.literal("  [" + w.level() + "]").withStyle(ChatFormatting.DARK_GRAY));
         if (w.hasExample()) {
             t.append(Component.literal("\n     " + w.exampleFull()).withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC));
             t.append(Component.literal("  — " + w.exampleEnClean()).withStyle(ChatFormatting.DARK_GRAY));

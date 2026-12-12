@@ -244,7 +244,9 @@ public class NotebookScreen extends Screen {
             g.drawString(font, line, rx, y, INK, false);
             y += 10;
         }
-        g.drawString(font, e.level(), rx, y, GOLD, false);
+        if (!e.level().matches("[ABC][12]")) { // the CEFR level of an entry is not shown to the player (bestiary entries carry their kind here)
+            g.drawString(font, e.level(), rx, y, GOLD, false);
+        }
         y += 12;
         y = wrapped(g, e.text(), rx, y, rw, INK);
         y += 6;

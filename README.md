@@ -49,6 +49,7 @@ Players never need a command. The chat commands that exist (`/deutsch …`) are 
 | Document | What it covers |
 |---|---|
 | [docs/FEATURES.md](docs/FEATURES.md) | Every gameplay feature: what triggers a question, what a right/wrong answer does, the learning system |
+| [docs/ROGUELITE.md](docs/ROGUELITE.md) | the camp, expeditions, research, the Prüfstand and what was verified |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `settings.toml` (editable in game with Configured), the in-game menu, key bindings, operator commands, per-player options |
 | [docs/CONTENT.md](docs/CONTENT.md) | Data formats (vocabulary, grammar, practice, story entries, quests, gates, structures) and how to add your own content |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | FTB Quests, Waystones, Jade, loot modifier, Corail Tombstone and the mods that were checked but not integrated |

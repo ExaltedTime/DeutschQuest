@@ -215,6 +215,54 @@ public final class Commands {
                     return 1;
                 }));
         root.then(literal("unscrew").executes(ctx -> unscrew(player(ctx))));
+        root.then(literal("rogue").requires(OP)
+                .then(literal("probe").then(net.minecraft.commands.Commands.argument("structure", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
+                    String r = dev.deutschquest.rogue.Missions.probe(ctx.getSource().getServer(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "structure"));
+                    ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+                    DeutschQuest.LOGGER.info(r);
+                    return 1;
+                })))
+                .then(literal("selftest").executes(ctx -> {
+                    if (System.getProperty("dq.test") == null) {
+                        ctx.getSource().sendFailure(Component.literal("Only with -Ddq.test=true"));
+                        return 0;
+                    }
+                    String r = dev.deutschquest.rogue.RogueSelfTest.run(player(ctx));
+                    ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+                    return 1;
+                }))
+                .then(literal("ui").then(net.minecraft.commands.Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                    var p = player(ctx);
+                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
+                    switch (com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "what")) {
+                        case "board" -> dev.deutschquest.rogue.RogueUi.openBoard(p, d);
+                        case "research" -> dev.deutschquest.rogue.RogueUi.openResearch(p, d);
+                        case "upgrade" -> dev.deutschquest.rogue.RogueUi.openUpgrade(p, d);
+                        case "bench" -> dev.deutschquest.rogue.Bench.open(p, d);
+                        case "enchants" -> dev.deutschquest.rogue.Enchants.open(p, d);
+                        case "armory" -> dev.deutschquest.rogue.Loadout.openArmory(p, d);
+                        case "stash" -> dev.deutschquest.rogue.Loadout.openStash(p, d);
+                        default -> { return 0; }
+                    }
+                    return 1;
+                })))
+                .then(literal("camp").executes(ctx -> {
+                    dev.deutschquest.rogue.Camp.teleportHome(player(ctx));
+                    return 1;
+                }))
+                .then(literal("tier").then(net.minecraft.commands.Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 4)).executes(ctx -> {
+                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
+                    d.tier = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "tier");
+                    d.setDirty();
+                    dev.deutschquest.rogue.Camp.ensure(ctx.getSource().getServer());
+                    ctx.getSource().sendSuccess(() -> Component.literal("Lagerstufe " + d.tier), false);
+                    return 1;
+                })))
+                .then(literal("give").then(net.minecraft.commands.Commands.argument("wissen", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100000)).executes(ctx -> {
+                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
+                    d.of(player(ctx).getUUID()).wissen += com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wissen");
+                    return 1;
+                }))));
         dispatcher.register(literal("unscrew").executes(ctx -> unscrew(player(ctx))));
         LiteralCommandNode<CommandSourceStack> node = dispatcher.register(root);
         dispatcher.register(literal("dq").requires(OP).executes(ctx -> help(player(ctx))).redirect(node));
@@ -397,13 +445,6 @@ public final class Commands {
         p.sendSystemMessage(Component.literal("\n── ").withStyle(ChatFormatting.DARK_GRAY).append(Msg.bi("Statistik", "Statistics", ChatFormatting.GOLD)));
         p.sendSystemMessage(Msg.bi("Heute: ", "Today: ", ChatFormatting.YELLOW)
                 .append(Component.literal(Msg.bar(d.todayRight, d.dailyGoal, 20) + " " + d.todayRight + "/" + d.dailyGoal).withStyle(d.goalRewarded ? ChatFormatting.GREEN : ChatFormatting.AQUA)));
-        p.sendSystemMessage(Msg.bi("Niveau: ", "Level: ", ChatFormatting.YELLOW)
-                .append(Component.literal("Lernbereich " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax)).withStyle(ChatFormatting.WHITE)));
-        for (int lv = Math.max(0, d.levelMin); lv <= d.levelMax && lv < Levels.NAMES.length; lv++) {
-            int[] pr = Levels.progress(d, lv);
-            p.sendSystemMessage(Component.literal("  " + Levels.name(lv) + " ").withStyle(ChatFormatting.GOLD)
-                    .append(Component.literal(Msg.bar(pr[0], Math.max(1, pr[1]), 20) + " " + pr[0] + "/" + pr[1] + " gelernt").withStyle(ChatFormatting.AQUA)));
-        }
         p.sendSystemMessage(Msg.bi("Serie: ", "Streak: ", ChatFormatting.YELLOW)
                 .append(Component.literal(d.streak + " Tage (Rekord " + d.bestStreak + ")").withStyle(ChatFormatting.WHITE)));
         p.sendSystemMessage(Msg.bi("Wörter im Deck: ", "Words in deck: ", ChatFormatting.YELLOW)

@@ -1,0 +1,41 @@
+# Verzauberungen: id | deutscher Name | deutsche Beschreibung (wird nach der Erforschung angezeigt) | Stichwörter für die Stichwort-Prüfung (Kleinbuchstaben, ohne Endungen nötig)
+minecraft:protection|Schutz|Verringert den Schaden fast aller Angriffe, die den Träger der Rüstung treffen.|schaden,verringert,schutz,angriffe,rüstung
+minecraft:fire_protection|Feuerschutz|Verringert den Schaden durch Feuer und Lava und verkürzt die Zeit, in der man brennt.|feuer,schaden,lava,brennen,verkürzt
+minecraft:feather_falling|Federfall|Verringert den Schaden durch Stürze und durch Enderperlen deutlich.|sturz,fall,schaden,verringert,enderperle
+minecraft:blast_protection|Explosionsschutz|Verringert den Schaden durch Explosionen und den Rückstoß, den sie verursachen.|explosion,schaden,rückstoß,verringert,creeper
+minecraft:projectile_protection|Schusssicherheit|Verringert den Schaden durch Pfeile und andere Geschosse.|pfeil,geschoss,schaden,verringert,schuss
+minecraft:respiration|Atmung|Verlängert die Zeit, die man unter Wasser atmen kann, und zeigt unter Wasser besser.|wasser,atmen,luft,länger,tauchen
+minecraft:aqua_affinity|Wasseraffinität|Man baut unter Wasser genauso schnell ab wie an Land.|wasser,abbauen,schnell,land,graben
+minecraft:thorns|Dornen|Wer den Träger im Nahkampf trifft, nimmt selbst Schaden, und die Rüstung nutzt sich dabei stärker ab.|dornen,angreifer,schaden,zurück,nahkampf,treffen
+minecraft:depth_strider|Wasserläufer|Man bewegt sich im Wasser schneller und wird weniger vom Wasser gebremst.|wasser,schneller,bewegen,laufen,gebremst
+minecraft:frost_walker|Eiswanderer|Unter den Füßen verwandelt sich Wasser in Eis, sodass man über Seen laufen kann.|wasser/see/fluss/teich,eis/gefrier/gefror/frost/gefriert,fuß/füß/schuh/stiefel/lauf/geh/darüber,verwandel/bild/entsteh/wird/macht
+minecraft:binding_curse|Fluch der Bindung|Der Gegenstand lässt sich nicht mehr ausziehen, solange man ihn trägt.|ausziehen,ablegen,fluch,tragen,gegenstand
+minecraft:soul_speed|Seelenläufer|Man läuft auf Seelensand und Seelenerde schneller; dabei nutzen sich die Schuhe ab.|seelensand,seelenerde,schneller,laufen,schuhe,ab
+minecraft:swift_sneak|Schleichtempo|Man bewegt sich beim Schleichen deutlich schneller.|schleichen,schneller,bewegen,tempo,leise
+minecraft:sharpness|Schärfe|Erhöht den Schaden, den die Waffe im Nahkampf gegen alle Wesen anrichtet.|schaden/verletz/wunde,erhöht/mehr/stärker/steigert/höher,waffe/schwert/axt/klinge,nahkampf/angriff/treffer/schlag,wesen/gegner/monster/alle
+minecraft:smite|Bann|Erhöht den Schaden gegen Untote wie Zombies und Skelette.|schaden,untote,zombie,skelett,erhöht
+minecraft:bane_of_arthropods|Nemesis der Gliederfüßer|Erhöht den Schaden gegen Spinnen und Silberfische und verlangsamt sie zusätzlich.|schaden,spinne,silberfisch,erhöht,verlangsamt
+minecraft:knockback|Rückstoß|Wer getroffen wird, wird weiter zurückgeschleudert.|zurück,schleudern,rückstoß,treffen,weiter
+minecraft:fire_aspect|Verbrennung|Setzt das getroffene Wesen in Brand, sodass es zusätzlich Feuerschaden erleidet.|brand/brenn/feuer/flamm/zünd/heiß,schaden/verletz,wesen/gegner/ziel/monster/getroffen,waffe/schwert/treff/schlag
+minecraft:looting|Plünderung|Besiegte Wesen lassen mehr Beute fallen und manchmal seltene Gegenstände.|beute/drop/gegenstände/gegenstand/item/loot/sachen,mehr/häufiger/öfter/zusätzlich,besiegt/getötet/töt/wesen/monster/gegner/erleg,fall/lass/gib/bekomm/hinterlass
+minecraft:sweeping|Schwungkraft|Der Schwung des Schwerts richtet mehr Schaden bei den Wesen an, die neben dem Ziel stehen.|schwung,schwert,schaden,nebenan,mehrere,ziel
+minecraft:sweeping_edge|Schwungkraft|Der Schwung des Schwerts richtet mehr Schaden bei den Wesen an, die neben dem Ziel stehen.|schwung,schwert,schaden,nebenan,mehrere,ziel
+minecraft:efficiency|Effizienz|Das Werkzeug baut Blöcke deutlich schneller ab.|werkzeug,schneller,abbauen,blöcke,graben
+minecraft:silk_touch|Behutsamkeit|Blöcke wie Stein, Glas oder Erz fallen in ihrer ursprünglichen Form und nicht als Rohstoff.|block/blöck,ursprüngl/original/selbst/unverändert/normal/gleich,form/gestalt/art,glas/erz/stein/gras/spawner,rohstoff/bruch/tropf/stattdessen
+minecraft:unbreaking|Haltbarkeit|Der Gegenstand nutzt sich langsamer ab und hält deshalb länger.|langsamer,abnutzen,länger,hält,haltbar
+minecraft:fortune|Glück|Beim Abbauen bestimmter Blöcke fallen mehr Rohstoffe oder Gegenstände heraus.|abbauen,mehr,rohstoff,erz,blöcke,fallen
+minecraft:power|Stärke|Der Bogen verursacht mit seinen Pfeilen mehr Schaden.|bogen,pfeil,schaden,mehr,stärker
+minecraft:punch|Schlag|Pfeile aus dem Bogen werfen getroffene Wesen weiter zurück.|bogen,pfeil,zurück,weiter,wesen
+minecraft:flame|Flamme|Die Pfeile des Bogens setzen das Ziel in Brand.|bogen,pfeil,brand,feuer,ziel
+minecraft:infinity|Unendlichkeit|Der Bogen verbraucht beim Schießen keine normalen Pfeile mehr.|bogen,pfeil,verbraucht,unendlich,schießen
+minecraft:luck_of_the_sea|Glück des Meeres|Beim Angeln fängt man häufiger Schätze und seltener Müll.|angeln,schätze,müll,fangen,häufiger
+minecraft:lure|Köder|Fische beißen beim Angeln schneller an.|angeln,fisch,schneller,beißen,anbeißen
+minecraft:loyalty|Treue|Der geworfene Dreizack kehrt von allein zum Werfer zurück.|dreizack,zurück,werfer,geworfen,kehrt
+minecraft:impaling|Aufspießen|Der Dreizack richtet mehr Schaden gegen Wesen an, die im Wasser leben.|dreizack,schaden,wasser,mehr,meer
+minecraft:riptide|Sog|Beim Werfen des Dreizacks wird man selbst nach vorn geschleudert, aber nur im Wasser oder im Regen.|dreizack,vorn,schleudern,wasser,regen,werfen
+minecraft:channeling|Kanalisierung|Ein Treffer des Dreizacks ruft bei Gewitter einen Blitz auf das Ziel herab.|dreizack,blitz,gewitter,treffer,ziel
+minecraft:multishot|Mehrfachschuss|Die Armbrust verschießt drei Pfeile gleichzeitig, verbraucht aber nur einen.|armbrust,drei,pfeile,gleichzeitig,schießen
+minecraft:quick_charge|Schnellladen|Die Armbrust wird deutlich schneller gespannt.|armbrust,schneller,laden,spannen
+minecraft:piercing|Durchschuss|Pfeile der Armbrust durchschlagen mehrere Wesen hintereinander.|armbrust,pfeile,durchschlagen,mehrere,wesen
+minecraft:mending|Reparatur|Gesammelte Erfahrung repariert den Gegenstand, solange man ihn benutzt oder trägt.|erfahrung/xp/erfahrungspunkte,repar/heil/instand/regener,gegenstand/rüstung/werkzeug/ausrüstung/waffe,benutz/trag/nutz/verwend
+minecraft:vanishing_curse|Fluch des Verschwindens|Der Gegenstand verschwindet beim Tod des Trägers, statt zu Boden zu fallen.|tod,verschwindet,gegenstand,fluch,träger

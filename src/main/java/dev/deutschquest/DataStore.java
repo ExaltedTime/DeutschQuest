@@ -31,6 +31,12 @@ public final class DataStore extends SavedData {
         return d;
     }
 
+    /** Forgets a player's data (a fresh record is created on next use). */
+    public void reset(UUID id) {
+        players.remove(id);
+        setDirty();
+    }
+
     public boolean has(UUID id) {
         return players.containsKey(id);
     }

@@ -156,8 +156,8 @@ public final class Minigames {
     /** Starts a minigame by name: tor, jagd or satz. */
     public static boolean start(ServerPlayer p, PlayerData d, String name) {
         UUID id = p.getUUID();
-        if (GAMES.containsKey(id) || Quiz.hasPending(id)) {
-            return false;
+        if (GAMES.containsKey(id) || Quiz.hasPending(id) || dev.deutschquest.rogue.Dims.isRun(p.level().dimension())) {
+            return false; // no minigames on an expedition
         }
         Game g = switch (name) {
             case "tor" -> new TorGame();

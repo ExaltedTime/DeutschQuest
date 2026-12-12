@@ -5,6 +5,7 @@
 The settings are a normal Forge config file, `config/deutschquest/settings.toml`, grouped in sections (`[llm]`, `[questions]`, `[world]`, `[punish]`, `[structureGuard]`, `[diagnostics]`).
 With the **Configured** mod installed (user-installed, optional) they can be changed in game: Mods > DeutschQuest > Config. Changes made to the file or in that screen apply at once; the language-model backend is rebuilt on the next use.
 An old `settings.json` is imported once on the first start and renamed to `settings.json.imported`.
+Section `[rogue]`: `cleanBreak` (back up and reset learning progress once, default on) and `retireQuestBook` (move the old FTB chapters aside once, default on).
 The table below uses the old flat key names; in the file the key sits in its section (`llmEnabled` is now `[llm] backend`, `llmModel` is `[llm] model`, `punishLevel` is `[punish] level`, and so on, see the comments in the file).
 
 `[llm] backend` chooses who judges free-text answers: `OFF` (rules only, default), `CLOUD` (Groq; the key is read from `GROQ_API_KEY` or `config/deutschquest/groq.key`, never from this file), `LOCAL` (an OpenAI-compatible server on this machine, `localUrl`, for example Ollama) or `TEST` (a built-in offline stand-in; it needs nothing and does not grade German, it only checks word overlap).

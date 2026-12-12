@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (roguelite groundwork)
+## 4.0.0 – the roguelite
+DeutschQuest is now a roguelite: a camp you upgrade, expeditions into fresh dimensions, German used for research. See docs/ROGUELITE.md for the whole design, the rules and what was and was not verified.
+* **Camp** (own dimension, prebuilt core with stations, 4 tiers, free building land), **loadout** (only what you bring is at risk), **stash**, **mission board** with two mission types (secure loot, hunt a target) against the structures of the installed mods, **extraction** (loot is safe only at the Rückholstein), **death** (loadout and loot gone, camp gear untouched).
+* **Research**: intel by answering dossier questions (compass, supply chest, glowing target and more Wissen), **enchantment research** (names and descriptions hidden in glyph font until you describe the effect in German), **Wissen** as the second upgrade currency.
+* **Prüfstand**: a hut for testing the German judge (your own text, side by side with the keyword check, and a known-answer run).
+* No questions, minigames or punishment monsters on expeditions; Waystones teleport normally; CEFR labels are no longer shown; the old learning progress and quest chapters are backed up once and reset (switchable).
+* Operators: `/deutsch rogue probe|camp|tier|give|ui|selftest`.
+* Foundations (from the earlier commit in this release):
 * **Settings are a Forge config now** (`config/deutschquest/settings.toml`, in sections) and can be edited in game with the Configured mod (optional, installed by the user). An old `settings.json` is imported once. Verified: a dedicated server with an old `settings.json` booted, wrote the new file with the old values and renamed the old one; the in-game Configured screen itself was not opened.
 * **Language-model backend choice**: `[llm] backend` = `OFF`, `CLOUD` (Groq, as before), `LOCAL` (any OpenAI-compatible server such as Ollama) or `TEST` (offline stand-in, passes the same validator; checks word overlap only and says so in its replies). The API key is still never in a config file. The LOCAL backend was not tried against a real local server.
 

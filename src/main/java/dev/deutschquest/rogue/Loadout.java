@@ -1,0 +1,203 @@
+package dev.deutschquest.rogue;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** The camp's two containers: the stash (safe at all times) and the loadout (what goes on the next expedition). Both are saved when the window closes. */
+public final class Loadout {
+    private Loadout() {}
+
+    public static int loadoutSlots(int tier) {
+        return switch (tier) {
+            case 1 -> 9;
+            case 2 -> 14;
+            case 3 -> 18;
+            default -> 27;
+        };
+    }
+
+    public static int stashSlots(int tier) {
+        return switch (tier) {
+            case 1 -> 27;
+            case 2 -> 36;
+            case 3 -> 45;
+            default -> 54;
+        };
+    }
+
+    // ------------------------------------------------------------------ item lists
+
+    public static ListTag toList(Container c, int slots) {
+        ListTag out = new ListTag();
+        for (int i = 0; i < Math.min(slots, c.getContainerSize()); i++) {
+            ItemStack s = c.getItem(i);
+            if (!s.isEmpty() && !isLock(s)) {
+                CompoundTag t = new CompoundTag();
+                t.putInt("Slot", i);
+                s.save(t);
+                out.add(t);
+            }
+        }
+        return out;
+    }
+
+    public static void fromList(ListTag list, Container c) {
+        for (Tag el : list) {
+            CompoundTag t = (CompoundTag) el;
+            int slot = t.getInt("Slot");
+            if (slot >= 0 && slot < c.getContainerSize()) {
+                c.setItem(slot, ItemStack.of(t));
+            }
+        }
+    }
+
+    public static boolean isLock(ItemStack s) {
+        return s.is(Items.BARRIER) && s.hasTag() && s.getTag().getBoolean("dq_lock");
+    }
+
+    private static ItemStack lock() {
+        ItemStack s = new ItemStack(Items.BARRIER);
+        s.getOrCreateTag().putBoolean("dq_lock", true);
+        s.setHoverName(Component.literal("Gesperrt – wird mit dem Ausbau frei").withStyle(ChatFormatting.DARK_GRAY));
+        return s;
+    }
+
+    /** Adds a stack to the stash; what does not fit is returned. */
+    public static ItemStack addToStash(RogueData.Rec r, int tier, ItemStack in) {
+        SimpleContainer c = new SimpleContainer(Math.max(stashSlots(tier), highest(r.stash) + 1));
+        fromList(r.stash, c);
+        ItemStack left = c.addItem(in.copy());
+        r.stash = toList(c, c.getContainerSize());
+        return left;
+    }
+
+    private static int highest(ListTag l) {
+        int m = 0;
+        for (Tag t : l) {
+            m = Math.max(m, ((CompoundTag) t).getInt("Slot"));
+        }
+        return m;
+    }
+
+    /** How many of an item the stash holds. */
+    public static int countInStash(RogueData.Rec r, net.minecraft.world.item.Item item) {
+        int n = 0;
+        for (Tag t : r.stash) {
+            ItemStack s = ItemStack.of((CompoundTag) t);
+            if (s.is(item)) {
+                n += s.getCount();
+            }
+        }
+        return n;
+    }
+
+    /** Removes up to {@code n} of an item from the stash; returns how many were removed. */
+    public static int takeFromStash(RogueData.Rec r, net.minecraft.world.item.Item item, int n) {
+        ListTag out = new ListTag();
+        int need = n;
+        for (Tag t : r.stash) {
+            CompoundTag c = (CompoundTag) t;
+            ItemStack s = ItemStack.of(c);
+            if (need > 0 && s.is(item)) {
+                int take = Math.min(need, s.getCount());
+                s.shrink(take);
+                need -= take;
+            }
+            if (!s.isEmpty()) {
+                CompoundTag n2 = new CompoundTag();
+                n2.putInt("Slot", c.getInt("Slot"));
+                s.save(n2);
+                out.add(n2);
+            }
+        }
+        r.stash = out;
+        return n - need;
+    }
+
+    // ------------------------------------------------------------------ windows
+
+    /** A chest window whose slots from {@code usable} on are locked, saved to the record when it closes. */
+    private static final class Locked extends ChestMenu {
+        private final int usable;
+        private final Runnable onClose;
+        private final Container box;
+
+        Locked(MenuType<?> type, int id, Inventory inv, Container box, int rows, int usable, Runnable onClose) {
+            super(type, id, inv, box, rows);
+            this.usable = usable;
+            this.onClose = onClose;
+            this.box = box;
+        }
+
+        @Override
+        public void clicked(int slot, int button, ClickType type, Player player) {
+            if (slot >= usable && slot < box.getContainerSize()) {
+                return; // a locked slot: nothing happens
+            }
+            if (type == ClickType.QUICK_MOVE && slot >= box.getContainerSize()) {
+                // shift-click from the inventory: only into a usable slot (the vanilla routine would also try the locked ones, which are occupied and are skipped)
+            }
+            super.clicked(slot, button, type, player);
+        }
+
+        @Override
+        public void removed(Player player) {
+            super.removed(player);
+            onClose.run();
+        }
+    }
+
+    private static MenuType<ChestMenu> type(int rows) {
+        return switch (rows) {
+            case 1 -> MenuType.GENERIC_9x1;
+            case 2 -> MenuType.GENERIC_9x2;
+            case 3 -> MenuType.GENERIC_9x3;
+            case 4 -> MenuType.GENERIC_9x4;
+            case 5 -> MenuType.GENERIC_9x5;
+            default -> MenuType.GENERIC_9x6;
+        };
+    }
+
+    private static void open(ServerPlayer p, Component title, ListTag content, int usable, java.util.function.Consumer<ListTag> save) {
+        int rows = Math.max(1, Math.min(6, (usable + 8) / 9));
+        SimpleContainer box = new SimpleContainer(rows * 9);
+        fromList(content, box);
+        for (int i = usable; i < rows * 9; i++) {
+            box.setItem(i, lock());
+        }
+        p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new Locked(type(rows), id, inv, box, rows, usable, () -> {
+            // items past the usable range (from an earlier, larger tier cannot happen; tiers only grow) are kept by the list only if within range
+            save.accept(toList(box, usable));
+        }), title));
+    }
+
+    public static void openStash(ServerPlayer p, RogueData d) {
+        RogueData.Rec r = d.of(p.getUUID());
+        open(p, Component.literal("Lager – hier ist alles sicher"), r.stash, stashSlots(d.tier), l -> {
+            r.stash = l;
+            d.setDirty();
+        });
+    }
+
+    public static void openArmory(ServerPlayer p, RogueData d) {
+        RogueData.Rec r = d.of(p.getUUID());
+        open(p, Component.literal("Rüstkammer – das nimmst du mit (" + loadoutSlots(d.tier) + " Plätze)"), r.loadout, loadoutSlots(d.tier), l -> {
+            r.loadout = l;
+            d.setDirty();
+        });
+    }
+}

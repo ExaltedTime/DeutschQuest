@@ -50,10 +50,14 @@ public final class DqConfig {
         bool(b, "chestQuestions", Settings.chestQuestions, "Loot chests ask a question that decides the loot", v -> Settings.chestQuestions = v);
         bool(b, "tradeQuestions", Settings.tradeQuestions, "Trading starts a haggling question", v -> Settings.tradeQuestions = v);
         bool(b, "fishingQuestions", Settings.fishingQuestions, "A biting fish asks a question", v -> Settings.fishingQuestions = v);
-        bool(b, "waystoneQuestions", Settings.waystoneQuestions, "A Waystone teleport asks a question instead of costing XP", v -> Settings.waystoneQuestions = v);
         num(b, "emergencyCooldownSeconds", Settings.emergencyCooldownSeconds, 0, 86_400, "After an emergency-call question the next one cannot come for this many seconds", v -> Settings.emergencyCooldownSeconds = v);
         bool(b, "adaptiveSelection", Settings.adaptiveSelection, "Choose the next question by weakness, review urgency and novelty instead of at random", v -> Settings.adaptiveSelection = v);
         dbl(b, "bossHealth", Settings.bossHealth, 1, 100_000, "A killed mob with at least this much max health triggers a victory-speech minigame", v -> Settings.bossHealth = (float) (double) v);
+        b.pop();
+
+        b.comment("The roguelite layer (camp, expeditions, research).").push("rogue");
+        bool(b, "cleanBreak", Settings.rogueCleanBreak, "On the first login after the change, back up and reset learning progress (once per player)", v -> Settings.rogueCleanBreak = v);
+        bool(b, "retireQuestBook", Settings.rogueRetireQuestBook, "Move the old FTB quest chapters to the backup folder (once) and stop installing them", v -> Settings.rogueRetireQuestBook = v);
         b.pop();
 
         b.comment("The world and its people.").push("world");
@@ -99,6 +103,7 @@ public final class DqConfig {
         for (Runnable r : SYNC) {
             r.run();
         }
+        Settings.waystoneQuestions = false; // waystones teleport normally; the question feature is retired
         Settings.llmEnabled = !"OFF".equals(Settings.llmBackend);
         Settings.minigameMinMinutes = Math.max(1, Settings.minigameMinMinutes);
         Settings.minigameMaxMinutes = Math.max(Settings.minigameMinMinutes, Settings.minigameMaxMinutes);

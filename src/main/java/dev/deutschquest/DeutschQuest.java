@@ -28,6 +28,7 @@ public class DeutschQuest {
         DryStructure.TYPES.register(FMLJavaModLoadingContext.get().getModEventBus());
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         MinecraftForge.EVENT_BUS.register(new Events());
+        MinecraftForge.EVENT_BUS.register(new dev.deutschquest.rogue.RogueEvents());
         MinecraftForge.EVENT_BUS.register(new Moments());
         MinecraftForge.EVENT_BUS.register(new Fishing());
         MinecraftForge.EVENT_BUS.register(new dev.deutschquest.worldgen.StructureGuard.Events());
@@ -35,7 +36,11 @@ public class DeutschQuest {
     }
 
     private void setup(FMLCommonSetupEvent e) {
-        QuestInstaller.install();
+        if (Settings.rogueRetireQuestBook) {
+            dev.deutschquest.rogue.Migration.retireQuestBook();
+        } else {
+            QuestInstaller.install();
+        }
         if (Platform.isModLoaded("waystones") && Platform.isModLoaded("balm")) {
             dev.deutschquest.compat.WaystonesCompat.init();
         }

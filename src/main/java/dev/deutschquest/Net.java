@@ -101,6 +101,9 @@ public final class Net {
     public static java.util.function.Consumer<Speak> clientSpeak = m -> {};
     public static java.util.function.Consumer<Transcript> clientTranscript = m -> {};
     public static java.util.function.Consumer<NotebookData> clientNotebook = m -> {};
+    /** Server -> client: the enchantments this player has researched (everything else is shown in glyphs). */
+    public record Known(List<String> ids) {}
+    public static java.util.function.Consumer<Known> clientKnown = m -> {};
     private static final Map<UUID, java.util.function.Consumer<String>> TEXT_DIALOGS = new HashMap<>();
     private static final Map<UUID, java.util.function.BiConsumer<Integer, String>> WRITERS = new HashMap<>();
 
@@ -187,6 +190,24 @@ public final class Net {
             ctx.get().setPacketHandled(true);
         }, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, NotebookData.class, NotebookCodec::encode, NotebookCodec::decode, (m, ctx) -> handle(ctx, () -> clientNotebook.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Known.class, (m, b) -> {
+            b.writeVarInt(m.ids().size());
+            m.ids().forEach(x -> b.writeUtf(x, 120));
+        }, b -> {
+            int n = Math.min(b.readVarInt(), 4096);
+            List<String> ids = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                ids.add(b.readUtf(120));
+            }
+            return new Known(ids);
+        }, (m, ctx) -> handle(ctx, () -> clientKnown.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    /** Tells the client which enchantments are researched. */
+    public static void sendKnown(ServerPlayer p, List<String> ids) {
+        if (supportsScreen(p)) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Known(ids));
+        }
     }
 
     /** Asks the player's client to read a text aloud. In tests the text is only logged. */

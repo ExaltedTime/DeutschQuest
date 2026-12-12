@@ -195,7 +195,7 @@ public final class CrossWorld {
 
     // ------------------------------------------------------------------ files and hooks
 
-    static Path file(UUID id) {
+    public static Path file(UUID id) {
         return Platform.configDir().resolve("deutschquest").resolve("profile").resolve(id + ".json");
     }
 

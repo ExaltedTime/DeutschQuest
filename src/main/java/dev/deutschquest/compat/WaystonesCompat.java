@@ -34,7 +34,7 @@ public final class WaystonesCompat {
     public static void init() {
         Balm.getEvents().onEvent(WaystoneTeleportEvent.Pre.class, WaystonesCompat::onTeleport);
         Balm.getEvents().onEvent(WaystoneActivatedEvent.class, WaystonesCompat::onActivated);
-        DeutschQuest.LOGGER.info("Waystones integration active: teleports ask a question");
+        DeutschQuest.LOGGER.info("Waystones integration active: teleports are normal in the camp (no questions), blocked on expeditions");
     }
 
     /** Test hook (-Ddq.test=true): runs two teleports with a fake player and logs the XP before and after. */
@@ -71,6 +71,11 @@ public final class WaystonesCompat {
     }
 
     private static void onTeleport(WaystoneTeleportEvent.Pre e) {
+        if (e.getContext().getEntity() instanceof ServerPlayer rp && dev.deutschquest.rogue.Dims.isRun(rp.level().dimension())) {
+            e.setCanceled(true); // no waystone travel on an expedition
+            rp.sendSystemMessage(Component.literal("Auf einer Expedition funktionieren Wegpunkte nicht.").withStyle(ChatFormatting.GRAY));
+            return;
+        }
         if (!Settings.waystoneQuestions || !(e.getContext().getEntity() instanceof ServerPlayer p)) {
             return;
         }

@@ -19,7 +19,7 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = "deutschquest", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class QuizProbe {
-    private static final boolean ON = Boolean.getBoolean("dq.probe") || System.getProperty("dq.probe.layout") != null;
+    private static final boolean ON = Boolean.getBoolean("dq.probe") || System.getProperty("dq.probe.rogue") != null || System.getProperty("dq.probe.layout") != null;
     private static int ticks = 0;
     private static int phase = 0;
     private static int since = 0;
@@ -38,6 +38,56 @@ public final class QuizProbe {
             return;
         }
         ticks++;
+        String rogueDir = System.getProperty("dq.probe.rogue");
+        if (rogueDir != null) { // the roguelite loop: photograph the camp, run the self test (server side), photograph the result
+            if (ticks == 240 && mc.getSingleplayerServer() != null) {
+                var srv = mc.getSingleplayerServer();
+                var profile = mc.player.getGameProfile();
+                srv.execute(() -> srv.getPlayerList().op(profile));
+            } else if (ticks == 300) {
+                Screenshot.grab(new File(rogueDir), "camp_1.png", mc.getMainRenderTarget(), c -> {});
+            } else if (System.getProperty("dq.probe.script") != null) { // a script: cmd:<command> | shot:<name> | ans:<option number>, one step every 50 ticks
+                String[] steps = System.getProperty("dq.probe.script").split(";");
+                int i = (ticks - 330) / 50;
+                if (ticks >= 330 && (ticks - 330) % 50 == 0 && i < steps.length) {
+                    String st = steps[i];
+                    if (st.startsWith("cmd:")) {
+                        mc.player.connection.sendCommand(st.substring(4));
+                    } else if (st.startsWith("shot:")) {
+                        Screenshot.grab(new File(rogueDir), st.substring(5) + ".png", mc.getMainRenderTarget(), c -> {});
+                    } else if (st.startsWith("ans:") && mc.screen instanceof QuestionScreen qs) {
+                        try {
+                            Method m = QuestionScreen.class.getDeclaredMethod("answer", String.class);
+                            m.setAccessible(true);
+                            m.invoke(qs, st.substring(4));
+                        } catch (ReflectiveOperationException ex) {
+                            ex.printStackTrace();
+                        }
+                    } else if (st.equals("close")) {
+                        mc.setScreen(null);
+                    }
+                } else if (i >= steps.length + 1) {
+                    mc.stop();
+                }
+            } else if (ticks == 320) {
+                var stack = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
+                stack.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 3);
+                stack.enchant(net.minecraft.world.item.enchantment.Enchantments.MENDING, 1);
+                var lines = new java.util.ArrayList<>(stack.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL));
+                net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.ItemTooltipEvent(stack, mc.player, lines, net.minecraft.world.item.TooltipFlag.Default.NORMAL));
+                for (var l : lines) {
+                    System.out.println("[dq-probe] tooltip: '" + l.getString() + "' font=" + l.getStyle().getFont() + " obfuscated=" + l.getStyle().isObfuscated());
+                }
+            } else if (ticks == 340) {
+                mc.player.connection.sendCommand("deutsch rogue selftest");
+                System.out.println("[dq-probe] rogue selftest sent");
+            } else if (ticks == 1200) {
+                Screenshot.grab(new File(rogueDir), "after.png", mc.getMainRenderTarget(), c -> {});
+            } else if (ticks == 1260) {
+                mc.stop();
+            }
+            return;
+        }
         String shotDir = System.getProperty("dq.probe.layout");
         if (shotDir != null) { // layout check: an answer screen with a second button, photographed
             if (ticks == 250) {

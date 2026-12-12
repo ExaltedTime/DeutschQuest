@@ -1,0 +1,33 @@
+# Prüfstand: bekannte Antworten. enchant id | erwartetes Urteil (correct, partial, incorrect) | deutsche Antwort
+# Die erwarteten Urteile sind eine erste Einschätzung und gehören überprüft und korrigiert (Datei frei bearbeitbar).
+minecraft:sharpness|correct|Die Verzauberung erhöht den Schaden, den man mit der Waffe im Nahkampf anrichtet.
+minecraft:sharpness|correct|Mit dieser Verzauberung richtet das Schwert gegen alle Wesen mehr Schaden an.
+minecraft:sharpness|partial|Die Waffe macht mehr schaden aber ich weiss nicht gegen wen
+minecraft:sharpness|partial|Es macht stärker.
+minecraft:sharpness|incorrect|Ich glaube, die Verzauberung lässt den Träger schneller laufen.
+minecraft:sharpness|incorrect|Keine Ahnung.
+minecraft:mending|correct|Wenn man Erfahrung sammelt, repariert sich der Gegenstand, solange man ihn trägt oder benutzt.
+minecraft:mending|correct|Die gesammelte Erfahrung repariert die Rüstung und die Werkzeuge automatisch.
+minecraft:mending|partial|Der Gegenstand wird besser, wenn man Erfahrung hat.
+minecraft:mending|partial|Es repariert gegenstand wenn xp.
+minecraft:mending|incorrect|Die Verzauberung lässt Monster mehr Beute fallen.
+minecraft:mending|incorrect|Das Schwert wird schärfer und schneidet besser.
+minecraft:fire_aspect|correct|Wer mit der Waffe getroffen wird, brennt und erleidet zusätzlich Feuerschaden.
+minecraft:fire_aspect|correct|Das Schwert setzt das getroffene Wesen in Brand.
+minecraft:fire_aspect|partial|Es ist heiß und macht etwas mit dem Gegner.
+minecraft:fire_aspect|partial|Die Waffe brennt, aber ich weiß nicht, ob es auch dem Gegner schadet.
+minecraft:fire_aspect|incorrect|Die Verzauberung schützt vor Explosionen.
+minecraft:fire_aspect|incorrect|Man kann damit unter Wasser atmen.
+minecraft:silk_touch|correct|Blöcke wie Glas oder Erz fallen in ihrer ursprünglichen Form und nicht als Rohstoff.
+minecraft:silk_touch|correct|Mit dem Werkzeug bekommt man den Block selbst, zum Beispiel Stein statt Bruchstein.
+minecraft:silk_touch|partial|Man bekommt andere Sachen beim Abbauen.
+minecraft:silk_touch|incorrect|Das Werkzeug baut schneller ab.
+minecraft:silk_touch|incorrect|Die Rüstung nutzt sich langsamer ab.
+minecraft:frost_walker|correct|Wenn man über Wasser läuft, bildet sich unter den Füßen Eis.
+minecraft:frost_walker|correct|Die Schuhe verwandeln Wasser in Eis, deshalb kann man über einen See gehen.
+minecraft:frost_walker|partial|Es hat etwas mit Eis zu tun.
+minecraft:frost_walker|incorrect|Man fällt langsamer und bekommt weniger Sturzschaden.
+minecraft:looting|correct|Besiegte Wesen lassen mehr Beute fallen.
+minecraft:looting|correct|Die Waffe sorgt dafür, dass man von getöteten Monstern mehr Gegenstände bekommt.
+minecraft:looting|partial|Man bekommt etwas mehr, glaube ich.
+minecraft:looting|incorrect|Der Bogen schießt drei Pfeile gleichzeitig.

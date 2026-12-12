@@ -451,7 +451,7 @@ public class Events {
         }
         Word wotd = pool.get((int) (LocalDate.now().toEpochDay() % pool.size()));
         p.sendSystemMessage(Msg.bi("Wort des Tages: ", "Word of the day: ", ChatFormatting.LIGHT_PURPLE).append(Quiz.card(wotd)));
-        p.sendSystemMessage(Component.literal("Lernbereich " + Levels.name(d.levelMin) + "–" + Levels.name(d.levelMax) + " · Minispiele gewonnen " + d.wins).withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("Minispiele gewonnen " + d.wins).withStyle(ChatFormatting.AQUA));
         p.sendSystemMessage(Component.literal("Heute " + d.todayRight + "/" + d.dailyGoal + " · Serie " + d.streak + " · fällig " + d.dueCount()).withStyle(ChatFormatting.GRAY));
         d.lastGreetDay = LocalDate.now().toString();
     }
