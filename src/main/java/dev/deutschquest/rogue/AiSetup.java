@@ -33,7 +33,9 @@ public final class AiSetup {
                 .card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Lokal (zum Beispiel Ollama)"), tag(cur, "LOCAL"), Ui.gray("Ein Modell auf diesem Rechner."))
                 .card(Ui.icon(Items.REDSTONE_TORCH), Ui.white("Test"), tag(cur, "TEST"), Ui.gray("Ersatz ohne Netz, nur zum Ausprobieren."));
         List<Runnable> actions = new ArrayList<>();
-        if (single && "CLOUD".equals(cur)) {
+        if ("CLOUD".equals(cur) && LlmService.secrets().fromEnv()) {
+            b.text(Ui.green("Der Schlüssel kommt aus der Umgebungsvariable GROQ_API_KEY. Mehr ist nicht nötig."));
+        } else if (single && "CLOUD".equals(cur)) {
             b.button(LlmService.secrets().key().isPresent() ? "Schlüssel ersetzen" : "Schlüssel eingeben", 3);
             actions.add(() -> open(p, back)); // the client has stored the key; show the new state
         } else if (!single && "CLOUD".equals(cur)) {
@@ -61,7 +63,7 @@ public final class AiSetup {
 
     private static Component status(String cur) {
         return switch (cur) {
-            case "CLOUD" -> LlmService.secrets().key().isPresent() ? Ui.green("Groq · Schlüssel gefunden") : Ui.red("Groq · Schlüssel fehlt");
+            case "CLOUD" -> LlmService.secrets().key().isPresent() ? Ui.green("Groq · Schlüssel aus " + (LlmService.secrets().fromEnv() ? "GROQ_API_KEY" : "groq.key")) : Ui.red("Groq · Schlüssel fehlt");
             case "LOCAL" -> Ui.aqua("Lokal · " + Settings.llmModel);
             case "TEST" -> Ui.yellow("Testmodus");
             default -> Ui.gray("Aus · nur Stichwort-Prüfung");

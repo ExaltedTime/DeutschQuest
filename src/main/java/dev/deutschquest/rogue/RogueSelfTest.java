@@ -45,6 +45,7 @@ public final class RogueSelfTest {
         RogueData.Rec r = d.of(p.getUUID());
         Camp.teleportHome(p);
         check(Camp.inCamp(p.level()), "player is in the camp");
+        check(Camp.level(p.getServer()).getWorldBorder().getSize() < 1000, "the camp is fenced by its border (" + (int) Camp.level(p.getServer()).getWorldBorder().getSize() + ")");
         // camp gear: cobblestone in the inventory, an iron sword and a chestplate in the loadout
         p.getInventory().clearContent();
         p.getInventory().add(new ItemStack(Items.COBBLESTONE, 5));

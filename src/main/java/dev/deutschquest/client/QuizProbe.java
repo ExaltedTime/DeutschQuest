@@ -69,7 +69,7 @@ public final class QuizProbe {
                 Screenshot.grab(new File(rogueDir), "camp_1.png", mc.getMainRenderTarget(), c -> {});
             } else if (System.getProperty("dq.probe.script") != null) {
                 if (ticks >= 330 && ticks % 10 == 0) {
-                    System.out.println("[dq-probe] pos " + String.format("%.1f %.1f %.1f", mc.player.getX(), mc.player.getY(), mc.player.getZ()) + " " + mc.level.dimension().location() + " hp=" + mc.player.getHealth() + " clientTop=" + clientTop(mc) + " screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()));
+                    System.out.println("[dq-probe] pos " + String.format("%.1f %.1f %.1f", mc.player.getX(), mc.player.getY(), mc.player.getZ()) + " " + mc.level.dimension().location() + " hp=" + mc.player.getHealth() + " border=" + (int) mc.level.getWorldBorder().getSize() + "@" + (int) mc.level.getWorldBorder().getCenterX() + "," + (int) mc.level.getWorldBorder().getCenterZ() + " clientTop=" + clientTop(mc) + " screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()));
                 } // a script: cmd:<command> | shot:<name> | ans:<option number>, one step every 50 ticks
                 String[] steps = System.getProperty("dq.probe.script").split(";");
                 int i = (ticks - 330) / 50;

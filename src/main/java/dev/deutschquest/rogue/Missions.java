@@ -104,6 +104,27 @@ public final class Missions {
     private static final Map<UUID, Object[]> LATER = new ConcurrentHashMap<>();
 
     /** Runs {@code task} in {@code seconds} seconds if the player is still online (menus right after a change of dimension would pause the game before the land has arrived). */
+    /** Seconds left in which a just arrived player hovers, because the client may start walking before the ground it stands on has arrived. */
+    private static final Map<UUID, Integer> HOLD = new HashMap<>();
+
+    /** Arrival on an expedition: the player hovers for a few seconds (until the land has loaded on the client) and cannot be hurt by a fall or by anything else meanwhile. */
+    static void arrive(ServerPlayer p) {
+        p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 160, 4, false, false, false));
+        p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 300, 0, false, false, false));
+        p.fallDistance = 0;
+        p.setDeltaMovement(0, 0, 0);
+        p.setNoGravity(true);
+        HOLD.put(p.getUUID(), 4);
+    }
+
+    /** Lets go of a player held by {@link #arrive}; also used at login, since the flag is saved with the player. */
+    public static void release(ServerPlayer p) {
+        HOLD.remove(p.getUUID());
+        if (p.isNoGravity()) {
+            p.setNoGravity(false);
+        }
+    }
+
     static void later(ServerPlayer p, int seconds, Runnable task) {
         LATER.put(p.getUUID(), new Object[] {seconds, task});
     }
@@ -312,8 +333,7 @@ public final class Missions {
             TELEPORTING.remove(p.getUUID());
         }
         // the client is still loading the land: a menu now would pause the game before the ground arrives, and a fall through not yet loaded ground must not hurt
-        p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 160, 4, false, false, false));
-        p.fallDistance = 0;
+        arrive(p);
         later(p, 3, () -> brief(p, st));
         DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half);
         return null;
@@ -784,6 +804,19 @@ public final class Missions {
 
     /** Server tick: a player in the expedition dimension without a mission (a leftover of a crash) is sent home. */
     public static void tick(MinecraftServer server) {
+        Dims.syncBorders(server);
+        for (var it = HOLD.entrySet().iterator(); it.hasNext();) {
+            var en = it.next();
+            ServerPlayer hp = server.getPlayerList().getPlayer(en.getKey());
+            if (hp == null) {
+                it.remove();
+            } else if (en.getValue() <= 1) {
+                it.remove();
+                hp.setNoGravity(false);
+            } else {
+                en.setValue(en.getValue() - 1);
+            }
+        }
         for (var it = LATER.entrySet().iterator(); it.hasNext();) {
             var en = it.next();
             Object[] v = en.getValue();
@@ -894,6 +927,7 @@ public final class Missions {
             ArenaGenerator.plan(new ArenaGenerator.Plan(structure, start));
             Dims.border(arena, st.center.getX() + 0.5, st.center.getZ() + 0.5, 2 * st.half);
             RUNS.put(p.getUUID(), st);
+            arrive(p);
             DeutschQuest.LOGGER.info("[rogue] expedition of {} taken up again: {} {}", p.getGameProfile().getName(), o.type(), o.site());
             return true;
         } catch (RuntimeException ex) {
@@ -915,6 +949,7 @@ public final class Missions {
     /** Forgets all runs without ending them (the game closes; the next start takes them up again). */
     public static void forgetAll() {
         RUNS.clear();
+        HOLD.clear();
         LATER.clear();
         TELEPORTING.clear();
         ArenaGenerator.plan(null);

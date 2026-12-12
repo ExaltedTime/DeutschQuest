@@ -89,6 +89,28 @@ public final class Dims {
         }
     }
 
+    private static final java.util.Map<java.util.UUID, String> SENT = new java.util.HashMap<>();
+
+    /**
+     * Makes sure every player in the camp or the arena has the border of that dimension on the client. The server enforces its border either way (and an unseen
+     * border hurts without warning), but the client only draws it and stops walking at it if it was told; it is told again whenever the dimension or the border changed.
+     */
+    public static void syncBorders(net.minecraft.server.MinecraftServer server) {
+        for (net.minecraft.server.level.ServerPlayer p : server.getPlayerList().getPlayers()) {
+            net.minecraft.server.level.ServerLevel lv = p.serverLevel();
+            if (!ours(lv)) {
+                SENT.remove(p.getUUID());
+                continue;
+            }
+            net.minecraft.world.level.border.WorldBorder wb = lv.getWorldBorder();
+            String now = lv.dimension().location() + "|" + wb.getSize() + "|" + wb.getCenterX() + "|" + wb.getCenterZ();
+            if (!now.equals(SENT.get(p.getUUID()))) {
+                SENT.put(p.getUUID(), now);
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket(wb));
+            }
+        }
+    }
+
     /** Sets the border of one of our dimensions (each has its own). */
     public static void border(net.minecraft.server.level.ServerLevel level, double cx, double cz, double size) {
         net.minecraft.world.level.border.WorldBorder wb = level.getWorldBorder();

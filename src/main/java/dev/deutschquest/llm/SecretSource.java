@@ -30,6 +30,12 @@ public final class SecretSource {
         return file;
     }
 
+    /** True if the key comes from the environment variable (which wins over the file). */
+    public boolean fromEnv() {
+        String v = env.apply("GROQ_API_KEY");
+        return v != null && !v.isBlank();
+    }
+
     public Optional<String> key() {
         String v = env.apply("GROQ_API_KEY");
         if (v != null && !v.isBlank()) {

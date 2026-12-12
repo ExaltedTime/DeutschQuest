@@ -53,6 +53,7 @@ public final class RogueEvents {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof net.minecraftforge.common.util.FakePlayer) {
             return;
         }
+        Missions.release(p); // the hovering flag is saved with the player
         RogueData d = RogueData.get(p.server);
         RogueData.Rec r = d.of(p.getUUID());
         Migration.player(p, r);
@@ -86,6 +87,9 @@ public final class RogueEvents {
     @SubscribeEvent
     public void logout(PlayerEvent.PlayerLoggedOutEvent e) {
         WELCOME.remove(e.getEntity().getUUID());
+        if (e.getEntity() instanceof ServerPlayer lp) {
+            Missions.release(lp);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
