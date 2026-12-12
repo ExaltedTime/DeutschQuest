@@ -21,6 +21,8 @@ public class DeutschQuest {
             net.minecraftforge.registries.DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MOD_ID);
 
     public DeutschQuest() {
+        DqConfig.register();
+        FMLJavaModLoadingContext.get().getModEventBus().register(new DqConfig.Events());
         LOOT.register("structure_books", StructureBooks.CODEC);
         LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
         DryStructure.TYPES.register(FMLJavaModLoadingContext.get().getModEventBus());
@@ -33,7 +35,6 @@ public class DeutschQuest {
     }
 
     private void setup(FMLCommonSetupEvent e) {
-        Settings.load();
         QuestInstaller.install();
         if (Platform.isModLoaded("waystones") && Platform.isModLoaded("balm")) {
             dev.deutschquest.compat.WaystonesCompat.init();

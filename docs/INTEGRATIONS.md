@@ -107,7 +107,7 @@ The punishment pool is built from the entity registry (see `Punish.discover`). W
 * Mowzie's Mobs: every mob is rejected by the class check (none is a vanilla `Monster`), so none is used. Good: they are set pieces.
 * Cataclysm: bosses and elites are over the strength limit; the aquatic mobs (lionfish, urchinkin, symbiocto, deepling angler) are excluded by name because they would flop around on land.
 * Born in Chaos contributes the most candidates. Its helper variants (`*_not_despawn`, `*_minion`, `*_assistant`, `siamese_*`) and the mini-bosses with world-wide warnings (`dark_vortex`, `scarlet_persecutor`) are now excluded.
-* The built-in list lives in `Punish.BUILT_IN_BLOCK`. `punishBlocklist` and `punishAllow` in `settings.json` now accept `*` wildcards (`somemod:*`, `somemod:*_minion`), so a whole mod can be left out.
+* The built-in list lives in `Punish.BUILT_IN_BLOCK`. `[punish] blocklist` and `allow` in `settings.toml` now accept `*` wildcards (`somemod:*`, `somemod:*_minion`), so a whole mod can be left out.
 
 Mods that only exist for Fabric (Spectrum, Modern Industrialization, Mythic Metals, and others) are simply not loaded on Forge, so their content never appears.
 

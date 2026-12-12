@@ -98,7 +98,7 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | Class | Role |
 |---|---|
 | `DeutschQuest` | Mod entry point, startup order, `data(player)` accessor |
-| `Settings` | `settings.json` (public static fields, defaults, parser) |
+| `Settings` | the current values as public static fields; `DqConfig` defines them as a Forge config (`settings.toml`) and copies the file into them; the old `settings.json` is imported once |
 | `Platform` | Config dir, mod list, a mod's root path |
 | `Vocab`, `Word`, `Grammar`, `GrammarItem`, `Item`, `Catalog`, `Levels` | Content model and indexes (pure logic) |
 | `Packs` | Loads content from other mods, the config folder, compat packs and plugins; validates ids |

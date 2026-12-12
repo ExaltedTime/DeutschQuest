@@ -7,7 +7,7 @@ Two features, both optional, both with a text fallback:
 
 ## Privacy
 
-* Off by default, twice: the server setting `voiceUpload` (config/deutschquest/settings.json, also needs `llmEnabled`) **and** each player's own switch (K > Einstellungen > Sprachaufnahme).
+* Off by default, twice: the server setting `voiceUpload` (config/deutschquest/settings.toml, section `[llm]`; also needs a backend other than `OFF`) **and** each player's own switch (K > Einstellungen > Sprachaufnahme).
 * The microphone is only open between the two clicks on the button. There is no background recording, no wake word. A red level bar is shown while recording; leaving the screen discards the clip.
 * The clip is sent to the game server in 30 kB packets, held in memory, forwarded to Groq (`whisper-large-v3-turbo`, language `de`) and dropped. It is never written to disk or logged. On a multiplayer server the server operator's machine sees the audio in memory while forwarding it; say so to the players.
 * The server accepts a clip only while that player has a writing screen open, only as 16 kHz / 16-bit / mono WAV of 0.6–30 s (`Wav.validate`), one every 3 s, one in flight per player.

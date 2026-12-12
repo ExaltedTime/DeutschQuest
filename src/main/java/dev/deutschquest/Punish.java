@@ -103,7 +103,7 @@ public final class Punish {
                     continue;
                 }
                 if (!allowed && (matches(Settings.punishBlocklist, id.toString()) || matches(BUILT_IN_BLOCK, id.toString()))) {
-                    why.computeIfAbsent("blocklist (settings.json or built-in list for variants)", k -> new ArrayList<>()).add(id.toString());
+                    why.computeIfAbsent("blocklist (settings.toml or built-in list for variants)", k -> new ArrayList<>()).add(id.toString());
                     continue;
                 }
                 Entity e = type.create(world);

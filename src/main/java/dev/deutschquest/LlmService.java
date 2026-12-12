@@ -8,6 +8,8 @@ import java.util.Set;
 
 import dev.deutschquest.learning.Skills;
 import dev.deutschquest.llm.GroqProvider;
+import dev.deutschquest.llm.LanguageProvider;
+import dev.deutschquest.llm.TestProvider;
 import dev.deutschquest.llm.LlmGateway;
 import dev.deutschquest.llm.PlayClock;
 import dev.deutschquest.llm.PlayPacer;
@@ -48,25 +50,43 @@ public final class LlmService {
 
     /** The gateway, or null if the feature is switched off or there is no key. */
     public static synchronized LlmGateway gateway() {
-        if (!Settings.llmEnabled || secrets().key().isEmpty()) {
+        String backend = Settings.llmBackend;
+        if ("OFF".equals(backend) || ("CLOUD".equals(backend) && secrets().key().isEmpty())) {
             return null;
         }
         if (!built) {
             built = true;
             Path dir = Platform.configDir().resolve("deutschquest");
-            QuotaLedger ledger = new QuotaLedger(new QuotaLedger.Limits(Settings.llmDailyRequests, Settings.llmDailyTokens, 20, 6000), dir.resolve("llm_usage.json"), System::currentTimeMillis);
-            PlayPacer pacer = new PlayPacer(new PlayPacer.Policy(Settings.llmHoursToExhaust, Settings.llmDailyTokens, System.getProperty("dq.test") != null ? 40 : 4, 1000), PlayClock::activeMillis);
-            GroqProvider provider = new GroqProvider(GroqProvider.newClient(), GroqProvider.DEFAULT_BASE, () -> secrets().key().orElse(""), Settings.llmModel, "whisper-large-v3-turbo", Duration.ofSeconds(15));
+            boolean cloud = "CLOUD".equals(backend);
+            // a local or test backend costs nothing, so the daily allowance and the pacing are out of the way
+            int dailyTokens = cloud ? Settings.llmDailyTokens : 100_000_000;
+            QuotaLedger ledger = new QuotaLedger(cloud ? new QuotaLedger.Limits(Settings.llmDailyRequests, dailyTokens, 20, 6000)
+                    : new QuotaLedger.Limits(1_000_000, dailyTokens, 600, 10_000_000), dir.resolve(cloud ? "llm_usage.json" : "llm_usage_" + backend.toLowerCase(java.util.Locale.ROOT) + ".json"), System::currentTimeMillis);
+            PlayPacer pacer = new PlayPacer(new PlayPacer.Policy(cloud ? Settings.llmHoursToExhaust : 0.5, dailyTokens, cloud ? (System.getProperty("dq.test") != null ? 40 : 4) : 400, 1000), PlayClock::activeMillis);
+            LanguageProvider provider;
+            if ("TEST".equals(backend)) {
+                provider = new TestProvider();
+            } else if ("LOCAL".equals(backend)) {
+                provider = new GroqProvider(GroqProvider.newClient(), Settings.llmBaseUrl, () -> secrets().key().orElse("local"), Settings.llmModel, "whisper-large-v3-turbo", Duration.ofSeconds(60));
+            } else {
+                provider = new GroqProvider(GroqProvider.newClient(), GroqProvider.DEFAULT_BASE, () -> secrets().key().orElse(""), Settings.llmModel, "whisper-large-v3-turbo", Duration.ofSeconds(15));
+            }
             gateway = new LlmGateway(provider, ledger, new ResponseValidator(allowedTags()), LlmGateway.Config.defaults(), List.copyOf(allowedTags()), System::currentTimeMillis, pacer);
-            DeutschQuest.LOGGER.info("LLM feedback is on ({}); the daily budget is paced over about {} hours of play", provider.name(), Settings.llmHoursToExhaust);
+            DeutschQuest.LOGGER.info("LLM feedback is on ({}){}", provider.name(), cloud ? "; the daily budget is paced over about " + Settings.llmHoursToExhaust + " hours of play" : "");
         }
         return gateway;
     }
 
     /** One line for the menu: whether the service is on, the key found, the remaining budget and the pace. Never shows the key. */
     public static String statusLine() {
-        if (!Settings.llmEnabled) {
-            return "KI-Feedback ist aus (llmEnabled in den Einstellungen). Alles läuft offline.";
+        if ("OFF".equals(Settings.llmBackend)) {
+            return "KI-Feedback ist aus (Einstellung llm.backend). Alles läuft offline.";
+        }
+        if ("TEST".equals(Settings.llmBackend)) {
+            return "KI-Feedback: Testmodus (eingebauter Ersatz ohne Netz, keine echte Sprachprüfung).";
+        }
+        if ("LOCAL".equals(Settings.llmBackend)) {
+            return "KI-Feedback: lokales Modell " + Settings.llmModel + " unter " + Settings.llmBaseUrl;
         }
         if (secrets().key().isEmpty()) {
             return "KI-Feedback ist an, aber kein Schlüssel gefunden (GROQ_API_KEY oder config/deutschquest/groq.key). Es wird lokal geprüft.";

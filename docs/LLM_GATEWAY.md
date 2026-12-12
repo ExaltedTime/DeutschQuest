@@ -72,7 +72,7 @@ Test: a simulation in which the game asks every 30 seconds of play spends the 16
 
 ## Configuration
 
-`config/deutschquest/settings.json`: `llmEnabled` (default **false**), `llmModel` (`openai/gpt-oss-20b`), `llmHoursToExhaust` (5.0), `llmDailyTokens` (160000), `llmDailyRequests` (800). The key is **never** in this file:
+`config/deutschquest/settings.toml`, section `[llm]`: `backend` (`OFF` default, `CLOUD`, `LOCAL`, `TEST`), `localUrl`, `model` (`openai/gpt-oss-20b`), `hoursToExhaust` (5.0), `dailyTokens` (160000), `dailyRequests` (800). The key is **never** in this file:
 set the environment variable `GROQ_API_KEY` for the server process (single-player: for the game's launcher) or create an owner-only key file. The gateway itself is wired into gameplay by M3.
 
 The gateway is constructed with `LlmGateway.Config` and `QuotaLedger.Limits`; the defaults are the plan's. In-game switches (`llm.enabled`, model, budget display in the stamp menu) arrive with M3.

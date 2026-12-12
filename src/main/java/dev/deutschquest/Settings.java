@@ -11,8 +11,8 @@ import com.google.gson.JsonParser;
 
 
 /**
- * Tunable rules, read from config/deutschquest/settings.json (written with defaults on first start).
- * Edit the file and restart to change them.
+ * Tunable rules. They live in config/deutschquest/settings.toml (see {@link DqConfig}), which the Configured mod edits in game; this class only holds the current values.
+ * An old settings.json is imported once.
  */
 public final class Settings {
     /** A minigame pops up every so many minutes of play (random between min and max). */
@@ -37,6 +37,10 @@ public final class Settings {
     public static boolean adaptiveSelection = true;
     /** Optional LLM feedback (Groq). Off by default; needs the key in the environment variable GROQ_API_KEY of the server. */
     public static boolean llmEnabled = false;
+    /** Which backend judges free-text answers: OFF (rule-based only), CLOUD (Groq, key in GROQ_API_KEY or groq.key), LOCAL (an OpenAI-compatible server on this machine, e.g. Ollama) or TEST (offline stand-in that needs nothing). */
+    public static String llmBackend = "OFF";
+    /** Base URL of the LOCAL backend (OpenAI-compatible, ends in /v1). */
+    public static String llmBaseUrl = "http://localhost:11434/v1";
     public static String llmModel = "openai/gpt-oss-20b";
     /** The daily token allowance is spread over this many hours of active play. */
     public static double llmHoursToExhaust = 5.0;
@@ -102,10 +106,14 @@ public final class Settings {
 
     private Settings() {}
 
-    public static void load() {
-        Path file = Platform.configDir().resolve("deutschquest").resolve("settings.json");
+    /** The old settings.json, read once so a world that had one keeps its values (they become the defaults of the new config file). */
+    public static Path legacyFile() {
+        return Platform.configDir().resolve("deutschquest").resolve("settings.json");
+    }
+
+    public static void loadLegacy() {
+        Path file = legacyFile();
         try {
-            Files.createDirectories(file.getParent());
             if (Files.exists(file)) {
                 try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                     JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
@@ -121,6 +129,7 @@ public final class Settings {
                     emergencyCooldownSeconds = o.has("emergencyCooldownSeconds") ? o.get("emergencyCooldownSeconds").getAsInt() : emergencyCooldownSeconds;
                     adaptiveSelection = o.has("adaptiveSelection") ? o.get("adaptiveSelection").getAsBoolean() : adaptiveSelection;
                     llmEnabled = o.has("llmEnabled") ? o.get("llmEnabled").getAsBoolean() : llmEnabled;
+                    llmBackend = llmEnabled ? "CLOUD" : "OFF";
                     llmModel = o.has("llmModel") ? o.get("llmModel").getAsString() : llmModel;
                     llmHoursToExhaust = o.has("llmHoursToExhaust") ? Math.max(0.5, o.get("llmHoursToExhaust").getAsDouble()) : llmHoursToExhaust;
                     llmDailyTokens = o.has("llmDailyTokens") ? o.get("llmDailyTokens").getAsInt() : llmDailyTokens;
@@ -165,54 +174,9 @@ public final class Settings {
                         o.getAsJsonArray("punishBlocklist").forEach(e -> punishBlocklist.add(e.getAsString()));
                     }
                 }
-            } else {
-                Files.writeString(file, """
-                        {
-                          "minigameMinMinutes": 7,
-                          "minigameMaxMinutes": 14,
-                          "lootQuestionChance": 0.25,
-                          "lootQuestionCooldownSeconds": 90,
-                          "sleepChallenge": true,
-                          "chestQuestions": true,
-                          "tradeQuestions": true,
-                          "fishingQuestions": true,
-                          "waystoneQuestions": true,
-                          "emergencyCooldownSeconds": 900,
-                          "adaptiveSelection": true,
-                          "llmEnabled": false,
-                          "llmModel": "openai/gpt-oss-20b",
-                          "llmHoursToExhaust": 5.0,
-                          "llmDailyTokens": 160000,
-                          "llmDailyRequests": 800,
-                          "voiceUpload": false,
-                          "inhabitants": true,
-                          "crossWorldProfile": true,
-                          "structureBooks": true,
-                          "structureBookChance": 0.35,
-                          "structureGuard": true,
-                          "structureGuardMargin": 1,
-                          "structureGuardProtect": 5,
-                          "structureGuardReach": 160,
-                          "structureGuardLandmarkArea": 900,
-                          "structureGuardLandmarks": ["minecraft:village_*", "minecraft:ancient_city", "minecraft:mansion", "minecraft:monument", "minecraft:stronghold", "minecraft:pillager_outpost", "minecraft:fortress", "minecraft:bastion_remnant", "minecraft:end_city", "minecraft:trail_ruins", "deutschquest:*", "cataclysm:*"],
-                          "structureGuardCommon": [],
-                          "notebookButton": "auto",
-                          "optimizationCheck": true,
-                          "memoryWatch": true,
-                          "memoryWatchPercent": 80,
-                          "memoryWatchAfterLeaving": true,
-                          "bossHealth": 100,
-                          "punishLevel": 2,
-                          "punishMaxHealth": 40,
-                          "punishSeconds": 90,
-                          "punishModMobs": true,
-                          "punishBlocklist": ["minecraft:vex", "minecraft:guardian", "minecraft:blaze", "minecraft:evoker"],
-                          "punishAllow": ["minecraft:slime", "minecraft:magma_cube", "minecraft:hoglin", "minecraft:wither_skeleton", "minecraft:giant", "minecraft:endermite", "minecraft:silverfish"]
-                        }
-                        """, StandardCharsets.UTF_8);
             }
         } catch (IOException | RuntimeException e) {
-            DeutschQuest.LOGGER.warn("Could not read settings.json, using defaults: {}", e.toString());
+            DeutschQuest.LOGGER.warn("Could not read the old settings.json, using defaults: {}", e.toString());
         }
         minigameMinMinutes = Math.max(1, minigameMinMinutes);
         minigameMaxMinutes = Math.max(minigameMinMinutes, minigameMaxMinutes);

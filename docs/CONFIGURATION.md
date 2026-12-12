@@ -1,8 +1,13 @@
 # Configuration
 
-## settings.json
+## settings.toml (edit in game with the Configured mod)
 
-Written with defaults on first start to `config/deutschquest/settings.json`. Edit and restart. A key that is missing keeps its default.
+The settings are a normal Forge config file, `config/deutschquest/settings.toml`, grouped in sections (`[llm]`, `[questions]`, `[world]`, `[punish]`, `[structureGuard]`, `[diagnostics]`).
+With the **Configured** mod installed (user-installed, optional) they can be changed in game: Mods > DeutschQuest > Config. Changes made to the file or in that screen apply at once; the language-model backend is rebuilt on the next use.
+An old `settings.json` is imported once on the first start and renamed to `settings.json.imported`.
+The table below uses the old flat key names; in the file the key sits in its section (`llmEnabled` is now `[llm] backend`, `llmModel` is `[llm] model`, `punishLevel` is `[punish] level`, and so on, see the comments in the file).
+
+`[llm] backend` chooses who judges free-text answers: `OFF` (rules only, default), `CLOUD` (Groq; the key is read from `GROQ_API_KEY` or `config/deutschquest/groq.key`, never from this file), `LOCAL` (an OpenAI-compatible server on this machine, `localUrl`, for example Ollama) or `TEST` (a built-in offline stand-in; it needs nothing and does not grade German, it only checks word overlap).
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -15,7 +20,7 @@ Written with defaults on first start to `config/deutschquest/settings.json`. Edi
 | `fishingQuestions` | `true` | A biting fish asks a question. (Switched off automatically if the bite flag cannot be read; see ARCHITECTURE.) |
 | `waystoneQuestions` | `true` | Waystones teleports need a right answer. |
 | `emergencyCooldownSeconds` | `900` | Minimum time between two near-death emergency questions. |
-| `llmEnabled` | `false` | Optional LLM feedback (Groq). Needs the key in the environment variable `GROQ_API_KEY`. Not used by gameplay until M3. |
+| `llmEnabled` | `false` | Old name of `[llm] backend`: `true` meant `CLOUD`. |
 | `llmModel` | `openai/gpt-oss-20b` | Model for feedback. |
 | `llmHoursToExhaust` | `5.0` | The daily token allowance is spread over this many hours of active play. |
 | `crossWorldProfile` | `true` | Keeps each player's cards, skill model and study preferences in `config/deutschquest/profile/` and merges them into every world on login, so a new world does not start from zero. See FEATURES.md. |

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (roguelite groundwork)
+* **Settings are a Forge config now** (`config/deutschquest/settings.toml`, in sections) and can be edited in game with the Configured mod (optional, installed by the user). An old `settings.json` is imported once. Verified: a dedicated server with an old `settings.json` booted, wrote the new file with the old values and renamed the old one; the in-game Configured screen itself was not opened.
+* **Language-model backend choice**: `[llm] backend` = `OFF`, `CLOUD` (Groq, as before), `LOCAL` (any OpenAI-compatible server such as Ollama) or `TEST` (offline stand-in, passes the same validator; checks word overlap only and says so in its replies). The API key is still never in a config file. The LOCAL backend was not tried against a real local server.
+
 ## 3.10.9
 * **Fixed: the bestiary sections did not open.** The notebook page packet allowed only 8 characters for an entry's label, the bestiary writes "kind · mod" (for example "Monster · Alex's Caves") or "Unbekannt" there, so the page could not be encoded and never reached the screen. The limit is 120 now, and every field of that packet is cut to its limit instead of failing, so no notebook page can vanish for a too long text. New test `NotebookCodecTest`.
 * **A question screen that something else closes is shown again.** If the client loses its question screen without an answer (a container closing packet, another mod's screen), it tells the server and the same question is sent again (at most once per 1.5 s and six times in a row). Checked in a real client by closing the screen from outside: it came back after about 0.3 s. The likely cause of the hang when travelling by Waystone is that the Waystones menu closes itself right after the question opens and took the question screen with it; that exact sequence was not reproduced with the real Waystones menu, so if it still hangs, `/unscrew` remains the way out and I would like to know the details.
