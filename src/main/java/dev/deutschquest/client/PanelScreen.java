@@ -116,9 +116,9 @@ public class PanelScreen extends Screen {
         // header: title (scaled 1.5) and subtitle
         headH = 8 + 14 + (panel.subtitle().getString().isBlank() ? 0 : 12) + 8;
         int bodyH = bodyLines.isEmpty() ? 0 : bodyLines.size() * 10 + 6;
-        // cards
+        // the text and the cards form one scrolling column: on a small window a long text no longer pushes the list out of the panel (and the buttons stay in view)
         cardBox.clear();
-        int y = 0;
+        int y = bodyH;
         for (Panel.Card c : panel.cards()) {
             int textW = inner - 12 - 44 - tagWidth(c) - (tagWidth(c) > 0 ? 8 : 0);
             int lines = 0;
@@ -133,13 +133,13 @@ public class PanelScreen extends Screen {
         contentH = y;
         int btnH = panel.buttons().isEmpty() ? 0 : 28;
         int footH = 14;
-        int wanted = headH + bodyH + contentH + btnH + footH + 14;
-        ph = Math.min(height - 16, wanted);
+        int[] frame = PanelMath.frame(height, headH, contentH, btnH, footH);
+        ph = frame[0];
         px = (width - pw) / 2;
         py = (height - ph) / 2;
         bodyTop = py + headH;
-        listTop = bodyTop + bodyH;
-        listBottom = py + ph - btnH - footH - 10;
+        listTop = bodyTop;
+        listBottom = listTop + frame[1];
         // buttons
         buttonBox.clear();
         int n = panel.buttons().size();
@@ -153,7 +153,7 @@ public class PanelScreen extends Screen {
         if (selected < 0 && !panel.cards().isEmpty()) {
             selected = firstEnabled();
         }
-        scroll = Math.max(0, Math.min(scroll, Math.max(0, contentH - (listBottom - listTop))));
+        scroll = Math.max(0, Math.min(scroll, maxScroll()));
     }
 
     private int firstEnabled() {
@@ -170,7 +170,7 @@ public class PanelScreen extends Screen {
     }
 
     private int maxScroll() {
-        return Math.max(0, contentH - (listBottom - listTop));
+        return PanelMath.maxScroll(contentH, listBottom - listTop);
     }
 
     @Override
@@ -236,7 +236,9 @@ public class PanelScreen extends Screen {
             }
         }
         if (key == 264 || key == 265) { // down, up
-            if (nc > 0) {
+            if (nc == 0) { // a text-only panel: the arrows scroll the text
+                scroll = Math.max(0, Math.min(maxScroll(), scroll + (key == 264 ? 1 : -1) * 40));
+            } else {
                 int dir = key == 264 ? 1 : -1;
                 int i = selected;
                 boolean picked = false;
@@ -281,7 +283,9 @@ public class PanelScreen extends Screen {
         }
         int[] b = cardBox.get(i);
         int view = listBottom - listTop;
-        if (b[1] < scroll) {
+        if (i == 0 && b[1] < scroll) { // back to the first entry: the text above it comes into view again
+            scroll = 0;
+        } else if (b[1] < scroll) {
             scroll = b[1];
         } else if (b[1] + b[3] > scroll + view) {
             scroll = b[1] + b[3] - view;
@@ -315,15 +319,16 @@ public class PanelScreen extends Screen {
         if (!panel.subtitle().getString().isBlank()) {
             g.drawString(f, panel.subtitle(), px + 14, py + 8 + 17, 0xFF9FD8E8, false);
         }
-        // body
-        int y = bodyTop + 4;
-        for (FormattedCharSequence l : bodyLines) {
-            g.drawString(f, l, px + 14, y, 0xFFC8C8D0, false);
-            y += 10;
-        }
-        // cards
+        // text and cards scroll together
         int hover = cardAt(mx, my);
         g.enableScissor(px, listTop, px + pw, listBottom);
+        int y = (int) (listTop + 4 - scroll);
+        for (FormattedCharSequence l : bodyLines) {
+            if (y + 10 >= listTop && y <= listBottom) {
+                g.drawString(f, l, px + 14, y, 0xFFC8C8D0, false);
+            }
+            y += 10;
+        }
         for (int i = 0; i < cardBox.size(); i++) {
             int[] b = cardBox.get(i);
             Panel.Card c = panel.cards().get(i);
@@ -380,11 +385,9 @@ public class PanelScreen extends Screen {
         g.disableScissor();
         // scroll bar
         if (maxScroll() > 0) {
-            int view = listBottom - listTop;
-            int bh = Math.max(14, view * view / contentH);
-            int by = (int) (listTop + (view - bh) * (scroll / maxScroll()));
+            int[] th = PanelMath.thumb(listBottom - listTop, contentH, scroll, maxScroll());
             g.fill(px + pw - 6, listTop, px + pw - 3, listBottom, 0xFF16161E);
-            g.fill(px + pw - 6, by, px + pw - 3, by + bh, 0xFF6A6A80);
+            g.fill(px + pw - 6, listTop + th[1], px + pw - 3, listTop + th[1] + th[0], 0xFF6A6A80);
         }
         // buttons
         int hb = buttonAt(mx, my);
@@ -409,7 +412,8 @@ public class PanelScreen extends Screen {
             }
         }
         // footer
-        Component foot = Component.literal("Esc schließen" + (panel.cards().size() > 1 ? "  ·  ↑ ↓ Enter  ·  Zahl wählt" : "")).withStyle(Style.EMPTY.withColor(0x707086));
+        String more = panel.cards().size() > 1 ? "  ·  ↑ ↓ Enter  ·  Zahl wählt" : maxScroll() > 0 ? "  ·  ↑ ↓ Mausrad blättert" : "";
+        Component foot = Component.literal("Esc schließen" + more).withStyle(Style.EMPTY.withColor(0x707086));
         g.drawString(f, foot, px + pw / 2 - f.width(foot) / 2, py + ph - 12, 0xFF707086, false);
         // item tooltip of the hovered card's picture
         if (hover >= 0 && !panel.cards().get(hover).icon().isEmpty()) {
