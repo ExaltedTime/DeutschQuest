@@ -1,4 +1,4 @@
-# The roguelite layer (4.5.0)
+# The roguelite layer (4.6.0)
 
 DeutschQuest is now played as a small roguelite: a **camp** that grows, **expeditions** that are won or lost, and German that is used for **research**, not as an interruption.
 
@@ -7,7 +7,7 @@ DeutschQuest is now played as a small roguelite: a **camp** that grows, **expedi
 1. You live in the **camp**, a dimension of its own (always daylight, no hostile mobs, no weather problems). A new player arrives there on first login, gets a small **starter kit** (stone tools, a bow, leather armour, bread, torches; the boots wait in the storage hall) and a short welcome panel that explains the stations; the old overworld stays untouched.
 2. In the **equipment room** of the storage hall (the smithing table) you choose your **loadout**: the items you put into its window are what goes on the next expedition. The number of slots grows with the camp tier (9, 14, 18, 27, 36).
 3. In the **Einsatzzentrale** (the big house north of the plaza) you prepare and leave: at the **lectern** you research (read the dossier of a target and answer its question for intel, or research enchantments, below), at the **cartography table** next to it you take one of three jobs and leave. (Two blocks, two different screens: nothing in the camp opens the same screen as something else.)
-4. A job is one of the **33 structures of vanilla Minecraft** (below). Each job takes place in the **expedition arena**, one ordinary dimension that ships with the mod: a structure is generated in land nobody has visited, a **world border** fences a small area around it (a few chunks wider than the structure), you land at the edge of that area facing it, and afterwards the arena is wiped (entities removed, border widened, the land itself deleted at the next server start). Only one expedition can be active at a time (single-player).
+4. A job is one of the **33 structures of vanilla Minecraft** (below). Each job takes place in an **expedition arena**, a dimension that ships with the mod (one of three, by where the structure belongs: overworld, Nether or End, see "The three arenas"): a structure is generated in land nobody has visited, a **world border** fences a small area around it (a few chunks wider than the structure), you land at the edge of that area facing it, and afterwards the arena is wiped (entities removed, border widened, the land itself deleted at the next server start). Only one expedition can be active at a time (single-player).
 5. On the expedition **nothing asks you a question**. You carry only the loadout. You need to reach the structure and either open the required number of containers in it (*Beute sichern*) or kill the marked mob (*Jagdziel erlegen*), then go back to the **Rückholstein** where you landed and right-click it. *Beute sichern* has a guaranteed **Expeditionsbeute** chest in the middle of the structure; opening it completes the job. The Rückholstein cannot be broken or blown up. You arrive with a few seconds of strong protection, and no hint, notice or question interrupts you while you are out there.
 6. **Success** (objective done, extracted): all you carry (surviving loadout and loot) goes into the barrels of the **Lagerhalle** (the storage hall; whatever does not fit is handed to you), you get Wissen and reward items, and your own gear from before the expedition is handed back. **Abort** at the stone: same, but no reward. **Death**: everything you took along or found is gone; your own gear and everything in the hall are untouched. Leaving the game mid-expedition does **not** end it: the run is saved and picked up again when you come back (the area is regenerated identically). If the arena data is gone (for instance a copied world), you are sent back to the camp and the expedition is closed without loss of your own gear.
 
@@ -83,8 +83,45 @@ The missions are exactly the vanilla structures, because the danger of the mod s
 The difficulty of a mission has to come from its **main danger**, not from whatever else happens to spawn. In the expedition land:
 
 * **Nothing hostile appears by itself.** Natural spawns, patrols, reinforcements and event spawns of hostile creatures are cancelled, except what the structure itself is known for inside its own box (a desert pyramid's husks, a monument's guardians); spawners, shriekers, eggs and commands work as usual.
-* **Each structure has its guards**, placed in it when the mission starts (the first near the objective, the others further out): a kind of creature, how many, a health and a damage factor, and **effects** (speed, strength, resistance, …). Zombies and skeletons are fire resistant so the sun does not do the guards' work. The hunt target of a job (*Jagdziel*) comes from the same table.
-* **The table is a file you can edit**: `config/deutschquest/threats.json` (written with the defaults on first start; entries you leave out keep their default; a broken file is reported in the log and ignored). An entry looks like `"minecraft:igloo": {"hunt": "minecraft:stray", "natives": true, "guards": [{"type": "minecraft:stray", "count": 4, "health": 1.0, "damage": 1.0, "effects": ["minecraft:slowness:1"]}]}`, effect levels count from 0, and the creatures and effects of any mod can be named by id. No other mod is needed for any of this.
+* **Each structure has its guards**, placed in it when the mission starts (the first near the objective, the others further out), and its **wild groups**, placed outside it in the fenced land (a raiding party that waits at a village, husks that wander near a pyramid). The hunt target of a job (*Jagdziel*) comes from the same table. Zombies and skeletons are fire resistant so the sun does not do the guards' work.
+* **The table is a file you can edit**: `config/deutschquest/threats.json` (written with the defaults on first start; entries you leave out keep their default; a broken file is reported in the log and ignored; a file of an older layout is moved to `threats.v1.json` and replaced, because the defaults grew). A restart of the game (not of the world) reads it again. No other mod is needed for any of this, and the creatures, items, effects and attributes of other mods can be named by id.
+
+### The toolkit: everything that can be said about a creature
+
+A guard (and a wild group, and a minion) is an object with these fields; every field except `type` can be left out:
+
+| Field | Meaning |
+| --- | --- |
+| `type`, `count` | the entity id (`minecraft:zombie`, or any mod's) and how many |
+| `health`, `damage` | factors on max health and attack damage (1.0 = as it is) |
+| `effects` | `"namespace:id"`, `"namespace:id:level"` or `"namespace:id:level:ticks"`; level counts from 0; without ticks the effect lasts as long as the creature lives |
+| `attributes` | `[{"attribute": "minecraft:generic.movement_speed", "mul": 1.3}]`, with `"add": n` or `"set": n` instead of `mul`; an attribute the creature does not have is skipped (and logged) |
+| `equipment` | slot (`mainhand`, `offhand`, `head`, `chest`, `legs`, `feet`) to an item as a command writes it, e.g. `"minecraft:iron_sword{Damage:5,Enchantments:[{id:\"minecraft:sharpness\",lvl:3}]}"`; given gear never drops |
+| `nbt` | anything `/summon` takes, as one string (`"{Silent:1b}"`), merged into the creature before the rest is applied |
+| `name` | a visible name |
+| `drops` | `"vanilla"` (default for guards) or `"none"` (default for minions; also removes the experience) |
+| `loot` | `[{"item": "minecraft:emerald", "min": 1, "max": 3, "chance": 0.5}]`: extra drops |
+| `abilities` | see below |
+
+Wild groups additionally say `groups` (how many clusters), `from` and `to` (the distance in blocks from the structure's middle, clamped to what the fence allows); a group is placed on open ground, never inside the structure and never in the outer twelve blocks of the fence.
+
+**Abilities** (`{"kind": "...", ...}`):
+
+* `summon` `{type, count=1, every=200, delay=every/2, max=3, range=24, bind=true}` plus any field above for the minion (`name`, `health`, `effects`, `equipment`, …; `drops` is `none` unless said): while a player is within `range` blocks, `count` minions of `type` appear next to the summoner every `every` ticks, as long as it has fewer than `max`; with `bind` they vanish when it dies. A minion does not summon itself. This is the mod's own summoner; no other mod is involved or needed.
+* `defend` `{radius=24}`: stays within that distance of the place it was put; a chase ends at the edge and it walks back.
+* `alert` `{radius=24}`: when it notices a player, the other creatures of the mission within the radius notice them too.
+* `ambush` `{radius=8}`: stands motionless until a player comes that close (or it is hurt).
+* `enrage` `{below=0.5, effects, attributes}`: once, when its health falls to that part of the maximum.
+* `onhit` `{effects, ticks=100, chance=1}`: whatever it hits a player with (arrows too) also puts the effects on them.
+* `aura` `{radius=8, effects, ticks=60}`: players within the radius have the effects as long as they stay.
+
+Abilities only react to players who are not in creative or spectator mode, run only while such a player is near, and are kept on the creature itself, so they survive saving and loading. The defaults in `threats.json` use all of them a little (a stronghold skeleton calls silverfish, mineshaft spiders call cave spiders, pyramid husks lie in ambush, a fortress's blazes and wither skeletons guard their place and call each other, ancient-city wither skeletons cloud your sight, end-city endermen rage when hurt, villages and outposts have a raiding party outside); how hard any of it is **is a first guess** until someone has played it.
+
+## The three arenas
+
+Every expedition happens in one of three datapack dimensions that ship with the mod, whichever the structure belongs to: `deutschquest:expedition` (overworld land: the 28 overworld structures), `deutschquest:expedition_nether` (Nether land with its ceiling, lava seas and rock: fortress, bastion remnant, Nether fossil, Nether ruined portal) and `deutschquest:expedition_end` (void with end islands: end city). The generator is the same (`deutschquest:arena`: the dimension's normal terrain, no structure by itself, one structure on demand); the End arena has no dragon fight. The landing place stands on solid ground in all three (in the Nether on a floor between the ceiling and the lava, found by scanning rather than by the surface). Falling into the End's void is death like any other (in a test world an abort). The arenas are wiped like the overworld arena.
+
+If a mod limits where its effects work (a whitelist of dimensions), add these three dimensions to it, or leave it out of them; the mod's own creatures and spawn rules in our dimensions are controlled by the threat table, not by that other mod.
 
 ## Companions: wolves
 
@@ -153,3 +190,5 @@ Not verified in 4.4.0: the wireless terminals bought at tier 4 and 5 and used in
 4.5.0 additions, verified in a real client: the camp at every tier from above and at the gate (the wall grows: spruce fence, cobblestone base, stone-brick wall with towers, battlemented wall with arches, deepslate), the Einsatzzentrale with research lectern and cartography table, the kennel, the hall's equipment room, the panels (all 33 missions, test mode, board, research, campfire at tier 5, kennel, 36-slot equipment), all 33 structures started with their guards, the border experiments in the "The border" section above, the self test, once as a test world and once with survival rules (78 passed, 0 failed each time), `./gradlew test build` (234 tests, 0 failures, 1 skipped).
 Not verified in 4.5.0: a human playing an expedition against the guards (their strength is a first guess), the wolves fighting, natural spawns blocked in a live expedition (rule tested only), the border at an expedition's edge, the Hexerei book (no Hexerei in the pack), the dedicated server, an older world's rebuild, German wording by a native speaker.
 
+4.6.0 additions, verified (test pack, test world, from the log; the creatures acted over real ticks in the lab): all 33 structures started in the arena of their kind with their guards and wild groups (and repeated where the places for the guards had failed: 8 Nether portal ruins, 8 end cities), a fortress and an end city taken up again in their own dimension after a simulated restart, a fall into the End's void ending the run, the toolkit (summoner with its limit and bond, alert, ambush, enrage, defend, aura, onhit, drops and loot: 31 checks of the lab's final run passed; its one failure was a first end city start that found no suitable ground, the second attempt started), the self test as a test world and with survival rules (104 passed, 0 failed each), `./gradlew test build` (240 tests, 0 failures, 1 skipped).
+Not verified in 4.6.0: a human playing any of it (the difficulty of the new defaults is a first guess), survival-mode players against the abilities (the lab used a creative player and a test switch), the abilities of other mods' creatures, abilities after a real restart with creatures saved in a chunk, the End's islands by sight, other mods' dimension whitelists, the dedicated server, German wording by a native speaker. Not measured: how often a first try at an end city finds no ground (it happened once; the player is told to try again). Two earlier lab runs failed the aura check; the likely cause (a blow waking creatures that data had made still) is fixed, and the final run passed, but I did not see which blow it was.

@@ -34,6 +34,7 @@ public class DeutschQuest {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         MinecraftForge.EVENT_BUS.register(new Events());
         MinecraftForge.EVENT_BUS.register(new dev.deutschquest.rogue.RogueEvents());
+        MinecraftForge.EVENT_BUS.register(new dev.deutschquest.rogue.Abilities());
         MinecraftForge.EVENT_BUS.register(new dev.deutschquest.rogue.StorageLock());
         MinecraftForge.EVENT_BUS.register(new Moments());
         MinecraftForge.EVENT_BUS.register(new Fishing());

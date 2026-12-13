@@ -16,35 +16,55 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.LevelResource;
 
 /**
- * The two dimensions of the mod. Both are ordinary data-pack dimensions (data/deutschquest/dimension/*.json): the camp, which is kept, and the expedition
- * dimension, where one mission at a time is set up in untouched land and wiped afterwards. Nothing is created while the game runs.
+ * The dimensions of the mod. All are ordinary data-pack dimensions (data/deutschquest/dimension/*.json): the camp, which is kept, and three expedition dimensions
+ * (one each for a structure of the Overworld, the Nether and the End), where one mission at a time is set up in untouched land and wiped afterwards. Nothing is
+ * created while the game runs, and a dimension nobody is in holds no chunks.
  */
 public final class Dims {
     public static final String NS = "deutschquest";
     public static final ResourceKey<Level> CAMP = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(NS, "camp"));
     public static final ResourceKey<Level> ARENA = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(NS, "expedition"));
+    public static final ResourceKey<Level> ARENA_NETHER = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(NS, "expedition_nether"));
+    public static final ResourceKey<Level> ARENA_END = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(NS, "expedition_end"));
+    /** The expedition dimensions, Overworld first. */
+    public static final java.util.List<ResourceKey<Level>> ARENAS = java.util.List.of(ARENA, ARENA_NETHER, ARENA_END);
 
     private static final String MARKER = "dq_run_open";
 
     private Dims() {}
 
-    /** Notes in the arena's folder that a run is open (its land must survive a restart) or that none is. */
-    public static void mark(MinecraftServer server, boolean open) {
-        Path f = DimensionType.getStorageFolder(ARENA, server.getWorldPath(LevelResource.ROOT)).resolve(MARKER);
-        try {
-            if (open) {
-                Files.createDirectories(f.getParent());
-                Files.writeString(f, "open");
-            } else {
-                Files.deleteIfExists(f);
+    /** The expedition dimension for a structure of that realm: it is generated in the dimension it comes from. */
+    public static ResourceKey<Level> arenaOf(Vanilla.Realm realm) {
+        return switch (realm) {
+            case NETHER -> ARENA_NETHER;
+            case END -> ARENA_END;
+            default -> ARENA;
+        };
+    }
+
+    /** Notes in the folder of an arena that a run is open (its land must survive a restart), or, with {@code open} false, that none is (in all arenas). */
+    public static void mark(MinecraftServer server, ResourceKey<Level> arena, boolean open) {
+        for (ResourceKey<Level> k : ARENAS) {
+            if (open && !k.equals(arena)) {
+                continue;
             }
-        } catch (IOException e) {
-            DeutschQuest.LOGGER.warn("[rogue] could not update {}: {}", f, e.toString());
+            Path f = DimensionType.getStorageFolder(k, server.getWorldPath(LevelResource.ROOT)).resolve(MARKER);
+            try {
+                if (open) {
+                    Files.createDirectories(f.getParent());
+                    Files.writeString(f, "open");
+                } else {
+                    Files.deleteIfExists(f);
+                }
+            } catch (IOException e) {
+                DeutschQuest.LOGGER.warn("[rogue] could not update {}: {}", f, e.toString());
+            }
         }
     }
 
+    /** True for one of the expedition dimensions. */
     public static boolean isRun(ResourceKey<Level> k) {
-        return ARENA.equals(k);
+        return ARENAS.contains(k);
     }
 
     /** True if the block getter is a level in one of our dimensions. */
@@ -58,10 +78,12 @@ public final class Dims {
      */
     public static void scrub(MinecraftServer server) {
         Path root = server.getWorldPath(LevelResource.ROOT);
-        Path arena = DimensionType.getStorageFolder(ARENA, root);
-        Path ns = arena.getParent();
-        if (!Files.exists(arena.resolve(MARKER))) { // an open run keeps its land
-            deleteTree(arena);
+        Path ns = DimensionType.getStorageFolder(ARENA, root).getParent();
+        for (ResourceKey<Level> k : ARENAS) {
+            Path arena = DimensionType.getStorageFolder(k, root);
+            if (!Files.exists(arena.resolve(MARKER))) { // an open run keeps its land
+                deleteTree(arena);
+            }
         }
         if (ns != null && Files.isDirectory(ns)) {
             try (Stream<Path> s = Files.list(ns)) {

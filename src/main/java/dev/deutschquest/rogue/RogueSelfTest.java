@@ -206,7 +206,7 @@ public final class RogueSelfTest {
             }
         }
         String goal = hunt ? "target " + st.targetType + (st.target != null && arena.getEntity(st.target) != null ? " loaded" : " MISSING") : "chest " + (st.cache != null && arena.getBlockState(st.cache).is(net.minecraft.world.level.block.Blocks.CHEST) ? "ok" : "MISSING");
-        String line = "[rogue-trial] " + id + " ok in " + ms + " ms: tier " + site.tier() + ", box " + st.box.getXSpan() + "x" + st.box.getYSpan() + "x" + st.box.getZSpan() + ", border " + (int) (2 * st.half)
+        String line = "[rogue-trial] " + id + " ok in " + ms + " ms in " + st.key.location().getPath() + ", landing " + st.extract.toShortString() + " (" + arena.getBlockState(st.extract.below()).getBlock().getDescriptionId() + "): tier " + site.tier() + ", box " + st.box.getXSpan() + "x" + st.box.getYSpan() + "x" + st.box.getZSpan() + ", border " + (int) (2 * st.half)
                 + ", " + goal + ", guards " + kinds + " (" + outside + " outside the structure, " + fx + " with effects)" + (TestMode.on() ? ", recall item" : "");
         Missions.quiet = true;
         int kennel = d.of(p.getUUID()).wolves; // (the run ends in the same moment it began, so no wolf can have come back: the kennel is left as it was)
@@ -217,6 +217,134 @@ public final class RogueSelfTest {
             d.of(p.getUUID()).wolves = kennel;
         }
         return line;
+    }
+
+    /**
+     * The creature toolkit as far as it can be checked within one tick (creatures added in this tick cannot be found by queries yet, and nothing ticks): how a creature is
+     * made from its description, summoning with the limit and the bond, the events of the abilities as the game posts them, the lists of drops, the three arenas, and the
+     * wild groups of the mission that has just begun. What needs time (the creatures seeing, calling, waking, walking back) is checked by {@link RogueLab}.
+     */
+    private static void toolkit(ServerPlayer p, net.minecraft.server.level.ServerLevel arena, Missions.Run run) {
+        var forge = net.minecraftforge.common.MinecraftForge.EVENT_BUS;
+        Abilities.anyPlayer = true;
+        try {
+            // a creature made from a rich description
+            var rich = new Threats.Guard("minecraft:zombie", 1, 2.0, 1.5, List.of("minecraft:speed:1:600"), List.of(new Threats.Attr("minecraft:generic.armor", "add", 6), new Threats.Attr("minecraft:generic.follow_range", "set", 48),
+                    new Threats.Attr("minecraft:generic.flying_speed", "mul", 2)), java.util.Map.of("mainhand", "minecraft:iron_sword{Damage:5}", "head", "minecraft:iron_helmet", "wrist", "minecraft:stick"), "{Silent:1b}", "Wächter", "none",
+                    List.of(new Threats.Loot("minecraft:emerald", 1, 3, 1.0)), List.of(Threats.ab("aura", "radius", 6, "effects", List.of("minecraft:darkness:0:100")), Threats.ab("enrage", "below", 0.5, "effects", List.of("minecraft:strength:1"))));
+            var at = p.blockPosition();
+            var z = Threats.create(arena, rich, at, false);
+            check(z != null && z.getMaxHealth() > 39.9 && z.getHealth() > 39.9, "the health multiplier is applied and the creature starts full (" + (z == null ? "-" : z.getHealth() + "/" + z.getMaxHealth()) + ")");
+            check(z != null && z.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) >= 5.99 && Math.abs(z.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE) - 48) < 6.5, // (vanilla gives every creature a random follow-range bonus of up to about 11 % of its base)
+                    "attributes can be added and set (armor " + (z == null ? "-" : z.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)) + " of 2 + 6, follow range "
+                            + (z == null ? "-" : z.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE)) + " of 48)");
+            check(z != null && z.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND).is(Items.IRON_SWORD) && z.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND).getDamageValue() == 5
+                    && z.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET), "equipment is put on, with its own NBT");
+            check(z != null && z.isSilent() && z.hasCustomName() && "Wächter".equals(z.getCustomName().getString()), "NBT and name are applied");
+            var sp = z == null ? null : z.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED);
+            check(sp != null && sp.getAmplifier() == 1 && sp.getDuration() > 500 && sp.getDuration() <= 600, "an effect with a level and a duration");
+            check(z != null && z.getTags().contains("dq_guard") && z.getTags().contains(Abilities.NO_DROPS) && z.getTags().contains(Abilities.TAG) && z.isPersistenceRequired() && !z.getPersistentData().getString(Abilities.LOOT).isEmpty(), "the creature is marked as a guard that drops nothing of its own");
+            check(z != null && Abilities.read(z).size() == 2 && Abilities.read(z).get(0).kind().equals("aura") && Abilities.read(z).get(1).num("below", 0) == 0.5, "its abilities are stored in it and read back");
+            check(Threats.create(arena, new Threats.Guard("minecraft:no_such_thing", 1, 1, 1, List.of()), at, false) == null, "an unknown creature is refused, not a crash");
+
+            // enraging: once, at the health the spec says
+            if (z != null) {
+                z.moveTo(p.getX(), p.getY(), p.getZ());
+                Abilities.step(z, 5_000_000L);
+                check(!z.getTags().contains(Abilities.ENRAGED), "a healthy creature is not enraged");
+                z.setHealth(z.getMaxHealth() * 0.4f);
+                Abilities.step(z, 5_000_005L);
+                check(z.getTags().contains(Abilities.ENRAGED) && z.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "a wounded creature is enraged and gets its effect");
+                // what it drops
+                var drops = new ArrayList<net.minecraft.world.entity.item.ItemEntity>();
+                drops.add(new net.minecraft.world.entity.item.ItemEntity(arena, z.getX(), z.getY(), z.getZ(), new ItemStack(Items.ROTTEN_FLESH, 2)));
+                drops.add(new net.minecraft.world.entity.item.ItemEntity(arena, z.getX(), z.getY(), z.getZ(), new ItemStack(Items.IRON_SWORD)));
+                forge.post(new net.minecraftforge.event.entity.living.LivingDropsEvent(z, arena.damageSources().generic(), drops, 0, false));
+                int emeralds = drops.stream().filter(i -> i.getItem().is(Items.EMERALD)).mapToInt(i -> i.getItem().getCount()).sum();
+                check(drops.stream().noneMatch(i -> i.getItem().is(Items.ROTTEN_FLESH) || i.getItem().is(Items.IRON_SWORD)) && emeralds >= 1 && emeralds <= 3, "the drops are replaced by the list (" + emeralds + " emeralds, " + drops.size() + " stacks)");
+                var xp = new net.minecraftforge.event.entity.living.LivingExperienceDropEvent(z, p, 7);
+                forge.post(xp);
+                check(xp.getDroppedExperience() == 0, "a creature that drops nothing gives no experience either");
+                z.discard();
+            }
+
+            // the hit that carries an effect (posted as the game posts it)
+            var biter = Threats.create(arena, new Threats.Guard("minecraft:spider", 1, 1, 1, List.of()).withAbilities(Threats.ab("onhit", "effects", List.of("minecraft:poison:0:100"), "chance", 1.0)), at, false);
+            if (biter != null) {
+                p.removeEffect(net.minecraft.world.effect.MobEffects.POISON);
+                forge.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(p, arena.damageSources().mobAttack(biter), 2f));
+                check(p.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "a creature with the onhit ability poisons what it hits");
+                p.removeEffect(net.minecraft.world.effect.MobEffects.POISON);
+                forge.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(p, arena.damageSources().fall(), 2f));
+                check(!p.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "a hit from something else does not");
+                biter.discard();
+            }
+
+            // a blow wakes a lying ambusher, but not a creature that is still only because its data says so
+            var lying = Threats.create(arena, new Threats.Guard("minecraft:zombie", 1, 1, 1, List.of()).withAbilities(Threats.ab("ambush", "radius", 8)), at, false);
+            var statue = Threats.create(arena, new Threats.Guard("minecraft:wither_skeleton", 1, 1, 1, List.of(), List.of(), java.util.Map.of(), "{NoAI:1b}", "", "vanilla", List.of(),
+                    List.of(Threats.ab("aura", "radius", 12, "effects", List.of("minecraft:darkness:0:100")))), at, false);
+            if (lying != null && statue != null) {
+                arena.addFreshEntity(lying); // an ambusher is made still when it joins the level
+                arena.addFreshEntity(statue);
+                check(lying.isNoAi() && statue.isNoAi(), "the ambusher and the still creature both start without will");
+                forge.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(statue, arena.damageSources().generic(), 1f));
+                forge.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(lying, arena.damageSources().generic(), 1f));
+                check(!lying.isNoAi() && lying.getTags().contains(Abilities.AWAKE), "a blow wakes the ambusher");
+                check(statue.isNoAi() && !statue.getTags().contains(Abilities.AWAKE), "a blow does not wake a creature that has no ambush ability");
+            }
+            if (lying != null) {
+                lying.discard();
+            }
+            if (statue != null) {
+                statue.discard();
+            }
+
+            // a summoner: the limit, the minions' marks, and the bond
+            var boss = Threats.create(arena, new Threats.Guard("minecraft:skeleton", 1, 1, 1, List.of()).withAbilities(Threats.ab("summon", "type", "minecraft:silverfish", "count", 5, "every", 100, "delay", 10, "max", 2, "range", 30, "name", "Helfer",
+                    "abilities", com.google.gson.JsonParser.parseString("[{\"kind\":\"summon\",\"type\":\"minecraft:zombie\"},{\"kind\":\"alert\",\"radius\":8}]"))), at, false);
+            if (boss != null) {
+                boss.moveTo(p.getX(), p.getY(), p.getZ());
+                long t = 9_000_000L;
+                Abilities.step(boss, t); // starts the clock
+                check(Abilities.minionsOf(boss) == 0, "nothing is summoned before the delay");
+                Abilities.step(boss, t + 5);
+                check(Abilities.minionsOf(boss) == 0, "still nothing within the delay");
+                Abilities.step(boss, t + 11);
+                int made = Abilities.minionsOf(boss);
+                check(made >= 1 && made <= 2, "the summoner called minions (" + made + ", count 5 but at most 2)");
+                Abilities.step(boss, t + 11 + 100);
+                check(Abilities.minionsOf(boss) <= 2, "it never has more than its maximum");
+                var owned = Abilities.minionsOf(boss);
+                check(owned >= 1, "its minions are counted as its own");
+                forge.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(boss, arena.damageSources().generic()));
+                check(Abilities.minionsOf(boss) == 0, "when the summoner dies, its minions are gone");
+                boss.discard();
+            }
+        } finally {
+            Abilities.anyPlayer = false;
+        }
+
+        // the three arenas
+        check(Dims.ARENAS.size() == 3 && Dims.ARENAS.stream().allMatch(k -> p.server.getLevel(k) != null), "the overworld, nether and end arenas all exist");
+        var nether = p.server.getLevel(Dims.ARENA_NETHER);
+        var end = p.server.getLevel(Dims.ARENA_END);
+        check(nether != null && Ground.roofed(nether) && !Ground.roofed(arena), "the nether arena has a ceiling, the overworld arena has not");
+        check(end != null && end.getDragonFight() == null, "the end arena has no dragon fight of its own");
+        check(Dims.arenaOf(Vanilla.Realm.NETHER).equals(Dims.ARENA_NETHER) && Dims.arenaOf(Vanilla.Realm.END).equals(Dims.ARENA_END) && Dims.arenaOf(Vanilla.Realm.OVERWORLD).equals(Dims.ARENA), "each realm has its own arena");
+
+        // the wild groups of the pyramid, set down outside it and inside the fence
+        var wild = Threats.lastWild;
+        int planned = Threats.plan("minecraft:desert_pyramid").wild().stream().mapToInt(w -> w.groups() * w.mob().count()).sum();
+        check(planned > 0 && wild.size() >= planned / 2 && wild.size() <= planned, "the pyramid's wild groups were set down (" + wild.size() + " of " + planned + ")");
+        boolean outsideBox = true;
+        boolean insideFence = true;
+        for (var spot : wild) {
+            outsideBox &= !run.box.inflatedBy(8).isInside(spot);
+            insideFence &= Math.abs(spot.getX() + 0.5 - (run.center.getX() + 0.5)) <= run.half - 8 && Math.abs(spot.getZ() + 0.5 - (run.center.getZ() + 0.5)) <= run.half - 8;
+        }
+        check(outsideBox && insideFence, "they stand outside the structure and well inside the fence");
+        check(wild.stream().allMatch(w -> w.distSqr(run.extract) >= 27 * 27), "none of them stands where the player lands");
     }
 
     public static String run(ServerPlayer p) {
@@ -275,7 +403,7 @@ public final class RogueSelfTest {
         check(s1 != null && !r.run.isEmpty(), "the run is saved in the player's record");
         // the structure's guards, and nothing else that appears by itself
         var plan = Threats.plan("minecraft:desert_pyramid");
-        int planned = plan.guards().stream().mapToInt(Threats.Guard::count).sum();
+        int planned = plan.guards().stream().mapToInt(Threats.Guard::count).sum() + plan.wild().stream().mapToInt(w -> w.groups() * w.mob().count()).sum(); // (the wild groups are guards too)
         List<net.minecraft.world.entity.Entity> guards = new ArrayList<>();
         List<net.minecraft.world.entity.animal.Wolf> wolves = new ArrayList<>();
         for (var e : arena.getAllEntities()) {
@@ -295,13 +423,16 @@ public final class RogueSelfTest {
                 && !Threats.blocks(zombie, net.minecraft.world.entity.MobSpawnType.SPAWNER, 0, 70, 0)
                 && !Threats.blocks(zombie, net.minecraft.world.entity.MobSpawnType.COMMAND, 0, 70, 0)
                 && !Threats.blocks(cow, net.minecraft.world.entity.MobSpawnType.NATURAL, 5000, 70, 5000), "hostile creatures that appear by themselves are stopped, peaceful ones and spawner or command ones are not");
-        check(wolves.size() == 2 && wolves.stream().allMatch(w -> p.getUUID().equals(w.getOwnerUUID())), "the two wolves came along and are tame (" + wolves.size() + ")");
+        // (a wolf set down in a chunk that does not tick yet cannot be found by a query in this tick: the log line of the start says how many were placed)
+        check(!wolves.isEmpty() && wolves.size() <= 2 && wolves.stream().allMatch(w -> p.getUUID().equals(w.getOwnerUUID())), "the wolves that can be found came along and are tame (" + wolves.size() + " of 2)");
         check(r.wolvesAway == 2, "the kennel knows two wolves are away");
+        toolkit(p, arena, s1);
         boolean recall = false;
         for (ItemStack it : p.getInventory().items) {
             recall |= TestMode.isRecall(it);
         }
         check(recall == TestMode.on(), "the recall item is carried exactly in test mode");
+        final int wolvesSeen = wolves.size();
         if (!wolves.isEmpty()) {
             wolves.get(0).kill(); // one wolf does not come home
         }
@@ -318,7 +449,7 @@ public final class RogueSelfTest {
         check(has(p, Items.COBBLESTONE) && !has(p, Items.IRON_SWORD) && !has(p, Items.DIAMOND), "camp gear is back, loadout and loot are gone");
         check(p.getHealth() > 0 && !p.isDeadOrDying(), "the player is alive");
         check(r.mission.isEmpty() && r.deaths == deaths0 + (TestMode.on() ? 0 : 1), TestMode.on() ? "the mission is closed, and a death in a test world is an abort (not counted)" : "the mission is closed and counted as a death");
-        check(r.wolves == 1 && r.wolvesAway == 0, "the wolf that died is gone from the kennel, the other came home (" + r.wolves + ")");
+        check(r.wolves == wolvesSeen - 1 && r.wolvesAway == 0, "the wolf that died is gone from the kennel, the others that were found came home (" + r.wolves + " of " + wolvesSeen + " found)");
         d.tier = tier0;
         check(Gifts.isHandbook("patchouli:guide_book") && !Gifts.isHandbook("minecraft:book"), "guide books are recognised");
         check(Stash.count(p.server, Items.DIAMOND) == (TestMode.on() ? 3 : 0), TestMode.on() ? "in a test world nothing is lost: the loot of the failed run is in the hall" : "the loot of a failed run is not in the hall");

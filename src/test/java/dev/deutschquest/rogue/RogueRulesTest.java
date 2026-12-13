@@ -141,6 +141,120 @@ class RogueRulesTest {
     }
 
     @Test
+    void theToolkitFieldsSurviveTheFile() {
+        String text = "{\"minecraft:igloo\":{\"guards\":[{\"type\":\"minecraft:zombie\",\"count\":2,\"health\":2.5,\"damage\":1.5,\"effects\":[\"minecraft:speed:1:600\"],"
+                + "\"attributes\":[{\"attribute\":\"minecraft:generic.movement_speed\",\"mul\":1.3},{\"attribute\":\"minecraft:generic.armor\",\"add\":6},{\"attribute\":\"minecraft:generic.follow_range\",\"set\":48}],"
+                + "\"equipment\":{\"mainhand\":\"minecraft:iron_sword{Damage:5}\",\"head\":\"minecraft:iron_helmet\"},\"nbt\":\"{CanPickUpLoot:0b}\",\"name\":\"Wächter\",\"drops\":\"none\","
+                + "\"loot\":[{\"item\":\"minecraft:emerald\",\"min\":1,\"max\":3,\"chance\":0.5}],"
+                + "\"abilities\":[{\"kind\":\"summon\",\"type\":\"minecraft:silverfish\",\"count\":2,\"every\":300,\"max\":5,\"effects\":[\"minecraft:speed\"]},{\"kind\":\"aura\",\"radius\":6,\"effects\":[\"minecraft:darkness:0:100\"]}]}],"
+                + "\"wild\":[{\"type\":\"minecraft:pillager\",\"count\":3,\"groups\":2,\"from\":40,\"to\":80,\"abilities\":[{\"kind\":\"alert\",\"radius\":30}]}]}}";
+        Map<String, Threats.Plan> merged = Threats.merge(Threats.defaults(), JsonParser.parseString(text).getAsJsonObject());
+        Threats.Guard z = merged.get("minecraft:igloo").guards().get(0);
+        assertEquals(2.5, z.health());
+        assertEquals(List.of(new Threats.Attr("minecraft:generic.movement_speed", "mul", 1.3), new Threats.Attr("minecraft:generic.armor", "add", 6), new Threats.Attr("minecraft:generic.follow_range", "set", 48)), z.attributes());
+        assertEquals("minecraft:iron_sword{Damage:5}", z.equipment().get("mainhand"));
+        assertEquals("{CanPickUpLoot:0b}", z.nbt());
+        assertEquals("Wächter", z.name());
+        assertEquals("none", z.drops());
+        assertEquals(new Threats.Loot("minecraft:emerald", 1, 3, 0.5), z.loot().get(0));
+        assertEquals(2, z.abilities().size());
+        assertEquals("summon", z.abilities().get(0).kind());
+        assertEquals("minecraft:silverfish", z.abilities().get(0).str("type", ""));
+        assertEquals(5, z.abilities().get(0).integer("max", 3));
+        assertEquals(300, z.abilities().get(0).integer("every", 200));
+        assertEquals(List.of("minecraft:speed"), z.abilities().get(0).strings("effects"));
+        assertEquals(1, merged.get("minecraft:igloo").wild().size());
+        Threats.Wild w = merged.get("minecraft:igloo").wild().get(0);
+        assertEquals(3, w.mob().count());
+        assertEquals(2, w.groups());
+        assertEquals(40, w.from());
+        assertEquals(80, w.to());
+        assertEquals("alert", w.mob().abilities().get(0).kind());
+        // and what was read is written out the same way
+        Map<String, Threats.Plan> again = Threats.merge(Map.of(), JsonParser.parseString(Threats.toJson(merged)).getAsJsonObject());
+        assertEquals(merged.get("minecraft:igloo"), again.get("minecraft:igloo"));
+        // a wild group that the file leaves out of a structure keeps the default's
+        assertEquals(Threats.defaults().get("minecraft:desert_pyramid").wild(), merged.get("minecraft:desert_pyramid").wild());
+    }
+
+    @Test
+    void theDefaultsUseTheToolkitCorrectly() {
+        int abilities = 0;
+        for (var e : Threats.defaults().entrySet()) {
+            List<Threats.Guard> all = new java.util.ArrayList<>(e.getValue().guards());
+            for (Threats.Wild w : e.getValue().wild()) {
+                all.add(w.mob());
+                assertTrue(w.groups() >= 1 && w.groups() <= 4, e.getKey());
+                assertTrue(w.from() >= 20 && w.from() <= w.to() && w.to() <= 140, e.getKey() + ": " + w.from() + ".." + w.to());
+                assertTrue(w.mob().count() >= 1 && w.mob().count() <= 6, e.getKey());
+            }
+            for (Threats.Guard g : all) {
+                for (String slot : g.equipment().keySet()) {
+                    assertTrue(Threats.SLOTS.contains(slot), e.getKey() + ": " + slot);
+                }
+                for (Threats.Attr a : g.attributes()) {
+                    assertTrue(a.attribute().startsWith("minecraft:generic.") && Set.of("mul", "add", "set").contains(a.op()), e.getKey() + ": " + a);
+                }
+                assertTrue(Set.of("vanilla", "none").contains(g.drops()), e.getKey());
+                for (Threats.Ability a : g.abilities()) {
+                    abilities++;
+                    assertTrue(Threats.KINDS.contains(a.kind()), e.getKey() + ": " + a.kind());
+                    for (String fx : a.strings("effects")) {
+                        assertNotNull(Threats.parseFx(fx), e.getKey() + ": " + fx);
+                    }
+                    if (a.kind().equals("summon")) {
+                        assertTrue(a.str("type", "").startsWith("minecraft:"), e.getKey());
+                        assertTrue(a.integer("max", 3) >= 1 && a.integer("max", 3) <= 8 && a.integer("count", 1) <= 4, e.getKey());
+                        assertTrue(a.integer("every", 200) >= 100, e.getKey() + ": a summoner that is too fast");
+                    }
+                    if (a.args().has("radius")) {
+                        assertTrue(a.integer("radius", 0) >= 4 && a.integer("radius", 0) <= 48, e.getKey());
+                    }
+                }
+            }
+        }
+        assertTrue(abilities >= 10, "the defaults show what the toolkit does (" + abilities + ")");
+    }
+
+    @Test
+    void effectsCanSayHowLong() {
+        Threats.Fx f = Threats.parseFx("minecraft:slowness:1:200");
+        assertEquals(new Threats.Fx("minecraft:slowness", 1, 200), f);
+        assertEquals(new Threats.Fx("minecraft:speed", 0, -1), Threats.parseFx("minecraft:speed"));
+        assertNull(Threats.parseFx("minecraft:speed:1:soon"));
+        assertNull(Threats.parseFx("a:b:1:2:3"));
+    }
+
+    @Test
+    void aValueOfTheWrongKindIsTakenAsNotSaid() {
+        Threats.Ability a = new Threats.Ability("summon", JsonParser.parseString("{\"max\":\"many\",\"every\":[1],\"range\":{},\"effects\":[{}],\"type\":\"minecraft:silverfish\"}").getAsJsonObject());
+        assertEquals(3, a.integer("max", 3));
+        assertEquals(200, a.integer("every", 200));
+        assertEquals(24.0, a.num("range", 24.0));
+        assertTrue(a.strings("effects").isEmpty());
+        assertEquals("minecraft:silverfish", a.str("type", ""));
+        assertEquals("none", a.str("drops", "none"));
+    }
+
+    @Test
+    void anOldFileIsToldFromANewOne() {
+        assertEquals(1, Threats.versionOf(JsonParser.parseString("{\"minecraft:igloo\":{}}").getAsJsonObject()));
+        assertEquals(Threats.VERSION, Threats.versionOf(JsonParser.parseString(Threats.toJson(Threats.defaults())).getAsJsonObject()));
+        assertEquals(1, Threats.versionOf(null));
+        // the version entry is not a structure
+        assertEquals(Threats.defaults().size(), Threats.merge(Threats.defaults(), JsonParser.parseString("{\"_version\":2}").getAsJsonObject()).size());
+    }
+
+    @Test
+    void netherAndEndStructuresAreGuardedByTheirOwnKind() {
+        Set<String> nether = Set.of("minecraft:fortress", "minecraft:bastion_remnant", "minecraft:nether_fossil", "minecraft:ruined_portal_nether");
+        for (Vanilla.Site s : Vanilla.ALL) {
+            Vanilla.Realm want = nether.contains(s.id()) ? Vanilla.Realm.NETHER : s.id().equals("minecraft:end_city") ? Vanilla.Realm.END : Vanilla.Realm.OVERWORLD;
+            assertEquals(want, s.realm(), s.id());
+        }
+    }
+
+    @Test
     void nothingToMergeKeepsTheDefaults() {
         assertEquals(Threats.defaults(), Threats.merge(Threats.defaults(), null));
     }

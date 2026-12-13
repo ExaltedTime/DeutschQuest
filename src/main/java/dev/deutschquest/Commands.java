@@ -252,6 +252,29 @@ public final class Commands {
                     DeutschQuest.LOGGER.info(r);
                     return 1;
                 })))
+                .then(literal("lab").then(net.minecraft.commands.Commands.argument("step", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                    if (System.getProperty("dq.test") == null) {
+                        ctx.getSource().sendFailure(Component.literal("Only with -Ddq.test=true"));
+                        return 0;
+                    }
+                    var p = player(ctx);
+                    String r = switch (com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "step")) {
+                        case "start" -> dev.deutschquest.rogue.RogueLab.start(p);
+                        case "poke" -> dev.deutschquest.rogue.RogueLab.poke(p);
+                        case "check" -> dev.deutschquest.rogue.RogueLab.check(p);
+                        case "kill" -> dev.deutschquest.rogue.RogueLab.kill();
+                        case "check2" -> dev.deutschquest.rogue.RogueLab.check2();
+                        case "clean" -> dev.deutschquest.rogue.RogueLab.clean(p);
+                        case "resume_nether" -> dev.deutschquest.rogue.RogueLab.resume(p, "minecraft:fortress");
+                        case "resume_end" -> dev.deutschquest.rogue.RogueLab.resume(p, "minecraft:end_city");
+                        case "void" -> dev.deutschquest.rogue.RogueLab.voidStart(p);
+                        case "voidcheck" -> dev.deutschquest.rogue.RogueLab.voidCheck(p);
+                        default -> "[rogue-lab] steps: start, poke, check, kill, check2, clean, resume_nether, resume_end, void, voidcheck";
+                    };
+                    ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+                    DeutschQuest.LOGGER.info(r);
+                    return 1;
+                })))
                 .then(literal("ui").then(net.minecraft.commands.Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
                     var p = player(ctx);
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());

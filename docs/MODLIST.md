@@ -21,7 +21,6 @@ This is the modpack DeutschQuest is developed against (Forge 1.20.1). Other mods
 | Born in Chaos / Cataclysm / Mowzie's Mobs / Dungeon Crawl / Artifacts | 1.7.5 / 3.31 / 1.8.2 / 2.3.15 / see jar | yes | yes | filtered, see `docs/INTEGRATIONS.md` | |
 | Sophisticated Backpacks / Storage | 3.26 / 1.5 | 52 / 59 names | - | - | the storage report reads their item handlers |
 | Waystones (+ Balm) | 14.1.21 | 29 names | - | - | teleport requires a correct answer |
-| Summoners | 1.0.1 | not needed | - | all blocked (`summoners:*`) | minion mod: its mobs bring their own helpers, which would multiply a punishment |
 
 ## Everything else in the list
 
@@ -51,7 +50,7 @@ The chapters follow the **current** mod list (checked again for 3.5.1: mods that
 
 **In the list but without a chapter:**
 * Libraries, performance, map, enchantment-helper and quality-of-life mods (Lootintegrations, Waystones with its own integration, Jade, and the rest) add nothing to learn from.
-* Legendary Creatures, Opposing Force (its three advancements do not load in the game), Summoners and Easy Villagers add mobs or tweaks only; their names are covered in `compat/`.
+* Legendary Creatures, Opposing Force (its three advancements do not load in the game) and Easy Villagers add mobs or tweaks only; their names are covered in `compat/`.
 * **No jar available, so no data:** Curse Spells, Cosmic Entropy, Frozen Dominion, God Wand, Masik's Puzzle Dungeon, Oceanic Realms, Summonity, Celestial Core / Enchantments and Cult of Azazel: Wrath of Paimon (CurseForge-only or no version for 1.20.1 found). Their quests and names could be added when their ids are known.
 * Scorched Guns needs Framework, which is CurseForge-only, so its chapter (and its 115 advancement ids) was **not** checked on a running server.
 

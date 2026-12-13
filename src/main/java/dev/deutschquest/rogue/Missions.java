@@ -266,6 +266,17 @@ public final class Missions {
 
     // ------------------------------------------------------------------ starting
 
+    /** True while somebody is in one of the expedition dimensions. */
+    private static boolean busy(MinecraftServer server) {
+        for (ResourceKey<Level> k : Dims.ARENAS) {
+            ServerLevel l = server.getLevel(k);
+            if (l != null && !l.players().isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Starts an expedition. Returns an error text in German, or null on success. */
     public static String start(ServerPlayer p, Offer o) {
         MinecraftServer server = p.server;
@@ -277,11 +288,13 @@ public final class Missions {
         if (!Camp.inCamp(p.level())) {
             return "Aufbrechen kannst du nur vom Lager aus.";
         }
-        ServerLevel arena = server.getLevel(Dims.ARENA);
+        Vanilla.Site site = Vanilla.byId(o.site());
+        ResourceKey<Level> runKey = Dims.arenaOf(site == null ? Vanilla.Realm.OVERWORLD : site.realm()); // a structure is generated in the dimension it comes from
+        ServerLevel arena = server.getLevel(runKey);
         if (arena == null) {
             return "Das Expeditionsgebiet fehlt. Ist das Datenpaket des Mods geladen?";
         }
-        if (!RUNS.isEmpty() || !arena.players().isEmpty()) {
+        if (!RUNS.isEmpty() || busy(server)) {
             return "Das Expeditionsgebiet ist gerade belegt. Warte, bis die andere Expedition zu Ende ist.";
         }
         ResourceLocation rl = ResourceLocation.tryParse(o.site());
@@ -293,7 +306,7 @@ public final class Missions {
         d.setDirty();
         Run st = new Run();
         st.player = p.getUUID();
-        st.key = Dims.ARENA;
+        st.key = runKey;
         st.offer = o;
         st.intel = r.intel.getOrDefault(o.site(), 0);
         try {
@@ -316,6 +329,7 @@ public final class Missions {
             placeCache(arena, st);
         }
         int guards = Threats.place(arena, o.site(), o.tier(), standSpots(arena, st, guardCount(o.site())));
+        int wild = Threats.placeWild(arena, o.site(), st.box, st.center, st.half, st.extract);
 
         // what the player brings: only the loadout; everything else stays safe in camp
         r.away = p.getInventory().save(new ListTag());
@@ -337,12 +351,12 @@ public final class Missions {
         p.getFoodData().setSaturation(20f);
         p.removeAllEffects();
         if (st.intel >= 1 || d.tier >= 4) {
-            giveCompass(p, Dims.ARENA, st.center);
+            giveCompass(p, st.key, st.center);
         }
         buildExtraction(arena, st);
         RUNS.put(p.getUUID(), st);
         persist(p, st);
-        Dims.mark(server, true);
+        Dims.mark(server, st.key, true);
         TELEPORTING.add(p.getUUID());
         try {
             p.teleportTo(arena, st.extract.getX() + 0.5, st.extract.getY() + 1, st.extract.getZ() + 0.5, st.facing, 5f);
@@ -353,7 +367,7 @@ public final class Missions {
         arrive(p);
         int wolves = Companions.bring(p, arena, st);
         later(p, 3, () -> brief(p, st));
-        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}, {} guards, {} wolves", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half, guards, wolves);
+        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}, {} guards, {} outside, {} wolves", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half, guards, wild, wolves);
         return null;
     }
 
@@ -391,7 +405,7 @@ public final class Missions {
         if (start == null) {
             return "Für dieses Ziel wurde kein passendes Gelände gefunden. Versuche es noch einmal.";
         }
-        ArenaGenerator.plan(new ArenaGenerator.Plan(structure, start));
+        ArenaGenerator.plan(gen, new ArenaGenerator.Plan(structure, start));
         st.startChunk = start.getChunkPos();
         st.box = start.getBoundingBox();
         st.center = st.box.getCenter();
@@ -422,32 +436,36 @@ public final class Missions {
         }
     }
 
-    /** The landing place: on the ground near the edge of the fenced area, facing the structure. */
+    /**
+     * The landing place: on the ground near the edge of the fenced area, facing the structure. Where the edge has no ground (the void between End islands, a roofed
+     * Nether column with no floor) the search moves inwards, ring by ring, until it finds some.
+     */
     private static boolean spawnPoint(ServerLevel arena, Run st) {
         Random rnd = new Random();
-        double r = st.half - 14;
-        for (int i = 0; i < 24; i++) {
-            double a = rnd.nextDouble() * Math.PI * 2;
-            int x = st.center.getX() + (int) (Math.cos(a) * r);
-            int z = st.center.getZ() + (int) (Math.sin(a) * r);
-            if (st.box.isInside(x, st.box.minY(), z)) {
-                continue;
+        double inner = Math.max(st.box.getXSpan(), st.box.getZSpan()) / 2.0 + 24;
+        for (double r = st.half - 14; r >= inner; r -= 14) {
+            for (int i = 0; i < 24; i++) {
+                double a = rnd.nextDouble() * Math.PI * 2;
+                int x = st.center.getX() + (int) (Math.cos(a) * r);
+                int z = st.center.getZ() + (int) (Math.sin(a) * r);
+                if (st.box.isInside(x, st.box.minY(), z)) {
+                    continue;
+                }
+                BlockPos g = Ground.floor(arena, x, z, st.center.getY());
+                if (g == null) {
+                    continue;
+                }
+                st.extract = g;
+                st.facing = (float) (Math.toDegrees(Math.atan2(-(st.center.getX() - x), st.center.getZ() - z)));
+                return true;
             }
-            arena.getChunk(x >> 4, z >> 4);
-            BlockPos g = arena.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
-            if (g.getY() <= arena.getMinBuildHeight() + 2 || arena.getBlockState(g.below()).getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) {
-                continue;
-            }
-            st.extract = g;
-            st.facing = (float) (Math.toDegrees(Math.atan2(-(st.center.getX() - x), st.center.getZ() - z)));
-            return true;
         }
         return false;
     }
 
     /** Ends the mission's use of the arena: nothing of it stays (the area is forgotten, creatures are removed, the border is wide again). */
     static void wipe(ServerLevel arena) {
-        ArenaGenerator.plan(null);
+        ArenaGenerator.plan(arena.getChunkSource().getGenerator(), null);
         Threats.end();
         List<net.minecraft.world.entity.Entity> all = new ArrayList<>();
         arena.getAllEntities().forEach(all::add);
@@ -546,7 +564,7 @@ public final class Missions {
     }
 
     private static void brief(ServerPlayer p, Run st) {
-        ServerLevel arena = p.server.getLevel(Dims.ARENA);
+        ServerLevel arena = p.server.getLevel(st.key);
         dev.deutschquest.Panel.Builder b = dev.deutschquest.Panel.of(Component.literal(st.offer.title()))
                 .sub(Component.literal(st.offer.type().label + "  ·  Stufe " + st.offer.tier()).withStyle(Ui.tierColor(st.offer.tier())));
         if (st.offer.type() == Type.LOOT) {
@@ -555,14 +573,18 @@ public final class Missions {
             b.text(Component.literal("Finde und besiege ").append(Component.translatable(st.targetType)).append(Component.literal(" in der Mitte der Anlage. Kehre dann zum Rückholstein zurück, dort landest du jetzt.")).withStyle(ChatFormatting.WHITE));
         }
         Vanilla.Site vs = Vanilla.byId(st.offer.site());
-        if (vs != null && vs.realm() != Vanilla.Realm.OVERWORLD) {
-            b.text(Ui.gray("Diese Anlage stammt aus " + (vs.realm() == Vanilla.Realm.NETHER ? "dem Nether" : "dem Ende") + " und steht hier mitten in der Oberwelt."));
+        if (vs != null && vs.realm() == Vanilla.Realm.NETHER) {
+            b.text(Ui.gray("Diese Expedition führt in den Nether: Hitze, Lavameere und Gestein bis zur Decke. Auch der Rückholstein steht auf festem Grund."));
+        } else if (vs != null && vs.realm() == Vanilla.Realm.END) {
+            b.text(Ui.gray("Diese Expedition führt ins Ende: Die Inseln hängen im Nichts, und wer in die Leere fällt, stirbt."));
         }
-        List<Threats.Guard> gd = Threats.plan(st.offer.site()).guards();
-        if (!gd.isEmpty()) {
-            net.minecraft.network.chat.MutableComponent danger = Component.literal("Hier lauern: ").withStyle(ChatFormatting.YELLOW);
+        var plan = Threats.plan(st.offer.site());
+        List<Threats.Guard> outside = new ArrayList<>();
+        plan.wild().forEach(w -> outside.add(w.mob().withCount(w.groups() * w.mob().count())));
+        for (var line : List.of(Map.entry("Hier lauern: ", plan.guards()), Map.entry("Draußen im Gelände: ", (List<Threats.Guard>) outside))) {
+            net.minecraft.network.chat.MutableComponent danger = Component.literal(line.getKey()).withStyle(ChatFormatting.YELLOW);
             boolean first = true;
-            for (Threats.Guard g : gd) {
+            for (Threats.Guard g : line.getValue()) {
                 ResourceLocation gid = ResourceLocation.tryParse(g.type());
                 if (gid == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(gid)) {
                     continue;
@@ -571,10 +593,12 @@ public final class Missions {
                         .append(Component.translatable(BuiltInRegistries.ENTITY_TYPE.get(gid).getDescriptionId()).withStyle(ChatFormatting.WHITE));
                 first = false;
             }
-            b.text(danger);
+            if (!first) {
+                b.text(danger);
+            }
         }
         String where = "Die Anlage liegt ungefähr in der Mitte des abgesperrten Gebiets.";
-        if (arena != null) {
+        if (arena != null && !Ground.roofed(arena)) {
             int surface = arena.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, st.center).getY();
             if (st.box.maxY() < surface - 6) {
                 where += " Sie liegt unter der Erde, etwa auf Höhe " + st.center.getY() + ": Suche einen Eingang oder grabe dich hinunter.";
@@ -665,7 +689,8 @@ public final class Missions {
                 }
             }
         }
-        return run.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c);
+        BlockPos g = Ground.floor(run, c.getX(), c.getZ(), c.getY());
+        return g != null ? g : run.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c);
     }
 
     /** How many guards a structure's table places in all. */
@@ -696,6 +721,21 @@ public final class Missions {
                 BlockPos spot = standAt(run, st, st.center.getX() + (int) (Math.cos(a) * rad), st.center.getZ() + (int) (Math.sin(a) * rad), wet == (pass == 0));
                 if (spot != null && out.stream().noneMatch(o -> o.distSqr(spot) < 2)) {
                     out.add(spot);
+                }
+            }
+        }
+        if (out.size() < wanted) {
+            // the middle of a structure of the Nether or the End can be rock, lava or the void between islands (and a portal ruin often sits in the lava sea): any floor
+            // near it and inside its box will do, nearest first
+            var near = st.box.inflatedBy(8);
+            int reach = Math.max(st.box.getXSpan(), st.box.getZSpan()) / 2 + 8;
+            for (int ring = 4; ring <= reach && out.size() < wanted; ring += 4) {
+                for (int k = 0; k < 12 && out.size() < wanted; k++) {
+                    double a = rnd.nextDouble() * Math.PI * 2;
+                    BlockPos g = Ground.floor(run, st.center.getX() + (int) (Math.cos(a) * ring), st.center.getZ() + (int) (Math.sin(a) * ring), st.center.getY());
+                    if (g != null && near.isInside(g) && run.getBlockState(g.below()).getFluidState().isEmpty() && out.stream().noneMatch(o -> o.distSqr(g) < 4)) {
+                        out.add(g);
+                    }
                 }
             }
         }
@@ -860,13 +900,14 @@ public final class Missions {
         r.mission = "";
         d.offerSeed++;
         d.setDirty();
-        ServerLevel arena = p.server.getLevel(Dims.ARENA);
+        ResourceKey<Level> runKey = st != null ? st.key : Dims.isRun(p.level().dimension()) ? p.level().dimension() : Dims.ARENA;
+        ServerLevel arena = p.server.getLevel(runKey);
         Companions.finish(p, r, arena, how); // while the land still holds the wolves
         if (how != End.RECOVER || Dims.isRun(p.level().dimension())) {
             Camp.teleportHome(p);
         }
         r.run = new CompoundTag();
-        Dims.mark(p.server, false);
+        Dims.mark(p.server, runKey, false);
         p.setHealth(p.getMaxHealth());
         p.getFoodData().setFoodLevel(20);
         p.removeAllEffects();
@@ -924,11 +965,12 @@ public final class Missions {
         if (structure == null) {
             return "unknown structure " + structureId;
         }
-        ServerLevel arena = server.getLevel(Dims.ARENA);
+        Vanilla.Site site = Vanilla.byId(structureId);
+        ServerLevel arena = server.getLevel(Dims.arenaOf(site == null ? Vanilla.Realm.OVERWORLD : site.realm()));
         if (arena == null) {
             return "[rogue probe] the expedition dimension is missing";
         }
-        if (!RUNS.isEmpty() || !arena.players().isEmpty()) {
+        if (!RUNS.isEmpty() || busy(server)) {
             return "[rogue probe] the arena is in use";
         }
         long t0 = System.currentTimeMillis();
@@ -970,13 +1012,15 @@ public final class Missions {
                 v[0] = (int) v[0] - 1;
             }
         }
-        ServerLevel arena = server.getLevel(Dims.ARENA);
-        if (arena == null || arena.players().isEmpty()) {
-            return;
-        }
-        for (ServerPlayer p : List.copyOf(arena.players())) {
-            if (!RUNS.containsKey(p.getUUID())) {
-                Camp.teleportHome(p);
+        for (ResourceKey<Level> k : Dims.ARENAS) {
+            ServerLevel arena = server.getLevel(k);
+            if (arena == null || arena.players().isEmpty()) {
+                continue;
+            }
+            for (ServerPlayer p : List.copyOf(arena.players())) {
+                if (!RUNS.containsKey(p.getUUID())) {
+                    Camp.teleportHome(p);
+                }
             }
         }
     }
@@ -1020,8 +1064,9 @@ public final class Missions {
         RogueData d = RogueData.get(p.server);
         RogueData.Rec r = d.of(p.getUUID());
         CompoundTag t = r.run;
-        ServerLevel arena = p.server.getLevel(Dims.ARENA);
-        if (t == null || t.isEmpty() || arena == null || !Dims.isRun(p.level().dimension()) || !RUNS.isEmpty()) {
+        ResourceKey<Level> runKey = p.level().dimension();
+        ServerLevel arena = Dims.isRun(runKey) ? p.server.getLevel(runKey) : null;
+        if (t == null || t.isEmpty() || arena == null || !RUNS.isEmpty()) {
             return false;
         }
         try {
@@ -1029,7 +1074,7 @@ public final class Missions {
             Offer o = new Offer(c[0], t.getString("title"), Type.valueOf(c[1]), Integer.parseInt(c[2]), t.getString("mod"));
             Run st = new Run();
             st.player = p.getUUID();
-            st.key = Dims.ARENA;
+            st.key = runKey;
             st.offer = o;
             int[] b = t.getIntArray("box");
             st.box = new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]);
@@ -1065,7 +1110,7 @@ public final class Missions {
             if (!start.isValid()) {
                 return false;
             }
-            ArenaGenerator.plan(new ArenaGenerator.Plan(structure, start));
+            ArenaGenerator.plan(gen, new ArenaGenerator.Plan(structure, start));
             Threats.begin(structure, st.box, o.site());
             Dims.border(arena, st.center.getX() + 0.5, st.center.getZ() + 0.5, 2 * st.half);
             RUNS.put(p.getUUID(), st);
@@ -1094,7 +1139,7 @@ public final class Missions {
         HOLD.clear();
         LATER.clear();
         TELEPORTING.clear();
-        ArenaGenerator.plan(null);
+        ArenaGenerator.clearAll();
         Threats.end();
     }
 

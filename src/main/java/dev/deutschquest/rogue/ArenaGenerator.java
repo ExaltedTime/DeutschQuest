@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /**
- * The terrain of the expedition dimension: exactly the overworld's (same noise settings, same biomes), but no structure ever generates by itself. The one structure of
+ * The terrain of an expedition dimension: exactly that of the dimension it stands for (the Overworld's, the Nether's or the End's noise settings and biomes, as the data pack names them), but no structure ever generates by itself. The one structure of
  * a mission is created at a chosen place (see {@link Plan}), so around it there is plain land and nothing else that looks reachable but is not part of the job.
  */
 public final class ArenaGenerator extends NoiseBasedChunkGenerator {
@@ -29,14 +29,28 @@ public final class ArenaGenerator extends NoiseBasedChunkGenerator {
     /** The structure of the current mission and where its start lies: the one thing this generator creates. */
     public record Plan(Structure structure, StructureStart start) {}
 
-    private static volatile Plan plan;
+    /** Every arena generator that exists (one per expedition dimension: the Overworld, the Nether and the End arena), so that all plans can be dropped at once. */
+    private static final java.util.Set<ArenaGenerator> ALL = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
 
-    public static void plan(Plan p) {
-        plan = p;
+    private volatile Plan plan;
+
+    /** Sets the plan of this arena's generator (null for none). Other generators are not touched: each dimension has its own. */
+    public static void plan(ChunkGenerator generator, Plan p) {
+        if (generator instanceof ArenaGenerator a) {
+            a.plan = p;
+        }
+    }
+
+    /** Drops the plans of all arenas. */
+    public static void clearAll() {
+        synchronized (ALL) {
+            ALL.forEach(a -> a.plan = null);
+        }
     }
 
     public ArenaGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings) {
         super(biomes, settings);
+        ALL.add(this);
     }
 
     @Override
@@ -46,7 +60,7 @@ public final class ArenaGenerator extends NoiseBasedChunkGenerator {
 
     @Override
     public void createStructures(RegistryAccess access, ChunkGeneratorStructureState state, StructureManager manager, ChunkAccess chunk, StructureTemplateManager templates) {
-        Plan p = plan;
+        Plan p = this.plan;
         if (p != null && chunk.getPos().equals(p.start().getChunkPos())) {
             chunk.setStartForStructure(p.structure(), p.start());
         }
