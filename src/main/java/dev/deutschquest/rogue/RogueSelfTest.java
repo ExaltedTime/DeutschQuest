@@ -45,27 +45,55 @@ public final class RogueSelfTest {
         var fire = d.stations.get(Camp.UPGRADE);
         check(fire != null && fire.equals(new net.minecraft.core.BlockPos(0, Camp.GROUND + 1, 0)) && camp.getBlockState(fire).is(net.minecraft.world.level.block.Blocks.CAMPFIRE), "the camp fire is the upgrade station");
         check(!d.stations.containsKey("lager"), "there is no separate stash house any more");
-        // every fence on the north wall of the palisade must be joined to exactly the neighbours it can join (posts between them differ by tier)
-        int fences = 0;
+        // the wall: its height grows with the tier, and every fence, wall and pane in it is joined to exactly the neighbours it can join
         int wrong = 0;
+        int joined = 0;
         for (int x = -Camp.CORE + 1; x < Camp.CORE; x++) {
-            var pos = new net.minecraft.core.BlockPos(x, Camp.GROUND + 1, -Camp.CORE);
-            var st = camp.getBlockState(pos);
-            if (!(st.getBlock() instanceof net.minecraft.world.level.block.FenceBlock fb)) {
-                continue;
-            }
-            fences++;
-            for (var dir : new net.minecraft.core.Direction[] {net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.WEST}) {
-                var np = pos.relative(dir);
-                var ns = camp.getBlockState(np);
-                boolean should = fb.connectsTo(ns, ns.isFaceSturdy(camp, np, dir.getOpposite()), dir.getOpposite());
-                boolean is = st.getValue(dir == net.minecraft.core.Direction.EAST ? net.minecraft.world.level.block.FenceBlock.EAST : net.minecraft.world.level.block.FenceBlock.WEST);
-                if (should != is) {
-                    wrong++;
+            for (int y = Camp.GROUND + 1; y <= Camp.GROUND + 8; y++) {
+                var pos = new net.minecraft.core.BlockPos(x, y, -Camp.CORE);
+                var st = camp.getBlockState(pos);
+                if (st.getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock || st.getBlock() instanceof net.minecraft.world.level.block.WallBlock) {
+                    joined++;
+                    if (net.minecraft.world.level.block.Block.updateFromNeighbourShapes(st, camp, pos) != st) {
+                        wrong++;
+                        if (wrong <= 3) {
+                            DeutschQuest.LOGGER.info("[rogue-test] unjoined piece at {}: {}", pos.toShortString(), st);
+                        }
+                    }
                 }
             }
         }
-        check(fences >= 6 && wrong == 0, "every fence of the palisade is joined to the neighbours it can join (" + fences + " fences, " + wrong + " wrong)");
+        check((joined >= 6 || d.tier >= 4) && wrong == 0, "every fence and wall piece of the palisade is joined to the neighbours it can join (" + joined + " pieces, " + wrong + " wrong; from tier 4 the wall is solid and has none)");
+        int high = 0;
+        while (!camp.getBlockState(new net.minecraft.core.BlockPos(4, Camp.GROUND + 1 + high, -Camp.CORE)).isAir()) {
+            high++;
+        }
+        int[] expect = {0, 1, 2, 3, 5, 6};
+        check(high == expect[Math.min(d.tier, 5)], "the wall is as high as its tier says (tier " + d.tier + ": " + high + " blocks)");
+        check(d.stations.keySet().stream().noneMatch(k -> k.contains("#")), "every station is one block (no two objects open the same screen)");
+        var lectern = d.stations.get(Camp.RESEARCH);
+        var table = d.stations.get(Camp.BOARD);
+        check(lectern != null && table != null && !lectern.equals(table) && camp.getBlockState(lectern).is(net.minecraft.world.level.block.Blocks.LECTERN)
+                && camp.getBlockState(table).is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE), "research (lectern) and the jobs (cartography table) are two blocks of one building");
+        check(lectern != null && table != null && lectern.distManhattan(table) <= 4, "research and the jobs stand side by side");
+        var smith = d.stations.get(Camp.ARMORY);
+        check(smith != null && camp.getBlockState(smith).is(net.minecraft.world.level.block.Blocks.SMITHING_TABLE) && smith.getX() >= Hall.ANNEX_X0 && smith.getX() <= Hall.ANNEX_X1 && smith.getZ() >= Hall.ANNEX_Z0 && smith.getZ() <= Hall.ANNEX_Z1,
+                "the equipment is chosen in a room of the storage hall");
+        check(!d.stations.containsKey("lazarett") && !d.stations.containsKey("werkstatt") && !d.stations.containsKey("haendler"), "no infirmary, no workshop, and the shop has no station block (only the shopkeeper)");
+        check(d.shopNpc != null && camp.getEntitiesOfClass(net.minecraft.world.entity.npc.WanderingTrader.class, new net.minecraft.world.phys.AABB(d.shopNpc).inflate(6)).size() == 1, "one shopkeeper stands in the shop");
+        if (d.tier >= 3) {
+            var feed = d.stations.get(Camp.KENNEL);
+            check(feed != null && camp.getBlockState(feed).is(net.minecraft.world.level.block.Blocks.BONE_BLOCK), "the kennel has its feeding place");
+        }
+        // the camp keeps the player well: no damage, no hunger
+        p.setHealth(p.getMaxHealth());
+        boolean hit = p.hurt(p.damageSources().generic(), 6f);
+        check(!hit && p.getHealth() == p.getMaxHealth(), "nothing hurts in the camp");
+        p.getFoodData().setFoodLevel(3);
+        p.getFoodData().setSaturation(0f);
+        p.setHealth(4f);
+        new RogueEvents().playerTick(new net.minecraftforge.event.TickEvent.PlayerTickEvent(net.minecraftforge.event.TickEvent.Phase.END, p));
+        check(p.isCreative() || p.getFoodData().getFoodLevel() == 20 && p.getHealth() == p.getMaxHealth(), "hunger and health are kept up in the camp");
         check(d.labels.size() >= 6, "the buildings and stations have captions (" + d.labels.size() + ")");
         Labels.keep(p.server);
         check(Labels.near(camp, fire.above(2), 3), "the caption of the camp fire exists as an entity");
@@ -82,6 +110,22 @@ public final class RogueSelfTest {
         var ow = p.server.overworld();
         var pig2 = net.minecraft.world.entity.EntityType.PIG.create(ow);
         check(net.minecraftforge.event.ForgeEventFactory.onFinalizeSpawn(pig2, ow, ow.getCurrentDifficultyAt(ow.getSharedSpawnPos()), net.minecraft.world.entity.MobSpawnType.NATURAL, data, null) == data, "natural spawns elsewhere are not touched");
+        // captions shrink only when someone is very close
+        var firePos = d.stations.get(Camp.UPGRADE);
+        p.teleportTo(camp, firePos.getX() + 0.5, firePos.getY() + 2.2, firePos.getZ() + 1.3, 0f, 0f);
+        Labels.fit(p.server);
+        float near = Labels.scaleNear(camp, firePos, 3);
+        p.teleportTo(camp, firePos.getX() + 0.5 + 12, firePos.getY(), firePos.getZ() + 0.5, 0f, 0f);
+        Labels.fit(p.server);
+        float far = Labels.scaleNear(camp, firePos, 3);
+        check(near > 0 && far > 0 && near < far * 0.8f, "the caption of the fire is smaller close up than far away (" + near + " against " + far + ")");
+        Camp.teleportHome(p);
+        // handbooks of other mods are taken away
+        var book = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("patchouli:guide_book"));
+        if (book != Items.AIR) {
+            p.getInventory().add(new ItemStack(book));
+            check(Gifts.strip(p) == 1 && !has(p, book), "a mod's guide book is taken out of the inventory");
+        }
         check(Skin.map(net.minecraft.world.level.block.Blocks.OAK_PLANKS) == net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS && Skin.map(net.minecraft.world.level.block.Blocks.DARK_OAK_DOOR) == net.minecraft.world.level.block.Blocks.SPRUCE_DOOR,
                 "buildings are re-skinned to the camp's wood");
     }
@@ -119,6 +163,62 @@ public final class RogueSelfTest {
         Stash.clearAll(server);
     }
 
+    /**
+     * One mission of the table, started for real and closed again at once (development, with -Ddq.test=true): reports whether it could be prepared, how long it took,
+     * what stands in it (guards by kind, the objective) and whether the guards are inside the structure. Used to walk through all 33 vanilla structures.
+     */
+    public static String trial(ServerPlayer p, String id, boolean hunt) {
+        Vanilla.Site site = Vanilla.byId(id);
+        if (site == null) {
+            return "[rogue-trial] " + id + " is not a vanilla structure of the table";
+        }
+        RogueData d = RogueData.get(p.server);
+        Missions.quiet = true;
+        try {
+            if (Missions.inRun(p.getUUID())) {
+                Missions.end(p, Missions.End.ABORT);
+            }
+        } finally {
+            Missions.quiet = false;
+        }
+        Camp.teleportHome(p);
+        p.getInventory().clearContent();
+        long t0 = System.currentTimeMillis();
+        String err = Missions.start(p, new Missions.Offer(site.id(), site.title(), hunt ? Missions.Type.HUNT : Missions.Type.LOOT, site.tier(), "minecraft"));
+        long ms = System.currentTimeMillis() - t0;
+        if (err != null) {
+            return "[rogue-trial] " + id + " FAILED after " + ms + " ms: " + err;
+        }
+        Missions.Run st = Missions.RUNS.get(p.getUUID());
+        var arena = (net.minecraft.server.level.ServerLevel) p.level();
+        java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
+        int outside = 0;
+        int fx = 0;
+        for (var e : arena.getAllEntities()) {
+            if (e.getTags().contains("dq_guard")) {
+                kinds.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(), 1, Integer::sum);
+                if (!st.box.inflatedBy(24).isInside(e.blockPosition())) {
+                    outside++;
+                }
+                if (e instanceof net.minecraft.world.entity.LivingEntity le && !le.getActiveEffects().isEmpty()) {
+                    fx++;
+                }
+            }
+        }
+        String goal = hunt ? "target " + st.targetType + (st.target != null && arena.getEntity(st.target) != null ? " loaded" : " MISSING") : "chest " + (st.cache != null && arena.getBlockState(st.cache).is(net.minecraft.world.level.block.Blocks.CHEST) ? "ok" : "MISSING");
+        String line = "[rogue-trial] " + id + " ok in " + ms + " ms: tier " + site.tier() + ", box " + st.box.getXSpan() + "x" + st.box.getYSpan() + "x" + st.box.getZSpan() + ", border " + (int) (2 * st.half)
+                + ", " + goal + ", guards " + kinds + " (" + outside + " outside the structure, " + fx + " with effects)" + (TestMode.on() ? ", recall item" : "");
+        Missions.quiet = true;
+        int kennel = d.of(p.getUUID()).wolves; // (the run ends in the same moment it began, so no wolf can have come back: the kennel is left as it was)
+        try {
+            Missions.end(p, Missions.End.ABORT);
+        } finally {
+            Missions.quiet = false;
+            d.of(p.getUUID()).wolves = kennel;
+        }
+        return line;
+    }
+
     public static String run(ServerPlayer p) {
         LOG.clear();
         RogueData d = RogueData.get(p.server);
@@ -143,6 +243,17 @@ public final class RogueSelfTest {
         r.known.clear();
         r.experienced.clear();
 
+        String forced = System.getProperty("dq.testworld");
+        boolean isForced = forced != null && !forced.isBlank();
+        check(isForced || d.testWorld != 0, "the world's test-mode rule was decided at the start (" + (isForced ? "developer switch " + forced : d.testWorld == 1 ? "test world" : "survival rules") + ")");
+        check(TestMode.on() == (isForced ? "on".equalsIgnoreCase(forced) : d.testWorld == 1), "test mode is on exactly in a test world");
+        check(Missions.vanillaSites().size() == Vanilla.ALL.size() && Missions.vanillaSites().stream().allMatch(o -> o.mod().equals("minecraft")), "every vanilla structure is a mission, and nothing else");
+        // wolves: two are in the kennel (a camp of the fourth tier brings both along)
+        final int tier0 = d.tier;
+        d.tier = Math.max(tier0, 4);
+        r.wolves = 2;
+        r.wolvesAway = 0;
+
         // run 1: leave, check the swap, die
         Missions.Offer o1 = new Missions.Offer("minecraft:desert_pyramid", "Wüstenpyramide", Missions.Type.LOOT, 1, "minecraft");
         String err = Missions.start(p, o1);
@@ -162,6 +273,38 @@ public final class RogueSelfTest {
         check(arena.getWorldBorder().getSize() < 2000, "the area is fenced (border " + (int) arena.getWorldBorder().getSize() + ")");
         check(s1 != null && Missions.isExtractionBlock(s1.extract), "the extraction stone is protected");
         check(s1 != null && !r.run.isEmpty(), "the run is saved in the player's record");
+        // the structure's guards, and nothing else that appears by itself
+        var plan = Threats.plan("minecraft:desert_pyramid");
+        int planned = plan.guards().stream().mapToInt(Threats.Guard::count).sum();
+        List<net.minecraft.world.entity.Entity> guards = new ArrayList<>();
+        List<net.minecraft.world.entity.animal.Wolf> wolves = new ArrayList<>();
+        for (var e : arena.getAllEntities()) {
+            if (e.getTags().contains("dq_guard")) {
+                guards.add(e);
+            }
+            if (e instanceof net.minecraft.world.entity.animal.Wolf w && w.getTags().contains(Companions.TAG)) {
+                wolves.add(w);
+            }
+        }
+        check(planned > 0 && !guards.isEmpty() && guards.size() <= planned, "the pyramid has its guards (" + guards.size() + " of " + planned + " planned)");
+        check(guards.stream().allMatch(g -> g instanceof net.minecraft.world.entity.Mob m && m.isPersistenceRequired()), "the guards stay (they are not despawned)");
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(arena);
+        var cow = net.minecraft.world.entity.EntityType.COW.create(arena);
+        check(Threats.blocks(zombie, net.minecraft.world.entity.MobSpawnType.NATURAL, 5000, 70, 5000)
+                && Threats.blocks(zombie, net.minecraft.world.entity.MobSpawnType.PATROL, 0, 70, 0)
+                && !Threats.blocks(zombie, net.minecraft.world.entity.MobSpawnType.SPAWNER, 0, 70, 0)
+                && !Threats.blocks(zombie, net.minecraft.world.entity.MobSpawnType.COMMAND, 0, 70, 0)
+                && !Threats.blocks(cow, net.minecraft.world.entity.MobSpawnType.NATURAL, 5000, 70, 5000), "hostile creatures that appear by themselves are stopped, peaceful ones and spawner or command ones are not");
+        check(wolves.size() == 2 && wolves.stream().allMatch(w -> p.getUUID().equals(w.getOwnerUUID())), "the two wolves came along and are tame (" + wolves.size() + ")");
+        check(r.wolvesAway == 2, "the kennel knows two wolves are away");
+        boolean recall = false;
+        for (ItemStack it : p.getInventory().items) {
+            recall |= TestMode.isRecall(it);
+        }
+        check(recall == TestMode.on(), "the recall item is carried exactly in test mode");
+        if (!wolves.isEmpty()) {
+            wolves.get(0).kill(); // one wolf does not come home
+        }
         // leaving the game and coming back: the run is taken up again from the record
         Missions.forgetAll();
         check(!Missions.inRun(p.getUUID()), "(the game was closed)");
@@ -174,8 +317,12 @@ public final class RogueSelfTest {
         check(Camp.inCamp(p.level()), "after death the player is back in the camp");
         check(has(p, Items.COBBLESTONE) && !has(p, Items.IRON_SWORD) && !has(p, Items.DIAMOND), "camp gear is back, loadout and loot are gone");
         check(p.getHealth() > 0 && !p.isDeadOrDying(), "the player is alive");
-        check(r.mission.isEmpty() && r.deaths == deaths0 + 1, "the mission is closed and counted as a death");
-        check(Stash.count(p.server, Items.DIAMOND) == 0, "the loot of a failed run is not in the hall");
+        check(r.mission.isEmpty() && r.deaths == deaths0 + (TestMode.on() ? 0 : 1), TestMode.on() ? "the mission is closed, and a death in a test world is an abort (not counted)" : "the mission is closed and counted as a death");
+        check(r.wolves == 1 && r.wolvesAway == 0, "the wolf that died is gone from the kennel, the other came home (" + r.wolves + ")");
+        d.tier = tier0;
+        check(Gifts.isHandbook("patchouli:guide_book") && !Gifts.isHandbook("minecraft:book"), "guide books are recognised");
+        check(Stash.count(p.server, Items.DIAMOND) == (TestMode.on() ? 3 : 0), TestMode.on() ? "in a test world nothing is lost: the loot of the failed run is in the hall" : "the loot of a failed run is not in the hall");
+        int swords1 = Stash.count(p.server, Items.IRON_SWORD); // 1 in a test world (the failed run's loadout came back), else 0
         check(arena.getWorldBorder().getSize() > 1_000_000 && r.run.isEmpty(), "after the run the border is wide again and the saved run is gone");
 
         // run 2: succeed
@@ -199,7 +346,7 @@ public final class RogueSelfTest {
         check(clicked, "the extraction stone accepted the click");
         check(Camp.inCamp(p.level()), "after extraction the player is in the camp");
         check(Stash.count(p.server, Items.GOLD_INGOT) == 7, "the loot is in the hall's barrels");
-        check(Stash.count(p.server, Items.IRON_SWORD) == 1, "the surviving loadout is in the hall");
+        check(Stash.count(p.server, Items.IRON_SWORD) == swords1 + 1, "the surviving loadout is in the hall");
         check(Stash.count(p.server, Items.EMERALD) > 0, "the reward items are in the hall");
         check(r.wissen > 0 && r.wins == wins0 + 1, "Wissen was paid (" + r.wissen + ")");
         check(has(p, Items.COBBLESTONE), "camp gear is back");

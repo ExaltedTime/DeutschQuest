@@ -231,6 +231,27 @@ public final class Commands {
                     ctx.getSource().sendSuccess(() -> Component.literal(r), false);
                     return 1;
                 }))
+                .then(literal("wall").then(net.minecraft.commands.Commands.argument("on", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx -> {
+                    if (System.getProperty("dq.test") == null) {
+                        ctx.getSource().sendFailure(Component.literal("Only with -Ddq.test=true"));
+                        return 0;
+                    }
+                    dev.deutschquest.rogue.Wall.enabled = com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx, "on");
+                    ctx.getSource().sendSuccess(() -> Component.literal("[rogue] wall " + (dev.deutschquest.rogue.Wall.enabled ? "on" : "off")), false);
+                    return 1;
+                })))
+                .then(literal("trial").then(net.minecraft.commands.Commands.argument("structure", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
+                    if (System.getProperty("dq.test") == null) {
+                        ctx.getSource().sendFailure(Component.literal("Only with -Ddq.test=true"));
+                        return 0;
+                    }
+                    String arg = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "structure");
+                    boolean hunt = arg.endsWith(" hunt");
+                    String r = dev.deutschquest.rogue.RogueSelfTest.trial(player(ctx), hunt ? arg.substring(0, arg.length() - 5) : arg, hunt);
+                    ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+                    DeutschQuest.LOGGER.info(r);
+                    return 1;
+                })))
                 .then(literal("ui").then(net.minecraft.commands.Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
                     var p = player(ctx);
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
@@ -244,6 +265,8 @@ public final class Commands {
                         case "test" -> dev.deutschquest.rogue.TestMode.open(p, d);
                         case "enchants" -> dev.deutschquest.rogue.Enchants.open(p, d);
                         case "armory" -> dev.deutschquest.rogue.Loadout.openArmory(p, d);
+                        case "kennel" -> dev.deutschquest.rogue.Companions.open(p, d);
+                        case "missions" -> dev.deutschquest.rogue.RogueUi.openAllMissions(p, d);
                         default -> { return 0; }
                     }
                     return 1;
@@ -283,9 +306,7 @@ public final class Commands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Lagerstufe " + d.tier), false);
                     return 1;
                 })))
-                .then(literal("test")
-                        .then(literal("on").executes(ctx -> testMode(ctx.getSource(), true)))
-                        .then(literal("off").executes(ctx -> testMode(ctx.getSource(), false))))
+                .then(literal("test").executes(ctx -> testMode(ctx.getSource())))
                 .then(literal("rebuild").executes(ctx -> {
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     d.campVersion = 0;
@@ -310,9 +331,9 @@ public final class Commands {
         dispatcher.register(literal("dq").requires(OP).executes(ctx -> help(player(ctx))).redirect(node));
     }
 
-    private static int testMode(CommandSourceStack src, boolean on) {
-        dev.deutschquest.rogue.TestMode.set(src.getServer(), on);
-        src.sendSuccess(() -> Component.literal("Testmodus " + (Settings.testMode ? "an" : "aus")), false);
+    /** Only says whether this world is a test world; there is no way to switch it (a world is a test world if it was created in creative mode). */
+    private static int testMode(CommandSourceStack src) {
+        src.sendSuccess(() -> Component.literal("Testmodus " + (Settings.testMode ? "an (Welt im Kreativmodus angelegt)" : "nicht verfügbar (Welt nicht im Kreativmodus angelegt)")), false);
         return 1;
     }
 

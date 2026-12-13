@@ -74,10 +74,15 @@ public final class QuizProbe {
             return;
         }
         ticks++;
-        if (walk > 0) { // a script step "walk:<ticks>": hold the forward key (and sprint), as a player pushing against something would
-            mc.options.keyUp.setDown(true);
-            mc.options.keySprint.setDown(true);
-            walk--;
+        if (walk != 0) { // a script step "walk:<ticks>": hold the forward key (and sprint), as a player pushing against something would; "watch:<ticks>" only logs
+            if (walk > 0) {
+                mc.options.keyUp.setDown(true);
+                mc.options.keySprint.setDown(true);
+            }
+            var wb = mc.level.getWorldBorder();
+            System.out.println("[dq-probe] walk x=" + String.format("%.2f z=%.2f", mc.player.getX(), mc.player.getZ()) + " inside=" + String.format("%.2f", Math.min(wb.getMaxX() - mc.player.getX(), Math.min(mc.player.getX() - wb.getMinX(), Math.min(wb.getMaxZ() - mc.player.getZ(), mc.player.getZ() - wb.getMinZ()))))
+                    + " speed=" + String.format("%.2f", mc.player.getDeltaMovement().horizontalDistance()) + " flying=" + mc.player.getAbilities().flying + " dim=" + mc.level.dimension().location());
+            walk += walk > 0 ? -1 : 1;
             if (walk == 0) {
                 mc.options.keyUp.setDown(false);
                 mc.options.keySprint.setDown(false);
@@ -123,6 +128,17 @@ public final class QuizProbe {
                         mc.setScreen(null);
                     } else if (st.startsWith("walk:")) {
                         walk = Integer.parseInt(st.substring(5));
+                    } else if (st.startsWith("watch:")) { // log the position every tick for a while, with no keys held
+                        walk = -Integer.parseInt(st.substring(6));
+                    } else if (st.startsWith("select:")) {
+                        mc.player.getInventory().selected = Integer.parseInt(st.substring(7));
+                    } else if (st.equals("use")) {
+                        mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    } else if (st.equals("fly")) { // creative flight, as a player double-tapping jump would start it
+                        mc.player.setPos(mc.player.getX(), mc.player.getY() + 3, mc.player.getZ()); // in the air: the client drops flight the moment it is on the ground
+                        mc.player.setOnGround(false);
+                        mc.player.getAbilities().flying = true;
+                        mc.player.onUpdateAbilities();
                     }
                 } else if (i >= steps.length + 1) {
                     mc.stop();

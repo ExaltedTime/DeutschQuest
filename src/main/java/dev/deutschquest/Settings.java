@@ -107,7 +107,7 @@ public final class Settings {
     public static boolean rogueRetireQuestBook = true;
     /** The original DeutschQuest features around the roguelite (pop-up questions, minigames, punishment monsters, bonus questions, gates, Akademie people). Off by default. */
     public static boolean classicFeatures = false;
-    /** Test mode: creative game mode, no costs and no losses, so every feature can be tried without the work. Never on unless the player turns it on. */
+    /** Test mode: no costs and no losses, every mission can be chosen. Not a setting: it is on only in a world that was created in creative mode (see rogue.TestMode) and is set when the server starts. */
     public static boolean testMode = false;
     /** Client: DeutschQuest's own main menu instead of the vanilla title screen. */
     public static boolean customTitleScreen = true;

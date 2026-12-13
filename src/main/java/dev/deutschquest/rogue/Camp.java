@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  */
 public final class Camp {
     /** Which layout is built. A new number makes the camp rebuild itself once, on the next start. */
-    public static final int VERSION = 3;
+    public static final int VERSION = 4;
     public static final int CORE = 34;
     public static final int GROUND = 64;
     public static final BlockPos ORIGIN = new BlockPos(0, GROUND, 0);
@@ -38,24 +38,25 @@ public final class Camp {
     /** The highest camp tier. */
     public static final int MAX_TIER = 5;
 
+    /** The lectern of the Einsatzzentrale: research (dossiers, enchantments). */
     public static final String RESEARCH = "forschung";
+    /** The smithing table in the equipment room of the storage hall: what goes on the expedition. */
     public static final String ARMORY = "ruestkammer";
+    /** The cartography table of the Einsatzzentrale: the jobs. */
     public static final String BOARD = "einsatztafel";
     /** The camp fire in the middle of the plaza: the camp is expanded here. */
     public static final String UPGRADE = "ausbau";
-    public static final String INFIRMARY = "lazarett";
-    public static final String WORKSHOP = "werkstatt";
     public static final String BEACON = "peilstation";
     public static final String HALL = "lagerhalle";
-    public static final String SHOP = "haendler";
+    /** The kennel (tier 3): the wolves that come along on expeditions. */
+    public static final String KENNEL = "zwinger";
 
     private Camp() {}
 
     /** The lowest camp tier at which a station works. */
     public static int minTier(String station) {
         return switch (station) {
-            case INFIRMARY -> 2;
-            case WORKSHOP -> 3;
+            case KENNEL -> 3;
             case BEACON -> 4;
             default -> 1;
         };
@@ -108,13 +109,11 @@ public final class Camp {
     public static void welcome(ServerPlayer p) {
         dev.deutschquest.Panel pn = dev.deutschquest.Panel.of(Component.literal("Willkommen im Lager"))
                 .sub(Component.literal("Von hier aus brichst du auf, und hierher kehrst du zurück").withStyle(net.minecraft.ChatFormatting.AQUA))
-                .text(Component.literal("Jedes Haus trägt über der Tür seinen Namen und sagt, was du dort tust.").withStyle(net.minecraft.ChatFormatting.GRAY))
-                .text(Component.literal("Einsatztafel (Kartentisch): Such dir einen Auftrag aus. Du kehrst über den Rückholstein zurück, erst dort ist die Beute sicher.").withStyle(net.minecraft.ChatFormatting.WHITE))
-                .text(Component.literal("Rüstkammer (Schmiedetisch): Was hier liegt, nimmst du auf die Expedition mit. Nur das geht mit, und nur das kann verloren gehen. Ein erstes Set liegt schon bereit.").withStyle(net.minecraft.ChatFormatting.WHITE))
-                .text(Component.literal("Lagerhalle (großes Holzhaus im Osten): Fässer und ein Terminal. Alles, was du findest, liegt hier sicher. Am Lesepult kaufst du bessere Fässer.").withStyle(net.minecraft.ChatFormatting.WHITE))
-                .text(Component.literal("Forschungstisch (Lesepult im großen Haus): Auf Deutsch zu Akten antworten und Verzauberungen erklären. Das bringt Aufklärung und Wissen.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .text(Component.literal("Jedes Haus trägt über der Tür seinen Namen und sagt, was du dort tust. Im Lager bist du immer satt und unverletzt.").withStyle(net.minecraft.ChatFormatting.GRAY))
+                .text(Component.literal("Einsatzzentrale (großes Haus im Norden): Am Kartentisch wählst du einen Auftrag, am Lesepult daneben forschst du. Du kehrst über den Rückholstein zurück, erst dort ist die Beute sicher.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .text(Component.literal("Lagerhalle (großes Holzhaus im Südosten): Fässer und ein Terminal, alles, was du findest, liegt hier sicher. Im Nebenraum am Schmiedetisch legst du die Ausrüstung bereit, die mit auf Expedition geht. Am Lesepult kaufst du bessere Fässer.").withStyle(net.minecraft.ChatFormatting.WHITE))
                 .text(Component.literal("Händler: Er kauft, was du nicht brauchst, und verkauft Vorräte. Münzen kaufen auch Lagerupgrades.").withStyle(net.minecraft.ChatFormatting.WHITE))
-                .text(Component.literal("Lagerfeuer (Mitte des Platzes): Hier baust du das Lager aus. Das Menü sagt dir vorher, was jede Stufe bringt.").withStyle(net.minecraft.ChatFormatting.GOLD))
+                .text(Component.literal("Lagerfeuer (Mitte des Platzes): Hier baust du das Lager aus. Das Menü sagt dir vorher, was jede Stufe bringt. Mit jeder Stufe wird auch die Mauer sichtbar stärker.").withStyle(net.minecraft.ChatFormatting.GOLD))
                 .button("Los geht's", 1).build();
         dev.deutschquest.Net.panel(p, pn, i -> { });
     }
@@ -162,36 +161,44 @@ public final class Camp {
         }
     }
 
-    /** What a station is made of in a building: every block of that kind (up to {@code max}, near the ground floor) counts as the station. */
-    private record Rule(String station, Predicate<BlockState> match, int max, Block fallback) {
-        static Rule of(String station, Block b, int max) {
-            return new Rule(station, s -> s.is(b), max, b);
+    /**
+     * What a station is made of in a building: the {@code skip}+1-th block of that kind in the building (near the ground floor) is the station. If {@code replace}
+     * is set, that block is turned into it (the Einsatzzentrale has two lecterns side by side; one of them becomes the cartography table, so that each does its own thing).
+     */
+    private record Rule(String station, Predicate<BlockState> match, int skip, Block replace, Block fallback) {
+        static Rule of(String station, Block b) {
+            return new Rule(station, s -> s.is(b), 0, null, b);
+        }
+
+        static Rule swap(String station, Block from, int skip, Block to) {
+            return new Rule(station, s -> s.is(from), skip, to, to);
         }
     }
 
-    /** A building of the camp: which file, where, which way it looks, what its sign says, what one does there ({@code hint}) and which blocks are its stations. */
-    private record Spec(String template, Direction localFront, int cx, int cz, Direction front, String[] label, String hint, Rule[] rules) {}
+    /**
+     * A building of the camp: which file, where, which way it looks, what its sign says, what one does there ({@code hint}), whether the shopkeeper stands in it
+     * and which blocks are its stations.
+     */
+    private record Spec(String template, Direction localFront, int cx, int cz, Direction front, String[] label, String hint, boolean shop, Rule[] rules) {}
 
-    private static Spec spec(String template, Direction localFront, int cx, int cz, Direction front, String[] label, String hint, Rule... rules) {
-        return new Spec(template, localFront, cx, cz, front, label, hint, rules);
+    private static Spec spec(String template, Direction localFront, int cx, int cz, Direction front, String[] label, String hint, boolean shop, Rule... rules) {
+        return new Spec(template, localFront, cx, cz, front, label, hint, shop, rules);
     }
 
     private static final String AB = "adorabuild_structures:";
 
-    /** The buildings, in a class of their own so that Camp itself loads without the blocks of the game (unit tests). The camp starts with the first four and the hall. */
+    /** The buildings, in a class of their own so that Camp itself loads without the blocks of the game (unit tests). The camp starts with these two and the storage hall. */
     private static final class Plan {
-        private static final List<Spec> TIER1 = List.of(
-                spec(AB + "oak_house_large_1", Direction.EAST, -21, -21, Direction.SOUTH, new String[] {"Forschungstisch", "", "Aufklärung,", "Wissen"}, "Lesepult: Akten lesen, Wissen sammeln", Rule.of(RESEARCH, Blocks.LECTERN, 2)),
-                spec(AB + "jungle_house_small_1", Direction.EAST, 0, -21, Direction.SOUTH, new String[] {"Einsatztafel", "", "Aufträge", "annehmen"}, "Kartentisch: Auftrag wählen, aufbrechen", Rule.of(BOARD, Blocks.CARTOGRAPHY_TABLE, 1)),
-                spec(AB + "acacia_house_small_2", Direction.EAST, 20, -21, Direction.SOUTH, new String[] {"Rüstkammer", "", "Ausrüstung", "wählen"}, "Schmiedetisch: was mit auf Expedition geht", Rule.of(ARMORY, Blocks.SMITHING_TABLE, 1)),
-                spec(AB + "cherry_house_medium_1", Direction.SOUTH, 24, -8, Direction.WEST, new String[] {"Händler", "", "Kaufen und", "verkaufen"}, "den Händler ansprechen: Beute gegen Münzen", Rule.of(SHOP, Blocks.LOOM, 1)));
+        /** The Einsatzzentrale: research and the jobs in one house (a lectern for the one, a cartography table for the other). */
+        private static final Spec CENTER = spec(AB + "oak_house_large_1", Direction.EAST, 0, -22, Direction.SOUTH, new String[] {"Einsatzzentrale", "", "Aufträge und", "Forschung"},
+                "Kartentisch: Aufträge  ·  Lesepult: Forschung", false,
+                Rule.of(RESEARCH, Blocks.LECTERN), Rule.swap(BOARD, Blocks.LECTERN, 1, Blocks.CARTOGRAPHY_TABLE));
 
-        /** The Werkstatt, from tier 3: repairs what you carry. */
-        private static final Spec WORKSHOP_HOUSE = spec(AB + "spruce_house_small_1", Direction.EAST, -25, -6, Direction.EAST, new String[] {"Werkstatt", "", "Repariert", "Ausrüstung"}, "Schleifstein: repariert alles, was du trägst", Rule.of(WORKSHOP, Blocks.GRINDSTONE, 1));
+        /** The Händler: the shopkeeper is the only thing to talk to (no station block, so that nothing else opens the shop). */
+        private static final Spec SHOP_HOUSE = spec(AB + "cherry_house_medium_1", Direction.SOUTH, 24, -8, Direction.WEST, new String[] {"Händler", "", "Kaufen und", "verkaufen"},
+                "den Händler ansprechen: Beute gegen Münzen", true);
 
-        /** The Lazarett: a small house with beds, from tier 2. */
-        private static final Spec INFIRMARY_HOUSE = spec(AB + "oak_house_small_1", Direction.EAST, -12, 25, Direction.NORTH, new String[] {"Lazarett", "", "Heilt vor", "dem Aufbruch"}, "Bett: heilt dich und füllt den Hunger",
-                new Rule(INFIRMARY, s -> s.getBlock() instanceof BedBlock, 4, Blocks.RED_BED));
+        private static final List<Spec> TIER1 = List.of(CENTER, SHOP_HOUSE);
     }
 
     // ------------------------------------------------------------------ building
@@ -209,7 +216,16 @@ public final class Camp {
         d.builtTier = d.tier;
         d.setDirty();
         // everything stands: fences, panes and stairs look at their neighbours (blocks set one by one do not), then the old hall's goods go back in and the captions appear
-        int n = Skin.shapes(l, new BoundingBox(-CORE - 3, GROUND + 1, -CORE - 3, CORE + 3, GROUND + 18, CORE + 3));
+        // (a wall piece's post depends on its neighbours' shapes, so a pass can leave a piece that a later one corrects: go on until nothing changes)
+        BoundingBox all = new BoundingBox(-CORE - 3, GROUND + 1, -CORE - 3, CORE + 3, GROUND + 18, CORE + 3);
+        int n = 0;
+        for (int pass = 0; pass < 4; pass++) {
+            int k = Skin.shapes(l, all);
+            n += k;
+            if (k == 0) {
+                break;
+            }
+        }
         DeutschQuest.LOGGER.info("[rogue] {} fences, panes, walls and stairs given their shape", n);
         Stash.flush(l.getServer(), d, null);
         Labels.keep(l.getServer());
@@ -220,6 +236,9 @@ public final class Camp {
 
     /** A creature that lives in the camp by itself: not named, tamed, leashed, riding or trading, not persistent, and not the shopkeeper. */
     static boolean sweepable(net.minecraft.world.entity.Mob m) {
+        if (m.getTags().contains(dev.deutschquest.Punish.TAG)) {
+            return true; // a tutoring monster left over from the old, non-roguelite game: named and persistent, but it does not belong in the camp
+        }
         return !m.getTags().contains(Shop.TAG) && !m.hasCustomName() && !m.isPersistenceRequired() && !m.isLeashed() && !m.isPassenger() && !m.isVehicle()
                 && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame());
     }
@@ -323,47 +342,34 @@ public final class Camp {
                 building(l, d, s);
             }
             Hall.build(l, d);
-            BUILT.add(new BoundingBox(Hall.X0 - 1, GROUND, Hall.Z0 - 1, Hall.X1 + 1, GROUND + 14, Hall.Z1 + 1));
+            BUILT.add(new BoundingBox(Hall.X0 - 1, GROUND, Hall.Z0 - 1, Hall.X1 + 1, GROUND + 14, Hall.ANNEX_Z1 + 2));
             Shop.place(l, d);
-            palisade(l);
             lanternsAndFlowers(l, d);
         }
-        if (tier == 2) {
-            building(l, d, Plan.INFIRMARY_HOUSE);
-        }
         if (tier == 3) {
-            building(l, d, Plan.WORKSHOP_HOUSE);
+            kennel(l, d);
         }
         if (tier == 4) {
             peilstation(l, d);
         }
         Hall.tierUp(l, d, tier);
-        // more lit posts on the palisade as the camp grows (a small visible sign of progress): the first tier has one every eight blocks, each growth fills in one more side
-        for (int i = -28; i <= 28; i += 8) {
-            if (tier == 2) {
-                post(l, i, -CORE);
-                post(l, i, CORE);
-            } else if (tier == 3) {
-                post(l, CORE, i);
-                post(l, -CORE, i);
-            }
-        }
+        palisade(l, tier); // the wall is built again at every tier, a little stronger each time
         d.setDirty();
     }
 
     /** Places one building (or its fallback hut), registers its stations, puts a sign at its front and a path from there to the plaza. */
     private static void building(ServerLevel l, RogueData d, Spec s) {
         Prefab.Placed p = Prefab.place(l, s.template(), s.cx(), s.cz(), s.front(), s.localFront());
-        List<List<BlockPos>> found = new ArrayList<>();
+        List<BlockPos> found = new ArrayList<>();
         boolean ok = p != null;
         if (ok) {
             for (Rule r : s.rules()) {
-                List<BlockPos> at = p.find(l, r.match(), 6, r.max());
-                if (at.isEmpty()) {
+                List<BlockPos> at = p.find(l, r.match(), 6, r.skip() + 1);
+                if (at.size() <= r.skip()) {
                     ok = false;
                     break;
                 }
-                found.add(at);
+                found.add(at.get(r.skip()));
             }
             if (!ok) {
                 DeutschQuest.LOGGER.warn("[rogue] {} has no block for every station: a plain hut is built instead", s.template());
@@ -372,10 +378,14 @@ public final class Camp {
         BoundingBox box;
         if (ok) {
             for (int i = 0; i < s.rules().length; i++) {
-                register(d, s.rules()[i].station(), found.get(i));
+                Rule r = s.rules()[i];
+                if (r.replace() != null) {
+                    l.setBlock(found.get(i), r.replace().defaultBlockState(), 3);
+                }
+                register(d, r.station(), found.get(i));
             }
             box = p.box();
-            if (s.rules().length > 0 && SHOP.equals(s.rules()[0].station())) {
+            if (s.shop()) {
                 Shop.setNpc(d, p, l);
             }
         } else {
@@ -396,15 +406,13 @@ public final class Camp {
     /** What the station blocks are called in the camp (also the title of the small caption above the block). */
     static String stationName(String station) {
         return switch (station) {
-            case RESEARCH -> "Forschungstisch";
+            case RESEARCH -> "Forschung";
             case BOARD -> "Einsatztafel";
-            case ARMORY -> "Rüstkammer";
+            case ARMORY -> "Ausrüstung";
             case UPGRADE -> "Lagerfeuer";
-            case INFIRMARY -> "Lazarett";
-            case WORKSHOP -> "Werkstatt";
             case BEACON -> "Peilstation";
             case HALL -> "Lagerbuch";
-            case SHOP -> "Händler";
+            case KENNEL -> "Zwinger";
             default -> station;
         };
     }
@@ -413,29 +421,26 @@ public final class Camp {
         return switch (station) {
             case RESEARCH -> "Rechtsklick: Akten und Verzauberungen";
             case BOARD -> "Rechtsklick: Aufträge";
-            case ARMORY -> "Rechtsklick: Ausrüstung wählen";
+            case ARMORY -> "Rechtsklick: was mit auf Expedition geht";
             case UPGRADE -> "Rechtsklick: Lager ausbauen";
-            case INFIRMARY -> "Rechtsklick: heilen";
-            case WORKSHOP -> "Rechtsklick: reparieren";
             case BEACON -> "Rechtsklick: Kompass-Hinweis";
             case HALL -> "Rechtsklick: Fässer aufrüsten";
-            case SHOP -> "Rechtsklick: kaufen und verkaufen";
+            case KENNEL -> "Rechtsklick: Wölfe für Expeditionen";
             default -> "Rechtsklick";
         };
     }
 
-    /** A small caption right above the station block (the block must already be registered). */
+    /** A small caption right above the station block (the block must already be registered). Stations that stand side by side get different heights, so that their captions do not overlap. */
     static void stationLabel(RogueData d, String station) {
         BlockPos pos = d.stations.get(station);
         if (pos != null) {
-            Labels.add(d, "station:" + station, pos, station.equals(UPGRADE) ? 1.7 : 1.35, stationName(station), stationHint(station), station.equals(UPGRADE) ? 1.2f : 0.75f);
+            double dy = station.equals(UPGRADE) ? 1.7 : station.equals(BOARD) ? 2.15 : 1.35;
+            Labels.add(d, "station:" + station, pos, dy, stationName(station), stationHint(station), station.equals(UPGRADE) ? 1.2f : 0.75f);
         }
     }
 
-    private static void register(RogueData d, String station, List<BlockPos> at) {
-        for (int i = 0; i < at.size(); i++) {
-            d.stations.put(i == 0 ? station : station + "#" + i, at.get(i));
-        }
+    private static void register(RogueData d, String station, BlockPos at) {
+        d.stations.put(station, at);
     }
 
     /** The block in front of a box's front side (standing height), {@code out} blocks away from the edge. */
@@ -483,10 +488,14 @@ public final class Camp {
             int u = i - (s.rules().length - 1) / 2;
             BlockPos p = new BlockPos(s.cx() + u * ux - fx, GROUND + 1, s.cz() + u * uz - fz);
             l.setBlock(p, r.fallback().defaultBlockState(), 2);
-            register(d, r.station(), List.of(p));
+            register(d, r.station(), p);
             i++;
         }
         set(l, s.cx() - fx * 2 + 2 * ux, GROUND + 3, s.cz() - fz * 2 + 2 * uz, Blocks.LANTERN);
+        if (s.shop()) {
+            d.shopNpc = new BlockPos(s.cx(), GROUND + 1, s.cz());
+            d.shopYaw = s.front().toYRot();
+        }
         return new BoundingBox(minX, GROUND, minZ, maxX, GROUND + 4, maxZ);
     }
 
@@ -615,28 +624,196 @@ public final class Camp {
         }
     }
 
-    /** The palisade at the edge of the core: fence and log posts with lanterns, gates in the south, east and west. */
-    private static void palisade(ServerLevel l) {
+    /**
+     * The wall at the edge of the core, built again at every tier and a little stronger each time, so that the growth of the camp can be seen from its edge:
+     * 1 a spruce fence with lit log posts, 2 a cobblestone footing under it and taller posts, 3 stone bricks under a fence with corner towers, 4 a full stone wall
+     * with battlements, 5 the same in dark stone, higher, with taller towers. Gates in the south, east and west (north is closed).
+     */
+    static void palisade(ServerLevel l, int tier) {
         for (int i = -CORE; i <= CORE; i++) {
             for (int[] p : new int[][] {{i, -CORE}, {i, CORE}, {-CORE, i}, {CORE, i}}) {
                 boolean gate = Math.abs(i) <= 1 && !(p[0] == i && p[1] == -CORE);
-                set(l, p[0], GROUND + 1, p[1], gate ? Blocks.AIR.defaultBlockState() : Blocks.SPRUCE_FENCE.defaultBlockState());
-                if (!gate && i % 8 == 0) {
-                    fill(l, p[0], GROUND + 1, p[1], p[0], GROUND + 3, p[1], Blocks.SPRUCE_LOG);
-                    set(l, p[0], GROUND + 4, p[1], Blocks.LANTERN);
+                boolean post = i % 8 == 0 && !gate;
+                column(l, p[0], p[1], tier, i, gate, post);
+            }
+        }
+        // gate posts: a little taller and finer with each tier, joined by a lintel from tier 4 on
+        int gh = 4 + Math.min(tier, 5) / 2;
+        for (int[] g : new int[][] {{-2, CORE}, {2, CORE}, {CORE, -2}, {CORE, 2}, {-CORE, -2}, {-CORE, 2}}) {
+            clear(l, g[0], g[1], GROUND + 1, GROUND + 14);
+            fill(l, g[0], GROUND + 1, g[1], g[0], GROUND + gh, g[1], tier >= 4 ? pillar(tier) : Blocks.STRIPPED_SPRUCE_LOG);
+            set(l, g[0], GROUND + gh + 1, g[1], tier >= 5 ? Blocks.SOUL_LANTERN : Blocks.LANTERN);
+        }
+        if (tier >= 4) {
+            for (int j = -2; j <= 2; j++) {
+                set(l, j, GROUND + gh, CORE, tier >= 5 ? Blocks.POLISHED_BLACKSTONE_BRICKS : Blocks.STONE_BRICKS);
+                set(l, CORE, GROUND + gh, j, tier >= 5 ? Blocks.POLISHED_BLACKSTONE_BRICKS : Blocks.STONE_BRICKS);
+                set(l, -CORE, GROUND + gh, j, tier >= 5 ? Blocks.POLISHED_BLACKSTONE_BRICKS : Blocks.STONE_BRICKS);
+            }
+            for (int j = -1; j <= 1; j++) { // the gap stays open below the lintel
+                for (int y = GROUND + 1; y < GROUND + gh; y++) {
+                    set(l, j, y, CORE, Blocks.AIR);
+                    set(l, CORE, y, j, Blocks.AIR);
+                    set(l, -CORE, y, j, Blocks.AIR);
                 }
             }
         }
-        // gate posts
-        for (int[] g : new int[][] {{-2, CORE}, {2, CORE}, {CORE, -2}, {CORE, 2}, {-CORE, -2}, {-CORE, 2}}) {
-            fill(l, g[0], GROUND + 1, g[1], g[0], GROUND + 4, g[1], Blocks.STRIPPED_SPRUCE_LOG);
-            set(l, g[0], GROUND + 5, g[1], Blocks.LANTERN);
+        if (tier >= 3) {
+            for (int sx : new int[] {-1, 1}) {
+                for (int sz : new int[] {-1, 1}) {
+                    tower(l, sx * CORE, sz * CORE, sx, sz, tier);
+                }
+            }
         }
     }
 
-    private static void post(ServerLevel l, int x, int z) {
-        fill(l, x, GROUND + 1, z, x, GROUND + 3, z, Blocks.SPRUCE_LOG);
-        set(l, x, GROUND + 4, z, Blocks.LANTERN);
+    /** The block of a post (a pillar of the wall) at this tier. */
+    private static Block pillar(int tier) {
+        return tier >= 5 ? Blocks.POLISHED_BLACKSTONE_BRICKS : tier >= 4 ? Blocks.CHISELED_STONE_BRICKS : tier >= 3 ? Blocks.STONE_BRICKS : Blocks.SPRUCE_LOG;
+    }
+
+    private static void clear(ServerLevel l, int x, int z, int y1, int y2) {
+        for (int y = y1; y <= y2; y++) {
+            BlockPos p = new BlockPos(x, y, z);
+            if (!l.getBlockState(p).isAir()) {
+                l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+    }
+
+    /** One place of the wall: what stands there at this tier (everything above the ground is cleared first, so the tier before leaves nothing behind). */
+    private static void column(ServerLevel l, int x, int z, int tier, int i, boolean gate, boolean post) {
+        clear(l, x, z, GROUND + 1, GROUND + 14);
+        if (gate) {
+            return;
+        }
+        int y = GROUND;
+        switch (tier) {
+            case 1 -> {
+                if (post) {
+                    fill(l, x, y + 1, z, x, y + 3, z, Blocks.SPRUCE_LOG);
+                    set(l, x, y + 4, z, Blocks.LANTERN);
+                } else {
+                    set(l, x, y + 1, z, Blocks.SPRUCE_FENCE);
+                }
+            }
+            case 2 -> {
+                if (post) {
+                    fill(l, x, y + 1, z, x, y + 4, z, Blocks.SPRUCE_LOG);
+                    set(l, x, y + 5, z, Blocks.LANTERN);
+                } else {
+                    set(l, x, y + 1, z, Blocks.COBBLESTONE_WALL);
+                    set(l, x, y + 2, z, Blocks.SPRUCE_FENCE);
+                }
+            }
+            case 3 -> {
+                if (post) {
+                    fill(l, x, y + 1, z, x, y + 5, z, Blocks.STONE_BRICKS);
+                    set(l, x, y + 6, z, Blocks.LANTERN);
+                } else {
+                    set(l, x, y + 1, z, Blocks.STONE_BRICKS);
+                    set(l, x, y + 2, z, Blocks.STONE_BRICK_WALL);
+                    set(l, x, y + 3, z, Blocks.SPRUCE_FENCE);
+                }
+            }
+            case 4 -> {
+                if (post) {
+                    fill(l, x, y + 1, z, x, y + 6, z, Blocks.CHISELED_STONE_BRICKS);
+                    set(l, x, y + 7, z, Blocks.LANTERN);
+                } else {
+                    fill(l, x, y + 1, z, x, y + 4, z, Blocks.STONE_BRICKS);
+                    if (Math.floorMod(i, 2) == 0) {
+                        set(l, x, y + 5, z, Blocks.STONE_BRICKS); // battlements
+                    }
+                }
+            }
+            default -> {
+                if (post) {
+                    fill(l, x, y + 1, z, x, y + 8, z, Blocks.POLISHED_BLACKSTONE_BRICKS);
+                    set(l, x, y + 9, z, Blocks.SOUL_LANTERN);
+                } else {
+                    fill(l, x, y + 1, z, x, y + 5, z, Blocks.DEEPSLATE_BRICKS);
+                    if (Math.floorMod(i, 2) == 0) {
+                        set(l, x, y + 6, z, Blocks.POLISHED_DEEPSLATE);
+                    }
+                }
+            }
+        }
+    }
+
+    /** A solid corner tower inside the wall, four blocks square, with a lit top; taller and darker with each tier. */
+    private static void tower(ServerLevel l, int cx, int cz, int sx, int sz, int tier) {
+        int h = tier == 3 ? 7 : tier == 4 ? 9 : 12;
+        Block body = tier >= 5 ? Blocks.DEEPSLATE_BRICKS : Blocks.STONE_BRICKS;
+        Block trim = tier >= 5 ? Blocks.POLISHED_BLACKSTONE_BRICKS : Blocks.CHISELED_STONE_BRICKS;
+        for (int dx = 0; dx < 4; dx++) {
+            for (int dz = 0; dz < 4; dz++) {
+                int x = cx - sx * dx;
+                int z = cz - sz * dz;
+                clear(l, x, z, GROUND + 1, GROUND + 16);
+                boolean rim = dx == 0 || dz == 0 || dx == 3 || dz == 3;
+                fill(l, x, GROUND + 1, z, x, GROUND + h - 1, z, body);
+                if (rim && (dx + dz) % 2 == 0) {
+                    set(l, x, GROUND + h, z, trim); // battlements
+                } else {
+                    set(l, x, GROUND + h, z, Blocks.SPRUCE_SLAB);
+                }
+            }
+        }
+        set(l, cx - sx, GROUND + h + 1, cz - sz, tier >= 5 ? Blocks.SOUL_LANTERN : Blocks.LANTERN);
+        set(l, cx - 2 * sx, GROUND + h + 1, cz - 2 * sz, tier >= 5 ? Blocks.SOUL_LANTERN : Blocks.LANTERN);
+    }
+
+    /**
+     * The kennel (tier 3): a fenced yard on the west side with a small shelter, hay, and a bone block where the wolves are fed. The kennel is a building of its own
+     * (no template), so it looks the same with or without the other mods.
+     */
+    private static void kennel(ServerLevel l, RogueData d) {
+        int cx = -27;
+        int cz = -6;
+        for (int x = cx - 4; x <= cx + 4; x++) {
+            for (int z = cz - 3; z <= cz + 3; z++) {
+                set(l, x, GROUND, z, (x + z) % 3 == 0 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK);
+                clear(l, x, z, GROUND + 1, GROUND + 6);
+            }
+        }
+        for (int x = cx - 4; x <= cx + 4; x++) {
+            for (int z : new int[] {cz - 3, cz + 3}) {
+                set(l, x, GROUND + 1, z, Blocks.SPRUCE_FENCE);
+            }
+        }
+        for (int z = cz - 3; z <= cz + 3; z++) {
+            set(l, cx - 4, GROUND + 1, z, Blocks.SPRUCE_FENCE);
+            set(l, cx + 4, GROUND + 1, z, z == cz ? Blocks.SPRUCE_FENCE_GATE.defaultBlockState().setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, Direction.EAST)
+                    : Blocks.SPRUCE_FENCE.defaultBlockState());
+        }
+        for (int[] c : new int[][] {{-4, -3}, {-4, 3}, {4, -3}, {4, 3}, {4, -1}, {4, 1}}) {
+            fill(l, cx + c[0], GROUND + 1, cz + c[1], cx + c[0], GROUND + 3, cz + c[1], Blocks.SPRUCE_LOG);
+            set(l, cx + c[0], GROUND + 4, cz + c[1], Blocks.LANTERN);
+        }
+        // the shelter: three walls, a roof, the open side towards the gate
+        for (int x = cx - 3; x <= cx - 1; x++) {
+            for (int z = cz - 2; z <= cz + 2; z++) {
+                boolean wall = x == cx - 3 || z == cz - 2 || z == cz + 2;
+                for (int y = GROUND + 1; y <= GROUND + 2; y++) {
+                    set(l, x, y, z, wall ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState());
+                }
+                set(l, x, GROUND + 3, z, Blocks.SPRUCE_SLAB);
+            }
+        }
+        set(l, cx - 2, GROUND + 1, cz, Blocks.HAY_BLOCK);
+        set(l, cx - 2, GROUND + 1, cz + 1, Blocks.HAY_BLOCK);
+        set(l, cx + 1, GROUND + 1, cz + 2, Blocks.HAY_BLOCK);
+        BlockPos feed = new BlockPos(cx + 2, GROUND + 1, cz - 2);
+        l.setBlock(feed, Blocks.BONE_BLOCK.defaultBlockState(), 2);
+        register(d, KENNEL, feed);
+        BoundingBox box = new BoundingBox(cx - 4, GROUND, cz - 3, cx + 4, GROUND + 5, cz + 3);
+        BUILT.add(box);
+        BlockPos at = new BlockPos(cx + 6, GROUND + 1, cz);
+        sign(l, at, Direction.EAST, "Zwinger", "", "Wölfe für", "Expeditionen");
+        Labels.add(d, "house:kennel", at, 3.3, "Zwinger", "Wölfe kommen auf Expeditionen mit", 1.25f);
+        stationLabel(d, KENNEL);
+        pathTo(l, box, Direction.EAST);
     }
 
     /** Lamp posts along the paths and a sprinkling of flowers and tall grass, clear of buildings and paths. */

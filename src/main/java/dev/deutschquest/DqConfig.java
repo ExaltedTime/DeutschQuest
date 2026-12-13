@@ -23,7 +23,6 @@ public final class DqConfig {
     private static final List<Runnable> SYNC = new ArrayList<>();
     private static ForgeConfigSpec spec;
     private static ForgeConfigSpec.ConfigValue<String> backendValue;
-    private static ForgeConfigSpec.BooleanValue testModeValue;
 
     private DqConfig() {}
 
@@ -62,7 +61,6 @@ public final class DqConfig {
         bool(b, "retireQuestBook", Settings.rogueRetireQuestBook, "Move the old FTB quest chapters to the backup folder (once) and stop installing them", v -> Settings.rogueRetireQuestBook = v);
         bool(b, "classicFeatures", Settings.classicFeatures, "Switch the original DeutschQuest back on: pop-up questions, minigames, punishment monsters, bonus questions, progress gates, the Akademie people. Off = only the roguelite", v -> Settings.classicFeatures = v);
         bool(b, "customTitleScreen", Settings.customTitleScreen, "Client: show DeutschQuest's own main menu instead of the vanilla title screen", v -> Settings.customTitleScreen = v);
-        testModeValue = bool(b, "testMode", Settings.testMode, "Test mode: creative game mode, free upgrades, nothing is lost on expeditions. Also switchable at the research table", v -> Settings.testMode = v);
         bool(b, "lockStorageRecipes", Settings.lockStorageRecipes, "Remove the crafting recipes of Tom's Storage terminals and of Sophisticated Storage tier and stack upgrades; the camp hands them out as it grows (needs a restart or /reload)", v -> Settings.lockStorageRecipes = v);
         b.pop();
 
@@ -158,19 +156,6 @@ public final class DqConfig {
     }
 
     /** Picks the language-model backend from the in-game menu and writes it to settings.toml. */
-    /** Switches the test mode and keeps the choice in settings.toml. */
-    public static void setTestMode(boolean on) {
-        Settings.testMode = on;
-        try {
-            if (testModeValue != null) {
-                testModeValue.set(on);
-                testModeValue.save();
-            }
-        } catch (RuntimeException e) {
-            DeutschQuest.LOGGER.warn("Could not save rogue.testMode to settings.toml: {}", e.toString());
-        }
-    }
-
     public static void setBackend(String backend) {
         Settings.llmBackend = backend;
         Settings.llmEnabled = !"OFF".equals(backend);

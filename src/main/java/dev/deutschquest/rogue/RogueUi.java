@@ -42,51 +42,13 @@ public final class RogueUi {
             case Camp.BOARD -> openBoard(p, d);
             case Camp.UPGRADE -> openUpgrade(p, d);
             case Camp.HALL -> Hall.open(p, d);
-            case Camp.SHOP -> Shop.open(p, d);
-            case Camp.INFIRMARY -> {
-                p.setHealth(p.getMaxHealth());
-                p.getFoodData().setFoodLevel(20);
-                p.removeAllEffects();
-                p.sendSystemMessage(Component.literal("Das Lazarett versorgt dich: Leben und Hunger sind wieder voll.").withStyle(ChatFormatting.GREEN));
-            }
-            case Camp.WORKSHOP -> {
-                int n = repair(d.of(p.getUUID()).loadout);
-                for (ItemStack s : p.getInventory().items) {
-                    n += s.isDamaged() ? fix(s) : 0;
-                }
-                for (ItemStack s : p.getInventory().armor) {
-                    n += s.isDamaged() ? fix(s) : 0;
-                }
-                p.sendSystemMessage(Component.literal(n == 0 ? "Nichts zu reparieren." : "Die Werkstatt hat " + n + " Gegenstände instandgesetzt.").withStyle(ChatFormatting.GREEN));
-            }
+            case Camp.KENNEL -> Companions.open(p, d);
             case Camp.BEACON -> p.sendSystemMessage(Component.literal("Die Peilstation gibt jedem Einsatz einen Kompass zum Ziel.").withStyle(ChatFormatting.AQUA));
             default -> {
                 return false;
             }
         }
         return true;
-    }
-
-    private static int fix(ItemStack s) {
-        s.setDamageValue(0);
-        return 1;
-    }
-
-    private static int repair(ListTag list) {
-        int n = 0;
-        for (Tag t : list) {
-            CompoundTag c = (CompoundTag) t;
-            ItemStack s = ItemStack.of(c);
-            if (s.isDamaged()) {
-                s.setDamageValue(0);
-                CompoundTag fresh = new CompoundTag();
-                fresh.putInt("Slot", c.getInt("Slot"));
-                s.save(fresh);
-                c.merge(fresh);
-                n++;
-            }
-        }
-        return n;
     }
 
     // ------------------------------------------------------------------ research
@@ -99,24 +61,28 @@ public final class RogueUi {
                 fresh++;
             }
         }
-        Panel pn = Panel.of(Component.literal("Forschungstisch"))
+        Panel.Builder pb = Panel.of(Component.literal("Forschung"))
                 .sub(Ui.aqua("Wissen " + r.wissen + "  ·  " + r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
-                .text(Ui.gray("Hier bereitest du dich vor und wertest aus, was du erlebt hast. Alles geschieht auf Deutsch, und unterwegs stört dich nichts davon."))
+                .text(Ui.gray("Hier bereitest du dich vor und wertest aus, was du erlebt hast. Alles geschieht auf Deutsch, und unterwegs stört dich nichts davon. Die Aufträge selbst hängen am Kartentisch daneben."))
                 .card(Ui.icon(Items.FILLED_MAP), Ui.white("Einsatzaufklärung"), Ui.aqua("Akten"),
                         Ui.gray("Lies die Akte zu einem Ziel und beantworte die Frage. Mehr Aufklärung heißt: Kompass, Vorräte, bessere Belohnung."))
                 .card(Ui.icon(Items.ENCHANTED_BOOK), Ui.white("Verzauberungen erforschen"), fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu"),
                         Ui.gray("Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."))
                 .card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
-                        Ui.gray("Die KI beurteilt deine Beschreibungen. Hier richtest du sie ein und testest sie."))
-                .card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), dev.deutschquest.Settings.testMode ? Ui.green("an") : Ui.gray("aus"),
-                        TestMode.may(p), Ui.gray("Kreativmodus, alles kostenlos, nichts geht verloren: zum Ausprobieren."))
-                .button("Schließen", 0).build();
-        Net.panel(p, pn, i -> {
+                        Ui.gray("Die KI beurteilt deine Beschreibungen. Hier richtest du sie ein und testest sie."));
+        if (TestMode.on()) {
+            pb.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), Ui.green("an"), Ui.gray("Alles kostenlos, nichts geht verloren, jeder Auftrag wählbar."));
+        }
+        Net.panel(p, pb.button("Schließen", 0).build(), i -> {
             switch (i) {
                 case 0 -> intelMenu(p, d);
                 case 1 -> Enchants.open(p, d);
                 case 2 -> AiSetup.open(p, () -> openResearch(p, d));
-                case 3 -> TestMode.open(p, d);
+                case 3 -> {
+                    if (TestMode.on()) {
+                        TestMode.open(p, d);
+                    }
+                }
                 default -> { }
             }
         });
@@ -127,7 +93,7 @@ public final class RogueUi {
         List<Missions.Offer> offers = Missions.offers(p.server, d);
         Panel.Builder b = Panel.of(Component.literal("Einsatzaufklärung"))
                 .sub(Ui.aqua("Stufe 1: Kompass  ·  2: Vorratskiste am Rückholstein  ·  3: Ziel leuchtet, mehr Wissen"))
-                .text(Ui.gray("Wähle ein Ziel von der Einsatztafel, lies seine Akte und beantworte die Frage dazu. Jede richtige Antwort erhöht die Aufklärung um eine Stufe."));
+                .text(Ui.gray("Wähle eines der Ziele, die an der Einsatztafel hängen, lies seine Akte und beantworte die Frage dazu. Jede richtige Antwort erhöht die Aufklärung um eine Stufe."));
         for (Missions.Offer o : offers) {
             int lv = r.intel.getOrDefault(o.site(), 0);
             b.card(Missions.iconOf(o), Ui.white(o.title()), Component.literal(Ui.stars(lv, 3)).withStyle(lv >= 3 ? ChatFormatting.GREEN : ChatFormatting.AQUA), lv < 3,
@@ -150,7 +116,7 @@ public final class RogueUi {
             Ui.result(p, Component.literal("Schon vollständig").withStyle(ChatFormatting.GREEN), List.of(Ui.white("Die Aufklärung zu „" + o.title() + "“ ist vollständig.")), () -> intelMenu(p, d));
             return;
         }
-        List<Lore.Entry> entries = Lore.BY_TRIGGER.getOrDefault("structure:" + o.site(), List.of());
+        List<Lore.Entry> entries = Lore.BY_TRIGGER.getOrDefault("structure:" + Vanilla.dossier(o.site()), List.of());
         if (entries.isEmpty()) {
             intelMenu(p, d);
             return;
@@ -205,43 +171,91 @@ public final class RogueUi {
                     Ui.yellow(o.type().label),
                     Ui.gray("Aufklärung " + Ui.stars(lv, 3) + (o.mod().isBlank() ? "" : "  ·  " + Missions.modName(o.mod()))));
         }
+        if (TestMode.on()) {
+            b.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Alle Aufträge"), Ui.yellow("Testmodus"), Ui.gray("Jedes Ziel von Minecraft, nicht nur die drei, die aushängen."));
+        }
         b.button("Schließen", 0);
         Net.panel(p, b.build(), i -> {
             if (i >= 0 && i < offers.size()) {
-                detail(p, d, offers.get(i));
+                detail(p, d, offers.get(i), () -> openBoard(p, d));
+            } else if (i == offers.size() && TestMode.on()) {
+                openAllMissions(p, d);
             }
         });
     }
 
-    private static void detail(ServerPlayer p, RogueData d, Missions.Offer o) {
+    /** Test mode: every mission target of the game in one list (33 structures), each with both kinds of job. */
+    public static void openAllMissions(ServerPlayer p, RogueData d) {
+        if (!TestMode.on()) {
+            return;
+        }
+        List<Missions.Offer> all = Missions.vanillaSites();
+        Panel.Builder b = Panel.of(Component.literal("Alle Aufträge"))
+                .sub(Ui.yellow("Testmodus  ·  " + all.size() + " Ziele"))
+                .text(Ui.gray("Von leicht (Stufe 1) bis schwer (Stufe 4). Nach der Wahl kannst du Beute oder Jagdziel nehmen. Unterwegs bringt dich der Rückruf (Echo-Splitter, Rechtsklick) sofort zurück."));
+        for (Missions.Offer o : all) {
+            Vanilla.Site v = Vanilla.byId(o.site());
+            String where = v == null || v.realm() == Vanilla.Realm.OVERWORLD ? "" : v.realm() == Vanilla.Realm.NETHER ? "  ·  aus dem Nether" : "  ·  aus dem Ende";
+            b.card(Ui.icon(Items.FILLED_MAP), Ui.white(o.title()), Component.literal("Stufe " + o.tier()).withStyle(Ui.tierColor(o.tier())), Ui.gray(o.site() + where));
+        }
+        b.button("Zurück", 0);
+        Net.panel(p, b.build(), i -> {
+            if (i >= 0 && i < all.size()) {
+                detail(p, d, all.get(i), () -> openAllMissions(p, d));
+            } else if (i >= 0) {
+                openBoard(p, d);
+            }
+        });
+    }
+
+    private static void detail(ServerPlayer p, RogueData d, Missions.Offer o, Runnable back) {
         RogueData.Rec r = d.of(p.getUUID());
         int intel = r.intel.getOrDefault(o.site(), 0);
         int carried = r.loadout.size();
         int need = 1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0);
         Panel.Builder b = Panel.of(Component.literal(o.title()))
-                .sub(Component.literal(o.type().label + "  ·  Stufe " + o.tier()).withStyle(Ui.tierColor(o.tier())));
-        b.text(Ui.white(o.type() == Missions.Type.LOOT
-                ? "Finde die Anlage und öffne " + need + (need == 1 ? " Behälter" : " Behälter") + " darin. Kehre dann zum Rückholstein zurück."
-                : "Finde und besiege das Jagdziel in der Anlage. Kehre dann zum Rückholstein zurück."));
+                .sub(Component.literal((TestMode.on() ? "Stufe " : o.type().label + "  ·  Stufe ") + o.tier()).withStyle(Ui.tierColor(o.tier())));
+        if (TestMode.on()) {
+            b.text(Ui.white("Beute sichern: Öffne die Beutetruhe in der Mitte der Anlage (oder " + need + " Behälter darin). Jagdziel erlegen: Besiege das Ziel in der Mitte. Dann zurück zum Rückholstein."));
+        } else {
+            b.text(Ui.white(o.type() == Missions.Type.LOOT
+                    ? "Finde die Anlage und öffne " + need + (need == 1 ? " Behälter" : " Behälter") + " darin. Kehre dann zum Rückholstein zurück."
+                    : "Finde und besiege das Jagdziel in der Anlage. Kehre dann zum Rückholstein zurück."));
+        }
         b.text(Ui.gray("Aufklärung " + Ui.stars(intel, 3) + (intel == 0 ? "  –  kein Kompass, du suchst die Anlage selbst." : intel == 1 ? "  –  Kompass zur Anlage." : intel == 2 ? "  –  Kompass und Vorratskiste am Rückholstein." : "  –  Kompass, Vorratskiste, das Ziel leuchtet.")));
         if (d.tier >= 4) {
             b.text(Ui.gray("Die Peilstation gibt dir immer einen Kompass."));
         }
         b.text(carried == 0
-                ? Ui.red("Deine Rüstkammer ist leer: Du würdest ohne Ausrüstung aufbrechen.")
-                : Ui.green("Du nimmst " + carried + " Gegenstände aus der Rüstkammer mit."));
-        b.text(Ui.red("Wer stirbt, verliert alles Mitgenommene und alles Gefundene. Beute ist erst am Rückholstein sicher."));
-        b.button(carried == 0 ? "Trotzdem aufbrechen" : "Aufbrechen", carried == 0 ? 2 : 1);
+                ? Ui.red("Deine Ausrüstung ist leer: Du würdest ohne alles aufbrechen. Leg sie im Nebenraum der Lagerhalle bereit.")
+                : Ui.green("Du nimmst " + carried + " Gegenstände aus dem Ausrüstungsraum mit."));
+        if (d.tier >= 3 && r.wolves > 0) {
+            b.text(Ui.green(Math.min(r.wolves, Companions.cap(d.tier)) + (Math.min(r.wolves, Companions.cap(d.tier)) == 1 ? " Wolf begleitet" : " Wölfe begleiten") + " dich."));
+        }
+        if (TestMode.on()) {
+            b.text(Ui.yellow("Testmodus: Es geht nichts verloren, und der Rückruf (Echo-Splitter) bringt dich sofort zurück."));
+        } else {
+            b.text(Ui.red("Wer stirbt, verliert alles Mitgenommene und alles Gefundene. Beute ist erst am Rückholstein sicher."));
+        }
+        if (TestMode.on()) { // in a test world both kinds of job can be picked for any target
+            b.button("Aufbrechen: Beute sichern", 1);
+            b.button("Aufbrechen: Jagdziel erlegen", 1);
+        } else {
+            b.button(carried == 0 ? "Trotzdem aufbrechen" : "Aufbrechen", carried == 0 ? 2 : 1);
+        }
         b.button("Zurück", 0);
+        boolean pick = TestMode.on();
         Net.panel(p, b.build(), i -> {
-            if (i == 0) {
+            int go = pick ? 2 : 1;
+            if (i >= 0 && i < go) {
+                Missions.Offer chosen = pick ? new Missions.Offer(o.site(), o.title(), i == 0 ? Missions.Type.LOOT : Missions.Type.HUNT, o.tier(), o.mod()) : o;
                 dev.deutschquest.Msg.actionbar(p, Component.literal("Die Expedition wird vorbereitet …").withStyle(ChatFormatting.AQUA));
-                String err = Missions.start(p, o);
+                String err = Missions.start(p, chosen);
                 if (err != null) {
-                    Ui.result(p, Component.literal("Aufbruch nicht möglich").withStyle(ChatFormatting.RED), List.of(Ui.white(err)), () -> openBoard(p, d));
+                    Ui.result(p, Component.literal("Aufbruch nicht möglich").withStyle(ChatFormatting.RED), List.of(Ui.white(err)), back);
                 }
-            } else if (i == 1) {
-                openBoard(p, d);
+            } else if (i == go) {
+                back.run();
             }
         });
     }
@@ -281,16 +295,17 @@ public final class RogueUi {
         int r = Camp.plotRadius(tier);
         switch (tier) {
             case 2 -> {
-                out.add(new Perk(Items.RED_BED, "Lazarett", "Ein neues Haus südlich des Platzes. Rechtsklick auf ein Bett: Leben und Hunger sind wieder voll. Am besten vor jedem Aufbruch."));
-                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 14 Plätze", "Fünf Plätze mehr: Du nimmst mehr Ausrüstung mit auf Expedition (vorher 9)."));
+                out.add(new Perk(Items.COBBLESTONE_WALL, "Stärkere Mauer", "Ein Steinsockel unter dem Zaun und höhere Pfosten: Die Mauer des Lagers wird sichtbar kräftiger."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 14 Plätze", "Fünf Plätze mehr im Ausrüstungsraum: Du nimmst mehr mit auf Expedition (vorher 9)."));
                 out.add(new Perk(Items.BARREL, "Lagerhalle: bessere Fässer", sss ? "Die Fässer werden zu Sophisticated-Storage-Fässern. Am Lagerbuch kaufst du für Münzen Kupfer-Fässer und Stapel-Upgrades ×2; was in den Fässern liegt, bleibt."
                         : "Sophisticated Storage ist nicht installiert: Die Fässer bleiben, wie sie sind."));
                 out.add(new Perk(Items.GOLDEN_APPLE, "Händler: mehr Waren", "Gold, Goldäpfel und Heiltränke kommen ins Angebot."));
                 out.add(new Perk(Items.FILLED_MAP, "Aufträge bis Gefahrenstufe 3", "Die Einsatztafel zeigt gefährlichere Ziele, mit besserer Beute."));
             }
             case 3 -> {
-                out.add(new Perk(Items.GRINDSTONE, "Werkstatt", "Ein neues Haus im Westen. Rechtsklick auf den Schleifstein: Alles, was du trägst, und die Rüstkammer werden repariert."));
-                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 18 Plätze", "Vier Plätze mehr."));
+                out.add(new Perk(Items.BONE, "Zwinger und der erste Wolf", "Ein neuer Hof im Westen. Am Knochenblock kaufst du einen Wolf, der auf jeder Expedition mitkommt und für dich kämpft."));
+                out.add(new Perk(Items.STONE_BRICKS, "Steinmauer mit Ecktürmen", "Die Mauer steht auf Steinziegeln, und in den Ecken wachsen Türme."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 18 Plätze", "Vier Plätze mehr."));
                 out.add(new Perk(Items.CRAFTING_TABLE, "Lagerhalle: Handwerksterminal", tom ? "Das Lagerterminal wird zum Handwerksterminal: Du baust direkt aus allem, was in den Fässern liegt. Im Lagerbuch gibt es Eisen-Fässer und Stapel-Upgrades ×4."
                         : "Tom's Simple Storage ist nicht installiert: nur die Fässer."));
                 out.add(new Perk(Items.ENDER_PEARL, "Händler: mehr Waren", "Ender-Perlen, Diamanten und Smaragde kommen ins Angebot."));
@@ -298,16 +313,20 @@ public final class RogueUi {
             }
             case 4 -> {
                 out.add(new Perk(Items.LODESTONE, "Peilstation", "Ein neuer Aussichtspunkt im Süden. Jeder Einsatz bekommt einen Kompass zum Ziel, auch ohne Aufklärung."));
-                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 27 Plätze", "Neun Plätze mehr."));
+                out.add(new Perk(Items.BONE, "Zwinger: zweiter Wolf", "Ein zweiter Wolf kommt mit auf Expedition, und alle sind zäher."));
+                out.add(new Perk(Items.CHISELED_STONE_BRICKS, "Mauer mit Zinnen", "Eine geschlossene Steinmauer mit Zinnen, höhere Türme und ein Torbogen über jedem Tor."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 27 Plätze", "Neun Plätze mehr."));
                 out.add(new Perk(Items.COMPASS, "Lagerhalle: Funkterminal", tom ? "Im Lagerbuch kaufst du ein Funkterminal: Ein Terminal ansehen (bis 16 Blöcke) und benutzen. Dazu Gold-Fässer und Stapel-Upgrades ×8."
                         : "Tom's Simple Storage ist nicht installiert: nur die Fässer."));
                 out.add(new Perk(Items.NETHERITE_SCRAP, "Händler: Netherit-Schrott", "Teuer, aber da."));
             }
             case 5 -> {
+                out.add(new Perk(Items.DEEPSLATE_BRICKS, "Mauer aus dunklem Stein", "Die Mauer wird höher und dunkel, mit Seelenlaternen und den höchsten Türmen."));
+                out.add(new Perk(Items.BONE, "Zwinger: dritter Wolf", "Ein dritter Wolf begleitet dich."));
                 out.add(new Perk(Items.BEACON, "Leuchtfeuer an der Lagerhalle", "Ein Leuchtfeuer hinter der Halle gibt dem Fernterminal im ganzen Lager Reichweite (nicht in anderen Dimensionen)."));
                 out.add(new Perk(Items.ENDER_EYE, "Lagerhalle: Fernterminal", tom ? "Im Lagerbuch kaufst du das Fernterminal, schon auf die Halle eingestellt. Dazu Diamant-Fässer und Stapel-Upgrades ×16."
                         : "Tom's Simple Storage ist nicht installiert: nur die Fässer."));
-                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 36 Plätze", "Neun Plätze mehr: die volle Ausrüstung."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 36 Plätze", "Neun Plätze mehr: die volle Ausrüstung."));
             }
             default -> { }
         }
@@ -326,7 +345,7 @@ public final class RogueUi {
         RogueData.Rec r = d.of(p.getUUID());
         if (d.tier >= Camp.MAX_TIER) {
             Net.panel(p, Panel.of(Component.literal("Lagerfeuer")).sub(Ui.green("Das Lager ist voll ausgebaut (Stufe " + Camp.MAX_TIER + ")."))
-                    .text(Ui.gray("Rüstkammer 36 Plätze, Lazarett, Werkstatt, Peilstation, Händler mit allen Waren und die Lagerhalle mit Fernterminal stehen bereit."))
+                    .text(Ui.gray("Ausrüstung für 36 Plätze, drei Wölfe im Zwinger, Peilstation, Händler mit allen Waren und die Lagerhalle mit Fernterminal stehen bereit."))
                     .text(Ui.gray("Mehr geht nur noch im Lagerbuch: bessere Fässer und Stapel-Upgrades.")).button("Schließen", 1).build(), i -> { });
             return;
         }

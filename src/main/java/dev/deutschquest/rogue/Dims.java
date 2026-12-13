@@ -114,8 +114,12 @@ public final class Dims {
         }
     }
 
-    /** Keeps everybody inside the border of the camp and the arena (several times a second). */
+    /** Keeps everybody inside the border of the camp and the arena (every tick). */
     public static void enforce(net.minecraft.server.MinecraftServer server) {
+        clock++;
+        if (!Wall.enabled) {
+            return;
+        }
         for (net.minecraft.server.level.ServerPlayer p : server.getPlayerList().getPlayers()) {
             net.minecraft.server.level.ServerLevel lv = p.serverLevel();
             if (ours(lv)) {
@@ -134,31 +138,35 @@ public final class Dims {
         }
     }
 
+    private static final java.util.Map<java.util.UUID, Integer> TOLD = new java.util.HashMap<>();
+    private static int clock;
+
     /**
-     * The border as a real wall, whatever the client thinks: vanilla only blocks a player who is still near the edge, and one who got past it (a lost packet,
-     * a fast fall, an ender pearl, a teleport) is free. Whoever is more than a little outside is put back inside, with no damage and no speed.
+     * The border as a real wall, whatever the client thinks: vanilla only blocks a player who is still near the edge, and one who got past it (an ender pearl,
+     * a chorus fruit, a spell, a lost packet, a fall) walks free. Whoever is at or past the edge is put back inside at once, every tick, with no damage and no
+     * speed, so that nobody is seen outside it for longer than a tick; the message is shown at most once in a few seconds.
      */
     private static void wall(net.minecraft.server.level.ServerPlayer p, net.minecraft.world.level.border.WorldBorder wb) {
         if (p.isSpectator() || p.isRemoved()) {
             return;
         }
-        double m = 0.6;
-        double x = p.getX();
-        double z = p.getZ();
-        double nx = Math.max(wb.getMinX() + m, Math.min(wb.getMaxX() - m, x));
-        double nz = Math.max(wb.getMinZ() + m, Math.min(wb.getMaxZ() - m, z));
-        // the border is a plain wall: standing right at it is fine, being more than a block behind it is not
-        if (Math.abs(nx - x) <= 1.0 + m && Math.abs(nz - z) <= 1.0 + m) {
+        double[] to = Wall.inside(wb, p.getX(), p.getZ());
+        if (to == null) {
             return;
         }
         if (p.isPassenger()) {
             p.stopRiding();
         }
-        p.connection.teleport(nx, p.getY(), nz, p.getYRot(), p.getXRot());
+        p.connection.teleport(to[0], p.getY(), to[1], p.getYRot(), p.getXRot());
         p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
         p.fallDistance = 0;
         p.hurtMarked = true;
-        p.displayClientMessage(net.minecraft.network.chat.Component.literal("Dahinter geht es nicht weiter.").withStyle(net.minecraft.ChatFormatting.GRAY), true);
+        int now = clock;
+        Integer last = TOLD.get(p.getUUID());
+        if (last == null || now - last > 60) {
+            TOLD.put(p.getUUID(), now);
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Dahinter geht es nicht weiter.").withStyle(net.minecraft.ChatFormatting.GRAY), true);
+        }
     }
 
     /** Sets the border of one of our dimensions (each has its own). */
@@ -169,7 +177,7 @@ public final class Dims {
         // an ordinary Minecraft border: a wall that cannot be walked through, with the usual red warning at the edge and no damage at all
         wb.setDamagePerBlock(0);
         wb.setDamageSafeZone(5);
-        wb.setWarningBlocks(8);
+        wb.setWarningBlocks(5);
         wb.setWarningTime(15);
     }
 }

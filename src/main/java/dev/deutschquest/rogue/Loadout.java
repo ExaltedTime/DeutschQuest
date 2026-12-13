@@ -204,7 +204,7 @@ public final class Loadout {
 
     public static void openArmory(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
-        open(p, Component.literal("Rüstkammer"), Component.literal("Das nimmst du mit. Es kann verloren gehen."), 0xFFE0B040, r.loadout, loadoutSlots(d.tier), l -> {
+        open(p, Component.literal("Ausrüstung"), Component.literal("Das nimmst du mit. Es kann verloren gehen."), 0xFFE0B040, r.loadout, loadoutSlots(d.tier), l -> {
             r.loadout = l;
             d.setDirty();
         });

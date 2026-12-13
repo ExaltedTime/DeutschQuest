@@ -55,21 +55,8 @@ public final class Shop {
         d.shopYaw = p.front().toYRot();
     }
 
-    /** After the camp is built: finds a spot beside the shop's station if the building did not give one, and brings the shopkeeper. */
+    /** After the camp is built: brings the shopkeeper (the building gave them a place). */
     static void place(ServerLevel l, RogueData d) {
-        if (d.shopNpc == null) {
-            BlockPos st = d.stations.get(Camp.SHOP);
-            if (st != null) {
-                for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                    BlockPos q = st.relative(dir);
-                    if (l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir()) {
-                        d.shopNpc = q;
-                        d.shopYaw = dir.getOpposite().toYRot();
-                        break;
-                    }
-                }
-            }
-        }
         d.setDirty();
         spawn(l, d);
     }

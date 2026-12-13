@@ -145,40 +145,48 @@ public final class Missions {
 
     private static List<Site> sitesCache;
 
-    /** Structures with a German dossier (a story entry) that the overworld generator can actually place. */
+    /** The structures of other mods are not offered for now (their danger levels were all over the place); they come back one mod at a time, each with its own table. Set to true to bring the old pool back. */
+    static final boolean MOD_MISSIONS = false;
+
+    /** Every vanilla structure as a mission target (a loot job; the type is chosen when it is put on the board). */
+    public static List<Offer> vanillaSites() {
+        List<Offer> out = new ArrayList<>();
+        for (Vanilla.Site v : Vanilla.ALL) {
+            out.add(new Offer(v.id(), v.title(), Type.LOOT, v.tier(), "minecraft"));
+        }
+        return out;
+    }
+
+    /** Which structures can be mission targets: all of vanilla's that this world has (and, if {@link #MOD_MISSIONS}, those of other mods with a story entry that the overworld generator can place). */
     private static synchronized List<Site> sites(MinecraftServer server) {
         if (sitesCache != null) {
             return sitesCache;
         }
         List<Site> out = new ArrayList<>();
-        ServerLevel ow = server.overworld();
         Registry<Structure> reg = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        Set<Holder<Biome>> possible = ow.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
-        for (var e : Lore.BY_TRIGGER.entrySet()) {
-            if (!e.getKey().startsWith("structure:")) {
-                continue;
+        for (Vanilla.Site v : Vanilla.ALL) {
+            if (reg.containsKey(new ResourceLocation(v.id()))) {
+                out.add(new Site(v.id(), v.title(), v.tier(), "minecraft"));
+            } else {
+                DeutschQuest.LOGGER.warn("[rogue] the structure {} does not exist in this world", v.id());
             }
-            String id = e.getKey().substring("structure:".length());
-            ResourceLocation rl = ResourceLocation.tryParse(id);
-            if (rl == null || e.getValue().isEmpty()) {
-                continue;
-            }
-            Structure s = reg.get(rl);
-            if (s == null) {
-                continue;
-            }
-            boolean overworld = false;
-            for (Holder<Biome> b : s.biomes()) {
-                if (possible.contains(b)) {
-                    overworld = true;
-                    break;
+        }
+        if (MOD_MISSIONS) {
+            ServerLevel ow = server.overworld();
+            Set<Holder<Biome>> possible = ow.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+            for (var e : Lore.BY_TRIGGER.entrySet()) {
+                if (!e.getKey().startsWith("structure:") || e.getKey().startsWith("structure:minecraft:")) {
+                    continue;
                 }
+                String id = e.getKey().substring("structure:".length());
+                ResourceLocation rl = ResourceLocation.tryParse(id);
+                Structure st = rl == null || e.getValue().isEmpty() ? null : reg.get(rl);
+                if (st == null || st.biomes().stream().noneMatch(possible::contains)) {
+                    continue;
+                }
+                Lore.Entry le = e.getValue().get(0);
+                out.add(new Site(id, le.title(), tierOf(id), le.mod()));
             }
-            if (!overworld) {
-                continue;
-            }
-            Lore.Entry le = e.getValue().get(0);
-            out.add(new Site(id, le.title(), tierOf(id), le.mod()));
         }
         sitesCache = out;
         DeutschQuest.LOGGER.info("[rogue] {} structures can be mission targets", out.size());
@@ -301,11 +309,13 @@ public final class Missions {
         }
         int area = st.box.getXSpan() * st.box.getZSpan();
         st.need = o.type() == Type.LOOT ? Math.min(1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0), 1 + area / 900) : 0;
+        Threats.begin(structure, st.box, o.site());
         if (o.type() == Type.HUNT) {
             spawnTarget(arena, st);
         } else {
             placeCache(arena, st);
         }
+        int guards = Threats.place(arena, o.site(), o.tier(), standSpots(arena, st, guardCount(o.site())));
 
         // what the player brings: only the loadout; everything else stays safe in camp
         r.away = p.getInventory().save(new ListTag());
@@ -313,13 +323,19 @@ public final class Missions {
         p.getInventory().clearContent();
         giveLoadout(p, r.loadout);
         r.loadout = new ListTag();
+        if (TestMode.on()) {
+            if (p.getInventory().getItem(8).isEmpty()) {
+                p.getInventory().setItem(8, TestMode.recallItem());
+            } else {
+                p.getInventory().add(TestMode.recallItem());
+            }
+        }
         r.mission = o.code() + "|" + n;
         r.runs++;
-        if (d.tier >= 2) {
-            p.setHealth(p.getMaxHealth());
-            p.getFoodData().setFoodLevel(20);
-            p.removeAllEffects();
-        }
+        p.setHealth(p.getMaxHealth());
+        p.getFoodData().setFoodLevel(20);
+        p.getFoodData().setSaturation(20f);
+        p.removeAllEffects();
         if (st.intel >= 1 || d.tier >= 4) {
             giveCompass(p, Dims.ARENA, st.center);
         }
@@ -335,8 +351,9 @@ public final class Missions {
         }
         // the client is still loading the land: a menu now would pause the game before the ground arrives, and a fall through not yet loaded ground must not hurt
         arrive(p);
+        int wolves = Companions.bring(p, arena, st);
         later(p, 3, () -> brief(p, st));
-        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half);
+        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}, {} guards, {} wolves", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half, guards, wolves);
         return null;
     }
 
@@ -347,18 +364,26 @@ public final class Missions {
     static String prepare(ServerLevel arena, Structure structure, Run st) {
         ChunkGenerator gen = arena.getChunkSource().getGenerator();
         java.util.function.Predicate<Holder<Biome>> fits = b -> structure.biomes().contains(b);
+        // a structure of the Nether or the End has no biome in this land: it is set down anywhere that the ground allows
+        Set<Holder<Biome>> possible = gen.getBiomeSource().possibleBiomes();
+        boolean homeBiome = structure.biomes().stream().anyMatch(possible::contains);
         Random rnd = new Random();
         StructureStart start = null;
         long t0 = System.currentTimeMillis();
-        for (int attempt = 0; attempt < 8 && start == null && (attempt == 0 || System.currentTimeMillis() - t0 < 9_000); attempt++) {
+        for (int attempt = 0; attempt < 12 && start == null && (attempt == 0 || System.currentTimeMillis() - t0 < 12_000); attempt++) {
             BlockPos origin = new BlockPos((rnd.nextInt(500_000) - 250_000) & ~15, 64, (rnd.nextInt(500_000) - 250_000) & ~15);
-            Pair<BlockPos, Holder<Biome>> found = arena.findClosestBiome3d(fits, origin, attempt < 2 ? 1200 : attempt < 5 ? 2400 : 4800, 64, 64);
-            if (found == null) {
-                continue;
+            ChunkPos cp;
+            if (homeBiome) {
+                Pair<BlockPos, Holder<Biome>> found = arena.findClosestBiome3d(fits, origin, attempt < 2 ? 1200 : attempt < 5 ? 2400 : 4800, 64, 64);
+                if (found == null) {
+                    continue;
+                }
+                cp = new ChunkPos(found.getFirst());
+            } else {
+                cp = new ChunkPos(origin);
             }
-            ChunkPos cp = new ChunkPos(found.getFirst());
             StructureStart s = structure.generate(arena.registryAccess(), gen, gen.getBiomeSource(), arena.getChunkSource().randomState(), arena.getStructureManager(), arena.getSeed(), cp, 0, arena,
-                    attempt < 5 ? fits : b -> true);
+                    homeBiome && attempt < 5 ? fits : b -> true);
             if (s.isValid()) {
                 start = s;
             }
@@ -374,10 +399,27 @@ public final class Missions {
         st.half = span / 2.0 + 40 + 16 * st.offer.tier();
         Dims.border(arena, st.center.getX() + 0.5, st.center.getZ() + 0.5, 2 * st.half);
         arena.getChunk(st.center.getX() >> 4, st.center.getZ() >> 4); // generates the middle of the structure, so the target has ground
+        settle(arena, st);
         if (!spawnPoint(arena, st)) {
             return "Kein sicherer Landeplatz gefunden. Versuche es noch einmal.";
         }
         return null;
+    }
+
+    /** Structures that are created at height 90 and only lowered onto the ground (or the sea floor) when their chunk is finished: their start's box is where they were first put, not where they stand. */
+    private static final Set<String> RELOCATED = Set.of("minecraft:igloo", "minecraft:ocean_ruin_cold", "minecraft:ocean_ruin_warm", "minecraft:shipwreck", "minecraft:shipwreck_beached", "minecraft:buried_treasure");
+
+    /** Moves the box of a structure that was lowered after its start was made down to where it really stands (to the height of the ground at its middle), so everything that looks inside the box finds it. */
+    static void settle(ServerLevel arena, Run st) {
+        if (!RELOCATED.contains(st.offer.site())) {
+            return;
+        }
+        int ground = arena.getHeight(Heightmap.Types.OCEAN_FLOOR, st.center.getX(), st.center.getZ()); // the first free block above the ground (or the sea floor)
+        int dy = ground - 91; // the structure's own rule: made at y 90, its floor then lies at the ground's top block
+        if (Math.abs(dy) > 1) {
+            st.box = new BoundingBox(st.box.minX(), st.box.minY() + dy, st.box.minZ(), st.box.maxX(), st.box.maxY() + dy, st.box.maxZ());
+            st.center = st.box.getCenter();
+        }
     }
 
     /** The landing place: on the ground near the edge of the fenced area, facing the structure. */
@@ -406,6 +448,7 @@ public final class Missions {
     /** Ends the mission's use of the arena: nothing of it stays (the area is forgotten, creatures are removed, the border is wide again). */
     static void wipe(ServerLevel arena) {
         ArenaGenerator.plan(null);
+        Threats.end();
         List<net.minecraft.world.entity.Entity> all = new ArrayList<>();
         arena.getAllEntities().forEach(all::add);
         for (net.minecraft.world.entity.Entity e : all) {
@@ -511,6 +554,25 @@ public final class Missions {
         } else {
             b.text(Component.literal("Finde und besiege ").append(Component.translatable(st.targetType)).append(Component.literal(" in der Mitte der Anlage. Kehre dann zum Rückholstein zurück, dort landest du jetzt.")).withStyle(ChatFormatting.WHITE));
         }
+        Vanilla.Site vs = Vanilla.byId(st.offer.site());
+        if (vs != null && vs.realm() != Vanilla.Realm.OVERWORLD) {
+            b.text(Ui.gray("Diese Anlage stammt aus " + (vs.realm() == Vanilla.Realm.NETHER ? "dem Nether" : "dem Ende") + " und steht hier mitten in der Oberwelt."));
+        }
+        List<Threats.Guard> gd = Threats.plan(st.offer.site()).guards();
+        if (!gd.isEmpty()) {
+            net.minecraft.network.chat.MutableComponent danger = Component.literal("Hier lauern: ").withStyle(ChatFormatting.YELLOW);
+            boolean first = true;
+            for (Threats.Guard g : gd) {
+                ResourceLocation gid = ResourceLocation.tryParse(g.type());
+                if (gid == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(gid)) {
+                    continue;
+                }
+                danger.append(Component.literal(first ? "" : ", ")).append(Component.literal(g.count() + " × ").withStyle(ChatFormatting.WHITE))
+                        .append(Component.translatable(BuiltInRegistries.ENTITY_TYPE.get(gid).getDescriptionId()).withStyle(ChatFormatting.WHITE));
+                first = false;
+            }
+            b.text(danger);
+        }
         String where = "Die Anlage liegt ungefähr in der Mitte des abgesperrten Gebiets.";
         if (arena != null) {
             int surface = arena.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, st.center).getY();
@@ -550,7 +612,10 @@ public final class Missions {
     private static void spawnTarget(ServerLevel run, Run st) {
         Random rnd = new Random();
         List<String> pool = TARGETS.get(st.offer.tier() - 1);
-        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(pool.get(rnd.nextInt(pool.size()))));
+        String wanted = Threats.huntOf(st.offer.site());
+        ResourceLocation wantedId = wanted.isEmpty() ? null : ResourceLocation.tryParse(wanted);
+        EntityType<?> type = wantedId != null && BuiltInRegistries.ENTITY_TYPE.containsKey(wantedId) ? BuiltInRegistries.ENTITY_TYPE.get(wantedId)
+                : BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(pool.get(rnd.nextInt(pool.size()))));
         var e = type.create(run);
         if (!(e instanceof Mob m)) {
             return;
@@ -581,6 +646,12 @@ public final class Missions {
         st.target = m.getUUID();
     }
 
+    /** Air or water: what a chest or a creature may stand in (the sea floor of an underwater structure has water above it). */
+    private static boolean freeOrWater(ServerLevel run, BlockPos p) {
+        var b = run.getBlockState(p);
+        return b.isAir() || b.getBlock() == Blocks.WATER;
+    }
+
     /** A standing place inside the structure box nearest its middle: solid floor with two free blocks above; otherwise the surface above the middle. */
     private static BlockPos floorIn(ServerLevel run, Run st) {
         BlockPos c = st.center;
@@ -588,13 +659,75 @@ public final class Missions {
         for (int dy = 0; dy < Math.max(1, st.box.getYSpan()); dy++) {
             for (int sign : new int[] {1, -1}) {
                 BlockPos p = c.offset(0, sign * dy, 0);
-                if (st.box.isInside(p) && !run.getBlockState(p.below()).isAir() && run.getBlockState(p).isAir() && run.getBlockState(p.above()).isAir()
+                if (st.box.isInside(p) && !run.getBlockState(p.below()).isAir() && freeOrWater(run, p) && freeOrWater(run, p.above())
                         && run.getBlockState(p.below()).getFluidState().isEmpty()) {
                     return p;
                 }
             }
         }
         return run.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c);
+    }
+
+    /** How many guards a structure's table places in all. */
+    private static int guardCount(String site) {
+        int n = 0;
+        for (Threats.Guard g : Threats.plan(site).guards()) {
+            n += Math.max(0, g.count());
+        }
+        return n;
+    }
+
+    /**
+     * Places inside the structure where a creature can stand, nearest the middle first and spreading outward (the objective lies in the middle, so that is where
+     * the guards gather; the rest of them are met on the way). Water creatures get water if the structure has no dry floor.
+     */
+    static List<BlockPos> standSpots(ServerLevel run, Run st, int wanted) {
+        List<BlockPos> out = new ArrayList<>();
+        if (wanted <= 0) {
+            return out;
+        }
+        Random rnd = new Random(st.center.asLong());
+        double max = Math.max(6, Math.min(Math.max(st.box.getXSpan(), st.box.getZSpan()) / 2.0, 30));
+        boolean wet = run.getFluidState(st.center).is(net.minecraft.tags.FluidTags.WATER); // a structure under water is guarded in the water first
+        for (int pass = 0; pass < 2 && out.size() < wanted; pass++) {
+            for (int tries = 0; tries < wanted * 14 && out.size() < wanted; tries++) {
+                double rad = 2 + (double) out.size() / wanted * (max - 2) + rnd.nextDouble() * 4;
+                double a = rnd.nextDouble() * Math.PI * 2;
+                BlockPos spot = standAt(run, st, st.center.getX() + (int) (Math.cos(a) * rad), st.center.getZ() + (int) (Math.sin(a) * rad), wet == (pass == 0));
+                if (spot != null && out.stream().noneMatch(o -> o.distSqr(spot) < 2)) {
+                    out.add(spot);
+                }
+            }
+        }
+        if (out.size() < wanted) {
+            BlockPos top = run.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, st.center);
+            DeutschQuest.LOGGER.info("[rogue] only {} of {} places found for the guards of {} (centre {}, box y {}..{}, wet {}, top there {} {}, ground below {})", out.size(), wanted, st.offer.site(), st.center.toShortString(),
+                    st.box.minY(), st.box.maxY(), wet, top.toShortString(), run.getBlockState(top.below()).getBlock().getDescriptionId(), run.getBlockState(top.below(2)).getBlock().getDescriptionId());
+        }
+        return out;
+    }
+
+    /** A standing place in the column x, z inside the structure's box, found from a little above its middle downward; null if there is none. */
+    private static BlockPos standAt(ServerLevel run, Run st, int x, int z, boolean water) {
+        run.getChunk(x >> 4, z >> 4);
+        // (the ground around a small structure lies at or a little below its lowest block, and a snow layer or a carpet is a block of its own: look a few blocks lower)
+        for (int y = Math.min(st.box.maxY(), st.center.getY() + 10); y >= st.box.minY() - 4 && y > run.getMinBuildHeight() + 1; y--) {
+            BlockPos p = new BlockPos(x, y, z);
+            var below = run.getBlockState(p.below());
+            var here = run.getBlockState(p);
+            var above = run.getBlockState(p.above());
+            if (below.getCollisionShape(run, p.below()).isEmpty() || !below.getFluidState().isEmpty()) {
+                if (!(water && below.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && here.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && above.getFluidState().is(net.minecraft.tags.FluidTags.WATER))) {
+                    continue;
+                }
+                return p;
+            }
+            if (!here.getCollisionShape(run, p).isEmpty() || !above.getCollisionShape(run, p.above()).isEmpty() || !here.getFluidState().isEmpty() && !water) {
+                continue;
+            }
+            return p;
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ events during a run
@@ -661,6 +794,9 @@ public final class Missions {
 
     // ------------------------------------------------------------------ ending
 
+    /** Development: no summary panel after the end of a mission (a run of many missions in a row would otherwise pause the game at each one). */
+    static volatile boolean quiet;
+
     public static void end(ServerPlayer p, End how) {
         RogueData d = RogueData.get(p.server);
         RogueData.Rec r = d.of(p.getUUID());
@@ -725,6 +861,7 @@ public final class Missions {
         d.offerSeed++;
         d.setDirty();
         ServerLevel arena = p.server.getLevel(Dims.ARENA);
+        Companions.finish(p, r, arena, how); // while the land still holds the wolves
         if (how != End.RECOVER || Dims.isRun(p.level().dimension())) {
             Camp.teleportHome(p);
         }
@@ -738,7 +875,7 @@ public final class Missions {
         if (arena != null) {
             wipe(arena);
         }
-        if (how != End.RECOVER) {
+        if (how != End.RECOVER && !quiet) {
             final List<Component> shown = lines;
             final List<ItemStack> items = shownStacks;
             final Component t = title;
@@ -753,7 +890,7 @@ public final class Missions {
         List<ItemStack> out = new ArrayList<>();
         for (List<ItemStack> part : List.of(p.getInventory().items, p.getInventory().armor, p.getInventory().offhand)) {
             for (ItemStack s : part) {
-                if (!s.isEmpty() && !(s.hasTag() && s.getTag().getBoolean("dq_compass"))) {
+                if (!s.isEmpty() && !(s.hasTag() && s.getTag().getBoolean("dq_compass")) && !TestMode.isRecall(s)) {
                     out.add(s.copy());
                 }
             }
@@ -929,6 +1066,7 @@ public final class Missions {
                 return false;
             }
             ArenaGenerator.plan(new ArenaGenerator.Plan(structure, start));
+            Threats.begin(structure, st.box, o.site());
             Dims.border(arena, st.center.getX() + 0.5, st.center.getZ() + 0.5, 2 * st.half);
             RUNS.put(p.getUUID(), st);
             arrive(p);
@@ -957,6 +1095,7 @@ public final class Missions {
         LATER.clear();
         TELEPORTING.clear();
         ArenaGenerator.plan(null);
+        Threats.end();
     }
 
     /** Public state for tests and the status command. */

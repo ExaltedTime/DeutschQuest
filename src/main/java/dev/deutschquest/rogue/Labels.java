@@ -32,13 +32,14 @@ import net.minecraft.world.phys.AABB;
 public final class Labels {
     public static final String TAG = "dq_label";
     private static final String KEY = "dq_key:";
+    private static final String SCALE = "dq_scale:";
 
     private Labels() {}
 
     /** A caption to be shown: a unique key, where, a title and up to a few lines below it, and a scale (1 is name-tag size). */
     private record Spec(String key, double x, double y, double z, String title, String lines, float scale) {
         String stamp() {
-            return key + ":" + Integer.toHexString((title + "|" + lines + "|" + scale + "|" + x + "|" + y + "|" + z).hashCode());
+            return key + ":" + Integer.toHexString(("v2|" + title + "|" + lines + "|" + scale + "|" + x + "|" + y + "|" + z).hashCode());
         }
     }
 
@@ -148,6 +149,7 @@ public final class Labels {
             ListTag tags = new ListTag();
             tags.add(StringTag.valueOf(TAG));
             tags.add(StringTag.valueOf(KEY + s.stamp()));
+            tags.add(StringTag.valueOf(SCALE + s.scale()));
             t.put("Tags", tags);
             Entity e = EntityType.loadEntityRecursive(t, l, x -> x);
             if (e != null) {
@@ -156,6 +158,96 @@ public final class Labels {
         } catch (RuntimeException ex) {
             DeutschQuest.LOGGER.warn("[rogue] label {} could not be made: {}", s.key(), ex.toString());
         }
+    }
+
+    // ------------------------------------------------------------------ smaller when close
+
+    /** From this distance (blocks) on a caption has its full size; at {@link #NEAR} or closer it is as small as it gets. Only very close does it shrink. */
+    static final double FULL = 5.0;
+    static final double NEAR = 2.0;
+    static final float SMALLEST = 0.45f;
+
+    /** How big a caption is, as a fraction of its size, for someone this far from it (1 beyond {@link #FULL}, {@link #SMALLEST} at {@link #NEAR} and closer, a straight line between). */
+    static float factor(double distance) {
+        if (distance >= FULL) {
+            return 1f;
+        }
+        if (distance <= NEAR) {
+            return SMALLEST;
+        }
+        return (float) (SMALLEST + (1 - SMALLEST) * (distance - NEAR) / (FULL - NEAR));
+    }
+
+    /** The size each caption was last set to, by entity (what is on the entity when this game starts is read once). */
+    private static final java.util.Map<java.util.UUID, Float> CURRENT = new java.util.HashMap<>();
+
+    private static float baseScale(Entity e) {
+        for (String t : e.getTags()) {
+            if (t.startsWith(SCALE)) {
+                try {
+                    return Float.parseFloat(t.substring(SCALE.length()));
+                } catch (NumberFormatException ex) {
+                    return 0f;
+                }
+            }
+        }
+        return 0f;
+    }
+
+    private static float scaleOnEntity(Entity e, float fallback) {
+        CompoundTag t = e.saveWithoutId(new CompoundTag());
+        ListTag sc = t.getCompound("transformation").getList("scale", Tag.TAG_FLOAT);
+        return sc.size() == 3 ? sc.getFloat(0) : fallback;
+    }
+
+    /**
+     * Called a few times a second: the captions near a player shrink as the player comes close (a name over a door is fine from afar, but right in front of it, it
+     * fills the screen). Only the text display entities of the camp that are within reach of someone are looked at.
+     */
+    public static void fit(MinecraftServer server) {
+        ServerLevel camp = Camp.level(server);
+        if (camp == null || camp.players().isEmpty()) {
+            return;
+        }
+        for (Entity e : camp.getAllEntities()) {
+            if (!(e instanceof net.minecraft.world.entity.Display.TextDisplay) || !e.getTags().contains(TAG)) {
+                continue;
+            }
+            float base = baseScale(e);
+            if (base <= 0f) {
+                continue;
+            }
+            double nearest = Double.MAX_VALUE;
+            for (net.minecraft.server.level.ServerPlayer p : camp.players()) {
+                nearest = Math.min(nearest, p.getEyePosition().distanceTo(e.position()));
+            }
+            float want = base * factor(nearest);
+            float have = CURRENT.computeIfAbsent(e.getUUID(), k -> scaleOnEntity(e, base));
+            if (Math.abs(have - want) < 0.02f && !(want == base && have != base)) {
+                continue;
+            }
+            CompoundTag t = e.saveWithoutId(new CompoundTag());
+            CompoundTag tr = t.getCompound("transformation");
+            tr.put("scale", floats(want, want, want));
+            t.put("transformation", tr);
+            t.putInt("interpolation_duration", 4);
+            t.putInt("start_interpolation", 0);
+            e.load(t);
+            CURRENT.put(e.getUUID(), want);
+        }
+        if (CURRENT.size() > 400) {
+            CURRENT.clear();
+        }
+    }
+
+    /** The smallest scale of the captions within {@code r} blocks of a position, 0 if there are none (used by the self-test). */
+    static float scaleNear(ServerLevel l, BlockPos p, double r) {
+        float min = 0f;
+        for (Entity e : l.getEntitiesOfClass(Entity.class, new AABB(p).inflate(r + 2), x -> x.getTags().contains(TAG))) {
+            float sc = scaleOnEntity(e, baseScale(e));
+            min = min == 0f ? sc : Math.min(min, sc);
+        }
+        return min;
     }
 
     /** True if any label entity is near the position (used by the self-test). */

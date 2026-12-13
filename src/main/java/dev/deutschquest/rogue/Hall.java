@@ -45,6 +45,11 @@ public final class Hall {
     public static final int Z0 = 8;
     public static final int Z1 = 16;
     public static final int ZC = 12;
+    /** The equipment room (an annex to the south, reached through a doorway in the hall's south wall and a short passage): footprint x 21..27, z 18..24. */
+    public static final int ANNEX_X0 = 21;
+    public static final int ANNEX_X1 = 27;
+    public static final int ANNEX_Z0 = 18;
+    public static final int ANNEX_Z1 = 24;
 
     static final String TS = "toms_storage";
     static final String SS = "sophisticatedstorage";
@@ -89,7 +94,7 @@ public final class Hall {
     static void build(ServerLevel l, RogueData d) {
         // clear
         for (int x = X0 - 2; x <= X1 + 5; x++) {
-            for (int z = Z0 - 2; z <= Z1 + 2; z++) {
+            for (int z = Z0 - 2; z <= ANNEX_Z1 + 3; z++) {
                 l.setBlock(new BlockPos(x, Camp.GROUND, z), Blocks.GRASS_BLOCK.defaultBlockState(), 2);
                 for (int y = Camp.GROUND + 1; y <= Camp.GROUND + 12; y++) {
                     BlockPos p = new BlockPos(x, y, z);
@@ -222,6 +227,7 @@ public final class Hall {
             sign.setText(t, true);
             sign.setChanged();
         }
+        annex(l, d);
         // captions: the building at its door, the book on the lectern, the terminal
         Labels.add(d, "house:hall", new BlockPos(X0 - 2, fy + 1, ZC), 3.6, "Lagerhalle", "hier liegt alles, was du sammelst", 1.25f);
         Camp.stationLabel(d, Camp.HALL);
@@ -229,6 +235,88 @@ public final class Hall {
             Labels.add(d, "hall:terminal", d.hallTerminal, 1.35, "Terminal", "Rechtsklick: alles auf einmal", 0.75f);
         }
         d.setDirty();
+    }
+
+    /**
+     * The equipment room: a small room of its own to the south of the hall, reached through a doorway in the hall's south wall and a one-block passage. The
+     * smithing table in it is where the expedition's equipment is chosen (what lies there goes along; nothing else does).
+     */
+    private static void annex(ServerLevel l, RogueData d) {
+        int fy = Camp.GROUND;
+        int xc = (ANNEX_X0 + ANNEX_X1) / 2; // 24, the middle of the room and of the doorway
+        // floor: planks with a border of stone bricks, like the hall
+        box(l, ANNEX_X0, fy, ANNEX_Z0, ANNEX_X1, fy, ANNEX_Z1, st(Blocks.SPRUCE_PLANKS));
+        for (int x = ANNEX_X0; x <= ANNEX_X1; x++) {
+            l.setBlock(new BlockPos(x, fy, ANNEX_Z0), st(Blocks.STONE_BRICKS), 2);
+            l.setBlock(new BlockPos(x, fy, ANNEX_Z1), st(Blocks.STONE_BRICKS), 2);
+        }
+        for (int z = ANNEX_Z0; z <= ANNEX_Z1; z++) {
+            l.setBlock(new BlockPos(ANNEX_X0, fy, z), st(Blocks.STONE_BRICKS), 2);
+            l.setBlock(new BlockPos(ANNEX_X1, fy, z), st(Blocks.STONE_BRICKS), 2);
+        }
+        // walls: a stone base and planks above, log corners and a plate on top
+        for (int y = fy + 1; y <= fy + 3; y++) {
+            BlockState wall = y == fy + 1 ? st(Blocks.COBBLESTONE) : st(Blocks.SPRUCE_PLANKS);
+            box(l, ANNEX_X0, y, ANNEX_Z0, ANNEX_X1, y, ANNEX_Z0, wall);
+            box(l, ANNEX_X0, y, ANNEX_Z1, ANNEX_X1, y, ANNEX_Z1, wall);
+            box(l, ANNEX_X0, y, ANNEX_Z0, ANNEX_X0, y, ANNEX_Z1, wall);
+            box(l, ANNEX_X1, y, ANNEX_Z0, ANNEX_X1, y, ANNEX_Z1, wall);
+            box(l, ANNEX_X0 + 1, y, ANNEX_Z0 + 1, ANNEX_X1 - 1, y, ANNEX_Z1 - 1, st(Blocks.AIR));
+        }
+        for (int[] c : new int[][] {{ANNEX_X0, ANNEX_Z0}, {ANNEX_X0, ANNEX_Z1}, {ANNEX_X1, ANNEX_Z0}, {ANNEX_X1, ANNEX_Z1}}) {
+            box(l, c[0], fy + 1, c[1], c[0], fy + 4, c[1], st(Blocks.STRIPPED_SPRUCE_LOG));
+        }
+        box(l, ANNEX_X0, fy + 4, ANNEX_Z0, ANNEX_X1, fy + 4, ANNEX_Z0, st(Blocks.SPRUCE_LOG));
+        box(l, ANNEX_X0, fy + 4, ANNEX_Z1, ANNEX_X1, fy + 4, ANNEX_Z1, st(Blocks.SPRUCE_LOG));
+        box(l, ANNEX_X0, fy + 4, ANNEX_Z0, ANNEX_X0, fy + 4, ANNEX_Z1, st(Blocks.SPRUCE_LOG));
+        box(l, ANNEX_X1, fy + 4, ANNEX_Z0, ANNEX_X1, fy + 4, ANNEX_Z1, st(Blocks.SPRUCE_LOG));
+        // the doorway from the hall (its south wall), the passage between the two buildings and the doorway of the room
+        box(l, xc, fy + 1, Z1, xc, fy + 3, Z1, st(Blocks.AIR));
+        box(l, xc, fy, Z1 + 1, xc, fy, ANNEX_Z0 - 1, st(Blocks.SPRUCE_PLANKS));
+        box(l, xc, fy + 1, Z1 + 1, xc, fy + 3, ANNEX_Z0 - 1, st(Blocks.AIR));
+        for (int sx : new int[] {xc - 1, xc + 1}) {
+            box(l, sx, fy + 1, Z1 + 1, sx, fy + 3, ANNEX_Z0 - 1, st(Blocks.SPRUCE_PLANKS));
+        }
+        box(l, xc, fy + 1, ANNEX_Z0, xc, fy + 3, ANNEX_Z0, st(Blocks.AIR));
+        // gabled roof: the ridge runs north-south over x = xc, the first row of stairs is the eave, one block outside the wall (the north end meets the hall's eave)
+        int half = (ANNEX_X1 - ANNEX_X0) / 2; // 3
+        for (int k = 0; k <= half; k++) {
+            int y = fy + 4 + k;
+            for (int z = ANNEX_Z0; z <= ANNEX_Z1 + 1; z++) {
+                l.setBlock(new BlockPos(ANNEX_X0 - 1 + k, y, z), stairs(Blocks.SPRUCE_STAIRS, Direction.EAST), 2);
+                l.setBlock(new BlockPos(ANNEX_X1 + 1 - k, y, z), stairs(Blocks.SPRUCE_STAIRS, Direction.WEST), 2);
+            }
+        }
+        for (int z = ANNEX_Z0; z <= ANNEX_Z1 + 1; z++) {
+            l.setBlock(new BlockPos(xc, fy + 4 + half, z), st(Blocks.SPRUCE_PLANKS), 2);
+            l.setBlock(new BlockPos(xc, fy + 4 + half + 1, z), st(Blocks.SPRUCE_SLAB), 2);
+        }
+        // the gable ends (planks up to the underside of the roof)
+        for (int x = ANNEX_X0; x <= ANNEX_X1; x++) {
+            int dx = Math.min(x - ANNEX_X0, ANNEX_X1 - x);
+            for (int y = fy + 5; y <= fy + 4 + dx; y++) {
+                l.setBlock(new BlockPos(x, y, ANNEX_Z0), st(Blocks.SPRUCE_PLANKS), 2);
+                l.setBlock(new BlockPos(x, y, ANNEX_Z1), st(Blocks.SPRUCE_PLANKS), 2);
+            }
+        }
+        box(l, ANNEX_X0 + 1, fy + 4, ANNEX_Z0 + 1, ANNEX_X1 - 1, fy + 4, ANNEX_Z1 - 1, st(Blocks.SPRUCE_SLAB));
+        // windows and light
+        l.setBlock(new BlockPos(ANNEX_X0, fy + 3, (ANNEX_Z0 + ANNEX_Z1) / 2), st(Blocks.GLASS_PANE), 2);
+        l.setBlock(new BlockPos(ANNEX_X1, fy + 3, (ANNEX_Z0 + ANNEX_Z1) / 2), st(Blocks.GLASS_PANE), 2);
+        for (int[] c : new int[][] {{ANNEX_X0 + 1, ANNEX_Z0 + 1}, {ANNEX_X1 - 1, ANNEX_Z0 + 1}, {ANNEX_X0 + 1, ANNEX_Z1 - 1}, {ANNEX_X1 - 1, ANNEX_Z1 - 1}}) {
+            l.setBlock(new BlockPos(c[0], fy + 1, c[1]), st(Blocks.SPRUCE_FENCE), 2);
+            l.setBlock(new BlockPos(c[0], fy + 2, c[1]), st(Blocks.SPRUCE_FENCE), 2);
+            l.setBlock(new BlockPos(c[0], fy + 3, c[1]), st(Blocks.LANTERN), 2);
+        }
+        box(l, xc - 1, fy + 1, ANNEX_Z0 + 1, xc + 1, fy + 1, ANNEX_Z1 - 2, st(Blocks.RED_CARPET));
+        // bookshelves along the west wall (plain decoration), the smithing table at the back
+        box(l, ANNEX_X0 + 1, fy + 1, ANNEX_Z0 + 2, ANNEX_X0 + 1, fy + 2, ANNEX_Z1 - 2, st(Blocks.BOOKSHELF));
+        BlockPos table = new BlockPos(xc, fy + 1, ANNEX_Z1 - 1);
+        l.setBlock(table, Blocks.SMITHING_TABLE.defaultBlockState(), 2);
+        d.stations.put(Camp.ARMORY, table);
+        Camp.stationLabel(d, Camp.ARMORY);
+        // above the doorway inside the hall: what the room is
+        Labels.add(d, "hall:annex", new BlockPos(xc, fy + 1, Z1 - 1), 2.9, "Ausrüstungsraum", "Nebenraum: was mit auf Expedition geht", 1.0f);
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

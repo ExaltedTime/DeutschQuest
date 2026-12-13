@@ -33,7 +33,7 @@ public final class DqTitleScreen extends TitleScreen {
     private static final int GOLD = 0xFFE0B040;
     private static final String[] TIPS = {
             "Kehre immer über den Rückholstein zurück: Erst dort ist die Beute sicher.",
-            "Nur was in der Rüstkammer liegt, geht auf die Expedition mit.",
+            "Nur was im Ausrüstungsraum liegt, geht auf die Expedition mit.",
             "Wer eine Akte liest, bevor er aufbricht, findet sein Ziel leichter.",
             "Je mehr du über ein Ziel weißt, desto besser die Belohnung.",
             "Verkauf beim Händler, was du nicht brauchst, und kauf, was fehlt.",

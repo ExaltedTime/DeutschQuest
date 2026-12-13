@@ -43,6 +43,8 @@ public final class RogueData extends SavedData {
     public ListTag rescue = new ListTag();
     /** The camp's floating labels (see {@link Labels}): key, position, text. */
     public ListTag labels = new ListTag();
+    /** Whether this world is a test world: 0 not decided yet, 1 yes (it was created in creative mode), 2 no. Decided once, when the mod first meets the world (see {@link TestMode}). */
+    public int testWorld;
     public long runCounter;
     public long offerSeed = 1;
     public final Map<String, BlockPos> stations = new LinkedHashMap<>();
@@ -75,6 +77,10 @@ public final class RogueData extends SavedData {
         public int deaths;
         public boolean campSpawnDone;
         public boolean migrated;
+        /** How many wolves the player has at the kennel (they come along on expeditions, see {@link Companions}). */
+        public int wolves;
+        /** How many of them are on the expedition that is open now (they are counted again when it ends). */
+        public int wolvesAway;
     }
 
     public static RogueData get(MinecraftServer server) {
@@ -93,6 +99,7 @@ public final class RogueData extends SavedData {
         d.builtTier = n.getInt("builtTier");
         d.campVersion = n.getInt("campVersion");
         d.sweepVersion = n.getInt("sweepVersion");
+        d.testWorld = n.getInt("testWorld");
         for (long l : n.getLongArray("hallBarrels")) {
             d.hallBarrels.add(BlockPos.of(l));
         }
@@ -151,6 +158,8 @@ public final class RogueData extends SavedData {
             r.deaths = c.getInt("deaths");
             r.campSpawnDone = c.getBoolean("campSpawnDone");
             r.migrated = c.getBoolean("migrated");
+            r.wolves = c.getInt("wolves");
+            r.wolvesAway = c.getInt("wolvesAway");
             d.players.put(c.getUUID("uuid"), r);
         }
         return d;
@@ -164,6 +173,7 @@ public final class RogueData extends SavedData {
         n.putInt("builtTier", builtTier);
         n.putInt("campVersion", campVersion);
         n.putInt("sweepVersion", sweepVersion);
+        n.putInt("testWorld", testWorld);
         n.putLongArray("hallBarrels", hallBarrels.stream().mapToLong(BlockPos::asLong).toArray());
         if (hallConnector != null) {
             n.putLong("hallConnector", hallConnector.asLong());
@@ -215,6 +225,8 @@ public final class RogueData extends SavedData {
             c.putInt("deaths", r.deaths);
             c.putBoolean("campSpawnDone", r.campSpawnDone);
             c.putBoolean("migrated", r.migrated);
+            c.putInt("wolves", r.wolves);
+            c.putInt("wolvesAway", r.wolvesAway);
             list.add(c);
         }
         n.put("players", list);

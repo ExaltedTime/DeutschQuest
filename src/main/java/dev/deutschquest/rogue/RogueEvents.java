@@ -35,6 +35,8 @@ public final class RogueEvents {
     public void started(ServerStartedEvent e) {
         try {
             dev.deutschquest.rogue.Enchants.load();
+            Threats.load();
+            TestMode.init(e.getServer(), RogueData.get(e.getServer()));
             Camp.ensure(e.getServer());
         } catch (RuntimeException ex) {
             DeutschQuest.LOGGER.error("[rogue] the camp could not be set up", ex);
@@ -81,7 +83,7 @@ public final class RogueEvents {
             WELCOME.put(p.getUUID(), 0);
         }
         Enchants.sync(p, d);
-        TestMode.apply(p);
+        Gifts.watch(p);
     }
 
     /** Players who just arrived for the first time: the welcome menu opens a little later, when their screen is up. */
@@ -212,16 +214,74 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void spawn(MobSpawnEvent.PositionCheck e) {
-        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())) {
+        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())
+                || Dims.isRun(e.getLevel().getLevel().dimension()) && Threats.blocks(e.getEntity(), e.getSpawnType(), e.getX(), e.getY(), e.getZ())) {
             e.setResult(Event.Result.DENY);
         }
     }
 
     @SubscribeEvent
     public void spawned(MobSpawnEvent.FinalizeSpawn e) {
-        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())) {
+        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())
+                || Dims.isRun(e.getLevel().getLevel().dimension()) && Threats.blocks(e.getEntity(), e.getSpawnType(), e.getX(), e.getY(), e.getZ())) {
             e.setSpawnCancelled(true);
             e.setCanceled(true);
+        }
+    }
+
+    /** In the camp nobody is hurt: damage from anything but the void and commands is cancelled (hunger and health are kept up in {@link #tick}). */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void safe(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && Camp.inCamp(p.level()) && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            e.setCanceled(true);
+        }
+    }
+
+    /** The test mode's way home: right click with the recall item (an expedition ends as an abort: what was carried is safe, no reward). */
+    @SubscribeEvent
+    public void recall(PlayerInteractEvent.RightClickItem e) {
+        if (e.getEntity() instanceof ServerPlayer p && TestMode.isRecall(e.getItemStack()) && !(p instanceof net.minecraftforge.common.util.FakePlayer)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (Missions.inRun(p.getUUID())) {
+                Missions.end(p, Missions.End.ABORT);
+            } else {
+                e.getItemStack().shrink(1); // a leftover outside an expedition is just removed
+            }
+        }
+    }
+
+    /**
+     * Vanilla lets an ender pearl, a chorus fruit, a command or a spell carry a creature past the border (nothing stops a projectile there), and from more than a
+     * block outside the border does not hold it any more. A teleport that would end outside the border of the camp or the expedition land ends at the border.
+     */
+    @SubscribeEvent
+    public void teleported(net.minecraftforge.event.entity.EntityTeleportEvent e) {
+        var level = e.getEntity().level();
+        if (!Wall.enabled || !Dims.ours(level)) {
+            return;
+        }
+        double[] in = Wall.inside(level.getWorldBorder(), e.getTargetX(), e.getTargetZ());
+        if (in != null) {
+            DeutschQuest.LOGGER.info("[rogue] a teleport of {} to {} {} would end outside the border: moved to {} {}", e.getEntity().getName().getString(), (int) e.getTargetX(), (int) e.getTargetZ(), (int) in[0], (int) in[1]);
+            e.setTargetX(in[0]);
+            e.setTargetZ(in[1]);
+        }
+    }
+
+    /** Every tick for each player: in the camp, hunger and saturation do not drop and health is full. */
+    @SubscribeEvent
+    public void playerTick(TickEvent.PlayerTickEvent e) {
+        if (e.phase == TickEvent.Phase.END && e.player instanceof ServerPlayer p && Camp.inCamp(p.level()) && !p.isCreative() && !p.isSpectator()) {
+            var food = p.getFoodData();
+            if (food.getFoodLevel() < 20 || food.getSaturationLevel() < 20f) {
+                food.setFoodLevel(20);
+                food.setSaturation(20f);
+            }
+            food.setExhaustion(0f);
+            if (p.getHealth() < p.getMaxHealth() && p.isAlive()) {
+                p.setHealth(p.getMaxHealth());
+            }
         }
     }
 
@@ -251,11 +311,15 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase == TickEvent.Phase.END && tick % 5 == 4) {
-            Dims.enforce(e.getServer());
+        if (e.phase == TickEvent.Phase.END) {
+            Dims.enforce(e.getServer()); // every tick: the wall must hold the moment something carries a player past it
+            if (tick % 5 == 4) {
+                Labels.fit(e.getServer());
+            }
         }
         if (e.phase == TickEvent.Phase.END && ++tick % 20 == 0) {
             Missions.tick(e.getServer());
+            Gifts.tick(e.getServer());
             if (tick % 100 == 0) {
                 Shop.keep(e.getServer());
                 Labels.keep(e.getServer());
