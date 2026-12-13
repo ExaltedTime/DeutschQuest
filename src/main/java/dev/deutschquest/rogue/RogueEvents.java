@@ -54,6 +54,7 @@ public final class RogueEvents {
             return;
         }
         Missions.release(p); // the hovering flag is saved with the player
+        Dims.resend(p);
         RogueData d = RogueData.get(p.server);
         RogueData.Rec r = d.of(p.getUUID());
         Migration.player(p, r);
@@ -73,6 +74,7 @@ public final class RogueEvents {
             r.starterGiven = true;
             d.setDirty();
         }
+        Stash.flush(p.server, d, r); // an old personal stash (and the first pair of boots) goes into the hall's barrels
         if (!r.campSpawnDone) {
             r.campSpawnDone = true;
             d.setDirty();
@@ -138,8 +140,13 @@ public final class RogueEvents {
     /** The camp is wood and always a fine day: a thunderstorm in the world's weather must not set it alight. */
     @SubscribeEvent
     public void lightning(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
-        if (!e.getLevel().isClientSide && e.getEntity() instanceof net.minecraft.world.entity.LightningBolt && Camp.inCamp(e.getLevel())) {
+        if (e.getLevel().isClientSide || !Camp.inCamp(e.getLevel())) {
+            return;
+        }
+        if (e.getEntity() instanceof net.minecraft.world.entity.LightningBolt) {
             e.setCanceled(true);
+        } else if (e.loadedFromDisk() && e.getEntity() instanceof net.minecraft.world.entity.Mob m && e.getLevel().getServer() != null && Camp.sweeping(e.getLevel().getServer()) && Camp.sweepable(m)) {
+            e.setCanceled(true); // a creature of the time when the camp still had natural spawns, read from the saved land
         }
     }
 
@@ -195,10 +202,41 @@ public final class RogueEvents {
         }
     }
 
+    /** In the camp nothing appears by itself: no monsters, no animals, no patrols; what the player brings (eggs, breeding, buckets, commands) is fine. */
+    private static boolean natural(net.minecraft.world.entity.MobSpawnType t) {
+        return switch (t) {
+            case NATURAL, CHUNK_GENERATION, PATROL, REINFORCEMENT, EVENT, JOCKEY, SPAWNER, TRIGGERED, STRUCTURE -> true;
+            default -> false;
+        };
+    }
+
     @SubscribeEvent
     public void spawn(MobSpawnEvent.PositionCheck e) {
-        if (e.getEntity().getType().getCategory() == MobCategory.MONSTER && Camp.inCamp(e.getLevel().getLevel())) {
+        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())) {
             e.setResult(Event.Result.DENY);
+        }
+    }
+
+    @SubscribeEvent
+    public void spawned(MobSpawnEvent.FinalizeSpawn e) {
+        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())) {
+            e.setSpawnCancelled(true);
+            e.setCanceled(true);
+        }
+    }
+
+    /** A new dimension means a new client level that starts with the default border: tell it ours at once. */
+    @SubscribeEvent
+    public void changed(PlayerEvent.PlayerChangedDimensionEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            Dims.resend(p);
+        }
+    }
+
+    @SubscribeEvent
+    public void respawned(PlayerEvent.PlayerRespawnEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            Dims.resend(p);
         }
     }
 
@@ -213,10 +251,15 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void tick(TickEvent.ServerTickEvent e) {
+        if (e.phase == TickEvent.Phase.END && tick % 5 == 4) {
+            Dims.enforce(e.getServer());
+        }
         if (e.phase == TickEvent.Phase.END && ++tick % 20 == 0) {
             Missions.tick(e.getServer());
             if (tick % 100 == 0) {
                 Shop.keep(e.getServer());
+                Labels.keep(e.getServer());
+                Camp.sweep(e.getServer());
             }
             for (var it = WELCOME.entrySet().iterator(); it.hasNext();) {
                 var en = it.next();

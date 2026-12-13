@@ -33,13 +33,12 @@ public final class RogueUi {
             return true;
         }
         if (d.tier < Camp.minTier(st)) {
-            p.sendSystemMessage(Component.literal("Das gibt es erst ab Lagerstufe " + Camp.minTier(st) + ". Bau das Lager am Ausbau aus.").withStyle(ChatFormatting.YELLOW));
+            p.sendSystemMessage(Component.literal("Das gibt es erst ab Lagerstufe " + Camp.minTier(st) + ". Bau das Lager am Lagerfeuer aus.").withStyle(ChatFormatting.YELLOW));
             return true;
         }
         switch (st) {
             case Camp.RESEARCH -> openResearch(p, d);
             case Camp.ARMORY -> Loadout.openArmory(p, d);
-            case Camp.STASH -> Loadout.openStash(p, d);
             case Camp.BOARD -> openBoard(p, d);
             case Camp.UPGRADE -> openUpgrade(p, d);
             case Camp.HALL -> Hall.open(p, d);
@@ -271,36 +270,86 @@ public final class RogueUi {
         };
     }
 
+    /** One thing a camp tier brings: a picture, a name and what it does. */
+    record Perk(Item icon, String title, String text) {}
+
+    /** What reaching this tier brings, in words (shown before the upgrade and again after it). */
+    static List<Perk> perks(int tier) {
+        boolean sss = Upgrades.available();
+        boolean tom = Hall.toms();
+        List<Perk> out = new ArrayList<>();
+        int r = Camp.plotRadius(tier);
+        switch (tier) {
+            case 2 -> {
+                out.add(new Perk(Items.RED_BED, "Lazarett", "Ein neues Haus südlich des Platzes. Rechtsklick auf ein Bett: Leben und Hunger sind wieder voll. Am besten vor jedem Aufbruch."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 14 Plätze", "Fünf Plätze mehr: Du nimmst mehr Ausrüstung mit auf Expedition (vorher 9)."));
+                out.add(new Perk(Items.BARREL, "Lagerhalle: bessere Fässer", sss ? "Die Fässer werden zu Sophisticated-Storage-Fässern. Am Lagerbuch kaufst du für Münzen Kupfer-Fässer und Stapel-Upgrades ×2; was in den Fässern liegt, bleibt."
+                        : "Sophisticated Storage ist nicht installiert: Die Fässer bleiben, wie sie sind."));
+                out.add(new Perk(Items.GOLDEN_APPLE, "Händler: mehr Waren", "Gold, Goldäpfel und Heiltränke kommen ins Angebot."));
+                out.add(new Perk(Items.FILLED_MAP, "Aufträge bis Gefahrenstufe 3", "Die Einsatztafel zeigt gefährlichere Ziele, mit besserer Beute."));
+            }
+            case 3 -> {
+                out.add(new Perk(Items.GRINDSTONE, "Werkstatt", "Ein neues Haus im Westen. Rechtsklick auf den Schleifstein: Alles, was du trägst, und die Rüstkammer werden repariert."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 18 Plätze", "Vier Plätze mehr."));
+                out.add(new Perk(Items.CRAFTING_TABLE, "Lagerhalle: Handwerksterminal", tom ? "Das Lagerterminal wird zum Handwerksterminal: Du baust direkt aus allem, was in den Fässern liegt. Im Lagerbuch gibt es Eisen-Fässer und Stapel-Upgrades ×4."
+                        : "Tom's Simple Storage ist nicht installiert: nur die Fässer."));
+                out.add(new Perk(Items.ENDER_PEARL, "Händler: mehr Waren", "Ender-Perlen, Diamanten und Smaragde kommen ins Angebot."));
+                out.add(new Perk(Items.FILLED_MAP, "Aufträge bis Gefahrenstufe 4", "Die schwersten Ziele hängen aus."));
+            }
+            case 4 -> {
+                out.add(new Perk(Items.LODESTONE, "Peilstation", "Ein neuer Aussichtspunkt im Süden. Jeder Einsatz bekommt einen Kompass zum Ziel, auch ohne Aufklärung."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 27 Plätze", "Neun Plätze mehr."));
+                out.add(new Perk(Items.COMPASS, "Lagerhalle: Funkterminal", tom ? "Im Lagerbuch kaufst du ein Funkterminal: Ein Terminal ansehen (bis 16 Blöcke) und benutzen. Dazu Gold-Fässer und Stapel-Upgrades ×8."
+                        : "Tom's Simple Storage ist nicht installiert: nur die Fässer."));
+                out.add(new Perk(Items.NETHERITE_SCRAP, "Händler: Netherit-Schrott", "Teuer, aber da."));
+            }
+            case 5 -> {
+                out.add(new Perk(Items.BEACON, "Leuchtfeuer an der Lagerhalle", "Ein Leuchtfeuer hinter der Halle gibt dem Fernterminal im ganzen Lager Reichweite (nicht in anderen Dimensionen)."));
+                out.add(new Perk(Items.ENDER_EYE, "Lagerhalle: Fernterminal", tom ? "Im Lagerbuch kaufst du das Fernterminal, schon auf die Halle eingestellt. Dazu Diamant-Fässer und Stapel-Upgrades ×16."
+                        : "Tom's Simple Storage ist nicht installiert: nur die Fässer."));
+                out.add(new Perk(Items.IRON_CHESTPLATE, "Rüstkammer: 36 Plätze", "Neun Plätze mehr: die volle Ausrüstung."));
+            }
+            default -> { }
+        }
+        out.add(new Perk(Items.GRASS_BLOCK, "Bauland bis " + r + " Blöcke", "Außerhalb des Zauns darfst du bauen, wie du willst; das Lager selbst bleibt unverändert."));
+        return out;
+    }
+
+    private static Panel.Builder perkCards(Panel.Builder b, List<Perk> perks) {
+        for (Perk k : perks) {
+            b.card(new ItemStack(k.icon()), Ui.white(k.title()), Ui.green("neu"), false, Ui.gray(k.text()));
+        }
+        return b;
+    }
+
     public static void openUpgrade(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
         if (d.tier >= Camp.MAX_TIER) {
-            Net.panel(p, Panel.of(Component.literal("Ausbau")).sub(Ui.green("Das Lager ist voll ausgebaut."))
-                    .text(Ui.gray("Rüstkammer 36 Plätze, Lager 54 Plätze, Lazarett, Werkstatt, Peilstation und die Lagerhalle mit Fernterminal stehen bereit.")).button("Schließen", 1).build(), i -> { });
+            Net.panel(p, Panel.of(Component.literal("Lagerfeuer")).sub(Ui.green("Das Lager ist voll ausgebaut (Stufe " + Camp.MAX_TIER + ")."))
+                    .text(Ui.gray("Rüstkammer 36 Plätze, Lazarett, Werkstatt, Peilstation, Händler mit allen Waren und die Lagerhalle mit Fernterminal stehen bereit."))
+                    .text(Ui.gray("Mehr geht nur noch im Lagerbuch: bessere Fässer und Stapel-Upgrades.")).button("Schließen", 1).build(), i -> { });
             return;
         }
         int to = d.tier + 1;
         boolean test = dev.deutschquest.Settings.testMode;
         boolean can = test || r.wissen >= wissenCost(to);
         for (Cost c : costs(to)) {
-            can &= test || Loadout.countInStash(r, c.item()) >= c.n();
+            can &= test || Stash.count(p.server, c.item()) >= c.n();
         }
-        Panel.Builder b = Panel.of(Component.literal("Ausbau auf Stufe " + to)).sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : Ui.red("Dir fehlt noch etwas: Material ins Lager legen oder Wissen sammeln"));
-        b.text(Ui.white(switch (to) {
-            case 2 -> "14 Plätze in der Rüstkammer, 36 im Lager. Neu: Lazarett (heilt vor dem Aufbruch). Aufträge der Stufe 3 erscheinen.";
-            case 3 -> "18 Plätze in der Rüstkammer, 45 im Lager, mehr Bauland. Neu: Werkstatt (repariert Ausrüstung), Handwerksterminal in der Lagerhalle.";
-            case 4 -> "27 Plätze in der Rüstkammer, 54 im Lager, mehr Bauland. Neu: Peilstation (jeder Einsatz bekommt einen Kompass), Funkterminal.";
-            default -> "36 Plätze in der Rüstkammer, mehr Bauland. Neu: Fernterminal und Leuchtfeuer an der Lagerhalle. Die Gefahrenstufen der Aufträge bleiben bei 4.";
-        }));
-        b.text(Ui.gray("Kosten (das Material wird dem Lager entnommen):"));
+        Panel.Builder b = Panel.of(Component.literal("Lagerfeuer · Ausbau auf Stufe " + to))
+                .sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : Ui.red("Dir fehlt noch etwas (siehe Kosten)"))
+                .text(Ui.white("Zuerst, was Stufe " + to + " bringt (neu), dann, was es kostet (grün = vorhanden, rot = fehlt)."))
+                .text(Ui.gray("Das Material wird den Fässern der Lagerhalle entnommen."));
+        perkCards(b, perks(to));
         for (Cost c : costs(to)) {
-            int have = Loadout.countInStash(r, c.item());
-            boolean ok = have >= c.n();
+            int have = Stash.count(p.server, c.item());
+            boolean ok = test || have >= c.n();
             b.card(new ItemStack(c.item(), Math.min(c.n(), 64)), Component.literal(c.n() + " × ").append(Component.translatable(c.item().getDescriptionId())).withStyle(ChatFormatting.WHITE),
-                    Component.literal(ok ? "✔ " + have : "✘ " + have + "/" + c.n()).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED), false, Ui.gray("im Lager: " + have));
+                    Component.literal(have + " / " + c.n()).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED), false, Ui.gray("in der Lagerhalle: " + have + (test ? " (Testmodus: kostenlos)" : "")));
         }
         boolean wok = test || r.wissen >= wissenCost(to);
         b.card(Ui.icon(Items.EXPERIENCE_BOTTLE), Component.literal(wissenCost(to) + " Wissen").withStyle(ChatFormatting.WHITE),
-                Component.literal(wok ? "✔ " + r.wissen : "✘ " + r.wissen + "/" + wissenCost(to)).withStyle(wok ? ChatFormatting.GREEN : ChatFormatting.RED), false,
+                Component.literal(r.wissen + " / " + wissenCost(to)).withStyle(wok ? ChatFormatting.GREEN : ChatFormatting.RED), false,
                 Ui.gray("Wissen bekommst du durch Expeditionen und Forschung."));
         boolean affordable = can;
         if (affordable) {
@@ -309,19 +358,43 @@ public final class RogueUi {
         b.button("Schließen", 0);
         Net.panel(p, b.build(), i -> {
             if (i == 0 && affordable) {
-                if (!test) {
-                    for (Cost c : costs(to)) {
-                        Loadout.takeFromStash(r, c.item(), c.n());
-                    }
-                    r.wissen -= wissenCost(to);
-                }
-                d.tier = to;
-                d.setDirty();
-                ServerLevel camp = Camp.level(p.server);
-                Camp.build(camp, d);
-                Dims.border(camp, 0, 0, 2 * (Camp.plotRadius(d.tier) + 8));
-                Ui.result(p, Component.literal("Lager ausgebaut: Stufe " + to).withStyle(ChatFormatting.GREEN), List.of(Ui.white("Das Lager ist gewachsen. Neue Plätze und Einrichtungen stehen bereit.")), () -> { });
+                upgrade(p, d, to);
             }
         });
+    }
+
+    /** Pays for and builds the next tier (the caller has checked that it is affordable). */
+    static void upgrade(ServerPlayer p, RogueData d, int to) {
+        RogueData.Rec r = d.of(p.getUUID());
+        boolean test = dev.deutschquest.Settings.testMode;
+        if (d.tier != to - 1) {
+            return;
+        }
+        if (!test) {
+            for (Cost c : costs(to)) {
+                if (Stash.count(p.server, c.item()) < c.n() || r.wissen < wissenCost(to)) {
+                    return;
+                }
+            }
+            for (Cost c : costs(to)) {
+                Stash.take(p.server, c.item(), c.n());
+            }
+            r.wissen -= wissenCost(to);
+        }
+        d.tier = to;
+        d.setDirty();
+        ServerLevel camp = Camp.level(p.server);
+        Camp.build(camp, d);
+        Dims.border(camp, 0, 0, 2 * (Camp.plotRadius(d.tier) + 8));
+        Dims.resend(p);
+        Panel.Builder b = Panel.of(Component.literal("Lager ausgebaut: Stufe " + to).withStyle(ChatFormatting.GREEN))
+                .sub(Ui.aqua("Neu in diesem Lager"))
+                .text(Ui.white("Schau dich um: Die Häuser und Geräte tragen ihre Namen über der Tür."));
+        perkCards(b, perks(to));
+        if (to < Camp.MAX_TIER) {
+            b.text(Ui.gray("Weiter ausbauen kannst du am Lagerfeuer."));
+        }
+        b.button("Weiter", 1);
+        Net.panel(p, b.build(), i -> { });
     }
 }

@@ -108,6 +108,7 @@ final class Prefab {
             DeutschQuest.LOGGER.warn("[rogue] the building {} could not be placed", id);
             return null;
         }
+        Skin.apply(l, box); // one wood for the whole camp
         // tidy: no loot and no stray items from the file, grass on the top layer
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int z = box.minZ(); z <= box.maxZ(); z++) {

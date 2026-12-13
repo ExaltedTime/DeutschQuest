@@ -41,3 +41,8 @@ the repository has got and records the decisions made while reading the plan. Th
 * The LLM supplements the offline mechanics; it never replaces them, never decides rewards, never costs a life, inventory or quest when it fails.
 * No paid fallback; a visible budget and service status in the stamp menu (planned in M3).
 * Speech-to-text measures recognised language, not pronunciation; text mode always stays fully functional.
+
+## Ideas to pick up later (roguelite)
+
+* **Allies** (idea from the author, 4.3.0 time): from about camp tier 3, a companion (a tamed pet, or a creature of another mod such as Archie from Archie's Dinosaurs) can be brought along on an expedition and helps in it. Open design questions: how an ally is chosen and kept in the loadout (it is "carried" like gear, so is it lost when you die?), how it is moved into and out of the arena dimension (pets must not wander off at structures, see the earlier pet complaint), whether it counts against the loadout slots, and how it is kept out of the German-learning flow. Nothing is built yet.
+* **A better mission design** than "a random structure with a chest in it": the author wants to decide, structure by structure, what each one becomes. The list of vanilla structures was handed over for that; waiting for the decisions.

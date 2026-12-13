@@ -691,7 +691,7 @@ public final class Missions {
             restoreAway(p, r);
             List<ItemStack> overflow = new ArrayList<>();
             for (ItemStack s : back) {
-                ItemStack left = Loadout.addToStash(r, d.tier, s);
+                ItemStack left = Stash.add(p.server, s);
                 if (!left.isEmpty()) {
                     overflow.add(left);
                 }
@@ -704,7 +704,7 @@ public final class Missions {
             shownStacks = back;
             title = Component.literal(how == End.SUCCESS ? "Expedition gelungen" : "Expedition abgebrochen").withStyle(how == End.SUCCESS ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
             sub = how == End.SUCCESS ? Ui.aqua("+" + wissen + " Wissen") : Ui.gray("ohne Belohnung");
-            lines.add(Ui.white("Ausrüstung und Beute liegen jetzt im Lager." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste, hast du bei dir.")));
+            lines.add(Ui.white("Ausrüstung und Beute liegen jetzt in den Fässern der Lagerhalle." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste (die Halle ist voll), hast du bei dir: Stell weitere Fässer auf oder rüste sie am Lagerbuch auf.")));
         } else {
             shownStacks = carried(p);
             p.getInventory().clearContent();

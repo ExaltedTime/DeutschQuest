@@ -244,7 +244,6 @@ public final class Commands {
                         case "test" -> dev.deutschquest.rogue.TestMode.open(p, d);
                         case "enchants" -> dev.deutschquest.rogue.Enchants.open(p, d);
                         case "armory" -> dev.deutschquest.rogue.Loadout.openArmory(p, d);
-                        case "stash" -> dev.deutschquest.rogue.Loadout.openStash(p, d);
                         default -> { return 0; }
                     }
                     return 1;
@@ -253,6 +252,23 @@ public final class Commands {
                     dev.deutschquest.rogue.Camp.teleportHome(player(ctx));
                     return 1;
                 }))
+                .then(literal("go").then(net.minecraft.commands.Commands.argument("job", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 3)).executes(ctx -> {
+                    // operator shortcut: leave on job 1-3 of the board at once (testing)
+                    var p = player(ctx);
+                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
+                    var offers = dev.deutschquest.rogue.Missions.offers(ctx.getSource().getServer(), d);
+                    int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "job");
+                    if (n > offers.size()) {
+                        ctx.getSource().sendFailure(Component.literal("Es gibt nur " + offers.size() + " Aufträge."));
+                        return 0;
+                    }
+                    String err = dev.deutschquest.rogue.Missions.start(p, offers.get(n - 1));
+                    if (err != null) {
+                        ctx.getSource().sendFailure(Component.literal(err));
+                        return 0;
+                    }
+                    return 1;
+                })))
                 .then(literal("endrun").executes(ctx -> {
                     var p = player(ctx);
                     dev.deutschquest.rogue.Missions.end(p, dev.deutschquest.rogue.Missions.End.RECOVER);
@@ -278,6 +294,12 @@ public final class Commands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Lager neu gebaut"), false);
                     return 1;
                 }))
+                .then(literal("coins").then(net.minecraft.commands.Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100000)).executes(ctx -> {
+                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
+                    d.of(player(ctx).getUUID()).coins = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "n");
+                    d.setDirty();
+                    return 1;
+                })))
                 .then(literal("give").then(net.minecraft.commands.Commands.argument("wissen", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100000)).executes(ctx -> {
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     d.of(player(ctx).getUUID()).wissen += com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wissen");

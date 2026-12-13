@@ -90,12 +90,15 @@ public final class Dims {
     }
 
     private static final java.util.Map<java.util.UUID, String> SENT = new java.util.HashMap<>();
+    private static int beat;
 
     /**
-     * Makes sure every player in the camp or the arena has the border of that dimension on the client. The server enforces its border either way (and an unseen
-     * border hurts without warning), but the client only draws it and stops walking at it if it was told; it is told again whenever the dimension or the border changed.
+     * Makes sure every player in the camp or the arena has the border of that dimension on the client. The server enforces its border either way, but the
+     * client only draws it and stops walking at it if it was told; it is told again whenever the dimension or the border changed, and every other second regardless
+     * (a border packet that arrives while the new land is still loading is easily lost).
      */
     public static void syncBorders(net.minecraft.server.MinecraftServer server) {
+        boolean again = ++beat % 2 == 0; // called once a second
         for (net.minecraft.server.level.ServerPlayer p : server.getPlayerList().getPlayers()) {
             net.minecraft.server.level.ServerLevel lv = p.serverLevel();
             if (!ours(lv)) {
@@ -104,11 +107,58 @@ public final class Dims {
             }
             net.minecraft.world.level.border.WorldBorder wb = lv.getWorldBorder();
             String now = lv.dimension().location() + "|" + wb.getSize() + "|" + wb.getCenterX() + "|" + wb.getCenterZ();
-            if (!now.equals(SENT.get(p.getUUID()))) {
+            if (again || !now.equals(SENT.get(p.getUUID()))) {
                 SENT.put(p.getUUID(), now);
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket(wb));
             }
         }
+    }
+
+    /** Keeps everybody inside the border of the camp and the arena (several times a second). */
+    public static void enforce(net.minecraft.server.MinecraftServer server) {
+        for (net.minecraft.server.level.ServerPlayer p : server.getPlayerList().getPlayers()) {
+            net.minecraft.server.level.ServerLevel lv = p.serverLevel();
+            if (ours(lv)) {
+                wall(p, lv.getWorldBorder());
+            }
+        }
+    }
+
+    /** Makes the client send the border again at the next tick (after a change of dimension, a respawn or a login). */
+    public static void resend(net.minecraft.server.level.ServerPlayer p) {
+        SENT.remove(p.getUUID());
+        if (ours(p.serverLevel()) && p.connection != null) {
+            net.minecraft.world.level.border.WorldBorder wb = p.serverLevel().getWorldBorder();
+            SENT.put(p.getUUID(), p.serverLevel().dimension().location() + "|" + wb.getSize() + "|" + wb.getCenterX() + "|" + wb.getCenterZ());
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket(wb));
+        }
+    }
+
+    /**
+     * The border as a real wall, whatever the client thinks: vanilla only blocks a player who is still near the edge, and one who got past it (a lost packet,
+     * a fast fall, an ender pearl, a teleport) is free. Whoever is more than a little outside is put back inside, with no damage and no speed.
+     */
+    private static void wall(net.minecraft.server.level.ServerPlayer p, net.minecraft.world.level.border.WorldBorder wb) {
+        if (p.isSpectator() || p.isRemoved()) {
+            return;
+        }
+        double m = 0.6;
+        double x = p.getX();
+        double z = p.getZ();
+        double nx = Math.max(wb.getMinX() + m, Math.min(wb.getMaxX() - m, x));
+        double nz = Math.max(wb.getMinZ() + m, Math.min(wb.getMaxZ() - m, z));
+        // the border is a plain wall: standing right at it is fine, being more than a block behind it is not
+        if (Math.abs(nx - x) <= 1.0 + m && Math.abs(nz - z) <= 1.0 + m) {
+            return;
+        }
+        if (p.isPassenger()) {
+            p.stopRiding();
+        }
+        p.connection.teleport(nx, p.getY(), nz, p.getYRot(), p.getXRot());
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        p.fallDistance = 0;
+        p.hurtMarked = true;
+        p.displayClientMessage(net.minecraft.network.chat.Component.literal("Dahinter geht es nicht weiter.").withStyle(net.minecraft.ChatFormatting.GRAY), true);
     }
 
     /** Sets the border of one of our dimensions (each has its own). */

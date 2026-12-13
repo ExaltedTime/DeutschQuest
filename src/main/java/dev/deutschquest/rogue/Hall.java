@@ -6,6 +6,7 @@ import java.util.List;
 import dev.deutschquest.DeutschQuest;
 import dev.deutschquest.Net;
 import dev.deutschquest.Panel;
+import dev.deutschquest.Settings;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -214,12 +215,18 @@ public final class Hall {
         l.setBlock(lec, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.SOUTH), 2);
         d.stations.put(Camp.HALL, lec);
         BlockPos sp = new BlockPos(X0 + 2, fy + 3, Z0 + 1);
-        l.setBlock(sp, Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, Direction.SOUTH), 2);
+        l.setBlock(sp, Blocks.SPRUCE_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, Direction.SOUTH), 2);
         BlockEntity be = l.getBlockEntity(sp);
         if (be instanceof SignBlockEntity sign) {
-            SignText t = new SignText().setMessage(0, Component.literal("Lagerhalle")).setMessage(1, Component.literal("Fässer & Funk")).setMessage(2, Component.literal("Lagerbuch"));
+            SignText t = new SignText().setMessage(0, Component.literal("Lagerhalle")).setMessage(1, Component.literal("Fässer & Terminal")).setMessage(2, Component.literal("Lagerbuch:")).setMessage(3, Component.literal("Rechtsklick"));
             sign.setText(t, true);
             sign.setChanged();
+        }
+        // captions: the building at its door, the book on the lectern, the terminal
+        Labels.add(d, "house:hall", new BlockPos(X0 - 2, fy + 1, ZC), 3.6, "Lagerhalle", "hier liegt alles, was du sammelst", 1.25f);
+        Camp.stationLabel(d, Camp.HALL);
+        if (d.hallTerminal != null) {
+            Labels.add(d, "hall:terminal", d.hallTerminal, 1.35, "Terminal", "Rechtsklick: alles auf einmal", 0.75f);
         }
         d.setDirty();
     }
@@ -264,15 +271,21 @@ public final class Hall {
         }
     }
 
-    /** Tier 2: the hall's barrels become Sophisticated Storage barrels (what is inside stays); barrels the players added are left alone. */
-    private static void sophisticated(ServerLevel l, RogueData d) {
+    /** Tier 2 and later: the hall's plain barrels (the first ones and any the player has added) become Sophisticated Storage barrels; what is inside stays. */
+    static void sophisticated(ServerLevel l, RogueData d) {
         Block ss = block(SS, "barrel");
         if (ss == null) {
             DeutschQuest.LOGGER.info("[rogue] Sophisticated Storage is not installed: the hall keeps its plain barrels");
             return;
         }
         int n = 0;
-        for (BlockPos p : d.hallBarrels) {
+        List<BlockPos> plain = new ArrayList<>(d.hallBarrels);
+        for (BlockPos q : Stash.blocks(l, d)) {
+            if (!plain.contains(q)) {
+                plain.add(q);
+            }
+        }
+        for (BlockPos p : plain) {
             BlockState old = l.getBlockState(p);
             if (!old.is(Blocks.BARREL)) {
                 continue;
@@ -357,34 +370,6 @@ public final class Hall {
 
     // ------------------------------------------------------------------ the hall's book
 
-    private static Item upgradeFor(int tier) {
-        return switch (tier) {
-            case 2 -> item(SS, "basic_to_copper_tier_upgrade");
-            case 3 -> item(SS, "copper_to_iron_tier_upgrade");
-            case 4 -> item(SS, "iron_to_gold_tier_upgrade");
-            case 5 -> item(SS, "gold_to_diamond_tier_upgrade");
-            default -> null;
-        };
-    }
-
-    private static Item stackUpgradeFor(int tier) {
-        return tier >= 2 && tier <= 5 ? item(SS, "stack_upgrade_tier_" + (tier - 1)) : null;
-    }
-
-    /** What a claimed kit holds for this tier (empty if the storage mods are not installed). */
-    static List<ItemStack> kit(RogueData d, int tier) {
-        List<ItemStack> out = new ArrayList<>();
-        Item up = upgradeFor(tier);
-        if (up != null) {
-            out.add(new ItemStack(up, Math.max(1, d.hallBarrels.size())));
-        }
-        Item st = stackUpgradeFor(tier);
-        if (st != null) {
-            out.add(new ItemStack(st, 2));
-        }
-        return out;
-    }
-
     static ItemStack wireless() {
         Item i = item(TS, "ts.wireless_terminal");
         return i == null ? ItemStack.EMPTY : new ItemStack(i);
@@ -405,109 +390,6 @@ public final class Hall {
         return s;
     }
 
-    private static void hand(ServerPlayer p, ItemStack s) {
-        if (!p.getInventory().add(s)) {
-            p.drop(s, false);
-        }
-    }
-
-    public static void open(ServerPlayer p, RogueData d) {
-        RogueData.Rec r = d.of(p.getUUID());
-        boolean tom = toms();
-        boolean sss = block(SS, "barrel") != null;
-        Panel.Builder b = Panel.of(Component.literal("Lagerhalle"))
-                .sub(Ui.aqua("Lagerstufe " + d.tier))
-                .text(Ui.white("An der Rückwand der Halle liegen Fässer. Der Verbinder in ihrer Mitte fasst alle Fässer zusammen, die einander berühren; am Terminal siehst du alles auf einmal."))
-                .text(Ui.gray("Mehr Platz: stell weitere Fässer einfach an die vorhandenen. Mit dem Lager-Ausbau kommen bessere Fässer und Geräte dazu."));
-        if (!tom) {
-            b.text(Ui.yellow("Tom's Simple Storage ist nicht installiert: Die Halle bleibt ein Schuppen mit Fässern."));
-        }
-        // one card per tier: what it brings and, if it can be picked up, how
-        b.card(Ui.icon(Items.BARREL), Ui.white("Stufe 1 · Fässer, Verbinder, Terminal"), Ui.green("steht"), false,
-                Ui.gray("Neun Fässer, der Inventarverbinder und das Lagerterminal."));
-        for (int t = 2; t <= 5; t++) {
-            boolean there = d.tier >= t;
-            String name;
-            ItemStack icon;
-            String desc;
-            Component tag;
-            switch (t) {
-                case 2 -> {
-                    name = "Stufe 2 · Sophisticated-Fässer";
-                    icon = new ItemStack(upgradeFor(2) != null ? upgradeFor(2) : Items.IRON_INGOT);
-                    desc = sss ? "Die Fässer der Halle werden zu Sophisticated-Storage-Fässern. Der Aufrüstsatz bringt Stufen-Upgrades für Fässer und Stapel."
-                            : "Sophisticated Storage ist nicht installiert.";
-                    tag = !there ? Ui.gray("ab Lagerstufe 2") : (r.kits & (1 << t)) != 0 ? Ui.gray("abgeholt") : Ui.green("abholen");
-                }
-                case 3 -> {
-                    name = "Stufe 3 · Handwerksterminal";
-                    icon = new ItemStack(item(TS, "ts.crafting_terminal") != null ? item(TS, "ts.crafting_terminal") : Items.CRAFTING_TABLE);
-                    desc = "Das Lagerterminal wird zum Handwerksterminal: Du baust aus allem, was im Lager liegt. Der Aufrüstsatz bringt die nächsten Upgrades.";
-                    tag = !there ? Ui.gray("ab Lagerstufe 3") : (r.kits & (1 << t)) != 0 ? Ui.gray("abgeholt") : Ui.green("abholen");
-                }
-                case 4 -> {
-                    name = "Stufe 4 · Funkterminal";
-                    icon = new ItemStack(item(TS, "ts.wireless_terminal") != null ? item(TS, "ts.wireless_terminal") : Items.COMPASS);
-                    desc = "Ein Funkterminal für die Hosentasche: Sieh ein Terminal an (bis 16 Blöcke) und benutze es. Der Aufrüstsatz bringt die nächsten Upgrades.";
-                    tag = !there ? Ui.gray("ab Lagerstufe 4") : Ui.green("abholen");
-                }
-                default -> {
-                    name = "Stufe 5 · Fernterminal";
-                    icon = new ItemStack(item(TS, "ts.adv_wireless_terminal") != null ? item(TS, "ts.adv_wireless_terminal") : Items.ENDER_EYE);
-                    desc = "Ein weites Funkterminal, schon auf das Hallenterminal eingestellt. Ein Leuchtfeuer hinter der Halle gibt ihm im ganzen Lager Reichweite. In anderen Dimensionen funktioniert es nicht.";
-                    tag = !there ? Ui.gray("ab Lagerstufe 5") : Ui.green("abholen");
-                }
-            }
-            b.card(icon, Ui.white(name), tag, there, Ui.gray(desc));
-        }
-        b.button("Schließen", 0);
-        Net.panel(p, b.build(), i -> {
-            if (i >= 1 && i <= 4) {
-                claim(p, d, i + 1);
-            }
-        });
-    }
-
-    private static void claim(ServerPlayer p, RogueData d, int tier) {
-        RogueData.Rec r = d.of(p.getUUID());
-        if (d.tier < tier) {
-            open(p, d);
-            return;
-        }
-        List<ItemStack> given = new ArrayList<>();
-        boolean kitDone = (r.kits & (1 << tier)) != 0;
-        if (!kitDone && tier >= 2) {
-            List<ItemStack> k = kit(d, tier);
-            if (!k.isEmpty()) {
-                given.addAll(k);
-            }
-            r.kits |= 1 << tier;
-        }
-        if (tier == 4) {
-            ItemStack w = wireless();
-            if (!w.isEmpty() && !has(p, w.getItem())) {
-                given.add(w);
-            }
-        }
-        if (tier == 5) {
-            ItemStack a = advanced(d);
-            if (!a.isEmpty() && !has(p, a.getItem())) {
-                given.add(a);
-            }
-        }
-        d.setDirty();
-        for (ItemStack s : given) {
-            hand(p, s.copy());
-        }
-        if (given.isEmpty()) {
-            Ui.result(p, Component.literal("Nichts zu holen").withStyle(ChatFormatting.YELLOW),
-                    List.of(Ui.white(kitDone ? "Das hast du schon abgeholt. Geräte, die du verlierst, bekommst du hier erst wieder, wenn du keins mehr hast." : "Dafür gibt es nichts, solange die Mods fehlen.")), () -> open(p, d));
-            return;
-        }
-        Ui.summary(p, Component.literal("Abgeholt").withStyle(ChatFormatting.GREEN), Ui.aqua("Aus dem Lagerbuch"), List.of(Ui.white("Die Sachen liegen in deinem Inventar. Fässer der Halle rüstest du mit den Upgrades auf: Upgrade in der Hand, Rechtsklick auf das Fass.")),
-                given, Ui.green(""), () -> open(p, d));
-    }
-
     private static boolean has(ServerPlayer p, Item item) {
         for (ItemStack s : p.getInventory().items) {
             if (s.is(item)) {
@@ -515,5 +397,164 @@ public final class Hall {
             }
         }
         return false;
+    }
+
+    private static String price(int each, int n) {
+        return Settings.testMode ? "gratis" : (each * n) + " Münzen";
+    }
+
+    /** What is for sale in the hall's book, in the order of the cards, and what a click on each does. */
+    public static void open(ServerPlayer p, RogueData d) {
+        ServerLevel camp = Camp.level(p.server);
+        RogueData.Rec r = d.of(p.getUUID());
+        Stash.flush(p.server, d, r);
+        if (camp != null && d.tier >= 2) {
+            sophisticated(camp, d); // barrels set into the hall since the last visit
+        }
+        boolean tom = toms();
+        boolean sss = Upgrades.available();
+        List<Upgrades.Barrel> barrels = camp == null || !sss ? List.of() : Upgrades.scan(camp, d);
+        int[] slots = Stash.slots(p.server);
+        Panel.Builder b = Panel.of(Component.literal("Lagerbuch"))
+                .sub(Component.literal("Münzen: " + r.coins).withStyle(ChatFormatting.GOLD))
+                .text(Ui.white("Alles, was du sammelst, liegt in den Fässern dieser Halle: Beute, Einkäufe, Baumaterial. Das Terminal zeigt dir alles auf einmal. Mehr Platz? Stell weitere Fässer an die vorhandenen."))
+                .text(Ui.gray("Belegt: " + slots[1] + " von " + slots[0] + " Plätzen" + (Stash.waiting(d, r) > 0 ? "  ·  " + Stash.waiting(d, r) + " Stapel warten auf Platz" : "")));
+        if (!tom) {
+            b.text(Ui.yellow("Tom's Simple Storage ist nicht installiert: Die Halle ist nur ein Schuppen mit Fässern."));
+        }
+        List<Runnable> act = new ArrayList<>();
+        // 1. barrel tier
+        if (sss && !barrels.isEmpty()) {
+            int low = Upgrades.lowestTier(barrels, d.tier);
+            if (low >= 0) {
+                int n = Upgrades.countAtTier(barrels, low);
+                int each = Upgrades.BARREL_PRICE[low + 1];
+                int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+                Item up = item(SS, "copper_barrel");
+                b.card(new ItemStack(up != null ? up : Items.BARREL), Ui.white("Fässer: " + Upgrades.TIER_NAMES[low] + " → " + Upgrades.TIER_NAMES[low + 1]),
+                        Component.literal(price(each, n)).withStyle(can > 0 ? ChatFormatting.GOLD : ChatFormatting.RED), can > 0,
+                        Ui.gray(n + " Fässer · " + each + " Münzen pro Fass · mehr Plätze und Upgradefächer; was drin liegt, bleibt."),
+                        can >= n ? Ui.green("Du kannst alle aufrüsten.") : can > 0 ? Ui.yellow("Du kannst " + can + " von " + n + " aufrüsten.") : Ui.red("Dir fehlen Münzen: Verkaufe Beute beim Händler."));
+                final int from = low;
+                final int each2 = each;
+                act.add(() -> buyTier(p, d, from, each2));
+            } else {
+                int top = Upgrades.allowed(d.tier);
+                b.card(new ItemStack(item(SS, "copper_barrel") != null ? item(SS, "copper_barrel") : Items.BARREL), Ui.white("Fässer: " + Upgrades.TIER_NAMES[Math.min(top, 4)]), Ui.green("alle"), false,
+                        Ui.gray(d.tier >= Camp.MAX_TIER ? "Besser geht es mit Diamant nicht mehr." : "Die nächste Stufe gibt es mit dem Ausbau des Lagers am Lagerfeuer."));
+                act.add(null);
+            }
+            // 2. stack upgrades
+            int lowS = Upgrades.lowestStack(barrels, d.tier);
+            Item su = item(SS, "stack_upgrade_tier_1");
+            if (lowS >= 0) {
+                int n = Upgrades.countAtStack(barrels, lowS);
+                int each = Upgrades.STACK_PRICE[lowS + 1];
+                int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+                b.card(new ItemStack(su != null ? su : Items.CHEST), Ui.white("Stapel-Upgrade ×" + (1 << (lowS + 1)) + " in die Fässer"),
+                        Component.literal(price(each, n)).withStyle(can > 0 ? ChatFormatting.GOLD : ChatFormatting.RED), can > 0,
+                        Ui.gray(n + " Fässer · " + each + " Münzen pro Fass · jeder Platz fasst " + (1 << (lowS + 1)) + "-mal so viele Gegenstände."),
+                        can >= n ? Ui.green("Du kannst alle aufrüsten.") : can > 0 ? Ui.yellow("Du kannst " + can + " von " + n + " aufrüsten.") : Ui.red("Dir fehlen Münzen: Verkaufe Beute beim Händler."));
+                final int from = lowS;
+                final int each2 = each;
+                act.add(() -> buyStack(p, d, from, each2));
+            } else {
+                int top = Upgrades.allowed(d.tier);
+                b.card(new ItemStack(su != null ? su : Items.CHEST), Ui.white("Stapel-Upgrade" + (top > 0 ? " ×" + (1 << top) : "")), top > 0 ? Ui.green("alle") : Ui.gray("ab Lagerstufe 2"), false,
+                        Ui.gray(top > 0 ? (d.tier >= Camp.MAX_TIER ? "Mehr gibt es nicht." : "Die nächste Stufe gibt es mit dem Ausbau des Lagers.") : "Mit dem ersten Ausbau kommen bessere Fässer und Stapel-Upgrades."));
+                act.add(null);
+            }
+        } else if (sss) {
+            b.card(new ItemStack(Items.BARREL), Ui.white("Fässer"), Ui.gray("noch einfach"), false,
+                    Ui.gray("Mit dem ersten Ausbau des Lagers (Lagerfeuer) werden sie zu Sophisticated-Storage-Fässern, die du hier aufrüsten kannst."));
+            act.add(null);
+        }
+        // 3. the terminals
+        Item ct = item(TS, "ts.crafting_terminal");
+        if (tom) {
+            b.card(new ItemStack(ct != null ? ct : Items.CRAFTING_TABLE), Ui.white("Handwerksterminal"), d.tier >= 3 ? Ui.green("steht") : Ui.gray("ab Lagerstufe 3"), false,
+                    Ui.gray("Mit Lagerstufe 3 ersetzt es das Lagerterminal von selbst: Du baust aus allem, was in den Fässern liegt."));
+            act.add(null);
+            Item wl = item(TS, "ts.wireless_terminal");
+            boolean w4 = d.tier >= 4;
+            boolean okW = w4 && (Settings.testMode || r.coins >= Upgrades.WIRELESS_PRICE);
+            b.card(new ItemStack(wl != null ? wl : Items.COMPASS), Ui.white("Funkterminal"), w4 ? Component.literal(price(Upgrades.WIRELESS_PRICE, 1)).withStyle(okW ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("ab Lagerstufe 4"), okW,
+                    Ui.gray("Ein Terminal für die Hosentasche: Sieh ein Terminal an (bis 16 Blöcke weit) und benutze es."),
+                    w4 && has(p, wl) ? Ui.yellow("Du trägst schon eins; ein verlorenes kannst du hier neu kaufen.") : Ui.gray(""));
+            act.add(() -> buyTerminal(p, d, false));
+            Item aw = item(TS, "ts.adv_wireless_terminal");
+            boolean w5 = d.tier >= 5;
+            boolean okA = w5 && (Settings.testMode || r.coins >= Upgrades.ADVANCED_PRICE);
+            b.card(new ItemStack(aw != null ? aw : Items.ENDER_EYE), Ui.white("Fernterminal"), w5 ? Component.literal(price(Upgrades.ADVANCED_PRICE, 1)).withStyle(okA ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("ab Lagerstufe 5"), okA,
+                    Ui.gray("Schon auf das Hallenterminal eingestellt. Das Leuchtfeuer hinter der Halle gibt ihm im ganzen Lager Reichweite, in anderen Dimensionen funktioniert es nicht."));
+            act.add(() -> buyTerminal(p, d, true));
+        }
+        b.button("Schließen", 0);
+        Net.panel(p, b.build(), i -> {
+            if (i >= 0 && i < act.size() && act.get(i) != null) {
+                act.get(i).run();
+            }
+        });
+    }
+
+    private static void buyTier(ServerPlayer p, RogueData d, int from, int each) {
+        RogueData.Rec r = d.of(p.getUUID());
+        ServerLevel camp = Camp.level(p.server);
+        List<Upgrades.Barrel> all = Upgrades.scan(camp, d);
+        int n = Upgrades.countAtTier(all, from);
+        int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+        if (can <= 0) {
+            open(p, d);
+            return;
+        }
+        int done = Upgrades.upgradeTier(p, camp, d, from, can);
+        if (!Settings.testMode) {
+            r.coins -= done * each;
+        }
+        d.setDirty();
+        Ui.result(p, Component.literal(done > 0 ? "Fässer aufgerüstet" : "Das ging nicht").withStyle(done > 0 ? ChatFormatting.GREEN : ChatFormatting.RED),
+                List.of(Ui.white(done > 0 ? done + " von " + n + " Fässern sind jetzt " + Upgrades.TIER_NAMES[from + 1] + "-Fässer. Was darin lag, ist noch da." : "Kein Fass ließ sich aufrüsten. Es wurde nichts berechnet."),
+                        Ui.gray(done > 0 && !Settings.testMode ? "Bezahlt: " + (done * each) + " Münzen · übrig: " + r.coins : "")), () -> open(p, d));
+    }
+
+    private static void buyStack(ServerPlayer p, RogueData d, int from, int each) {
+        RogueData.Rec r = d.of(p.getUUID());
+        ServerLevel camp = Camp.level(p.server);
+        List<Upgrades.Barrel> all = Upgrades.scan(camp, d);
+        int n = Upgrades.countAtStack(all, from);
+        int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+        if (can <= 0) {
+            open(p, d);
+            return;
+        }
+        int done = Upgrades.upgradeStack(camp, d, from, can);
+        if (!Settings.testMode) {
+            r.coins -= done * each;
+        }
+        d.setDirty();
+        Ui.result(p, Component.literal(done > 0 ? "Stapel-Upgrade eingebaut" : "Das ging nicht").withStyle(done > 0 ? ChatFormatting.GREEN : ChatFormatting.RED),
+                List.of(Ui.white(done > 0 ? done + " von " + n + " Fässern fassen jetzt je Platz " + (1 << (from + 1)) + "-mal so viel." : "Kein Fass hatte Platz für das Upgrade. Es wurde nichts berechnet."),
+                        Ui.gray(done > 0 && !Settings.testMode ? "Bezahlt: " + (done * each) + " Münzen · übrig: " + r.coins : "")), () -> open(p, d));
+    }
+
+    private static void buyTerminal(ServerPlayer p, RogueData d, boolean advanced) {
+        RogueData.Rec r = d.of(p.getUUID());
+        int cost = advanced ? Upgrades.ADVANCED_PRICE : Upgrades.WIRELESS_PRICE;
+        if (d.tier < (advanced ? 5 : 4) || (!Settings.testMode && r.coins < cost)) {
+            open(p, d);
+            return;
+        }
+        ItemStack s = advanced ? advanced(d) : wireless();
+        if (s.isEmpty()) {
+            open(p, d);
+            return;
+        }
+        if (!Settings.testMode) {
+            r.coins -= cost;
+        }
+        d.setDirty();
+        Stash.give(p, s.copy());
+        Ui.summary(p, Component.literal("Gekauft").withStyle(ChatFormatting.GREEN), Ui.aqua("Aus dem Lagerbuch"),
+                List.of(Ui.white("Das Gerät liegt in deinem Inventar." + (advanced ? " Es ist auf das Hallenterminal eingestellt." : ""))), List.of(s), Ui.green(""), () -> open(p, d));
     }
 }

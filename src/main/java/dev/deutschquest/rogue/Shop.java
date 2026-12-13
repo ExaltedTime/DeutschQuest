@@ -339,12 +339,9 @@ public final class Shop {
         return new ArrayList<>(p.getInventory().items);
     }
 
-    private static List<ItemStack> stashStacks(RogueData.Rec r) {
-        List<ItemStack> out = new ArrayList<>();
-        for (Tag t : r.stash) {
-            out.add(ItemStack.of((CompoundTag) t));
-        }
-        return out;
+    /** What lies in the barrels of the storage hall. */
+    private static List<ItemStack> stashStacks(ServerPlayer p) {
+        return Stash.contents(p.server);
     }
 
     /** Takes everything of this group out of the inventory or the stash; returns how many items went. */
@@ -360,17 +357,12 @@ public final class Shop {
             }
             p.inventoryMenu.broadcastChanges();
         } else {
-            ListTag out = new ListTag();
-            for (Tag t : r.stash) {
-                CompoundTag c = (CompoundTag) t;
-                ItemStack s = ItemStack.of(c);
+            for (ItemStack s : Stash.contents(p.server)) {
                 if (keyOf(s).equals(key)) {
-                    n += s.getCount();
-                } else {
-                    out.add(c);
+                    n = Stash.takeSame(p.server, s, Integer.MAX_VALUE); // every stack of this kind in the hall
+                    break;
                 }
             }
-            r.stash = out;
         }
         return n;
     }
@@ -380,16 +372,16 @@ public final class Shop {
     public static void open(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
         int invValue = groups(inventoryStacks(p)).stream().mapToInt(Group::total).sum();
-        int stashValue = groups(stashStacks(r)).stream().mapToInt(Group::total).sum();
+        int stashValue = groups(stashStacks(p)).stream().mapToInt(Group::total).sum();
         Panel pn = Panel.of(Component.literal("Händler"))
                 .sub(Component.literal("Münzen: " + r.coins).withStyle(ChatFormatting.GOLD))
                 .text(Ui.white("„Was du nicht brauchst, nehme ich dir ab. Was dir fehlt, verkaufe ich dir.“"))
                 .text(Ui.gray("Nicht gekauft werden gefüllte Behälter, die Geräte der Lagerhalle und alles, was das Lager selbst braucht."))
                 .card(Ui.icon(Items.CHEST), Ui.white("Aus dem Rucksack verkaufen"), Component.literal(invValue > 0 ? "≈ " + invValue + " Münzen" : "nichts").withStyle(invValue > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY),
                         invValue > 0, Ui.gray("Alles, was du bei dir trägst und nicht anhast."))
-                .card(Ui.icon(Items.BARREL), Ui.white("Aus dem Lager verkaufen"), Component.literal(stashValue > 0 ? "≈ " + stashValue + " Münzen" : "nichts").withStyle(stashValue > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY),
-                        stashValue > 0, Ui.gray("Beute und Reste aus deinem sicheren Lager."))
-                .card(Ui.icon(Items.EMERALD), Ui.white("Einkaufen"), Component.literal("Vorräte").withStyle(ChatFormatting.AQUA), Ui.gray("Essen, Pfeile, Fackeln, Barren. Die Ware kommt ins Lager."))
+                .card(Ui.icon(Items.BARREL), Ui.white("Aus der Lagerhalle verkaufen"), Component.literal(stashValue > 0 ? "≈ " + stashValue + " Münzen" : "nichts").withStyle(stashValue > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY),
+                        stashValue > 0, Ui.gray("Beute und Reste aus den Fässern der Halle."))
+                .card(Ui.icon(Items.EMERALD), Ui.white("Einkaufen"), Component.literal("Vorräte").withStyle(ChatFormatting.AQUA), Ui.gray("Essen, Pfeile, Fackeln, Barren. Die Ware kommt in die Lagerhalle."))
                 .button("Schließen", 0).build();
         Net.panel(p, pn, i -> {
             switch (i) {
@@ -403,13 +395,13 @@ public final class Shop {
 
     private static void sellMenu(ServerPlayer p, RogueData d, boolean stash) {
         RogueData.Rec r = d.of(p.getUUID());
-        List<Group> gs = groups(stash ? stashStacks(r) : inventoryStacks(p));
+        List<Group> gs = groups(stash ? stashStacks(p) : inventoryStacks(p));
         if (gs.size() > 60) {
             gs = gs.subList(0, 60);
         }
         final List<Group> list = gs;
         int sum = list.stream().mapToInt(Group::total).sum();
-        Panel.Builder b = Panel.of(Component.literal(stash ? "Aus dem Lager verkaufen" : "Aus dem Rucksack verkaufen"))
+        Panel.Builder b = Panel.of(Component.literal(stash ? "Aus der Lagerhalle verkaufen" : "Aus dem Rucksack verkaufen"))
                 .sub(Component.literal("Münzen: " + r.coins).withStyle(ChatFormatting.GOLD));
         if (list.isEmpty()) {
             b.text(Ui.gray("Hier gibt es nichts, was ich dir abkaufen würde."));
@@ -482,7 +474,7 @@ public final class Shop {
             }
         }
         Panel.Builder b = Panel.of(Component.literal("Einkaufen")).sub(Component.literal("Münzen: " + r.coins).withStyle(ChatFormatting.GOLD))
-                .text(Ui.gray("Gekauftes kommt in dein Lager. Mit dem Ausbau führt der Händler mehr."));
+                .text(Ui.gray("Gekauftes kommt in die Lagerhalle. Mit dem Ausbau des Lagers führt der Händler mehr."));
         for (Ware w : wares) {
             ItemStack s = w.item().get();
             boolean ok = Settings.testMode || r.coins >= w.price();
@@ -501,10 +493,7 @@ public final class Shop {
                 if (!Settings.testMode) {
                     r.coins -= w.price();
                 }
-                ItemStack left = Loadout.addToStash(r, d.tier, s);
-                if (!left.isEmpty() && !p.getInventory().add(left)) {
-                    p.drop(left, false);
-                }
+                Stash.give(p, Stash.add(p.server, s)); // what does not fit into the hall's barrels is handed to the player
                 d.setDirty();
                 dev.deutschquest.Msg.actionbarAlways(p, Component.literal("Gekauft: " + s.getCount() + " × ").append(s.getHoverName()).withStyle(ChatFormatting.GREEN));
                 buyMenu(p, d);

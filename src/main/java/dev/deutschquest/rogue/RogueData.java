@@ -28,6 +28,8 @@ public final class RogueData extends SavedData {
     public int builtTier;
     /** Which layout of the camp is built (the layout changed in 4.3.0 and is rebuilt once). */
     public int campVersion;
+    /** The layout version for which the camp was last cleared of creatures that wandered in before spawns were blocked there. */
+    public int sweepVersion;
     /** The storage hall (Tom's Storage network): its barrels, connector, terminal and the box in which players may add barrels. */
     public final java.util.List<BlockPos> hallBarrels = new java.util.ArrayList<>();
     public BlockPos hallConnector;
@@ -37,6 +39,10 @@ public final class RogueData extends SavedData {
     public float shopYaw;
     public int hallFacing; // horizontal index of the direction the terminal points (toward the connector)
     public net.minecraft.world.level.levelgen.structure.BoundingBox hallInterior;
+    /** Items of the old hall that were lying in barrels when the camp was rebuilt: they go back into the new hall's barrels (see {@link Stash}). */
+    public ListTag rescue = new ListTag();
+    /** The camp's floating labels (see {@link Labels}): key, position, text. */
+    public ListTag labels = new ListTag();
     public long runCounter;
     public long offerSeed = 1;
     public final Map<String, BlockPos> stations = new LinkedHashMap<>();
@@ -47,11 +53,10 @@ public final class RogueData extends SavedData {
         public int wissen;
         /** Münzen from the shop. */
         public int coins;
-        /** Storage kits already claimed, one bit per camp tier. */
+        /** Not used any more (the hall's upgrades are bought now); kept so that old saves load. */
         public int kits;
-        /** Terminals already handed over, bit 4 = wireless, bit 5 = advanced wireless. */
         public int terminals;
-        /** Stash and loadout: item lists with a "Slot" byte. */
+        /** The old personal stash (before 4.4.0, when the hall became the only storage): what is in it moves into the hall's barrels. The loadout is an item list with a "Slot" byte. */
         public ListTag stash = new ListTag();
         public ListTag loadout = new ListTag();
         /** What the player carried when the expedition started (all of it, including armour and off hand), restored when it ends. */
@@ -87,6 +92,7 @@ public final class RogueData extends SavedData {
         d.built = n.getBoolean("built");
         d.builtTier = n.getInt("builtTier");
         d.campVersion = n.getInt("campVersion");
+        d.sweepVersion = n.getInt("sweepVersion");
         for (long l : n.getLongArray("hallBarrels")) {
             d.hallBarrels.add(BlockPos.of(l));
         }
@@ -105,6 +111,8 @@ public final class RogueData extends SavedData {
         if (hi.length == 6) {
             d.hallInterior = new net.minecraft.world.level.levelgen.structure.BoundingBox(hi[0], hi[1], hi[2], hi[3], hi[4], hi[5]);
         }
+        d.rescue = n.getList("rescue", Tag.TAG_COMPOUND);
+        d.labels = n.getList("labels", Tag.TAG_COMPOUND);
         d.runCounter = n.getLong("runCounter");
         d.offerSeed = n.contains("offerSeed") ? n.getLong("offerSeed") : 1;
         CompoundTag st = n.getCompound("stations");
@@ -155,6 +163,7 @@ public final class RogueData extends SavedData {
         n.putBoolean("built", built);
         n.putInt("builtTier", builtTier);
         n.putInt("campVersion", campVersion);
+        n.putInt("sweepVersion", sweepVersion);
         n.putLongArray("hallBarrels", hallBarrels.stream().mapToLong(BlockPos::asLong).toArray());
         if (hallConnector != null) {
             n.putLong("hallConnector", hallConnector.asLong());
@@ -170,6 +179,8 @@ public final class RogueData extends SavedData {
         if (hallInterior != null) {
             n.putIntArray("hallInterior", new int[] {hallInterior.minX(), hallInterior.minY(), hallInterior.minZ(), hallInterior.maxX(), hallInterior.maxY(), hallInterior.maxZ()});
         }
+        n.put("rescue", rescue);
+        n.put("labels", labels);
         n.putLong("runCounter", runCounter);
         n.putLong("offerSeed", offerSeed);
         CompoundTag st = new CompoundTag();

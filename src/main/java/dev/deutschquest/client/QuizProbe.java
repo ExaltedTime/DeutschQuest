@@ -23,6 +23,7 @@ public final class QuizProbe {
     private static int titleTicks = 0;
     private static final boolean ON = Boolean.getBoolean("dq.probe") || System.getProperty("dq.probe.rogue") != null || System.getProperty("dq.probe.layout") != null;
     private static int ticks = 0;
+    private static int walk = 0;
     private static int phase = 0;
     private static int since = 0;
     private static Screen last;
@@ -73,6 +74,15 @@ public final class QuizProbe {
             return;
         }
         ticks++;
+        if (walk > 0) { // a script step "walk:<ticks>": hold the forward key (and sprint), as a player pushing against something would
+            mc.options.keyUp.setDown(true);
+            mc.options.keySprint.setDown(true);
+            walk--;
+            if (walk == 0) {
+                mc.options.keyUp.setDown(false);
+                mc.options.keySprint.setDown(false);
+            }
+        }
         String rogueDir = System.getProperty("dq.probe.rogue");
         if (rogueDir != null) { // the roguelite loop: photograph the camp, run the self test (server side), photograph the result
             if (ticks == 240 && mc.getSingleplayerServer() != null) {
@@ -105,8 +115,14 @@ public final class QuizProbe {
                         ps.pick(Integer.parseInt(st.substring(4)) - 1);
                     } else if (st.equals("esc") && mc.screen != null) {
                         mc.screen.keyPressed(256, 0, 0);
+                    } else if (st.startsWith("key:") && mc.screen != null) { // key codes separated by commas, e.g. key:264,264 (down, down)
+                        for (String k : st.substring(4).split(",")) {
+                            mc.screen.keyPressed(Integer.parseInt(k.trim()), 0, 0);
+                        }
                     } else if (st.equals("close")) {
                         mc.setScreen(null);
+                    } else if (st.startsWith("walk:")) {
+                        walk = Integer.parseInt(st.substring(5));
                     }
                 } else if (i >= steps.length + 1) {
                     mc.stop();

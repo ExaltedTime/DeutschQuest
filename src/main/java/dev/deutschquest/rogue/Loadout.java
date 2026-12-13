@@ -202,14 +202,6 @@ public final class Loadout {
         }), title));
     }
 
-    public static void openStash(ServerPlayer p, RogueData d) {
-        RogueData.Rec r = d.of(p.getUUID());
-        open(p, Component.literal("Lager"), Component.literal("Hier ist alles sicher, auch bei Tod."), 0xFF4FA3C7, r.stash, stashSlots(d.tier), l -> {
-            r.stash = l;
-            d.setDirty();
-        });
-    }
-
     public static void openArmory(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
         open(p, Component.literal("Rüstkammer"), Component.literal("Das nimmst du mit. Es kann verloren gehen."), 0xFFE0B040, r.loadout, loadoutSlots(d.tier), l -> {

@@ -239,14 +239,20 @@ public class PanelScreen extends Screen {
             if (nc > 0) {
                 int dir = key == 264 ? 1 : -1;
                 int i = selected;
+                boolean picked = false;
                 for (int k = 0; k < nc; k++) {
                     i = Math.floorMod(i + dir, nc);
                     if (panel.cards().get(i).enabled()) {
                         selected = i;
+                        picked = true;
                         break;
                     }
                 }
-                ensureVisible(selected);
+                if (picked) {
+                    ensureVisible(selected);
+                } else { // nothing to choose in the list (only information): the arrows scroll it
+                    scroll = Math.max(0, Math.min(maxScroll(), scroll + dir * 40));
+                }
             }
             return true;
         }
