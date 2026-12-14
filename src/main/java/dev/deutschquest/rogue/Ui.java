@@ -43,6 +43,12 @@ final class Ui {
         return Component.literal(s).withStyle(ChatFormatting.YELLOW);
     }
 
+    /** The coin picture of the camp's money. */
+    public static ItemStack coin() {
+        Item c = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("deutschquest", "coin"));
+        return new ItemStack(c == null ? Items.GOLD_NUGGET : c);
+    }
+
     static ItemStack icon(Item i) {
         return new ItemStack(i);
     }

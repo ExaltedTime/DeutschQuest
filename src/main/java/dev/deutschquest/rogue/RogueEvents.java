@@ -182,6 +182,23 @@ public final class RogueEvents {
         }
     }
 
+    /** The animal handler opens the kennel menu (the villager's own trading is off). */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void talkHandler(PlayerInteractEvent.EntityInteract e) {
+        if (e.getTarget().getTags().contains(Companions.HANDLER_TAG)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (e.getEntity() instanceof ServerPlayer p && e.getHand() == InteractionHand.MAIN_HAND && !dev.deutschquest.Net.hasDialog(p.getUUID())) {
+                RogueData d = RogueData.get(p.server);
+                if (d.tier < 3) {
+                    p.sendSystemMessage(Component.literal("Den Tierpfleger gibt es erst ab Lagerstufe 3.").withStyle(ChatFormatting.YELLOW));
+                } else {
+                    Companions.open(p, d);
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public void breakBlock(BlockEvent.BreakEvent e) {
         if (e.getPlayer() instanceof ServerPlayer p && Dims.isRun(p.level().dimension()) && Missions.isExtractionBlock(e.getPos())) {
@@ -345,6 +362,7 @@ public final class RogueEvents {
             pushCoins(e.getServer());
             if (tick % 100 == 0) {
                 Shop.keep(e.getServer());
+                Companions.keep(e.getServer());
                 Labels.keep(e.getServer());
                 Camp.sweep(e.getServer());
             }

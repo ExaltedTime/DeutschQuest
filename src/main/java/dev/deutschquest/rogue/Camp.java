@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  */
 public final class Camp {
     /** Which layout is built. A new number makes the camp rebuild itself once, on the next start. */
-    public static final int VERSION = 6;
+    public static final int VERSION = 7;
     public static final int CORE = 34;
     public static final int GROUND = 64;
     public static final BlockPos ORIGIN = new BlockPos(0, GROUND, 0);
@@ -551,7 +551,7 @@ public final class Camp {
             double t = i / (double) steps;
             int x = (int) Math.round(x0 * (1 - t));
             int z = (int) Math.round(z0 * (1 - t));
-            if (x * x + z * z <= 100) {
+            if (x * x + z * z <= 64) { // up to the plaza itself (its stones are not grass, so they are left as they are)
                 break;
             }
             for (int dx = -1; dx <= 1; dx++) {
@@ -808,12 +808,11 @@ public final class Camp {
         set(l, cx + 1, GROUND + 1, cz + 2, Blocks.HAY_BLOCK);
         BlockPos feed = new BlockPos(cx + 2, GROUND + 1, cz - 2);
         l.setBlock(feed, Blocks.BONE_BLOCK.defaultBlockState(), 2);
-        register(d, KENNEL, feed);
+        register(d, KENNEL, new BlockPos(cx + 2, GROUND + 1, cz - 1)); // where the animal handler stands
         BoundingBox box = new BoundingBox(cx - 4, GROUND, cz - 3, cx + 4, GROUND + 5, cz + 3);
         BUILT.add(box);
         BlockPos at = new BlockPos(cx + 6, GROUND + 1, cz);
         Labels.add(d, "house:kennel", at, 3.3, "Zwinger", "Wölfe kommen auf Expeditionen mit", 1.25f);
-        stationLabel(d, KENNEL);
         pathTo(l, box, Direction.EAST);
     }
 

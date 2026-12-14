@@ -47,7 +47,7 @@ public final class CoinsHud {
         int w = mc.font.width(text);
         int right = e.getWindow().getGuiScaledWidth() - 6;
         g.fill(right - w - 24, y - 2, right + 2, y + 16, 0x80000000);
-        g.renderItem(new ItemStack(Items.GOLD_NUGGET), right - w - 22, y - 1);
+        g.renderItem(new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("deutschquest", "coin"))), right - w - 22, y - 1);
         g.drawString(mc.font, text, right - w, y + 4, 0xFFFFD75E, true);
     }
 }

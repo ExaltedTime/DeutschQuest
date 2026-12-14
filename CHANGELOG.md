@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.8.1 – fixes after the first look
+* **The campfire's "Ausbauen" button did nothing.** The menu counted the buttons from zero, but the cards come first (perks, costs, Wissen), so the click was never recognised. Fixed, in test worlds (free, costs still shown) and in normal worlds.
+* **Doors in the Lagerhalle were broken.** Replacing the iron doors by wooden ones removed their upper halves (the neighbour update answered with air). They now keep both halves.
+* **The prison's scattered glass blocks are gone** (about 100 of them in the rooms and on the roof); the iron bars stay as windows.
+* **Paths now reach the plaza** (they used to stop one block short of it).
+* **A coin icon** (a new item `deutschquest:coin`, only used as a picture) for the corner display and the test menu.
+* **The animal handler**: the kennel is now a villager "Tierpfleger" (from tier 3, on the roof of the Lagerhalle, or in the kennel yard without the AdoraBuild pack). Right-click him for the wolf menu; the bone block is decoration.
+* Camp layout version 7 (existing camps rebuild once).
+* **Checked:** compiles, unit tests. **Not run:** the game (you are testing it).
+
 ## 4.8.0 – a new camp layout
 * **Einsatzzentrale** (planning room: missions and research) is now the acacia house `adorabuild_structures:acacia_house_medium_3`. The template has no lectern or cartography table, so the mod sets them in the north room (research at the lectern, jobs at the cartography table).
 * **Lagerhalle** is now the prison `adorabuild_structures:prison_large_1`: barrels, Tom's connector and terminal and the hall's book on the **ground floor**, the **armoury** (smithing table) on the **second floor**, the **kennel** (bone block, hay) on the **roof** (tier 3). Its iron doors are wooden now (iron doors cannot be opened by hand) and its ender chest is removed. Without the Adorabuild mod the old plain hall and kennel yard are built instead.

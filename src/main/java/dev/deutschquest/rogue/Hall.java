@@ -120,8 +120,13 @@ public final class Hall {
         for (BlockPos q : p.find(l, s -> s.is(Blocks.ENDER_CHEST), 12, 8)) {
             l.setBlock(q, st(Blocks.AIR), 2);
         }
+        // (flag 16: no shape update of the neighbours; with it the other half of a door, still iron, would be answered with air and the door would be gone)
         for (BlockPos q : p.find(l, s -> s.is(Blocks.IRON_DOOR), 12, 64)) {
-            l.setBlock(q, carry(l.getBlockState(q), Blocks.SPRUCE_DOOR), 2);
+            l.setBlock(q, carry(l.getBlockState(q), Blocks.SPRUCE_DOOR), 2 | 16);
+        }
+        // the template's scattered glass blocks (they stand about the rooms and on the roof for no reason) are taken out; the iron bars stay as the windows
+        for (BlockPos q : p.find(l, s -> s.is(Blocks.GLASS), 14, 512)) {
+            l.setBlock(q, st(Blocks.AIR), 2 | 16);
         }
         // the barrel wall on the west side of the ground floor's big room (template x 5), the connector in its middle, the terminal in front of it
         d.hallBarrels.clear();
@@ -184,8 +189,7 @@ public final class Hall {
         }
         l.setBlock(local(p, 12, 10, 7), st(Blocks.SPRUCE_FENCE), 2);
         l.setBlock(local(p, 12, 11, 7), st(Blocks.LANTERN), 2);
-        d.stations.put(Camp.KENNEL, feed);
-        Camp.stationLabel(d, Camp.KENNEL);
+        d.stations.put(Camp.KENNEL, local(p, 13, 10, 6)); // where the animal handler stands (next to the bone block)
         d.setDirty();
         return true;
     }

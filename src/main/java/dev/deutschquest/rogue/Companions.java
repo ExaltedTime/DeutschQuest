@@ -95,6 +95,41 @@ public final class Companions {
         }
     }
 
+    // ------------------------------------------------------------------ the animal handler
+
+    public static final String HANDLER_TAG = "dq_handler";
+
+    /** Keeps exactly one animal handler at the kennel's place (from tier 3); he opens the kennel menu, no block does. */
+    public static void keep(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel camp = Camp.level(server);
+        RogueData d = RogueData.get(server);
+        net.minecraft.core.BlockPos at = d.stations.get(Camp.KENNEL);
+        if (camp == null || camp.players().isEmpty() || at == null || d.tier < 3 || !camp.isLoaded(at)) {
+            return;
+        }
+        java.util.List<net.minecraft.world.entity.npc.Villager> there = camp.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(at).inflate(4), e -> e.getTags().contains(HANDLER_TAG));
+        for (int i = 1; i < there.size(); i++) {
+            there.get(i).discard();
+        }
+        if (!there.isEmpty()) {
+            return;
+        }
+        net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(camp);
+        if (v == null) {
+            return;
+        }
+        v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.SHEPHERD));
+        v.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 90f, 0f);
+        v.setYHeadRot(90f);
+        v.setNoAi(true);
+        v.setInvulnerable(true);
+        v.setPersistenceRequired();
+        v.setCustomName(Component.literal("Tierpfleger").withStyle(ChatFormatting.GREEN));
+        v.setCustomNameVisible(true);
+        v.addTag(HANDLER_TAG);
+        camp.addFreshEntity(v);
+    }
+
     // ------------------------------------------------------------------ the kennel
 
     public static void open(ServerPlayer p, RogueData d) {

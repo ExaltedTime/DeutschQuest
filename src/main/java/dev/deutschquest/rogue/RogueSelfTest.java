@@ -89,7 +89,9 @@ public final class RogueSelfTest {
         }
         if (d.tier >= 3) {
             var feed = d.stations.get(Camp.KENNEL);
-            check(feed != null && camp.getBlockState(feed).is(net.minecraft.world.level.block.Blocks.BONE_BLOCK) && feed.getY() >= Camp.GROUND + 8, "the kennel has its feeding place on the roof (" + feed + ")");
+            Companions.keep(p.server);
+            check(feed != null && feed.getY() >= Camp.GROUND + 8 && camp.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(feed).inflate(4), v -> v.getTags().contains(Companions.HANDLER_TAG)).size() == 1,
+                    "the animal handler stands at the kennel on the roof (" + feed + ")");
         }
         // the camp keeps the player well: no damage, no hunger
         p.setHealth(p.getMaxHealth());
@@ -416,7 +418,7 @@ public final class RogueSelfTest {
             if (e.getTags().contains("dq_guard")) {
                 guards.add(e);
             }
-            if (e instanceof net.minecraft.world.entity.animal.Wolf w && w.getTags().contains(Companions.TAG)) {
+            if (e instanceof net.minecraft.world.entity.animal.Wolf w && w.getTags().contains(Companions.HANDLER_TAG)) {
                 wolves.add(w);
             }
         }

@@ -369,8 +369,9 @@ public final class RogueUi {
             b.button("Ausbauen", 1);
         }
         b.button("Schließen", 0);
+        int button = perks(to).size() + costs(to).size() + 1; // the indexes run over the cards first (perks, costs, Wissen), then the buttons
         Net.panel(p, b.build(), i -> {
-            if (i == 0 && affordable) {
+            if (i == button && affordable) {
                 upgrade(p, d, to);
             }
         });
