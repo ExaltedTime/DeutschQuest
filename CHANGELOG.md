@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.8.0 – a new camp layout
+* **Einsatzzentrale** (planning room: missions and research) is now the acacia house `adorabuild_structures:acacia_house_medium_3`. The template has no lectern or cartography table, so the mod sets them in the north room (research at the lectern, jobs at the cartography table).
+* **Lagerhalle** is now the prison `adorabuild_structures:prison_large_1`: barrels, Tom's connector and terminal and the hall's book on the **ground floor**, the **armoury** (smithing table) on the **second floor**, the **kennel** (bone block, hay) on the **roof** (tier 3). Its iron doors are wooden now (iron doors cannot be opened by hand) and its ender chest is removed. Without the Adorabuild mod the old plain hall and kennel yard are built instead.
+* **Händler** from camp tier 2, at a small stand with a striped awning on a new **Marktplatz** east of the plaza. The street is paved for two more stands, which are marked with posts.
+* **No beacon** for the advanced wireless terminal: Tom's Storage is configured (at every start, in the world's server config) not to need one and to reach 160 blocks, enough for the whole camp. The tier-5 beacon pyramid and its perk are gone.
+* **No signs** in front of buildings, the hall or the kennel (the floating captions stay).
+* **Coins in the top right corner** of the screen, updated when they change.
+* The camp layout is version 6: an existing camp is rebuilt once (Wissen, tier, coins and the hall's contents are kept).
+* **"No just giving one for free":** I read this as the terminals of Tom's Storage: they are still only bought in the hall's book (and nothing is pre-placed or handed out). If you meant something else (the first wolf? a starter item?), tell me which.
+* **Checked:** self test 109 passed, 0 failed; screenshots of the Lagerhalle from the plaza, its ground floor, the armoury, the roof kennel, the Einsatzzentrale (outside and inside), the market stand and the coins in the corner; Tom's server config shows `wirelessTermBeaconLvl = -1`, `advWirelessRange = 160`. `gradlew test build`.
+* **Not checked:** the advanced wireless terminal used in the hand (range with no beacon is read from Tom's code and config only), whether a player can easily get from the ground floor up to the roof (the template's stairs), the right-click on the Händler at his new stand, the coins corner next to effect icons and in a very small window.
+
 ## 4.7.0 – camp fixes and the structure gallery
 * **The Peilstation is removed**, with its compass for every expedition at tier 4 (a compass now comes with reconnaissance only). The camp layout is version 5: an existing camp is rebuilt once (Wissen, tier, coins and the hall's contents are kept).
 * **The campfire says when the camp is fully built** (the caption above it, and the menu as before).

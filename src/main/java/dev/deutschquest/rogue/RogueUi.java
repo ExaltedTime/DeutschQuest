@@ -295,7 +295,7 @@ public final class RogueUi {
                 out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 14 Plätze", "Fünf Plätze mehr im Ausrüstungsraum: Du nimmst mehr mit auf Expedition (vorher 9)."));
                 out.add(new Perk(Items.BARREL, "Lagerhalle: bessere Fässer", sss ? "Die Fässer werden zu Sophisticated-Storage-Fässern. Am Lagerbuch kaufst du für Münzen Kupfer-Fässer und Stapel-Upgrades ×2; was in den Fässern liegt, bleibt."
                         : "Sophisticated Storage ist nicht installiert: Die Fässer bleiben, wie sie sind."));
-                out.add(new Perk(Items.GOLDEN_APPLE, "Händler: mehr Waren", "Gold, Goldäpfel und Heiltränke kommen ins Angebot."));
+                out.add(new Perk(Items.EMERALD, "Marktplatz: der Händler zieht ein", "Auf dem Marktplatz im Osten eröffnet der Händler seinen Stand: Er kauft deine Beute und verkauft Vorräte, auch Gold, Goldäpfel und Heiltränke."));
                 out.add(new Perk(Items.FILLED_MAP, "Aufträge bis Gefahrenstufe 3", "Die Einsatztafel zeigt gefährlichere Ziele, mit besserer Beute."));
             }
             case 3 -> {
@@ -318,8 +318,7 @@ public final class RogueUi {
             case 5 -> {
                 out.add(new Perk(Items.DEEPSLATE_BRICKS, "Mauer aus dunklem Stein", "Die Mauer wird höher und dunkel, mit Seelenlaternen und den höchsten Türmen."));
                 out.add(new Perk(Items.BONE, "Zwinger: dritter Wolf", "Ein dritter Wolf begleitet dich."));
-                out.add(new Perk(Items.BEACON, "Leuchtfeuer an der Lagerhalle", "Ein Leuchtfeuer hinter der Halle gibt dem Fernterminal im ganzen Lager Reichweite (nicht in anderen Dimensionen)."));
-                out.add(new Perk(Items.ENDER_EYE, "Lagerhalle: Fernterminal", tom ? "Im Lagerbuch kaufst du das Fernterminal, schon auf die Halle eingestellt. Dazu Diamant-Fässer und Stapel-Upgrades ×16."
+                out.add(new Perk(Items.ENDER_EYE, "Lagerhalle: Fernterminal", tom ? "Im Lagerbuch kaufst du das Fernterminal, schon auf die Halle eingestellt, mit Reichweite über das ganze Lager. Dazu Diamant-Fässer und Stapel-Upgrades ×16."
                         : "Tom's Simple Storage ist nicht installiert: nur die Fässer."));
                 out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 36 Plätze", "Neun Plätze mehr: die volle Ausrüstung."));
             }

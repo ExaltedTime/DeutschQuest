@@ -77,13 +77,19 @@ public final class RogueSelfTest {
                 && camp.getBlockState(table).is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE), "research (lectern) and the jobs (cartography table) are two blocks of one building");
         check(lectern != null && table != null && lectern.distManhattan(table) <= 4, "research and the jobs stand side by side");
         var smith = d.stations.get(Camp.ARMORY);
-        check(smith != null && camp.getBlockState(smith).is(net.minecraft.world.level.block.Blocks.SMITHING_TABLE) && smith.getX() >= Hall.ANNEX_X0 && smith.getX() <= Hall.ANNEX_X1 && smith.getZ() >= Hall.ANNEX_Z0 && smith.getZ() <= Hall.ANNEX_Z1,
-                "the equipment is chosen in a room of the storage hall");
+        check(smith != null && camp.getBlockState(smith).is(net.minecraft.world.level.block.Blocks.SMITHING_TABLE) && smith.getY() >= Camp.GROUND + 5,
+                "the equipment is chosen on the upper floor of the storage hall (smithing table at " + smith + ")");
+        var hallBook = d.stations.get(Camp.HALL);
+        check(hallBook != null && hallBook.getY() <= Camp.GROUND + 3 && d.hallInterior != null && d.hallInterior.isInside(hallBook), "the hall's book and its barrels are on the ground floor");
         check(!d.stations.containsKey("lazarett") && !d.stations.containsKey("werkstatt") && !d.stations.containsKey("haendler"), "no infirmary, no workshop, and the shop has no station block (only the shopkeeper)");
-        check(d.shopNpc != null && camp.getEntitiesOfClass(net.minecraft.world.entity.npc.WanderingTrader.class, new net.minecraft.world.phys.AABB(d.shopNpc).inflate(6)).size() == 1, "one shopkeeper stands in the shop");
+        if (d.tier >= 2) {
+            check(d.shopNpc != null && camp.getEntitiesOfClass(net.minecraft.world.entity.npc.WanderingTrader.class, new net.minecraft.world.phys.AABB(d.shopNpc).inflate(6)).size() == 1, "one shopkeeper stands at the market stand");
+        } else {
+            check(d.shopNpc == null, "the shopkeeper only comes with camp tier 2");
+        }
         if (d.tier >= 3) {
             var feed = d.stations.get(Camp.KENNEL);
-            check(feed != null && camp.getBlockState(feed).is(net.minecraft.world.level.block.Blocks.BONE_BLOCK), "the kennel has its feeding place");
+            check(feed != null && camp.getBlockState(feed).is(net.minecraft.world.level.block.Blocks.BONE_BLOCK) && feed.getY() >= Camp.GROUND + 8, "the kennel has its feeding place on the roof (" + feed + ")");
         }
         // the camp keeps the player well: no damage, no hunger
         p.setHealth(p.getMaxHealth());

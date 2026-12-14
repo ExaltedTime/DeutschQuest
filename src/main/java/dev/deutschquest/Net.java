@@ -80,6 +80,8 @@ public final class Net {
     public record Submit(int action, String text) {}
 
     public record Hint(Component text) {}
+    /** Server -> client: the player's coins (shown in the top right corner); -1 hides them. */
+    public record Coins(int value) {}
     /** Client -> server: the typed or chosen answer. */
     public record Answer(String text) {}
     /** Client -> server: 0 = hint, 2 = open the menu, anything else cancels a dialog (there is no skip). */
@@ -97,6 +99,7 @@ public final class Net {
 
     public static java.util.function.Consumer<Question> clientQuestion = q -> {};
     public static java.util.function.Consumer<Hint> clientHint = h -> {};
+    public static java.util.function.IntConsumer clientCoins = c -> {};
     public static java.util.function.Consumer<Write> clientWrite = w -> {};
     public static java.util.function.Consumer<Speak> clientSpeak = m -> {};
     public static java.util.function.Consumer<Transcript> clientTranscript = m -> {};
@@ -153,6 +156,8 @@ public final class Net {
             ctx.get().enqueueWork(() -> onSubmit(player, m.action(), m.text()));
             ctx.get().setPacketHandled(true);
         }, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, Coins.class, (m, b) -> b.writeVarInt(m.value() + 1), b -> new Coins(b.readVarInt() - 1),
+                (m, ctx) -> handle(ctx, () -> clientCoins.accept(m.value())), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Hint.class, (m, b) -> b.writeComponent(m.text()), b -> new Hint(b.readComponent()),
                 (m, ctx) -> handle(ctx, () -> clientHint.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Answer.class, (m, b) -> b.writeUtf(m.text(), 512), b -> new Answer(b.readUtf(512)),
@@ -490,6 +495,10 @@ public final class Net {
         r[0] = now;
         r[1]++;
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), q);
+    }
+
+    public static void sendCoins(ServerPlayer p, int coins) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Coins(coins));
     }
 
     public static void sendHint(ServerPlayer p, Component hint) {

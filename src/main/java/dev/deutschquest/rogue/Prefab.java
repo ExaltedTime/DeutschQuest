@@ -70,11 +70,8 @@ final class Prefab {
         return rl != null && l.getStructureManager().get(rl).isPresent();
     }
 
-    /**
-     * Places the template with its centre at (cx, cz). {@code localFront} is the side its door is on in the file, {@code front} the way it must look in the camp.
-     * Returns null if the file is not there (the other mod is not installed).
-     */
-    static Placed place(ServerLevel l, String id, int cx, int cz, Direction front, Direction localFront) {
+    /** Where the template would stand (nothing is built): its box, rotation and origin. Null if the file is not there. */
+    static Placed at(ServerLevel l, String id, int cx, int cz, Direction front, Direction localFront) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         Optional<StructureTemplate> t = rl == null ? Optional.empty() : l.getStructureManager().get(rl);
         if (t.isEmpty()) {
@@ -90,7 +87,22 @@ final class Prefab {
         StructurePlaceSettings s = new StructurePlaceSettings().setRotation(rot).setIgnoreEntities(true);
         BoundingBox rel = t.get().getBoundingBox(s, BlockPos.ZERO);
         BlockPos origin = new BlockPos(cx - (rel.minX() + rel.maxX()) / 2, Camp.GROUND, cz - (rel.minZ() + rel.maxZ()) / 2);
-        BoundingBox box = t.get().getBoundingBox(s, origin);
+        return new Placed(id, t.get().getBoundingBox(s, origin), s, origin, front);
+    }
+
+    /**
+     * Places the template with its centre at (cx, cz). {@code localFront} is the side its door is on in the file, {@code front} the way it must look in the camp.
+     * Returns null if the file is not there (the other mod is not installed).
+     */
+    static Placed place(ServerLevel l, String id, int cx, int cz, Direction front, Direction localFront) {
+        Placed pl = at(l, id, cx, cz, front, localFront);
+        if (pl == null) {
+            return null;
+        }
+        Optional<StructureTemplate> t = l.getStructureManager().get(ResourceLocation.tryParse(id));
+        StructurePlaceSettings s = pl.settings();
+        BlockPos origin = pl.origin();
+        BoundingBox box = pl.box();
         // clear the ground for it and a block around it
         for (int x = box.minX() - 1; x <= box.maxX() + 1; x++) {
             for (int z = box.minZ() - 1; z <= box.maxZ() + 1; z++) {

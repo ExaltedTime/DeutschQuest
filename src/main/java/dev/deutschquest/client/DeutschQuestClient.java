@@ -82,6 +82,7 @@ public final class DeutschQuestClient {
                     mc.setScreen(new NotebookScreen(d));
                 }
             };
+            Net.clientCoins = c -> CoinsHud.coins = c;
             Net.clientHint = h -> {
                 if (Minecraft.getInstance().screen instanceof QuestionScreen qs) {
                     qs.setHint(h.text());
@@ -108,6 +109,7 @@ public final class DeutschQuestClient {
         public static void loggedOut(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) {
             dev.deutschquest.perf.MemoryWatch.worldLeft();
             EnchantMask.reset();
+            CoinsHud.coins = -1;
         }
 
         @SubscribeEvent

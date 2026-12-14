@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  */
 public final class Camp {
     /** Which layout is built. A new number makes the camp rebuild itself once, on the next start. */
-    public static final int VERSION = 5;
+    public static final int VERSION = 6;
     public static final int CORE = 34;
     public static final int GROUND = 64;
     public static final BlockPos ORIGIN = new BlockPos(0, GROUND, 0);
@@ -109,8 +109,8 @@ public final class Camp {
                 .sub(Component.literal("Von hier aus brichst du auf, und hierher kehrst du zurück").withStyle(net.minecraft.ChatFormatting.AQUA))
                 .text(Component.literal("Jedes Haus trägt über der Tür seinen Namen und sagt, was du dort tust. Im Lager bist du immer satt und unverletzt.").withStyle(net.minecraft.ChatFormatting.GRAY))
                 .text(Component.literal("Einsatzzentrale (großes Haus im Norden): Am Kartentisch wählst du einen Auftrag, am Lesepult daneben forschst du. Du kehrst über den Rückholstein zurück, erst dort ist die Beute sicher.").withStyle(net.minecraft.ChatFormatting.WHITE))
-                .text(Component.literal("Lagerhalle (großes Holzhaus im Südosten): Fässer und ein Terminal, alles, was du findest, liegt hier sicher. Im Nebenraum am Schmiedetisch legst du die Ausrüstung bereit, die mit auf Expedition geht. Am Lesepult kaufst du bessere Fässer.").withStyle(net.minecraft.ChatFormatting.WHITE))
-                .text(Component.literal("Händler: Er kauft, was du nicht brauchst, und verkauft Vorräte. Münzen kaufen auch Lagerupgrades.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .text(Component.literal("Lagerhalle (das große Steinhaus im Südosten): Unten stehen Fässer und ein Terminal, alles, was du findest, liegt hier sicher; am Lesepult kaufst du bessere Fässer. Im ersten Stock legst du am Schmiedetisch die Ausrüstung bereit, die mit auf Expedition geht.").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .text(Component.literal("Händler (ab Lagerstufe 2, auf dem Marktplatz im Osten): Er kauft, was du nicht brauchst, und verkauft Vorräte. Münzen kaufen auch Lagerupgrades.").withStyle(net.minecraft.ChatFormatting.WHITE))
                 .text(Component.literal("Lagerfeuer (Mitte des Platzes): Hier baust du das Lager aus. Das Menü sagt dir vorher, was jede Stufe bringt. Mit jeder Stufe wird auch die Mauer sichtbar stärker.").withStyle(net.minecraft.ChatFormatting.GOLD))
                 .button("Los geht's", 1).build();
         dev.deutschquest.Net.panel(p, pn, i -> { });
@@ -118,15 +118,15 @@ public final class Camp {
 
     // ------------------------------------------------------------------ small building helpers
 
-    private static void set(ServerLevel l, int x, int y, int z, Block b) {
+    static void set(ServerLevel l, int x, int y, int z, Block b) {
         l.setBlock(new BlockPos(x, y, z), b.defaultBlockState(), 2);
     }
 
-    private static void set(ServerLevel l, int x, int y, int z, BlockState b) {
+    static void set(ServerLevel l, int x, int y, int z, BlockState b) {
         l.setBlock(new BlockPos(x, y, z), b, 2);
     }
 
-    private static void fill(ServerLevel l, int x1, int y1, int z1, int x2, int y2, int z2, Block b) {
+    static void fill(ServerLevel l, int x1, int y1, int z1, int x2, int y2, int z2, Block b) {
         for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
             for (int y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) {
                 for (int z = Math.min(z1, z2); z <= Math.max(z1, z2); z++) {
@@ -136,40 +136,22 @@ public final class Camp {
         }
     }
 
-    private static int signRotation(Direction d) {
-        return switch (d) {
-            case SOUTH -> 0;
-            case WEST -> 4;
-            case NORTH -> 8;
-            default -> 12;
-        };
-    }
-
-    /** A standing sign facing {@code looks} with up to four lines. */
-    private static void sign(ServerLevel l, BlockPos pos, Direction looks, String... lines) {
-        l.setBlock(pos, Blocks.SPRUCE_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, signRotation(looks)), 2);
-        BlockEntity be = l.getBlockEntity(pos);
-        if (be instanceof SignBlockEntity sign) {
-            SignText t = new SignText();
-            for (int i = 0; i < Math.min(4, lines.length); i++) {
-                t = t.setMessage(i, Component.literal(lines[i]));
-            }
-            sign.setText(t, true);
-            sign.setChanged();
-        }
-    }
-
     /**
      * What a station is made of in a building: the {@code skip}+1-th block of that kind in the building (near the ground floor) is the station. If {@code replace}
      * is set, that block is turned into it (the Einsatzzentrale has two lecterns side by side; one of them becomes the cartography table, so that each does its own thing).
      */
-    private record Rule(String station, Predicate<BlockState> match, int skip, Block replace, Block fallback) {
+    private record Rule(String station, Predicate<BlockState> match, int skip, Block replace, Block fallback, BlockPos local, Direction looks) {
         static Rule of(String station, Block b) {
-            return new Rule(station, s -> s.is(b), 0, null, b);
+            return new Rule(station, s -> s.is(b), 0, null, b, null, null);
         }
 
         static Rule swap(String station, Block from, int skip, Block to) {
-            return new Rule(station, s -> s.is(from), skip, to, to);
+            return new Rule(station, s -> s.is(from), skip, to, to, null, null);
+        }
+
+        /** For a building that has no such block of its own: the station block is set at this position of the template (turned with the building), looking {@code looks} (template directions). */
+        static Rule put(String station, Block b, int x, int y, int z, Direction looks) {
+            return new Rule(station, null, 0, b, b, new BlockPos(x, y, z), looks);
         }
     }
 
@@ -188,15 +170,11 @@ public final class Camp {
     /** The buildings, in a class of their own so that Camp itself loads without the blocks of the game (unit tests). The camp starts with these two and the storage hall. */
     private static final class Plan {
         /** The Einsatzzentrale: research and the jobs in one house (a lectern for the one, a cartography table for the other). */
-        private static final Spec CENTER = spec(AB + "oak_house_large_1", Direction.EAST, 0, -22, Direction.SOUTH, new String[] {"Einsatzzentrale", "", "Aufträge und", "Forschung"},
+        private static final Spec CENTER = spec(AB + "acacia_house_medium_3", Direction.EAST, 0, -22, Direction.SOUTH, new String[] {"Einsatzzentrale", "", "Aufträge und", "Forschung"},
                 "Kartentisch: Aufträge  ·  Lesepult: Forschung", false,
-                Rule.of(RESEARCH, Blocks.LECTERN), Rule.swap(BOARD, Blocks.LECTERN, 1, Blocks.CARTOGRAPHY_TABLE));
+                Rule.put(RESEARCH, Blocks.LECTERN, 4, 2, 3, Direction.SOUTH), Rule.put(BOARD, Blocks.CARTOGRAPHY_TABLE, 8, 2, 3, Direction.SOUTH));
 
-        /** The Händler: the shopkeeper is the only thing to talk to (no station block, so that nothing else opens the shop). */
-        private static final Spec SHOP_HOUSE = spec(AB + "cherry_house_medium_1", Direction.SOUTH, 24, -8, Direction.WEST, new String[] {"Händler", "", "Kaufen und", "verkaufen"},
-                "den Händler ansprechen: Beute gegen Münzen", true);
-
-        private static final List<Spec> TIER1 = List.of(CENTER, SHOP_HOUSE);
+        private static final List<Spec> TIER1 = List.of(CENTER);
     }
 
     // ------------------------------------------------------------------ building
@@ -365,7 +343,7 @@ public final class Camp {
     }
 
     /** The boxes of everything built so far this pass, so paths and decoration keep clear of them. */
-    private static final List<BoundingBox> BUILT = new ArrayList<>();
+    static final List<BoundingBox> BUILT = new ArrayList<>();
 
     private static void buildTier(ServerLevel l, RogueData d, int tier) {
         loadChunks(l);
@@ -375,12 +353,18 @@ public final class Camp {
             for (Spec s : Plan.TIER1) {
                 building(l, d, s);
             }
-            Hall.build(l, d);
-            BUILT.add(new BoundingBox(Hall.X0 - 1, GROUND, Hall.Z0 - 1, Hall.X1 + 1, GROUND + 14, Hall.ANNEX_Z1 + 2));
-            Shop.place(l, d);
+            BoundingBox hall = Hall.build(l, d);
+            BUILT.add(hall);
+            pathTo(l, hall, Direction.WEST);
             lanternsAndFlowers(l, d);
         }
-        if (tier == 3) {
+        if (tier == 2) { // the Händler moves into the market
+            BoundingBox market = Market.build(l, d);
+            BUILT.add(market);
+            pathTo(l, market, Direction.WEST);
+            Shop.place(l, d);
+        }
+        if (tier == 3 && !Hall.kennel(l, d)) {
             kennel(l, d);
         }
         Hall.tierUp(l, d, tier);
@@ -399,6 +383,10 @@ public final class Camp {
         boolean ok = p != null;
         if (ok) {
             for (Rule r : s.rules()) {
+                if (r.local() != null) {
+                    found.add(p.world(r.local()));
+                    continue;
+                }
                 List<BlockPos> at = p.find(l, r.match(), 6, r.skip() + 1);
                 if (at.size() <= r.skip()) {
                     ok = false;
@@ -414,7 +402,13 @@ public final class Camp {
         if (ok) {
             for (int i = 0; i < s.rules().length; i++) {
                 Rule r = s.rules()[i];
-                if (r.replace() != null) {
+                if (r.local() != null) {
+                    BlockState st = r.replace().defaultBlockState();
+                    if (r.looks() != null) {
+                        st = Hall.with(st, "facing", p.settings().getRotation().rotate(r.looks()));
+                    }
+                    l.setBlock(found.get(i), st, 3);
+                } else if (r.replace() != null) {
                     if (l.getBlockEntity(found.get(i)) instanceof net.minecraft.world.level.block.entity.LecternBlockEntity lectern) {
                         lectern.clearContent(); // a lectern that is replaced would throw its book on the ground
                     }
@@ -432,7 +426,6 @@ public final class Camp {
         BUILT.add(box);
         Direction f = s.front();
         BlockPos at = outside(box, f, 2);
-        sign(l, at, f, s.label());
         // the name above the door says what the house is for, the line below it what to do there
         Labels.add(d, "house:" + s.template() + "@" + s.cx() + "," + s.cz(), at, 3.3, s.label()[0], s.hint(), 1.25f);
         for (Rule r : s.rules()) {
@@ -548,7 +541,7 @@ public final class Camp {
     }
 
     /** A worn path of earth and gravel, three wide, from the front of a building straight to the plaza. */
-    private static void pathTo(ServerLevel l, BoundingBox box, Direction front) {
+    static void pathTo(ServerLevel l, BoundingBox box, Direction front) {
         BlockPos from = outside(box, front, 1);
         int x0 = from.getX();
         int z0 = from.getZ();
@@ -681,7 +674,7 @@ public final class Camp {
     }
 
     /** Clears from the top down (see {@link #clearColumn}): the lanterns of the old wall must not fall when a tier rebuilds it. */
-    private static void clear(ServerLevel l, int x, int z, int y1, int y2) {
+    static void clear(ServerLevel l, int x, int z, int y1, int y2) {
         for (int y = y2; y >= y1; y--) {
             BlockPos p = new BlockPos(x, y, z);
             if (!l.getBlockState(p).isAir()) {
@@ -819,7 +812,6 @@ public final class Camp {
         BoundingBox box = new BoundingBox(cx - 4, GROUND, cz - 3, cx + 4, GROUND + 5, cz + 3);
         BUILT.add(box);
         BlockPos at = new BlockPos(cx + 6, GROUND + 1, cz);
-        sign(l, at, Direction.EAST, "Zwinger", "", "Wölfe für", "Expeditionen");
         Labels.add(d, "house:kennel", at, 3.3, "Zwinger", "Wölfe kommen auf Expeditionen mit", 1.25f);
         stationLabel(d, KENNEL);
         pathTo(l, box, Direction.EAST);

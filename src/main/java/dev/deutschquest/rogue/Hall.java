@@ -22,10 +22,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LecternBlock;
-import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -35,7 +32,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * The storage hall: a real building in the camp with a wall of barrels, Tom's Storage's inventory connector (it joins every barrel that touches the wall) and a storage
  * terminal on it. Players add barrels by simply setting them against the others. It grows with the camp: Sophisticated Storage barrels and their upgrades (tier 2), the
- * crafting terminal (tier 3), the wireless terminal (tier 4) and the advanced wireless terminal with a beacon behind the hall (tier 5, it does not work in other dimensions).
+ * crafting terminal (tier 3), the wireless terminal (tier 4) and the advanced wireless terminal (tier 5, range over the whole camp, no beacon; it does not work in other dimensions).
  * Everything of the two storage mods is looked up by name, so without them the hall is just a shed with barrels.
  */
 public final class Hall {
@@ -90,8 +87,133 @@ public final class Hall {
         return b.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, rises);
     }
 
-    /** Builds the hall (tier 1): shell, barrel wall, connector, terminal, lectern with the hall's book. */
-    static void build(ServerLevel l, RogueData d) {
+    /** The storage base: the old prison of the AdoraBuild pack. Its door (in the template: east) looks west to the plaza. */
+    static final String PRISON = "adorabuild_structures:prison_large_1";
+    static final int PRISON_X = 24;
+    static final int PRISON_Z = 13;
+
+    /**
+     * Builds the storage base (tier 1) and returns its box: the prison with the barrels, terminal and book on the ground floor, the armoury on the second floor
+     * (the kennel follows on the roof at tier 3). Without the AdoraBuild pack the hall is the plain building below.
+     */
+    static BoundingBox build(ServerLevel l, RogueData d) {
+        BoundingBox b = prison(l, d);
+        if (b != null) {
+            return b;
+        }
+        DeutschQuest.LOGGER.warn("[rogue] {} is not there: the storage hall is built as a plain house", PRISON);
+        classic(l, d);
+        return new BoundingBox(X0 - 1, Camp.GROUND, Z0 - 1, X1 + 1, Camp.GROUND + 14, ANNEX_Z1 + 2);
+    }
+
+    private static BlockPos local(Prefab.Placed p, int x, int y, int z) {
+        return p.world(new BlockPos(x, y, z));
+    }
+
+    private static BoundingBox prison(ServerLevel l, RogueData d) {
+        Prefab.Placed p = Prefab.place(l, PRISON, PRISON_X, PRISON_Z, Direction.WEST, Direction.EAST);
+        if (p == null) {
+            return null;
+        }
+        net.minecraft.world.level.block.Rotation rot = p.settings().getRotation();
+        // no ender chest (a store of its own that the hall's network does not know) and no iron doors (they cannot be opened by hand)
+        for (BlockPos q : p.find(l, s -> s.is(Blocks.ENDER_CHEST), 12, 8)) {
+            l.setBlock(q, st(Blocks.AIR), 2);
+        }
+        for (BlockPos q : p.find(l, s -> s.is(Blocks.IRON_DOOR), 12, 64)) {
+            l.setBlock(q, carry(l.getBlockState(q), Blocks.SPRUCE_DOOR), 2);
+        }
+        // the barrel wall on the west side of the ground floor's big room (template x 5), the connector in its middle, the terminal in front of it
+        d.hallBarrels.clear();
+        BlockState barrel = Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, rot.rotate(Direction.EAST));
+        BlockPos connector = local(p, 5, 2, 7);
+        BlockPos terminal = local(p, 6, 2, 7);
+        for (int z = 5; z <= 10; z++) {
+            for (int y = 2; y <= 3; y++) {
+                BlockPos q = local(p, 5, y, z);
+                if (q.equals(connector)) {
+                    continue;
+                }
+                l.setBlock(q, barrel, 2);
+                d.hallBarrels.add(q);
+            }
+        }
+        d.hallConnector = null;
+        d.hallTerminal = null;
+        Block con = block(TS, "ts.inventory_connector");
+        Block term = block(TS, "ts.storage_terminal");
+        if (con != null && term != null) {
+            l.setBlock(connector, con.defaultBlockState(), 2);
+            d.hallConnector = connector;
+            Direction towards = rot.rotate(Direction.WEST); // it looks at what it is attached to: the connector
+            l.setBlock(terminal, with(term.defaultBlockState(), "facing", towards), 3);
+            d.hallTerminal = terminal;
+            d.hallFacing = towards.get3DDataValue();
+        } else {
+            l.setBlock(connector, barrel, 2);
+            d.hallBarrels.add(connector);
+        }
+        d.hallInterior = BoundingBox.fromCorners(local(p, 5, 2, 5), local(p, 12, 4, 10));
+        BlockPos lec = local(p, 8, 2, 5);
+        l.setBlock(lec, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, rot.rotate(Direction.SOUTH)), 2);
+        d.stations.put(Camp.HALL, lec);
+        // the armoury on the second floor
+        BlockPos table = local(p, 7, 6, 3);
+        l.setBlock(table, Blocks.SMITHING_TABLE.defaultBlockState(), 2);
+        d.stations.put(Camp.ARMORY, table);
+        Labels.add(d, "house:hall", p.frontPoint(2), 3.8, "Lagerhalle", "unten Lager  ·  oben Rüstkammer  ·  auf dem Dach der Zwinger", 1.25f);
+        Camp.stationLabel(d, Camp.HALL);
+        Camp.stationLabel(d, Camp.ARMORY);
+        if (d.hallTerminal != null) {
+            Labels.add(d, "hall:terminal", d.hallTerminal, 1.35, "Terminal", "Rechtsklick: alles auf einmal", 0.75f);
+        }
+        d.setDirty();
+        return p.box();
+    }
+
+    /** The kennel (tier 3): a bone block with hay on the roof's east strip. False if the storage base is the plain house (the camp then builds a yard for it). */
+    static boolean kennel(ServerLevel l, RogueData d) {
+        Prefab.Placed p = Prefab.at(l, PRISON, PRISON_X, PRISON_Z, Direction.WEST, Direction.EAST);
+        if (p == null || d.stations.get(Camp.ARMORY) == null || d.stations.get(Camp.ARMORY).getY() < Camp.GROUND + 4) {
+            return false;
+        }
+        BlockPos feed = local(p, 13, 10, 7);
+        l.setBlock(feed, st(Blocks.BONE_BLOCK), 2);
+        for (int z : new int[] {5, 6, 8, 9}) {
+            l.setBlock(local(p, 14, 10, z), st(Blocks.HAY_BLOCK), 2);
+        }
+        l.setBlock(local(p, 12, 10, 7), st(Blocks.SPRUCE_FENCE), 2);
+        l.setBlock(local(p, 12, 11, 7), st(Blocks.LANTERN), 2);
+        d.stations.put(Camp.KENNEL, feed);
+        Camp.stationLabel(d, Camp.KENNEL);
+        d.setDirty();
+        return true;
+    }
+
+    /** Tom's Storage's advanced wireless terminal normally needs a beacon for range: here its range is just large (the whole camp), with no beacon feature at all. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void noBeacon() {
+        try {
+            Class<?> c = Class.forName("com.tom.storagemod.Config");
+            Object server = c.getField("SERVER").get(null);
+            Object cfg = c.getMethod("get").invoke(null);
+            for (Object[] e : new Object[][] {{"wirelessTermBeaconLvl", -1}, {"wirelessTermBeaconLvlDim", -1}, {"advWirelessRange", 160}}) {
+                String name = (String) e[0];
+                try {
+                    Object v = server.getClass().getField(name).get(server);
+                    ((net.minecraftforge.common.ForgeConfigSpec.ConfigValue) v).set(e[1]);
+                } catch (RuntimeException | ReflectiveOperationException ex) {
+                    DeutschQuest.LOGGER.debug("[rogue] Tom's Storage setting {} not saved: {}", name, ex.toString());
+                }
+                c.getField(name).set(cfg, e[1]); // the value the mod reads
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            DeutschQuest.LOGGER.debug("[rogue] Tom's Storage settings not changed: {}", e.toString());
+        }
+    }
+
+    /** The plain house (without the AdoraBuild pack): shell, barrel wall, connector, terminal, lectern with the hall's book. */
+    private static void classic(ServerLevel l, RogueData d) {
         // clear
         for (int x = X0 - 2; x <= X1 + 5; x++) {
             for (int z = Z0 - 2; z <= ANNEX_Z1 + 3; z++) {
@@ -219,14 +341,6 @@ public final class Hall {
         BlockPos lec = new BlockPos(X0 + 2, fy + 1, Z0 + 1);
         l.setBlock(lec, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.SOUTH), 2);
         d.stations.put(Camp.HALL, lec);
-        BlockPos sp = new BlockPos(X0 + 2, fy + 3, Z0 + 1);
-        l.setBlock(sp, Blocks.SPRUCE_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, Direction.SOUTH), 2);
-        BlockEntity be = l.getBlockEntity(sp);
-        if (be instanceof SignBlockEntity sign) {
-            SignText t = new SignText().setMessage(0, Component.literal("Lagerhalle")).setMessage(1, Component.literal("Fässer & Terminal")).setMessage(2, Component.literal("Lagerbuch:")).setMessage(3, Component.literal("Rechtsklick"));
-            sign.setText(t, true);
-            sign.setChanged();
-        }
         annex(l, d);
         // captions: the building at its door, the book on the lectern, the terminal
         Labels.add(d, "house:hall", new BlockPos(X0 - 2, fy + 1, ZC), 3.6, "Lagerhalle", "hier liegt alles, was du sammelst", 1.25f);
@@ -320,7 +434,7 @@ public final class Hall {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static BlockState with(BlockState s, String prop, Comparable value) {
+    static BlockState with(BlockState s, String prop, Comparable value) {
         Property p = s.getBlock().getStateDefinition().getProperty(prop);
         if (p != null && p.getValueClass().isInstance(value) && p.getPossibleValues().contains(value)) {
             return s.setValue(p, value);
@@ -351,7 +465,6 @@ public final class Hall {
             switch (tier) {
                 case 2 -> sophisticated(l, d);
                 case 3 -> craftingTerminal(l, d);
-                case 5 -> beacon(l, d);
                 default -> { }
             }
         } catch (RuntimeException e) {
@@ -423,22 +536,6 @@ public final class Hall {
         }
         l.setBlock(d.hallTerminal, carry(old, ct), 3);
         DeutschQuest.LOGGER.info("[rogue] hall terminal is now a crafting terminal");
-    }
-
-    /** Tier 5: a small beacon pyramid behind the hall. It is what lets the advanced wireless terminal reach the hall from anywhere in the camp (but not from other dimensions). */
-    private static void beacon(ServerLevel l, RogueData d) {
-        int cx = X1 + 3;
-        for (int x = cx - 1; x <= cx + 1; x++) {
-            for (int z = ZC - 1; z <= ZC + 1; z++) {
-                l.setBlock(new BlockPos(x, Camp.GROUND, z), st(Blocks.IRON_BLOCK), 2);
-            }
-        }
-        l.setBlock(new BlockPos(cx, Camp.GROUND + 1, ZC), st(Blocks.BEACON), 2);
-        for (int[] c : new int[][] {{-2, -2}, {-2, 2}, {2, -2}, {2, 2}}) {
-            BlockPos p = new BlockPos(cx + c[0], Camp.GROUND + 1, ZC + c[1]);
-            l.setBlock(p, st(Blocks.SPRUCE_FENCE), 2);
-            l.setBlock(p.above(), st(Blocks.LANTERN), 2);
-        }
     }
 
     // ------------------------------------------------------------------ rules for building inside
@@ -593,7 +690,7 @@ public final class Hall {
             boolean w5 = d.tier >= 5;
             boolean okA = w5 && (Settings.testMode || r.coins >= Upgrades.ADVANCED_PRICE);
             b.card(new ItemStack(aw != null ? aw : Items.ENDER_EYE), Ui.white("Fernterminal"), w5 ? Component.literal(price(Upgrades.ADVANCED_PRICE, 1)).withStyle(r.coins >= Upgrades.ADVANCED_PRICE ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("ab Lagerstufe 5"), okA,
-                    Ui.gray("Schon auf das Hallenterminal eingestellt. Das Leuchtfeuer hinter der Halle gibt ihm im ganzen Lager Reichweite, in anderen Dimensionen funktioniert es nicht."));
+                    Ui.gray("Schon auf das Hallenterminal eingestellt. Es reicht über das ganze Lager, in anderen Dimensionen funktioniert es nicht."));
             act.add(() -> buyTerminal(p, d, true));
         }
         b.button("Schließen", 0);

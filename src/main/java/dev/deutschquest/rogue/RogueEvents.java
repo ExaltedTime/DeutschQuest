@@ -36,6 +36,7 @@ public final class RogueEvents {
         try {
             dev.deutschquest.rogue.Enchants.load();
             Threats.load();
+            Hall.noBeacon();
             TestMode.init(e.getServer(), RogueData.get(e.getServer()));
             Camp.ensure(e.getServer());
         } catch (RuntimeException ex) {
@@ -49,6 +50,21 @@ public final class RogueEvents {
         Missions.forgetAll();
         Gallery.reset();
         WELCOME.clear();
+    }
+
+    private static final java.util.Map<java.util.UUID, Integer> SENT_COINS = new java.util.HashMap<>();
+
+    /** Once a second: whoever's coins changed (or who has just come in) gets the new figure for the corner of the screen. */
+    private static void pushCoins(net.minecraft.server.MinecraftServer server) {
+        RogueData d = RogueData.get(server);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            int c = d.of(p.getUUID()).coins;
+            Integer last = SENT_COINS.get(p.getUUID());
+            if (last == null || last != c) {
+                SENT_COINS.put(p.getUUID(), c);
+                dev.deutschquest.Net.sendCoins(p, c);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -93,6 +109,7 @@ public final class RogueEvents {
     @SubscribeEvent
     public void logout(PlayerEvent.PlayerLoggedOutEvent e) {
         WELCOME.remove(e.getEntity().getUUID());
+        SENT_COINS.remove(e.getEntity().getUUID());
         if (e.getEntity() instanceof ServerPlayer lp) {
             Missions.release(lp);
         }
@@ -325,6 +342,7 @@ public final class RogueEvents {
             Missions.tick(e.getServer());
             Gifts.tick(e.getServer());
             Camp.dropTick(e.getServer());
+            pushCoins(e.getServer());
             if (tick % 100 == 0) {
                 Shop.keep(e.getServer());
                 Labels.keep(e.getServer());

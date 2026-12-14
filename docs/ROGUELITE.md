@@ -15,15 +15,15 @@ Rules that follow from this: your inventory is swapped for the loadout when you 
 
 ## Camp tiers
 
-The camp starts small and grows, and **you see it grow**. At tier 1 there is a round plaza with a **campfire** in the middle, inside a low spruce palisade (gates south, east and west), with two houses and the hall: the **Einsatzzentrale** (the large house in the north: the lectern for research and the cartography table for the jobs, side by side in one room), the **Händler** (the cherry house in the east) and the **Lagerhalle**, whose side room is the **equipment room** (smithing table: the loadout). Every house has its name above the door.
+The camp starts small and grows, and **you see it grow**. At tier 1 there is a round plaza with a **campfire** in the middle, inside a low spruce palisade (gates south, east and west), with the **Einsatzzentrale** (the acacia house in the north, the planning room: lectern for research and cartography table for the jobs, side by side) and the **Lagerhalle** (the big stone building in the south-east, the former prison: storage on the ground floor, the **equipment room** with the smithing table (the loadout) on the second floor, the kennel on the roof from tier 3). The **Händler** moves into a market stand on the **Marktplatz** east of the plaza at tier 2 (the street has room for two more stands). Every building has its name floating above the door; there are no signs.
 
 | Tier | The wall | What else appears |
 |---|---|---|
-| 1 | one spruce fence on log posts | plaza, Einsatzzentrale, Händler, hall with equipment room |
+| 1 | one spruce fence on log posts | plaza, Einsatzzentrale, Lagerhalle with equipment room |
 | 2 | cobblestone wall under the fence, taller posts | |
 | 3 | stone bricks with a stone-brick wall and fence on top, pillars, four corner towers | the **Zwinger** (kennel) with the first wolf |
 | 4 | a closed stone wall four blocks high with battlements, chiselled pillars, an arch over each gate, taller towers | the second wolf |
-| 5 | deepslate bricks, polished deepslate crenels, blackstone-brick pillars, soul lanterns, the tallest towers | the hall's beacon, the third wolf |
+| 5 | deepslate bricks, polished deepslate crenels, blackstone-brick pillars, soul lanterns, the tallest towers | the third wolf |
 
 The houses are taken from the **Adorabuild structures** when that mod is installed, and **re-skinned to one palette**: every wood family (oak, birch, jungle, acacia, dark oak, cherry, mangrove) becomes spruce, like the hall and the palisade; leaves, beds and tinted glass are unified, vines removed. If a template is missing, a small hut of our own is built instead, so the camp also works without that mod. Every building faces the plaza, has a sign and a path, and a **floating caption** above its door ("Einsatzzentrale: Kartentisch: Auftrag wählen, Lesepult: forschen"); the blocks you use carry a small caption too. **A caption gets smaller only when you are very close** (full size from five blocks away, down to 45 % at two blocks), so it never covers the thing it names. The captions are ordinary text display entities (tag `dq_label`), kept in sync with the layout every few seconds.
 
@@ -34,7 +34,7 @@ The houses are taken from the **Adorabuild structures** when that mod is install
 | 2 | 32 iron ingots, 12 gold ingots | 40 | stronger wall, 14 equipment slots, Sophisticated Storage barrels in the hall (copper barrels and stack upgrades ×2 can be bought), more shop goods, jobs up to danger 3, building land 72 |
 | 3 | 8 diamonds, 24 emeralds | 120 | stone wall with corner towers, Zwinger and the first wolf, 18 slots, crafting terminal in the hall (iron barrels, stack ×4), jobs up to danger 4, building land 88 |
 | 4 | 2 netherite ingots, 16 diamonds | 300 | battlemented wall, second wolf, 27 slots, wireless terminal for sale (gold barrels, stack ×8), building land 104 |
-| 5 | 4 netherite ingots, 32 diamonds, 64 emeralds | 600 | dark stone wall, third wolf, a beacon at the hall and the advanced wireless terminal for sale (diamond barrels, stack ×16), 36 slots, building land 120 |
+| 5 | 4 netherite ingots, 32 diamonds, 64 emeralds | 600 | dark stone wall, third wolf, the advanced wireless terminal for sale (diamond barrels, stack ×16), 36 slots, building land 120 |
 
 Tier 5 is a camp tier only: the danger of the jobs stops at the level of tier 4.
 
@@ -44,7 +44,7 @@ The core of the camp (palisade, plaza, stations, houses, the hall) is protected;
 
 ## Storage hall (Lagerhalle)
 
-A hall east of the plaza (built by the mod itself) **is the camp's storage**: loot from expeditions, goods from the shop and the materials for camp upgrades go into and out of its barrels. There is no second, hidden stash. It needs **Tom's Storage** (terminal, connector, wireless terminals) and **Sophisticated Storage** (barrels and their upgrades), both installed by the player; without them the hall still stands, with vanilla barrels.
+The Lagerhalle (the prison template of the Adorabuild structures, doors turned to the plaza; without that mod a plain house of our own) **is the camp's storage**: loot from expeditions, goods from the shop and the materials for camp upgrades go into and out of its barrels. There is no second, hidden stash. It needs **Tom's Storage** (terminal, connector, wireless terminals) and **Sophisticated Storage** (barrels and their upgrades), both installed by the player; without them the hall still stands, with vanilla barrels.
 
 The hall's storage is every barrel (or chest) inside the hall that touches the barrel wall: exactly what Tom's connector joins and its terminal shows. More room: set more barrels against the others. If the hall is full, whatever does not fit is handed to you instead of being lost.
 
@@ -52,7 +52,7 @@ The hall's storage is every barrel (or chest) inside the hall that touches the b
 2. **Tier 2:** the barrels (also those you added) become Sophisticated Storage barrels (contents kept).
 3. **Tier 3:** the terminal becomes a **Crafting Terminal** (automatic).
 4. **Tier 4:** the **Wireless Terminal** can be bought (it operates a terminal you look at from up to 16 blocks).
-5. **Tier 5:** the **Advanced Wireless Terminal**, already bound to the hall's terminal, can be bought, and a **beacon** is lit at the hall. With the beacon the terminal works at any distance inside the camp dimension. It does not work in other dimensions (Tom's Storage needs a beacon of level 4 for that, which the camp does not have), so it is useless on an expedition. That is intended.
+5. **Tier 5:** the **Advanced Wireless Terminal**, already bound to the hall's terminal, can be bought, and it reaches the whole camp **without a beacon**: at start the mod sets Tom's Storage's `wirelessTermBeaconLvl` (and the dimension one) to -1 (no beacon needed or used) and `advWirelessRange` to 160 blocks (in the world's server config). It does not work in other dimensions, so it is useless on an expedition. That is intended.
 
 **Nothing of this is handed out.** The **Lagerbuch** (the lectern in the hall) is a shop for the hall's upgrades, paid in **Münzen** and applied at once:
 
@@ -66,7 +66,7 @@ The crafting recipes of the Tom's Storage crafting terminal, wireless terminal a
 
 ## Händler (shop)
 
-The shopkeeper stands in the cherry house east of the plaza (a Wandering Trader without AI that cannot be hurt). **Only he opens the shop** (right-click): no block in the house does the same. You **sell** items from your backpack or the hall for **Münzen**, and **buy** goods with them (the stock grows with the tier). Prices come from a table (ores, gems, food, loot of the mods, gear by material and wear, enchantments, potions) with a rarity-based fallback. Not bought: filled containers, the hall's devices, everything this mod or Waystones hands out, and items the camp itself needs.
+From camp tier 2 the shopkeeper stands behind a small stand (red-and-white awning, counter) on the Marktplatz east of the plaza (a Wandering Trader without AI that cannot be hurt). The street is paved for three stands; the other two plots are marked with posts (`Market.SLOTS`) for later stands. **Only he opens the shop** (right-click): no block in the house does the same. You **sell** items from your backpack or the hall for **Münzen**, and **buy** goods with them (the stock grows with the tier). Prices come from a table (ores, gems, food, loot of the mods, gear by material and wear, enchantments, potions) with a rarity-based fallback. Not bought: filled containers, the hall's devices, everything this mod or Waystones hands out, and items the camp itself needs.
 
 ## Test mode
 
@@ -196,3 +196,5 @@ Not verified in 4.6.0: a human playing any of it (the difficulty of the new defa
 4.6.1: every menu panel (`PanelScreen`) lays out its text and its cards as one scrolling column between the header and the buttons, so a long text on a small window scrolls instead of breaking the layout (4.6.0 crashed with a division by zero on the first arrival in a new world on an 854 × 480 window). The arithmetic is `client/PanelMath` (tested without Minecraft). Checked at 854 × 480: the welcome as a first arrival (before the fix: crash with the 4.6.0 jar; after: scrolls, button in view), the board, hall, shop and research menus. A first arrival with fresh data at the launcher's default window size belongs to the check before a release.
 
 4.7.0: the Peilstation is gone (and with it the compass that every expedition got at tier 4: a compass now comes with reconnaissance, as at lower tiers); camp layout version 5, so an existing camp is rebuilt once. The campfire's caption and menu say when the camp is fully built. In a test world the campfire, the kennel, the dealer and the hall's book show their real prices and work without the means, charging nothing. Lanterns no longer fall when the camp grows (blocks are cleared from the top down), and a sweep removes what the build leaves on the ground in the core (a lectern's book, the loot of animals buried by the buildings; never an item a player dropped). **Structure gallery** (test menu, or `/dq rogue gallery <modid>` in a test world): the flat dimension `deutschquest:gallery`, one corner per mod, every structure the mod registers (assembled as `/place structure` does, those that need water or rock report "no valid start" in the log) and every structure file it ships (`structures/*.nbt`), in rows with the id floating in front; built a few milliseconds per tick; wiped at every start. The Rückruf item takes you back.
+
+4.8.0: the Einsatzzentrale is `acacia_house_medium_3` (lectern and cartography table are placed by the mod, the template has none) and the storage base is `prison_large_1` (barrel wall, Tom's connector and terminal and the hall's book on the ground floor, the smithing table on the second floor, the kennel's bone block and hay on the roof; iron doors become wooden ones, the ender chest is removed). The Händler moves to a market stand from tier 2. No signs in front of buildings (floating captions only). No beacon at tier 5 (see the hall section). Coins are shown in the top right corner of the screen (`client/CoinsHud`, fed once a second by `Net.Coins`). Camp layout version 6: an existing camp is rebuilt once.
