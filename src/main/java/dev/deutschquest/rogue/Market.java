@@ -26,6 +26,11 @@ final class Market {
         return tier >= 2 ? 1 : 0;
     }
 
+    /** The street's box (also used for the path to it). */
+    static BoundingBox box() {
+        return new BoundingBox(X - 6, Camp.GROUND, SLOTS[SLOTS.length - 1] - 4, X + 6, Camp.GROUND + 6, SLOTS[0] + 4);
+    }
+
     static BoundingBox build(ServerLevel l, RogueData d) {
         int z0 = SLOTS[SLOTS.length - 1] - 4;
         int z1 = SLOTS[0] + 4;

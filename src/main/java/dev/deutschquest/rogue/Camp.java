@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  */
 public final class Camp {
     /** Which layout is built. A new number makes the camp rebuild itself once, on the next start. */
-    public static final int VERSION = 7;
+    public static final int VERSION = 8;
     public static final int CORE = 34;
     public static final int GROUND = 64;
     public static final BlockPos ORIGIN = new BlockPos(0, GROUND, 0);
@@ -347,21 +347,19 @@ public final class Camp {
 
     private static void buildTier(ServerLevel l, RogueData d, int tier) {
         loadChunks(l);
+        plaza(l, d, tier); // the plaza is laid again at every tier, a little finer each time
         if (tier == 1) {
             BUILT.clear();
-            plaza(l, d);
             for (Spec s : Plan.TIER1) {
                 building(l, d, s);
             }
             BoundingBox hall = Hall.build(l, d);
             BUILT.add(hall);
-            pathTo(l, hall, Direction.WEST);
             lanternsAndFlowers(l, d);
         }
         if (tier == 2) { // the Händler moves into the market
             BoundingBox market = Market.build(l, d);
             BUILT.add(market);
-            pathTo(l, market, Direction.WEST);
             Shop.place(l, d);
         }
         if (tier == 3 && !Hall.kennel(l, d)) {
@@ -372,6 +370,7 @@ public final class Camp {
             Labels.remove(d, "station:" + UPGRADE);
             stationLabel(d, UPGRADE);
         }
+        repave(l, tier); // and so are the paths
         palisade(l, tier); // the wall is built again at every tier, a little stronger each time
         d.setDirty();
     }
@@ -431,7 +430,6 @@ public final class Camp {
         for (Rule r : s.rules()) {
             stationLabel(d, r.station());
         }
-        pathTo(l, box, f);
     }
 
     /** What the station blocks are called in the camp (also the title of the small caption above the block). */
@@ -541,73 +539,137 @@ public final class Camp {
     }
 
     /** A worn path of earth and gravel, three wide, from the front of a building straight to the plaza. */
-    static void pathTo(ServerLevel l, BoundingBox box, Direction front) {
+    static void pathTo(ServerLevel l, BoundingBox box, Direction front, int tier) {
         BlockPos from = outside(box, front, 1);
         int x0 = from.getX();
         int z0 = from.getZ();
         int steps = Math.max(Math.abs(x0), Math.abs(z0)) * 2;
         Random rnd = new Random(x0 * 31L + z0);
+        int w = tier >= 3 ? 1 : 0; // a trodden line at first, a broad road later
         for (int i = 0; i <= steps; i++) {
             double t = i / (double) steps;
             int x = (int) Math.round(x0 * (1 - t));
             int z = (int) Math.round(z0 * (1 - t));
-            if (x * x + z * z <= 64) { // up to the plaza itself (its stones are not grass, so they are left as they are)
+            if (x * x + z * z <= 64) { // up to the plaza itself
                 break;
             }
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dz = -1; dz <= 1; dz++) {
                     int px = x + dx;
                     int pz = z + dz;
-                    if (inBuilt(px, pz) && !(Math.abs(px - x0) <= 1 && Math.abs(pz - z0) <= 1)) {
+                    boolean edge = Math.abs(dx) == 1 || Math.abs(dz) == 1;
+                    if (edge && (w == 0 || (tier == 2 && rnd.nextInt(3) != 0) || (Math.abs(dx) == 1 && Math.abs(dz) == 1 && rnd.nextInt(3) != 0))) {
                         continue;
+                    }
+                    if (px * px + pz * pz <= 83 || (inBuilt(px, pz) && !(Math.abs(px - x0) <= 1 && Math.abs(pz - z0) <= 1))) {
+                        continue; // the plaza and the buildings are left as they are
                     }
                     BlockPos g = new BlockPos(px, GROUND, pz);
                     BlockState cur = l.getBlockState(g);
-                    if (!cur.is(Blocks.GRASS_BLOCK) && !cur.is(Blocks.DIRT_PATH) && !cur.is(Blocks.GRAVEL) && !cur.is(Blocks.COARSE_DIRT)) {
+                    if (!Stuff.ALL.contains(cur.getBlock())) {
                         continue;
                     }
-                    boolean edge = Math.abs(dx) == 1 && Math.abs(dz) == 1;
-                    if (edge && rnd.nextInt(3) != 0) {
-                        continue;
-                    }
-                    int roll = rnd.nextInt(10);
-                    Block b = roll < 6 ? Blocks.DIRT_PATH : roll < 8 ? Blocks.GRAVEL : Blocks.COARSE_DIRT;
-                    l.setBlock(g, b.defaultBlockState(), 2);
-                    if (b == Blocks.DIRT_PATH && !l.getBlockState(g.above()).isAir()) {
-                        l.setBlock(g, Blocks.DIRT.defaultBlockState(), 2);
+                    l.setBlock(g, pathBlock(tier, rnd.nextInt(10)).defaultBlockState(), 2 | 16);
+                    BlockPos up = g.above();
+                    if (!l.getBlockState(up).isAir() && l.getBlockState(up).getCollisionShape(l, up).isEmpty()) {
+                        l.setBlock(up, Blocks.AIR.defaultBlockState(), 2 | 16); // a flower or tall grass on the road goes
+                    } else if (!l.getBlockState(up).isAir() && cur.is(Blocks.GRASS_BLOCK)) {
+                        l.setBlock(g, Blocks.DIRT.defaultBlockState(), 2 | 16);
                     }
                 }
             }
         }
     }
 
+    /** What a path may replace: earth and the stuff of the paths of every tier. */
+    private static final class Stuff {
+        static final java.util.Set<Block> ALL = java.util.Set.of(Blocks.GRASS_BLOCK, Blocks.DIRT_PATH, Blocks.GRAVEL, Blocks.COARSE_DIRT, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE,
+            Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.DIRT);
+    }
+
+    /** The stuff of the paths: trodden earth at tier 1, then gravel, cobblestone, stone bricks and finally polished stone. {@code roll} is 0..9. */
+    private static Block pathBlock(int tier, int roll) {
+        return switch (Math.min(tier, 5)) {
+            case 1 -> roll < 5 ? Blocks.DIRT_PATH : roll < 8 ? Blocks.COARSE_DIRT : Blocks.GRAVEL;
+            case 2 -> roll < 4 ? Blocks.DIRT_PATH : roll < 8 ? Blocks.GRAVEL : Blocks.COARSE_DIRT;
+            case 3 -> roll < 4 ? Blocks.GRAVEL : roll < 7 ? Blocks.COBBLESTONE : Blocks.DIRT_PATH;
+            case 4 -> roll < 4 ? Blocks.COBBLESTONE : roll < 8 ? Blocks.STONE_BRICKS : roll < 9 ? Blocks.MOSSY_COBBLESTONE : Blocks.GRAVEL;
+            default -> roll < 6 ? Blocks.STONE_BRICKS : Blocks.POLISHED_ANDESITE;
+        };
+    }
+
+    /** Lays the paths of the buildings again in the style of this tier (the buildings' boxes are worked out from where they stand). */
+    private static void repave(ServerLevel l, int tier) {
+        java.util.List<Object[]> ways = new ArrayList<>();
+        Spec c = Plan.CENTER;
+        Prefab.Placed cp = Prefab.at(l, c.template(), c.cx(), c.cz(), c.front(), c.localFront());
+        ways.add(new Object[] {cp != null ? cp.box() : new BoundingBox(c.cx() - 3, GROUND, c.cz() - 3, c.cx() + 3, GROUND + 4, c.cz() + 3), c.front()});
+        Prefab.Placed hp = Prefab.at(l, Hall.PRISON, Hall.PRISON_X, Hall.PRISON_Z, Direction.WEST, Direction.EAST);
+        ways.add(new Object[] {hp != null ? hp.box() : new BoundingBox(Hall.X0 - 1, GROUND, Hall.Z0 - 1, Hall.X1 + 1, GROUND + 14, Hall.ANNEX_Z1 + 2), Direction.WEST});
+        if (tier >= 2) {
+            ways.add(new Object[] {Market.box(), Direction.WEST});
+        }
+        for (Object[] w : ways) {
+            if (!BUILT.contains((BoundingBox) w[0])) {
+                BUILT.add((BoundingBox) w[0]);
+            }
+        }
+        for (Object[] w : ways) {
+            pathTo(l, (BoundingBox) w[0], (Direction) w[1], tier);
+        }
+    }
+
     /** The plaza with the camp fire (where the camp is expanded): a round floor of mixed stone, benches around the fire, lamp posts on its rim. */
-    private static void plaza(ServerLevel l, RogueData d) {
+    private static void plaza(ServerLevel l, RogueData d, int tier) {
         Random rnd = new Random(7);
         int r = 9;
+        Block rim = switch (Math.min(tier, 5)) {
+            case 1 -> Blocks.COARSE_DIRT;
+            case 2 -> Blocks.COBBLESTONE;
+            case 5 -> Blocks.POLISHED_BLACKSTONE_BRICKS;
+            default -> Blocks.STONE_BRICKS;
+        };
         for (int x = -r; x <= r; x++) {
             for (int z = -r; z <= r; z++) {
                 int dd = x * x + z * z;
                 if (dd > r * r + 2) {
                     continue;
                 }
+                int roll = rnd.nextInt(10);
                 Block b;
                 if (dd >= (r - 1) * (r - 1)) {
-                    b = Blocks.STONE_BRICKS;
+                    b = rim;
                 } else {
-                    int roll = rnd.nextInt(10);
-                    b = roll < 4 ? Blocks.COBBLESTONE : roll < 6 ? Blocks.STONE_BRICKS : roll < 8 ? Blocks.MOSSY_COBBLESTONE : Blocks.ANDESITE;
+                    b = switch (Math.min(tier, 5)) { // trodden earth, gravel, cobblestone, a mix of stones, a tiled floor
+                        case 1 -> roll < 4 ? Blocks.DIRT_PATH : roll < 7 ? Blocks.COARSE_DIRT : Blocks.GRAVEL;
+                        case 2 -> roll < 5 ? Blocks.GRAVEL : roll < 8 ? Blocks.COBBLESTONE : Blocks.COARSE_DIRT;
+                        case 3 -> roll < 4 ? Blocks.COBBLESTONE : roll < 6 ? Blocks.STONE_BRICKS : roll < 8 ? Blocks.MOSSY_COBBLESTONE : Blocks.ANDESITE;
+                        case 4 -> roll < 5 ? Blocks.STONE_BRICKS : roll < 8 ? Blocks.ANDESITE : Blocks.POLISHED_ANDESITE;
+                        default -> (x + z) % 2 == 0 ? Blocks.POLISHED_DEEPSLATE : Blocks.DEEPSLATE_TILES;
+                    };
                 }
                 set(l, x, GROUND, z, b);
             }
         }
-        // a ring of polished stone around the fire
+        // a ring around the fire: a pit of cobblestone at first, polished stone later
+        Block ring = tier <= 1 ? Blocks.COBBLESTONE : tier == 2 ? Blocks.STONE_BRICKS : tier >= 5 ? Blocks.POLISHED_BLACKSTONE : Blocks.POLISHED_ANDESITE;
         for (int x = -2; x <= 2; x++) {
             for (int z = -2; z <= 2; z++) {
                 if (x * x + z * z <= 5) {
-                    set(l, x, GROUND, z, Blocks.POLISHED_ANDESITE);
+                    set(l, x, GROUND, z, ring);
                 }
             }
+        }
+        // posts around the plaza: a torch on a bare post, later a lantern
+        for (int k = 0; k < 8; k++) {
+            double a = k * Math.PI / 4 + Math.PI / 8;
+            int x = (int) Math.round(Math.cos(a) * (r + 1));
+            int z = (int) Math.round(Math.sin(a) * (r + 1));
+            fill(l, x, GROUND + 1, z, x, GROUND + 3, z, Blocks.SPRUCE_FENCE);
+            set(l, x, GROUND + 4, z, tier <= 1 ? Blocks.TORCH : tier >= 5 ? Blocks.SOUL_LANTERN : Blocks.LANTERN);
+        }
+        if (tier > 1) {
+            return; // the fire, its seats and its caption stand from the start
         }
         set(l, 0, GROUND + 1, 0, Blocks.CAMPFIRE);
         d.stations.put(UPGRADE, new BlockPos(0, GROUND + 1, 0)); // the camp is expanded at the fire
@@ -616,13 +678,6 @@ public final class Camp {
         set(l, 3, GROUND + 1, 0, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST));
         set(l, 0, GROUND + 1, -3, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
         set(l, 0, GROUND + 1, 3, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
-        for (int k = 0; k < 8; k++) {
-            double a = k * Math.PI / 4 + Math.PI / 8;
-            int x = (int) Math.round(Math.cos(a) * (r + 1));
-            int z = (int) Math.round(Math.sin(a) * (r + 1));
-            fill(l, x, GROUND + 1, z, x, GROUND + 3, z, Blocks.SPRUCE_FENCE);
-            set(l, x, GROUND + 4, z, Blocks.LANTERN);
-        }
     }
 
     /**
@@ -748,22 +803,20 @@ public final class Camp {
         int h = tier == 3 ? 7 : tier == 4 ? 9 : 12;
         Block body = tier >= 5 ? Blocks.DEEPSLATE_BRICKS : Blocks.STONE_BRICKS;
         Block trim = tier >= 5 ? Blocks.POLISHED_BLACKSTONE_BRICKS : Blocks.CHISELED_STONE_BRICKS;
-        for (int dx = 0; dx < 4; dx++) {
-            for (int dz = 0; dz < 4; dz++) {
+        for (int dx = 0; dx < 5; dx++) {
+            for (int dz = 0; dz < 5; dz++) {
                 int x = cx - sx * dx;
                 int z = cz - sz * dz;
                 clear(l, x, z, GROUND + 1, GROUND + 16);
-                boolean rim = dx == 0 || dz == 0 || dx == 3 || dz == 3;
-                fill(l, x, GROUND + 1, z, x, GROUND + h - 1, z, body);
+                boolean rim = dx == 0 || dz == 0 || dx == 4 || dz == 4;
+                fill(l, x, GROUND + 1, z, x, GROUND + h, z, body); // a solid 5 by 5 tower
                 if (rim && (dx + dz) % 2 == 0) {
-                    set(l, x, GROUND + h, z, trim); // battlements
-                } else {
-                    set(l, x, GROUND + h, z, Blocks.SPRUCE_SLAB);
+                    set(l, x, GROUND + h + 1, z, trim); // battlements
                 }
             }
         }
-        set(l, cx - sx, GROUND + h + 1, cz - sz, tier >= 5 ? Blocks.SOUL_LANTERN : Blocks.LANTERN);
-        set(l, cx - 2 * sx, GROUND + h + 1, cz - 2 * sz, tier >= 5 ? Blocks.SOUL_LANTERN : Blocks.LANTERN);
+        // the fire burns on the middle block of the top
+        set(l, cx - 2 * sx, GROUND + h + 1, cz - 2 * sz, tier >= 5 ? Blocks.SOUL_CAMPFIRE : Blocks.CAMPFIRE);
     }
 
     /**
@@ -813,7 +866,7 @@ public final class Camp {
         BUILT.add(box);
         BlockPos at = new BlockPos(cx + 6, GROUND + 1, cz);
         Labels.add(d, "house:kennel", at, 3.3, "Zwinger", "Wölfe kommen auf Expeditionen mit", 1.25f);
-        pathTo(l, box, Direction.EAST);
+        pathTo(l, box, Direction.EAST, 3);
     }
 
     /** Lamp posts along the paths and a sprinkling of flowers and tall grass, clear of buildings and paths. */

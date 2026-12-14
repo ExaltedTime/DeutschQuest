@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.8.2 – a camp that grows into its paths
+* **Plaza and paths start humble and get finer with every tier.** Tier 1: trodden earth, gravel and coarse dirt, a cobblestone fire pit, torches on bare posts, paths one block wide. Tier 2: gravel and cobblestone, lanterns, wider paths. Tier 3: a mix of cobblestone, stone bricks and mossy stone, three-wide roads. Tier 4: stone bricks and andesite, polished ring, cobblestone and brick roads. Tier 5: a tiled deepslate plaza with blackstone-brick edge and soul lanterns, roads of stone brick and polished andesite. The plaza and every path are laid again at each upgrade (flowers on a road are removed).
+* **Guard towers are 5 by 5**, solid, with battlements, and **a fire burning on the middle block** of the top (a soul fire at tier 5). The lanterns on top are gone.
+* Camp layout version 8 (existing camps rebuild once).
+* **Checked:** compiles, unit tests. **Not run:** the game.
+
 ## 4.8.1 – fixes after the first look
 * **The campfire's "Ausbauen" button did nothing.** The menu counted the buttons from zero, but the cards come first (perks, costs, Wissen), so the click was never recognised. Fixed, in test worlds (free, costs still shown) and in normal worlds.
 * **Doors in the Lagerhalle were broken.** Replacing the iron doors by wooden ones removed their upper halves (the neighbour update answered with air). They now keep both halves.
