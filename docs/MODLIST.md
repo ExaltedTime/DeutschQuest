@@ -50,7 +50,8 @@ The chapters follow the **current** mod list (checked again for 3.5.1: mods that
 
 **In the list but without a chapter:**
 * Libraries, performance, map, enchantment-helper and quality-of-life mods (Lootintegrations, Waystones with its own integration, Jade, and the rest) add nothing to learn from.
-* Legendary Creatures, Opposing Force (its three advancements do not load in the game) and Easy Villagers add mobs or tweaks only; their names are covered in `compat/`.
+* Legendary Creatures and Opposing Force (its three advancements do not load in the game) add mobs or tweaks only; their names are covered in `compat/`.
+* **Dropped from the pack (they do not fit the roguelite direction):** Aquaculture 2, Beautiful Enchanted Books, Easy Villagers, Stardew Fishing. Nothing in the code depends on them (vanilla fishing questions accept any rod). The word and contract files for Aquaculture and Stardew Fishing (`compat/`, `contracts/`) are still in the jar; they are read only when the mod is installed, so they do nothing now.
 * **No jar available, so no data:** Curse Spells, Cosmic Entropy, Frozen Dominion, God Wand, Masik's Puzzle Dungeon, Oceanic Realms, Summonity, Celestial Core / Enchantments and Cult of Azazel: Wrath of Paimon (CurseForge-only or no version for 1.20.1 found). Their quests and names could be added when their ids are known.
 * Scorched Guns needs Framework, which is CurseForge-only, so its chapter (and its 115 advancement ids) was **not** checked on a running server.
 
