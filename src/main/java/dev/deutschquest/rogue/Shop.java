@@ -462,11 +462,14 @@ public final class Shop {
         }
         Panel.Builder b = Panel.of(Component.literal("Einkaufen")).sub(Component.literal("Münzen: " + r.coins).withStyle(ChatFormatting.GOLD))
                 .text(Ui.gray("Gekauftes kommt in die Lagerhalle. Mit dem Ausbau des Lagers führt der Händler mehr."));
+        if (Settings.testMode) {
+            b.text(Ui.yellow("Testmodus: Die Preise sind die echten, aber du kannst auch ohne genug Münzen kaufen; es wird nichts abgezogen."));
+        }
         for (Ware w : wares) {
             ItemStack s = w.item().get();
-            boolean ok = Settings.testMode || r.coins >= w.price();
+            boolean afford = r.coins >= w.price();
             b.card(s, Component.literal(s.getCount() + " × ").append(s.getHoverName()).withStyle(ChatFormatting.WHITE),
-                    Component.literal(Settings.testMode ? "gratis" : w.price() + " Münzen").withStyle(ok ? ChatFormatting.GOLD : ChatFormatting.RED), ok);
+                    Component.literal(w.price() + " Münzen").withStyle(afford ? ChatFormatting.GOLD : ChatFormatting.RED), afford || Settings.testMode);
         }
         b.button("Zurück", 0);
         Net.panel(p, b.build(), i -> {

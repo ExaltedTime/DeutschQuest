@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  */
 public final class Camp {
     /** Which layout is built. A new number makes the camp rebuild itself once, on the next start. */
-    public static final int VERSION = 4;
+    public static final int VERSION = 5;
     public static final int CORE = 34;
     public static final int GROUND = 64;
     public static final BlockPos ORIGIN = new BlockPos(0, GROUND, 0);
@@ -46,7 +46,6 @@ public final class Camp {
     public static final String BOARD = "einsatztafel";
     /** The camp fire in the middle of the plaza: the camp is expanded here. */
     public static final String UPGRADE = "ausbau";
-    public static final String BEACON = "peilstation";
     public static final String HALL = "lagerhalle";
     /** The kennel (tier 3): the wolves that come along on expeditions. */
     public static final String KENNEL = "zwinger";
@@ -57,7 +56,6 @@ public final class Camp {
     public static int minTier(String station) {
         return switch (station) {
             case KENNEL -> 3;
-            case BEACON -> 4;
             default -> 1;
         };
     }
@@ -227,8 +225,43 @@ public final class Camp {
             }
         }
         DeutschQuest.LOGGER.info("[rogue] {} fences, panes, walls and stairs given their shape", n);
+        sweepDrops(l);
+        dropSweeps = 20;
         Stash.flush(l.getServer(), d, null);
         Labels.keep(l.getServer());
+    }
+
+    /**
+     * What lies on the ground in the camp's core after a build is removed: a lantern knocked off by the rebuild, the book of a lectern that was replaced, the loot of
+     * the animals that stood on the land when the buildings went up. Nothing a player dropped (those items carry their thrower) and nothing outside the core.
+     */
+    static int sweepDrops(ServerLevel l) {
+        net.minecraft.world.phys.AABB core = new net.minecraft.world.phys.AABB(-CORE - 4, GROUND - 1, -CORE - 4, CORE + 5, GROUND + 40, CORE + 5);
+        int n = 0;
+        for (net.minecraft.world.entity.item.ItemEntity it : l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, core)) {
+            if (!it.saveWithoutId(new net.minecraft.nbt.CompoundTag()).contains("Thrower")) {
+                it.discard();
+                n++;
+            }
+        }
+        if (n > 0) {
+            DeutschQuest.LOGGER.info("[rogue] {} stray items removed from the camp's core", n);
+        }
+        return n;
+    }
+
+    /** Seconds in which the camp is still swept once a second after a build (some blocks drop their items a little later, when a scheduled update runs). */
+    private static int dropSweeps;
+
+    /** Called once a second: the follow-up sweeps after a build. */
+    public static void dropTick(MinecraftServer server) {
+        if (dropSweeps > 0) {
+            dropSweeps--;
+            ServerLevel camp = level(server);
+            if (camp != null) {
+                sweepDrops(camp);
+            }
+        }
     }
 
     /** Passes (a pass is five seconds with someone in the camp) in which creatures that wandered in before spawns were blocked there are removed; entities load a little after their chunk. */
@@ -317,8 +350,9 @@ public final class Camp {
         d.setDirty();
     }
 
+    /** Everything above the ground in one column goes, from the top down: a lantern or torch on a post has to go before its post, or it drops as an item. */
     private static void clearColumn(ServerLevel l, int x, int z) {
-        for (int y = GROUND + 1; y <= GROUND + 40; y++) {
+        for (int y = GROUND + 40; y >= GROUND + 1; y--) {
             BlockPos p = new BlockPos(x, y, z);
             if (!l.getBlockState(p).isAir()) {
                 l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
@@ -349,10 +383,11 @@ public final class Camp {
         if (tier == 3) {
             kennel(l, d);
         }
-        if (tier == 4) {
-            peilstation(l, d);
-        }
         Hall.tierUp(l, d, tier);
+        if (tier == MAX_TIER && d.tier >= MAX_TIER) { // the fire's caption now says that there is nothing more to build
+            Labels.remove(d, "station:" + UPGRADE);
+            stationLabel(d, UPGRADE);
+        }
         palisade(l, tier); // the wall is built again at every tier, a little stronger each time
         d.setDirty();
     }
@@ -380,6 +415,9 @@ public final class Camp {
             for (int i = 0; i < s.rules().length; i++) {
                 Rule r = s.rules()[i];
                 if (r.replace() != null) {
+                    if (l.getBlockEntity(found.get(i)) instanceof net.minecraft.world.level.block.entity.LecternBlockEntity lectern) {
+                        lectern.clearContent(); // a lectern that is replaced would throw its book on the ground
+                    }
                     l.setBlock(found.get(i), r.replace().defaultBlockState(), 3);
                 }
                 register(d, r.station(), found.get(i));
@@ -410,7 +448,6 @@ public final class Camp {
             case BOARD -> "Einsatztafel";
             case ARMORY -> "Ausrüstung";
             case UPGRADE -> "Lagerfeuer";
-            case BEACON -> "Peilstation";
             case HALL -> "Lagerbuch";
             case KENNEL -> "Zwinger";
             default -> station;
@@ -423,7 +460,6 @@ public final class Camp {
             case BOARD -> "Rechtsklick: Aufträge";
             case ARMORY -> "Rechtsklick: was mit auf Expedition geht";
             case UPGRADE -> "Rechtsklick: Lager ausbauen";
-            case BEACON -> "Rechtsklick: Kompass-Hinweis";
             case HALL -> "Rechtsklick: Fässer aufrüsten";
             case KENNEL -> "Rechtsklick: Wölfe für Expeditionen";
             default -> "Rechtsklick";
@@ -435,7 +471,8 @@ public final class Camp {
         BlockPos pos = d.stations.get(station);
         if (pos != null) {
             double dy = station.equals(UPGRADE) ? 1.7 : station.equals(BOARD) ? 2.15 : 1.35;
-            Labels.add(d, "station:" + station, pos, dy, stationName(station), stationHint(station), station.equals(UPGRADE) ? 1.2f : 0.75f);
+            String hint = station.equals(UPGRADE) && d.tier >= MAX_TIER ? "Voll ausgebaut: Stufe " + MAX_TIER + " von " + MAX_TIER : stationHint(station);
+            Labels.add(d, "station:" + station, pos, dy, stationName(station), hint, station.equals(UPGRADE) ? 1.2f : 0.75f);
         }
     }
 
@@ -497,35 +534,6 @@ public final class Camp {
             d.shopYaw = s.front().toYRot();
         }
         return new BoundingBox(minX, GROUND, minZ, maxX, GROUND + 4, maxZ);
-    }
-
-    /** The Peilstation (tier 4): a small stone plinth with a lodestone, south of the plaza. */
-    private static void peilstation(ServerLevel l, RogueData d) {
-        int cx = 12;
-        int cz = 25;
-        for (int x = cx - 2; x <= cx + 2; x++) {
-            for (int z = cz - 2; z <= cz + 2; z++) {
-                set(l, x, GROUND, z, Blocks.STONE_BRICKS);
-            }
-        }
-        for (int x = cx - 1; x <= cx + 1; x++) {
-            for (int z = cz - 1; z <= cz + 1; z++) {
-                set(l, x, GROUND + 1, z, Blocks.STONE_BRICK_SLAB);
-            }
-        }
-        set(l, cx, GROUND + 1, cz, Blocks.STONE_BRICKS);
-        set(l, cx, GROUND + 2, cz, Blocks.LODESTONE);
-        d.stations.put(BEACON, new BlockPos(cx, GROUND + 2, cz));
-        for (int[] c : new int[][] {{-2, -2}, {-2, 2}, {2, -2}, {2, 2}}) {
-            fill(l, cx + c[0], GROUND + 1, cz + c[1], cx + c[0], GROUND + 3, cz + c[1], Blocks.SPRUCE_FENCE);
-            set(l, cx + c[0], GROUND + 4, cz + c[1], Blocks.LANTERN);
-        }
-        BoundingBox box = new BoundingBox(cx - 2, GROUND, cz - 2, cx + 2, GROUND + 4, cz + 2);
-        BUILT.add(box);
-        sign(l, new BlockPos(cx, GROUND + 1, cz - 3), Direction.NORTH, "Peilstation", "", "Jeder Einsatz", "bekommt einen Kompass");
-        Labels.add(d, "house:peilstation", new BlockPos(cx, GROUND + 1, cz - 3), 3.3, "Peilstation", "Lodestone: jeder Einsatz bekommt einen Kompass", 1.25f);
-        stationLabel(d, BEACON);
-        pathTo(l, box, Direction.NORTH);
     }
 
     // ------------------------------------------------------------------ ground, paths, plaza, fence
@@ -672,8 +680,9 @@ public final class Camp {
         return tier >= 5 ? Blocks.POLISHED_BLACKSTONE_BRICKS : tier >= 4 ? Blocks.CHISELED_STONE_BRICKS : tier >= 3 ? Blocks.STONE_BRICKS : Blocks.SPRUCE_LOG;
     }
 
+    /** Clears from the top down (see {@link #clearColumn}): the lanterns of the old wall must not fall when a tier rebuilds it. */
     private static void clear(ServerLevel l, int x, int z, int y1, int y2) {
-        for (int y = y1; y <= y2; y++) {
+        for (int y = y2; y >= y1; y--) {
             BlockPos p = new BlockPos(x, y, z);
             if (!l.getBlockState(p).isAir()) {
                 l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);

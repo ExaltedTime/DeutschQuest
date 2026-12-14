@@ -121,6 +121,8 @@ final class Prefab {
                     if (be instanceof RandomizableContainerBlockEntity rc) {
                         rc.setLootTable(null, 0L);
                         rc.clearContent();
+                    } else if (be instanceof net.minecraft.world.level.block.entity.LecternBlockEntity lectern && lectern.hasBook()) {
+                        lectern.clearContent(); // the file's book: it would be thrown out when the lectern is replaced or broken
                     }
                 }
             }

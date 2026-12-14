@@ -350,7 +350,7 @@ public final class Missions {
         p.getFoodData().setFoodLevel(20);
         p.getFoodData().setSaturation(20f);
         p.removeAllEffects();
-        if (st.intel >= 1 || d.tier >= 4) {
+        if (st.intel >= 1) {
             giveCompass(p, st.key, st.center);
         }
         buildExtraction(arena, st);

@@ -79,6 +79,7 @@ public final class Dims {
     public static void scrub(MinecraftServer server) {
         Path root = server.getWorldPath(LevelResource.ROOT);
         Path ns = DimensionType.getStorageFolder(ARENA, root).getParent();
+        deleteTree(DimensionType.getStorageFolder(Gallery.DIM, root)); // the gallery is never kept
         for (ResourceKey<Level> k : ARENAS) {
             Path arena = DimensionType.getStorageFolder(k, root);
             if (!Files.exists(arena.resolve(MARKER))) { // an open run keeps its land

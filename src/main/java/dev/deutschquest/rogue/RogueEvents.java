@@ -47,6 +47,7 @@ public final class RogueEvents {
     public void stopping(ServerStoppingEvent e) {
         // an open run is kept: its state is in the player's record and the arena keeps its land (see Dims.mark)
         Missions.forgetAll();
+        Gallery.reset();
         WELCOME.clear();
     }
 
@@ -214,7 +215,7 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void spawn(MobSpawnEvent.PositionCheck e) {
-        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())
+        if (natural(e.getSpawnType()) && (Camp.inCamp(e.getLevel().getLevel()) || Gallery.in(e.getLevel().getLevel()))
                 || Dims.isRun(e.getLevel().getLevel().dimension()) && Threats.blocks(e.getEntity(), e.getSpawnType(), e.getX(), e.getY(), e.getZ())) {
             e.setResult(Event.Result.DENY);
         }
@@ -222,7 +223,7 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void spawned(MobSpawnEvent.FinalizeSpawn e) {
-        if (natural(e.getSpawnType()) && Camp.inCamp(e.getLevel().getLevel())
+        if (natural(e.getSpawnType()) && (Camp.inCamp(e.getLevel().getLevel()) || Gallery.in(e.getLevel().getLevel()))
                 || Dims.isRun(e.getLevel().getLevel().dimension()) && Threats.blocks(e.getEntity(), e.getSpawnType(), e.getX(), e.getY(), e.getZ())) {
             e.setSpawnCancelled(true);
             e.setCanceled(true);
@@ -243,7 +244,9 @@ public final class RogueEvents {
         if (e.getEntity() instanceof ServerPlayer p && TestMode.isRecall(e.getItemStack()) && !(p instanceof net.minecraftforge.common.util.FakePlayer)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            if (Missions.inRun(p.getUUID())) {
+            if (Gallery.in(p.level())) {
+                Camp.teleportHome(p);
+            } else if (Missions.inRun(p.getUUID())) {
                 Missions.end(p, Missions.End.ABORT);
             } else {
                 e.getItemStack().shrink(1); // a leftover outside an expedition is just removed
@@ -312,6 +315,7 @@ public final class RogueEvents {
     @SubscribeEvent
     public void tick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END) {
+            Gallery.tick(e.getServer());
             Dims.enforce(e.getServer()); // every tick: the wall must hold the moment something carries a player past it
             if (tick % 5 == 4) {
                 Labels.fit(e.getServer());
@@ -320,6 +324,7 @@ public final class RogueEvents {
         if (e.phase == TickEvent.Phase.END && ++tick % 20 == 0) {
             Missions.tick(e.getServer());
             Gifts.tick(e.getServer());
+            Camp.dropTick(e.getServer());
             if (tick % 100 == 0) {
                 Shop.keep(e.getServer());
                 Labels.keep(e.getServer());

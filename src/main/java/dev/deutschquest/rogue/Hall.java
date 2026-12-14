@@ -488,7 +488,24 @@ public final class Hall {
     }
 
     private static String price(int each, int n) {
-        return Settings.testMode ? "gratis" : (each * n) + " Münzen";
+        return (each * n) + " Münzen"; // always the real price; a test world may buy anyway, see {@link #can}
+    }
+
+    /** How many of {@code n} the coins pay for (the real figure, shown to the player). */
+    private static int real(RogueData.Rec r, int each, int n) {
+        return Math.min(n, each == 0 ? n : r.coins / each);
+    }
+
+    /** How many a click gets: in a test world all of them, whatever the coins (and nothing is charged). */
+    private static int can(RogueData.Rec r, int each, int n) {
+        return Settings.testMode ? n : real(r, each, n);
+    }
+
+    private static Component status(int real, int n) {
+        if (Settings.testMode && real < n) {
+            return Ui.yellow("Testmodus: Es geht trotzdem, ohne dass Münzen abgezogen werden.");
+        }
+        return real >= n ? Ui.green("Du kannst alle aufrüsten.") : real > 0 ? Ui.yellow("Du kannst " + real + " von " + n + " aufrüsten.") : Ui.red("Dir fehlen Münzen: Verkaufe Beute beim Händler.");
     }
 
     /** What is for sale in the hall's book, in the order of the cards, and what a click on each does. */
@@ -517,12 +534,13 @@ public final class Hall {
             if (low >= 0) {
                 int n = Upgrades.countAtTier(barrels, low);
                 int each = Upgrades.BARREL_PRICE[low + 1];
-                int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+                int can = can(r, each, n);
+                int real = real(r, each, n);
                 Item up = item(SS, "copper_barrel");
                 b.card(new ItemStack(up != null ? up : Items.BARREL), Ui.white("Fässer: " + Upgrades.TIER_NAMES[low] + " → " + Upgrades.TIER_NAMES[low + 1]),
-                        Component.literal(price(each, n)).withStyle(can > 0 ? ChatFormatting.GOLD : ChatFormatting.RED), can > 0,
+                        Component.literal(price(each, n)).withStyle(real > 0 ? ChatFormatting.GOLD : ChatFormatting.RED), can > 0,
                         Ui.gray(n + " Fässer · " + each + " Münzen pro Fass · mehr Plätze und Upgradefächer; was drin liegt, bleibt."),
-                        can >= n ? Ui.green("Du kannst alle aufrüsten.") : can > 0 ? Ui.yellow("Du kannst " + can + " von " + n + " aufrüsten.") : Ui.red("Dir fehlen Münzen: Verkaufe Beute beim Händler."));
+                        status(real, n));
                 final int from = low;
                 final int each2 = each;
                 act.add(() -> buyTier(p, d, from, each2));
@@ -538,11 +556,12 @@ public final class Hall {
             if (lowS >= 0) {
                 int n = Upgrades.countAtStack(barrels, lowS);
                 int each = Upgrades.STACK_PRICE[lowS + 1];
-                int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+                int can = can(r, each, n);
+                int real = real(r, each, n);
                 b.card(new ItemStack(su != null ? su : Items.CHEST), Ui.white("Stapel-Upgrade ×" + (1 << (lowS + 1)) + " in die Fässer"),
-                        Component.literal(price(each, n)).withStyle(can > 0 ? ChatFormatting.GOLD : ChatFormatting.RED), can > 0,
+                        Component.literal(price(each, n)).withStyle(real > 0 ? ChatFormatting.GOLD : ChatFormatting.RED), can > 0,
                         Ui.gray(n + " Fässer · " + each + " Münzen pro Fass · jeder Platz fasst " + (1 << (lowS + 1)) + "-mal so viele Gegenstände."),
-                        can >= n ? Ui.green("Du kannst alle aufrüsten.") : can > 0 ? Ui.yellow("Du kannst " + can + " von " + n + " aufrüsten.") : Ui.red("Dir fehlen Münzen: Verkaufe Beute beim Händler."));
+                        status(real, n));
                 final int from = lowS;
                 final int each2 = each;
                 act.add(() -> buyStack(p, d, from, each2));
@@ -566,14 +585,14 @@ public final class Hall {
             Item wl = item(TS, "ts.wireless_terminal");
             boolean w4 = d.tier >= 4;
             boolean okW = w4 && (Settings.testMode || r.coins >= Upgrades.WIRELESS_PRICE);
-            b.card(new ItemStack(wl != null ? wl : Items.COMPASS), Ui.white("Funkterminal"), w4 ? Component.literal(price(Upgrades.WIRELESS_PRICE, 1)).withStyle(okW ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("ab Lagerstufe 4"), okW,
+            b.card(new ItemStack(wl != null ? wl : Items.COMPASS), Ui.white("Funkterminal"), w4 ? Component.literal(price(Upgrades.WIRELESS_PRICE, 1)).withStyle(r.coins >= Upgrades.WIRELESS_PRICE ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("ab Lagerstufe 4"), okW,
                     Ui.gray("Ein Terminal für die Hosentasche: Sieh ein Terminal an (bis 16 Blöcke weit) und benutze es."),
                     w4 && has(p, wl) ? Ui.yellow("Du trägst schon eins; ein verlorenes kannst du hier neu kaufen.") : Ui.gray(""));
             act.add(() -> buyTerminal(p, d, false));
             Item aw = item(TS, "ts.adv_wireless_terminal");
             boolean w5 = d.tier >= 5;
             boolean okA = w5 && (Settings.testMode || r.coins >= Upgrades.ADVANCED_PRICE);
-            b.card(new ItemStack(aw != null ? aw : Items.ENDER_EYE), Ui.white("Fernterminal"), w5 ? Component.literal(price(Upgrades.ADVANCED_PRICE, 1)).withStyle(okA ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("ab Lagerstufe 5"), okA,
+            b.card(new ItemStack(aw != null ? aw : Items.ENDER_EYE), Ui.white("Fernterminal"), w5 ? Component.literal(price(Upgrades.ADVANCED_PRICE, 1)).withStyle(r.coins >= Upgrades.ADVANCED_PRICE ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("ab Lagerstufe 5"), okA,
                     Ui.gray("Schon auf das Hallenterminal eingestellt. Das Leuchtfeuer hinter der Halle gibt ihm im ganzen Lager Reichweite, in anderen Dimensionen funktioniert es nicht."));
             act.add(() -> buyTerminal(p, d, true));
         }
@@ -590,7 +609,7 @@ public final class Hall {
         ServerLevel camp = Camp.level(p.server);
         List<Upgrades.Barrel> all = Upgrades.scan(camp, d);
         int n = Upgrades.countAtTier(all, from);
-        int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+        int can = can(r, each, n);
         if (can <= 0) {
             open(p, d);
             return;
@@ -610,7 +629,7 @@ public final class Hall {
         ServerLevel camp = Camp.level(p.server);
         List<Upgrades.Barrel> all = Upgrades.scan(camp, d);
         int n = Upgrades.countAtStack(all, from);
-        int can = Settings.testMode ? n : Math.min(n, each == 0 ? n : r.coins / each);
+        int can = can(r, each, n);
         if (can <= 0) {
             open(p, d);
             return;

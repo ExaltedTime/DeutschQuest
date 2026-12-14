@@ -43,7 +43,6 @@ public final class RogueUi {
             case Camp.UPGRADE -> openUpgrade(p, d);
             case Camp.HALL -> Hall.open(p, d);
             case Camp.KENNEL -> Companions.open(p, d);
-            case Camp.BEACON -> p.sendSystemMessage(Component.literal("Die Peilstation gibt jedem Einsatz einen Kompass zum Ziel.").withStyle(ChatFormatting.AQUA));
             default -> {
                 return false;
             }
@@ -71,7 +70,7 @@ public final class RogueUi {
                 .card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
                         Ui.gray("Die KI beurteilt deine Beschreibungen. Hier richtest du sie ein und testest sie."));
         if (TestMode.on()) {
-            pb.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), Ui.green("an"), Ui.gray("Alles kostenlos, nichts geht verloren, jeder Auftrag wählbar."));
+            pb.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), Ui.green("an"), Ui.gray("Die Preise sind die echten, aber alles geht auch ohne Mittel und kostet dann nichts; nichts geht verloren, jeder Auftrag wählbar."));
         }
         Net.panel(p, pb.button("Schließen", 0).build(), i -> {
             switch (i) {
@@ -223,9 +222,6 @@ public final class RogueUi {
                     : "Finde und besiege das Jagdziel in der Anlage. Kehre dann zum Rückholstein zurück."));
         }
         b.text(Ui.gray("Aufklärung " + Ui.stars(intel, 3) + (intel == 0 ? "  –  kein Kompass, du suchst die Anlage selbst." : intel == 1 ? "  –  Kompass zur Anlage." : intel == 2 ? "  –  Kompass und Vorratskiste am Rückholstein." : "  –  Kompass, Vorratskiste, das Ziel leuchtet.")));
-        if (d.tier >= 4) {
-            b.text(Ui.gray("Die Peilstation gibt dir immer einen Kompass."));
-        }
         b.text(carried == 0
                 ? Ui.red("Deine Ausrüstung ist leer: Du würdest ohne alles aufbrechen. Leg sie im Nebenraum der Lagerhalle bereit.")
                 : Ui.green("Du nimmst " + carried + " Gegenstände aus dem Ausrüstungsraum mit."));
@@ -312,7 +308,6 @@ public final class RogueUi {
                 out.add(new Perk(Items.FILLED_MAP, "Aufträge bis Gefahrenstufe 4", "Die schwersten Ziele hängen aus."));
             }
             case 4 -> {
-                out.add(new Perk(Items.LODESTONE, "Peilstation", "Ein neuer Aussichtspunkt im Süden. Jeder Einsatz bekommt einen Kompass zum Ziel, auch ohne Aufklärung."));
                 out.add(new Perk(Items.BONE, "Zwinger: zweiter Wolf", "Ein zweiter Wolf kommt mit auf Expedition, und alle sind zäher."));
                 out.add(new Perk(Items.CHISELED_STONE_BRICKS, "Mauer mit Zinnen", "Eine geschlossene Steinmauer mit Zinnen, höhere Türme und ein Torbogen über jedem Tor."));
                 out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 27 Plätze", "Neun Plätze mehr."));
@@ -345,32 +340,32 @@ public final class RogueUi {
         RogueData.Rec r = d.of(p.getUUID());
         if (d.tier >= Camp.MAX_TIER) {
             Net.panel(p, Panel.of(Component.literal("Lagerfeuer")).sub(Ui.green("Das Lager ist voll ausgebaut (Stufe " + Camp.MAX_TIER + ")."))
-                    .text(Ui.gray("Ausrüstung für 36 Plätze, drei Wölfe im Zwinger, Peilstation, Händler mit allen Waren und die Lagerhalle mit Fernterminal stehen bereit."))
+                    .text(Ui.gray("Ausrüstung für 36 Plätze, drei Wölfe im Zwinger, Händler mit allen Waren und die Lagerhalle mit Fernterminal stehen bereit."))
                     .text(Ui.gray("Mehr geht nur noch im Lagerbuch: bessere Fässer und Stapel-Upgrades.")).button("Schließen", 1).build(), i -> { });
             return;
         }
         int to = d.tier + 1;
         boolean test = dev.deutschquest.Settings.testMode;
-        boolean can = test || r.wissen >= wissenCost(to);
+        boolean can = r.wissen >= wissenCost(to); // the real state: the prices shown are the real ones
         for (Cost c : costs(to)) {
-            can &= test || Stash.count(p.server, c.item()) >= c.n();
+            can &= Stash.count(p.server, c.item()) >= c.n();
         }
         Panel.Builder b = Panel.of(Component.literal("Lagerfeuer · Ausbau auf Stufe " + to))
-                .sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : Ui.red("Dir fehlt noch etwas (siehe Kosten)"))
+                .sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : test ? Ui.yellow("Dir fehlt noch etwas, im Testmodus baust du trotzdem aus (nichts wird abgezogen)") : Ui.red("Dir fehlt noch etwas (siehe Kosten)"))
                 .text(Ui.white("Zuerst, was Stufe " + to + " bringt (neu), dann, was es kostet (grün = vorhanden, rot = fehlt)."))
                 .text(Ui.gray("Das Material wird den Fässern der Lagerhalle entnommen."));
         perkCards(b, perks(to));
         for (Cost c : costs(to)) {
             int have = Stash.count(p.server, c.item());
-            boolean ok = test || have >= c.n();
+            boolean ok = have >= c.n();
             b.card(new ItemStack(c.item(), Math.min(c.n(), 64)), Component.literal(c.n() + " × ").append(Component.translatable(c.item().getDescriptionId())).withStyle(ChatFormatting.WHITE),
-                    Component.literal(have + " / " + c.n()).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED), false, Ui.gray("in der Lagerhalle: " + have + (test ? " (Testmodus: kostenlos)" : "")));
+                    Component.literal(have + " / " + c.n()).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED), false, Ui.gray("in der Lagerhalle: " + have));
         }
-        boolean wok = test || r.wissen >= wissenCost(to);
+        boolean wok = r.wissen >= wissenCost(to);
         b.card(Ui.icon(Items.EXPERIENCE_BOTTLE), Component.literal(wissenCost(to) + " Wissen").withStyle(ChatFormatting.WHITE),
                 Component.literal(r.wissen + " / " + wissenCost(to)).withStyle(wok ? ChatFormatting.GREEN : ChatFormatting.RED), false,
                 Ui.gray("Wissen bekommst du durch Expeditionen und Forschung."));
-        boolean affordable = can;
+        boolean affordable = can || test; // a test world may build without the means
         if (affordable) {
             b.button("Ausbauen", 1);
         }

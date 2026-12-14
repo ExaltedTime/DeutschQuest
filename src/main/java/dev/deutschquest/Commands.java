@@ -275,6 +275,25 @@ public final class Commands {
                     DeutschQuest.LOGGER.info(r);
                     return 1;
                 })))
+                .then(literal("gallery").then(net.minecraft.commands.Commands.argument("mod", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                    if (!dev.deutschquest.rogue.TestMode.on()) {
+                        ctx.getSource().sendFailure(Component.literal("Nur in einer Testwelt"));
+                        return 0;
+                    }
+                    java.util.Optional<dev.deutschquest.rogue.Gallery.Mod> m;
+                    try {
+                        m = dev.deutschquest.rogue.Gallery.find(ctx.getSource().getServer(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "mod"));
+                    } catch (RuntimeException ex) {
+                        DeutschQuest.LOGGER.error("[gallery] the list of mods could not be made", ex);
+                        ctx.getSource().sendFailure(Component.literal("Fehler: " + ex));
+                        return 0;
+                    }
+                    if (m.isEmpty()) {
+                        ctx.getSource().sendFailure(Component.literal("Kein Mod mit Bauten: " + com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "mod")));
+                        return 0;
+                    }
+                    return dev.deutschquest.rogue.Gallery.go(player(ctx), m.get()) ? 1 : 0;
+                })))
                 .then(literal("ui").then(net.minecraft.commands.Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
                     var p = player(ctx);
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());

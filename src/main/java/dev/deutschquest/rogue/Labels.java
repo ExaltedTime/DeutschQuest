@@ -51,6 +51,16 @@ public final class Labels {
         d.setDirty();
     }
 
+    /** Drops the caption with this key from the list (the entity goes with the next {@link #keep}); used when a caption's words change. */
+    static void remove(RogueData d, String key) {
+        for (int i = d.labels.size() - 1; i >= 0; i--) {
+            if (((CompoundTag) d.labels.get(i)).getString("key").equals(key)) {
+                d.labels.remove(i);
+            }
+        }
+        d.setDirty();
+    }
+
     /** A caption above a building's door or a station block. */
     static void add(RogueData d, String key, BlockPos at, double dy, String title, String lines, float scale) {
         CompoundTag t = new CompoundTag();
@@ -122,6 +132,15 @@ public final class Labels {
     }
 
     private static void spawn(ServerLevel l, Spec s) {
+        spawn(l, s, 0.9f);
+    }
+
+    /** A caption that is not part of the camp's list (the gallery's names): visible from far away, never touched by {@link #keep}. */
+    static void floating(ServerLevel l, double x, double y, double z, String title, String lines, float scale) {
+        spawn(l, new Spec("gallery", x, y, z, title, lines, scale), 6.0f);
+    }
+
+    private static void spawn(ServerLevel l, Spec s, float viewRange) {
         try {
             MutableComponent text = Component.literal(s.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
             if (!s.lines().isEmpty()) {
@@ -139,7 +158,7 @@ public final class Labels {
             t.putString("alignment", "center");
             t.putInt("line_width", 260);
             t.putInt("background", 0x90101010);
-            t.putFloat("view_range", 0.9f);
+            t.putFloat("view_range", viewRange);
             CompoundTag tr = new CompoundTag();
             tr.put("translation", floats(0, 0, 0));
             tr.put("left_rotation", floats(0, 0, 0, 1));

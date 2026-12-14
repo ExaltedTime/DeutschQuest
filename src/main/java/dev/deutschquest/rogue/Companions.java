@@ -108,8 +108,8 @@ public final class Companions {
                 .sub(Ui.aqua(r.wolves + " von " + cap + (cap == 1 ? " Platz" : " Plätzen") + " belegt  ·  Münzen " + r.coins))
                 .text(Ui.white("Wölfe begleiten dich auf jeder Expedition, kämpfen für dich und folgen dir. Ein Wolf, der unterwegs stirbt, ist verloren; wer zurückkommt, bleibt."))
                 .text(Ui.gray("Plätze: ein Wolf ab Lagerstufe 3, zwei ab Stufe 4, drei ab Stufe 5. Jede Lagerstufe über 2 macht sie um 4 Leben zäher."));
-        b.card(Ui.icon(Items.BONE), Ui.white("Wolf aufnehmen"), room ? Component.literal(test ? "gratis" : price + " Münzen").withStyle(can ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("voll"),
-                can, Ui.gray(room ? "Ein zahmer Wolf mit " + (int) health(d.tier) + " Leben." : "Der Zwinger ist voll. Baue das Lager weiter aus."));
+        b.card(Ui.icon(Items.BONE), Ui.white("Wolf aufnehmen"), room ? Component.literal(price + " Münzen").withStyle(r.coins >= price ? ChatFormatting.GOLD : ChatFormatting.RED) : Ui.gray("voll"),
+                can, Ui.gray(room ? "Ein zahmer Wolf mit " + (int) health(d.tier) + " Leben." + (test && r.coins < price ? " Testmodus: geht auch ohne genug Münzen, ohne Abzug." : "") : "Der Zwinger ist voll. Baue das Lager weiter aus."));
         b.button("Schließen", 0);
         Net.panel(p, b.build(), i -> {
             if (i == 0 && can) {

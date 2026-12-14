@@ -1,4 +1,4 @@
-# The roguelite layer (4.6.1)
+# The roguelite layer (4.7.0)
 
 DeutschQuest is now played as a small roguelite: a **camp** that grows, **expeditions** that are won or lost, and German that is used for **research**, not as an interruption.
 
@@ -22,7 +22,7 @@ The camp starts small and grows, and **you see it grow**. At tier 1 there is a r
 | 1 | one spruce fence on log posts | plaza, Einsatzzentrale, Händler, hall with equipment room |
 | 2 | cobblestone wall under the fence, taller posts | |
 | 3 | stone bricks with a stone-brick wall and fence on top, pillars, four corner towers | the **Zwinger** (kennel) with the first wolf |
-| 4 | a closed stone wall four blocks high with battlements, chiselled pillars, an arch over each gate, taller towers | the **Peilstation** (lookout), the second wolf |
+| 4 | a closed stone wall four blocks high with battlements, chiselled pillars, an arch over each gate, taller towers | the second wolf |
 | 5 | deepslate bricks, polished deepslate crenels, blackstone-brick pillars, soul lanterns, the tallest towers | the hall's beacon, the third wolf |
 
 The houses are taken from the **Adorabuild structures** when that mod is installed, and **re-skinned to one palette**: every wood family (oak, birch, jungle, acacia, dark oak, cherry, mangrove) becomes spruce, like the hall and the palisade; leaves, beds and tinted glass are unified, vines removed. If a template is missing, a small hut of our own is built instead, so the camp also works without that mod. Every building faces the plaza, has a sign and a path, and a **floating caption** above its door ("Einsatzzentrale: Kartentisch: Auftrag wählen, Lesepult: forschen"); the blocks you use carry a small caption too. **A caption gets smaller only when you are very close** (full size from five blocks away, down to 45 % at two blocks), so it never covers the thing it names. The captions are ordinary text display entities (tag `dq_label`), kept in sync with the layout every few seconds.
@@ -33,7 +33,7 @@ The houses are taken from the **Adorabuild structures** when that mod is install
 |---|---|---|---|
 | 2 | 32 iron ingots, 12 gold ingots | 40 | stronger wall, 14 equipment slots, Sophisticated Storage barrels in the hall (copper barrels and stack upgrades ×2 can be bought), more shop goods, jobs up to danger 3, building land 72 |
 | 3 | 8 diamonds, 24 emeralds | 120 | stone wall with corner towers, Zwinger and the first wolf, 18 slots, crafting terminal in the hall (iron barrels, stack ×4), jobs up to danger 4, building land 88 |
-| 4 | 2 netherite ingots, 16 diamonds | 300 | battlemented wall, Peilstation (every expedition gets a compass), second wolf, 27 slots, wireless terminal for sale (gold barrels, stack ×8), building land 104 |
+| 4 | 2 netherite ingots, 16 diamonds | 300 | battlemented wall, second wolf, 27 slots, wireless terminal for sale (gold barrels, stack ×8), building land 104 |
 | 5 | 4 netherite ingots, 32 diamonds, 64 emeralds | 600 | dark stone wall, third wolf, a beacon at the hall and the advanced wireless terminal for sale (diamond barrels, stack ×16), 36 slots, building land 120 |
 
 Tier 5 is a camp tier only: the danger of the jobs stops at the level of tier 4.
@@ -194,3 +194,5 @@ Not verified in 4.5.0: a human playing an expedition against the guards (their s
 Not verified in 4.6.0: a human playing any of it (the difficulty of the new defaults is a first guess), survival-mode players against the abilities (the lab used a creative player and a test switch), the abilities of other mods' creatures, abilities after a real restart with creatures saved in a chunk, the End's islands by sight, other mods' dimension whitelists, the dedicated server, German wording by a native speaker. Not measured: how often a first try at an end city finds no ground (it happened once; the player is told to try again). Two earlier lab runs failed the aura check; the likely cause (a blow waking creatures that data had made still) is fixed, and the final run passed, but I did not see which blow it was.
 
 4.6.1: every menu panel (`PanelScreen`) lays out its text and its cards as one scrolling column between the header and the buttons, so a long text on a small window scrolls instead of breaking the layout (4.6.0 crashed with a division by zero on the first arrival in a new world on an 854 × 480 window). The arithmetic is `client/PanelMath` (tested without Minecraft). Checked at 854 × 480: the welcome as a first arrival (before the fix: crash with the 4.6.0 jar; after: scrolls, button in view), the board, hall, shop and research menus. A first arrival with fresh data at the launcher's default window size belongs to the check before a release.
+
+4.7.0: the Peilstation is gone (and with it the compass that every expedition got at tier 4: a compass now comes with reconnaissance, as at lower tiers); camp layout version 5, so an existing camp is rebuilt once. The campfire's caption and menu say when the camp is fully built. In a test world the campfire, the kennel, the dealer and the hall's book show their real prices and work without the means, charging nothing. Lanterns no longer fall when the camp grows (blocks are cleared from the top down), and a sweep removes what the build leaves on the ground in the core (a lectern's book, the loot of animals buried by the buildings; never an item a player dropped). **Structure gallery** (test menu, or `/dq rogue gallery <modid>` in a test world): the flat dimension `deutschquest:gallery`, one corner per mod, every structure the mod registers (assembled as `/place structure` does, those that need water or rock report "no valid start" in the log) and every structure file it ships (`structures/*.nbt`), in rows with the id floating in front; built a few milliseconds per tick; wiped at every start. The Rückruf item takes you back.
