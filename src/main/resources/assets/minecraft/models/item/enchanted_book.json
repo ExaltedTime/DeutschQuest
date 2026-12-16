@@ -1,0 +1,59 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "deutschquest:item/book/cover",
+  "layer1": "deutschquest:item/book/ribbon",
+  "layer2": "deutschquest:item/book/clasp",
+  "layer3": "deutschquest:item/book/rest"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "deutschquest:kind": 1
+   },
+   "model": "deutschquest:item/enchanted_book_1"
+  },
+  {
+   "predicate": {
+    "deutschquest:kind": 2
+   },
+   "model": "deutschquest:item/enchanted_book_2"
+  },
+  {
+   "predicate": {
+    "deutschquest:kind": 3
+   },
+   "model": "deutschquest:item/enchanted_book_3"
+  },
+  {
+   "predicate": {
+    "deutschquest:kind": 4
+   },
+   "model": "deutschquest:item/enchanted_book_4"
+  },
+  {
+   "predicate": {
+    "deutschquest:kind": 5
+   },
+   "model": "deutschquest:item/enchanted_book_5"
+  },
+  {
+   "predicate": {
+    "deutschquest:kind": 6
+   },
+   "model": "deutschquest:item/enchanted_book_6"
+  },
+  {
+   "predicate": {
+    "deutschquest:kind": 7
+   },
+   "model": "deutschquest:item/enchanted_book_7"
+  },
+  {
+   "predicate": {
+    "deutschquest:kind": 8
+   },
+   "model": "deutschquest:item/enchanted_book_8"
+  }
+ ]
+}

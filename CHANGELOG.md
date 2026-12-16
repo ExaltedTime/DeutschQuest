@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.9.0 – enchanted books that look like what they hold
+* Enchanted books are recoloured per enchantment (cover and ribbon from the id and rarity, the clasp shows the mod, a small glyph shows what it is for), and the tooltip says "Für: Schwert · Mod: ...". Client side only, works for modded enchantments. Details in `docs/BOOKS.md`.
+* **Note:** the layer textures are derived from the vanilla book texture (`tools/gen_book_layers.py`). Please check that this is fine for how you distribute the mod.
+* **Checked:** compiles, unit tests (`BookStyleTest`). **Not run:** the game: the tinted look may differ a little from the mockups.
+
 ## 4.8.2 – a camp that grows into its paths
 * **Plaza and paths start humble and get finer with every tier.** Tier 1: trodden earth, gravel and coarse dirt, a cobblestone fire pit, torches on bare posts, paths one block wide. Tier 2: gravel and cobblestone, lanterns, wider paths. Tier 3: a mix of cobblestone, stone bricks and mossy stone, three-wide roads. Tier 4: stone bricks and andesite, polished ring, cobblestone and brick roads. Tier 5: a tiled deepslate plaza with blackstone-brick edge and soul lanterns, roads of stone brick and polished andesite. The plaza and every path are laid again at each upgrade (flowers on a road are removed).
 * **Guard towers are 5 by 5**, solid, with battlements, and **a fire burning on the middle block** of the top (a soul fire at tier 5). The lanterns on top are gone.

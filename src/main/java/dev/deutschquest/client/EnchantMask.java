@@ -39,6 +39,12 @@ public final class EnchantMask {
         Net.clientKnown = k -> known = new HashSet<>(k.ids());
     }
 
+    /** Whether the enchantment is shown in full: true when the server has not hidden anything, or has revealed this one. */
+    public static boolean isKnown(String id) {
+        Set<String> k = known;
+        return k == null || k.contains(id);
+    }
+
     public static void reset() {
         known = null;
     }

@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "deutschquest:item/book/cover",
+  "layer1": "deutschquest:item/book/ribbon",
+  "layer2": "deutschquest:item/book/clasp",
+  "layer3": "deutschquest:item/book/rest",
+  "layer4": "deutschquest:item/book/glyph_2"
+ }
+}
