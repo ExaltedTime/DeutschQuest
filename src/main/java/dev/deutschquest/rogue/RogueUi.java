@@ -43,6 +43,7 @@ public final class RogueUi {
             case Camp.UPGRADE -> openUpgrade(p, d);
             case Camp.HALL -> Hall.open(p, d);
             case Camp.KENNEL -> Companions.open(p, d);
+            case Facilities.SMITHY, Facilities.LAB, Facilities.LIBRARY -> Facilities.use(p, d, st);
             default -> {
                 return false;
             }
@@ -67,6 +68,8 @@ public final class RogueUi {
                         Ui.gray("Studiere die Akte zu einem Ziel auf Deutsch. Jede richtige Antwort verrät mehr über den Einsatz; ohne Deutsch gehst du eben mit weniger Wissen los."))
                 .card(Ui.icon(Items.WRITABLE_BOOK), Ui.white("Journal"), Ui.aqua("Lager"),
                         Ui.gray("Was dir fürs Ausbauen noch fehlt, wer im Lager lebt und was du über die Ziele weißt."))
+                .card(Ui.icon(Items.ANVIL), Ui.white("Werkstätten"), Ui.aqua("Lager"),
+                        Ui.gray("Schmiede, Alchemielabor und Bibliothek: Sie ziehen ein, wenn du die Menschen dafür gefunden hast."))
                 .card(Ui.icon(Items.ENCHANTED_BOOK), Ui.white("Verzauberungen erforschen"), fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu"),
                         Ui.gray("Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."))
                 .card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
@@ -78,9 +81,10 @@ public final class RogueUi {
             switch (i) {
                 case 0 -> CampaignUi.openStudy(p, d, () -> openResearch(p, d));
                 case 1 -> CampaignUi.openJournal(p, d);
-                case 2 -> Enchants.open(p, d);
-                case 3 -> AiSetup.open(p, () -> openResearch(p, d));
-                case 4 -> {
+                case 2 -> Facilities.openBuild(p, d);
+                case 3 -> Enchants.open(p, d);
+                case 4 -> AiSetup.open(p, () -> openResearch(p, d));
+                case 5 -> {
                     if (TestMode.on()) {
                         TestMode.open(p, d);
                     }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.1.0 – workshops
+* **Three workshops** (research lectern > "Werkstätten"), each two levels, built from hall material, no German needed, and only once the matching survivor lives in the camp: **Schmiede** (repairs everything you carry for coins; level 2 half price), **Alchemielabor** (sells healing potions; level 2 adds strong healing and swiftness), **Verzauberungsbibliothek** (+2 / +4 Wissen per successful expedition, table opens enchantment research).
+* Each workshop is a plain hut at a fixed plot (west and south of the plaza) with a caption over the door, rebuilt after camp rebuilds. Housing and the dimension station are not built (later tiers).
+* **Checked:** compiles, unit tests. **Not run:** the game. Plot positions, door direction, overlap with paths and the prices are unverified and unbalanced.
+
 ## 5.0.0 – the campaign: leads replace the board
 * **New campaign layer** (see `docs/CAMPAIGN.md`): the random offer board is gone. Missions are *leads* with variants and objectives (rescue, recover, hunt, investigate, destroy, defend, extract), found from earlier missions and clues. Exploration leads send you into generated regions with several points of interest.
 * **Camp tier 2 is earned**: 32 iron, wood, stone, contact with survivors, the raiders pushed back, and a physical settlement blueprint. No Wissen, no German needed for any tier.

@@ -20,5 +20,8 @@ The lead system replaces the random offer board. Design source: the design docum
 * The Händler and the Tierpfleger must be found on expeditions (rescued captives become residents); test mode has both.
 * Dying in a lead run: carried items go to escrow; a failed recovery run keeps its lead and the loss only grows.
 
+## Workshops (`Facilities`, 5.1.0)
+Smithy, alchemy lab and enchanting library, two levels each, bought in the research lectern's "Werkstätten" card. Need the resident (smith/alchemist/scholar), camp tier 2 (level 1) or 3 (level 2) and hall material. Plain huts at fixed plots, restored after a camp rebuild.
+
 ## Not built yet
-Facility plots (smithy, alchemy, enchanting library, dimension station, housing) – only `CampaignState.facilities` exists. Tiers 2–9 content. LLM grading of free-text research is the existing gateway; the offline fallback is the authored answers.
+Housing and the dimension station (later tiers). Tiers 2–9 content. LLM grading of free-text research is the existing gateway; the offline fallback is the authored answers.

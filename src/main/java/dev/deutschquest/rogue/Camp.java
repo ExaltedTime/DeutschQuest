@@ -191,6 +191,7 @@ public final class Camp {
         d.built = true;
         d.builtTier = d.tier;
         d.setDirty();
+        Facilities.restore(l, d); // the workshops the player owns stand again after a rebuild
         // everything stands: fences, panes and stairs look at their neighbours (blocks set one by one do not), then the old hall's goods go back in and the captions appear
         // (a wall piece's post depends on its neighbours' shapes, so a pass can leave a piece that a later one corrects: go on until nothing changes)
         BoundingBox all = new BoundingBox(-CORE - 3, GROUND + 1, -CORE - 3, CORE + 3, GROUND + 18, CORE + 3);
@@ -441,6 +442,9 @@ public final class Camp {
             case UPGRADE -> "Lagerfeuer";
             case HALL -> "Lagerbuch";
             case KENNEL -> "Zwinger";
+            case Facilities.SMITHY -> "Schmiede";
+            case Facilities.LAB -> "Alchemielabor";
+            case Facilities.LIBRARY -> "Bibliothek";
             default -> station;
         };
     }
@@ -453,6 +457,9 @@ public final class Camp {
             case UPGRADE -> "Rechtsklick: Lager ausbauen";
             case HALL -> "Rechtsklick: Fässer aufrüsten";
             case KENNEL -> "Rechtsklick: Wölfe für Expeditionen";
+            case Facilities.SMITHY -> "Rechtsklick: Ausrüstung reparieren";
+            case Facilities.LAB -> "Rechtsklick: Tränke kaufen";
+            case Facilities.LIBRARY -> "Rechtsklick: Verzauberungen erforschen";
             default -> "Rechtsklick";
         };
     }
@@ -481,6 +488,18 @@ public final class Camp {
             case EAST -> new BlockPos(box.maxX() + out, GROUND + 1, cz);
             default -> new BlockPos(box.minX() - out, GROUND + 1, cz);
         };
+    }
+
+    /** A workshop of the camp: a plain hut with its station block inside and a caption over the door (built when its resident has moved in; see {@link Facilities}). */
+    static void workshop(ServerLevel l, RogueData d, String station, int cx, int cz, Direction front, Block block, String[] label, String hint) {
+        loadChunks(l);
+        Spec s = spec("workshop:" + station, front, cx, cz, front, label, hint, false, Rule.of(station, block));
+        BoundingBox box = hut(l, d, s);
+        BUILT.add(box);
+        Labels.remove(d, "house:workshop:" + station);
+        Labels.add(d, "house:workshop:" + station, outside(box, front, 2), 3.3, label[0], hint, 1.25f);
+        stationLabel(d, station);
+        pathTo(l, box, front, d.tier);
     }
 
     /** A plain hut for when the other mods' buildings are missing: 7 by 5 blocks, the door at the front, its stations inside. */

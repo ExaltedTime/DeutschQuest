@@ -283,7 +283,7 @@ public final class Campaign {
                 h.lines.add(Ui.aqua((nl.minTier > d.tier ? "Hinweis: " : "Neue Spur: ") + nf.title()));
             }
         }
-        h.wissen = 5;
+        h.wissen = 5 + Facilities.wissenBonus(d);
         d.of(p.getUUID()).wissen += h.wissen;
         d.setDirty();
         return h;
