@@ -1,0 +1,737 @@
+package dev.deutschquest.rogue;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+
+import dev.deutschquest.DeutschQuest;
+import dev.deutschquest.campaign.Family;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The jobs of an expedition (see docs/CAMPAIGN.md): recover, rescue, hunt, investigate, destroy, activate, defend and extract. Each is placed in the arena when the
+ * expedition is set up, tracked while it runs, and checked by the server at the extraction stone. Nothing here asks the player a question; nothing is decided by the client.
+ */
+final class Objectives {
+    private Objectives() {}
+
+    static final String RUN = "dq_run";
+    static final String KEY = "dq_key";
+
+    /** One job of the expedition. */
+    static final class Obj {
+        final String type;
+        final String key;
+        final int count;
+        final boolean optional;
+        int progress;
+        boolean done;
+        boolean failed;
+        int timer;
+        int waves;
+        final List<BlockPos> pos = new ArrayList<>();
+        final List<UUID> ids = new ArrayList<>();
+
+        Obj(String type, String key, int count, boolean optional) {
+            this.type = type;
+            this.key = key;
+            this.count = count;
+            this.optional = optional;
+        }
+
+        CompoundTag save() {
+            CompoundTag n = new CompoundTag();
+            n.putString("type", type);
+            n.putString("key", key);
+            n.putInt("count", count);
+            n.putBoolean("optional", optional);
+            n.putInt("progress", progress);
+            n.putBoolean("done", done);
+            n.putBoolean("failed", failed);
+            n.putInt("timer", timer);
+            n.putInt("waves", waves);
+            n.putLongArray("pos", pos.stream().mapToLong(BlockPos::asLong).toArray());
+            ListTag l = new ListTag();
+            ids.forEach(u -> l.add(NbtUtils.createUUID(u)));
+            n.put("ids", l);
+            return n;
+        }
+
+        static Obj load(CompoundTag n) {
+            Obj o = new Obj(n.getString("type"), n.getString("key"), Math.max(1, n.getInt("count")), n.getBoolean("optional"));
+            o.progress = n.getInt("progress");
+            o.done = n.getBoolean("done");
+            o.failed = n.getBoolean("failed");
+            o.timer = n.getInt("timer");
+            o.waves = n.getInt("waves");
+            for (long l : n.getLongArray("pos")) {
+                o.pos.add(BlockPos.of(l));
+            }
+            for (Tag t : n.getList("ids", Tag.TAG_INT_ARRAY)) {
+                o.ids.add(NbtUtils.loadUUID(t));
+            }
+            return o;
+        }
+    }
+
+    // ------------------------------------------------------------------ names
+
+    /** Items that must be carried to the extraction stone: key, item, German name. */
+    private static final Map<String, Object[]> TAGGED = Map.ofEntries(
+            Map.entry("manifest", new Object[] {Items.PAPER, "Anforderungsliste"}), Map.entry("stock", new Object[] {Items.HAY_BLOCK, "Gestohlener Vorrat"}),
+            Map.entry("cargo", new Object[] {Items.BARREL, "Markiertes Frachtstück"}), Map.entry("recipe", new Object[] {Items.PAPER, "Rezeptur"}),
+            Map.entry("notes", new Object[] {Items.PAPER, "Forschungsnotizen"}), Map.entry("orders", new Object[] {Items.PAPER, "Versiegelte Befehle"}),
+            Map.entry("records", new Object[] {Items.PAPER, "Aufzeichnungen"}), Map.entry("ledger", new Object[] {Items.BOOK, "Hauptbuch des Kommandanten"}),
+            Map.entry("specimen", new Object[] {Items.GLASS_BOTTLE, "Probe"}), Map.entry("tools", new Object[] {Items.IRON_PICKAXE, "Bergbauwerkzeug"}),
+            Map.entry("diary", new Object[] {Items.BOOK, "Tagebuch eines Patienten"}), Map.entry("relic", new Object[] {Items.CLAY_BALL, "Fundstück"}),
+            Map.entry("cache", new Object[] {Items.BARREL, "Markierter Vorrat"}), Map.entry("plan", new Object[] {Items.PAPER, "Bauplan"}));
+
+    static boolean tagged(String key) {
+        return TAGGED.containsKey(key);
+    }
+
+    static String nameOf(String key) {
+        Object[] o = TAGGED.get(key);
+        return o != null ? (String) o[1] : switch (key) {
+            case "supplies" -> "Vorräte";
+            case "ore" -> "Erz";
+            case "mushrooms" -> "Pilze";
+            case "captive" -> "Gefangenen";
+            case "survivor" -> "Überlebenden";
+            case "resident" -> "Bewohner";
+            case "worker" -> "eingeschlossenen Bergmann";
+            case "witness" -> "Zeugen";
+            case "brewer" -> "Trankbrauer";
+            case "patient" -> "Kranken";
+            case "captain" -> "Hauptmann";
+            case "brood" -> "Brutspinne";
+            case "witch" -> "Hexe";
+            default -> key;
+        };
+    }
+
+    /** What the job asks, for the briefing and the status list. */
+    static String label(Obj o) {
+        String name = nameOf(o.key);
+        String n = o.count > 1 ? " (" + o.count + ")" : "";
+        return switch (o.type) {
+            case "recover" -> tagged(o.key) ? name + " sichern" + n : "Vorratskisten öffnen: " + name + n;
+            case "rescue" -> name + " befreien und zum Rückholstein bringen" + n;
+            case "hunt" -> name + " erlegen" + n;
+            case "investigate" -> "Spuren untersuchen: " + readable(o.key);
+            case "destroy" -> readable(o.key) + " zerstören" + n;
+            case "activate" -> readable(o.key) + " auslösen";
+            case "defend" -> "Den Kessel halten, bis die Probe entnommen ist";
+            default -> "Zum Rückholstein zurückkehren";
+        };
+    }
+
+    private static String readable(String key) {
+        return switch (key) {
+            case "sabotage" -> "Nachschubfässer";
+            case "nests" -> "Spinnennester";
+            case "displacement" -> "die Beweise der Vertreibung";
+            case "witness" -> "den Zeugen am Rand";
+            case "hidden_trader" -> "den versteckten Händler";
+            case "markings" -> "die Markierungen";
+            case "clue", "poi" -> "den Hinweis in der Gegend";
+            default -> key;
+        };
+    }
+
+    /** The line shown when a clue is found: the story, never a question. */
+    static String finding(String key) {
+        return switch (key) {
+            case "displacement" -> "Die Spuren sind eindeutig: Hier wurden Menschen fortgeführt, nicht erschlagen. Die Türen sind von außen verriegelt.";
+            case "witness" -> "Ein Zeuge hat Dinge gesehen, die nicht zu den Berichten passen.";
+            case "hidden_trader" -> "Ein Händler hat sich hier versteckt. Er kennt die Wege der Plünderer.";
+            case "markings" -> "Die Markierungen an den Kisten sind dieselben wie die der Plünderer.";
+            case "clue", "poi" -> "Auf dem Pult liegt eine Karte, dazu ein Brief ohne Absender. Beides gehört zusammen.";
+            default -> "Du findest einen Hinweis.";
+        };
+    }
+
+    // ------------------------------------------------------------------ planning
+
+    /** The jobs of a variant: all required ones, and the optional ones that came up (each by its own roll, from the lead's seed). */
+    static List<Obj> plan(Family.Variant v, Random rnd) {
+        List<Obj> out = new ArrayList<>();
+        for (Family.Obj o : v.required()) {
+            out.add(new Obj(o.type(), o.key(), o.count(), false));
+        }
+        for (Family.Obj o : v.optional()) {
+            int chance = o.type().equals("rescue") && o.key().equals("witness") ? 15 : o.type().equals("rescue") ? 25 : 60;
+            if (rnd.nextInt(100) < chance) {
+                out.add(new Obj(o.type(), o.key(), o.count(), true));
+            }
+        }
+        return out;
+    }
+
+    static boolean requiredDone(List<Obj> all) {
+        for (Obj o : all) {
+            if (!o.optional && !o.type.equals("extract") && !o.done) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------ setting up
+
+    static ItemStack evidence(String runId, String key) {
+        Object[] o = TAGGED.get(key);
+        Item item = o != null ? (Item) o[0] : Items.PAPER;
+        ItemStack s = new ItemStack(item);
+        s.setHoverName(Component.literal(o != null ? (String) o[1] : key).withStyle(ChatFormatting.GOLD));
+        s.getOrCreateTag().putString(RUN, runId);
+        s.getOrCreateTag().putString(KEY, key);
+        var display = s.getOrCreateTagElement("display");
+        ListTag lore = new ListTag();
+        lore.add(net.minecraft.nbt.StringTag.valueOf(Component.Serializer.toJson(Component.literal("Beweis dieser Expedition: Bring es zum Rückholstein.").withStyle(ChatFormatting.GRAY))));
+        display.put("Lore", lore);
+        return s;
+    }
+
+    static boolean isEvidence(ItemStack s, String runId) {
+        return !s.isEmpty() && s.hasTag() && runId.equals(s.getTag().getString(RUN));
+    }
+
+    /** How many marked items of this key the player carries (everything in the inventory, armour and off hand). */
+    static int carriedCount(ServerPlayer p, String runId, String key) {
+        int n = 0;
+        for (List<ItemStack> part : List.of(p.getInventory().items, p.getInventory().armor, p.getInventory().offhand)) {
+            for (ItemStack s : part) {
+                if (isEvidence(s, runId) && key.equals(s.getTag().getString(KEY))) {
+                    n += s.getCount();
+                }
+            }
+        }
+        return n;
+    }
+
+    /**
+     * Puts every job into the arena: marked items in chests, captives, targets, clue desks, sabotage targets, the cauldron. {@code spots} are free standing places per
+     * site, nearest the middle first.
+     */
+    static void setup(ServerLevel arena, Missions.Run st, Random rnd) {
+        Map<Missions.Place, List<BlockPos>> spots = new java.util.HashMap<>();
+        int index = 0;
+        for (Obj o : st.objectives) {
+            int units = unitsOf(o);
+            for (int i = 0; i < units; i++) {
+                Missions.Place site = siteFor(st, o, index++);
+                List<BlockPos> list = spots.computeIfAbsent(site, s -> {
+                    int demand = 0;
+                    int idx = 0;
+                    for (Obj x : st.objectives) {
+                        for (int k = 0; k < unitsOf(x); k++) {
+                            if (siteFor(st, x, idx++) == s) {
+                                demand++;
+                            }
+                        }
+                    }
+                    return new ArrayList<>(Missions.standSpots(arena, site.box(), site.center(), demand + 1));
+                });
+                BlockPos at = list.isEmpty() ? site.center() : list.remove(Math.min(list.size() - 1, list.size() > 3 ? rnd.nextInt(3) : 0));
+                place(arena, st, o, at, rnd, i);
+            }
+        }
+    }
+
+    private static int unitsOf(Obj o) {
+        return switch (o.type) {
+            case "extract" -> 0;
+            case "defend" -> 1;
+            case "investigate", "activate" -> o.count;
+            default -> o.count;
+        };
+    }
+
+    private static Missions.Place siteFor(Missions.Run st, Obj o, int index) {
+        if (st.sites.size() <= 1) {
+            return st.sites.get(0);
+        }
+        String role = o.key.equals("clue") || o.type.equals("investigate") ? "clue" : o.type.equals("recover") ? "loot" : "";
+        List<Missions.Place> match = new ArrayList<>();
+        for (Missions.Place s : st.sites) {
+            if (s.role().equals(role)) {
+                match.add(s);
+            }
+        }
+        List<Missions.Place> from = match.isEmpty() ? st.sites : match;
+        return from.get(index % from.size());
+    }
+
+    private static void place(ServerLevel arena, Missions.Run st, Obj o, BlockPos at, Random rnd, int unit) {
+        arena.getChunk(at.getX() >> 4, at.getZ() >> 4);
+        switch (o.type) {
+            case "recover" -> {
+                chest(arena, at, c -> {
+                    if (tagged(o.key)) {
+                        c.setItem(rnd.nextInt(c.getContainerSize()), evidence(st.runId, o.key));
+                    } else {
+                        for (dev.deutschquest.campaign.Rewards.Drop d : dev.deutschquest.campaign.Rewards.roll(st.reward, rnd)) {
+                            ItemStack s = Campaign.stackOf(d);
+                            if (!s.isEmpty()) {
+                                c.setItem(rnd.nextInt(c.getContainerSize()), s);
+                            }
+                        }
+                    }
+                    c.setCustomName(Component.literal(tagged(o.key) ? "Verstecktes Lager" : "Vorratskiste").withStyle(ChatFormatting.GOLD));
+                });
+                o.pos.add(at.immutable());
+            }
+            case "rescue" -> {
+                Villager v = EntityType.VILLAGER.create(arena);
+                if (v == null) {
+                    return;
+                }
+                v.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
+                v.setVillagerData(v.getVillagerData().setProfession(professionOf(o.key, rnd)).setLevel(2));
+                v.setNoAi(true);
+                v.setInvulnerable(true);
+                v.setPersistenceRequired();
+                v.setCustomName(Component.literal(unitName(o.key)).withStyle(ChatFormatting.AQUA));
+                v.setCustomNameVisible(true);
+                v.addTag("dq_captive");
+                v.getPersistentData().putString(RUN, st.runId);
+                v.getPersistentData().putString("dq_role", Campaign.roleFor(arena.getServer(), st, o.key, rnd));
+                arena.addFreshEntity(v);
+                o.ids.add(v.getUUID());
+                o.pos.add(at.immutable());
+            }
+            case "hunt" -> {
+                Mob m = Threats.create(arena, huntGuard(o.key, st), at, false);
+                if (m != null) {
+                    m.addTag("dq_target");
+                    m.getPersistentData().putString(RUN, st.runId);
+                    m.setCustomName(Component.literal("Ziel: " + nameOf(o.key)).withStyle(ChatFormatting.DARK_RED));
+                    m.setCustomNameVisible(true);
+                    arena.addFreshEntity(m);
+                    o.ids.add(m.getUUID());
+                    o.pos.add(at.immutable());
+                }
+            }
+            case "investigate", "activate" -> {
+                arena.setBlock(at, Blocks.LECTERN.defaultBlockState(), 2);
+                o.pos.add(at.immutable());
+            }
+            case "destroy" -> {
+                arena.setBlock(at, o.key.equals("nests") ? Blocks.COBWEB.defaultBlockState() : Blocks.BARREL.defaultBlockState(), 2);
+                o.pos.add(at.immutable());
+            }
+            case "defend" -> {
+                arena.setBlock(at, Blocks.CAULDRON.defaultBlockState(), 2);
+                o.pos.add(at.immutable());
+            }
+            default -> { }
+        }
+    }
+
+    private static void chest(ServerLevel arena, BlockPos at, java.util.function.Consumer<ChestBlockEntity> fill) {
+        arena.setBlock(at, Blocks.CHEST.defaultBlockState(), 2);
+        if (arena.getBlockEntity(at) instanceof ChestBlockEntity c) {
+            fill.accept(c);
+        }
+    }
+
+    private static String unitName(String key) {
+        return switch (key) {
+            case "worker" -> "Eingeschlossener Bergmann";
+            case "brewer" -> "Gefangener Brauer";
+            case "patient" -> "Kranker";
+            case "witness" -> "Zeuge";
+            case "survivor" -> "Überlebender";
+            case "resident" -> "Bewohner";
+            default -> "Gefangener";
+        };
+    }
+
+    private static VillagerProfession professionOf(String key, Random rnd) {
+        return switch (key) {
+            case "worker" -> VillagerProfession.TOOLSMITH;
+            case "brewer" -> VillagerProfession.CLERIC;
+            case "patient" -> VillagerProfession.NITWIT;
+            default -> List.of(VillagerProfession.FARMER, VillagerProfession.SHEPHERD, VillagerProfession.LIBRARIAN, VillagerProfession.MASON, VillagerProfession.FISHERMAN).get(rnd.nextInt(5));
+        };
+    }
+
+    /** The marked creature of a hunt: a stronger version of what the site's table names. */
+    private static Threats.Guard huntGuard(String key, Missions.Run st) {
+        return switch (key) {
+            case "captain" -> new Threats.Guard("minecraft:pillager", 1, 2.2, 1.1, List.of("minecraft:resistance:0")).withName("Hauptmann")
+                    .withAbilities(Threats.ab("alert", "radius", 30), Threats.ab("defend", "radius", 30));
+            case "brood" -> new Threats.Guard("minecraft:spider", 1, 2.5, 1.0, List.of("minecraft:speed:0")).withName("Brutspinne")
+                    .withAbilities(Threats.ab("summon", "type", "minecraft:cave_spider", "count", 2, "every", 300, "max", 4, "range", 18, "delay", 120));
+            case "witch" -> new Threats.Guard("minecraft:witch", 1, 1.6, 1.0, List.of()).withAbilities(Threats.ab("defend", "radius", 20));
+            default -> {
+                String hunt = st.sites.isEmpty() ? "" : Threats.huntOf(st.sites.get(0).id());
+                yield new Threats.Guard(hunt.isEmpty() ? "minecraft:zombie" : hunt, 1, 3.0, 1.15, List.of());
+            }
+        };
+    }
+
+    // ------------------------------------------------------------------ events
+
+    /** Right click on a block: a clue desk, the cauldron. Returns true if it was ours (the vanilla screen is then not opened). */
+    static boolean onUse(ServerPlayer p, Missions.Run st, BlockPos pos) {
+        for (Obj o : st.objectives) {
+            if (!o.pos.contains(pos) || o.done) {
+                continue;
+            }
+            if (o.type.equals("investigate") || o.type.equals("activate")) {
+                o.progress++;
+                p.sendSystemMessage(Component.literal(finding(o.key)).withStyle(ChatFormatting.YELLOW));
+                if (o.progress >= o.count) {
+                    o.done = true;
+                    announce(p, st, o);
+                }
+                st.found.add(o.key);
+                Missions.persist(p, st);
+                return true;
+            }
+            if (o.type.equals("defend") && o.timer == 0) {
+                o.timer = 1;
+                p.sendSystemMessage(Component.literal("Der Kessel brodelt. Halte die Stellung, bis die Probe entnommen ist.").withStyle(ChatFormatting.YELLOW));
+                Missions.persist(p, st);
+                return true;
+            }
+            if (o.type.equals("defend")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** A block was broken: sabotage targets count. */
+    static void onBreak(ServerPlayer p, Missions.Run st, BlockPos pos) {
+        for (Obj o : st.objectives) {
+            if (o.type.equals("destroy") && !o.done && o.pos.remove(pos)) {
+                o.progress++;
+                if (o.progress >= o.count) {
+                    o.done = true;
+                    announce(p, st, o);
+                } else {
+                    p.sendSystemMessage(Component.literal(readable(o.key) + ": " + o.progress + " von " + o.count + " zerstört.").withStyle(ChatFormatting.YELLOW));
+                }
+                Missions.persist(p, st);
+            }
+        }
+    }
+
+    /** A chest of a loot job was opened. */
+    static void onContainer(ServerPlayer p, Missions.Run st, BlockPos pos) {
+        for (Obj o : st.objectives) {
+            if (o.type.equals("recover") && o.pos.contains(pos)) {
+                if (!tagged(o.key) && !o.done) {
+                    o.pos.remove(pos);
+                    o.progress++;
+                    if (o.progress >= o.count) {
+                        o.done = true;
+                        announce(p, st, o);
+                    }
+                }
+                Campaign.maybeWave(p, st, "Verstärkung kommt, jemand hat die Kisten gehört!");
+                Missions.persist(p, st);
+            }
+        }
+    }
+
+    /** A marked creature died. */
+    static void onKill(ServerPlayer p, Missions.Run st, Entity victim) {
+        for (Obj o : st.objectives) {
+            if (o.type.equals("hunt") && !o.done && o.ids.remove(victim.getUUID())) {
+                o.progress++;
+                if (o.progress >= o.count) {
+                    o.done = true;
+                    announce(p, st, o);
+                }
+                Campaign.maybeWave(p, st, "Der Tod des Hauptmanns bleibt nicht unbemerkt: Verstärkung!");
+                Missions.persist(p, st);
+            }
+            if (o.type.equals("rescue") && o.ids.contains(victim.getUUID()) && !o.failed) {
+                o.failed = true;
+                p.sendSystemMessage(Component.literal("✘ " + unitName(o.key) + " ist gestorben. Diese Rettung ist gescheitert.").withStyle(ChatFormatting.RED));
+                Missions.persist(p, st);
+            }
+        }
+    }
+
+    /** Right click on a captive: free it, or tell it to wait or follow. Returns true if it was ours. */
+    static boolean onEntity(ServerPlayer p, Missions.Run st, Entity e) {
+        if (!(e instanceof Villager v) || !v.getTags().contains("dq_captive") || !st.runId.equals(v.getPersistentData().getString(RUN))) {
+            return false;
+        }
+        CompoundTag data = v.getPersistentData();
+        if (!data.getBoolean("dq_free")) {
+            data.putBoolean("dq_free", true);
+            v.setNoAi(false);
+            v.setInvulnerable(false);
+            p.sendSystemMessage(Component.literal("Du hast " + v.getCustomName().getString() + " befreit. Bring " + "ihn/sie zum Rückholstein; ein Rechtsklick lässt ihn warten oder wieder folgen.").withStyle(ChatFormatting.GREEN));
+            Campaign.maybeWave(p, st, "Der Lärm hat Verstärkung gerufen!");
+            Missions.persist(p, st);
+        } else {
+            boolean wait = !data.getBoolean("dq_wait");
+            data.putBoolean("dq_wait", wait);
+            p.sendSystemMessage(Component.literal(v.getCustomName().getString() + (wait ? " wartet hier." : " folgt dir.")).withStyle(ChatFormatting.YELLOW));
+        }
+        return true;
+    }
+
+    private static void announce(ServerPlayer p, Missions.Run st, Obj o) {
+        p.sendSystemMessage(Component.literal("✔ " + label(o)).withStyle(ChatFormatting.GREEN));
+        if (!o.optional && requiredDone(st.objectives)) {
+            p.sendSystemMessage(Component.literal("Alle Aufgaben sind erledigt. Kehre zum Rückholstein zurück und halte dort kurz still.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+            Missions.retarget(p, st);
+        }
+    }
+
+    // ------------------------------------------------------------------ tick
+
+    /** Every tick for every open campaign run: the escort follows, the defence timer runs, the extraction channel counts. */
+    static void tick(MinecraftServer server, long time) {
+        for (Missions.Run st : List.copyOf(Missions.RUNS.values())) {
+            if (st.lead == null && st.recovery == null) {
+                continue;
+            }
+            ServerPlayer p = server.getPlayerList().getPlayer(st.player);
+            ServerLevel arena = server.getLevel(st.key);
+            if (p == null || arena == null || !p.level().dimension().equals(st.key)) {
+                continue;
+            }
+            if (time % 10 == 0) {
+                follow(p, arena, st);
+            }
+            defend(p, arena, st);
+            if (time % 20 == 0) {
+                countEscorts(p, st);
+                refresh(p, st);
+            }
+            channel(p, st);
+        }
+    }
+
+    private static void follow(ServerPlayer p, ServerLevel arena, Missions.Run st) {
+        for (Obj o : st.objectives) {
+            if (!o.type.equals("rescue")) {
+                continue;
+            }
+            for (UUID id : o.ids) {
+                Entity e = arena.getEntity(id);
+                if (!(e instanceof Villager v) || !v.isAlive() || !v.getPersistentData().getBoolean("dq_free") || v.getPersistentData().getBoolean("dq_wait")) {
+                    continue;
+                }
+                double d = v.distanceTo(p);
+                if (d > 22) { // too far, or stuck: a safe place near the player (never through walls, the ground is searched)
+                    BlockPos g = Ground.floor(arena, p.blockPosition().getX() + (arena.random.nextInt(3) - 1) * 2, p.blockPosition().getZ() + 2, p.blockPosition().getY());
+                    if (g != null) {
+                        v.teleportTo(g.getX() + 0.5, g.getY(), g.getZ() + 0.5);
+                        v.getNavigation().stop();
+                    }
+                } else if (d > 3.5) {
+                    v.getNavigation().moveTo(p, 0.75);
+                }
+            }
+        }
+    }
+
+    private static void defend(ServerPlayer p, ServerLevel arena, Missions.Run st) {
+        for (Obj o : st.objectives) {
+            if (!o.type.equals("defend") || o.done || o.timer <= 0 || o.pos.isEmpty()) {
+                continue;
+            }
+            BlockPos c = o.pos.get(0);
+            if (p.distanceToSqr(Vec3.atCenterOf(c)) > 14 * 14) {
+                if (p.tickCount % 40 == 0) {
+                    dev.deutschquest.Msg.actionbar(p, Component.literal("Zurück zum Kessel! Der Fortschritt ruht.").withStyle(ChatFormatting.RED));
+                }
+                continue;
+            }
+            o.timer++;
+            int total = 600;
+            if (o.timer % 20 == 0) {
+                dev.deutschquest.Msg.actionbar(p, Component.literal("Kessel halten: " + Math.min(100, o.timer * 100 / total) + " %").withStyle(ChatFormatting.AQUA));
+            }
+            if (o.waves < 2 && o.timer >= total * (o.waves + 1) / 3) {
+                o.waves++;
+                Campaign.wave(p, arena, st, 2 + arena.random.nextInt(3), "Etwas nähert sich dem Kessel!");
+            }
+            if (o.timer >= total) {
+                o.done = true;
+                o.progress = 1;
+                announce(p, st, o);
+                Missions.persist(p, st);
+            }
+        }
+    }
+
+    /** Recomputes what the inventory says (marked items carried, escort alive) and tells the player when it changes. */
+    private static void refresh(ServerPlayer p, Missions.Run st) {
+        boolean changed = false;
+        for (Obj o : st.objectives) {
+            if (o.type.equals("recover") && o.key.equals("recovery")) {
+                o.progress = Recoveries.carriedCount(p);
+                continue;
+            }
+            if (o.type.equals("recover") && tagged(o.key)) {
+                int n = Math.min(o.count, carriedCount(p, st.runId, o.key));
+                boolean done = n >= o.count;
+                if (n != o.progress || done != o.done) {
+                    if (done && !o.done) {
+                        announce(p, st, o);
+                    } else if (n > o.progress) {
+                        p.sendSystemMessage(Component.literal(nameOf(o.key) + ": " + n + " von " + o.count + " bei dir.").withStyle(ChatFormatting.YELLOW));
+                    } else if (n < o.progress) {
+                        p.sendSystemMessage(Component.literal(nameOf(o.key) + " ist nicht mehr bei dir.").withStyle(ChatFormatting.RED));
+                    }
+                    o.progress = n;
+                    o.done = done;
+                    changed = true;
+                }
+            }
+        }
+        if (changed) {
+            Missions.persist(p, st);
+        }
+    }
+
+    // ------------------------------------------------------------------ the extraction stone
+
+    /** Starts the extraction channel: four seconds of standing still beside the stone (shorter in a test world). */
+    static void startChannel(ServerPlayer p, Missions.Run st, Missions.End how) {
+        if (st.channel > 0) {
+            return;
+        }
+        st.channel = TestMode.on() ? 20 : 80;
+        st.channelHow = how;
+        st.channelAt = p.position();
+        st.channelHealth = p.getHealth();
+        p.sendSystemMessage(Component.literal("Rückholung läuft. Bleib stehen und lass dich nicht treffen.").withStyle(ChatFormatting.AQUA));
+    }
+
+    private static void channel(ServerPlayer p, Missions.Run st) {
+        if (st.channel <= 0) {
+            return;
+        }
+        boolean moved = p.position().distanceToSqr(st.channelAt) > 0.6 * 0.6;
+        boolean hurt = p.getHealth() < st.channelHealth - 0.01f || p.hurtTime > 0;
+        if (moved || hurt) {
+            st.channel = 0;
+            dev.deutschquest.Msg.actionbar(p, Component.literal(hurt ? "Rückholung abgebrochen: Du wurdest getroffen." : "Rückholung abgebrochen: Du hast dich bewegt.").withStyle(ChatFormatting.RED));
+            return;
+        }
+        st.channelHealth = Math.max(st.channelHealth, p.getHealth());
+        st.channel--;
+        if (st.channel % 20 == 0 && st.channel > 0) {
+            dev.deutschquest.Msg.actionbar(p, Component.literal("Rückholung … " + (st.channel / 20) + " s").withStyle(ChatFormatting.AQUA));
+        }
+        if (st.channel == 0) {
+            Missions.End how = st.channelHow;
+            if (how == Missions.End.SUCCESS && !verify(p, st)) {
+                how = Missions.End.ABORT; // something was lost on the way
+            }
+            Missions.end(p, how);
+        }
+    }
+
+    /** The server's check at extraction: everything required is really there. */
+    static boolean verify(ServerPlayer p, Missions.Run st) {
+        countEscorts(p, st);
+        refresh(p, st);
+        for (Obj o : st.objectives) {
+            if (o.optional || o.type.equals("extract")) {
+                continue;
+            }
+            if (!o.done) {
+                return false;
+            }
+            if (o.type.equals("rescue") && escorted(p, st, o) < o.count) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** How many captives of this job are alive, freed and beside the stone. */
+    static int escorted(ServerPlayer p, Missions.Run st, Obj o) {
+        ServerLevel arena = p.server.getLevel(st.key);
+        if (arena == null) {
+            return 0;
+        }
+        int n = 0;
+        for (UUID id : o.ids) {
+            Entity e = arena.getEntity(id);
+            if (e instanceof Villager v && v.isAlive() && v.getPersistentData().getBoolean("dq_free") && v.blockPosition().distSqr(st.extract) <= 12 * 12) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** Rescue jobs are only complete when the escort stands beside the stone: this counts them, for the status list and the check. */
+    static void countEscorts(ServerPlayer p, Missions.Run st) {
+        for (Obj o : st.objectives) {
+            if (o.type.equals("rescue")) {
+                int n = escorted(p, st, o);
+                boolean was = o.done;
+                o.progress = n;
+                o.done = n >= o.count;
+                if (o.done && !was) {
+                    announce(p, st, o);
+                }
+            }
+        }
+    }
+
+    /** The jobs as lines for a panel: done, open, failed. */
+    static List<Component> status(ServerPlayer p, Missions.Run st) {
+        countEscorts(p, st);
+        refresh(p, st);
+        List<Component> out = new ArrayList<>();
+        for (Obj o : st.objectives) {
+            if (o.type.equals("extract")) {
+                continue;
+            }
+            String mark = o.failed ? "✘ " : o.done ? "✔ " : "○ ";
+            ChatFormatting c = o.failed ? ChatFormatting.RED : o.done ? ChatFormatting.GREEN : ChatFormatting.WHITE;
+            String progress = !o.done && o.count > 1 ? "  (" + o.progress + "/" + o.count + ")" : "";
+            out.add(Component.literal(mark + label(o) + (o.optional ? "  · freiwillig" : "") + progress).withStyle(c));
+        }
+        return out;
+    }
+
+    static Set<String> keysOf(Missions.Run st) {
+        Set<String> s = new HashSet<>();
+        st.objectives.forEach(o -> s.add(o.type + ":" + o.key));
+        return s;
+    }
+
+    static void log(String what) {
+        DeutschQuest.LOGGER.info("[campaign] {}", what);
+    }
+}

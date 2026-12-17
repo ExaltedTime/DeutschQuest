@@ -1,0 +1,89 @@
+{
+ "id": "witch",
+ "title": "Die verschwundene Rezeptur",
+ "kind": "structure",
+ "minCampTier": 1,
+ "realm": "overworld",
+ "danger": 1,
+ "sites": [
+  "minecraft:swamp_hut"
+ ],
+ "story": "Eine Hexenhütte ist besetzt, nach einem missglückten Versuch verlassen, oder sie hält einen gefangenen Trankbrauer fest.",
+ "horror": "Auf dem Tisch liegt eine Rezeptur mit einem Datum, das noch nicht gekommen ist.",
+ "threat": "witch_hut",
+ "reward": "witch_goods",
+ "variants": [
+  {
+   "id": "recipe",
+   "title": "Rezeptur sichern",
+   "weight": 45,
+   "objectives": [
+    "recover:recipe:1",
+    "extract"
+   ],
+   "optional": [
+    "hunt:witch:1",
+    "recover:mushrooms:3"
+   ],
+   "grants": [
+    "alchemy_clue"
+   ],
+   "story": "Bring die markierte Rezeptur zum Rückholstein.",
+   "horror": ""
+  },
+  {
+   "id": "captive",
+   "title": "Gefangener Brauer",
+   "weight": 30,
+   "objectives": [
+    "rescue:brewer:1",
+    "extract"
+   ],
+   "optional": [
+    "hunt:witch:1"
+   ],
+   "grants": [
+    "contact",
+    "alchemy_clue"
+   ],
+   "story": "Befreie den gefangenen Trankbrauer.",
+   "horror": ""
+  },
+  {
+   "id": "hold",
+   "title": "Kessel halten",
+   "weight": 25,
+   "objectives": [
+    "defend:cauldron:1",
+    "recover:specimen:1",
+    "extract"
+   ],
+   "optional": [
+    "hunt:witch:1"
+   ],
+   "grants": [
+    "alchemy_clue"
+   ],
+   "story": "Halte den Kessel, bis die Probe entnommen ist, und bring sie mit.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "igloo",
+   "chance": 40,
+   "clue": "Ein Brief verweist auf einen Alchemisten im Schnee."
+  },
+  {
+   "family": "outpost",
+   "chance": 25,
+   "clue": "Der Brief ist mit dem Siegel der Plünderer versehen."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": [
+   "alchemist"
+  ]
+ }
+}

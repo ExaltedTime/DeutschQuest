@@ -29,6 +29,7 @@ public class DeutschQuest {
     public DeutschQuest() {
         DqConfig.register();
         ITEMS.register("coin", () -> new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties()));
+        ITEMS.register("blueprint", () -> new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties().stacksTo(1)));
         ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
         GENERATORS.register("arena", () -> dev.deutschquest.rogue.ArenaGenerator.CODEC);
         GENERATORS.register(FMLJavaModLoadingContext.get().getModEventBus());

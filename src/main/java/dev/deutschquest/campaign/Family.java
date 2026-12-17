@@ -1,0 +1,142 @@
+package dev.deutschquest.campaign;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * One kind of expedition ("Dorf", "Mine", "Vorposten", "Erkundung" ...), read from {@code data/deutschquest/missions/}. A family says why a site exists
+ * (its story), which variants it can have (with weights), what each variant asks for and what finishing it grants. A lead picks one variant once, from its seed.
+ */
+public record Family(String id, String title, String kind, int minTier, String realm, int danger, List<String> sites, List<Variant> variants, List<Poi> pois,
+        List<Unlock> unlocks, List<String> guaranteedClues, List<String> optionalClues, String story, String horror, String threat, String reward, String region) {
+
+    public static final String STRUCTURE = "structure";
+    public static final String EXPLORE = "explore";
+
+    /** What the player has to do (or may do on the side), as written in the data file: {@code type:key:count}. */
+    public record Obj(String type, String key, int count) {
+        public static final List<String> TYPES = List.of("recover", "rescue", "hunt", "investigate", "destroy", "activate", "defend", "extract");
+
+        public static Obj parse(String s) {
+            String[] p = s.split(":");
+            if (p.length < 1 || !TYPES.contains(p[0])) {
+                throw new IllegalArgumentException("unknown objective '" + s + "'");
+            }
+            String key = p.length > 1 ? p[1] : "";
+            int count = 1;
+            if (p.length > 2) {
+                count = Integer.parseInt(p[2]);
+            }
+            if (count < 1 || count > 16) {
+                throw new IllegalArgumentException("count out of range in '" + s + "'");
+            }
+            return new Obj(p[0], key, count);
+        }
+
+        @Override
+        public String toString() {
+            return type + ":" + key + ":" + count;
+        }
+    }
+
+    public record Variant(String id, String title, int weight, List<Obj> required, List<Obj> optional, List<String> grants, String story, String horror) {}
+
+    /** A point of interest inside an exploration region. */
+    public record Poi(String id, String site, int weight, String role, String reward) {}
+
+    /** What finishing a lead of this family can reveal: a new lead of {@code family}, with a chance in percent. */
+    public record Unlock(String family, int chance, String clue, boolean needsMissing) {}
+
+    public Variant variant(String id) {
+        for (Variant v : variants) {
+            if (v.id().equals(id)) {
+                return v;
+            }
+        }
+        return variants.get(0);
+    }
+
+    /** Picks a variant by weight with the given generator (a lead uses the one made from its own seed, so reopening a menu cannot change the pick). */
+    public Variant pick(Random rnd) {
+        int total = 0;
+        for (Variant v : variants) {
+            total += Math.max(0, v.weight());
+        }
+        if (total <= 0) {
+            return variants.get(0);
+        }
+        int roll = rnd.nextInt(total);
+        for (Variant v : variants) {
+            roll -= Math.max(0, v.weight());
+            if (roll < 0) {
+                return v;
+            }
+        }
+        return variants.get(variants.size() - 1);
+    }
+
+    /** True if some variant of this family grants the flag (or a point of interest of an exploration does). */
+    public boolean canGrant(String flag) {
+        for (Variant v : variants) {
+            if (v.grants().contains(flag) || v.grants().contains(flag + "_if_missing")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isExplore() {
+        return EXPLORE.equals(kind);
+    }
+
+    /** Problems with the data (empty if it is sound): used by the loader and by a test. */
+    public List<String> problems() {
+        List<String> out = new ArrayList<>();
+        if (id.isBlank()) {
+            out.add("no id");
+        }
+        if (!STRUCTURE.equals(kind) && !EXPLORE.equals(kind)) {
+            out.add(id + ": kind must be structure or explore");
+        }
+        if (minTier < 1 || minTier > 9) {
+            out.add(id + ": minCampTier out of range");
+        }
+        if (variants.isEmpty()) {
+            out.add(id + ": no variants");
+        }
+        int total = 0;
+        for (Variant v : variants) {
+            if (v.weight() < 0) {
+                out.add(id + "/" + v.id() + ": negative weight");
+            }
+            total += Math.max(0, v.weight());
+            boolean extract = false;
+            for (Obj o : v.required()) {
+                extract |= o.type().equals("extract");
+            }
+            if (!extract) {
+                out.add(id + "/" + v.id() + ": every variant needs an extract objective");
+            }
+            if (v.required().size() < 2) {
+                out.add(id + "/" + v.id() + ": needs a task besides extraction");
+            }
+        }
+        if (total <= 0) {
+            out.add(id + ": all weights are zero");
+        }
+        if (isExplore()) {
+            if (pois.size() < 2) {
+                out.add(id + ": an exploration needs at least two points of interest to choose from");
+            }
+        } else if (sites.isEmpty()) {
+            out.add(id + ": no structure sites");
+        }
+        for (Unlock u : unlocks) {
+            if (u.chance() < 0 || u.chance() > 100) {
+                out.add(id + ": unlock chance out of range");
+            }
+        }
+        return out;
+    }
+}

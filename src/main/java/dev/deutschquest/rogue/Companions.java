@@ -104,7 +104,7 @@ public final class Companions {
         net.minecraft.server.level.ServerLevel camp = Camp.level(server);
         RogueData d = RogueData.get(server);
         net.minecraft.core.BlockPos at = d.stations.get(Camp.KENNEL);
-        if (camp == null || camp.players().isEmpty() || at == null || d.tier < 3 || !camp.isLoaded(at)) {
+        if (camp == null || camp.players().isEmpty() || at == null || d.tier < 3 || !camp.isLoaded(at) || !(TestMode.on() || d.campaign.residents.contains("handler"))) {
             return;
         }
         java.util.List<net.minecraft.world.entity.npc.Villager> there = camp.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(at).inflate(4), e -> e.getTags().contains(HANDLER_TAG));

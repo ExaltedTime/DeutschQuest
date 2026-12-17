@@ -32,19 +32,24 @@ public final class ArenaGenerator extends NoiseBasedChunkGenerator {
     /** Every arena generator that exists (one per expedition dimension: the Overworld, the Nether and the End arena), so that all plans can be dropped at once. */
     private static final java.util.Set<ArenaGenerator> ALL = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
 
-    private volatile Plan plan;
+    private volatile java.util.List<Plan> plans = java.util.List.of();
 
     /** Sets the plan of this arena's generator (null for none). Other generators are not touched: each dimension has its own. */
     public static void plan(ChunkGenerator generator, Plan p) {
+        plans(generator, p == null ? java.util.List.of() : java.util.List.of(p));
+    }
+
+    /** Several structures at once (an exploration has up to four points of interest). */
+    public static void plans(ChunkGenerator generator, java.util.List<Plan> list) {
         if (generator instanceof ArenaGenerator a) {
-            a.plan = p;
+            a.plans = java.util.List.copyOf(list);
         }
     }
 
     /** Drops the plans of all arenas. */
     public static void clearAll() {
         synchronized (ALL) {
-            ALL.forEach(a -> a.plan = null);
+            ALL.forEach(a -> a.plans = java.util.List.of());
         }
     }
 
@@ -60,9 +65,10 @@ public final class ArenaGenerator extends NoiseBasedChunkGenerator {
 
     @Override
     public void createStructures(RegistryAccess access, ChunkGeneratorStructureState state, StructureManager manager, ChunkAccess chunk, StructureTemplateManager templates) {
-        Plan p = this.plan;
-        if (p != null && chunk.getPos().equals(p.start().getChunkPos())) {
-            chunk.setStartForStructure(p.structure(), p.start());
+        for (Plan p : this.plans) {
+            if (chunk.getPos().equals(p.start().getChunkPos())) {
+                chunk.setStartForStructure(p.structure(), p.start());
+            }
         }
     }
 }

@@ -1,0 +1,35 @@
+{
+ "id": "mansion",
+ "title": "Das Waldanwesen",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:mansion"
+ ],
+ "story": "Ein Hinweis, mehr nicht: Dort soll das Zentrum der Plünderer liegen.",
+ "horror": "",
+ "threat": "mansion_tier2",
+ "reward": "raider_supplies",
+ "variants": [
+  {
+   "id": "main",
+   "title": "Das Anwesen",
+   "weight": 1,
+   "objectives": [
+    "hunt:target:1",
+    "extract"
+   ],
+   "optional": [],
+   "grants": [],
+   "story": "Wird später freigeschaltet.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

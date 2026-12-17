@@ -1,0 +1,101 @@
+{
+ "id": "explore_forest",
+ "title": "Wald und Taiga",
+ "kind": "explore",
+ "minCampTier": 1,
+ "realm": "overworld",
+ "danger": 1,
+ "sites": [],
+ "region": "forest",
+ "story": "Ein weites Waldgebiet mit verstreuten Spuren: verlassene Vorräte, ein Lager am Dorfrand, eine Portalruine.",
+ "horror": "Die Spuren eines Karrens enden mitten im Wald.",
+ "threat": "explore_forest",
+ "reward": "forest_supplies",
+ "pois": [
+  {
+   "id": "cache",
+   "site": "minecraft:ruined_portal",
+   "weight": 2,
+   "role": "loot",
+   "reward": "forest_supplies"
+  },
+  {
+   "id": "village",
+   "site": "minecraft:village_taiga",
+   "weight": 2,
+   "role": "clue",
+   "reward": "forest_supplies"
+  },
+  {
+   "id": "village_plains",
+   "site": "minecraft:village_plains",
+   "weight": 1,
+   "role": "clue",
+   "reward": "forest_supplies"
+  },
+  {
+   "id": "mine",
+   "site": "minecraft:mineshaft",
+   "weight": 1,
+   "role": "clue",
+   "reward": "mine_ore"
+  }
+ ],
+ "variants": [
+  {
+   "id": "survey",
+   "title": "Erkundung",
+   "weight": 70,
+   "objectives": [
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2",
+    "rescue:witness:1"
+   ],
+   "grants": [],
+   "story": "Finde den Hinweis in der Gegend und kehre zurück.",
+   "horror": ""
+  },
+  {
+   "id": "salvage",
+   "title": "Bergung",
+   "weight": 30,
+   "objectives": [
+    "recover:cache:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "rescue:witness:1"
+   ],
+   "grants": [],
+   "story": "Bring den markierten Vorrat zurück und finde den Hinweis.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "village",
+   "chance": 100,
+   "clue": "Ein verlassener Karren und eine zerrissene Karte deuten auf eine Siedlung in der Nähe."
+  },
+  {
+   "family": "mine",
+   "chance": 50,
+   "clue": "Auf der Karte ist ein Stollen eingezeichnet."
+  },
+  {
+   "family": "witch",
+   "chance": 25,
+   "clue": "Spuren führen in den Sumpf."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": [
+   "witness"
+  ]
+ }
+}

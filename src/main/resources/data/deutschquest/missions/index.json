@@ -1,0 +1,16 @@
+{
+ "families": [
+  "village.json",
+  "mine.json",
+  "witch.json",
+  "igloo.json",
+  "outpost.json",
+  "mansion.json",
+  "temple.json",
+  "explore_forest.json",
+  "explore_plains.json",
+  "explore_coast.json",
+  "explore_snow.json",
+  "explore_desert.json"
+ ]
+}

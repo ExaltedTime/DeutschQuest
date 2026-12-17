@@ -1,0 +1,400 @@
+{
+ "forest_supplies": {
+  "rolls": 4,
+  "rare": 12,
+  "entries": [
+   {
+    "item": "minecraft:oak_log",
+    "min": 8,
+    "max": 16,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:cooked_beef",
+    "min": 4,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:cobblestone",
+    "min": 16,
+    "max": 32,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:leather",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:arrow",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:protection:1"
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:efficiency:1"
+   },
+   {
+    "item": "minecraft:chainmail_chestplate",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "village_goods": {
+  "rolls": 4,
+  "rare": 12,
+  "entries": [
+   {
+    "item": "minecraft:bread",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:oak_log",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 4,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:leather_chestplate",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:arrow",
+    "min": 8,
+    "max": 16,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:unbreaking:1"
+   },
+   {
+    "item": "minecraft:iron_chestplate",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "mine_ore": {
+  "rolls": 4,
+  "rare": 15,
+  "entries": [
+   {
+    "item": "minecraft:coal",
+    "min": 8,
+    "max": 16,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 6,
+    "max": 12,
+    "weight": 4
+   },
+   {
+    "item": "minecraft:rail",
+    "min": 6,
+    "max": 12,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:torch",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:iron_pickaxe",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 2,
+    "max": 5,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:efficiency:1"
+   }
+  ]
+ },
+ "witch_goods": {
+  "rolls": 4,
+  "rare": 10,
+  "entries": [
+   {
+    "item": "minecraft:redstone",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:sugar",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:glass_bottle",
+    "min": 4,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:red_mushroom",
+    "min": 3,
+    "max": 6,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:brown_mushroom",
+    "min": 3,
+    "max": 6,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:glowstone_dust",
+    "min": 2,
+    "max": 5,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:unbreaking:1"
+   }
+  ]
+ },
+ "snow_minerals": {
+  "rolls": 4,
+  "rare": 12,
+  "entries": [
+   {
+    "item": "minecraft:coal",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 3,
+    "max": 6,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:cooked_cod",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:snowball",
+    "min": 8,
+    "max": 16,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:lapis_lazuli",
+    "min": 4,
+    "max": 8,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:protection:1"
+   }
+  ]
+ },
+ "coast_cargo": {
+  "rolls": 4,
+  "rare": 15,
+  "entries": [
+   {
+    "item": "minecraft:cooked_salmon",
+    "min": 4,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:gold_nugget",
+    "min": 6,
+    "max": 14,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:paper",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:iron_nugget",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 2,
+    "max": 4,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:respiration:1"
+   }
+  ]
+ },
+ "desert_metals": {
+  "rolls": 4,
+  "rare": 12,
+  "entries": [
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 2,
+    "max": 5,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 3,
+    "max": 6,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:bread",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:sandstone",
+    "min": 16,
+    "max": 32,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:sharpness:1"
+   }
+  ]
+ },
+ "raider_supplies": {
+  "rolls": 5,
+  "rare": 18,
+  "entries": [
+   {
+    "item": "minecraft:arrow",
+    "min": 12,
+    "max": 24,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:crossbow",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_sword",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:bread",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:power:1"
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:sharpness:1"
+   },
+   {
+    "item": "minecraft:iron_chestplate",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ }
+}

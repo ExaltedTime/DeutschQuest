@@ -1,0 +1,70 @@
+{
+ "id": "igloo",
+ "title": "Der letzte Versuch",
+ "kind": "structure",
+ "minCampTier": 1,
+ "realm": "overworld",
+ "danger": 1,
+ "sites": [
+  "minecraft:igloo"
+ ],
+ "story": "Ein Iglu, in dem jemand geforscht hat. Findest du Notizen oder hilfst du einem Kranken? Ohne Keller wird eine sichtbare Forschungsstelle in der Nähe genutzt.",
+ "horror": "Das Tagebuch eines Patienten nennt Daten, die den anderen Aufzeichnungen widersprechen.",
+ "threat": "igloo_lab",
+ "reward": "snow_minerals",
+ "variants": [
+  {
+   "id": "notes",
+   "title": "Notizen bergen",
+   "weight": 55,
+   "objectives": [
+    "recover:notes:2",
+    "extract"
+   ],
+   "optional": [
+    "recover:diary:1"
+   ],
+   "grants": [
+    "alchemy_clue"
+   ],
+   "story": "Bring die Forschungsnotizen zurück.",
+   "horror": ""
+  },
+  {
+   "id": "patient",
+   "title": "Kranker Gefangener",
+   "weight": 45,
+   "objectives": [
+    "rescue:patient:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:diary:1"
+   ],
+   "grants": [
+    "contact",
+    "alchemy_clue"
+   ],
+   "story": "Hilf dem Kranken zum Rückholstein.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "village",
+   "chance": 40,
+   "clue": "Ein Name im Tagebuch führt zu einer Siedlung."
+  },
+  {
+   "family": "mine",
+   "chance": 30,
+   "clue": "Eine Karte zeigt Stollen unter den Hügeln."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": [
+   "alchemist"
+  ]
+ }
+}

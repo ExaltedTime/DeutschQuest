@@ -39,6 +39,7 @@ public final class RogueEvents {
             Hall.noBeacon();
             TestMode.init(e.getServer(), RogueData.get(e.getServer()));
             Camp.ensure(e.getServer());
+            Campaign.ensure(e.getServer());
         } catch (RuntimeException ex) {
             DeutschQuest.LOGGER.error("[rogue] the camp could not be set up", ex);
         }
@@ -129,7 +130,7 @@ public final class RogueEvents {
                 p.clearFire();
                 Camp.teleportHome(p);
             }
-        } else if (e.getEntity().getTags().contains("dq_target")) {
+        } else if (e.getEntity().getTags().contains("dq_target") || e.getEntity().getTags().contains("dq_captive")) {
             Missions.onKill(null, e.getEntity());
         }
     }
@@ -146,6 +147,11 @@ public final class RogueEvents {
             }
         } else if (Dims.isRun(p.level().dimension())) {
             if (Missions.onExtractionClick(p, e.getPos())) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                return;
+            }
+            if (Missions.onUse(p, e.getPos())) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 return;
@@ -199,8 +205,20 @@ public final class RogueEvents {
         }
     }
 
+    /** A captive of an expedition: a right click frees it, or tells it to wait or follow (and the villager's own trading stays closed). */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void captive(PlayerInteractEvent.EntityInteract e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getHand() == InteractionHand.MAIN_HAND && Dims.isRun(p.level().dimension()) && Missions.onEntity(p, e.getTarget())) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+        }
+    }
+
     @SubscribeEvent
     public void breakBlock(BlockEvent.BreakEvent e) {
+        if (e.getPlayer() instanceof ServerPlayer bp && Dims.isRun(bp.level().dimension())) {
+            Missions.onBreak(bp, e.getPos());
+        }
         if (e.getPlayer() instanceof ServerPlayer p && Dims.isRun(p.level().dimension()) && Missions.isExtractionBlock(e.getPos())) {
             e.setCanceled(true);
             dev.deutschquest.Msg.actionbarAlways(p, Component.literal("Der Rückholstein lässt sich nicht abbauen.").withStyle(ChatFormatting.YELLOW));
@@ -351,6 +369,7 @@ public final class RogueEvents {
         if (e.phase == TickEvent.Phase.END) {
             Gallery.tick(e.getServer());
             Dims.enforce(e.getServer()); // every tick: the wall must hold the moment something carries a player past it
+            Objectives.tick(e.getServer(), tick);
             if (tick % 5 == 4) {
                 Labels.fit(e.getServer());
             }

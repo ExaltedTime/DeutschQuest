@@ -529,24 +529,34 @@ public final class Threats {
 
     // ------------------------------------------------------------------ what may spawn
 
-    /** The open run: where its structure is and which creatures that structure spawns by itself. */
-    private static volatile BoundingBox box;
+    /** The open run: where its structures are and which creatures those structures spawn by themselves. */
+    private static volatile List<BoundingBox> boxes = List.of();
     private static volatile Set<EntityType<?>> natives = Set.of();
 
     /** Called when a mission is set up or taken up again: remembers the structure's box and its own spawns. */
     public static void begin(Structure structure, BoundingBox where, String structureId) {
+        beginAll(List.<Object[]>of(new Object[] {structure, where, structureId}));
+    }
+
+    /** The same for an exploration with several structures: each entry is {Structure, BoundingBox, String id}. */
+    public static void beginAll(List<Object[]> sites) {
         Set<EntityType<?>> set = new HashSet<>();
-        if (plan(structureId).natives()) {
-            for (var o : structure.spawnOverrides().values()) {
-                o.spawns().unwrap().forEach(d -> set.add(d.type));
+        List<BoundingBox> all = new ArrayList<>();
+        for (Object[] s : sites) {
+            Structure structure = (Structure) s[0];
+            if (plan((String) s[2]).natives()) {
+                for (var o : structure.spawnOverrides().values()) {
+                    o.spawns().unwrap().forEach(d -> set.add(d.type));
+                }
             }
+            all.add((BoundingBox) s[1]);
         }
         natives = set;
-        box = where;
+        boxes = all;
     }
 
     public static void end() {
-        box = null;
+        boxes = List.of();
         natives = Set.of();
         Abilities.clear();
     }
@@ -566,9 +576,13 @@ public final class Threats {
         if (!(m instanceof Enemy) || !byItself(type)) {
             return false;
         }
-        BoundingBox b = box;
-        if (b != null && (type == MobSpawnType.NATURAL || type == MobSpawnType.CHUNK_GENERATION) && natives.contains(m.getType()) && b.isInside(BlockPos.containing(x, y, z))) {
-            return false;
+        if ((type == MobSpawnType.NATURAL || type == MobSpawnType.CHUNK_GENERATION) && natives.contains(m.getType())) {
+            BlockPos at = BlockPos.containing(x, y, z);
+            for (BoundingBox b : boxes) {
+                if (b.isInside(at)) {
+                    return false;
+                }
+            }
         }
         return true;
     }
@@ -674,7 +688,31 @@ public final class Threats {
      * placed. {@code spots} are the standable places found by the caller, nearest the middle first.
      */
     public static int place(ServerLevel level, String structureId, int tier, List<BlockPos> spots) {
-        Plan plan = plan(structureId);
+        return place(level, plan(structureId), tier, spots);
+    }
+
+    /** The guards made by the last {@link #place}, so that a caller can hand something to them. */
+    static final List<Mob> lastGuards = new ArrayList<>();
+
+    /** A plan with its counts, health and damage changed (the campaign's variants and a recovery make a structure's table easier or harder). */
+    static Plan scaled(Plan p, double count, double health, double damage) {
+        List<Guard> guards = new ArrayList<>();
+        for (Guard g : p.guards()) {
+            guards.add(scaled(g, count, health, damage));
+        }
+        List<Wild> wild = new ArrayList<>();
+        for (Wild w : p.wild()) {
+            wild.add(new Wild(scaled(w.mob(), count, health, damage), w.groups(), w.from(), w.to()));
+        }
+        return new Plan(p.hunt(), p.natives(), guards, wild);
+    }
+
+    private static Guard scaled(Guard g, double count, double health, double damage) {
+        return new Guard(g.type(), Math.max(1, (int) Math.round(g.count() * count)), g.health() * health, g.damage() * damage, g.effects(), g.attributes(), g.equipment(), g.nbt(), g.name(), g.drops(), g.loot(), g.abilities());
+    }
+
+    public static int place(ServerLevel level, Plan plan, int tier, List<BlockPos> spots) {
+        lastGuards.clear();
         int placed = 0;
         int next = 0;
         for (Guard gd : plan.guards()) {
@@ -687,6 +725,7 @@ public final class Threats {
                     break;
                 }
                 level.addFreshEntity(m);
+                lastGuards.add(m);
                 placed++;
             }
         }
@@ -701,8 +740,11 @@ public final class Threats {
      * middle, never inside the structure's footprint, never in the outer twelve blocks of the border and never within 28 blocks of where the player lands. Returns how many creatures were placed.
      */
     public static int placeWild(ServerLevel level, String structureId, BoundingBox where, BlockPos center, double half, BlockPos landing) {
-        Plan plan = plan(structureId);
         lastWild.clear();
+        return placeWild(level, plan(structureId), where, center, half, landing);
+    }
+
+    public static int placeWild(ServerLevel level, Plan plan, BoundingBox where, BlockPos center, double half, BlockPos landing) {
         Random rnd = new Random(center.asLong() ^ 0x5DEECE66DL);
         double inner = Math.max(where.getXSpan(), where.getZSpan()) / 2.0 + 10;
         double outer = half - 12;

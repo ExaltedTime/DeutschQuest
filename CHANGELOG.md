@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.0.0 – the campaign: leads replace the board
+* **New campaign layer** (see `docs/CAMPAIGN.md`): the random offer board is gone. Missions are *leads* with variants and objectives (rescue, recover, hunt, investigate, destroy, defend, extract), found from earlier missions and clues. Exploration leads send you into generated regions with several points of interest.
+* **Camp tier 2 is earned**: 32 iron, wood, stone, contact with survivors, the raiders pushed back, and a physical settlement blueprint. No Wissen, no German needed for any tier.
+* **Händler and Tierpfleger must be found** on expeditions (rescue them) before they move into the camp.
+* **Death costs equipment but not progress**: carried items go to escrow and come back through a recovery lead.
+* **German is optional study**: studying a file reveals more about a mission (enemies, terrain, loot, risk); it never changes the difficulty.
+* Journal at the research lectern; new item *Siedlungsbauplan*.
+* **Checked:** compiles, unit tests (campaign model: 12 tests). **Not run:** the game at all (regions, captives, extraction, recovery, panels, resume after quit are untested in play), facility plots are not built.
+
 ## 4.9.0 – enchanted books that look like what they hold
 * Enchanted books are recoloured per enchantment (cover and ribbon from the id and rarity, the clasp shows the mod, a small glyph shows what it is for), and the tooltip says "Für: Schwert · Mod: ...". Client side only, works for modded enchantments. Details in `docs/BOOKS.md`.
 * **Note:** the layer textures are derived from the vanilla book texture (`tools/gen_book_layers.py`). Please check that this is fine for how you distribute the mod.

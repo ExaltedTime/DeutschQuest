@@ -39,7 +39,7 @@ public final class RogueUi {
         switch (st) {
             case Camp.RESEARCH -> openResearch(p, d);
             case Camp.ARMORY -> Loadout.openArmory(p, d);
-            case Camp.BOARD -> openBoard(p, d);
+            case Camp.BOARD -> CampaignUi.openMap(p, d);
             case Camp.UPGRADE -> openUpgrade(p, d);
             case Camp.HALL -> Hall.open(p, d);
             case Camp.KENNEL -> Companions.open(p, d);
@@ -64,7 +64,9 @@ public final class RogueUi {
                 .sub(Ui.aqua("Wissen " + r.wissen + "  ·  " + r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
                 .text(Ui.gray("Hier bereitest du dich vor und wertest aus, was du erlebt hast. Alles geschieht auf Deutsch, und unterwegs stört dich nichts davon. Die Aufträge selbst hängen am Kartentisch daneben."))
                 .card(Ui.icon(Items.FILLED_MAP), Ui.white("Einsatzaufklärung"), Ui.aqua("Akten"),
-                        Ui.gray("Lies die Akte zu einem Ziel und beantworte die Frage. Mehr Aufklärung heißt: Kompass, Vorräte, bessere Belohnung."))
+                        Ui.gray("Studiere die Akte zu einem Ziel auf Deutsch. Jede richtige Antwort verrät mehr über den Einsatz; ohne Deutsch gehst du eben mit weniger Wissen los."))
+                .card(Ui.icon(Items.WRITABLE_BOOK), Ui.white("Journal"), Ui.aqua("Lager"),
+                        Ui.gray("Was dir fürs Ausbauen noch fehlt, wer im Lager lebt und was du über die Ziele weißt."))
                 .card(Ui.icon(Items.ENCHANTED_BOOK), Ui.white("Verzauberungen erforschen"), fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu"),
                         Ui.gray("Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."))
                 .card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
@@ -74,10 +76,11 @@ public final class RogueUi {
         }
         Net.panel(p, pb.button("Schließen", 0).build(), i -> {
             switch (i) {
-                case 0 -> intelMenu(p, d);
-                case 1 -> Enchants.open(p, d);
-                case 2 -> AiSetup.open(p, () -> openResearch(p, d));
-                case 3 -> {
+                case 0 -> CampaignUi.openStudy(p, d, () -> openResearch(p, d));
+                case 1 -> CampaignUi.openJournal(p, d);
+                case 2 -> Enchants.open(p, d);
+                case 3 -> AiSetup.open(p, () -> openResearch(p, d));
+                case 4 -> {
                     if (TestMode.on()) {
                         TestMode.open(p, d);
                     }
@@ -262,7 +265,7 @@ public final class RogueUi {
 
     static List<Cost> costs(int toTier) {
         return switch (toTier) {
-            case 2 -> List.of(new Cost(Items.IRON_INGOT, 32), new Cost(Items.GOLD_INGOT, 12));
+            case 2 -> List.of(); // tier 2 is asked for by Gate (materials by tag, contact, security, blueprint)
             case 3 -> List.of(new Cost(Items.DIAMOND, 8), new Cost(Items.EMERALD, 24));
             case 4 -> List.of(new Cost(Items.NETHERITE_INGOT, 2), new Cost(Items.DIAMOND, 16));
             case 5 -> List.of(new Cost(Items.NETHERITE_INGOT, 4), new Cost(Items.DIAMOND, 32), new Cost(Items.EMERALD, 64));
@@ -271,13 +274,7 @@ public final class RogueUi {
     }
 
     static int wissenCost(int toTier) {
-        return switch (toTier) {
-            case 2 -> 40;
-            case 3 -> 120;
-            case 4 -> 300;
-            case 5 -> 600;
-            default -> 0;
-        };
+        return 0; // the camp's tiers never ask for Wissen: German stays optional
     }
 
     /** One thing a camp tier brings: a picture, a name and what it does. */
@@ -295,11 +292,11 @@ public final class RogueUi {
                 out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 14 Plätze", "Fünf Plätze mehr im Ausrüstungsraum: Du nimmst mehr mit auf Expedition (vorher 9)."));
                 out.add(new Perk(Items.BARREL, "Lagerhalle: bessere Fässer", sss ? "Die Fässer werden zu Sophisticated-Storage-Fässern. Am Lagerbuch kaufst du für Münzen Kupfer-Fässer und Stapel-Upgrades ×2; was in den Fässern liegt, bleibt."
                         : "Sophisticated Storage ist nicht installiert: Die Fässer bleiben, wie sie sind."));
-                out.add(new Perk(Items.EMERALD, "Marktplatz: der Händler zieht ein", "Auf dem Marktplatz im Osten eröffnet der Händler seinen Stand: Er kauft deine Beute und verkauft Vorräte, auch Gold, Goldäpfel und Heiltränke."));
-                out.add(new Perk(Items.FILLED_MAP, "Aufträge bis Gefahrenstufe 3", "Die Einsatztafel zeigt gefährlichere Ziele, mit besserer Beute."));
+                out.add(new Perk(Items.EMERALD, "Marktplatz für den Händler", "Der Marktplatz im Osten steht bereit. Der Händler zieht ein, sobald du ihn auf einer Expedition gefunden hast: Er kauft deine Beute und verkauft Vorräte, auch Gold, Goldäpfel und Heiltränke."));
+                out.add(new Perk(Items.FILLED_MAP, "Neue Spuren", "Der Einsatzkartentisch zeigt Hinweise auf gefährlichere Ziele, mit besserer Beute."));
             }
             case 3 -> {
-                out.add(new Perk(Items.BONE, "Zwinger und der erste Wolf", "Ein neuer Hof im Westen. Am Knochenblock kaufst du einen Wolf, der auf jeder Expedition mitkommt und für dich kämpft."));
+                out.add(new Perk(Items.BONE, "Zwinger und der erste Wolf", "Ein neuer Hof im Westen. Hast du den Tierpfleger gefunden, kaufst du am Knochenblock kaufst du einen Wolf, der auf jeder Expedition mitkommt und für dich kämpft."));
                 out.add(new Perk(Items.STONE_BRICKS, "Steinmauer mit Ecktürmen", "Die Mauer steht auf Steinziegeln, und in den Ecken wachsen Türme."));
                 out.add(new Perk(Items.IRON_CHESTPLATE, "Ausrüstung: 18 Plätze", "Vier Plätze mehr."));
                 out.add(new Perk(Items.CRAFTING_TABLE, "Lagerhalle: Handwerksterminal", tom ? "Das Lagerterminal wird zum Handwerksterminal: Du baust direkt aus allem, was in den Fässern liegt. Im Lagerbuch gibt es Eisen-Fässer und Stapel-Upgrades ×4."
@@ -345,31 +342,24 @@ public final class RogueUi {
         }
         int to = d.tier + 1;
         boolean test = dev.deutschquest.Settings.testMode;
-        boolean can = r.wissen >= wissenCost(to); // the real state: the prices shown are the real ones
-        for (Cost c : costs(to)) {
-            can &= Stash.count(p.server, c.item()) >= c.n();
-        }
+        List<Gate.Line> need = Gate.lines(p.server, d, to);
+        boolean can = Gate.can(p.server, d, to); // the real state: what is shown is what is asked
         Panel.Builder b = Panel.of(Component.literal("Lagerfeuer · Ausbau auf Stufe " + to))
-                .sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : test ? Ui.yellow("Dir fehlt noch etwas, im Testmodus baust du trotzdem aus (nichts wird abgezogen)") : Ui.red("Dir fehlt noch etwas (siehe Kosten)"))
-                .text(Ui.white("Zuerst, was Stufe " + to + " bringt (neu), dann, was es kostet (grün = vorhanden, rot = fehlt)."))
-                .text(Ui.gray("Das Material wird den Fässern der Lagerhalle entnommen."));
+                .sub(can ? Ui.aqua("Alles ist da, du kannst ausbauen") : test ? Ui.yellow("Dir fehlt noch etwas, im Testmodus baust du trotzdem aus (nichts wird abgezogen)") : Ui.red("Dir fehlt noch etwas (siehe Voraussetzungen)"))
+                .text(Ui.white("Zuerst, was Stufe " + to + " bringt (neu), dann, was dafür nötig ist (grün = erfüllt, rot = fehlt)."))
+                .text(Ui.gray("Material wird den Fässern der Lagerhalle entnommen. Deutsch wird dafür nicht verlangt."));
         perkCards(b, perks(to));
-        for (Cost c : costs(to)) {
-            int have = Stash.count(p.server, c.item());
-            boolean ok = have >= c.n();
-            b.card(new ItemStack(c.item(), Math.min(c.n(), 64)), Component.literal(c.n() + " × ").append(Component.translatable(c.item().getDescriptionId())).withStyle(ChatFormatting.WHITE),
-                    Component.literal(have + " / " + c.n()).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED), false, Ui.gray("in der Lagerhalle: " + have));
+        for (Gate.Line l : need) {
+            b.card(l.icon(), Component.literal(l.title()).withStyle(ChatFormatting.WHITE),
+                    Component.literal(Math.min(l.have(), l.need()) + " / " + l.need()).withStyle(l.ok() ? ChatFormatting.GREEN : ChatFormatting.RED), false,
+                    Ui.gray(l.note().isEmpty() ? (l.ok() ? "erfüllt" : "fehlt noch " + (l.need() - l.have())) : l.note() + (l.ok() ? "" : " · fehlt noch " + (l.need() - l.have()))));
         }
-        boolean wok = r.wissen >= wissenCost(to);
-        b.card(Ui.icon(Items.EXPERIENCE_BOTTLE), Component.literal(wissenCost(to) + " Wissen").withStyle(ChatFormatting.WHITE),
-                Component.literal(r.wissen + " / " + wissenCost(to)).withStyle(wok ? ChatFormatting.GREEN : ChatFormatting.RED), false,
-                Ui.gray("Wissen bekommst du durch Expeditionen und Forschung."));
         boolean affordable = can || test; // a test world may build without the means
         if (affordable) {
             b.button("Ausbauen", 1);
         }
         b.button("Schließen", 0);
-        int button = perks(to).size() + costs(to).size() + 1; // the indexes run over the cards first (perks, costs, Wissen), then the buttons
+        int button = perks(to).size() + need.size(); // the indexes run over the cards first (perks, requirements), then the buttons
         Net.panel(p, b.build(), i -> {
             if (i == button && affordable) {
                 upgrade(p, d, to);
@@ -384,16 +374,8 @@ public final class RogueUi {
         if (d.tier != to - 1) {
             return;
         }
-        if (!test) {
-            for (Cost c : costs(to)) {
-                if (Stash.count(p.server, c.item()) < c.n() || r.wissen < wissenCost(to)) {
-                    return;
-                }
-            }
-            for (Cost c : costs(to)) {
-                Stash.take(p.server, c.item(), c.n());
-            }
-            r.wissen -= wissenCost(to);
+        if (!test && !Gate.pay(p.server, d, to)) {
+            return;
         }
         d.tier = to;
         d.setDirty();

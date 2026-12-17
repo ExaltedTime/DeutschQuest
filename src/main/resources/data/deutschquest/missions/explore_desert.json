@@ -1,0 +1,101 @@
+{
+ "id": "explore_desert",
+ "title": "Wüste und Tafelberge",
+ "kind": "explore",
+ "minCampTier": 1,
+ "realm": "overworld",
+ "danger": 1,
+ "sites": [],
+ "region": "desert",
+ "story": "Ein Dorf, Portalruinen und ein freigelegter Stollen. Husks in der Hitze.",
+ "horror": "",
+ "threat": "explore_desert",
+ "reward": "desert_metals",
+ "pois": [
+  {
+   "id": "village",
+   "site": "minecraft:village_desert",
+   "weight": 2,
+   "role": "clue",
+   "reward": "desert_metals"
+  },
+  {
+   "id": "portal",
+   "site": "minecraft:ruined_portal_desert",
+   "weight": 1,
+   "role": "loot",
+   "reward": "desert_metals"
+  },
+  {
+   "id": "mine",
+   "site": "minecraft:mineshaft_mesa",
+   "weight": 1,
+   "role": "clue",
+   "reward": "mine_ore"
+  },
+  {
+   "id": "temple",
+   "site": "minecraft:desert_pyramid",
+   "weight": 1,
+   "role": "clue",
+   "reward": "desert_metals"
+  }
+ ],
+ "variants": [
+  {
+   "id": "survey",
+   "title": "Erkundung",
+   "weight": 70,
+   "objectives": [
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2",
+    "rescue:witness:1"
+   ],
+   "grants": [],
+   "story": "Finde den Hinweis in der Gegend und kehre zurück.",
+   "horror": ""
+  },
+  {
+   "id": "salvage",
+   "title": "Bergung",
+   "weight": 30,
+   "objectives": [
+    "recover:cache:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "rescue:witness:1"
+   ],
+   "grants": [],
+   "story": "Bring den markierten Vorrat zurück und finde den Hinweis.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "village",
+   "chance": 100,
+   "clue": "Alte Inschriften führen zu einem Dorf in der Wüste."
+  },
+  {
+   "family": "mine",
+   "chance": 50,
+   "clue": "Ein Schacht liegt frei im Sand."
+  },
+  {
+   "family": "temple",
+   "chance": 40,
+   "clue": "Inschriften sprechen von einem verschütteten Tempel. Dafür ist das Lager noch nicht bereit."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": [
+   "witness"
+  ]
+ }
+}

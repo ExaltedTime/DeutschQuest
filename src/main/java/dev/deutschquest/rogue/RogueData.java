@@ -49,6 +49,8 @@ public final class RogueData extends SavedData {
     public long offerSeed = 1;
     public final Map<String, BlockPos> stations = new LinkedHashMap<>();
     public final Map<UUID, Rec> players = new HashMap<>();
+    /** The campaign: leads, clues, flags, residents and the records of lost equipment (see {@link dev.deutschquest.campaign.CampaignState}). */
+    public dev.deutschquest.campaign.CampaignState campaign = new dev.deutschquest.campaign.CampaignState();
 
     /** One player's roguelite record. */
     public static final class Rec {
@@ -122,6 +124,9 @@ public final class RogueData extends SavedData {
         d.labels = n.getList("labels", Tag.TAG_COMPOUND);
         d.runCounter = n.getLong("runCounter");
         d.offerSeed = n.contains("offerSeed") ? n.getLong("offerSeed") : 1;
+        if (n.contains("campaign")) {
+            d.campaign = dev.deutschquest.campaign.CampaignState.load(n.getCompound("campaign"));
+        }
         CompoundTag st = n.getCompound("stations");
         for (String k : st.getAllKeys()) {
             int[] a = st.getIntArray(k);
@@ -193,6 +198,7 @@ public final class RogueData extends SavedData {
         n.put("labels", labels);
         n.putLong("runCounter", runCounter);
         n.putLong("offerSeed", offerSeed);
+        n.put("campaign", campaign.save());
         CompoundTag st = new CompoundTag();
         stations.forEach((k, v) -> st.putIntArray(k, new int[] {v.getX(), v.getY(), v.getZ()}));
         n.put("stations", st);

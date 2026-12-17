@@ -1,0 +1,101 @@
+{
+ "id": "explore_snow",
+ "title": "Schnee und Berge",
+ "kind": "explore",
+ "minCampTier": 1,
+ "realm": "overworld",
+ "danger": 1,
+ "sites": [],
+ "region": "snow",
+ "story": "Höhlen, ein Iglu, eine Portalruine. Strays lauern im Schnee.",
+ "horror": "",
+ "threat": "explore_snow",
+ "reward": "snow_minerals",
+ "pois": [
+  {
+   "id": "igloo",
+   "site": "minecraft:igloo",
+   "weight": 2,
+   "role": "clue",
+   "reward": "snow_minerals"
+  },
+  {
+   "id": "portal",
+   "site": "minecraft:ruined_portal_mountain",
+   "weight": 1,
+   "role": "loot",
+   "reward": "snow_minerals"
+  },
+  {
+   "id": "village",
+   "site": "minecraft:village_snowy",
+   "weight": 1,
+   "role": "clue",
+   "reward": "snow_minerals"
+  },
+  {
+   "id": "mine",
+   "site": "minecraft:mineshaft",
+   "weight": 1,
+   "role": "clue",
+   "reward": "mine_ore"
+  }
+ ],
+ "variants": [
+  {
+   "id": "survey",
+   "title": "Erkundung",
+   "weight": 70,
+   "objectives": [
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2",
+    "rescue:witness:1"
+   ],
+   "grants": [],
+   "story": "Finde den Hinweis in der Gegend und kehre zurück.",
+   "horror": ""
+  },
+  {
+   "id": "salvage",
+   "title": "Bergung",
+   "weight": 30,
+   "objectives": [
+    "recover:cache:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "rescue:witness:1"
+   ],
+   "grants": [],
+   "story": "Bring den markierten Vorrat zurück und finde den Hinweis.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "igloo",
+   "chance": 60,
+   "clue": "Ein Lichtschein im Schnee: Jemand hat dort geforscht."
+  },
+  {
+   "family": "village",
+   "chance": 60,
+   "clue": "Im Schnee liegt ein Dorf, aus dem Rauch aufsteigt."
+  },
+  {
+   "family": "mine",
+   "chance": 40,
+   "clue": "Stollenspuren im Berg."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": [
+   "witness"
+  ]
+ }
+}

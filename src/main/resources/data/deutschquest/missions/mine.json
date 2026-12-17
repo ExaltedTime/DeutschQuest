@@ -1,0 +1,94 @@
+{
+ "id": "mine",
+ "title": "Verschollen",
+ "kind": "structure",
+ "minCampTier": 1,
+ "realm": "overworld",
+ "danger": 1,
+ "sites": [
+  "minecraft:mineshaft",
+  "minecraft:mineshaft_mesa"
+ ],
+ "story": "Ein Weg zu Eisen, Kohle und zum Schmied. Die Arbeiter sind seit Wochen verschwunden, die Lampen brennen noch.",
+ "horror": "Die Wandmarkierungen der Bergleute zählen rückwärts.",
+ "threat": "mine_depths",
+ "reward": "mine_ore",
+ "variants": [
+  {
+   "id": "missing_worker",
+   "title": "Verschollener Arbeiter",
+   "weight": 40,
+   "objectives": [
+    "rescue:worker:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:notes:1",
+    "recover:ore:4"
+   ],
+   "grants": [
+    "contact"
+   ],
+   "story": "Rette den eingeschlossenen Bergmann oder finde den Beweis für sein Schicksal.",
+   "horror": ""
+  },
+  {
+   "id": "infestation",
+   "title": "Befall",
+   "weight": 30,
+   "objectives": [
+    "hunt:brood:1",
+    "recover:tools:2",
+    "extract"
+   ],
+   "optional": [
+    "destroy:nests:2",
+    "rescue:worker:1"
+   ],
+   "grants": [],
+   "story": "Töte die markierte Brut und bring das Bergbauwerkzeug zurück.",
+   "horror": ""
+  },
+  {
+   "id": "supply_run",
+   "title": "Verlassener Nachschub",
+   "weight": 30,
+   "objectives": [
+    "recover:cargo:2",
+    "extract"
+   ],
+   "optional": [
+    "investigate:markings:1",
+    "recover:ore:4"
+   ],
+   "grants": [],
+   "story": "Bring zwei markierte Frachtstücke aus getrennten Stollen zum Rückholstein.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "outpost",
+   "chance": 50,
+   "clue": "Plünderer-Zeichen auf den Kisten: dieselben Marken wie auf den Vorräten, die hier fehlen."
+  },
+  {
+   "family": "witch",
+   "chance": 30,
+   "clue": "Ein Brief im Spind eines Bergmanns erwähnt eine Hütte im Sumpf."
+  },
+  {
+   "family": "village",
+   "chance": 40,
+   "clue": "Ein Arbeiter erinnert sich an sein Dorf: Dort wartet jemand auf ihn."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [
+   "supply_insignia"
+  ],
+  "optional": [
+   "blacksmith"
+  ]
+ }
+}

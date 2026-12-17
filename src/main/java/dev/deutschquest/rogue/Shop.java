@@ -74,8 +74,8 @@ public final class Shop {
     }
 
     private static void spawn(ServerLevel l, RogueData d) {
-        if (d.shopNpc == null) {
-            return;
+        if (d.shopNpc == null || !(TestMode.on() || d.campaign.residents.contains("trader"))) {
+            return; // the trader comes to the camp only once an expedition has found them
         }
         List<WanderingTrader> there = l.getEntitiesOfClass(WanderingTrader.class, new AABB(d.shopNpc).inflate(8), e -> e.getTags().contains(TAG));
         for (int i = 1; i < there.size(); i++) {
