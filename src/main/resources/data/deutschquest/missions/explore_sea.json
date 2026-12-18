@@ -1,0 +1,94 @@
+{
+ "id": "explore_sea",
+ "title": "Küstenfahrt",
+ "kind": "explore",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [],
+ "story": "Wracks, Ruinen und Überlebende. Manche Seeleute sprechen von einer Insel, die sie nicht mehr finden konnten.",
+ "horror": "Zwei Logbücher geben unvereinbare Küstenlängen an.",
+ "threat": "explore_sea",
+ "reward": "sea_cargo",
+ "variants": [
+  {
+   "id": "salvage",
+   "title": "Wrackbergung",
+   "weight": 50,
+   "objectives": [
+    "investigate:clue:1",
+    "recover:cargo:2",
+    "extract"
+   ],
+   "optional": [
+    "rescue:survivor:1"
+   ],
+   "grants": [],
+   "story": "Birg die Fracht aus den Wracks und finde den Hinweis.",
+   "horror": ""
+  },
+  {
+   "id": "survey",
+   "title": "Ruinenerkundung",
+   "weight": 50,
+   "objectives": [
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2",
+    "rescue:survivor:1"
+   ],
+   "grants": [],
+   "story": "Untersuche die Ruinen unter und am Wasser.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "sunken_archives",
+   "chance": 55,
+   "clue": "Eine Logbuchseite nennt Ruinen unter der Oberfläche."
+  },
+  {
+   "family": "lost_fleet",
+   "chance": 45,
+   "clue": "Ein Seemann spricht von einer Flotte, die nicht heimkehrte."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "pois": [
+  {
+   "id": "wreck",
+   "site": "minecraft:shipwreck_beached",
+   "weight": 2,
+   "role": "clue",
+   "reward": "sea_cargo"
+  },
+  {
+   "id": "ruin",
+   "site": "minecraft:ocean_ruin_warm",
+   "weight": 1,
+   "role": "loot",
+   "reward": "sea_cargo"
+  },
+  {
+   "id": "cold",
+   "site": "minecraft:ocean_ruin_cold",
+   "weight": 1,
+   "role": "loot",
+   "reward": "sea_cargo"
+  },
+  {
+   "id": "wreck2",
+   "site": "minecraft:shipwreck",
+   "weight": 1,
+   "role": "loot",
+   "reward": "sea_cargo"
+  }
+ ],
+ "region": "coast"
+}

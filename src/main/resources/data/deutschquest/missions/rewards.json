@@ -396,5 +396,822 @@
     "weight": 1
    }
   ]
+ },
+ "raider_gear": {
+  "rolls": 4,
+  "rare": 18,
+  "entries": [
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:arrow",
+    "min": 16,
+    "max": 32,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:emerald",
+    "min": 3,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:crossbow",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:iron_chestplate",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:piercing:2"
+   },
+   {
+    "item": "minecraft:diamond_boots",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:quick_charge:1"
+   }
+  ]
+ },
+ "convoy_cargo": {
+  "rolls": 4,
+  "rare": 12,
+  "entries": [
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 8,
+    "max": 16,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 4,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:emerald",
+    "min": 2,
+    "max": 6,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:bread",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:unbreaking:2"
+   },
+   {
+    "item": "minecraft:iron_leggings",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "mansion_spoils": {
+  "rolls": 5,
+  "rare": 25,
+  "entries": [
+   {
+    "item": "minecraft:emerald",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 8,
+    "max": 16,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:stone_bricks",
+    "min": 16,
+    "max": 32,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:book",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 3,
+    "enchant": "minecraft:sharpness:3"
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:protection:3"
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "archaeology_finds": {
+  "rolls": 4,
+  "rare": 14,
+  "entries": [
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 3,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 4,
+    "max": 10,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:book",
+    "min": 3,
+    "max": 6,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:brick",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:efficiency:3"
+   },
+   {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1,
+    "weight": 2
+   }
+  ]
+ },
+ "excavation_finds": {
+  "rolls": 4,
+  "rare": 16,
+  "entries": [
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 4,
+    "max": 10,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:book",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:emerald",
+    "min": 2,
+    "max": 5,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:fortune:2"
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "deep_finds": {
+  "rolls": 4,
+  "rare": 18,
+  "entries": [
+   {
+    "item": "minecraft:echo_shard",
+    "min": 1,
+    "max": 2,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:book",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:swift_sneak:1"
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "sea_cargo": {
+  "rolls": 4,
+  "rare": 14,
+  "entries": [
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 3,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 4,
+    "max": 10,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:prismarine_shard",
+    "min": 4,
+    "max": 10,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:nautilus_shell",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:respiration:2"
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:aqua_affinity:1"
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:depth_strider:2"
+   }
+  ]
+ },
+ "monument_prismarine": {
+  "rolls": 5,
+  "rare": 22,
+  "entries": [
+   {
+    "item": "minecraft:prismarine",
+    "min": 16,
+    "max": 32,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 6,
+    "max": 14,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:sponge",
+    "min": 1,
+    "max": 3,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:sea_lantern",
+    "min": 2,
+    "max": 6,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:depth_strider:3"
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:respiration:3"
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "portal_goods": {
+  "rolls": 3,
+  "rare": 10,
+  "entries": [
+   {
+    "item": "minecraft:gold_nugget",
+    "min": 8,
+    "max": 20,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:iron_nugget",
+    "min": 8,
+    "max": 20,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:obsidian",
+    "min": 2,
+    "max": 5,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:crying_obsidian",
+    "min": 1,
+    "max": 2,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:flint_and_steel",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 1,
+    "max": 1,
+    "weight": 2
+   }
+  ]
+ },
+ "nether_goods": {
+  "rolls": 4,
+  "rare": 14,
+  "entries": [
+   {
+    "item": "minecraft:quartz",
+    "min": 6,
+    "max": 14,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 4,
+    "max": 8,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:obsidian",
+    "min": 2,
+    "max": 5,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "min": 2,
+    "max": 4,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:fire_protection:2"
+   },
+   {
+    "item": "minecraft:ancient_debris",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "fortress_goods": {
+  "rolls": 5,
+  "rare": 18,
+  "entries": [
+   {
+    "item": "minecraft:blaze_rod",
+    "min": 2,
+    "max": 5,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:nether_wart",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:quartz",
+    "min": 6,
+    "max": 12,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:coal",
+    "min": 6,
+    "max": 14,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:fire_protection:3"
+   },
+   {
+    "item": "minecraft:ancient_debris",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "bastion_gold": {
+  "rolls": 5,
+  "rare": 18,
+  "entries": [
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 8,
+    "max": 16,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:gold_block",
+    "min": 1,
+    "max": 2,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:obsidian",
+    "min": 3,
+    "max": 6,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:crying_obsidian",
+    "min": 2,
+    "max": 4,
+    "weight": 1
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:ancient_debris",
+    "min": 1,
+    "max": 1,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:soul_speed:1"
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "stronghold_books": {
+  "rolls": 5,
+  "rare": 22,
+  "entries": [
+   {
+    "item": "minecraft:book",
+    "min": 6,
+    "max": 12,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "min": 2,
+    "max": 4,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 6,
+    "max": 12,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "min": 2,
+    "max": 5,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 3,
+    "enchant": "minecraft:mending:1"
+   },
+   {
+    "item": "minecraft:ender_eye",
+    "min": 1,
+    "max": 1,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "end_loot": {
+  "rolls": 5,
+  "rare": 25,
+  "entries": [
+   {
+    "item": "minecraft:shulker_shell",
+    "min": 1,
+    "max": 3,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:chorus_fruit",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "min": 2,
+    "max": 4,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:purpur_block",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:unbreaking:3"
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:elytra",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "dragon_spoils": {
+  "rolls": 4,
+  "rare": 40,
+  "entries": [
+   {
+    "item": "minecraft:ender_pearl",
+    "min": 3,
+    "max": 6,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:end_stone",
+    "min": 16,
+    "max": 32,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 2,
+    "max": 4,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:obsidian",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:protection:4"
+   },
+   {
+    "item": "minecraft:diamond_chestplate",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "wither_goods": {
+  "rolls": 4,
+  "rare": 16,
+  "entries": [
+   {
+    "item": "minecraft:soul_sand",
+    "min": 8,
+    "max": 16,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:bone",
+    "min": 8,
+    "max": 16,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:coal",
+    "min": 6,
+    "max": 12,
+    "weight": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "min": 4,
+    "max": 8,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 1,
+    "enchant": "minecraft:looting:2"
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
+ },
+ "wither_spoils": {
+  "rolls": 4,
+  "rare": 30,
+  "entries": [
+   {
+    "item": "minecraft:nether_star",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   },
+   {
+    "item": "minecraft:diamond",
+    "min": 2,
+    "max": 4,
+    "weight": 3
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "min": 8,
+    "max": 16,
+    "weight": 2
+   }
+  ],
+  "rareEntries": [
+   {
+    "item": "minecraft:enchanted_book",
+    "min": 1,
+    "max": 1,
+    "weight": 2,
+    "enchant": "minecraft:protection:4"
+   },
+   {
+    "item": "minecraft:netherite_scrap",
+    "min": 1,
+    "max": 1,
+    "weight": 1
+   }
+  ]
  }
 }

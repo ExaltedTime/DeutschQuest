@@ -91,7 +91,7 @@ public final class Families {
             for (JsonElement x : arr(v, "optional")) {
                 opt.add(Family.Obj.parse(x.getAsString()));
             }
-            variants.add(new Family.Variant(str(v, "id"), str(v, "title"), v.has("weight") ? v.get("weight").getAsInt() : 1, req, opt, strs(v, "grants"), str(v, "story"), str(v, "horror")));
+            variants.add(new Family.Variant(str(v, "id"), str(v, "title"), v.has("weight") ? v.get("weight").getAsInt() : 1, req, opt, strs(v, "grants"), str(v, "story"), str(v, "horror"), v.has("scale") ? v.get("scale").getAsDouble() : 1.0));
         }
         List<Family.Poi> pois = new ArrayList<>();
         for (JsonElement e : arr(o, "pois")) {
@@ -106,7 +106,7 @@ public final class Families {
         JsonObject clues = o.has("clues") ? o.getAsJsonObject("clues") : new JsonObject();
         return new Family(str(o, "id"), str(o, "title"), o.has("kind") ? str(o, "kind") : Family.STRUCTURE, o.has("minCampTier") ? o.get("minCampTier").getAsInt() : 1,
                 o.has("realm") ? str(o, "realm") : "overworld", o.has("danger") ? o.get("danger").getAsInt() : 1, strs(o, "sites"), variants, pois, unlocks,
-                strs(clues, "guaranteedWhenMissing"), strs(clues, "optional"), str(o, "story"), str(o, "horror"), str(o, "threat"), str(o, "reward"), str(o, "region"));
+                strs(clues, "guaranteedWhenMissing"), strs(clues, "optional"), str(o, "story"), str(o, "horror"), str(o, "threat"), str(o, "reward"), str(o, "region"), strs(o, "requires"));
     }
 
     private static JsonArray arr(JsonObject o, String key) {

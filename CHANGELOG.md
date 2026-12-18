@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.0 – the vanilla campaign, tiers 2 and 3
+* **The whole vanilla arc is in the game** (see `docs/CAMPAIGN.md`): Illager operations, the mansion, archaeology and excavations, maritime branch with the ocean monument, Nether regions with fortress and bastion, Ancient City, strongholds, a dedicated **Ender Dragon** arena, End cities, an optional Wither ritual and three rare anomalies. Done means the vanilla campaign ends at the threshold of tier 4 with the three-realm survey dossier.
+* **Gates:** tier 3 asks for materials, a Nether room, a first Nether expedition, the survey core and two different major operations. Nether and End leads wait for the rooms of the new **Dimensionsstation**. No German is ever a gate.
+* **New workshops:** Dimensionsstation (Nether room, End room) and Forschungsinstitut; smithy, lab and library costs follow the design document.
+* The campaign graph is generalised to three stages; 200 simulated random campaigns (with aborts and deaths) always reach the end.
+* **Checked:** compiles, 270 unit tests. **Not run:** the game. Boss arenas, Nether and ocean regions, Nether/End objective placement and all new panels are untested in play; see the deviations list in `docs/CAMPAIGN.md`.
+
 ## 5.1.0 – workshops
 * **Three workshops** (research lectern > "Werkstätten"), each two levels, built from hall material, no German needed, and only once the matching survivor lives in the camp: **Schmiede** (repairs everything you carry for coins; level 2 half price), **Alchemielabor** (sells healing potions; level 2 adds strong healing and swiftness), **Verzauberungsbibliothek** (+2 / +4 Wissen per successful expedition, table opens enchantment research).
 * Each workshop is a plain hut at a fixed plot (west and south of the plaza) with a caption over the door, rebuilt after camp rebuilds. Housing and the dimension station are not built (later tiers).

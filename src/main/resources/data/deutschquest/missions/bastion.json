@@ -1,0 +1,113 @@
+{
+ "id": "bastion",
+ "title": "Bastionen und Piglins",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "nether",
+ "danger": 4,
+ "sites": [
+  "minecraft:bastion_remnant"
+ ],
+ "story": "Gold, Handel und Gebiete. Nicht jede Begegnung beginnt mit einem Kampf: Manche Piglins handeln, andere bewachen eine Schatzkammer.",
+ "horror": "Sie beschreiben Gegenstände aus der Oberwelt, die ohne Erklärung in der Truhe lagen.",
+ "threat": "bastion",
+ "reward": "bastion_gold",
+ "variants": [
+  {
+   "id": "caravan",
+   "title": "Handelskarawane",
+   "weight": 30,
+   "objectives": [
+    "recover:cargo:2",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "pattern_nether"
+   ],
+   "story": "Triff die Händler und sichere die Fracht.",
+   "horror": "",
+   "scale": 0.6
+  },
+  {
+   "id": "treasury",
+   "title": "Schatzkammer",
+   "weight": 30,
+   "objectives": [
+    "recover:relic:1",
+    "hunt:leader:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cargo:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "pattern_nether"
+   ],
+   "story": "Hole das bezeichnete Stück und besiege die Wache der Schatzkammer.",
+   "horror": ""
+  },
+  {
+   "id": "abandoned",
+   "title": "Verlassene Bastion",
+   "weight": 20,
+   "objectives": [
+    "investigate:displacement:1",
+    "recover:records:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cache:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "pattern_nether"
+   ],
+   "story": "Finde heraus, wohin die Bewohner verschwunden sind.",
+   "horror": "",
+   "scale": 0.7
+  },
+  {
+   "id": "rivals",
+   "title": "Rivalisierende Rotten",
+   "weight": 20,
+   "objectives": [
+    "rescue:messenger:1",
+    "hunt:leader:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cargo:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "pattern_nether"
+   ],
+   "story": "Rette den Boten oder beseitige den Anführer der feindlichen Rotte.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "stronghold",
+   "chance": 40,
+   "clue": "Ein Piglin deutet auf Dinge, die in ihren Schatzkammern auftauchen und nicht von ihnen stammen."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "requires": [
+  "nether_room"
+ ]
+}

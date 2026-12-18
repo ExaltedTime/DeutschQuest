@@ -1,0 +1,90 @@
+{
+ "id": "excavation",
+ "title": "Ausgrabungslager",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:desert_pyramid",
+  "minecraft:jungle_pyramid",
+  "minecraft:trail_ruins"
+ ],
+ "story": "Die Illager graben an einem Tempel oder einer Ruine. Was sie suchen, wissen nicht einmal ihre Offiziere genau.",
+ "horror": "",
+ "threat": "excavation",
+ "reward": "excavation_finds",
+ "variants": [
+  {
+   "id": "guard",
+   "title": "Grabungswache",
+   "weight": 40,
+   "objectives": [
+    "hunt:officer:1",
+    "recover:relic:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:records:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "portal_component_if_missing"
+   ],
+   "story": "Besiege die Wache und sichere das Fundstück.",
+   "horror": ""
+  },
+  {
+   "id": "chamber",
+   "title": "Grabkammer",
+   "weight": 35,
+   "objectives": [
+    "investigate:inscription:2",
+    "recover:relic:1",
+    "extract"
+   ],
+   "optional": [
+    "hunt:officer:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "portal_component_if_missing"
+   ],
+   "story": "Dringe in die Kammer vor und untersuche die Inschriften.",
+   "horror": ""
+  },
+  {
+   "id": "records",
+   "title": "Grabungsprotokoll",
+   "weight": 25,
+   "objectives": [
+    "recover:records:2",
+    "extract"
+   ],
+   "optional": [
+    "recover:sample:2",
+    "rescue:researcher:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "portal_component_if_missing"
+   ],
+   "story": "Hole die Protokolle der Grabungsleitung.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "deep_trace",
+   "chance": 50,
+   "clue": "Ein Protokoll nennt Funde in großer Tiefe."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

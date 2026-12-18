@@ -1,0 +1,65 @@
+{
+ "id": "ancient_city_hint",
+ "title": "Spur in die Tiefe",
+ "kind": "explore",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [],
+ "story": "Ein Hinweis auf eine verlassene Stadt in den Tiefen der Welt. Noch ist das Lager nicht bereit, dort hinzugehen.",
+ "horror": "",
+ "threat": "ancient_city_hint",
+ "reward": "forest_supplies",
+ "variants": [
+  {
+   "id": "trace",
+   "title": "Hinweis",
+   "weight": 100,
+   "objectives": [
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2"
+   ],
+   "grants": [],
+   "story": "Folge der Spur an die Oberfläche.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "ancient_city",
+   "chance": 100,
+   "clue": "Die Spur führt zu einer Stadt unter dem Gestein."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "pois": [
+  {
+   "id": "trail",
+   "site": "minecraft:trail_ruins",
+   "weight": 1,
+   "role": "clue",
+   "reward": "forest_supplies"
+  },
+  {
+   "id": "mine",
+   "site": "minecraft:mineshaft",
+   "weight": 1,
+   "role": "loot",
+   "reward": "forest_supplies"
+  },
+  {
+   "id": "camp",
+   "site": "minecraft:village_plains",
+   "weight": 1,
+   "role": "loot",
+   "reward": "forest_supplies"
+  }
+ ],
+ "region": "forest"
+}

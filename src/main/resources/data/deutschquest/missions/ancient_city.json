@@ -1,0 +1,85 @@
+{
+ "id": "ancient_city",
+ "title": "Was in der Tiefe schläft",
+ "kind": "structure",
+ "minCampTier": 3,
+ "realm": "overworld",
+ "danger": 4,
+ "sites": [
+  "minecraft:ancient_city"
+ ],
+ "story": "Eine verlassene Stadt aus Deepslate, Sculk und Stille. Der erste eindeutige Hinweis auf etwas Größeres.",
+ "horror": "Auf einem Tisch liegt die Eintragung einer Mahlzeit, die niemand gegessen hat.",
+ "threat": "ancient_city",
+ "reward": "deep_finds",
+ "variants": [
+  {
+   "id": "survey",
+   "title": "Verlassene Vermessung",
+   "weight": 40,
+   "objectives": [
+    "recover:records:2",
+    "recover:echo:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:specimen:1"
+   ],
+   "grants": [
+    "pattern_overworld",
+    "survey_if_missing"
+   ],
+   "story": "Hole zwei markierte Aufzeichnungen und eine Sculk-Probe aus verschiedenen Stationen.",
+   "horror": ""
+  },
+  {
+   "id": "experiment",
+   "title": "Experimenteller Aufbau",
+   "weight": 35,
+   "objectives": [
+    "activate:mechanism:2",
+    "recover:instrument:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:notes:1"
+   ],
+   "grants": [
+    "pattern_overworld",
+    "survey_if_missing"
+   ],
+   "story": "Finde zwei Mechanismen und das Instrument.",
+   "horror": ""
+  },
+  {
+   "id": "missing",
+   "title": "Vermisstes Team",
+   "weight": 25,
+   "objectives": [
+    "rescue:survivor:1",
+    "recover:notes:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:records:1"
+   ],
+   "grants": [
+    "pattern_overworld",
+    "survey_if_missing"
+   ],
+   "story": "Finde das vermisste Teammitglied.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "stronghold",
+   "chance": 60,
+   "clue": "Die Aufzeichnungen verbinden die Stadt mit den alten Festungen."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

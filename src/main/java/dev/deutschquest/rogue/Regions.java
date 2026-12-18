@@ -39,6 +39,9 @@ final class Regions {
             case "coast" -> b -> b.is(BiomeTags.IS_BEACH);
             case "snow" -> b -> b.is(Biomes.SNOWY_PLAINS) || b.is(Biomes.SNOWY_TAIGA) || b.is(Biomes.SNOWY_SLOPES) || b.is(Biomes.GROVE) || b.is(Biomes.ICE_SPIKES);
             case "desert" -> b -> b.is(Biomes.DESERT) || b.is(Biomes.BADLANDS) || b.is(Biomes.WOODED_BADLANDS) || b.is(Biomes.ERODED_BADLANDS);
+            case "crimson" -> b -> b.is(Biomes.CRIMSON_FOREST) || b.is(Biomes.NETHER_WASTES);
+            case "basalt" -> b -> b.is(Biomes.BASALT_DELTAS) || b.is(Biomes.NETHER_WASTES);
+            case "soul" -> b -> b.is(Biomes.SOUL_SAND_VALLEY) || b.is(Biomes.NETHER_WASTES);
             default -> b -> true;
         };
     }
@@ -70,6 +73,18 @@ final class Regions {
             case "desert" -> {
                 w.add(new Threats.Wild(new Threats.Guard("minecraft:husk", 3, 1, 1, List.of()), 2, 60, 170));
                 w.add(new Threats.Wild(skeleton, 1, 60, 170));
+            }
+            case "crimson" -> {
+                w.add(new Threats.Wild(new Threats.Guard("minecraft:piglin", 3, 1, 1, List.of()), 2, 60, 170));
+                w.add(new Threats.Wild(new Threats.Guard("minecraft:hoglin", 2, 1, 1, List.of()), 1, 60, 170));
+            }
+            case "basalt" -> {
+                w.add(new Threats.Wild(new Threats.Guard("minecraft:zombified_piglin", 3, 1, 1, List.of()), 2, 60, 170));
+                w.add(new Threats.Wild(new Threats.Guard("minecraft:magma_cube", 2, 1, 1, List.of()), 1, 60, 170));
+            }
+            case "soul" -> {
+                w.add(new Threats.Wild(new Threats.Guard("minecraft:skeleton", 3, 1, 1, List.of()), 2, 60, 170));
+                w.add(new Threats.Wild(new Threats.Guard("minecraft:wither_skeleton", 2, 1, 1, List.of()), 1, 60, 170));
             }
             default -> w.add(new Threats.Wild(zombie, 2, 60, 170));
         }
@@ -212,7 +227,7 @@ final class Regions {
                 if (near) {
                     continue;
                 }
-                BlockPos g = Ground.floor(arena, x, z, arena.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 64, z)).getY());
+                BlockPos g = Ground.floor(arena, x, z, Ground.roofed(arena) ? 70 : arena.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 64, z)).getY());
                 if (g == null || !arena.getBlockState(g.below()).getFluidState().isEmpty()) {
                     continue;
                 }

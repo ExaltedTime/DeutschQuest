@@ -21,12 +21,12 @@ class CampaignModelTest {
     @Test
     void theDataFilesAreSound() {
         assertEquals(List.of(), Families.problems());
-        for (String id : List.of("village", "mine", "witch", "igloo", "outpost", "mansion", "temple", "explore_forest", "explore_plains", "explore_coast", "explore_snow", "explore_desert")) {
+        for (String id : List.of("village", "mine", "witch", "igloo", "outpost", "mansion", "excavation", "explore_forest", "explore_plains", "explore_coast", "explore_snow", "explore_desert")) {
             assertNotNull(Families.get(id), id);
         }
         for (Family f : Families.all().values()) {
             assertFalse(f.story().isBlank(), f.id() + " has a story");
-            assertTrue(Rewards.all().containsKey(f.reward()) || f.reward().equals("") || f.id().equals("mansion") || f.id().equals("temple") || Rewards.all().containsKey(f.reward()), f.id() + " reward profile " + f.reward());
+            assertTrue(Rewards.all().containsKey(f.reward()) || f.reward().equals("") || Rewards.all().containsKey(f.reward()), f.id() + " reward profile " + f.reward());
         }
     }
 

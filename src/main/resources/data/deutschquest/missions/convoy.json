@@ -1,0 +1,103 @@
+{
+ "id": "convoy",
+ "title": "Nachschubkonvoi",
+ "kind": "explore",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [],
+ "story": "Wagen und Träger bringen Eisen, Gold und Nachschub durchs Land. Wer sie abfängt, erfährt, wohin die Illager ihre Vorräte schaffen. Manche Karawanen sind aber Freunde.",
+ "horror": "",
+ "threat": "convoy",
+ "reward": "convoy_cargo",
+ "variants": [
+  {
+   "id": "intercept",
+   "title": "Konvoi abfangen",
+   "weight": 45,
+   "objectives": [
+    "recover:cargo:3",
+    "hunt:officer:1",
+    "extract"
+   ],
+   "optional": [
+    "investigate:clue:1"
+   ],
+   "grants": [],
+   "story": "Fange drei Frachtstücke ab; sie liegen an den Lagerpunkten des Konvois.",
+   "horror": ""
+  },
+  {
+   "id": "guard",
+   "title": "Karawane schützen",
+   "weight": 30,
+   "objectives": [
+    "rescue:survivor:2",
+    "recover:cargo:2",
+    "extract"
+   ],
+   "optional": [
+    "hunt:officer:1"
+   ],
+   "grants": [],
+   "story": "Bring zwei Zivilisten und ihre Fracht sicher zum Rückholstein.",
+   "horror": ""
+  },
+  {
+   "id": "ledger",
+   "title": "Frachtbuch",
+   "weight": 25,
+   "objectives": [
+    "recover:ledger:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cargo:2"
+   ],
+   "grants": [],
+   "story": "Das Frachtbuch des Konvois verrät Zahlen, die nicht stimmen können.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "mansion",
+   "chance": 40,
+   "clue": "Die Lieferscheine gehen an ein Anwesen im Wald."
+  },
+  {
+   "family": "occupied_village",
+   "chance": 40,
+   "clue": "Ein Träger spricht von einem Dorf, das Vorräte abliefern muss."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "pois": [
+  {
+   "id": "camp",
+   "site": "minecraft:pillager_outpost",
+   "weight": 2,
+   "role": "clue",
+   "reward": "convoy_cargo"
+  },
+  {
+   "id": "cargo",
+   "site": "minecraft:village_plains",
+   "weight": 2,
+   "role": "loot",
+   "reward": "convoy_cargo"
+  },
+  {
+   "id": "road",
+   "site": "minecraft:village_savanna",
+   "weight": 1,
+   "role": "loot",
+   "reward": "convoy_cargo"
+  }
+ ],
+ "region": "plains"
+}

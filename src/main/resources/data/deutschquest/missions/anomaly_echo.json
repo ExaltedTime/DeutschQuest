@@ -1,0 +1,58 @@
+{
+ "id": "anomaly_echo",
+ "title": "Das Echo",
+ "kind": "structure",
+ "minCampTier": 3,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:mineshaft",
+  "minecraft:mineshaft_mesa"
+ ],
+ "story": "Bergwerksaufzeichnungen verweisen auf Expeditionen, die nie stattfanden. Die Ausrüstung dort sieht aus wie deine.",
+ "horror": "Die Ausrüstung hier sind Kopien, nicht deine.",
+ "threat": "anomaly_echo",
+ "reward": "deep_finds",
+ "variants": [
+  {
+   "id": "records",
+   "title": "Doppelte Aufzeichnungen",
+   "weight": 60,
+   "objectives": [
+    "recover:records:2",
+    "extract"
+   ],
+   "optional": [
+    "recover:sample:1"
+   ],
+   "grants": [
+    "pattern_overworld"
+   ],
+   "story": "Sichere die Aufzeichnungen beider Expeditionen.",
+   "horror": ""
+  },
+  {
+   "id": "team",
+   "title": "Das andere Team",
+   "weight": 40,
+   "objectives": [
+    "investigate:clue:1",
+    "recover:notes:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:records:1"
+   ],
+   "grants": [
+    "pattern_overworld"
+   ],
+   "story": "Finde den Ort, an dem das andere Team lagerte.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

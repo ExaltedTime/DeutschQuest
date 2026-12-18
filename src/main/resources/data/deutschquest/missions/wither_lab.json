@@ -1,0 +1,67 @@
+{
+ "id": "wither_lab",
+ "title": "Das verlorene Labor",
+ "kind": "structure",
+ "minCampTier": 3,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:mansion",
+  "minecraft:ruined_portal"
+ ],
+ "story": "Ein Ritual, das niemand ausführen sollte: Notizen, Seelensand und Geräte in einer Ruine. Der Wither ist nicht die Quelle der Kraft, nur ein gefährlicher Nachbar.",
+ "horror": "",
+ "threat": "wither_lab",
+ "reward": "wither_goods",
+ "variants": [
+  {
+   "id": "notes",
+   "title": "Ritualnotizen",
+   "weight": 50,
+   "objectives": [
+    "recover:ritual:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:specimen:1"
+   ],
+   "grants": [
+    "wither_site"
+   ],
+   "story": "Sichere die Notizen und den Ort des Rituals.",
+   "horror": ""
+  },
+  {
+   "id": "equipment",
+   "title": "Instabile Ausrüstung",
+   "weight": 50,
+   "objectives": [
+    "recover:instrument:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:notes:1"
+   ],
+   "grants": [
+    "wither_site"
+   ],
+   "story": "Sichere die Geräte, bevor sie zerfallen.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "wither",
+   "chance": 100,
+   "clue": "Die Geräte sind auf einen Ort ausgerichtet, an dem etwas Großes gerufen werden soll."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "requires": [
+  "ritual_wither"
+ ]
+}

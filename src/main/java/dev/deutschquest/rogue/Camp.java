@@ -445,6 +445,8 @@ public final class Camp {
             case Facilities.SMITHY -> "Schmiede";
             case Facilities.LAB -> "Alchemielabor";
             case Facilities.LIBRARY -> "Bibliothek";
+            case Facilities.DIMENSION -> "Dimensionsstation";
+            case Facilities.INSTITUTE -> "Forschungsinstitut";
             default -> station;
         };
     }
@@ -460,6 +462,8 @@ public final class Camp {
             case Facilities.SMITHY -> "Rechtsklick: Ausrüstung reparieren";
             case Facilities.LAB -> "Rechtsklick: Tränke kaufen";
             case Facilities.LIBRARY -> "Rechtsklick: Verzauberungen erforschen";
+            case Facilities.DIMENSION -> "Rechtsklick: Kammern und Zugänge";
+            case Facilities.INSTITUTE -> "Rechtsklick: Vermessungsdossier";
             default -> "Rechtsklick";
         };
     }

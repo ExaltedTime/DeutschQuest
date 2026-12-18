@@ -39,9 +39,33 @@ public final class CampaignUi {
             case "igloo" -> Items.SNOWBALL;
             case "outpost" -> Items.CROSSBOW;
             case "mansion" -> Items.DARK_OAK_LOG;
-            case "temple" -> Items.SANDSTONE;
+            case "border_patrol", "convoy" -> Items.SPYGLASS;
+            case "occupied_village", "anomaly_village" -> Items.EMERALD;
+            case "fort_outpost" -> Items.IRON_SWORD;
+            case "archaeology", "excavation", "deep_trace", "ancient_city_hint" -> Items.BRUSH;
+            case "explore_sea", "lost_fleet" -> Items.OAK_BOAT;
+            case "sunken_archives" -> Items.NAUTILUS_SHELL;
+            case "monument" -> Items.PRISMARINE_SHARD;
+            case "explore_portal" -> Items.OBSIDIAN;
+            case "explore_nether_crimson", "explore_nether_basalt", "explore_nether_soul" -> Items.NETHERRACK;
+            case "fortress" -> Items.NETHER_BRICKS;
+            case "bastion" -> Items.GILDED_BLACKSTONE;
+            case "ancient_city", "anomaly_echo" -> Items.SCULK_SHRIEKER;
+            case "stronghold" -> Items.ENDER_EYE;
+            case "end_city" -> Items.PURPUR_BLOCK;
+            case "dragon" -> Items.DRAGON_HEAD;
+            case "wither", "wither_lab" -> Items.WITHER_SKELETON_SKULL;
+            case "anomaly_stille" -> Items.LANTERN;
             default -> Items.FILLED_MAP;
         };
+    }
+
+    /** The structure whose story entry a family reads (a boss fight reads the one of its realm). */
+    static String siteOf(Family f) {
+        if (f.isBoss()) {
+            return f.id().equals("dragon") ? "minecraft:end_city" : "minecraft:fortress";
+        }
+        return f.isExplore() ? f.pois().get(0).site() : f.sites().get(0);
     }
 
     static String titleOf(Lead l) {
@@ -107,7 +131,9 @@ public final class CampaignUi {
         for (Lead h : hints) {
             Family f = Families.get(h.family);
             if (f != null) {
-                b.card(Ui.icon(iconOf(f)), Ui.gray(f.title()), Ui.gray("Hinweis"), false, Ui.gray("Dafür ist das Lager noch nicht bereit."));
+                List<String> unmet = s.unmet(h);
+                String why = unmet.isEmpty() ? "Dafür ist das Lager noch nicht bereit." : "Braucht noch: " + String.join(", ", unmet.stream().map(CampaignUi::needName).toList()) + ".";
+                b.card(Ui.icon(iconOf(f)), Ui.gray(f.title()), Ui.gray("Hinweis"), false, Ui.gray(why));
             }
         }
         int cards = entries.size() + hints.size();
@@ -176,7 +202,7 @@ public final class CampaignUi {
             b.text(Ui.aqua("Aufklärung " + Ui.stars(Integer.bitCount(l.mask), 5)));
             if ((l.mask & Lead.STRUCTURE) != 0) {
                 Family fam = f;
-                String where = fam.isExplore() ? String.join(", ", fam.pois().stream().map(x -> Vanilla.title(x.site())).distinct().limit(4).toList()) : String.join(", ", fam.sites().stream().map(Vanilla::title).distinct().limit(4).toList());
+                String where = fam.isBoss() ? "eine eigene Kampfarena" : fam.isExplore() ? String.join(", ", fam.pois().stream().map(x -> Vanilla.title(x.site())).distinct().limit(4).toList()) : String.join(", ", fam.sites().stream().map(Vanilla::title).distinct().limit(4).toList());
                 b.text(Ui.gray("Mögliche Ziele: " + where));
             }
             if ((l.mask & Lead.THREATS) != 0) {
@@ -224,7 +250,7 @@ public final class CampaignUi {
     }
 
     private static String threatsOf(Family f) {
-        String site = f.isExplore() ? f.pois().get(0).site() : f.sites().get(0);
+        String site = siteOf(f);
         List<String> out = new ArrayList<>();
         for (Threats.Guard g : Threats.plan(site).guards()) {
             net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(g.type());
@@ -254,7 +280,7 @@ public final class CampaignUi {
     }
 
     private static String riskOf(Family f) {
-        String site = f.isExplore() ? f.pois().get(0).site() : f.sites().get(0);
+        String site = siteOf(f);
         int n = 0;
         for (Threats.Guard g : Threats.plan(site).guards()) {
             n += Math.max(0, g.count());
@@ -275,7 +301,7 @@ public final class CampaignUi {
             openMap(p, d);
             return;
         }
-        String site = f.isExplore() ? f.pois().get(0).site() : f.sites().get(0);
+        String site = siteOf(f);
         List<Lore.Entry> entries = Lore.BY_TRIGGER.getOrDefault("structure:" + Vanilla.dossier(site), List.of());
         if (entries.isEmpty()) {
             Ui.result(p, Component.literal("Keine Akte").withStyle(ChatFormatting.YELLOW), List.of(Ui.white("Zu dieser Spur gibt es keine Akte zum Lesen.")), () -> detail(p, d, l));
@@ -339,6 +365,17 @@ public final class CampaignUi {
 
     // ------------------------------------------------------------------ the journal
 
+    static String needName(String flag) {
+        return switch (flag) {
+            case LeadGraph.NETHER_ROOM -> "die Nether-Kammer";
+            case LeadGraph.END_ROOM -> "die Ende-Kammer";
+            case LeadGraph.DRAGON -> "der Sieg über den Enderdrachen";
+            case "ritual_wither" -> "ein dokumentiertes Ritual";
+            case "wither_site" -> "der Ort des Rituals";
+            default -> flag;
+        };
+    }
+
     private static String sure(int rel) {
         return rel >= 3 ? "bestätigt" : rel == 2 ? "vermutlich" : "unbestätigt";
     }
@@ -346,10 +383,30 @@ public final class CampaignUi {
     public static void openJournal(ServerPlayer p, RogueData d) {
         CampaignState s = d.campaign;
         Panel.Builder b = Panel.of(Component.literal("Journal")).sub(Ui.aqua(s.history.size() + (s.history.size() == 1 ? " Expedition" : " Expeditionen") + "  ·  " + s.clues.size() + (s.clues.size() == 1 ? " Hinweis" : " Hinweise")));
-        b.text(Ui.white("Für den Ausbau auf Stufe 2:"));
-        b.text(flag(s.has(LeadGraph.CONTACT), "Kontakt zu Überlebenden"));
-        b.text(flag(s.has(LeadGraph.SECURITY), "Plünderer zurückgeschlagen"));
-        b.text(flag(s.has(LeadGraph.BLUEPRINT), "Siedlungsbauplan gefunden"));
+        if (d.tier <= 1) {
+            b.text(Ui.white("Für den Ausbau auf Stufe 2:"));
+            b.text(flag(s.has(LeadGraph.CONTACT), "Kontakt zu Überlebenden"));
+            b.text(flag(s.has(LeadGraph.SECURITY), "Plünderer zurückgeschlagen"));
+            b.text(flag(s.has(LeadGraph.BLUEPRINT), "Siedlungsbauplan gefunden"));
+        } else if (d.tier == 2) {
+            b.text(Ui.white("Für den Ausbau auf Stufe 3:"));
+            b.text(flag(s.has(LeadGraph.PORTAL_COMPONENT), "Portalbauteil gesichert"));
+            b.text(flag(s.has(LeadGraph.NETHER_ROOM), "Nether-Kammer gebaut (Werkstätten > Dimensionsstation)"));
+            b.text(flag(s.has(LeadGraph.NETHER_EXTRACTION), "Erste Nether-Expedition"));
+            b.text(flag(s.has(LeadGraph.SURVEY), "Vermessungskern"));
+            b.text(flag(LeadGraph.majors(s) >= 2, "Zwei verschiedene große Operationen (" + Math.min(2, LeadGraph.majors(s)) + " von 2)"));
+        } else {
+            b.text(Ui.white(s.has(LeadGraph.COMPLETE) ? "Die Vanilla-Kampagne ist abgeschlossen." : "Bis zur Schwelle von Stufe 4:"));
+            b.text(flag(s.has(LeadGraph.PORTAL_ACCESS), "Zugang zum Portalraum einer Festung"));
+            b.text(flag(s.has(LeadGraph.END_ROOM), "Ende-Kammer gebaut"));
+            b.text(flag(s.has(LeadGraph.DRAGON), "Enderdrache besiegt"));
+            b.text(flag(s.has(LeadGraph.P_OVERWORLD), "Muster der Oberwelt"));
+            b.text(flag(s.has(LeadGraph.P_NETHER), "Muster des Nethers"));
+            b.text(flag(s.has(LeadGraph.P_END), "Muster des Endes"));
+            if (s.has(LeadGraph.COMPLETE)) {
+                b.text(Ui.gray("Bericht: In allen drei Dimensionen zeigen sich dieselben unmöglichen Eigenschaften, obwohl ihre Herkunft verschieden ist. Eine Erklärung gibt es nicht."));
+            }
+        }
         if (!s.residents.isEmpty()) {
             b.text(Ui.green("Im Lager leben: " + String.join(", ", s.residents.stream().map(Campaign::roleName).toList())));
         } else {

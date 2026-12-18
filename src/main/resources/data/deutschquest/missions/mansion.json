@@ -1,33 +1,94 @@
 {
  "id": "mansion",
- "title": "Das Waldanwesen",
+ "title": "Das Anwesen",
  "kind": "structure",
  "minCampTier": 2,
  "realm": "overworld",
- "danger": 3,
+ "danger": 4,
  "sites": [
   "minecraft:mansion"
  ],
- "story": "Ein Hinweis, mehr nicht: Dort soll das Zentrum der Plünderer liegen.",
- "horror": "",
- "threat": "mansion_tier2",
- "reward": "raider_supplies",
+ "story": "Regionale Zentrale, Archiv oder verlassenes Landhaus der Illager. Die Dokumente führen zu Archäologie, zum Nether und zu den verlassenen Tiefenstädten, und sie widersprechen einander.",
+ "horror": "In einem Zimmer ist der Tisch gedeckt, aber das Datum auf dem Brief liegt in der Zukunft.",
+ "threat": "mansion",
+ "reward": "mansion_spoils",
  "variants": [
   {
-   "id": "main",
-   "title": "Das Anwesen",
-   "weight": 1,
+   "id": "headquarters",
+   "title": "Hauptquartier",
+   "weight": 40,
    "objectives": [
-    "hunt:target:1",
+    "hunt:commander:1",
+    "recover:orders:1",
     "extract"
    ],
-   "optional": [],
-   "grants": [],
-   "story": "Wird später freigeschaltet.",
+   "optional": [
+    "rescue:captive:1",
+    "recover:records:2"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "portal_component_if_missing"
+   ],
+   "story": "Besiege den markierten Kommandanten und hole die versiegelten Befehle.",
+   "horror": ""
+  },
+  {
+   "id": "archive",
+   "title": "Forschungsarchiv",
+   "weight": 35,
+   "objectives": [
+    "recover:records:2",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "rescue:researcher:1",
+    "destroy:sabotage:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "portal_component_if_missing"
+   ],
+   "story": "Hole zwei verteilte Dokumente aus den Räumen des Archivs.",
+   "horror": ""
+  },
+  {
+   "id": "estate",
+   "title": "Verlassenes Landhaus",
+   "weight": 25,
+   "objectives": [
+    "investigate:contradiction:1",
+    "hunt:officer:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cache:1",
+    "investigate:anomaly:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing",
+    "portal_component_if_missing"
+   ],
+   "story": "Untersuche die widersprüchlichen Spuren und besiege die Wache.",
    "horror": ""
   }
  ],
- "unlocks": [],
+ "unlocks": [
+  {
+   "family": "ancient_city_hint",
+   "chance": 100,
+   "clue": "Die Dokumente sprechen von einer verlassenen Stadt tief unter dem Gestein."
+  },
+  {
+   "family": "anomaly_stille",
+   "chance": 10,
+   "clue": "Ein Brief beschreibt ein Haus, in dem alles bereit steht und niemand ist."
+  }
+ ],
  "clues": {
   "guaranteedWhenMissing": [],
   "optional": []

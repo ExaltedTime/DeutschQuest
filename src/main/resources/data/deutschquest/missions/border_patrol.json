@@ -1,0 +1,110 @@
+{
+ "id": "border_patrol",
+ "title": "Grenzpatrouille",
+ "kind": "explore",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [],
+ "story": "Die Illager sind eine Gesellschaft mit Zielen, Gegnern und eigenen Wegen. Ihre Spähtrupps ziehen durch das Grenzland; ihre Befehle verraten, was sie suchen.",
+ "horror": "Zwei Berichte über dieselbe Patrouille nennen verschiedene Tage.",
+ "threat": "border_patrol",
+ "reward": "raider_supplies",
+ "variants": [
+  {
+   "id": "scouts",
+   "title": "Spähtrupp",
+   "weight": 40,
+   "objectives": [
+    "hunt:officer:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:orders:1"
+   ],
+   "grants": [],
+   "story": "Folge der Spur des Spähtrupps und besiege seinen Anführer.",
+   "horror": ""
+  },
+  {
+   "id": "courier",
+   "title": "Abgefangener Kurier",
+   "weight": 35,
+   "objectives": [
+    "recover:orders:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "hunt:officer:1"
+   ],
+   "grants": [],
+   "story": "Fange den markierten Kurier ab und nimm ihm die Befehle ab.",
+   "horror": ""
+  },
+  {
+   "id": "crossroads",
+   "title": "Kreuzung",
+   "weight": 25,
+   "objectives": [
+    "hunt:officer:1",
+    "recover:orders:1",
+    "extract"
+   ],
+   "optional": [
+    "destroy:sabotage:2"
+   ],
+   "grants": [],
+   "story": "Räume die befestigte Kreuzung und sichere die Patrouillenberichte.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "convoy",
+   "chance": 60,
+   "clue": "Die Befehle nennen einen Nachschubweg: Ein Konvoi ist unterwegs."
+  },
+  {
+   "family": "fort_outpost",
+   "chance": 45,
+   "clue": "Ein Außenposten wird als Sammelpunkt genannt."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "pois": [
+  {
+   "id": "outpost",
+   "site": "minecraft:pillager_outpost",
+   "weight": 2,
+   "role": "clue",
+   "reward": "raider_supplies"
+  },
+  {
+   "id": "village",
+   "site": "minecraft:village_plains",
+   "weight": 1,
+   "role": "loot",
+   "reward": "raider_supplies"
+  },
+  {
+   "id": "camp",
+   "site": "minecraft:village_savanna",
+   "weight": 1,
+   "role": "loot",
+   "reward": "raider_supplies"
+  },
+  {
+   "id": "ruin",
+   "site": "minecraft:ruined_portal",
+   "weight": 1,
+   "role": "loot",
+   "reward": "raider_supplies"
+  }
+ ],
+ "region": "plains"
+}

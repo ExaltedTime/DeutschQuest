@@ -1,0 +1,89 @@
+{
+ "id": "archaeology",
+ "title": "Archäologie",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [
+  "minecraft:trail_ruins",
+  "minecraft:desert_pyramid",
+  "minecraft:jungle_pyramid",
+  "minecraft:mineshaft_mesa"
+ ],
+ "story": "Alte Zivilisationen, halb verstandene Aufzeichnungen und die ersten Details, die sich wiederholen, ohne einander zu erklären.",
+ "horror": "Die Inschrift gibt ein Datum an, das vor dem ältesten bekannten Volk liegt.",
+ "threat": "archaeology",
+ "reward": "archaeology_finds",
+ "variants": [
+  {
+   "id": "samples",
+   "title": "Proben",
+   "weight": 40,
+   "objectives": [
+    "recover:sample:3",
+    "extract"
+   ],
+   "optional": [
+    "investigate:layers:1",
+    "recover:relic:1"
+   ],
+   "grants": [],
+   "story": "Hole zwei bis drei markierte Proben aus den Schichten.",
+   "horror": ""
+  },
+  {
+   "id": "chamber",
+   "title": "Verborgene Kammer",
+   "weight": 35,
+   "objectives": [
+    "investigate:inscription:2",
+    "extract"
+   ],
+   "optional": [
+    "recover:relic:1",
+    "rescue:researcher:1"
+   ],
+   "grants": [],
+   "story": "Untersuche die Inschriften in den Kammern.",
+   "horror": ""
+  },
+  {
+   "id": "dig",
+   "title": "Besetzte Grabung",
+   "weight": 25,
+   "objectives": [
+    "hunt:officer:1",
+    "recover:relic:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:sample:2"
+   ],
+   "grants": [],
+   "story": "Vertreibe die Grabungswache und sichere das Fundstück.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "excavation",
+   "chance": 45,
+   "clue": "Ein Notizzettel beschreibt ein Ausgrabungslager."
+  },
+  {
+   "family": "deep_trace",
+   "chance": 35,
+   "clue": "Ein Fundstück nennt eine Tiefe, die es auf keiner Karte gibt."
+  },
+  {
+   "family": "anomaly_echo",
+   "chance": 8,
+   "clue": "Eine Aufzeichnung beschreibt eine Expedition, die es nie gab."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

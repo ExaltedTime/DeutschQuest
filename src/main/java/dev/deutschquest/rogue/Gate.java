@@ -72,6 +72,18 @@ final class Gate {
             out.add(new Line(new ItemStack(blueprintItem()), "Siedlungsbauplan", plans, 1, "als Gegenstand in der Lagerhalle; er wird beim Ausbau verbraucht"));
             return out;
         }
+        if (to == 3) {
+            for (Object[] m : new Object[][] {{Items.IRON_INGOT, 48}, {Items.GOLD_INGOT, 24}, {Items.STONE_BRICKS, 32}, {Items.OBSIDIAN, 8}}) {
+                Item it = (Item) m[0];
+                int n = (Integer) m[1];
+                out.add(new Line(new ItemStack(it, Math.min(n, 64)), n + " × " + Component_name(it), Stash.count(server, it), n, "aus den Fässern der Lagerhalle"));
+            }
+            out.add(new Line(new ItemStack(Items.CRYING_OBSIDIAN), "Nether-Kammer in der Dimensionsstation", d.campaign.has(LeadGraph.NETHER_ROOM) ? 1 : 0, 1, "Baue sie am Lesepult unter Werkstätten."));
+            out.add(new Line(new ItemStack(Items.NETHERRACK), "Erste Nether-Expedition", d.campaign.has(LeadGraph.NETHER_EXTRACTION) ? 1 : 0, 1, "Eine Erkundung im Nether, mit Rückkehr."));
+            out.add(new Line(new ItemStack(Items.COMPASS), "Vermessungskern", d.campaign.has(LeadGraph.SURVEY) ? 1 : 0, 1, "Aus einer großen Operation; mehrere Wege führen dorthin."));
+            out.add(new Line(new ItemStack(Items.CROSSBOW), "Zwei verschiedene große Operationen", Math.min(2, LeadGraph.majors(d.campaign)), 2, "Außenposten, Anwesen, Ausgrabung, Monument, Festung oder Bastion."));
+            return out;
+        }
         for (RogueUi.Cost c : RogueUi.costs(to)) {
             out.add(new Line(new ItemStack(c.item(), Math.min(c.n(), 64)), c.n() + " × " + Component_name(c.item()), Stash.count(server, c.item()), c.n(), "aus den Fässern der Lagerhalle"));
         }
@@ -108,6 +120,13 @@ final class Gate {
             }
             d.campaign.flags.add("blueprint_used");
             d.setDirty();
+            return true;
+        }
+        if (to == 3) {
+            Stash.take(server, Items.IRON_INGOT, 48);
+            Stash.take(server, Items.GOLD_INGOT, 24);
+            Stash.take(server, Items.STONE_BRICKS, 32);
+            Stash.take(server, Items.OBSIDIAN, 8);
             return true;
         }
         for (RogueUi.Cost c : RogueUi.costs(to)) {

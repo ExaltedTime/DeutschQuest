@@ -1,0 +1,59 @@
+{
+ "id": "anomaly_village",
+ "title": "Das verschwundene Dorf",
+ "kind": "structure",
+ "minCampTier": 3,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:village_plains",
+  "minecraft:village_taiga",
+  "minecraft:village_savanna"
+ ],
+ "story": "Häuser stehen doppelt, Wege führen im Kreis. Ein Bewohner wird von allen beschrieben, aber nirgends gesehen.",
+ "horror": "Dasselbe Haus steht an zwei Stellen, mit denselben Kratzern an der Tür.",
+ "threat": "anomaly_village",
+ "reward": "village_goods",
+ "variants": [
+  {
+   "id": "record",
+   "title": "Vermisstenakte",
+   "weight": 50,
+   "objectives": [
+    "recover:records:1",
+    "investigate:displacement:1",
+    "extract"
+   ],
+   "optional": [
+    "rescue:resident:1"
+   ],
+   "grants": [
+    "pattern_overworld"
+   ],
+   "story": "Finde die Akte des Vermissten.",
+   "horror": ""
+  },
+  {
+   "id": "rescue",
+   "title": "Der Bewohner",
+   "weight": 50,
+   "objectives": [
+    "rescue:resident:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:records:1"
+   ],
+   "grants": [
+    "pattern_overworld"
+   ],
+   "story": "Bring den Bewohner zum Rückholstein.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

@@ -9,10 +9,12 @@ import java.util.Random;
  * (its story), which variants it can have (with weights), what each variant asks for and what finishing it grants. A lead picks one variant once, from its seed.
  */
 public record Family(String id, String title, String kind, int minTier, String realm, int danger, List<String> sites, List<Variant> variants, List<Poi> pois,
-        List<Unlock> unlocks, List<String> guaranteedClues, List<String> optionalClues, String story, String horror, String threat, String reward, String region) {
+        List<Unlock> unlocks, List<String> guaranteedClues, List<String> optionalClues, String story, String horror, String threat, String reward, String region, List<String> requires) {
 
     public static final String STRUCTURE = "structure";
     public static final String EXPLORE = "explore";
+    /** A dedicated arena for one fight (the Ender Dragon, the Wither): no structure, a platform built for it. */
+    public static final String BOSS = "boss";
 
     /** What the player has to do (or may do on the side), as written in the data file: {@code type:key:count}. */
     public record Obj(String type, String key, int count) {
@@ -40,7 +42,7 @@ public record Family(String id, String title, String kind, int minTier, String r
         }
     }
 
-    public record Variant(String id, String title, int weight, List<Obj> required, List<Obj> optional, List<String> grants, String story, String horror) {}
+    public record Variant(String id, String title, int weight, List<Obj> required, List<Obj> optional, List<String> grants, String story, String horror, double scale) {}
 
     /** A point of interest inside an exploration region. */
     public record Poi(String id, String site, int weight, String role, String reward) {}
@@ -86,6 +88,10 @@ public record Family(String id, String title, String kind, int minTier, String r
         return false;
     }
 
+    public boolean isBoss() {
+        return BOSS.equals(kind);
+    }
+
     public boolean isExplore() {
         return EXPLORE.equals(kind);
     }
@@ -96,8 +102,8 @@ public record Family(String id, String title, String kind, int minTier, String r
         if (id.isBlank()) {
             out.add("no id");
         }
-        if (!STRUCTURE.equals(kind) && !EXPLORE.equals(kind)) {
-            out.add(id + ": kind must be structure or explore");
+        if (!STRUCTURE.equals(kind) && !EXPLORE.equals(kind) && !BOSS.equals(kind)) {
+            out.add(id + ": kind must be structure, explore or boss");
         }
         if (minTier < 1 || minTier > 9) {
             out.add(id + ": minCampTier out of range");
@@ -118,6 +124,9 @@ public record Family(String id, String title, String kind, int minTier, String r
             if (!extract) {
                 out.add(id + "/" + v.id() + ": every variant needs an extract objective");
             }
+            if (v.scale() <= 0 || v.scale() > 3) {
+                out.add(id + "/" + v.id() + ": scale out of range");
+            }
             if (v.required().size() < 2) {
                 out.add(id + "/" + v.id() + ": needs a task besides extraction");
             }
@@ -129,7 +138,7 @@ public record Family(String id, String title, String kind, int minTier, String r
             if (pois.size() < 2) {
                 out.add(id + ": an exploration needs at least two points of interest to choose from");
             }
-        } else if (sites.isEmpty()) {
+        } else if (!isBoss() && sites.isEmpty()) {
             out.add(id + ": no structure sites");
         }
         for (Unlock u : unlocks) {

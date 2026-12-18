@@ -419,7 +419,12 @@ public final class Missions {
         if (!Camp.inCamp(p.level())) {
             return "Aufbrechen kannst du nur vom Lager aus.";
         }
-        ResourceKey<Level> runKey = Dims.arenaOf(Vanilla.Realm.OVERWORLD);
+        Vanilla.Realm realm = switch (f.realm()) {
+            case "nether" -> Vanilla.Realm.NETHER;
+            case "end" -> Vanilla.Realm.END;
+            default -> Vanilla.Realm.OVERWORLD;
+        };
+        ResourceKey<Level> runKey = Dims.arenaOf(realm);
         ServerLevel arena = server.getLevel(runKey);
         if (arena == null) {
             return "Das Expeditionsgebiet fehlt. Ist das Datenpaket des Mods geladen?";
@@ -440,7 +445,7 @@ public final class Missions {
         st.seed = lead.seed;
         st.danger = f.danger();
         st.reward = f.reward();
-        double countF = switch (f.id()) {
+        double countF = st.variant.scale() * switch (f.id()) {
             case "mine" -> 0.7;
             case "igloo" -> 0.65;
             default -> f.isExplore() ? 0.6 : 1.0;
@@ -452,12 +457,14 @@ public final class Missions {
             countF *= 1.0 + 0.15 * rec.failures;
             rec.activeRun = st.runId;
         }
-        String siteId = f.isExplore() ? f.pois().get(0).site() : f.sites().get(rnd.nextInt(f.sites().size()));
+        String siteId = f.isBoss() ? (f.id().equals("dragon") ? "minecraft:end_city" : "minecraft:fortress") : f.isExplore() ? f.pois().get(0).site() : f.sites().get(rnd.nextInt(f.sites().size()));
         st.offer = new Offer(siteId, f.title(), Type.LOOT, Math.max(1, Math.min(4, f.danger())), "minecraft");
         Structure structure = null;
         try {
             String err;
-            if (f.isExplore()) {
+            if (f.isBoss()) {
+                err = Boss.prepare(arena, f, rnd, st);
+            } else if (f.isExplore()) {
                 err = Regions.prepare(arena, f, rnd, st);
             } else {
                 ResourceLocation rl = ResourceLocation.tryParse(siteId);
@@ -493,6 +500,8 @@ public final class Missions {
                     case "contact" -> st.objectives.add(new Objectives.Obj("rescue", "witness", 1, false));
                     case "security" -> st.objectives.add(new Objectives.Obj("investigate", "markings", 1, false));
                     case "blueprint" -> st.objectives.add(new Objectives.Obj("recover", "plan", 1, false));
+                    case "portal_component" -> st.objectives.add(new Objectives.Obj("recover", "component", 1, false));
+                    case "survey" -> st.objectives.add(new Objectives.Obj("recover", "survey", 1, false));
                     default -> { }
                 }
             }
@@ -504,6 +513,9 @@ public final class Missions {
         List<Mob> guards = new ArrayList<>();
         int placed = 0;
         for (Place pl : st.sites) {
+            if (f.isBoss()) {
+                break; // the creature of a boss fight is the objective itself
+            }
             Threats.Plan plan = Threats.scaled(Threats.plan(pl.id()), countF, st.healthScale, st.damageScale);
             int want = 0;
             for (Threats.Guard g : plan.guards()) {
@@ -512,7 +524,7 @@ public final class Missions {
             placed += Threats.place(arena, plan, st.offer.tier(), standSpots(arena, pl.box(), pl.center(), want));
             guards.addAll(Threats.lastGuards);
         }
-        Threats.Plan wildPlan = f.isExplore() ? Regions.wildPlan(f.region()) : Threats.plan(siteId);
+        Threats.Plan wildPlan = f.isBoss() ? new Threats.Plan("", false, List.of(), List.of()) : f.isExplore() ? Regions.wildPlan(f.region()) : Threats.plan(siteId);
         int wild = Threats.placeWild(arena, Threats.scaled(wildPlan, countF, st.healthScale, st.damageScale), st.box, st.borderCenter, st.half, st.extract);
         if (rec != null) {
             Recoveries.deploy(arena, st, guards, jobs);

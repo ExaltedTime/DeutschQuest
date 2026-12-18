@@ -1,0 +1,94 @@
+{
+ "id": "explore_nether_basalt",
+ "title": "Basaltödland",
+ "kind": "explore",
+ "minCampTier": 2,
+ "realm": "nether",
+ "danger": 2,
+ "sites": [],
+ "story": "Der Nether ist eine gewöhnliche Dimension mit gefährlichem Gelände und eigenen Bewohnern: Gold, Quarz und Magma. Dies ist keine Überlebenswelt, sondern eine Expedition.",
+ "horror": "",
+ "threat": "explore_nether_basalt",
+ "reward": "nether_goods",
+ "variants": [
+  {
+   "id": "survey",
+   "title": "Erkundung",
+   "weight": 60,
+   "objectives": [
+    "investigate:clue:1",
+    "recover:specimen:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2"
+   ],
+   "grants": [
+    "nether_extraction"
+   ],
+   "story": "Finde den Hinweis, entnimm eine Probe und kehre zurück.",
+   "horror": ""
+  },
+  {
+   "id": "salvage",
+   "title": "Bergung",
+   "weight": 40,
+   "objectives": [
+    "recover:supplies:3",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:specimen:1"
+   ],
+   "grants": [
+    "nether_extraction"
+   ],
+   "story": "Birg Vorräte aus den Ruinen und kehre zurück.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "fortress",
+   "chance": 45,
+   "clue": "Ein Fund erwähnt Wächter in einer Festung aus dunklem Stein."
+  },
+  {
+   "family": "bastion",
+   "chance": 40,
+   "clue": "Ein Gespräch am Rand der Ruinen: Piglins sprechen von einem Handelsort."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "pois": [
+  {
+   "id": "portal",
+   "site": "minecraft:ruined_portal_nether",
+   "weight": 2,
+   "role": "clue",
+   "reward": "nether_goods"
+  },
+  {
+   "id": "fossil",
+   "site": "minecraft:nether_fossil",
+   "weight": 1,
+   "role": "loot",
+   "reward": "nether_goods"
+  },
+  {
+   "id": "fortress",
+   "site": "minecraft:fortress",
+   "weight": 1,
+   "role": "loot",
+   "reward": "nether_goods"
+  }
+ ],
+ "region": "basalt",
+ "requires": [
+  "nether_room"
+ ]
+}

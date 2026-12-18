@@ -112,7 +112,8 @@ public final class Campaign {
         String forced = switch (key) {
             case "worker" -> "smith";
             case "brewer" -> "alchemist";
-            case "patient" -> "scholar";
+            case "patient", "researcher" -> "scholar";
+            case "messenger" -> "trader";
             default -> "";
         };
         if (!forced.isEmpty()) {
@@ -265,7 +266,20 @@ public final class Campaign {
                 case LeadGraph.CONTACT -> "Kontakt geknüpft.";
                 case LeadGraph.SECURITY -> "Plünderer zurückgeschlagen: Das Lager gilt als gesichert.";
                 case LeadGraph.BLUEPRINT -> "Siedlungsbauplan gefunden.";
-                default -> flag;
+                case LeadGraph.PORTAL_COMPONENT -> "Portalbauteil gesichert: Damit lässt sich im Lager eine Nether-Kammer bauen.";
+                case LeadGraph.NETHER_EXTRACTION -> "Erste Nether-Expedition abgeschlossen.";
+                case LeadGraph.SURVEY -> "Vermessungskern gesichert.";
+                case LeadGraph.MAJOR2 -> "Zwei große Operationen abgeschlossen.";
+                case LeadGraph.PORTAL_ACCESS -> "Der Weg zum Portalraum der Festung ist bekannt.";
+                case LeadGraph.DRAGON -> "Der Enderdrache ist besiegt.";
+                case LeadGraph.P_OVERWORLD -> "Muster der Oberwelt belegt.";
+                case LeadGraph.P_NETHER -> "Muster des Nethers belegt.";
+                case LeadGraph.P_END -> "Muster des Endes belegt.";
+                case LeadGraph.COMPLETE -> "Das Vermessungsdossier ist vollständig: Dieselben unmöglichen Eigenschaften zeigen sich in allen drei Dimensionen.";
+                case "ritual_wither" -> "Ein verbotenes Ritual ist dokumentiert.";
+                case "wither_site" -> "Der Ort des Rituals ist bekannt.";
+                case "wither_defeated" -> "Der Wither ist besiegt.";
+                default -> flag.startsWith("major:") ? "Große Operation abgeschlossen." : flag;
             }));
         }
         if (res.blueprint) {
@@ -287,6 +301,25 @@ public final class Campaign {
         d.of(p.getUUID()).wissen += h.wissen;
         d.setDirty();
         return h;
+    }
+
+    /** The camp grew a tier: the leads of the new tier appear (a few ways in, and whatever the new gate still needs). */
+    static void tierUp(RogueData d, int tier) {
+        CampaignState s = d.campaign;
+        Random rnd = new Random(d.runCounter * 31L + tier);
+        List<String> start = tier == 2 ? List.of("border_patrol", "archaeology", "explore_sea", "explore_portal") : tier == 3 ? List.of("archaeology", "convoy") : List.of();
+        for (String id : start) {
+            Family f = Families.get(id);
+            boolean open = false;
+            for (Lead l : s.leads.values()) {
+                open |= l.family.equals(id) && l.status != Lead.Status.VISITED;
+            }
+            if (f != null && !open && f.minTier() <= tier) {
+                LeadGraph.create(s, f, Lead.Status.AVAILABLE, "", rnd);
+            }
+        }
+        LeadGraph.ensureProgress(s, tier, rnd);
+        d.setDirty();
     }
 
     /** The player gave up (or the arena was lost): the lead stays, with a new seed. */
@@ -358,7 +391,10 @@ public final class Campaign {
             b.text(Ui.aqua("Ziel: " + st.sites.stream().map(x -> Vanilla.title(x.id())).distinct().collect(java.util.stream.Collectors.joining(", "))));
             any = true;
         }
-        if ((mask & Lead.THREATS) != 0 && main != null) {
+        if ((mask & Lead.THREATS) != 0 && f.isBoss()) {
+            b.text(Component.literal("Hier lauert: ").withStyle(ChatFormatting.YELLOW).append(Component.literal(f.id().equals("dragon") ? "der Enderdrache, dazu zehn Obsidiansäulen mit Heilkristallen" : "der Wither").withStyle(ChatFormatting.WHITE)));
+            any = true;
+        } else if ((mask & Lead.THREATS) != 0 && main != null) {
             net.minecraft.network.chat.MutableComponent danger = Component.literal("Hier lauern: ").withStyle(ChatFormatting.YELLOW);
             boolean first = true;
             for (Threats.Guard g : Threats.plan(main.id()).guards()) {
@@ -396,7 +432,7 @@ public final class Campaign {
                 any = true;
             }
         }
-        if ((mask & Lead.RISK) != 0 && main != null) {
+        if ((mask & Lead.RISK) != 0 && main != null && !f.isBoss()) {
             int n = 0;
             for (Threats.Guard g : Threats.plan(main.id()).guards()) {
                 n += Math.max(0, g.count());

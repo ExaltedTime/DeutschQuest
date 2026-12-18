@@ -1,0 +1,86 @@
+{
+ "id": "fort_outpost",
+ "title": "Befestigter Außenposten",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:pillager_outpost"
+ ],
+ "story": "Der Außenposten ist ein Knotenpunkt der Illager: Gefangene, Offiziere und die Nachschubbücher. Ein Sieg hier verändert das Kräfteverhältnis der Gegend.",
+ "horror": "",
+ "threat": "fort_outpost",
+ "reward": "raider_gear",
+ "variants": [
+  {
+   "id": "prison",
+   "title": "Gefängnis",
+   "weight": 35,
+   "objectives": [
+    "rescue:captive:2",
+    "extract"
+   ],
+   "optional": [
+    "hunt:officer:1",
+    "recover:ledger:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing"
+   ],
+   "story": "Befreie die Gefangenen des Außenpostens.",
+   "horror": ""
+  },
+  {
+   "id": "officer",
+   "title": "Offizier",
+   "weight": 35,
+   "objectives": [
+    "hunt:officer:1",
+    "recover:orders:1",
+    "extract"
+   ],
+   "optional": [
+    "rescue:captive:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing"
+   ],
+   "story": "Besiege den markierten Offizier und hole die Befehle.",
+   "horror": ""
+  },
+  {
+   "id": "logistics",
+   "title": "Nachschubbuch",
+   "weight": 30,
+   "objectives": [
+    "recover:ledger:1",
+    "recover:cargo:2",
+    "extract"
+   ],
+   "optional": [
+    "destroy:sabotage:2",
+    "hunt:officer:1"
+   ],
+   "grants": [
+    "major",
+    "survey_if_missing"
+   ],
+   "story": "Sichere das Nachschubbuch und die markierten Vorräte.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "mansion",
+   "chance": 70,
+   "clue": "Das Nachschubbuch nennt ein Anwesen als Empfänger."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

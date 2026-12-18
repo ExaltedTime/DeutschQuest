@@ -1,0 +1,41 @@
+{
+ "id": "anomaly_stille",
+ "title": "Die Stille",
+ "kind": "structure",
+ "minCampTier": 3,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [
+  "minecraft:mansion"
+ ],
+ "story": "Ein scheinbar bewohntes Anwesen: Mahlzeiten stehen auf dem Tisch, frische Aufzeichnungen liegen daneben, und es ist fast niemand da.",
+ "horror": "Alles ist warm. Niemand ist da.",
+ "threat": "anomaly_stille",
+ "reward": "mansion_spoils",
+ "variants": [
+  {
+   "id": "quiet",
+   "title": "Frische Aufzeichnungen",
+   "weight": 100,
+   "objectives": [
+    "recover:records:2",
+    "investigate:anomaly:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cache:1"
+   ],
+   "grants": [
+    "pattern_overworld"
+   ],
+   "story": "Hole die Aufzeichnungen und verlasse das Haus wieder.",
+   "horror": "",
+   "scale": 0.4
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

@@ -108,7 +108,10 @@ final class Objectives {
             Map.entry("records", new Object[] {Items.PAPER, "Aufzeichnungen"}), Map.entry("ledger", new Object[] {Items.BOOK, "Hauptbuch des Kommandanten"}),
             Map.entry("specimen", new Object[] {Items.GLASS_BOTTLE, "Probe"}), Map.entry("tools", new Object[] {Items.IRON_PICKAXE, "Bergbauwerkzeug"}),
             Map.entry("diary", new Object[] {Items.BOOK, "Tagebuch eines Patienten"}), Map.entry("relic", new Object[] {Items.CLAY_BALL, "Fundstück"}),
-            Map.entry("cache", new Object[] {Items.BARREL, "Markierter Vorrat"}), Map.entry("plan", new Object[] {Items.PAPER, "Bauplan"}));
+            Map.entry("cache", new Object[] {Items.BARREL, "Markierter Vorrat"}), Map.entry("plan", new Object[] {Items.PAPER, "Bauplan"}),
+            Map.entry("component", new Object[] {Items.OBSIDIAN, "Portalbauteil"}), Map.entry("survey", new Object[] {Items.COMPASS, "Vermessungskern"}), Map.entry("sample", new Object[] {Items.GLASS_BOTTLE, "Markierte Probe"}),
+            Map.entry("echo", new Object[] {Items.ECHO_SHARD, "Sculk-Probe"}), Map.entry("instrument", new Object[] {Items.SPYGLASS, "Messinstrument"}),
+            Map.entry("ritual", new Object[] {Items.WRITTEN_BOOK, "Ritualnotizen"}), Map.entry("inscription", new Object[] {Items.PAPER, "Abschrift der Inschrift"}));
 
     static boolean tagged(String key) {
         return TAGGED.containsKey(key);
@@ -130,6 +133,17 @@ final class Objectives {
             case "captain" -> "Hauptmann";
             case "brood" -> "Brutspinne";
             case "witch" -> "Hexe";
+            case "officer" -> "Offizier";
+            case "drowned_captain" -> "Ertrunkenen Kapitän";
+            case "commander" -> "Kommandanten";
+            case "elder" -> "Ältesten Wächter";
+            case "leader" -> "Anführer";
+            case "wither_officer" -> "Offizier der Wither-Skelette";
+            case "shulker_captain" -> "Shulker-Hauptmann";
+            case "dragon" -> "Enderdrachen";
+            case "wither" -> "Wither";
+            case "researcher" -> "Forscher";
+            case "messenger" -> "Boten";
             default -> key;
         };
     }
@@ -158,6 +172,12 @@ final class Objectives {
             case "witness" -> "den Zeugen am Rand";
             case "hidden_trader" -> "den versteckten Händler";
             case "markings" -> "die Markierungen";
+            case "layers" -> "die Schichten";
+            case "inscription" -> "die Inschriften";
+            case "anomaly" -> "die Auffälligkeit";
+            case "contradiction" -> "die widersprüchlichen Spuren";
+            case "mechanism" -> "den Mechanismus";
+            case "frame" -> "den Portalrahmen";
             case "clue", "poi" -> "den Hinweis in der Gegend";
             default -> key;
         };
@@ -170,6 +190,12 @@ final class Objectives {
             case "witness" -> "Ein Zeuge hat Dinge gesehen, die nicht zu den Berichten passen.";
             case "hidden_trader" -> "Ein Händler hat sich hier versteckt. Er kennt die Wege der Plünderer.";
             case "markings" -> "Die Markierungen an den Kisten sind dieselben wie die der Plünderer.";
+            case "layers" -> "Die Schichten liegen in einer Reihenfolge, die nicht stimmen kann: Das Jüngere liegt unter dem Älteren.";
+            case "inscription" -> "Dieselbe Inschrift, in drei Schreibweisen: Jede nennt ein Datum, und keines passt zu einem bekannten Volk.";
+            case "anomaly" -> "Alles ist ordentlich, als wäre man eben erst gegangen. Der Tee in der Kanne ist noch warm.";
+            case "contradiction" -> "Zwei Berichte über dieselbe Nacht, beide von Augenzeugen, die einander nicht gekannt haben können.";
+            case "mechanism" -> "Der Mechanismus reagiert, doch niemand hat ihn je gebaut. Er läuft, seit der Stein hier liegt.";
+            case "frame" -> "Der Rahmen ist vollständig. Er summt, wenn man sich ihm nähert.";
             case "clue", "poi" -> "Auf dem Pult liegt eine Karte, dazu ein Brief ohne Absender. Beides gehört zusammen.";
             default -> "Du findest einen Hinweis.";
         };
@@ -326,15 +352,19 @@ final class Objectives {
                 o.pos.add(at.immutable());
             }
             case "hunt" -> {
-                Mob m = Threats.create(arena, huntGuard(o.key, st), at, false);
+                BlockPos spot = o.key.equals("dragon") ? new BlockPos(0, Boss.FLOOR + 40, 0) : o.key.equals("wither") ? new BlockPos(0, Boss.FLOOR + 6, 0) : at;
+                Mob m = Threats.create(arena, huntGuard(o.key, st), spot, false);
                 if (m != null) {
                     m.addTag("dq_target");
                     m.getPersistentData().putString(RUN, st.runId);
                     m.setCustomName(Component.literal("Ziel: " + nameOf(o.key)).withStyle(ChatFormatting.DARK_RED));
                     m.setCustomNameVisible(true);
+                    if (m instanceof net.minecraft.world.entity.boss.wither.WitherBoss w) {
+                        w.makeInvulnerable(); // the summoning animation: a few seconds before the fight starts
+                    }
                     arena.addFreshEntity(m);
                     o.ids.add(m.getUUID());
-                    o.pos.add(at.immutable());
+                    o.pos.add(spot.immutable());
                 }
             }
             case "investigate", "activate" -> {
@@ -389,6 +419,19 @@ final class Objectives {
             case "brood" -> new Threats.Guard("minecraft:spider", 1, 2.5, 1.0, List.of("minecraft:speed:0")).withName("Brutspinne")
                     .withAbilities(Threats.ab("summon", "type", "minecraft:cave_spider", "count", 2, "every", 300, "max", 4, "range", 18, "delay", 120));
             case "witch" -> new Threats.Guard("minecraft:witch", 1, 1.6, 1.0, List.of()).withAbilities(Threats.ab("defend", "radius", 20));
+            case "officer" -> new Threats.Guard("minecraft:vindicator", 1, 2.0, 1.15, List.of("minecraft:resistance:0")).withName("Offizier")
+                    .withAbilities(Threats.ab("alert", "radius", 30), Threats.ab("defend", "radius", 30));
+            case "commander" -> new Threats.Guard("minecraft:vindicator", 1, 2.4, 1.2, List.of("minecraft:resistance:0", "minecraft:strength:0")).withName("Kommandant")
+                    .withAbilities(Threats.ab("alert", "radius", 32), Threats.ab("defend", "radius", 36));
+            case "drowned_captain" -> new Threats.Guard("minecraft:drowned", 1, 2.2, 1.1, List.of("minecraft:resistance:0")).withName("Ertrunkener Kapitän");
+            case "elder" -> new Threats.Guard("minecraft:elder_guardian", 1, 1.0, 1.0, List.of());
+            case "leader" -> new Threats.Guard("minecraft:piglin_brute", 1, 2.0, 1.15, List.of("minecraft:resistance:0")).withName("Anführer")
+                    .withAbilities(Threats.ab("alert", "radius", 28), Threats.ab("defend", "radius", 34));
+            case "wither_officer" -> new Threats.Guard("minecraft:wither_skeleton", 1, 2.2, 1.15, List.of("minecraft:resistance:0")).withName("Offizier")
+                    .withAbilities(Threats.ab("alert", "radius", 24), Threats.ab("defend", "radius", 40));
+            case "shulker_captain" -> new Threats.Guard("minecraft:shulker", 1, 2.0, 1.0, List.of()).withName("Hauptmann");
+            case "dragon" -> new Threats.Guard("minecraft:ender_dragon", 1, 1.0 * st.healthScale, 1.0, List.of());
+            case "wither" -> new Threats.Guard("minecraft:wither", 1, 1.0 * st.healthScale, 1.0, List.of());
             default -> {
                 String hunt = st.sites.isEmpty() ? "" : Threats.huntOf(st.sites.get(0).id());
                 yield new Threats.Guard(hunt.isEmpty() ? "minecraft:zombie" : hunt, 1, 3.0, 1.15, List.of());
@@ -470,6 +513,12 @@ final class Objectives {
                 if (o.progress >= o.count) {
                     o.done = true;
                     announce(p, st, o);
+                    if (o.key.equals("dragon")) {
+                        ServerLevel arena = p.server.getLevel(st.key);
+                        if (arena != null) {
+                            Boss.trophy(arena);
+                        }
+                    }
                 }
                 Campaign.maybeWave(p, st, "Der Tod des Hauptmanns bleibt nicht unbemerkt: Verstärkung!");
                 Missions.persist(p, st);

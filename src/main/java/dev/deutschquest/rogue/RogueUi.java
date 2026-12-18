@@ -43,7 +43,7 @@ public final class RogueUi {
             case Camp.UPGRADE -> openUpgrade(p, d);
             case Camp.HALL -> Hall.open(p, d);
             case Camp.KENNEL -> Companions.open(p, d);
-            case Facilities.SMITHY, Facilities.LAB, Facilities.LIBRARY -> Facilities.use(p, d, st);
+            case Facilities.SMITHY, Facilities.LAB, Facilities.LIBRARY, Facilities.DIMENSION, Facilities.INSTITUTE -> Facilities.use(p, d, st);
             default -> {
                 return false;
             }
@@ -270,7 +270,7 @@ public final class RogueUi {
     static List<Cost> costs(int toTier) {
         return switch (toTier) {
             case 2 -> List.of(); // tier 2 is asked for by Gate (materials by tag, contact, security, blueprint)
-            case 3 -> List.of(new Cost(Items.DIAMOND, 8), new Cost(Items.EMERALD, 24));
+            case 3 -> List.of(); // tier 3 is asked for by Gate (materials, the Nether room, the survey core and two major operations)
             case 4 -> List.of(new Cost(Items.NETHERITE_INGOT, 2), new Cost(Items.DIAMOND, 16));
             case 5 -> List.of(new Cost(Items.NETHERITE_INGOT, 4), new Cost(Items.DIAMOND, 32), new Cost(Items.EMERALD, 64));
             default -> List.of();
@@ -346,6 +346,17 @@ public final class RogueUi {
         }
         int to = d.tier + 1;
         boolean test = dev.deutschquest.Settings.testMode;
+        if (to >= 4 && !test) { // the vanilla campaign ends at tier 3: tier 4 waits for new content
+            boolean done = d.campaign.has(dev.deutschquest.campaign.LeadGraph.COMPLETE);
+            Panel.Builder e = Panel.of(Component.literal("Lagerfeuer"))
+                    .sub(done ? Ui.green("Die Vanilla-Kampagne ist abgeschlossen.") : Ui.aqua("Das Lager ist ausgebaut: Stufe 3 von 3."))
+                    .text(Ui.white(done ? "Der Bericht ist geschrieben: In allen drei Dimensionen zeigen sich dieselben unmöglichen Eigenschaften. Die Schwelle zu Stufe 4 ist bereit, aber noch nicht begehbar."
+                            : "Weiter geht es mit dem Abschluss der Kampagne: Besiege den Enderdrachen und sichere Belege aus der Oberwelt, dem Nether und dem Ende. Siehe das Journal am Lesepult."))
+                    .text(Ui.gray("Expeditionen, Werkstätten und Forschung bleiben offen."));
+            e.button("Schließen", 0);
+            Net.panel(p, e.build(), i -> { });
+            return;
+        }
         List<Gate.Line> need = Gate.lines(p.server, d, to);
         boolean can = Gate.can(p.server, d, to); // the real state: what is shown is what is asked
         Panel.Builder b = Panel.of(Component.literal("Lagerfeuer · Ausbau auf Stufe " + to))
@@ -382,6 +393,7 @@ public final class RogueUi {
             return;
         }
         d.tier = to;
+        Campaign.tierUp(d, to);
         d.setDirty();
         ServerLevel camp = Camp.level(p.server);
         Camp.build(camp, d);

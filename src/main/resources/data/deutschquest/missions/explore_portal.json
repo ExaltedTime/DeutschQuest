@@ -1,0 +1,91 @@
+{
+ "id": "explore_portal",
+ "title": "Portalspuren",
+ "kind": "explore",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [],
+ "story": "Schwarze Rahmen aus Obsidian, halb versunken, halb geplündert. Wer sie erforscht, findet vielleicht ein Bauteil für eine Portalkammer im Lager.",
+ "horror": "",
+ "threat": "explore_portal",
+ "reward": "portal_goods",
+ "variants": [
+  {
+   "id": "component",
+   "title": "Bauteil",
+   "weight": 60,
+   "objectives": [
+    "recover:component:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2"
+   ],
+   "grants": [
+    "portal_component_if_missing"
+   ],
+   "story": "Suche den Rahmen nach einem unbeschädigten Bauteil ab.",
+   "horror": ""
+  },
+  {
+   "id": "traces",
+   "title": "Spuren",
+   "weight": 40,
+   "objectives": [
+    "investigate:clue:1",
+    "recover:relic:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2"
+   ],
+   "grants": [],
+   "story": "Untersuche, wer die Ruinen vor dir geplündert hat.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "excavation",
+   "chance": 30,
+   "clue": "Ein Lager aus Zelten liegt neben dem Rahmen."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "pois": [
+  {
+   "id": "ruin",
+   "site": "minecraft:ruined_portal",
+   "weight": 2,
+   "role": "clue",
+   "reward": "portal_goods"
+  },
+  {
+   "id": "ruin2",
+   "site": "minecraft:ruined_portal_desert",
+   "weight": 1,
+   "role": "loot",
+   "reward": "portal_goods"
+  },
+  {
+   "id": "ruin3",
+   "site": "minecraft:ruined_portal_mountain",
+   "weight": 1,
+   "role": "loot",
+   "reward": "portal_goods"
+  },
+  {
+   "id": "village",
+   "site": "minecraft:village_plains",
+   "weight": 1,
+   "role": "loot",
+   "reward": "portal_goods"
+  }
+ ],
+ "region": "plains"
+}

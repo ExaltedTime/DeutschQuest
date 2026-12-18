@@ -31,7 +31,11 @@ final class Facilities {
     static final String SMITHY = "schmiede";
     static final String LAB = "alchemie";
     static final String LIBRARY = "bibliothek";
-    static final List<String> ALL = List.of(SMITHY, LAB, LIBRARY);
+    /** The dimension station: level 1 is the Nether room, level 2 the End room. */
+    static final String DIMENSION = "dimensionsstation";
+    /** The research institute (tier 3): comparative analysis of the evidence from the three realms. */
+    static final String INSTITUTE = "forschungsinstitut";
+    static final List<String> ALL = List.of(SMITHY, LAB, LIBRARY, DIMENSION, INSTITUTE);
 
     record Need(Item item, int n) {}
 
@@ -39,14 +43,18 @@ final class Facilities {
         return switch (f) {
             case SMITHY -> "Schmiede";
             case LAB -> "Alchemielabor";
+            case DIMENSION -> "Dimensionsstation";
+            case INSTITUTE -> "Forschungsinstitut";
             default -> "Verzauberungsbibliothek";
         };
     }
 
+    /** Who has to live in the camp (empty: nobody; the station is built from what the expeditions brought). */
     static String resident(String f) {
         return switch (f) {
             case SMITHY -> "smith";
             case LAB -> "alchemist";
+            case DIMENSION -> "";
             default -> "scholar";
         };
     }
@@ -59,10 +67,30 @@ final class Facilities {
         };
     }
 
+    /** The campaign flag a level needs before it can be built ("" for none). */
+    static String flagNeeded(String f, int level) {
+        return switch (f) {
+            case DIMENSION -> level <= 1 ? dev.deutschquest.campaign.LeadGraph.PORTAL_COMPONENT : dev.deutschquest.campaign.LeadGraph.PORTAL_ACCESS;
+            case INSTITUTE -> dev.deutschquest.campaign.LeadGraph.P_OVERWORLD;
+            default -> "";
+        };
+    }
+
+    static String flagName(String flag) {
+        return switch (flag) {
+            case dev.deutschquest.campaign.LeadGraph.PORTAL_COMPONENT -> "Portalbauteil (aus einer Expedition)";
+            case dev.deutschquest.campaign.LeadGraph.PORTAL_ACCESS -> "Zugang zum Portalraum einer Festung";
+            case dev.deutschquest.campaign.LeadGraph.P_OVERWORLD -> "Beleg aus der Oberwelt";
+            default -> flag;
+        };
+    }
+
     static Item icon(String f) {
         return switch (f) {
             case SMITHY -> Items.ANVIL;
             case LAB -> Items.BREWING_STAND;
+            case DIMENSION -> Items.CRYING_OBSIDIAN;
+            case INSTITUTE -> Items.SPYGLASS;
             default -> Items.ENCHANTING_TABLE;
         };
     }
@@ -71,19 +99,29 @@ final class Facilities {
         return switch (f) {
             case SMITHY -> Blocks.ANVIL;
             case LAB -> Blocks.BREWING_STAND;
+            case DIMENSION -> Blocks.CRYING_OBSIDIAN;
+            case INSTITUTE -> Blocks.LECTERN;
             default -> Blocks.ENCHANTING_TABLE;
         };
     }
 
     static int minTier(String f, int level) {
-        return level <= 1 ? 2 : 3;
+        return switch (f) {
+            case INSTITUTE -> 3;
+            case DIMENSION -> level <= 1 ? 2 : 3;
+            default -> level <= 1 ? 2 : 3;
+        };
     }
 
     static List<Need> needs(String f, int level) {
+        boolean one = level <= 1;
         return switch (f) {
-            case SMITHY -> level <= 1 ? List.of(new Need(Items.IRON_INGOT, 24), new Need(Items.COBBLESTONE, 16)) : List.of(new Need(Items.IRON_INGOT, 48), new Need(Items.DIAMOND, 4));
-            case LAB -> level <= 1 ? List.of(new Need(Items.GOLD_INGOT, 8), new Need(Items.GLASS, 16)) : List.of(new Need(Items.GOLD_INGOT, 24), new Need(Items.EMERALD, 8));
-            default -> level <= 1 ? List.of(new Need(Items.BOOK, 12), new Need(Items.LAPIS_LAZULI, 16)) : List.of(new Need(Items.BOOK, 24), new Need(Items.DIAMOND, 4), new Need(Items.LAPIS_LAZULI, 32));
+            case SMITHY -> one ? List.of(new Need(Items.IRON_INGOT, 24), new Need(Items.STONE_BRICKS, 32)) : List.of(new Need(Items.DIAMOND, 8), new Need(Items.IRON_INGOT, 24), new Need(Items.STONE_BRICKS, 32));
+            case LAB -> one ? List.of(new Need(Items.GLASS, 12), new Need(Items.GOLD_INGOT, 8)) : List.of(new Need(Items.GLASS, 16), new Need(Items.BLAZE_ROD, 4), new Need(Items.NETHER_WART, 8));
+            case DIMENSION -> one ? List.of(new Need(Items.OBSIDIAN, 8), new Need(Items.GOLD_INGOT, 8), new Need(Items.STONE_BRICKS, 16))
+                    : List.of(new Need(Items.ENDER_EYE, 12), new Need(Items.OBSIDIAN, 8), new Need(Items.STONE_BRICKS, 16));
+            case INSTITUTE -> List.of(new Need(Items.STONE_BRICKS, 32), new Need(Items.BOOK, 16), new Need(Items.GLASS, 8));
+            default -> one ? List.of(new Need(Items.BOOK, 16), new Need(Items.OBSIDIAN, 4), new Need(Items.DIAMOND, 2)) : List.of(new Need(Items.BOOK, 16), new Need(Items.LAPIS_LAZULI, 32), new Need(Items.DIAMOND, 4));
         };
     }
 
@@ -91,17 +129,19 @@ final class Facilities {
         return switch (f) {
             case SMITHY -> level <= 1 ? "Der Schmied repariert alles, was du trägst, gegen Münzen." : "Reparatur zum halben Preis.";
             case LAB -> level <= 1 ? "Der Alchemist verkauft Heiltränke." : "Dazu starke Heiltränke und Tränke der Schnelligkeit.";
+            case DIMENSION -> level <= 1 ? "Die Nether-Kammer: Nether-Expeditionen stehen auf der Einsatzkarte." : "Die Ende-Kammer: Der Weg zum Enderdrachen steht offen.";
+            case INSTITUTE -> "Vergleichende Analyse: Jede erfolgreiche Expedition bringt 3 Wissen mehr, und am Pult siehst du das Vermessungsdossier.";
             default -> level <= 1 ? "Jede erfolgreiche Expedition bringt 2 Wissen mehr. Am Tisch erforschst du Verzauberungen." : "4 Wissen mehr pro erfolgreicher Expedition.";
         };
     }
 
-    static int maxLevel() {
-        return 2;
+    static int maxLevel(String f) {
+        return f.equals(INSTITUTE) ? 1 : 2;
     }
 
     /** Extra Wissen a successful expedition brings. */
     static int wissenBonus(RogueData d) {
-        return 2 * d.campaign.level(LIBRARY);
+        return 2 * d.campaign.level(LIBRARY) + 3 * d.campaign.level(INSTITUTE);
     }
 
     // ------------------------------------------------------------------ where they stand
@@ -111,12 +151,14 @@ final class Facilities {
         return switch (f) {
             case SMITHY -> new int[] {-20, 12};
             case LAB -> new int[] {-20, 24};
+            case DIMENSION -> new int[] {20, 26};
+            case INSTITUTE -> new int[] {-20, -14};
             default -> new int[] {0, 26};
         };
     }
 
     private static Direction front(String f) {
-        return f.equals(LIBRARY) ? Direction.NORTH : Direction.EAST;
+        return f.equals(LIBRARY) ? Direction.NORTH : f.equals(DIMENSION) ? Direction.WEST : Direction.EAST;
     }
 
     /** Builds (or rebuilds) one workshop and its station; a level change only needs the caption again. */
@@ -144,9 +186,9 @@ final class Facilities {
                 .text(Ui.gray("Werkstätten ziehen ein, wenn die passende Person im Lager lebt. Sie brauchen Material aus der Lagerhalle und kein Deutsch. Wohnraum und Dimensionsstation kommen mit höheren Lagerstufen."));
         for (String f : shown) {
             int lv = d.campaign.level(f);
-            boolean maxed = lv >= maxLevel();
+            boolean maxed = lv >= maxLevel(f);
             String why = maxed ? "ausgebaut" : blocker(p, d, f, lv + 1);
-            b.card(new ItemStack(icon(f)), Ui.white(title(f)), Component.literal(Ui.stars(lv, maxLevel())).withStyle(maxed ? ChatFormatting.GREEN : ChatFormatting.AQUA), why == null,
+            b.card(new ItemStack(icon(f)), Ui.white(title(f)), Component.literal(Ui.stars(lv, maxLevel(f))).withStyle(maxed ? ChatFormatting.GREEN : ChatFormatting.AQUA), why == null,
                     Ui.gray(lv == 0 ? effect(f, 1) : maxed ? effect(f, lv) : effect(f, lv + 1)));
         }
         b.button("Schließen", 0);
@@ -159,8 +201,15 @@ final class Facilities {
 
     /** Why the next level cannot be built right now (null if it can). */
     private static String blocker(ServerPlayer p, RogueData d, String f, int level) {
-        if (!d.campaign.residents.contains(resident(f)) && !TestMode.on()) {
+        if (!resident(f).isEmpty() && !d.campaign.residents.contains(resident(f)) && !TestMode.on()) {
             return residentName(f) + " fehlt: rette ihn auf einer Expedition";
+        }
+        String flag = flagNeeded(f, level);
+        if (!flag.isEmpty() && !d.campaign.has(flag) && !TestMode.on()) {
+            return "es fehlt: " + flagName(flag);
+        }
+        if (f.equals(DIMENSION) && level >= 2 && !d.campaign.has(dev.deutschquest.campaign.LeadGraph.NETHER_ROOM) && !TestMode.on()) {
+            return "zuerst die Nether-Kammer";
         }
         if (d.tier < minTier(f, level) && !TestMode.on()) {
             return "ab Lagerstufe " + minTier(f, level);
@@ -177,7 +226,7 @@ final class Facilities {
 
     private static void detail(ServerPlayer p, RogueData d, String f) {
         int lv = d.campaign.level(f);
-        if (lv >= maxLevel()) {
+        if (lv >= maxLevel(f)) {
             Ui.result(p, Ui.white(title(f)), List.of(Ui.green("Voll ausgebaut."), Ui.gray(effect(f, lv))), () -> openBuild(p, d));
             return;
         }
@@ -216,6 +265,10 @@ final class Facilities {
             }
         }
         d.campaign.facilities.put(f, level);
+        if (f.equals(DIMENSION)) {
+            d.campaign.flags.add(level <= 1 ? dev.deutschquest.campaign.LeadGraph.NETHER_ROOM : dev.deutschquest.campaign.LeadGraph.END_ROOM);
+            dev.deutschquest.campaign.LeadGraph.ensureProgress(d.campaign, d.tier, new java.util.Random(d.runCounter + 77));
+        }
         d.setDirty();
         build(Camp.level(p.server), d, f);
         Ui.result(p, Component.literal(title(f) + " Stufe " + level).withStyle(ChatFormatting.GREEN), List.of(Ui.white(effect(f, level)), Ui.gray("Du findest es im Lager; der Ort trägt seinen Namen über der Tür.")), () -> openBuild(p, d));
@@ -227,8 +280,19 @@ final class Facilities {
         switch (f) {
             case SMITHY -> smithy(p, d);
             case LAB -> lab(p, d);
+            case DIMENSION -> dimension(p, d);
+            case INSTITUTE -> CampaignUi.openJournal(p, d);
             default -> Enchants.open(p, d);
         }
+    }
+
+    private static void dimension(ServerPlayer p, RogueData d) {
+        int lv = d.campaign.level(DIMENSION);
+        Panel.Builder b = Panel.of(Component.literal("Dimensionsstation"))
+                .sub(Ui.aqua(lv >= 2 ? "Nether-Kammer und Ende-Kammer stehen" : lv == 1 ? "Nether-Kammer steht" : "Noch keine Kammer"))
+                .text(Ui.gray("Hier beginnen die Expeditionen in andere Dimensionen: Sie stehen auf der Einsatzkarte, sobald die Kammer gebaut ist. Ein Portal führt nie aus dem Expeditionsgebiet hinaus."));
+        b.button("Schließen", 0);
+        Net.panel(p, b.build(), i -> { });
     }
 
     private static int repairCost(ServerPlayer p, RogueData d) {

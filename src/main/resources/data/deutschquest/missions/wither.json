@@ -1,0 +1,38 @@
+{
+ "id": "wither",
+ "title": "Der Wither",
+ "kind": "boss",
+ "minCampTier": 3,
+ "realm": "nether",
+ "danger": 5,
+ "sites": [],
+ "story": "Optional: der Wither in einer eigenen Arena. Der Netherstern ist eine gewöhnliche Belohnung. Er erklärt nichts.",
+ "horror": "",
+ "threat": "wither",
+ "reward": "wither_spoils",
+ "variants": [
+  {
+   "id": "wither",
+   "title": "Der Wither",
+   "weight": 100,
+   "objectives": [
+    "hunt:wither:1",
+    "extract"
+   ],
+   "optional": [],
+   "grants": [
+    "wither_defeated"
+   ],
+   "story": "Besiege den Wither und kehre zum Rückholstein zurück.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "requires": [
+  "wither_site"
+ ]
+}

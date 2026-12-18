@@ -1,0 +1,91 @@
+{
+ "id": "occupied_village",
+ "title": "Besetztes Dorf",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:village_plains",
+  "minecraft:village_savanna",
+  "minecraft:village_taiga",
+  "minecraft:village_snowy",
+  "minecraft:village_desert"
+ ],
+ "story": "Eine Kommandogruppe der Illager hat ein Dorf besetzt. Die Bewohner sind eingesperrt oder zur Arbeit gezwungen; Vorräte werden abtransportiert.",
+ "horror": "",
+ "threat": "occupied_village",
+ "reward": "village_goods",
+ "variants": [
+  {
+   "id": "rescue",
+   "title": "Bewohner befreien",
+   "weight": 40,
+   "objectives": [
+    "rescue:resident:2",
+    "extract"
+   ],
+   "optional": [
+    "hunt:commander:1",
+    "recover:ledger:1"
+   ],
+   "grants": [
+    "contact"
+   ],
+   "story": "Befreie zwei Bewohner und bring sie zum Rückholstein.",
+   "horror": ""
+  },
+  {
+   "id": "command",
+   "title": "Kommandogruppe",
+   "weight": 35,
+   "objectives": [
+    "hunt:commander:1",
+    "recover:orders:1",
+    "extract"
+   ],
+   "optional": [
+    "rescue:resident:1"
+   ],
+   "grants": [
+    "contact"
+   ],
+   "story": "Beseitige den Kommandanten und hole die versiegelten Befehle.",
+   "horror": ""
+  },
+  {
+   "id": "supply",
+   "title": "Nachschubanlage",
+   "weight": 25,
+   "objectives": [
+    "destroy:sabotage:3",
+    "extract"
+   ],
+   "optional": [
+    "rescue:resident:1",
+    "hunt:commander:1"
+   ],
+   "grants": [
+    "contact"
+   ],
+   "story": "Zerstöre die Nachschubfässer der Besatzer.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "fort_outpost",
+   "chance": 50,
+   "clue": "Die Besatzer melden an einen Außenposten."
+  },
+  {
+   "family": "anomaly_village",
+   "chance": 8,
+   "clue": "Zwei Dorfbewohner beschreiben dasselbe Haus an verschiedenen Orten."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

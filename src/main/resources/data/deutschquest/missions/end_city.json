@@ -1,0 +1,79 @@
+{
+ "id": "end_city",
+ "title": "Endstadt",
+ "kind": "structure",
+ "minCampTier": 3,
+ "realm": "end",
+ "danger": 4,
+ "sites": [
+  "minecraft:end_city"
+ ],
+ "story": "Türme über der Leere: Shulker, Endermen und ein Haufen Fragen. Dies ist die dritte Dimension, die dasselbe Muster zeigt.",
+ "horror": "Ein Tagebuch beschreibt die Reise hierher, geschrieben vor dem Aufbruch.",
+ "threat": "end_city",
+ "reward": "end_loot",
+ "variants": [
+  {
+   "id": "survey",
+   "title": "Stadtvermessung",
+   "weight": 40,
+   "objectives": [
+    "recover:records:2",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:specimen:1"
+   ],
+   "grants": [
+    "pattern_end"
+   ],
+   "story": "Hole zwei Forschungsobjekte aus den Türmen.",
+   "horror": ""
+  },
+  {
+   "id": "cache",
+   "title": "Erhöhter Vorrat",
+   "weight": 30,
+   "objectives": [
+    "recover:cargo:1",
+    "hunt:shulker_captain:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:supplies:2"
+   ],
+   "grants": [
+    "pattern_end"
+   ],
+   "story": "Hole die Fracht aus den oberen Etagen.",
+   "horror": ""
+  },
+  {
+   "id": "wrong",
+   "title": "Fremde Expedition",
+   "weight": 30,
+   "objectives": [
+    "recover:notes:1",
+    "investigate:clue:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:records:1"
+   ],
+   "grants": [
+    "pattern_end"
+   ],
+   "story": "Finde Spuren einer anderen Expedition.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "requires": [
+  "dragon"
+ ]
+}

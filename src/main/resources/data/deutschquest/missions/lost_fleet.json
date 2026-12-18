@@ -1,0 +1,62 @@
+{
+ "id": "lost_fleet",
+ "title": "Verlorene Flotte",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 2,
+ "sites": [
+  "minecraft:shipwreck",
+  "minecraft:shipwreck_beached"
+ ],
+ "story": "Wracks an einer Küste und ein Lager am Strand: Fracht, die nie ankam, und jemand, der darauf wartet, abgeholt zu werden.",
+ "horror": "",
+ "threat": "lost_fleet",
+ "reward": "sea_cargo",
+ "variants": [
+  {
+   "id": "cargo",
+   "title": "Fracht",
+   "weight": 50,
+   "objectives": [
+    "recover:cargo:3",
+    "extract"
+   ],
+   "optional": [
+    "rescue:survivor:1"
+   ],
+   "grants": [],
+   "story": "Hole die Fracht aus den getrennten Wracks.",
+   "horror": ""
+  },
+  {
+   "id": "survivor",
+   "title": "Überlebender",
+   "weight": 50,
+   "objectives": [
+    "rescue:survivor:1",
+    "recover:ledger:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cargo:1"
+   ],
+   "grants": [
+    "contact"
+   ],
+   "story": "Bring den Überlebenden den Strand entlang zum Rückholstein.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "sunken_archives",
+   "chance": 40,
+   "clue": "Das Logbuch nennt Ruinen am Grund."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}

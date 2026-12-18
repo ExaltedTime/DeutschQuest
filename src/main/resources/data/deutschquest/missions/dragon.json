@@ -1,0 +1,44 @@
+{
+ "id": "dragon",
+ "title": "Der Enderdrache",
+ "kind": "boss",
+ "minCampTier": 3,
+ "realm": "end",
+ "danger": 5,
+ "sites": [],
+ "story": "Die Pflichtexpedition der Vanilla-Kampagne: der Drache auf der zentralen Insel. Ein Sieg wird erst beim Rückholstein gewertet.",
+ "horror": "",
+ "threat": "dragon",
+ "reward": "dragon_spoils",
+ "variants": [
+  {
+   "id": "dragon",
+   "title": "Der Drache",
+   "weight": 100,
+   "objectives": [
+    "hunt:dragon:1",
+    "extract"
+   ],
+   "optional": [],
+   "grants": [
+    "dragon"
+   ],
+   "story": "Besiege den Enderdrachen und kehre zum Rückholstein zurück.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "end_city",
+   "chance": 100,
+   "clue": "Mit dem Fall des Drachen öffnen sich die äußeren Inseln des Endes."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "requires": [
+  "end_room"
+ ]
+}

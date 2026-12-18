@@ -62,7 +62,7 @@ public final class CampaignState {
     public List<Lead> available(int campTier) {
         List<Lead> out = new ArrayList<>();
         for (Lead l : leads.values()) {
-            if (!l.isRecovery() && l.status != Lead.Status.VISITED && l.minTier <= campTier) {
+            if (!l.isRecovery() && l.status != Lead.Status.VISITED && l.minTier <= campTier && ready(l)) {
                 out.add(l);
             }
         }
@@ -73,8 +73,36 @@ public final class CampaignState {
     public List<Lead> hints(int campTier) {
         List<Lead> out = new ArrayList<>();
         for (Lead l : leads.values()) {
-            if (!l.isRecovery() && l.status != Lead.Status.VISITED && l.minTier > campTier) {
+            if (!l.isRecovery() && l.status != Lead.Status.VISITED && (l.minTier > campTier || !ready(l))) {
                 out.add(l);
+            }
+        }
+        return out;
+    }
+
+    /** True if the camp has what the family of this lead needs (the Nether room for a Nether lead, the End room for the End ...). */
+    public boolean ready(Lead l) {
+        Family f = Families.get(l.family);
+        if (f == null) {
+            return true;
+        }
+        for (String need : f.requires()) {
+            if (!has(need)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** What the lead still waits for (for the map: "needs the Nether room"). */
+    public List<String> unmet(Lead l) {
+        List<String> out = new ArrayList<>();
+        Family f = Families.get(l.family);
+        if (f != null) {
+            for (String need : f.requires()) {
+                if (!has(need)) {
+                    out.add(need);
+                }
             }
         }
         return out;

@@ -1,0 +1,75 @@
+{
+ "id": "sunken_archives",
+ "title": "Versunkene Archive",
+ "kind": "structure",
+ "minCampTier": 2,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:ocean_ruin_cold",
+  "minecraft:ocean_ruin_warm"
+ ],
+ "story": "Unter Wasser liegen versiegelte Aufzeichnungen, Forschungsfracht und ein Kapitän der Ertrunkenen.",
+ "horror": "",
+ "threat": "sunken_archives",
+ "reward": "sea_cargo",
+ "variants": [
+  {
+   "id": "records",
+   "title": "Versiegelte Aufzeichnungen",
+   "weight": 45,
+   "objectives": [
+    "recover:records:2",
+    "extract"
+   ],
+   "optional": [
+    "hunt:drowned_captain:1"
+   ],
+   "grants": [],
+   "story": "Hole die Aufzeichnungen aus den Räumen unter Wasser.",
+   "horror": ""
+  },
+  {
+   "id": "cargo",
+   "title": "Forschungsfracht",
+   "weight": 30,
+   "objectives": [
+    "recover:cargo:2",
+    "extract"
+   ],
+   "optional": [
+    "recover:relic:1"
+   ],
+   "grants": [],
+   "story": "Bring die Forschungsfracht an Land.",
+   "horror": ""
+  },
+  {
+   "id": "captain",
+   "title": "Ertrunkener Kapitän",
+   "weight": 25,
+   "objectives": [
+    "hunt:drowned_captain:1",
+    "recover:ledger:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:cargo:1"
+   ],
+   "grants": [],
+   "story": "Besiege den Kapitän und nimm das Logbuch.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [
+  {
+   "family": "monument",
+   "chance": 50,
+   "clue": "Mehrere Aufzeichnungen zeigen auf ein Bauwerk im tiefen Wasser."
+  }
+ ],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ }
+}
