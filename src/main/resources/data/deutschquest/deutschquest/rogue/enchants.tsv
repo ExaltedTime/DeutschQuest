@@ -62,7 +62,7 @@ alexscaves:flinging|Schleudern|Der Startstoß der Ortholanze schleudert den Spie
 alexscaves:gamma_ray|Gammastrahl|Der Strahl verursacht den tödlichen blauen Effekt Verstrahlt.|strahl,verursacht,tödlichen,blauen,effekt
 alexscaves:heavy_slam|Schwerer Schlag|Der erste Schlag des Widerstandsschilds richtet zusätzlichen Schaden an.|schlag,widerstandsschilds,richtet,zusätzlichen,schaden
 alexscaves:herd_phalanx|Herdenphalanx|Die Verteidigung des Grottoceratops ruft mehr gepanzerte Köpfe herbei.|verteidigung,grottoceratops,gepanzerte,herbei
-alexscaves:humungous_hex|Gewaltiger Fluch|Flüche sind pro Stufe einen Block breiter.|flüche,breiter,fluch
+alexscaves:humungous_hex|Gewaltiger Fluch|Flüche sind pro Stufe einen Block breiter.|flüche,breiter,sind
 alexscaves:impending_stab|Drohender Stich|Der Geisterdolch-Angriff kommt verzögert, richtet dafür aber mehr Schaden an.|geisterdolch,angriff,verzögert,richtet,schaden
 alexscaves:lasting_morale|Anhaltende Moral|Von der Muschel gerufene Tiefseewesen bleiben länger.|muschel,gerufene,tiefseewesen,bleiben,länger
 alexscaves:multiple_mint|Mehrfachminze|Pro Stufe wird eine weitere Pfefferminze beschworen.|weitere,pfefferminze,beschworen
@@ -83,7 +83,7 @@ alexscaves:soak_seeking|Wassersuche|Die Wasserblitze des Meeresstabs lenken gena
 alexscaves:solar|Solar|Die Strahlenpistole lädt sich unter direktem Sonnenlicht mit der Zeit wieder auf.|strahlenpistole,direktem,sonnenlicht,wieder
 alexscaves:spell_lasting|Langer Fluch|Flüche halten pro Stufe drei Sekunden länger.|flüche,halten,sekunden,länger
 alexscaves:straight_hook|Gerader Haken|Der Haken fliegt direkt geradeaus und wird von der Schwerkraft nicht gebremst.|fliegt,direkt,geradeaus,schwerkraft,gebremst
-alexscaves:swiftwood|Schnellholz|Die Keule lässt sich viel schneller schwingen.|schneller,schwingen,tempo
+alexscaves:swiftwood|Schnellholz|Die Keule lässt sich viel schneller schwingen.|schneller,schwingen,keule
 alexscaves:targeted_ricochet|Gezielter Querschläger|Kaugummikugeln springen nach dem Aufprall auf eine Wand oder ein Wesen zum nächsten Ziel.|kaugummikugeln,springen,aufprall,nächsten
 alexscaves:taxing_bellow|Kräftezehrender Ruf|Die Muschel senkt die Meinung der Tiefseewesen von dir, verbraucht dafür aber keine Haltbarkeit.|muschel,meinung,tiefseewesen,verbraucht,haltbarkeit
 alexscaves:triple_splash|Dreifachspritzer|Der Meeresstab feuert zwei zusätzliche Wasserblitze.|meeresstab,feuert,zusätzliche,wasserblitze
@@ -94,26 +94,130 @@ alexscaves:x_ray|Röntgenblick|Der Strahl der Strahlenpistole durchdringt Wände
 bloxysstructures:purple_poison_enchantment|Violettes Gift|Beschreibung unbelegt: Die Verzauberung ist für Schilde angelegt (sehr selten, nur als Fund). Im Mod-Code habe ich keine Stelle gefunden, die sie auswertet; ihre Wirkung ist deshalb nicht bekannt.|beschreibung,unbelegt,verzauberung,schilde,angelegt
 call_of_yucutan:double_edged|Doppelschneidig|Fügt dem Ziel beim Treffer zufällig doppelt Schaden zu.|treffer,zufällig,doppelt,schaden
 call_of_yucutan:ritual_slaught|Ritualschlächter|Richtet mehr Schaden an Dorfbewohnern, Illagern und Spielern an.|richtet,schaden,dorfbewohnern,illagern,spielern
-call_of_yucutan:toxic_blade|Giftklinge|Vergiftet das Ziel beim Treffer.|vergiftet,treffer,gift
+call_of_yucutan:toxic_blade|Giftklinge|Vergiftet das Ziel beim Treffer.|vergiftet,treffer,ziel
+celestisynth:pulsation|Pulsation|Mit einer gewissen Chance löst ein Treffer einen zusätzlichen Puls aus, der Rückstoß und Extraschaden verursacht.|gewissen,chance,treffer,zusätzlichen,rückstoß
+fancyenchantments:abyssal_maelstrom|Abgrundstrudel|Das getroffene Ziel wird zu einem Strudel, der Feinde in der Nähe mit hineinzieht.|getroffene,strudel,feinde,hineinzieht
+fancyenchantments:advanced_fire_aspect|Höheres Feuer|Verlängert die Brenndauer des getroffenen Ziels.|verlängert,brenndauer,getroffenen
+fancyenchantments:advanced_flame|Höhere Flamme|Verlängert die Brenndauer des getroffenen Ziels.|verlängert,brenndauer,getroffenen
+fancyenchantments:advanced_looting|Höhere Plünderung|Mehr und immer mehr Beute.|mehr,immer,beute
+fancyenchantments:advanced_protection|Höherer Schutz|Ein stärkerer Schutz.|stärkerer,schutz,verzauberung
+fancyenchantments:advanced_sharpness|Höhere Schärfe|Eine stärkere Schärfe.|stärkere,schärfe,eine
+fancyenchantments:afterimage|Nachbild|Gibt eine Ausweichchance, die von den Tempo-Attributen abhängt.|ausweichchance,attributen,abhängt
+fancyenchantments:ailment_devourer|Leidensfresser|Verschlingt feindliche Magie und verkürzt die Dauer negativer Effekte.|verschlingt,feindliche,verkürzt,negativer,effekte
+fancyenchantments:air_attack|Luftangriff|In der Luft steigt der Schaden mit der Fallstrecke.|steigt,schaden,fallstrecke
+fancyenchantments:armor_forging|Rüstungsschmieden|Eine geheimnisvolle Aufzeichnung aus dem Osten über die Technik, Rüstung mit Hilfe von Schaden zu schmieden.|geheimnisvolle,aufzeichnung,technik,rüstung,schaden
+fancyenchantments:beyond_the_flash|Jenseits des Blitzes|In der Schnellleiste verursacht jeder Angriff zusätzlich Schaden in Höhe des Gegenstandsschadens, kostet aber viel Haltbarkeit. Wirkt nur bei einem Gegenstand.|schnellleiste,verursacht,angriff,zusätzlich,schaden
+fancyenchantments:blessed_wind|Gesegneter Wind|Erhöht leicht das Tempo, beim Sprinten zusätzlich Tempo und Stufenhöhe.|erhöht,leicht,sprinten,zusätzlich,stufenhöhe
+fancyenchantments:blind_loyalty|Blinde Treue|Selbst verstoßen kehrt der Gegenstand wieder zurück.|selbst,verstoßen,gegenstand,wieder,zurück
+fancyenchantments:blood_feed|Blutmahl|Nach einem Kill besteht eine Chance, die maximale Gesundheit zu erhöhen.|besteht,chance,maximale,gesundheit,erhöhen
+fancyenchantments:blood_sacrifice|Blutopfer|Trifft das Ziel hart, kostet aber eigenes Blut.|trifft,kostet,eigenes
+fancyenchantments:bloodthirsty|Blutdurst|Man hat Hunger und erhält durch das Töten Sättigung.|hunger,erhält,sättigung
+fancyenchantments:bubble_shield|Blasenschild|Bei genug Atemluft wird ein Teil davon verbraucht, um den erlittenen Schaden zu senken.|atemluft,verbraucht,erlittenen,schaden,senken
+fancyenchantments:bullying|Mobbing|Tötet ein Jungtier mit einem Schlag.|jungtier,schlag,tötet
+fancyenchantments:calmer|Beruhiger|Beim Erleiden von Schaden erhält man Absorption.|erleiden,schaden,erhält,absorption
+fancyenchantments:charge|Ansturm|Nach einem Treffer stürmt man ein Stück nach vorn und ist währenddessen unverwundbar.|treffer,stürmt,währenddessen,unverwundbar
+fancyenchantments:condition_overload|Zustandsüberlastung|Der Schaden steigt mit der Zahl der negativen Effekte auf dem Ziel.|schaden,steigt,negativen,effekte
+fancyenchantments:counterattack|Gegenangriff|Erhöht nach einem Block die Chance auf kritische Treffer.|erhöht,chance,kritische,treffer
+fancyenchantments:cracked_crown|Gesprungene Krone|Erhöht verursachten und erlittenen Schaden.|erhöht,verursachten,erlittenen,schaden
+fancyenchantments:cumbersome|Schwerfällig|Nach einem Angriff besteht eine Chance, dass man eine Weile langsamer angreift.|angriff,besteht,chance,langsamer,angreift
+fancyenchantments:cursed_gaze|Verfluchter Blick|Belegt Monster, die man ansieht, mit Schwäche und Langsamkeit.|belegt,monster,ansieht,schwäche,langsamkeit
+fancyenchantments:dedication|Hingabe|Beim Erleiden von Schaden besteht eine Chance, die Verzauberung zu verbrauchen und dafür die Rüstungswerte zu erhöhen.|erleiden,schaden,besteht,chance,verzauberung
+fancyenchantments:delayed_execution|Verzögerte Hinrichtung|Nach einem Angriff nimmt das Ziel Schaden auf und erleidet nach einer Weile Hinrichtungsschaden.|angriff,schaden,erleidet,hinrichtungsschaden
+fancyenchantments:dexterity|Geschick|Erhöht die Angriffsreichweite.|erhöht,angriffsreichweite,verzauberung
+fancyenchantments:dominion|Herrschaft|Die Kraft der Waffe wächst mit der Summe ihrer Verzauberungsstufen.|wächst,verzauberungsstufen,kraft
+fancyenchantments:downwind|Rückenwind|Angriffe stoßen das Ziel nach oben und richten mehr Schaden an Zielen in der Luft an.|angriffe,stoßen,richten,schaden,zielen
+fancyenchantments:drowning|Ertrinken|Jeder Angriff verbraucht Atemluft; ist sie leer, verursacht der Angriff Schaden am Träger.|angriff,verbraucht,atemluft,verursacht,schaden
+fancyenchantments:duellists_prerogative|Vorrecht des Duellanten|Wenn keine anderen Wesen bei dir und dem Ziel sind, richtest du mehr Schaden an.|anderen,richtest,schaden
+fancyenchantments:eater_of_souls|Seelenfresser|Der Schaden steigt mit der Zahl der Kills, aber Feinde lassen keine Erfahrung mehr fallen.|schaden,steigt,feinde,lassen,erfahrung
+fancyenchantments:empathy|Empathie|Jetzt weißt du, wie sich Pfeile fühlen ….|pfeile,fühlen,jetzt
+fancyenchantments:eroding|Erodierend|Mit einer gewissen Chance geht mehr Haltbarkeit verloren.|gewissen,chance,haltbarkeit,verloren
+fancyenchantments:eucharist|Eucharistie|Nach dem Essen hochwertiger Nahrung erhält man einen Templerschild-Effekt.|hochwertiger,nahrung,erhält,templerschild,effekt
+fancyenchantments:falling_stone|Fallender Stein|Ein Sturz aus der Höhe verletzt Feinde und verhindert eigenen Fallschaden.|verletzt,feinde,verhindert,eigenen,fallschaden
+fancyenchantments:fearless_challenger|Furchtloser Herausforderer|Ist die Gesundheit des Ziels viel höher als die eigene, erhält man einen Schadensbonus.|gesundheit,eigene,erhält,schadensbonus
+fancyenchantments:feather_fall|Federfall|Schleichen in der Luft gibt den Effekt Langsamer Fall.|schleichen,effekt,langsamer
+fancyenchantments:feint_attack|Finte|Verringert den Schaden von Feinden, die direkt angreifen, und verursacht schweren Schaden an Feinden in der Umgebung.|verringert,schaden,feinden,direkt,angreifen
+fancyenchantments:fire_disaster|Feuerkatastrophe|Beim Töten entsteht mit einer gewissen Chance ein Feuer an der Todesstelle.|entsteht,gewissen,chance,todesstelle
+fancyenchantments:floating|Schweben|Verringert den Schaden, wenn der Spieler stillsteht.|verringert,schaden,spieler,stillsteht
+fancyenchantments:frozen_heart|Gefrorenes Herz|Beim Getroffenwerden wird der Angreifer verlangsamt.|getroffenwerden,angreifer,verlangsamt
+fancyenchantments:gale|Sturmwind|Nach dem Abbauen von Blöcken erhält man kurz Eile.|abbauen,blöcken,erhält
+fancyenchantments:gift_of_fire|Gabe des Feuers|Mehr Schaden gegen brennende Feinde, aber weniger Schaden, wenn man selbst im Wasser steht.|schaden,brennende,feinde,weniger,selbst
+fancyenchantments:greed_supreme_looting|Höchste Gier|Gier wird nie gestillt.|gestillt,gier,wird
+fancyenchantments:heavy_arrow|Schwerer Pfeil|Erhöht Pfeilschaden und Rückstoß und verlangsamt das Ziel.|erhöht,pfeilschaden,rückstoß,verlangsamt
+fancyenchantments:heavy_blow|Schwerer Schlag|Mit einer gewissen Chance gelingt ein schwerer Schlag; die Angriffsgeschwindigkeit sinkt leicht.|gewissen,chance,gelingt,schwerer,schlag
+fancyenchantments:hungry|Hungrig|Monster lassen mehr Nahrung fallen.|monster,lassen,nahrung,fallen
+fancyenchantments:icy_burst|Eisexplosion|Stirbt ein verlangsamtes Ziel, entlädt sich eine Eisexplosion mit Schaden und Verlangsamung.|stirbt,verlangsamtes,entlädt,eisexplosion,schaden
+fancyenchantments:lava_burst|Lavaausbruch|Mit einer gewissen Chance explodiert beim Angriff ein Gegner.|gewissen,chance,explodiert,angriff,gegner
+fancyenchantments:lightness|Leichtigkeit|Erhöht das Tempo beim Blocken.|erhöht,blocken,tempo
+fancyenchantments:lithic_siphon|Gesteinssog|Abgebauter Stein lässt keine Blöcke mehr fallen, sondern mit einer gewissen Chance Mineralien.|abgebauter,blöcke,fallen,sondern,gewissen
+fancyenchantments:melter|Rüstungsschmelze|Verringert den Waffenschaden und senkt beim Angriff vorübergehend die Rüstung des Feindes.|verringert,waffenschaden,angriff,vorübergehend,rüstung
+fancyenchantments:mountain_supreme_protection|Höchster Bergschutz|Steh fest wie ein Berg.|steh,fest,berg
+fancyenchantments:multiple_shot|Mehrfachschuss|Verschießt zusätzliche Pfeile.|verschießt,zusätzliche,pfeile
+fancyenchantments:nightmare|Albtraum|Beim Schlafengehen kommt es immer zu einer Explosion.|schlafengehen,explosion,beim
+fancyenchantments:nirvana|Nirwana|Bei niedriger Gesundheit und wenn man brennt, regeneriert man schneller.|niedriger,gesundheit,brennt,regeneriert,schneller
+fancyenchantments:ocean_current|Meeresströmung|Erhöht die Angriffsgeschwindigkeit, im Wasser noch mehr; kann wirkungslos sein, wenn man brennt.|erhöht,angriffsgeschwindigkeit,wasser,wirkungslos,brennt
+fancyenchantments:over_healing|Überheilung|Überschüssige Heilung wird in Absorption umgewandelt.|überschüssige,heilung,absorption,umgewandelt
+fancyenchantments:overflow|Überlauf|Beim Töten entsteht mit einer gewissen Chance eine Wasserpfütze an der Todesstelle.|entsteht,gewissen,chance,wasserpfütze,todesstelle
+fancyenchantments:paladins_shield|Schild des Paladins|Verringert den erlittenen Schaden und übernimmt zu geringeren Kosten einen Teil des Schadens von Gefährten oder anderen Spielern in der Nähe.|verringert,erlittenen,schaden,übernimmt,geringeren
+fancyenchantments:pervert|Perversling|Man trägt am liebsten nichts.|liebsten,nichts,trägt
+fancyenchantments:pure_fate|Reines Schicksal|Hilft, einem.|hilft,einem,verzauberung
+fancyenchantments:purification_slash|Läuterungshieb|Verringert den Schaden gegen Spieler und Haustiere stark und entfernt nach dem Angriff ihre negativen Effekte.|verringert,schaden,spieler,haustiere,entfernt
+fancyenchantments:purifying|Läuterung|Ein stärkerer Bann gegen Untote; kann außerdem Zombiedorfbewohner heilen.|stärkerer,untote,außerdem,zombiedorfbewohner,heilen
+fancyenchantments:pyromaniac|Pyromane|Statt Explosionsschaden zu erleiden, wird man geheilt.|explosionsschaden,erleiden,geheilt
+fancyenchantments:recoil|Rückstoß|Nach einem Angriff besteht eine Chance, dass man nach oben geschleudert wird.|angriff,besteht,chance,geschleudert
+fancyenchantments:reflecting|Reflektieren|Reflektiert feindliche Geschosse.|reflektiert,feindliche,geschosse
+fancyenchantments:rocket_jump|Raketensprung|Nach unten zielen und angreifen, dann springt man wie mit einer Rakete.|zielen,angreifen,springt,rakete
+fancyenchantments:rolling_stone|Rollender Stein|Verringert beim Sprinten den erlittenen Schaden und verletzt Feinde, mit denen man zusammenstößt.|verringert,sprinten,erlittenen,schaden,verletzt
+fancyenchantments:sacred_supreme_sharpness|Heilige höchste Schärfe|Endloses Böses wartet auf sein Urteil.|endloses,wartet,urteil
+fancyenchantments:sander|Schleifer|Je weniger Haltbarkeit, desto höher der Schaden.|weniger,haltbarkeit,schaden
+fancyenchantments:self_immolation|Selbstverbrennung|Ein Angriff entzündet mit kleiner Chance den Träger selbst, bei brennendem Ziel öfter.|angriff,entzündet,kleiner,chance,träger
+fancyenchantments:sharp_rock|Scharfer Fels|Fügt Schaden anhand des eigenen Rüstungswertes hinzu.|schaden,anhand,eigenen,rüstungswertes
+fancyenchantments:sighs_of_ashes|Aschenseufzer|Erhöht den Schaden anhand der verbleibenden Brenndauer.|erhöht,schaden,anhand,verbleibenden,brenndauer
+fancyenchantments:solid_as_a_rock|Fest wie ein Fels|Erhöht Rüstung und Zähigkeit, solange man einen Schild hält, senkt aber das Tempo.|erhöht,rüstung,zähigkeit,solange,schild
+fancyenchantments:spreading_spores|Sporenausbreitung|Anhaltende Schläge sammeln Sporen an, die dann ausbrechen.|anhaltende,schläge,sammeln,sporen,ausbrechen
+fancyenchantments:stacking_waves|Wellenschichtung|Verringert den Waffenschaden und senkt beim Angriff vorübergehend die Rüstung des Feindes.|verringert,waffenschaden,angriff,vorübergehend,rüstung
+fancyenchantments:standing_wall|Stehende Mauer|Schützt vor Schaden von vorn und vor schildbrechenden Angriffen.|schützt,schaden,schildbrechenden,angriffen
+fancyenchantments:streamline|Windschnittig|Beschleunigt Pfeile.|beschleunigt,pfeile,verzauberung
+fancyenchantments:the_fallen|DER GEFALLENE|Der Waffenschaden steigt mit der Zahl der.|waffenschaden,steigt,zahl
+fancyenchantments:thrilling_thunder|Packender Donner|Mit einer gewissen Chance wird das Ziel gelähmt und verliert Leben.|gewissen,chance,gelähmt,verliert
+fancyenchantments:unyielding_spirit|Unbeugsamer Geist|Gibt vor dem Tod zusätzliche Überlebenszeit; wer Monster tötet, steht wieder auf.|zusätzliche,überlebenszeit,monster,wieder
+fancyenchantments:wind_blade|Windklinge|Erhöht den Schaden prozentual nach dem Tempo-Attribut.|erhöht,schaden,prozentual,attribut
+fancyenchantments:wind_fire_wheels|Wind-Feuer-Räder|Lauf, spring und heb ab.|spring,lauf,verzauberung
+fangs_n_claws:blazing|Lodernd|Verursacht bis zu +2,5 Bonusschaden gegen Ziele, die brennen.|verursacht,bonusschaden,brennen
+fangs_n_claws:critical_backstab|Kritischer Meuchelstich|Stiche in den Rücken verursachen Bonusschaden, der mit der Stufe wächst.|stiche,rücken,verursachen,bonusschaden,wächst
+fangs_n_claws:item_catcher|Gegenstandsfänger|Der Haken kann am Boden liegende Gegenstände greifen und zu einem zurückziehen.|liegende,gegenstände,greifen,zurückziehen
+fangs_n_claws:quick_killer|Schneller Mörder|Verkürzt die Abklingzeit des Meuchelstichs und gibt nach einem gelungenen Stich einen kurzen Temposchub.|verkürzt,abklingzeit,meuchelstichs,gelungenen,kurzen
+fangs_n_claws:scratch|Kratzer|Erhöht den Nahkampfschaden der Fangkralle; der Bonus wächst mit der Stufe.|erhöht,nahkampfschaden,fangkralle,wächst
+forbidden_arcanus:permafrost|Permafrost|Der Eimer kann Lava sicher tragen.|sicher,tragen,eimer
 iss_magicfromtheeast:expanding|Erweiternd|Erhöht die Menge an Geschossen, die pro Ladevorgang geladen werden kann.|erhöht,geschossen,ladevorgang,geladen,werden
 iss_magicfromtheeast:ghostly_cold|Geisterkälte|Lässt Ziele erfrieren, wenn ein Geisterpfeil trifft.|erfrieren,geisterpfeil,trifft
 iss_magicfromtheeast:inner_impact|Innerer Aufprall|Erhöht den zusätzlichen Seelenschaden des Soul Breaker und die prozentuale Lebensskalierung des Spirit Crusher.|erhöht,zusätzlichen,seelenschaden,breaker,prozentuale
 iss_magicfromtheeast:soul_flame|Seelenflamme|Verursacht beim Treffer eines Geisterpfeils den Effekt Seelenbrand.|verursacht,treffer,geisterpfeils,effekt,seelenbrand
 iss_magicfromtheeast:spiritual_focus|Geistiger Fokus|Verstärkt die Skalierung der Geisterzauber-Stärke auf den Geisterpfeil.|verstärkt,skalierung,geisterzauber,stärke,geisterpfeil
 iss_magicfromtheeast:wisely_will|Weiser Wille|Senkt die Manakosten pro abgeschossenem Geisterpfeil.|manakosten,abgeschossenem,geisterpfeil
+malum:animated|Beseelt|Erhöht die Angriffsgeschwindigkeit der Sense.|erhöht,angriffsgeschwindigkeit,sense
+malum:ascension|Aufstieg|Die Sense schleudert den Spieler nach oben und stößt Gegner in der Nähe weg.|schleudert,spieler,gegner
+malum:haunted|Heimgesucht|Erhöht den magischen Schaden der Waffe.|erhöht,magischen,schaden
+malum:rebound|Rückprall|Die Sense kann wie ein Bumerang geworfen werden.|bumerang,geworfen,werden
+malum:replenishing|Auffüllend|Nahkampfschaden verkürzt die Abklingzeit des Fernangriffs des Stabs.|nahkampfschaden,verkürzt,abklingzeit,fernangriffs
+malum:spirit_plunder|Geisterraub|Beim Töten fallen zusätzliche Geister (Spirits) an.|fallen,zusätzliche,geister,spirits
 opposing_force:kickback|Rückschlag|Schleudert den Nutzer nach dem Schuss nach hinten.|schleudert,nutzer,schuss,hinten
 opposing_force:plague|Seuche|Erhöht die Stufe des verursachten Schneckenbefalls.|erhöht,verursachten,schneckenbefalls
 opposing_force:power_supply|Stromversorgung|Der Blaster verbraucht mit einer gewissen Chance keinen Redstone-Staub.|blaster,verbraucht,gewissen,chance,keinen
 opposing_force:throwing|Wurf|Statt zu parieren, wird die Laserklinge geworfen.|parieren,laserklinge,geworfen
+otherverse:blood_mending|Blutreparatur|Der Gegenstand repariert sich, indem er die eigene Gesundheit des Trägers aufzehrt.|gegenstand,repariert,eigene,gesundheit,trägers
+species:capacity|Fassungsvermögen|Erhöht, wie viele Pfeile die Kurbelarmbrust laden kann.|erhöht,pfeile,kurbelarmbrust
+species:quick_crank|Schnellkurbel|Die Kurbelarmbrust erreicht ihre Höchstgeschwindigkeit schneller.|kurbelarmbrust,erreicht,höchstgeschwindigkeit,schneller
+species:scattershot|Streuschuss|Verschießt je nach Geschwindigkeit mehrere Pfeile auf einmal.|verschießt,geschwindigkeit,mehrere,pfeile,einmal
+species:sparing|Sparsamkeit|Mit einer gewissen Chance wird kein Pfeil verbraucht.|gewissen,chance,verbraucht
 terramity:bottomless_magazine|Bodenloses Magazin|Erhöht die maximale Munition jeder Waffe, die das unterstützt. Die Menge hängt von der Waffe ab.|erhöht,maximale,munition,unterstützt
-terramity:curse_of_misfiring|Fluch der Fehlzündung|Verdoppelt den Rückstoß jeder Waffe.|verdoppelt,rückstoß,fehlzündung
+terramity:curse_of_misfiring|Fluch der Fehlzündung|Verdoppelt den Rückstoß jeder Waffe.|verdoppelt,rückstoß,jeder
 terramity:gentle_explosives|Sanfte Sprengstoffe|Raketenwerfer-Waffen können keine Blöcke mehr zerstören.|raketenwerfer,waffen,können,blöcke,zerstören
-terramity:leadfoot|Bleifuß|Entfernt den Rückstoß jeder Waffe.|entfernt,rückstoß,blei
+terramity:leadfoot|Bleifuß|Entfernt den Rückstoß jeder Waffe.|entfernt,rückstoß,jeder
 terramity:lucky_blanks|Glückliche Platzpatronen|Beim Nachladen wird manchmal Munition gespart.|nachladen,manchmal,munition,gespart
 terramity:narrowed_pellets|Gebündelte Schrotkugeln|Verringert die Streuung von Schrotflinten.|verringert,streuung,schrotflinten
 terramity:overclocked|Übertaktet|Verkürzt die Anlaufzeit von Waffen vom Typ Schienengewehr.|verkürzt,anlaufzeit,waffen,schienengewehr
 terramity:quicker_cooling|Schnellere Kühlung|Verkürzt die Abklingzeit von Waffen vom Typ Schienengewehr um 12 % pro Stufe.|verkürzt,abklingzeit,waffen,schienengewehr
-terramity:rapid_reload|Schnellladung|Erhöht die Nachladegeschwindigkeit.|erhöht,nachladegeschwindigkeit,nachladen
+terramity:rapid_reload|Schnellladung|Erhöht die Nachladegeschwindigkeit.|erhöht,nachladegeschwindigkeit,verzauberung
 terramity:semi_auto|Halbautomatik|Macht Automatikwaffen, Schrotflinten und Scharfschützengewehre halbautomatisch; Automatikwaffen richten dabei mehr Schaden an.|automatikwaffen,schrotflinten,scharfschützengewehre,halbautomatisch,richten
 terramity:sharper_rounds|Schärfere Patronen|Erhöht den Schaden der Kugeln.|erhöht,schaden,kugeln
 terramity:slug_conversion|Slug-Umwandlung|Die Schrotflinte feuert statt einer Streuung von Kugeln einen einzelnen Schuss mit mehr Schaden.|schrotflinte,feuert,streuung,kugeln,einzelnen
@@ -129,3 +233,33 @@ tombstone:sanctified|Geweiht|Die Waffe richtet heiligen Schaden an und regenerie
 tombstone:soulbound|Seelengebunden|Der Gegenstand bleibt beim Tod erhalten.|gegenstand,bleibt,erhalten
 tombstone:spectral_bite|Spektraler Biss|Beim Getroffenwerden besteht eine Chance auf einen Flächenangriff.|getroffenwerden,besteht,chance,flächenangriff
 tombstone:spectral_conjurer|Spektrale Beschwörung|Beim Getroffenwerden besteht eine Chance, einen Spektralwolf zu beschwören.|getroffenwerden,besteht,chance,spektralwolf,beschwören
+under_the_moon:blood_bath|Blutbad|Erhöht die Chance, dass die Mondklauen Blut ziehen.|erhöht,chance,mondklauen,ziehen
+under_the_moon:dread_raiser|Schreckenssteigerung|Verlängert die Dauer des Effekts Schreckensstärke (Dread Strength).|verlängert,effekts,schreckensstärke,strength
+under_the_moon:peasant_help|Bauernhilfe|Beschwört eine Schar gewöhnlicher Lugbeetles, die für einen kämpfen.|beschwört,gewöhnlicher,lugbeetles,kämpfen
+under_the_moon:royal_help|Königliche Hilfe|Beschwört eine einzelne Lugbeetle-Königin, die für einen kämpft.|beschwört,einzelne,lugbeetle,königin,kämpft
+under_the_moon:vital_cut|Lebensschnitt|Erhöht den Schaden, den die Mondklauen beim Blutziehen verursachen.|erhöht,schaden,mondklauen,blutziehen,verursachen
+windswept:slipping_curse|Fluch des Ausrutschens|Der Träger rutscht auf jedem Block wie auf Eis, und die Stiefel nehmen dabei Schaden.|träger,rutscht,stiefel,nehmen,schaden
+majruszsenchantments:death_wish|Todessehnsucht|Der verursachte Schaden steigt um den Prozentsatz der verlorenen Gesundheit.|verursachte,schaden,steigt,prozentsatz,verlorenen
+majruszsenchantments:dodge|Ausweichen|Mit einer gewissen Chance wird jeder Schaden vollständig vermieden.|gewissen,chance,schaden,vollständig,vermieden
+majruszsenchantments:enlightenment|Erleuchtung|Erhöht die Erfahrung aus jeder Quelle.|erhöht,erfahrung,quelle
+majruszsenchantments:fishing_fanatic|Angelfanatiker|Mit einer gewissen Chance werden zusätzliche Gegenstände geangelt.|gewissen,chance,werden,zusätzliche,gegenstände
+majruszsenchantments:fuse_cutter|Zündschnurschneider|Explosionen in der Nähe zerstören keine Blöcke und richten keinen Schaden an.|explosionen,zerstören,blöcke,richten,keinen
+majruszsenchantments:gold_fuelled|Goldbetankt|Repariert Gold-Ausrüstung für einen Goldbarren vollständig, wenn sie kurz vor dem Zerbrechen steht.|repariert,ausrüstung,goldbarren,vollständig,zerbrechen
+majruszsenchantments:harvester|Ernter|Ermöglicht Ernten per Rechtsklick und lässt mit einer gewissen Chance nahe Pflanzen wachsen.|ermöglicht,ernten,rechtsklick,gewissen,chance
+majruszsenchantments:horse_frost_walker|Frostreiter|Auf einem Pferd entsteht beim Überqueren von Wasser ein Eispfad.|entsteht,überqueren,wasser,eispfad
+majruszsenchantments:horse_protection|Gepanzerte Karawane|Verringert den Schaden, den das Pferd erleidet.|verringert,schaden,erleidet
+majruszsenchantments:horse_swiftness|Schnelligkeit|Erhöht die Bewegungsgeschwindigkeit des Pferdes.|erhöht,bewegungsgeschwindigkeit,pferdes
+majruszsenchantments:hunter|Jäger|Erhöht die Beute von Monstern, und der Schaden wächst mit der Entfernung.|erhöht,monstern,schaden,wächst,entfernung
+majruszsenchantments:immortality|Unsterblichkeit|Verhindert den Tod bei einem tödlichen Treffer, kostet aber den Schild.|verhindert,tödlichen,treffer,kostet,schild
+majruszsenchantments:leech|Blutsauger|Mit einer gewissen Chance werden positive Effekte, Gesundheit und Hunger des Gegners gestohlen.|gewissen,chance,werden,positive,effekte
+majruszsenchantments:magic_protection|Magieschutz|Schützt vor magischem Schaden, auch von Magierfängen, Wächtern und Direktschaden-Tränken.|schützt,magischem,schaden,magierfängen,wächtern
+majruszsenchantments:misanthropy|Misanthropie|Erhöht den Schaden gegen Dorfbewohner, Plünderer, Hexen und andere Spieler.|erhöht,schaden,dorfbewohner,plünderer,andere
+majruszsenchantments:repulsion|Abstoßung|Beim Blocken eines Angriffs werden Monster zurückgestoßen.|blocken,angriffs,werden,monster,zurückgestoßen
+majruszsenchantments:sixth_sense|Sechster Sinn|Hebt Monster in der Nähe hervor, die ein Geräusch machen, solange man schleicht.|monster,hervor,geräusch,machen,solange
+majruszsenchantments:smelter|Schmelzer|Abgebaute Blöcke werden automatisch geschmolzen.|abgebaute,blöcke,werden,automatisch,geschmolzen
+majruszsenchantments:telekinesis|Telekinese|Erhaltene Gegenstände landen direkt im Inventar.|erhaltene,gegenstände,landen,direkt,inventar
+majruszsenchantments:breaking_curse|Fluch des Zerbrechens|Der Gegenstand verschleißt schneller.|gegenstand,verschleißt,schneller
+majruszsenchantments:corrosion_curse|Fluch der Korrosion|Zerstört die Rüstung allmählich und verletzt den Träger im Wasser.|zerstört,rüstung,allmählich,verletzt,träger
+majruszsenchantments:fatigue_curse|Fluch der Ermüdung|Verringert laut Mod das Lauftempo und die Benutzungszeit (Use Time) von Gegenständen.|verringert,lauftempo,benutzungszeit,gegenständen
+majruszsenchantments:incompatibility_curse|Fluch der Unverträglichkeit|Der Gegenstand lässt sich nicht verzaubern.|gegenstand,verzaubern,lässt
+majruszsenchantments:slippery_curse|Fluch der Glitschigkeit|Der Gegenstand fällt gelegentlich aus der Hand.|gegenstand,gelegentlich,fällt

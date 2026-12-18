@@ -1,11 +1,21 @@
 # Katalog der Verzauberungen im Modpack
 
-Alle 128 Verzauberungen, die im Entwicklungs-Modpack (80 Mods) registriert sind, mit Wirkung. Quelle der Liste: ein Abzug der Registry im Spiel (`/deutsch rogue enchantdump`, braucht `-Ddq.test=true`), also genau die Mods, die dort geladen waren. **Mods, die in dieser Umgebung nicht installiert waren (CurseForge-only, zum Beispiel Scorched Guns), sind nicht enthalten.** Mit `enchantdump` lässt sich die Liste auf dem echten Modpack neu erzeugen; fehlende Einträge stehen dann ohne Beschreibung da.
+Alle 262 Verzauberungen, die im Prüfstand-Modpack registriert sind, mit Wirkung. Quelle der Liste: ein Abzug der Registry im Spiel (`/deutsch rogue enchantdump`, braucht `-Ddq.test=true`). Im Prüfstand liefen 115 Mod-Dateien aus der vollständigen Modliste, darunter die Mods der Liste, von denen ich Verzauberungen erwartete (nach Namen und Beschreibung ausgewählt, nicht alle 190 einzeln geprüft) und die sich auf Modrinth fanden. Eine Mod der Liste, die ich nicht eingebaut habe und die trotzdem Verzauberungen anlegt, fehlt hier.
+
+## Nicht erfasst
+
+- **Nicht im Prüfstand (nur auf CurseForge oder anderweitig nicht beschaffbar):** Celestial Enchantments, Scorched Guns, Cosmic Entropy, Frozen Dominion, T.O Magic 'n Extras, Curse Spells, God Wand, Summonity, SomakeSpells, Cult of Azazel: Wrath of Paimon, Enchantment Library at Home. Ob und welche Verzauberungen sie anlegen, ist hier unbekannt. Die Liste lässt sich auf dem echten Modpack mit `/deutsch rogue enchantdump` neu erzeugen; fehlende Einträge stehen dann ohne Beschreibung da.
+- **Majrusz's Enchantments, Absorber:** der Text steht in der Sprachdatei der Mod, die Registry führt die Verzauberung in dieser Version aber nicht auf. Sie fehlt deshalb hier.
+- **Limitless Enchantments:** hebt die Stufengrenze von Verzauberungsbüchern im Überlebensmodus auf. Die Spalte „Stufen“ zeigt die Registry-Grenze; mit Büchern lassen sich höhere Stufen erreichen.
+- **Merge Enchantments:** legt keine eigenen Verzauberungen an, sondern erlaubt, sonst unvereinbare Verzauberungen zusammenzuführen. **Universal Enchantment Info** zeigt Beschreibungen in JEI an und legt ebenfalls nichts an.
 
 ## Herkunft der Beschreibungen
 
 - **Minecraft:** Werte nach Vanilla 1.20.1 aus meinem Wissen, nicht aus dem Spiel gemessen.
-- **Alex's Caves, Call of Yucatan, Opposing Force, Iron's Spells MFTE, Tombstone:** übersetzt aus den englischen Beschreibungen, die die Mods selbst mitbringen (`enchantment.<mod>.<name>.desc`).
+- **Alex's Caves, Call of Yucatan, Opposing Force, Iron's Spells MFTE, Tombstone, Majrusz's, Under the Moon, Species, Malum, Forbidden & Arcanus, Celestisynth, Pact Magic, Windswept, Fancy Enchantments:** übersetzt aus den englischen Beschreibungen, die die Mods selbst mitbringen (`enchantment.<mod>.<name>.desc` oder Hinweistexte für JEI). Zahlenwerte stehen dort meist nicht; ich habe keine erfunden.
+- **Fangs 'n Claws:** übersetzt aus den JEI-Hinweisen der Mod.
+- **Fancy Enchantments:** Melter und Stacking Waves tragen in der Mod denselben Beschreibungstext; ich habe ihn so übernommen. „Fluch“ steht in der Spalte Besonderheit, wo die Registry die Verzauberung als Fluch führt.
+- **Majrusz's Enchantments:** der Gegenstand steht nur dort, wo die Beschreibung ihn nennt; sonst gilt die Kategorie der Registry („Alles mit Haltbarkeit“).
 - **Terramity:** übersetzt aus den englischen Beschreibungen des Ressourcenpakets „Terramity x Enchantment Descriptions“ (Modrinth); die Mod bringt selbst keine mit.
 - **Bloxy's Structures, Violettes Gift:** unbelegt (siehe dort).
 
@@ -178,3 +188,187 @@ Spalten: Name (englischer Originalname), Stufen, Seltenheit, Besonderheit, Gegen
 | Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
 |---|---|---|---|---|---|
 | Violettes Gift (Purple Poison) | 1 | sehr selten | nur als Fund | Schilde (Bloxy's Structures) | Beschreibung unbelegt: Die Verzauberung ist für Schilde angelegt (sehr selten, nur als Fund). Im Mod-Code habe ich keine Stelle gefunden, die sie auswertet; ihre Wirkung ist deshalb nicht bekannt. |
+
+## Majrusz's Enchantments (24)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Abstoßung (Repulsion) | 1 | ungewöhnlich | – | Schild (beim Blocken) | Beim Blocken eines Angriffs werden Monster zurückgestoßen. |
+| Angelfanatiker (Fishing Fanatic) | 8 | ungewöhnlich | nur als Fund | Angel | Mit einer gewissen Chance werden zusätzliche Gegenstände geangelt. |
+| Ausweichen (Dodge) | 2 | selten | – | Hose | Mit einer gewissen Chance wird jeder Schaden vollständig vermieden. |
+| Blutsauger (Leech) | 1 | selten | – | Alles mit Haltbarkeit | Mit einer gewissen Chance werden positive Effekte, Gesundheit und Hunger des Gegners gestohlen. |
+| Erleuchtung (Enlightenment) | 2 | selten | – | Rüstung | Erhöht die Erfahrung aus jeder Quelle. |
+| Ernter (Harvester) | 3 | ungewöhnlich | – | Alles mit Haltbarkeit | Ermöglicht Ernten per Rechtsklick und lässt mit einer gewissen Chance nahe Pflanzen wachsen. |
+| Fluch der Ermüdung (Curse of Fatigue) | 3 | selten | nur als Fund, Fluch | Alles mit Haltbarkeit | Verringert laut Mod das Lauftempo und die Benutzungszeit (Use Time) von Gegenständen. |
+| Fluch der Glitschigkeit (Curse of Slippery) | 1 | selten | nur als Fund, Fluch | Alles mit Haltbarkeit | Der Gegenstand fällt gelegentlich aus der Hand. |
+| Fluch der Korrosion (Curse of Corrosion) | 1 | selten | nur als Fund, Fluch | Rüstung | Zerstört die Rüstung allmählich und verletzt den Träger im Wasser. |
+| Fluch der Unverträglichkeit (Curse of Incompatibility) | 1 | selten | nur als Fund, Fluch | Alles mit Haltbarkeit | Der Gegenstand lässt sich nicht verzaubern. |
+| Fluch des Zerbrechens (Curse of Breaking) | 3 | selten | nur als Fund, Fluch | Alles mit Haltbarkeit | Der Gegenstand verschleißt schneller. |
+| Frostreiter (Frost Rider) | 2 | selten | nur als Fund | Pferderüstung | Auf einem Pferd entsteht beim Überqueren von Wasser ein Eispfad. |
+| Gepanzerte Karawane (Armored Caravan) | 4 | selten | – | Pferderüstung | Verringert den Schaden, den das Pferd erleidet. |
+| Goldbetankt (Gold-Fuelled) | 1 | selten | – | Gold-Werkzeuge und -Rüstung | Repariert Gold-Ausrüstung für einen Goldbarren vollständig, wenn sie kurz vor dem Zerbrechen steht. |
+| Jäger (Hunter) | 3 | selten | – | Alles mit Haltbarkeit | Erhöht die Beute von Monstern, und der Schaden wächst mit der Entfernung. |
+| Magieschutz (Magic Protection) | 4 | ungewöhnlich | – | Alle Rüstungsteile | Schützt vor magischem Schaden, auch von Magierfängen, Wächtern und Direktschaden-Tränken. |
+| Misanthropie (Misanthropy) | 5 | ungewöhnlich | – | Alles mit Haltbarkeit | Erhöht den Schaden gegen Dorfbewohner, Plünderer, Hexen und andere Spieler. |
+| Schmelzer (Smelter) | 1 | ungewöhnlich | – | Werkzeuge (Abbau) | Abgebaute Blöcke werden automatisch geschmolzen. |
+| Schnelligkeit (Swiftness) | 4 | selten | – | Pferderüstung | Erhöht die Bewegungsgeschwindigkeit des Pferdes. |
+| Sechster Sinn (Sixth Sense) | 1 | sehr selten | nur als Fund | Helm | Hebt Monster in der Nähe hervor, die ein Geräusch machen, solange man schleicht. |
+| Telekinese (Telekinesis) | 1 | ungewöhnlich | – | Alles mit Haltbarkeit | Erhaltene Gegenstände landen direkt im Inventar. |
+| Todessehnsucht (Death Wish) | 1 | selten | – | Alles mit Haltbarkeit | Der verursachte Schaden steigt um den Prozentsatz der verlorenen Gesundheit. |
+| Unsterblichkeit (Immortality) | 1 | selten | – | Schild (laut Beschreibung) | Verhindert den Tod bei einem tödlichen Treffer, kostet aber den Schild. |
+| Zündschnurschneider (Fuse Cutter) | 1 | ungewöhnlich | – | Alles mit Haltbarkeit | Explosionen in der Nähe zerstören keine Blöcke und richten keinen Schaden an. |
+
+## Fancy Enchantments (86)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Abgrundstrudel (Abyssal Maelstrom) | 3 | sehr selten | – | Bogen | Das getroffene Ziel wird zu einem Strudel, der Feinde in der Nähe mit hineinzieht. |
+| Albtraum (Nightmare) | 3 | selten | Fluch | Helm | Beim Schlafengehen kommt es immer zu einer Explosion. |
+| Ansturm (Charge) | 3 | selten | nur als Fund | Waffen | Nach einem Treffer stürmt man ein Stück nach vorn und ist währenddessen unverwundbar. |
+| Aschenseufzer (Sighs of Ashes) | 1 | sehr selten | nur als Fund | Waffen | Erhöht den Schaden anhand der verbleibenden Brenndauer. |
+| Beruhiger (Calmer) | 5 | selten | – | Brustpanzer | Beim Erleiden von Schaden erhält man Absorption. |
+| Blasenschild (Bubble Shield) | 3 | selten | – | Brustpanzer | Bei genug Atemluft wird ein Teil davon verbraucht, um den erlittenen Schaden zu senken. |
+| Blinde Treue (Blind Loyalty) | 1 | ungewöhnlich | – | Alles, was den Verschwindefluch tragen kann | Selbst verstoßen kehrt der Gegenstand wieder zurück. |
+| Blutdurst (Bloodthirsty) | 1 | sehr selten | nur als Fund | Waffen | Man hat Hunger und erhält durch das Töten Sättigung. |
+| Blutmahl (Blood Feed) | 3 | sehr selten | nur als Fund | Waffen | Nach einem Kill besteht eine Chance, die maximale Gesundheit zu erhöhen. |
+| Blutopfer (Blood Sacrifice) | 3 | sehr selten | nur als Fund | Waffen | Trifft das Ziel hart, kostet aber eigenes Blut. |
+| DER GEFALLENE (THE FALLEN) | 3 | sehr selten | – | Waffen | Der Waffenschaden steigt mit der Zahl der. |
+| Eisexplosion (Icy Burst) | 3 | selten | – | Waffen | Stirbt ein verlangsamtes Ziel, entlädt sich eine Eisexplosion mit Schaden und Verlangsamung. |
+| Empathie (Empathy) | 1 | selten | nur als Fund, Fluch | Bogen | Jetzt weißt du, wie sich Pfeile fühlen …. |
+| Erodierend (Eroding) | 3 | selten | Fluch | Waffen | Mit einer gewissen Chance geht mehr Haltbarkeit verloren. |
+| Ertrinken (Drowning) | 1 | selten | Fluch | Waffen | Jeder Angriff verbraucht Atemluft; ist sie leer, verursacht der Angriff Schaden am Träger. |
+| Eucharistie (Eucharist) | 3 | sehr selten | – | Brustpanzer | Nach dem Essen hochwertiger Nahrung erhält man einen Templerschild-Effekt. |
+| Fallender Stein (Falling Stone) | 3 | ungewöhnlich | – | Stiefel | Ein Sturz aus der Höhe verletzt Feinde und verhindert eigenen Fallschaden. |
+| Federfall (Feather Fall) | 1 | selten | – | Hose | Schleichen in der Luft gibt den Effekt Langsamer Fall. |
+| Fest wie ein Fels (Solid As a Rock) | 3 | sehr selten | nur als Fund | Waffen | Erhöht Rüstung und Zähigkeit, solange man einen Schild hält, senkt aber das Tempo. |
+| Feuerkatastrophe (Fire Disaster) | 3 | selten | Fluch | Waffen | Beim Töten entsteht mit einer gewissen Chance ein Feuer an der Todesstelle. |
+| Finte (Feint Attack) | 3 | selten | nur als Fund | Waffen | Verringert den Schaden von Feinden, die direkt angreifen, und verursacht schweren Schaden an Feinden in der Umgebung. |
+| Furchtloser Herausforderer (Fearless Challenger) | 3 | sehr selten | nur als Fund | Waffen | Ist die Gesundheit des Ziels viel höher als die eigene, erhält man einen Schadensbonus. |
+| Gabe des Feuers (Gift of Fire) | 5 | ungewöhnlich | – | Waffen | Mehr Schaden gegen brennende Feinde, aber weniger Schaden, wenn man selbst im Wasser steht. |
+| Gefrorenes Herz (Frozen Heart) | 3 | selten | – | Brustpanzer | Beim Getroffenwerden wird der Angreifer verlangsamt. |
+| Gegenangriff (Counterattack) | 3 | ungewöhnlich | – | Waffen | Erhöht nach einem Block die Chance auf kritische Treffer. |
+| Geschick (Dexterity) | 3 | sehr selten | – | Waffen | Erhöht die Angriffsreichweite. |
+| Gesegneter Wind (Blessed Wind) | 3 | ungewöhnlich | – | Stiefel | Erhöht leicht das Tempo, beim Sprinten zusätzlich Tempo und Stufenhöhe. |
+| Gesprungene Krone (Cracked Crown) | 3 | sehr selten | Fluch | Helm | Erhöht verursachten und erlittenen Schaden. |
+| Gesteinssog (Lithic Siphon) | 3 | sehr selten | nur als Fund | Werkzeuge | Abgebauter Stein lässt keine Blöcke mehr fallen, sondern mit einer gewissen Chance Mineralien. |
+| Heilige höchste Schärfe (Sacred Supreme Sharpness) | 5 | sehr selten | nur als Fund | Waffen | Endloses Böses wartet auf sein Urteil. |
+| Herrschaft (Dominion) | 1 | sehr selten | nur als Fund | Waffen | Die Kraft der Waffe wächst mit der Summe ihrer Verzauberungsstufen. |
+| Hingabe (Dedication) | 3 | selten | – | Rüstung | Beim Erleiden von Schaden besteht eine Chance, die Verzauberung zu verbrauchen und dafür die Rüstungswerte zu erhöhen. |
+| Hungrig (Hungry) | 3 | selten | – | Waffen | Monster lassen mehr Nahrung fallen. |
+| Höchste Gier (Greed Supreme Looting) | 3 | sehr selten | nur als Fund | Waffen | Gier wird nie gestillt. |
+| Höchster Bergschutz (Mountain Supreme Protection) | 4 | sehr selten | nur als Fund | Alle Rüstungsteile | Steh fest wie ein Berg. |
+| Höhere Flamme (Advanced Flame) | 1 | sehr selten | – | Bogen | Verlängert die Brenndauer des getroffenen Ziels. |
+| Höhere Plünderung (Advanced Looting) | 3 | sehr selten | – | Waffen | Mehr und immer mehr Beute. |
+| Höhere Schärfe (Advanced Sharpness) | 5 | selten | – | Waffen | Eine stärkere Schärfe. |
+| Höherer Schutz (Advanced Protection) | 4 | selten | – | Alle Rüstungsteile | Ein stärkerer Schutz. |
+| Höheres Feuer (Advanced Fire Aspect) | 2 | sehr selten | – | Waffen | Verlängert die Brenndauer des getroffenen Ziels. |
+| Jenseits des Blitzes (Beyond The Flash) | 1 | sehr selten | nur als Fund | Waffen | In der Schnellleiste verursacht jeder Angriff zusätzlich Schaden in Höhe des Gegenstandsschadens, kostet aber viel Haltbarkeit. Wirkt nur bei einem Gegenstand. |
+| Lavaausbruch (Lava Burst) | 3 | sehr selten | nur als Fund | Waffen | Mit einer gewissen Chance explodiert beim Angriff ein Gegner. |
+| Leichtigkeit (Lightness) | 3 | gewöhnlich | – | Waffen | Erhöht das Tempo beim Blocken. |
+| Leidensfresser (Ailment Devourer) | 3 | selten | – | Brustpanzer | Verschlingt feindliche Magie und verkürzt die Dauer negativer Effekte. |
+| Luftangriff (Air Attack) | 3 | selten | – | Waffen | In der Luft steigt der Schaden mit der Fallstrecke. |
+| Läuterung (Purifying) | 5 | selten | – | Waffen | Ein stärkerer Bann gegen Untote; kann außerdem Zombiedorfbewohner heilen. |
+| Läuterungshieb (Purification Slash) | 1 | selten | – | Waffen | Verringert den Schaden gegen Spieler und Haustiere stark und entfernt nach dem Angriff ihre negativen Effekte. |
+| Meeresströmung (Ocean Current) | 3 | sehr selten | – | Waffen | Erhöht die Angriffsgeschwindigkeit, im Wasser noch mehr; kann wirkungslos sein, wenn man brennt. |
+| Mehrfachschuss (Multiple Shot) | 3 | sehr selten | nur als Fund | Bogen | Verschießt zusätzliche Pfeile. |
+| Mobbing (Bullying) | 1 | selten | nur als Fund | Waffen | Tötet ein Jungtier mit einem Schlag. |
+| Nachbild (Afterimage) | 3 | sehr selten | nur als Fund | Hose | Gibt eine Ausweichchance, die von den Tempo-Attributen abhängt. |
+| Nirwana (Nirvana) | 3 | selten | – | Brustpanzer | Bei niedriger Gesundheit und wenn man brennt, regeneriert man schneller. |
+| Packender Donner (Thrilling Thunder) | 3 | sehr selten | nur als Fund | Waffen | Mit einer gewissen Chance wird das Ziel gelähmt und verliert Leben. |
+| Perversling (Pervert) | 1 | sehr selten | Fluch | Hose | Man trägt am liebsten nichts. |
+| Pyromane (Pyromaniac) | 5 | sehr selten | – | Brustpanzer | Statt Explosionsschaden zu erleiden, wird man geheilt. |
+| Raketensprung (Rocket Jump) | 3 | selten | – | Stiefel | Nach unten zielen und angreifen, dann springt man wie mit einer Rakete. |
+| Reflektieren (Reflecting) | 5 | ungewöhnlich | – | Waffen | Reflektiert feindliche Geschosse. |
+| Reines Schicksal (Pure Fate) | 3 | sehr selten | nur als Fund | Brustpanzer | Hilft, einem. |
+| Rollender Stein (Rolling Stone) | 3 | ungewöhnlich | – | Stiefel | Verringert beim Sprinten den erlittenen Schaden und verletzt Feinde, mit denen man zusammenstößt. |
+| Rückenwind (Downwind) | 3 | sehr selten | – | Waffen | Angriffe stoßen das Ziel nach oben und richten mehr Schaden an Zielen in der Luft an. |
+| Rückstoß (Recoil) | 3 | selten | Fluch | Waffen | Nach einem Angriff besteht eine Chance, dass man nach oben geschleudert wird. |
+| Rüstungsschmelze (Melter) | 3 | selten | – | Waffen | Verringert den Waffenschaden und senkt beim Angriff vorübergehend die Rüstung des Feindes. |
+| Rüstungsschmieden (Armor Forging) | 3 | sehr selten | nur als Fund | Rüstung | Eine geheimnisvolle Aufzeichnung aus dem Osten über die Technik, Rüstung mit Hilfe von Schaden zu schmieden. |
+| Scharfer Fels (Sharp Rock) | 3 | sehr selten | nur als Fund | Waffen | Fügt Schaden anhand des eigenen Rüstungswertes hinzu. |
+| Schild des Paladins (Paladin's Shield) | 3 | sehr selten | – | Waffen | Verringert den erlittenen Schaden und übernimmt zu geringeren Kosten einen Teil des Schadens von Gefährten oder anderen Spielern in der Nähe. |
+| Schleifer (Sander) | 3 | selten | – | Waffen | Je weniger Haltbarkeit, desto höher der Schaden. |
+| Schweben (Floating) | 1 | selten | Fluch | Waffen | Verringert den Schaden, wenn der Spieler stillsteht. |
+| Schwerer Pfeil (Heavy Arrow) | 3 | sehr selten | – | Bogen | Erhöht Pfeilschaden und Rückstoß und verlangsamt das Ziel. |
+| Schwerer Schlag (Heavy Blow) | 3 | sehr selten | – | Waffen | Mit einer gewissen Chance gelingt ein schwerer Schlag; die Angriffsgeschwindigkeit sinkt leicht. |
+| Schwerfällig (Cumbersome) | 1 | selten | Fluch | Waffen | Nach einem Angriff besteht eine Chance, dass man eine Weile langsamer angreift. |
+| Seelenfresser (Eater of Souls) | 3 | sehr selten | nur als Fund | Waffen | Der Schaden steigt mit der Zahl der Kills, aber Feinde lassen keine Erfahrung mehr fallen. |
+| Selbstverbrennung (Self-Immolation) | 1 | selten | Fluch | Waffen | Ein Angriff entzündet mit kleiner Chance den Träger selbst, bei brennendem Ziel öfter. |
+| Sporenausbreitung (Spreading Spores) | 3 | sehr selten | nur als Fund | Waffen | Anhaltende Schläge sammeln Sporen an, die dann ausbrechen. |
+| Stehende Mauer (Standing Wall) | 1 | selten | nur als Fund | Waffen | Schützt vor Schaden von vorn und vor schildbrechenden Angriffen. |
+| Sturmwind (Gale) | 3 | selten | – | Werkzeuge | Nach dem Abbauen von Blöcken erhält man kurz Eile. |
+| Unbeugsamer Geist (Unyielding Spirit) | 1 | sehr selten | – | Helm | Gibt vor dem Tod zusätzliche Überlebenszeit; wer Monster tötet, steht wieder auf. |
+| Verfluchter Blick (Cursed Gaze) | 3 | sehr selten | – | Helm | Belegt Monster, die man ansieht, mit Schwäche und Langsamkeit. |
+| Verzögerte Hinrichtung (Delayed Execution) | 3 | sehr selten | – | Waffen | Nach einem Angriff nimmt das Ziel Schaden auf und erleidet nach einer Weile Hinrichtungsschaden. |
+| Vorrecht des Duellanten (Duellist's Prerogative) | 3 | sehr selten | – | Waffen | Wenn keine anderen Wesen bei dir und dem Ziel sind, richtest du mehr Schaden an. |
+| Wellenschichtung (Stacking Waves) | 3 | selten | – | Waffen | Verringert den Waffenschaden und senkt beim Angriff vorübergehend die Rüstung des Feindes. |
+| Wind-Feuer-Räder (Wind Fire Wheels) | 1 | sehr selten | nur als Fund | Stiefel | Lauf, spring und heb ab. |
+| Windklinge (Wind Blade) | 3 | sehr selten | – | Waffen | Erhöht den Schaden prozentual nach dem Tempo-Attribut. |
+| Windschnittig (Streamline) | 3 | sehr selten | – | Bogen | Beschleunigt Pfeile. |
+| Zustandsüberlastung (Condition Overload) | 3 | sehr selten | – | Waffen | Der Schaden steigt mit der Zahl der negativen Effekte auf dem Ziel. |
+| Überheilung (Over Healing) | 3 | sehr selten | – | Brustpanzer | Überschüssige Heilung wird in Absorption umgewandelt. |
+| Überlauf (Overflow) | 3 | selten | Fluch | Waffen | Beim Töten entsteht mit einer gewissen Chance eine Wasserpfütze an der Todesstelle. |
+
+## Malum (6)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Auffüllend (Replenishing) | 2 | ungewöhnlich | – | Stab (Staff) | Nahkampfschaden verkürzt die Abklingzeit des Fernangriffs des Stabs. |
+| Aufstieg (Ascension) | 3 | ungewöhnlich | – | Sense (Scythe) | Die Sense schleudert den Spieler nach oben und stößt Gegner in der Nähe weg. |
+| Beseelt (Animated) | 2 | ungewöhnlich | – | Sense (Scythe) | Erhöht die Angriffsgeschwindigkeit der Sense. |
+| Geisterraub (Spirit Plunder) | 2 | gewöhnlich | – | Waffen für Seelenjäger | Beim Töten fallen zusätzliche Geister (Spirits) an. |
+| Heimgesucht (Haunted) | 2 | ungewöhnlich | – | Waffen mit magischem Schaden | Erhöht den magischen Schaden der Waffe. |
+| Rückprall (Rebound) | 3 | ungewöhnlich | – | Sense (Scythe) | Die Sense kann wie ein Bumerang geworfen werden. |
+
+## Fangs 'n Claws (5)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Gegenstandsfänger (Item Catcher) | 1 | selten | – | Fangkralle (Catching Claw), Netherit-Fangkralle | Der Haken kann am Boden liegende Gegenstände greifen und zu einem zurückziehen. |
+| Kratzer (Scratch) | 5 | ungewöhnlich | – | Fangkralle (Catching Claw), Netherit-Fangkralle | Erhöht den Nahkampfschaden der Fangkralle; der Bonus wächst mit der Stufe. |
+| Kritischer Meuchelstich (Critical Backstab) | 3 | selten | – | Fangzahn-Dolch (Fang Dagger), Netherit-Dolch | Stiche in den Rücken verursachen Bonusschaden, der mit der Stufe wächst. |
+| Lodernd (Blazing) | 5 | selten | – | Feuer-Mistgabel (Fire Pitchfork), Höllenfeuer-Mistgabel | Verursacht bis zu +2,5 Bonusschaden gegen Ziele, die brennen. |
+| Schneller Mörder (Quick Killer) | 2 | ungewöhnlich | – | Fangzahn-Dolch (Fang Dagger), Netherit-Dolch | Verkürzt die Abklingzeit des Meuchelstichs und gibt nach einem gelungenen Stich einen kurzen Temposchub. |
+
+## Species (4)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Fassungsvermögen (Capacity) | 2 | gewöhnlich | – | Kurbelarmbrust (Crankbow) | Erhöht, wie viele Pfeile die Kurbelarmbrust laden kann. |
+| Schnellkurbel (Quick Crank) | 3 | gewöhnlich | – | Kurbelarmbrust (Crankbow) | Die Kurbelarmbrust erreicht ihre Höchstgeschwindigkeit schneller. |
+| Sparsamkeit (Sparing) | 3 | gewöhnlich | – | Kurbelarmbrust (Crankbow) | Mit einer gewissen Chance wird kein Pfeil verbraucht. |
+| Streuschuss (Scattershot) | 1 | gewöhnlich | nur als Fund | Kurbelarmbrust (Crankbow) | Verschießt je nach Geschwindigkeit mehrere Pfeile auf einmal. |
+
+## Under the Moon (5)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Bauernhilfe (Peasant Help) | 1 | gewöhnlich | – | Mondklauen (Lunar Claws) | Beschwört eine Schar gewöhnlicher Lugbeetles, die für einen kämpfen. |
+| Blutbad (Blood Bath) | 1 | gewöhnlich | – | Mondklauen (Lunar Claws) | Erhöht die Chance, dass die Mondklauen Blut ziehen. |
+| Königliche Hilfe (Royal Help) | 1 | gewöhnlich | – | Mondklauen (Lunar Claws) | Beschwört eine einzelne Lugbeetle-Königin, die für einen kämpft. |
+| Lebensschnitt (Vital Cut) | 2 | gewöhnlich | – | Mondklauen (Lunar Claws) | Erhöht den Schaden, den die Mondklauen beim Blutziehen verursachen. |
+| Schreckenssteigerung (Dread Raiser) | 3 | gewöhnlich | – | Mondklauen (Lunar Claws) | Verlängert die Dauer des Effekts Schreckensstärke (Dread Strength). |
+
+## Forbidden & Arcanus (1)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Permafrost (Permafrost) | 1 | ungewöhnlich | – | Edelholzeimer (Edelwood Bucket) | Der Eimer kann Lava sicher tragen. |
+
+## Celestisynth (1)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Pulsation (Pulsation) | 3 | selten | – | Celestisynth-Waffen | Mit einer gewissen Chance löst ein Treffer einen zusätzlichen Puls aus, der Rückstoß und Extraschaden verursacht. |
+
+## Pact Magic (Otherverse) (1)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Blutreparatur (Blood Mending) | 1 | selten | nur als Fund | Alles mit Haltbarkeit | Der Gegenstand repariert sich, indem er die eigene Gesundheit des Trägers aufzehrt. |
+
+## Windswept (1)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Fluch des Ausrutschens (Curse of Slipping) | 1 | sehr selten | nur als Fund, Fluch | Stiefel | Der Träger rutscht auf jedem Block wie auf Eis, und die Stiefel nehmen dabei Schaden. |

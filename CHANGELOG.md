@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.0.2 – the catalogue now covers the whole mod list
+- 7.0.1 only covered the 80 mods of the first test pack. The test pack now runs 115 jars (Majrusz's Enchantments, Fancy Enchantments, Malum, Fangs 'n Claws, Species, Under the Moon, Forbidden & Arcanus, Celestisynth, Pact Magic, Windswept and others added). **262 enchantments** are catalogued (was 128): +86 Fancy Enchantments, +24 Majrusz's, +6 Malum, +5 Fangs 'n Claws, +5 Under the Moon, +4 Species, +1 each Forbidden & Arcanus, Celestisynth, Pact Magic, Windswept.
+- `enchants.tsv` has German name and description for all of them, so a finished research shows what each does.
+- Still not covered: mods of the list that are CurseForge-only (Celestial Enchantments, Scorched Guns, Cosmic Entropy, Frozen Dominion, T.O Magic 'n Extras, Curse Spells, God Wand, Summonity, SomakeSpells, Wrath of Paimon, Enchantment Library at Home). `docs/ENCHANTMENTS.md` lists them under "Nicht erfasst"; `/deutsch rogue enchantdump` refreshes the catalogue on the real pack.
+- Descriptions are translated from the mods' own texts; numeric values are only given where the text has them (Minecraft values are from memory, not measured).
+- Test fix: the enchant-table test now accepts mod ids.
+
 ## 7.0.1 – catalogue of enchantments
 - **docs/ENCHANTMENTS.md:** all 128 enchantments registered in the 80-mod development pack (39 Minecraft, 51 Alex's Caves, 12 Terramity, 12 Tombstone, 6 Magic From The East, 4 Opposing Force, 3 Call of Yucatan, 1 Bloxy's Structures), each with its German name, levels, rarity, item and effect. Vanilla values are from my own knowledge of 1.20.1, not measured in game; the modded descriptions are translations of the mods' own texts (Terramity's from a Modrinth description pack). One enchantment is not documented: Bloxy's Structures' Purple Poison (I found no code in the jar that reads it).
 - `enchants.tsv` now holds a German name and description for all modded enchantments, so a finished research shows what the enchantment does.
