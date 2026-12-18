@@ -1,0 +1,8 @@
+{
+  "key.categories.deutschquest": "DeutschQuest",
+  "key.deutschquest.crosshair": "Deutsches Wort unter dem Fadenkreuz umschalten",
+  "key.deutschquest.tooltips": "Deutsche Gegenstands-Tooltips umschalten",
+  "key.deutschquest.menu": "DeutschQuest-Menü öffnen (Notizbuch, Szenarien, Fortschritt)",
+  "item.deutschquest.coin": "Münze",
+  "item.deutschquest.blueprint": "Siedlungsbauplan"
+}

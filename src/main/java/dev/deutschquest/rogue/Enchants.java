@@ -103,6 +103,10 @@ public final class Enchants {
     // ------------------------------------------------------------------ the research table
 
     public static void open(ServerPlayer p, RogueData d) {
+        if (!dev.deutschquest.Settings.germanResearch) {
+            Research.open(p, d);
+            return;
+        }
         RogueData.Rec r = d.of(p.getUUID());
         List<String> ids = new ArrayList<>(r.experienced.keySet());
         ids.removeAll(r.known);

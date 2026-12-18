@@ -66,6 +66,9 @@ public final class RogueData extends SavedData {
         /** What the player carried when the expedition started (all of it, including armour and off hand), restored when it ends. */
         public ListTag away = new ListTag();
         public final Set<String> known = new LinkedHashSet<>();
+        /** The enchantment being researched (empty if none) and the game time at which it is done. */
+        public String researching = "";
+        public long researchReady;
         /** Enchantments carried on an expedition: only these can be researched. Value: translation key of the first item they were seen on. */
         public final Map<String, String> experienced = new LinkedHashMap<>();
         /** Intel level (0..3) per structure id. */
@@ -147,6 +150,8 @@ public final class RogueData extends SavedData {
             for (Tag s : c.getList("known", Tag.TAG_STRING)) {
                 r.known.add(s.getAsString());
             }
+            r.researching = c.getString("researching");
+            r.researchReady = c.getLong("researchReady");
             CompoundTag ex = c.getCompound("experienced");
             for (String k : ex.getAllKeys()) {
                 r.experienced.put(k, ex.getString(k));
@@ -217,6 +222,8 @@ public final class RogueData extends SavedData {
             ListTag known = new ListTag();
             r.known.forEach(s -> known.add(StringTag.valueOf(s)));
             c.put("known", known);
+            c.putString("researching", r.researching);
+            c.putLong("researchReady", r.researchReady);
             CompoundTag ex = new CompoundTag();
             r.experienced.forEach(ex::putString);
             c.put("experienced", ex);

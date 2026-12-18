@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.0.0 – research without German
+- **The camp's research no longer asks German questions** (`[rogue] germanResearch`, default off; set it to true to get the old questions, the language model and the Prüfstand back; none of that code was removed). The original features (`classicFeatures`) were already off.
+- **New enchantment research:** bring an enchantment home from an expedition, put a sample (an item or book with it) in your pockets or in the hall, and research it at the research table: it costs experience levels and time, and for rare enchantments also lapis, diamonds and ender pearls from the hall. One project at a time; it keeps running while you are away, and you are told in the camp when it is done. Finished research shows the enchantment's true name and description. Costs: see docs/ROGUELITE.md.
+- Enchantments that come home in the haul (not only the ones you carried out) can be researched too.
+- **Mission intel** (board dossiers, a lead's file) costs experience levels (2, 3, 4) instead of a German question.
+- **German is the language of the pack:** the first start switches the game to German once (`[rogue] defaultGerman`, client; the player can change it afterwards), and the mod ships `lang/de_de.json`.
+- Texts of the research table, workshops and hall no longer mention German as a requirement.
+- Verified: unit tests, the in-game self-test (152 passed, 0 failed: new checks for the whole research flow, including a rare enchantment that needs material from the hall), the research panel in a real client (the entries list and the detail panel with a real sample were not looked at on screen), and the language switch in a real client. Not run: a full expedition that brings an enchantment home.
+- Not done yet: the catalogue of every enchantment's effect in the pack (the research result shows the description from `enchants.tsv`, or a note that none is stored).
+
 ## 6.2.3 – audit fixes
 - **Fix: loot jobs could lose items.** When a "Vorratskiste" or hidden cache was filled, each stack went into a random slot and a later stack could overwrite an earlier one. Stacks now go into empty slots.
 - New self-test check: every job of every mission family is a known kind, has a German name and, for desks, a story line (no raw keys shown to the player). New unit test: every family's structures and loot profile exist.

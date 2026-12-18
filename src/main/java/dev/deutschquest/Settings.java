@@ -107,10 +107,14 @@ public final class Settings {
     public static boolean rogueRetireQuestBook = true;
     /** The original DeutschQuest features around the roguelite (pop-up questions, minigames, punishment monsters, bonus questions, gates, Akademie people). Off by default. */
     public static boolean classicFeatures = false;
+    /** The camp's research asks German questions again (dossier questions, describing enchantments in German, the language model, the Prüfstand). Off by default: research is done with a sample, experience, time and materials instead. */
+    public static boolean germanResearch = false;
     /** Test mode: no costs and no losses, every mission can be chosen. Not a setting: it is on only in a world that was created in creative mode (see rogue.TestMode) and is set when the server starts. */
     public static boolean testMode = false;
     /** Client: DeutschQuest's own main menu instead of the vanilla title screen. */
     public static boolean customTitleScreen = true;
+    /** Client: the first time the game starts, the language is switched to German (once). */
+    public static boolean defaultGerman = true;
     /** The key recipes of the storage mods (Tom's Storage terminals, Sophisticated Storage tier and stack upgrades) are removed, so the camp's progression cannot be bypassed. */
     public static boolean lockStorageRecipes = true;
 

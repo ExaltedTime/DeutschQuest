@@ -286,7 +286,7 @@ final class Facilities {
         List<String> shown = new ArrayList<>(ALL);
         Panel.Builder b = Panel.of(Component.literal("Werkstätten"))
                 .sub(Ui.aqua("Münzen " + r.coins))
-                .text(Ui.gray("Werkstätten ziehen ein, wenn die passende Person im Lager lebt. Sie brauchen Material aus der Lagerhalle und kein Deutsch. Wohnraum und Dimensionsstation kommen mit höheren Lagerstufen."));
+                .text(Ui.gray("Werkstätten ziehen ein, wenn die passende Person im Lager lebt. Sie brauchen Material aus der Lagerhalle. Wohnraum und Dimensionsstation kommen mit höheren Lagerstufen."));
         for (String f : shown) {
             int lv = d.campaign.level(f);
             boolean maxed = lv >= maxLevel(f);

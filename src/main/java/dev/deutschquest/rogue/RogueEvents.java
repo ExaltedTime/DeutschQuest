@@ -398,6 +398,7 @@ public final class RogueEvents {
             pushCoins(e.getServer());
             if (tick % 100 == 0) {
                 Shop.keep(e.getServer());
+                Research.tick(e.getServer());
                 Companions.keep(e.getServer());
                 Stalls.keep(e.getServer());
                 Labels.keep(e.getServer());

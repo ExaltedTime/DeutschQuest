@@ -495,7 +495,10 @@ public final class RogueSelfTest {
         layout(p, d);
         facilities(p, d);
         familyJobs();
-        // research: a wrong description does not unlock, a right one does
+        research(p, d, r);
+        // the German way of research (switched off by default): a wrong description does not unlock, a right one does
+        boolean germanBefore = dev.deutschquest.Settings.germanResearch;
+        dev.deutschquest.Settings.germanResearch = true;
         r.experienced.put("minecraft:sharpness", "item.minecraft.iron_sword");
         r.known.clear();
         Enchants.submit(p, d, "minecraft:sharpness", "Das ist ein Fisch im Wasser und sonst nichts weiter.");
@@ -504,6 +507,7 @@ public final class RogueSelfTest {
         Enchants.submit(p, d, "minecraft:sharpness", "Die Verzauberung erhöht den Schaden, den man mit der Waffe im Nahkampf anrichtet.");
         check(r.known.contains("minecraft:sharpness") && !r.experienced.containsKey("minecraft:sharpness"), "a right description unlocks the enchantment");
         check(r.wissen > before, "research paid Wissen");
+        dev.deutschquest.Settings.germanResearch = germanBefore;
         long fails = LOG.stream().filter(s -> s.contains("FAIL")).count();
         String sum = "[rogue-test] " + (LOG.size() - fails) + " passed, " + fails + " failed";
         DeutschQuest.LOGGER.info(sum);
@@ -545,6 +549,69 @@ public final class RogueSelfTest {
             }
         }
         check(bad.isEmpty(), "every job of every family reads well" + (bad.isEmpty() ? "" : ": " + bad));
+    }
+
+    /** The research without a language test: a sample, experience levels, time, materials for the rare ones; one project at a time. */
+    private static void research(ServerPlayer p, RogueData d, RogueData.Rec r) {
+        boolean germanBefore = dev.deutschquest.Settings.germanResearch;
+        dev.deutschquest.Settings.germanResearch = false;
+        r.known.clear();
+        r.experienced.clear();
+        r.researching = "";
+        long now = p.server.overworld().getGameTime();
+        check(Research.cost("minecraft:sharpness").levels() > 0 && Research.cost("minecraft:sharpness").needs().isEmpty(), "a common enchantment costs levels and no material");
+        check(!Research.cost("minecraft:mending").needs().isEmpty(), "a rare treasure enchantment needs material (" + Research.cost("minecraft:mending") + ")");
+        check(Research.cost("minecraft:mending").ticks() > Research.cost("minecraft:sharpness").ticks(), "a rarer enchantment takes longer");
+        String sharp = "minecraft:sharpness";
+        // nothing brought home: nothing to research
+        Research.start(p, d, sharp);
+        check(r.researching.isEmpty(), "an enchantment that was not brought home cannot be researched");
+        r.experienced.put(sharp, "item.minecraft.iron_sword");
+        Research.start(p, d, sharp);
+        check(r.researching.isEmpty(), "no sample, no research");
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        sword.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 2);
+        p.getInventory().add(sword);
+        p.experienceLevel = 0;
+        Research.start(p, d, sharp);
+        check(r.researching.isEmpty(), "too few experience levels: no research");
+        p.experienceLevel = 30;
+        Research.start(p, d, sharp);
+        check(sharp.equals(r.researching), "with a sample and enough levels the research starts");
+        check(p.experienceLevel == 30 - Research.cost(sharp).levels(), "the levels were paid (" + p.experienceLevel + ")");
+        check(r.researchReady > now, "the project takes time");
+        check(has(p, Items.IRON_SWORD), "the sample stays with the player");
+        Research.finish(p, d);
+        check(!r.known.contains(sharp), "a project that is not finished yet gives nothing");
+        r.experienced.put("minecraft:sweeping", "item.minecraft.iron_sword");
+        Research.start(p, d, "minecraft:sweeping");
+        check(!"minecraft:sweeping".equals(r.researching) && sharp.equals(r.researching), "only one project at a time");
+        r.researchReady = p.server.overworld().getGameTime();
+        Research.finish(p, d);
+        check(r.known.contains(sharp) && !r.experienced.containsKey(sharp) && r.researching.isEmpty(), "a finished project unlocks the enchantment");
+        // a rare one: needs material from the hall
+        String mend = "minecraft:mending";
+        ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+        net.minecraft.world.item.EnchantedBookItem.addEnchantment(book, new net.minecraft.world.item.enchantment.EnchantmentInstance(net.minecraft.world.item.enchantment.Enchantments.MENDING, 1));
+        Stash.add(p.server, book);
+        r.experienced.put(mend, "item.minecraft.enchanted_book");
+        p.experienceLevel = 40;
+        Stash.take(p.server, Items.LAPIS_LAZULI, 1000);
+        Stash.take(p.server, Items.DIAMOND, 1000);
+        Stash.take(p.server, Items.ENDER_PEARL, 1000);
+        Research.start(p, d, mend);
+        check(r.researching.isEmpty() && p.experienceLevel == 40, "without the material nothing is paid and nothing starts");
+        for (Research.Need n : Research.cost(mend).needs()) {
+            Stash.add(p.server, new ItemStack(n.item(), n.n()));
+        }
+        Research.start(p, d, mend);
+        check(mend.equals(r.researching), "with a book in the hall and the material the research starts");
+        check(Stash.count(p.server, Items.LAPIS_LAZULI) == 0 && Stash.count(p.server, Items.DIAMOND) == 0, "the material left the hall");
+        r.researching = "";
+        r.known.clear();
+        r.experienced.clear();
+        Stash.take(p.server, Items.ENCHANTED_BOOK, 1000);
+        dev.deutschquest.Settings.germanResearch = germanBefore;
     }
 
     /** Every workshop, once built, stands in the camp with its station block registered, named, captioned and routed to a menu. */

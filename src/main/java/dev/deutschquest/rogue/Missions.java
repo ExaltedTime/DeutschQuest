@@ -1187,6 +1187,7 @@ public final class Missions {
                     p.drop(s, false);
                 }
             }
+            Research.noteBroughtHome(r, back);
             shownStacks = back;
             title = Component.literal(how == End.SUCCESS ? "Expedition gelungen" : "Expedition abgebrochen").withStyle(how == End.SUCCESS ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
             sub = how == End.SUCCESS ? Ui.aqua("+" + wissen + " Wissen") : Ui.gray("ohne Belohnung");

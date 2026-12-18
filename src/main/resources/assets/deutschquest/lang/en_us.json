@@ -2,7 +2,7 @@
   "key.categories.deutschquest": "DeutschQuest",
   "key.deutschquest.crosshair": "Toggle German word under crosshair",
   "key.deutschquest.tooltips": "Toggle German item tooltips",
-  "item.deutschquest.coin": "Coin",
+  "item.deutschquest.coin": "Coin (Münze)",
   "key.deutschquest.menu": "Open the DeutschQuest menu (notebook, scenarios, progress)",
   "item.deutschquest.blueprint": "Siedlungsbauplan"
 }
