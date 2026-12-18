@@ -41,13 +41,13 @@ class RogueFilesTest {
     void enchantTableIsWellFormed() throws Exception {
         Set<String> ids = new HashSet<>();
         for (String[] f : rows("enchants.tsv", 4)) {
-            assertTrue(f[0].startsWith("minecraft:"), f[0]);
+            assertTrue(f[0].matches("[a-z0-9_.-]+:[a-z0-9_./-]+"), "namespaced id " + f[0]);
             assertTrue(ids.add(f[0]), "duplicate " + f[0]);
             assertFalse(f[1].isBlank() || f[2].isBlank(), f[0]);
             assertTrue(f[3].split(",").length >= 3, "keywords of " + f[0]);
             assertTrue(f[2].endsWith("."), "description of " + f[0] + " is a sentence");
         }
-        assertTrue(ids.size() >= 38, "all vanilla enchantments are described: " + ids.size());
+        assertTrue(ids.stream().filter(i -> i.startsWith("minecraft:")).count() >= 38, "all vanilla enchantments are described");
     }
 
     @Test

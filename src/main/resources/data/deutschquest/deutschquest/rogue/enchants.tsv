@@ -39,3 +39,93 @@ minecraft:quick_charge|Schnellladen|Die Armbrust wird deutlich schneller gespann
 minecraft:piercing|Durchschuss|Pfeile der Armbrust durchschlagen mehrere Wesen hintereinander.|armbrust,pfeile,durchschlagen,mehrere,wesen
 minecraft:mending|Reparatur|Gesammelte Erfahrung repariert den Gegenstand, solange man ihn benutzt oder trägt.|erfahrung/xp/erfahrungspunkte,repar/heil/instand/regener,gegenstand/rüstung/werkzeug/ausrüstung/waffe,benutz/trag/nutz/verwend
 minecraft:vanishing_curse|Fluch des Verschwindens|Der Gegenstand verschwindet beim Tod des Trägers, statt zu Boden zu fallen.|tod,verschwindet,gegenstand,fluch,träger
+# Verzauberungen anderer Mods (Katalog docs/ENCHANTMENTS.md)
+alexscaves:arrow_inducting|Zielsuchende Pfeile|Das Widerstandsschild verwandelt abgelenkte Pfeile in zielsuchende Pfeile.|widerstandsschild,verwandelt,abgelenkte,pfeile,zielsuchende
+alexscaves:astral_transferring|Astraler Wechsel|Vom Totem besessene Wesen können den Besessenheitsstatus mit gesünderen Wesen tauschen, gegen die sie kämpfen.|besessene,können,besessenheitsstatus,gesünderen,tauschen
+alexscaves:bonking|Beulenschlag|Die Keule lässt erschlagene Wesen mit einer gewissen Chance den Kopf fallen, als hätte sie ein geladener Creeper getötet.|erschlagene,gewissen,chance,fallen,geladener
+alexscaves:bouncing_bolt|Springender Wasserstrahl|Der Wasserblitz des Meeresstabs kann nach einem direkten Treffer auf ein zweites Ziel überspringen.|wasserblitz,meeresstabs,direkten,treffer,zweites
+alexscaves:bouncy_ball|Gummiball|Kaugummikugeln prallen pro Stufe zwei weitere Male ab.|kaugummikugeln,prallen,weitere
+alexscaves:charting_call|Verstärkungsruf|Die Magische Muschel ruft zusätzliche Tiefseewesen zu Hilfe im Kampf.|magische,muschel,zusätzliche,tiefseewesen
+alexscaves:chomping_spirit|Beißender Geist|Der Angriff des Tremorsaurus (Aussterbespeer) richtet mehr Schaden an.|angriff,tremorsaurus,aussterbespeer,richtet,schaden
+alexscaves:crystallization|Kristallisierung|Der Handschuh kann Gegenstände aus Kristall bewegen, etwa Diamantwerkzeuge.|handschuh,gegenstände,kristall,bewegen,diamantwerkzeuge
+alexscaves:dark_nock|Dunkle Kerbe|Der Schreckensbogen feuert Pfeile schneller ab.|schreckensbogen,feuert,pfeile,schneller
+alexscaves:dazing_sweep|Betäubender Hieb|Die Keule kann den Effekt Betäubt in einem größeren Bereich verursachen.|effekt,betäubt,größeren,bereich,verursachen
+alexscaves:detonating_death|Explosiver Tod|Vom Totem besessene Wesen explodieren, bevor sie im Kampf sterben.|besessene,explodieren,sterben
+alexscaves:double_stab|Doppelstich|Der Angriff des Dolchs ruft zwei Geisterklingen herbei.|angriff,dolchs,geisterklingen,herbei
+alexscaves:energy_efficiency|Energiesparer|Die Strahlenpistole verbraucht ihre Ladung langsamer.|strahlenpistole,verbraucht,ladung,langsamer
+alexscaves:enveloping_bubble|Umhüllende Blase|Der Wasserblitz kann das Ziel in eine ertränkende Wasserblase hüllen.|wasserblitz,ertränkende,wasserblase,hüllen
+alexscaves:explosive_flavor|Explosiver Geschmack|Die Shot Gum feuert eine einzelne, langsame, explosive Kaugummikugel.|feuert,einzelne,langsame,explosive,kaugummikugel
+alexscaves:far_flung|Weitwurf|Der Haken fliegt beim Schwingen noch weiter.|fliegt,schwingen,weiter
+alexscaves:ferrous_haste|Eisenhast|Mit dem Handschuh bewegte Gegenstände greifen und bauen viel schneller ab.|handschuh,bewegte,gegenstände,greifen,schneller
+alexscaves:field_extension|Felderweiterung|Der Handschuh kann Gegenstände weiter entfernt bewegen.|handschuh,gegenstände,weiter,entfernt,bewegen
+alexscaves:flinging|Schleudern|Der Startstoß der Ortholanze schleudert den Spieler viel weiter.|startstoß,ortholanze,schleudert,spieler,weiter
+alexscaves:gamma_ray|Gammastrahl|Der Strahl verursacht den tödlichen blauen Effekt Verstrahlt.|strahl,verursacht,tödlichen,blauen,effekt
+alexscaves:heavy_slam|Schwerer Schlag|Der erste Schlag des Widerstandsschilds richtet zusätzlichen Schaden an.|schlag,widerstandsschilds,richtet,zusätzlichen,schaden
+alexscaves:herd_phalanx|Herdenphalanx|Die Verteidigung des Grottoceratops ruft mehr gepanzerte Köpfe herbei.|verteidigung,grottoceratops,gepanzerte,herbei
+alexscaves:humungous_hex|Gewaltiger Fluch|Flüche sind pro Stufe einen Block breiter.|flüche,breiter,fluch
+alexscaves:impending_stab|Drohender Stich|Der Geisterdolch-Angriff kommt verzögert, richtet dafür aber mehr Schaden an.|geisterdolch,angriff,verzögert,richtet,schaden
+alexscaves:lasting_morale|Anhaltende Moral|Von der Muschel gerufene Tiefseewesen bleiben länger.|muschel,gerufene,tiefseewesen,bleiben,länger
+alexscaves:multiple_mint|Mehrfachminze|Pro Stufe wird eine weitere Pfefferminze beschworen.|weitere,pfefferminze,beschworen
+alexscaves:peppermint_punting|Pfefferminzstoß|Pfefferminzen prallen direkt nach vorn, statt um den Angreifer herum.|pfefferminzen,prallen,direkt,angreifer
+alexscaves:plummeting_flight|Sturzflug|Der Angriff des Subterranodon trägt Gegner höher und länger.|angriff,subterranodon,gegner,länger
+alexscaves:precise_volley|Präzise Salve|Die Pfeile des Schreckensbogens regnen von oben auf eine zentralere Stelle herab.|pfeile,schreckensbogens,regnen,zentralere,stelle
+alexscaves:rapid_possession|Schnelle Besessenheit|Vom Totem besessene Wesen bewegen sich schneller.|besessene,bewegen,schneller
+alexscaves:relentless_darkness|Unerbittliche Dunkelheit|Der Schreckensbogen schießt Pfeile in einem ununterbrochenen Strom geradeaus.|schreckensbogen,schießt,pfeile,ununterbrochenen,geradeaus
+alexscaves:sated_blade|Sättigende Klinge|Der Geisterdolch-Angriff erhöht die Sättigung des Angreifers.|geisterdolch,angriff,erhöht,sättigung,angreifers
+alexscaves:sea_swing|Meeresschwung|Der Schwung der Ortholanze ruft eine einzelne Welle nach vorn.|schwung,ortholanze,einzelne
+alexscaves:seapairing|Meeresreparatur|Der Meeresstab kann im Inventar eines untergetauchten Wesens gelegentlich Haltbarkeit zurückgewinnen.|meeresstab,inventar,untergetauchten,wesens,gelegentlich
+alexscaves:second_wave|Zweite Welle|Die Ortholanze ruft nach dem Startstoß eine zweite, verzögerte Welle.|ortholanze,startstoß,zweite,verzögerte
+alexscaves:seekcandy|Suchbonbon|Die Pfefferminzen des Stabs suchen jedes Wesen, das der Angreifer ansieht.|pfefferminzen,suchen,angreifer,ansieht
+alexscaves:shaded_respite|Schattenruhe|Im Dunkeln verbraucht der Schreckensbogen weder normale Pfeile noch Haltbarkeit.|dunkeln,verbraucht,schreckensbogen,normale,pfeile
+alexscaves:sharp_cane|Scharfe Stange|Der Haken richtet beim Anheften an ein Ziel pro Stufe drei Schaden an.|richtet,anheften,schaden
+alexscaves:sightless|Blinde Kontrolle|Besessene Wesen lassen sich auch ohne direkte Sichtlinie steuern.|besessene,lassen,direkte,sichtlinie,steuern
+alexscaves:soak_seeking|Wassersuche|Die Wasserblitze des Meeresstabs lenken genauer auf Ziele zu.|wasserblitze,meeresstabs,lenken,genauer
+alexscaves:solar|Solar|Die Strahlenpistole lädt sich unter direktem Sonnenlicht mit der Zeit wieder auf.|strahlenpistole,direktem,sonnenlicht,wieder
+alexscaves:spell_lasting|Langer Fluch|Flüche halten pro Stufe drei Sekunden länger.|flüche,halten,sekunden,länger
+alexscaves:straight_hook|Gerader Haken|Der Haken fliegt direkt geradeaus und wird von der Schwerkraft nicht gebremst.|fliegt,direkt,geradeaus,schwerkraft,gebremst
+alexscaves:swiftwood|Schnellholz|Die Keule lässt sich viel schneller schwingen.|schneller,schwingen,tempo
+alexscaves:targeted_ricochet|Gezielter Querschläger|Kaugummikugeln springen nach dem Aufprall auf eine Wand oder ein Wesen zum nächsten Ziel.|kaugummikugeln,springen,aufprall,nächsten
+alexscaves:taxing_bellow|Kräftezehrender Ruf|Die Muschel senkt die Meinung der Tiefseewesen von dir, verbraucht dafür aber keine Haltbarkeit.|muschel,meinung,tiefseewesen,verbraucht,haltbarkeit
+alexscaves:triple_splash|Dreifachspritzer|Der Meeresstab feuert zwei zusätzliche Wasserblitze.|meeresstab,feuert,zusätzliche,wasserblitze
+alexscaves:triple_split|Dreifachsplitter|Kaugummikugeln teilen sich nach dem ersten Treffer in drei weitere.|kaugummikugeln,teilen,ersten,treffer,weitere
+alexscaves:tsunami|Tsunami|Der Startstoß der Ortholanze ruft eine einzelne gigantische Welle.|startstoß,ortholanze,einzelne,gigantische
+alexscaves:twilight_perfection|Dämmerungsperfektion|Pfeile glühen rot und richten doppelten Schaden an, wenn sie bei genau der richtigen Spannung abgeschossen werden.|pfeile,glühen,richten,doppelten,schaden
+alexscaves:x_ray|Röntgenblick|Der Strahl der Strahlenpistole durchdringt Wände.|strahl,strahlenpistole,durchdringt
+bloxysstructures:purple_poison_enchantment|Violettes Gift|Beschreibung unbelegt: Die Verzauberung ist für Schilde angelegt (sehr selten, nur als Fund). Im Mod-Code habe ich keine Stelle gefunden, die sie auswertet; ihre Wirkung ist deshalb nicht bekannt.|beschreibung,unbelegt,verzauberung,schilde,angelegt
+call_of_yucutan:double_edged|Doppelschneidig|Fügt dem Ziel beim Treffer zufällig doppelt Schaden zu.|treffer,zufällig,doppelt,schaden
+call_of_yucutan:ritual_slaught|Ritualschlächter|Richtet mehr Schaden an Dorfbewohnern, Illagern und Spielern an.|richtet,schaden,dorfbewohnern,illagern,spielern
+call_of_yucutan:toxic_blade|Giftklinge|Vergiftet das Ziel beim Treffer.|vergiftet,treffer,gift
+iss_magicfromtheeast:expanding|Erweiternd|Erhöht die Menge an Geschossen, die pro Ladevorgang geladen werden kann.|erhöht,geschossen,ladevorgang,geladen,werden
+iss_magicfromtheeast:ghostly_cold|Geisterkälte|Lässt Ziele erfrieren, wenn ein Geisterpfeil trifft.|erfrieren,geisterpfeil,trifft
+iss_magicfromtheeast:inner_impact|Innerer Aufprall|Erhöht den zusätzlichen Seelenschaden des Soul Breaker und die prozentuale Lebensskalierung des Spirit Crusher.|erhöht,zusätzlichen,seelenschaden,breaker,prozentuale
+iss_magicfromtheeast:soul_flame|Seelenflamme|Verursacht beim Treffer eines Geisterpfeils den Effekt Seelenbrand.|verursacht,treffer,geisterpfeils,effekt,seelenbrand
+iss_magicfromtheeast:spiritual_focus|Geistiger Fokus|Verstärkt die Skalierung der Geisterzauber-Stärke auf den Geisterpfeil.|verstärkt,skalierung,geisterzauber,stärke,geisterpfeil
+iss_magicfromtheeast:wisely_will|Weiser Wille|Senkt die Manakosten pro abgeschossenem Geisterpfeil.|manakosten,abgeschossenem,geisterpfeil
+opposing_force:kickback|Rückschlag|Schleudert den Nutzer nach dem Schuss nach hinten.|schleudert,nutzer,schuss,hinten
+opposing_force:plague|Seuche|Erhöht die Stufe des verursachten Schneckenbefalls.|erhöht,verursachten,schneckenbefalls
+opposing_force:power_supply|Stromversorgung|Der Blaster verbraucht mit einer gewissen Chance keinen Redstone-Staub.|blaster,verbraucht,gewissen,chance,keinen
+opposing_force:throwing|Wurf|Statt zu parieren, wird die Laserklinge geworfen.|parieren,laserklinge,geworfen
+terramity:bottomless_magazine|Bodenloses Magazin|Erhöht die maximale Munition jeder Waffe, die das unterstützt. Die Menge hängt von der Waffe ab.|erhöht,maximale,munition,unterstützt
+terramity:curse_of_misfiring|Fluch der Fehlzündung|Verdoppelt den Rückstoß jeder Waffe.|verdoppelt,rückstoß,fehlzündung
+terramity:gentle_explosives|Sanfte Sprengstoffe|Raketenwerfer-Waffen können keine Blöcke mehr zerstören.|raketenwerfer,waffen,können,blöcke,zerstören
+terramity:leadfoot|Bleifuß|Entfernt den Rückstoß jeder Waffe.|entfernt,rückstoß,blei
+terramity:lucky_blanks|Glückliche Platzpatronen|Beim Nachladen wird manchmal Munition gespart.|nachladen,manchmal,munition,gespart
+terramity:narrowed_pellets|Gebündelte Schrotkugeln|Verringert die Streuung von Schrotflinten.|verringert,streuung,schrotflinten
+terramity:overclocked|Übertaktet|Verkürzt die Anlaufzeit von Waffen vom Typ Schienengewehr.|verkürzt,anlaufzeit,waffen,schienengewehr
+terramity:quicker_cooling|Schnellere Kühlung|Verkürzt die Abklingzeit von Waffen vom Typ Schienengewehr um 12 % pro Stufe.|verkürzt,abklingzeit,waffen,schienengewehr
+terramity:rapid_reload|Schnellladung|Erhöht die Nachladegeschwindigkeit.|erhöht,nachladegeschwindigkeit,nachladen
+terramity:semi_auto|Halbautomatik|Macht Automatikwaffen, Schrotflinten und Scharfschützengewehre halbautomatisch; Automatikwaffen richten dabei mehr Schaden an.|automatikwaffen,schrotflinten,scharfschützengewehre,halbautomatisch,richten
+terramity:sharper_rounds|Schärfere Patronen|Erhöht den Schaden der Kugeln.|erhöht,schaden,kugeln
+terramity:slug_conversion|Slug-Umwandlung|Die Schrotflinte feuert statt einer Streuung von Kugeln einen einzelnen Schuss mit mehr Schaden.|schrotflinte,feuert,streuung,kugeln,einzelnen
+tombstone:blessing|Segen|Beim Getroffenwerden besteht eine Chance auf einen positiven Effekt.|getroffenwerden,besteht,chance,positiven,effekt
+tombstone:curse_of_bones|Fluch der Knochen|Beim Getroffenwerden besteht eine Chance, Schaden zurückzuwerfen.|getroffenwerden,besteht,chance,schaden,zurückzuwerfen
+tombstone:decrepitude|Gebrechlichkeit|Verringert über die Zeit die Gesundheit getroffener Gegner um einen Prozentsatz.|verringert,gesundheit,getroffener,gegner,prozentsatz
+tombstone:frostbite|Erfrierung|Gefriert getroffene Gegner und verletzt sie.|gefriert,getroffene,gegner,verletzt
+tombstone:incurable_wounds|Unheilbare Wunden|Verringert die Heilung, die getroffene Gegner erhalten.|verringert,heilung,getroffene,gegner,erhalten
+tombstone:magic_siphon|Magieentzug|Saugt positive Effekte von getroffenen Gegnern auf.|positive,effekte,getroffenen,gegnern
+tombstone:plague_bringer|Seuchenbringer|Belegt getroffene Gegner mit negativen Effekten.|belegt,getroffene,gegner,negativen,effekten
+tombstone:ruthless_strike|Gnadenloser Schlag|Erhöht den kritischen Schaden.|erhöht,kritischen,schaden
+tombstone:sanctified|Geweiht|Die Waffe richtet heiligen Schaden an und regeneriert beim Treffen leicht Gesundheit.|richtet,heiligen,schaden,regeneriert,treffen
+tombstone:soulbound|Seelengebunden|Der Gegenstand bleibt beim Tod erhalten.|gegenstand,bleibt,erhalten
+tombstone:spectral_bite|Spektraler Biss|Beim Getroffenwerden besteht eine Chance auf einen Flächenangriff.|getroffenwerden,besteht,chance,flächenangriff
+tombstone:spectral_conjurer|Spektrale Beschwörung|Beim Getroffenwerden besteht eine Chance, einen Spektralwolf zu beschwören.|getroffenwerden,besteht,chance,spektralwolf,beschwören

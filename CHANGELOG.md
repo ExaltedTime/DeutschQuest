@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.0.1 – catalogue of enchantments
+- **docs/ENCHANTMENTS.md:** all 128 enchantments registered in the 80-mod development pack (39 Minecraft, 51 Alex's Caves, 12 Terramity, 12 Tombstone, 6 Magic From The East, 4 Opposing Force, 3 Call of Yucatan, 1 Bloxy's Structures), each with its German name, levels, rarity, item and effect. Vanilla values are from my own knowledge of 1.20.1, not measured in game; the modded descriptions are translations of the mods' own texts (Terramity's from a Modrinth description pack). One enchantment is not documented: Bloxy's Structures' Purple Poison (I found no code in the jar that reads it).
+- `enchants.tsv` now holds a German name and description for all modded enchantments, so a finished research shows what the enchantment does.
+- Dev command `/deutsch rogue enchantdump` (test builds) writes every registered enchantment to `config/deutschquest/enchant-dump.tsv`, to refresh the catalogue on the real pack. Mods that are not installed where the dump was made (CurseForge-only ones) are not in the catalogue.
+- Not run: the new research descriptions on screen.
+
 ## 7.0.0 – research without German
 - **The camp's research no longer asks German questions** (`[rogue] germanResearch`, default off; set it to true to get the old questions, the language model and the Prüfstand back; none of that code was removed). The original features (`classicFeatures`) were already off.
 - **New enchantment research:** bring an enchantment home from an expedition, put a sample (an item or book with it) in your pockets or in the hall, and research it at the research table: it costs experience levels and time, and for rare enchantments also lapis, diamonds and ender pearls from the hall. One project at a time; it keeps running while you are away, and you are told in the camp when it is done. Finished research shows the enchantment's true name and description. Costs: see docs/ROGUELITE.md.

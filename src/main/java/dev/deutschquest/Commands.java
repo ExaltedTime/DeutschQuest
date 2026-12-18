@@ -313,6 +313,11 @@ public final class Commands {
                     }
                     return 1;
                 })))
+                .then(literal("enchantdump").executes(ctx -> {
+                    int n = dev.deutschquest.rogue.Enchants.dump();
+                    ctx.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("[rogue] " + n + " enchantments written to config/deutschquest/enchant-dump.tsv"), false);
+                    return n;
+                }))
                 .then(literal("camp").executes(ctx -> {
                     dev.deutschquest.rogue.Camp.teleportHome(player(ctx));
                     return 1;

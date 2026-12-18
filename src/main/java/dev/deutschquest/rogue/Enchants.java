@@ -100,6 +100,29 @@ public final class Enchants {
         return e == null ? id : Component.translatable(e.getDescriptionId()).getString();
     }
 
+    /** Development: writes every registered enchantment (vanilla and from other mods) with its properties to config/deutschquest/enchant-dump.tsv; returns the number. */
+    public static int dump() {
+        List<String> lines = new ArrayList<>();
+        lines.add("id\tdescriptionId\tname\trarity\tminLevel\tmaxLevel\tcategory\ttreasure\tcurse\ttradeable\tdiscoverable\tbooks\tmodDesc");
+        Language lang = Language.getInstance();
+        for (var en : BuiltInRegistries.ENCHANTMENT.entrySet()) {
+            Enchantment e = en.getValue();
+            ResourceLocation id = en.getKey().location();
+            String descKey = "enchantment." + id.getNamespace() + "." + id.getPath() + ".desc";
+            lines.add(String.join("\t", id.toString(), e.getDescriptionId(), Component.translatable(e.getDescriptionId()).getString(), e.getRarity().name(), String.valueOf(e.getMinLevel()),
+                    String.valueOf(e.getMaxLevel()), e.category.name(), String.valueOf(e.isTreasureOnly()), String.valueOf(e.isCurse()), String.valueOf(e.isTradeable()),
+                    String.valueOf(e.isDiscoverable()), String.valueOf(e.isAllowedOnBooks()), lang.has(descKey) ? lang.getOrDefault(descKey).replace('\t', ' ').replace('\n', ' ') : ""));
+        }
+        try {
+            java.nio.file.Path f = dev.deutschquest.Platform.configDir().resolve("deutschquest").resolve("enchant-dump.tsv");
+            java.nio.file.Files.createDirectories(f.getParent());
+            java.nio.file.Files.write(f, lines, StandardCharsets.UTF_8);
+        } catch (java.io.IOException ex) {
+            DeutschQuest.LOGGER.warn("[rogue] could not write the enchantment dump: {}", ex.toString());
+        }
+        return lines.size() - 1;
+    }
+
     // ------------------------------------------------------------------ the research table
 
     public static void open(ServerPlayer p, RogueData d) {
