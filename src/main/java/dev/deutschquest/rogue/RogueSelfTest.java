@@ -494,6 +494,7 @@ public final class RogueSelfTest {
         hall(p, d, r);
         layout(p, d);
         facilities(p, d);
+        familyJobs();
         // research: a wrong description does not unlock, a right one does
         r.experienced.put("minecraft:sharpness", "item.minecraft.iron_sword");
         r.known.clear();
@@ -507,6 +508,43 @@ public final class RogueSelfTest {
         String sum = "[rogue-test] " + (LOG.size() - fails) + " passed, " + fails + " failed";
         DeutschQuest.LOGGER.info(sum);
         return sum;
+    }
+
+    /** Every job of every mission family is a known kind, has a German name and (for desks) a story line, so nothing shows a raw key to the player. */
+    private static void familyJobs() {
+        java.util.Set<String> types = java.util.Set.of("recover", "rescue", "hunt", "investigate", "destroy", "activate", "defend", "extract");
+        java.util.Set<String> where = java.util.Set.of("", "high", "low", "far", "near", "any");
+        java.util.List<String> bad = new java.util.ArrayList<>();
+        for (var f : dev.deutschquest.campaign.Families.all().values()) {
+            for (var v : f.variants()) {
+                java.util.List<dev.deutschquest.campaign.Family.Obj> all = new java.util.ArrayList<>(v.required());
+                all.addAll(v.optional());
+                for (var o : all) {
+                    String at = f.id() + "/" + v.id() + "/" + o.type() + ":" + o.key();
+                    if (!types.contains(o.type())) {
+                        bad.add(at + " unknown job type");
+                    }
+                    if (!where.contains(o.where())) {
+                        bad.add(at + " unknown where-rule " + o.where());
+                    }
+                    if (o.type().equals("extract")) {
+                        continue;
+                    }
+                    String label = Objectives.label(new Objectives.Obj(o.type(), o.key(), o.count(), false));
+                    boolean plain = o.type().equals("recover") || o.type().equals("rescue") || o.type().equals("hunt");
+                    if (plain && !Objectives.tagged(o.key()) && !o.key().equals("recovery") && Objectives.nameOf(o.key()).equals(o.key())) {
+                        bad.add(at + " has no German name (" + label + ")");
+                    }
+                    if (!plain && label.contains(o.key())) {
+                        bad.add(at + " shows its raw key (" + label + ")");
+                    }
+                    if ((o.type().equals("investigate") || o.type().equals("activate")) && Objectives.finding(o.key()).equals("Du findest einen Hinweis.")) {
+                        bad.add(at + " has no story line");
+                    }
+                }
+            }
+        }
+        check(bad.isEmpty(), "every job of every family reads well" + (bad.isEmpty() ? "" : ": " + bad));
     }
 
     /** Every workshop, once built, stands in the camp with its station block registered, named, captioned and routed to a menu. */

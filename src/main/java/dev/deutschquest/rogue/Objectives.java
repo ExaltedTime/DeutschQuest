@@ -335,12 +335,12 @@ final class Objectives {
                 }
                 chest(arena, at, c -> {
                     if (tagged(o.key)) {
-                        c.setItem(rnd.nextInt(c.getContainerSize()), evidence(st.runId, o.key));
+                        putFree(c, evidence(st.runId, o.key), rnd);
                     } else {
                         for (dev.deutschquest.campaign.Rewards.Drop d : dev.deutschquest.campaign.Rewards.roll(st.reward, rnd)) {
                             ItemStack s = Campaign.stackOf(d);
                             if (!s.isEmpty()) {
-                                c.setItem(rnd.nextInt(c.getContainerSize()), s);
+                                putFree(c, s, rnd);
                             }
                         }
                     }
@@ -425,6 +425,19 @@ final class Objectives {
             }
         }
         return out;
+    }
+
+    /** Puts a stack into a random empty slot (a later drop never overwrites an earlier one). */
+    private static void putFree(ChestBlockEntity c, ItemStack s, Random rnd) {
+        int size = c.getContainerSize();
+        int start = rnd.nextInt(size);
+        for (int i = 0; i < size; i++) {
+            int slot = (start + i) % size;
+            if (c.getItem(slot).isEmpty()) {
+                c.setItem(slot, s);
+                return;
+            }
+        }
     }
 
     private static void chest(ServerLevel arena, BlockPos at, java.util.function.Consumer<ChestBlockEntity> fill) {

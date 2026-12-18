@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.2.3 – audit fixes
+- **Fix: loot jobs could lose items.** When a "Vorratskiste" or hidden cache was filled, each stack went into a random slot and a later stack could overwrite an earlier one. Stacks now go into empty slots.
+- New self-test check: every job of every mission family is a known kind, has a German name and, for desks, a story line (no raw keys shown to the player). New unit test: every family's structures and loot profile exist.
+- Read through with no bug found: Shop (prices, selling, buying), Stash/hall storage, Market, Recoveries, piglin bartering, extraction channel, escort and defend logic.
+- Verified: unit tests and the in-game self-test (136 passed, 0 failed in the rig world). Not run: a full expedition from start to extraction in the real client; most of 6.0.0–6.2.0 is still unplayed.
+
 ## 6.2.2 – audit fixes
 - **Fix: the Wohnraum (red bed) station did nothing but the vanilla bed action.** Right-click now opens its menu (wolves for expeditions); it also has a name and a hint caption now.
 - **Fix: workshop planning cards could not be clicked when the next level could not be built yet**, so you never saw why. Cards are always clickable now and show the missing requirement in red.
