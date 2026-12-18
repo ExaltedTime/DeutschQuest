@@ -24,7 +24,7 @@
    ],
    "optional": [
     "recover:notes:1",
-    "recover:ore:4"
+    "recover:ore:4@low"
    ],
    "grants": [
     "contact"
@@ -59,7 +59,7 @@
    ],
    "optional": [
     "investigate:markings:1",
-    "recover:ore:4"
+    "recover:ore:4@low"
    ],
    "grants": [],
    "story": "Bring zwei markierte Frachtstücke aus getrennten Stollen zum Rückholstein.",

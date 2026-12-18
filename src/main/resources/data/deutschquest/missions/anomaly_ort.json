@@ -1,0 +1,45 @@
+{
+ "id": "anomaly_ort",
+ "title": "Der falsche Ort",
+ "kind": "structure",
+ "minCampTier": 3,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [
+  "minecraft:village_desert",
+  "minecraft:igloo",
+  "minecraft:desert_pyramid",
+  "minecraft:swamp_hut"
+ ],
+ "story": "Die Karten zeigen ein Gebäude, das dort nicht stehen kann. Zeugen schwören, es sei gestern noch nicht da gewesen.",
+ "horror": "Es steht mitten im falschen Land, als hätte jemand es dorthin gestellt.",
+ "threat": "anomaly_ort",
+ "reward": "deep_finds",
+ "variants": [
+  {
+   "id": "misplaced",
+   "title": "Das versetzte Gebäude",
+   "weight": 100,
+   "objectives": [
+    "recover:records:2",
+    "investigate:anomaly:1",
+    "extract"
+   ],
+   "optional": [
+    "recover:sample:1"
+   ],
+   "grants": [
+    "pattern_overworld"
+   ],
+   "story": "Untersuche das Gebäude, das nicht dorthin gehört, und sichere die Aufzeichnungen.",
+   "horror": "",
+   "scale": 0.4
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "region": "any"
+}

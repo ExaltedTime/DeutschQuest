@@ -1,0 +1,76 @@
+{
+ "id": "anomaly_widerspruch",
+ "title": "Widerspruch",
+ "kind": "explore",
+ "minCampTier": 3,
+ "realm": "overworld",
+ "danger": 3,
+ "sites": [],
+ "story": "Auf einem einzigen Landstrich liegen Orte, die nicht zusammengehören: Wüstenbauten neben Eishütten. Alte Karten kennen sie nicht.",
+ "horror": "Die Orte widersprechen einander und dem Land, auf dem sie stehen.",
+ "threat": "anomaly_widerspruch",
+ "reward": "deep_finds",
+ "variants": [
+  {
+   "id": "mixed",
+   "title": "Orte, die sich widersprechen",
+   "weight": 100,
+   "objectives": [
+    "investigate:clue:1",
+    "recover:records:2",
+    "extract"
+   ],
+   "optional": [
+    "investigate:anomaly:1"
+   ],
+   "grants": [
+    "pattern_overworld"
+   ],
+   "story": "Finde den Hinweis in diesem Landstrich und birg die Aufzeichnungen.",
+   "horror": ""
+  }
+ ],
+ "unlocks": [],
+ "clues": {
+  "guaranteedWhenMissing": [],
+  "optional": []
+ },
+ "pois": [
+  {
+   "id": "pyramid",
+   "site": "minecraft:desert_pyramid",
+   "weight": 2,
+   "role": "clue",
+   "reward": "deep_finds"
+  },
+  {
+   "id": "igloo",
+   "site": "minecraft:igloo",
+   "weight": 2,
+   "role": "loot",
+   "reward": "deep_finds"
+  },
+  {
+   "id": "hut",
+   "site": "minecraft:swamp_hut",
+   "weight": 1,
+   "role": "loot",
+   "reward": "deep_finds"
+  },
+  {
+   "id": "village",
+   "site": "minecraft:village_snowy",
+   "weight": 1,
+   "role": "loot",
+   "reward": "deep_finds"
+  },
+  {
+   "id": "ruin",
+   "site": "minecraft:ocean_ruin_cold",
+   "weight": 1,
+   "role": "loot",
+   "reward": "deep_finds"
+  }
+ ],
+ "region": "any"
+}

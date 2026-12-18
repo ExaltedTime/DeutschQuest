@@ -42,6 +42,78 @@ final class Facilities {
     static final String STALL_RARE = "markt_raritaeten";
     static final List<String> ALL = List.of(SMITHY, LAB, LIBRARY, DIMENSION, INSTITUTE, HOUSING, STALL_GEAR, STALL_RARE);
 
+    // ------------------------------------------------------------------ plans: every workshop is first built from a plan that an expedition brings home
+
+    /** Which families bring home the plan of a facility (the first time one of them succeeds once the facility can be built). */
+    private static final java.util.Map<String, List<String>> PLAN_FROM = java.util.Map.of(
+            SMITHY, List.of("fort_outpost", "border_patrol", "convoy", "mine"),
+            LAB, List.of("archaeology", "excavation", "witch"),
+            LIBRARY, List.of("mansion", "ancient_city_hint", "deep_trace", "sunken_archives"),
+            DIMENSION, List.of("explore_portal", "fortress", "bastion"),
+            INSTITUTE, List.of("ancient_city", "stronghold", "anomaly_echo"),
+            HOUSING, List.of("occupied_village", "village", "explore_plains"),
+            STALL_GEAR, List.of("convoy", "lost_fleet", "explore_coast"),
+            STALL_RARE, List.of("bastion", "monument", "explore_sea"));
+    /** After this many successful expeditions without any plan, the next one that can be given is handed over whichever family it was. */
+    static final int PLAN_WAIT = 2;
+
+    static boolean isPlan(ItemStack s, String f) {
+        return !s.isEmpty() && s.getItem() == Gate.blueprintItem() && s.hasTag() && f.equals(s.getTag().getString("dq_plan"));
+    }
+
+    static ItemStack plan(String f) {
+        ItemStack bp = new ItemStack(Gate.blueprintItem());
+        bp.setHoverName(Component.literal("Bauplan: " + title(f)).withStyle(ChatFormatting.GOLD));
+        bp.getOrCreateTag().putString("dq_plan", f);
+        return bp;
+    }
+
+    static int plans(net.minecraft.server.MinecraftServer server, String f) {
+        int n = 0;
+        for (ItemStack s : Stash.contents(server)) {
+            if (isPlan(s, f)) {
+                n += s.getCount();
+            }
+        }
+        return n;
+    }
+
+    /**
+     * The plan that a successful expedition of {@code family} brings home, or null. A plan comes from the families that suit it, and otherwise after
+     * {@link #PLAN_WAIT} expeditions without one, so a plan can never stay out of reach. At most one per expedition.
+     */
+    static ItemStack planAfter(RogueData d, String family) {
+        var c = d.campaign;
+        String pick = null;
+        for (String f : ALL) {
+            if (!c.flags.contains("plan_given:" + f) && d.tier >= minTier(f, 1) && PLAN_FROM.getOrDefault(f, List.of()).contains(family)) {
+                pick = f;
+                break;
+            }
+        }
+        int waited = 0;
+        for (String x : new ArrayList<>(c.facts)) {
+            if (x.startsWith("plan_wait:")) {
+                waited = Integer.parseInt(x.substring(10));
+                c.facts.remove(x);
+            }
+        }
+        if (pick == null && waited + 1 >= PLAN_WAIT) {
+            for (String f : ALL) {
+                if (!c.flags.contains("plan_given:" + f) && d.tier >= minTier(f, 1)) {
+                    pick = f;
+                    break;
+                }
+            }
+        }
+        if (pick == null) {
+            c.facts.add("plan_wait:" + (waited + 1));
+            return null;
+        }
+        c.flags.add("plan_given:" + pick);
+        return plan(pick);
+    }
+
     static boolean isStall(String f) {
         return f.equals(STALL_GEAR) || f.equals(STALL_RARE);
     }
@@ -235,6 +307,9 @@ final class Facilities {
         if (!resident(f).isEmpty() && !d.campaign.residents.contains(resident(f)) && !TestMode.on()) {
             return residentName(f) + " fehlt: rette ihn auf einer Expedition";
         }
+        if (level == 1 && !TestMode.on() && plans(p.server, f) < 1) {
+            return "Bauplan fehlt: Expeditionen bringen ihn heim";
+        }
         String flag = flagNeeded(f, level);
         if (!flag.isEmpty() && !d.campaign.has(flag) && !TestMode.on()) {
             return "es fehlt: " + flagName(flag);
@@ -267,6 +342,11 @@ final class Facilities {
                 .sub(why == null ? Ui.aqua("Alles ist da") : Ui.red(why))
                 .text(Ui.white(effect(f, next)))
                 .text(Ui.gray("Material wird den Fässern der Lagerhalle entnommen."));
+        if (next == 1) {
+            boolean has = plans(p.server, f) >= 1;
+            b.card(new ItemStack(Gate.blueprintItem()), Ui.white("Bauplan: " + title(f)), Component.literal(has ? "1 / 1" : "0 / 1").withStyle(has ? ChatFormatting.GREEN : ChatFormatting.RED), false,
+                    Ui.gray("als Gegenstand in der Lagerhalle; er wird beim Bau verbraucht"));
+        }
         for (Need n : needs(f, next)) {
             int have = Stash.count(p.server, n.item());
             b.card(new ItemStack(n.item(), Math.min(n.n(), 64)), Component.literal(n.n() + " × ").append(Component.translatable(n.item().getDescriptionId())).withStyle(ChatFormatting.WHITE),
@@ -276,7 +356,7 @@ final class Facilities {
             b.button("Bauen", 1);
         }
         b.button("Zurück", 0);
-        int build = needs(f, next).size();
+        int build = needs(f, next).size() + (next == 1 ? 1 : 0);
         Net.panel(p, b.build(), i -> {
             if (i == build && why == null) {
                 construct(p, d, f, next);
@@ -293,6 +373,14 @@ final class Facilities {
         if (!TestMode.on()) {
             for (Need n : needs(f, level)) {
                 Stash.take(p.server, n.item(), n.n());
+            }
+            if (level == 1) {
+                for (ItemStack s : Stash.contents(p.server)) {
+                    if (isPlan(s, f)) {
+                        Stash.takeSame(p.server, s, 1);
+                        break;
+                    }
+                }
             }
         }
         d.campaign.facilities.put(f, level);

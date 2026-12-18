@@ -56,6 +56,11 @@
    "family": "ancient_city_hint",
    "chance": 100,
    "clue": "Die Messungen zeigen eine Anlage in der Tiefe."
+  },
+  {
+   "family": "anomaly_ort",
+   "chance": 10,
+   "clue": "Ein Fundstück beschreibt ein Gebäude an einem Ort, an dem es nicht stehen kann."
   }
  ],
  "clues": {

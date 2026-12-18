@@ -37,6 +37,8 @@
   "wither.json",
   "anomaly_village.json",
   "anomaly_echo.json",
-  "anomaly_stille.json"
+  "anomaly_stille.json",
+  "anomaly_ort.json",
+  "anomaly_widerspruch.json"
  ]
 }

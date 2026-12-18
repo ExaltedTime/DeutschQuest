@@ -35,6 +35,7 @@ public class DeutschQuest {
         GENERATORS.register(FMLJavaModLoadingContext.get().getModEventBus());
         FMLJavaModLoadingContext.get().getModEventBus().register(new DqConfig.Events());
         LOOT.register("structure_books", StructureBooks.CODEC);
+        LOOT.register("piglin_barter", PiglinBarter.CODEC);
         LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
         DryStructure.TYPES.register(FMLJavaModLoadingContext.get().getModEventBus());
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);

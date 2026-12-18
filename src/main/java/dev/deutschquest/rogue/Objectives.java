@@ -27,6 +27,7 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -48,6 +49,8 @@ final class Objectives {
         final String key;
         final int count;
         final boolean optional;
+        /** Where in the structure a recovered item is hidden (see {@link StructureChests}); empty = a chest of our own. */
+        String where = "";
         int progress;
         boolean done;
         boolean failed;
@@ -69,6 +72,7 @@ final class Objectives {
             n.putString("key", key);
             n.putInt("count", count);
             n.putBoolean("optional", optional);
+            n.putString("where", where);
             n.putInt("progress", progress);
             n.putBoolean("done", done);
             n.putBoolean("failed", failed);
@@ -83,6 +87,7 @@ final class Objectives {
 
         static Obj load(CompoundTag n) {
             Obj o = new Obj(n.getString("type"), n.getString("key"), Math.max(1, n.getInt("count")), n.getBoolean("optional"));
+            o.where = n.getString("where");
             o.progress = n.getInt("progress");
             o.done = n.getBoolean("done");
             o.failed = n.getBoolean("failed");
@@ -207,12 +212,16 @@ final class Objectives {
     static List<Obj> plan(Family.Variant v, Random rnd) {
         List<Obj> out = new ArrayList<>();
         for (Family.Obj o : v.required()) {
-            out.add(new Obj(o.type(), o.key(), o.count(), false));
+            Obj req = new Obj(o.type(), o.key(), o.count(), false);
+            req.where = o.where();
+            out.add(req);
         }
         for (Family.Obj o : v.optional()) {
             int chance = o.type().equals("rescue") && o.key().equals("witness") ? 15 : o.type().equals("rescue") ? 25 : 60;
             if (rnd.nextInt(100) < chance) {
-                out.add(new Obj(o.type(), o.key(), o.count(), true));
+                Obj opt = new Obj(o.type(), o.key(), o.count(), true);
+                opt.where = o.where();
+                out.add(opt);
             }
         }
         return out;
@@ -317,6 +326,13 @@ final class Objectives {
         arena.getChunk(at.getX() >> 4, at.getZ() >> 4);
         switch (o.type) {
             case "recover" -> {
+                BlockPos own = o.where.isEmpty() ? null : StructureChests.pick(arena, siteBox(st, at), o.where, at, used(st, o), rnd);
+                if (own != null) { // the structure's own chest: hide the item there, among what it already holds
+                    if (StructureChests.hide(arena, own, tagged(o.key) ? List.of(evidence(st.runId, o.key)) : rolled(st, rnd), rnd)) {
+                        o.pos.add(own.immutable());
+                        return;
+                    }
+                }
                 chest(arena, at, c -> {
                     if (tagged(o.key)) {
                         c.setItem(rnd.nextInt(c.getContainerSize()), evidence(st.runId, o.key));
@@ -383,6 +399,34 @@ final class Objectives {
         }
     }
 
+    private static BoundingBox siteBox(Missions.Run st, BlockPos at) {
+        for (Missions.Place pl : st.sites) {
+            if (pl.box().isInside(at)) {
+                return pl.box();
+            }
+        }
+        return st.box;
+    }
+
+    private static List<BlockPos> used(Missions.Run st, Obj self) {
+        List<BlockPos> out = new ArrayList<>();
+        for (Obj o : st.objectives) {
+            out.addAll(o.pos);
+        }
+        return out;
+    }
+
+    private static List<ItemStack> rolled(Missions.Run st, Random rnd) {
+        List<ItemStack> out = new ArrayList<>();
+        for (dev.deutschquest.campaign.Rewards.Drop d : dev.deutschquest.campaign.Rewards.roll(st.reward, rnd)) {
+            ItemStack s = Campaign.stackOf(d);
+            if (!s.isEmpty()) {
+                out.add(s);
+            }
+        }
+        return out;
+    }
+
     private static void chest(ServerLevel arena, BlockPos at, java.util.function.Consumer<ChestBlockEntity> fill) {
         arena.setBlock(at, Blocks.CHEST.defaultBlockState(), 2);
         if (arena.getBlockEntity(at) instanceof ChestBlockEntity c) {
@@ -414,6 +458,8 @@ final class Objectives {
     /** The marked creature of a hunt: a stronger version of what the site's table names. */
     /** The officer of the occupation keeps one name through the whole campaign (flavour only), set when an expedition starts. */
     static String officerName = "Offizier";
+    /** True if the officer got away from an earlier expedition (the player left or died while he lived). */
+    static boolean officerEscaped;
 
     static final String[] OFFICER_NAMES = {"Hauptmann Kessler", "Offizier Brandt", "Leutnant Voss", "Offizier Wendt", "Hauptmann Rauch"};
 
@@ -422,11 +468,40 @@ final class Objectives {
         for (String f : c.facts) {
             if (f.startsWith("officer_name:")) {
                 officerName = f.substring(13);
+                officerEscaped = c.facts.contains("officer_escaped");
                 return;
             }
         }
+        officerEscaped = false;
         officerName = OFFICER_NAMES[(int) Math.floorMod(seed, (long) OFFICER_NAMES.length)];
         c.facts.add("officer_name:" + officerName);
+    }
+
+    /** An expedition ended without the officer's death (the player left, or died): he escapes and will be met again. Called before the lead is finished. */
+    static void officerGotAway(dev.deutschquest.campaign.CampaignState c, Missions.Run st) {
+        for (Obj o : st.objectives) {
+            if (o.type.equals("hunt") && o.key.equals("officer") && !o.done) {
+                c.facts.add("officer_escaped");
+            }
+        }
+    }
+
+    /** The officer fell: his name and his escape are forgotten, the next one is a new man. Returns his name or null if he was not among the targets. */
+    static String officerFell(dev.deutschquest.campaign.CampaignState c, Missions.Run st) {
+        for (Obj o : st.objectives) {
+            if (o.type.equals("hunt") && o.key.equals("officer") && o.done) {
+                String name = null;
+                for (String f : new ArrayList<>(c.facts)) {
+                    if (f.startsWith("officer_name:")) {
+                        name = f.substring(13);
+                        c.facts.remove(f);
+                    }
+                }
+                c.facts.remove("officer_escaped");
+                return name;
+            }
+        }
+        return null;
     }
 
     private static Threats.Guard huntGuard(String key, Missions.Run st) {
@@ -436,7 +511,7 @@ final class Objectives {
             case "brood" -> new Threats.Guard("minecraft:spider", 1, 2.5, 1.0, List.of("minecraft:speed:0")).withName("Brutspinne")
                     .withAbilities(Threats.ab("summon", "type", "minecraft:cave_spider", "count", 2, "every", 300, "max", 4, "range", 18, "delay", 120));
             case "witch" -> new Threats.Guard("minecraft:witch", 1, 1.6, 1.0, List.of()).withAbilities(Threats.ab("defend", "radius", 20));
-            case "officer" -> new Threats.Guard("minecraft:vindicator", 1, 2.0, 1.15, List.of("minecraft:resistance:0")).withName(officerName)
+            case "officer" -> new Threats.Guard("minecraft:vindicator", 1, 2.0, 1.15, List.of("minecraft:resistance:0")).withName(officerEscaped ? officerName + ", der Entkommene" : officerName)
                     .withAbilities(Threats.ab("alert", "radius", 30), Threats.ab("defend", "radius", 30));
             case "commander" -> new Threats.Guard("minecraft:vindicator", 1, 2.4, 1.2, List.of("minecraft:resistance:0", "minecraft:strength:0")).withName("Kommandant")
                     .withAbilities(Threats.ab("alert", "radius", 32), Threats.ab("defend", "radius", 36));

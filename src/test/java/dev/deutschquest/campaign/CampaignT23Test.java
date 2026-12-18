@@ -117,4 +117,37 @@ class CampaignT23Test {
         s.flags.add(LeadGraph.NETHER_ROOM);
         assertTrue(s.available(3).contains(l));
     }
+
+    @org.junit.jupiter.api.Test
+    void placesAreParsed() {
+        var o = Family.Obj.parse("recover:records:2@high");
+        org.junit.jupiter.api.Assertions.assertEquals("high", o.where());
+        org.junit.jupiter.api.Assertions.assertEquals("recover:records:2@high", o.toString());
+        org.junit.jupiter.api.Assertions.assertEquals("", Family.Obj.parse("recover:x:1").where());
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> Family.Obj.parse("recover:x:1@nowhere"));
+    }
+
+    @org.junit.jupiter.api.Test
+    void barterRespectsFlagsAndChance() throws Exception {
+        try (var in = Barter.class.getResourceAsStream("/data/deutschquest/barter.json")) {
+            var t = Barter.parse(com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in)).getAsJsonObject());
+            org.junit.jupiter.api.Assertions.assertFalse(t.entries().isEmpty());
+            var rnd = new java.util.Random(5);
+            int got = 0;
+            for (int i = 0; i < 2000; i++) {
+                var e = Barter.roll(t, rnd, f -> false);
+                if (e != null) {
+                    got++;
+                    org.junit.jupiter.api.Assertions.assertTrue(e.requires().isEmpty(), "flag-gated entry offered without its flag");
+                }
+            }
+            org.junit.jupiter.api.Assertions.assertTrue(got > 400 && got < 800, "chance is about 0.3: " + got);
+            boolean pearl = false;
+            for (int i = 0; i < 2000; i++) {
+                var e = Barter.roll(t, rnd, f -> true);
+                pearl |= e != null && e.item().equals("minecraft:ender_pearl");
+            }
+            org.junit.jupiter.api.Assertions.assertTrue(pearl);
+        }
+    }
 }

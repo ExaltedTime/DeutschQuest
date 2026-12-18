@@ -51,6 +51,8 @@ public final class CampaignUi {
             case "fortress" -> Items.NETHER_BRICKS;
             case "bastion" -> Items.GILDED_BLACKSTONE;
             case "ancient_city", "anomaly_echo" -> Items.SCULK_SHRIEKER;
+            case "anomaly_ort" -> Items.COMPASS;
+            case "anomaly_widerspruch" -> Items.FILLED_MAP;
             case "stronghold" -> Items.ENDER_EYE;
             case "end_city" -> Items.PURPUR_BLOCK;
             case "dragon" -> Items.DRAGON_HEAD;

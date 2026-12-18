@@ -35,7 +35,7 @@
    "title": "Defekte Transitstation",
    "weight": 30,
    "objectives": [
-    "recover:component:1",
+    "recover:component:1@far",
     "extract"
    ],
    "optional": [

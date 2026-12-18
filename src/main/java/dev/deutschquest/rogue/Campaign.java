@@ -288,6 +288,15 @@ public final class Campaign {
             bp.getOrCreateTag().putString("dq_plan", "settlement");
             h.items.add(bp);
         }
+        String fallen = Objectives.officerFell(s, st);
+        if (fallen != null) {
+            h.lines.add(Ui.white(fallen + " ist gefallen. Die Besatzer haben einen neuen Offizier."));
+        }
+        ItemStack facilityPlan = Facilities.planAfter(d, lead.family);
+        if (facilityPlan != null) {
+            h.items.add(facilityPlan);
+            h.lines.add(Ui.aqua("Ein Bauplan ist dabei: " + facilityPlan.getHoverName().getString().replace("Bauplan: ", "") + "."));
+        }
         for (CampaignState.Clue c : res.clues) {
             h.lines.add(Ui.yellow(c.text()));
         }
@@ -325,6 +334,7 @@ public final class Campaign {
     /** The player gave up (or the arena was lost): the lead stays, with a new seed. */
     static void abort(ServerPlayer p, Missions.Run st) {
         RogueData d = RogueData.get(p.server);
+        Objectives.officerGotAway(d.campaign, st);
         LeadGraph.finish(d.campaign, st.lead, LeadGraph.Outcome.ABORT, d.tier, d.runCounter, new Random(st.seed ^ 77));
         d.setDirty();
     }
@@ -356,6 +366,7 @@ public final class Campaign {
             rl.status = Lead.Status.AVAILABLE;
             s.add(rl);
         }
+        Objectives.officerGotAway(s, st);
         if (!st.lead.isRecovery()) { // a failed recovery run keeps its lead; the loss only grows
             LeadGraph.finish(s, st.lead, LeadGraph.Outcome.DEATH, d.tier, d.runCounter, new Random(st.seed ^ 55));
         }
@@ -384,6 +395,9 @@ public final class Campaign {
         }
         for (Component line : Objectives.status(p, st)) {
             b.text(line);
+        }
+        if (Objectives.officerEscaped && st.objectives.stream().anyMatch(o -> o.type.equals("hunt") && o.key.equals("officer"))) {
+            b.text(Ui.red(Objectives.officerName + " ist dir schon einmal entkommen. Er kennt dich."));
         }
         boolean any = false;
         Missions.Place main = st.sites.isEmpty() ? null : st.sites.get(0);

@@ -19,7 +19,7 @@
    "weight": 40,
    "objectives": [
     "recover:records:2",
-    "recover:echo:1",
+    "recover:echo:1@low",
     "extract"
    ],
    "optional": [
@@ -38,7 +38,7 @@
    "weight": 35,
    "objectives": [
     "activate:mechanism:2",
-    "recover:instrument:1",
+    "recover:instrument:1@low",
     "extract"
    ],
    "optional": [

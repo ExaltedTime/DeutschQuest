@@ -17,10 +17,26 @@ public record Family(String id, String title, String kind, int minTier, String r
     public static final String BOSS = "boss";
 
     /** What the player has to do (or may do on the side), as written in the data file: {@code type:key:count}. */
-    public record Obj(String type, String key, int count) {
+    public record Obj(String type, String key, int count, String where) {
+        /** Where a recovered item is hidden inside the structure: any, high, low, far, near (see the rogue package's StructureChests). */
+        public static final List<String> PLACES = List.of("", "any", "high", "low", "far", "near");
+
+        public Obj(String type, String key, int count) {
+            this(type, key, count, "");
+        }
+
         public static final List<String> TYPES = List.of("recover", "rescue", "hunt", "investigate", "destroy", "activate", "defend", "extract");
 
         public static Obj parse(String s) {
+            String where = "";
+            int at = s.indexOf('@');
+            if (at >= 0) {
+                where = s.substring(at + 1);
+                s = s.substring(0, at);
+                if (!PLACES.contains(where)) {
+                    throw new IllegalArgumentException("unknown place '" + where + "'");
+                }
+            }
             String[] p = s.split(":");
             if (p.length < 1 || !TYPES.contains(p[0])) {
                 throw new IllegalArgumentException("unknown objective '" + s + "'");
@@ -33,12 +49,12 @@ public record Family(String id, String title, String kind, int minTier, String r
             if (count < 1 || count > 16) {
                 throw new IllegalArgumentException("count out of range in '" + s + "'");
             }
-            return new Obj(p[0], key, count);
+            return new Obj(p[0], key, count, where);
         }
 
         @Override
         public String toString() {
-            return type + ":" + key + ":" + count;
+            return type + ":" + key + ":" + count + (where.isEmpty() ? "" : "@" + where);
         }
     }
 

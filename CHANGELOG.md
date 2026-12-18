@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.2.0
+- Structure control: `recover:key:n@high|low|far|near|any` hides an item in the structure's own chest by a rule (used for the end city's ship, the ancient city's depths, the stronghold's far rooms, mines); falls back to a chest of our own.
+- Piglin bartering: data-driven extra offers (`barter.json`), some only after campaign flags; applied by a global loot modifier on vanilla bartering.
+- Anomalies "Der falsche Ort" (structure set down on land of any kind) and "Widerspruch" (a region of mixed, mismatched places).
+- The occupation's officer escapes if you leave or die while he lives; he is met again ("der Entkommene") until he falls, then a new one.
+- Every workshop/stall/Wohnraum needs its own plan (a blueprint item) from an expedition; guaranteed after at most two expeditions without one.
+- Not run in game.
+
 ## 6.1.0
 - Marktplatz: two specialist stalls (Ausrüster, Raritäten) with their own keepers and coin wares; built at the Werkstätten panel once the Händler lives in the camp.
 - Wohnraum facility (2 levels): one more kennel place per level.

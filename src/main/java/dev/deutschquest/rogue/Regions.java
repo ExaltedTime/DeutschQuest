@@ -144,17 +144,22 @@ final class Regions {
                 double rad = 30 + rnd.nextDouble() * Math.max(10, half - 120);
                 double a = rnd.nextDouble() * Math.PI * 2;
                 BlockPos origin = new BlockPos(center.getX() + (int) (Math.cos(a) * rad), 64, center.getZ() + (int) (Math.sin(a) * rad));
-                Pair<BlockPos, Holder<Biome>> found = arena.findClosestBiome3d(b -> structure.biomes().contains(b), origin, 120, 32, 64);
-                if (found == null) {
-                    continue;
+                ChunkPos cp;
+                if (st.anyTerrain) { // a place that does not belong where it stands: no home biome is looked for
+                    cp = new ChunkPos(origin);
+                } else {
+                    Pair<BlockPos, Holder<Biome>> found = arena.findClosestBiome3d(b -> structure.biomes().contains(b), origin, 120, 32, 64);
+                    if (found == null) {
+                        continue;
+                    }
+                    cp = new ChunkPos(found.getFirst());
                 }
-                ChunkPos cp = new ChunkPos(found.getFirst());
                 BlockPos mid = new BlockPos(cp.getMiddleBlockX(), 64, cp.getMiddleBlockZ());
                 if (Math.hypot(mid.getX() - center.getX(), mid.getZ() - center.getZ()) > half - 56 || apart(places, mid) < 64) {
                     continue;
                 }
                 StructureStart s = structure.generate(arena.registryAccess(), gen, gen.getBiomeSource(), arena.getChunkSource().randomState(), arena.getStructureManager(), arena.getSeed(), cp, 0, arena,
-                        b -> structure.biomes().contains(b));
+                        st.anyTerrain ? b -> true : b -> structure.biomes().contains(b));
                 if (!s.isValid()) {
                     continue;
                 }

@@ -90,6 +90,8 @@ public final class Missions {
         public float facing;
         public BlockPos cache;
         public net.minecraft.world.level.ChunkPos startChunk;
+        /** The structure (or the points of interest) is set down on land of any kind, not in its home biome: the places that do not belong where they stand. */
+        public boolean anyTerrain;
         public int intel;
         public int need;
         final Set<BlockPos> opened = new HashSet<>();
@@ -457,6 +459,7 @@ public final class Missions {
             countF *= 1.0 + 0.15 * rec.failures;
             rec.activeRun = st.runId;
         }
+        st.anyTerrain = "any".equals(f.region());
         String siteId = f.isBoss() ? (f.id().equals("dragon") ? "minecraft:end_city" : "minecraft:fortress") : f.isExplore() ? f.pois().get(0).site() : f.sites().get(rnd.nextInt(f.sites().size()));
         st.offer = new Offer(siteId, f.title(), Type.LOOT, Math.max(1, Math.min(4, f.danger())), "minecraft");
         Structure structure = null;
@@ -585,7 +588,7 @@ public final class Missions {
         java.util.function.Predicate<Holder<Biome>> fits = b -> structure.biomes().contains(b);
         // a structure of the Nether or the End has no biome in this land: it is set down anywhere that the ground allows
         Set<Holder<Biome>> possible = gen.getBiomeSource().possibleBiomes();
-        boolean homeBiome = structure.biomes().stream().anyMatch(possible::contains);
+        boolean homeBiome = !st.anyTerrain && structure.biomes().stream().anyMatch(possible::contains);
         Random rnd = st.seed != 0 ? new Random(st.seed) : new Random();
         StructureStart start = null;
         long t0 = System.currentTimeMillis();

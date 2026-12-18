@@ -23,7 +23,7 @@
     "extract"
    ],
    "optional": [
-    "recover:specimen:1"
+    "recover:specimen:1@high"
    ],
    "grants": [
     "pattern_end"
@@ -36,7 +36,7 @@
    "title": "Erhöhter Vorrat",
    "weight": 30,
    "objectives": [
-    "recover:cargo:1",
+    "recover:cargo:1@high",
     "hunt:shulker_captain:1",
     "extract"
    ],
