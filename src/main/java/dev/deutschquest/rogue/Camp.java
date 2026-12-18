@@ -447,11 +447,12 @@ public final class Camp {
             case Facilities.LIBRARY -> "Bibliothek";
             case Facilities.DIMENSION -> "Dimensionsstation";
             case Facilities.INSTITUTE -> "Forschungsinstitut";
+            case Facilities.HOUSING -> "Wohnraum";
             default -> station;
         };
     }
 
-    private static String stationHint(String station) {
+    static String stationHint(String station) {
         return switch (station) {
             case RESEARCH -> "Rechtsklick: Akten und Verzauberungen";
             case BOARD -> "Rechtsklick: Aufträge";
@@ -464,6 +465,7 @@ public final class Camp {
             case Facilities.LIBRARY -> "Rechtsklick: Verzauberungen erforschen";
             case Facilities.DIMENSION -> "Rechtsklick: Kammern und Zugänge";
             case Facilities.INSTITUTE -> "Rechtsklick: Vermessungsdossier";
+            case Facilities.HOUSING -> "Rechtsklick: Wölfe für Expeditionen";
             default -> "Rechtsklick";
         };
     }

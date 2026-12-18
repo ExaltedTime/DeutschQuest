@@ -291,8 +291,10 @@ final class Facilities {
             int lv = d.campaign.level(f);
             boolean maxed = lv >= maxLevel(f);
             String why = maxed ? "ausgebaut" : blocker(p, d, f, lv + 1);
-            b.card(new ItemStack(icon(f)), Ui.white(title(f)), Component.literal(Ui.stars(lv, maxLevel(f))).withStyle(maxed ? ChatFormatting.GREEN : ChatFormatting.AQUA), why == null,
-                    Ui.gray(lv == 0 ? effect(f, 1) : maxed ? effect(f, lv) : effect(f, lv + 1)));
+            // always pickable: the detail page lists what is still missing (a card that cannot be clicked would hide the reason)
+            Component effect = Ui.gray(lv == 0 ? effect(f, 1) : maxed ? effect(f, lv) : effect(f, lv + 1));
+            b.card(new ItemStack(icon(f)), Ui.white(title(f)), Component.literal(Ui.stars(lv, maxLevel(f))).withStyle(maxed ? ChatFormatting.GREEN : ChatFormatting.AQUA), true,
+                    why == null ? new Component[] {effect} : new Component[] {effect, Ui.red(why)});
         }
         b.button("Schließen", 0);
         Net.panel(p, b.build(), i -> {

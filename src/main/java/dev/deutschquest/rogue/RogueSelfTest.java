@@ -90,8 +90,10 @@ public final class RogueSelfTest {
         if (d.tier >= 3) {
             var feed = d.stations.get(Camp.KENNEL);
             Companions.keep(p.server);
-            check(feed != null && feed.getY() >= Camp.GROUND + 8 && camp.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(feed).inflate(4), v -> v.getTags().contains(Companions.HANDLER_TAG)).size() == 1,
-                    "the animal handler stands at the kennel on the roof (" + feed + ")");
+            boolean lives = TestMode.on() || d.campaign.residents.contains("handler"); // since 5.0.0 the handler only comes once he has been found
+            int handlers = camp.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(feed).inflate(4), v -> v.getTags().contains(Companions.HANDLER_TAG)).size();
+            check(feed != null && feed.getY() >= Camp.GROUND + 8 && handlers == (lives ? 1 : 0),
+                    "the animal handler stands at the kennel on the roof once he lives in the camp (" + feed + ", lives " + lives + ", " + handlers + " there)");
         }
         // the camp keeps the player well: no damage, no hunger
         p.setHealth(p.getMaxHealth());
@@ -418,7 +420,7 @@ public final class RogueSelfTest {
             if (e.getTags().contains("dq_guard")) {
                 guards.add(e);
             }
-            if (e instanceof net.minecraft.world.entity.animal.Wolf w && w.getTags().contains(Companions.HANDLER_TAG)) {
+            if (e instanceof net.minecraft.world.entity.animal.Wolf w && w.getTags().contains(Companions.TAG)) {
                 wolves.add(w);
             }
         }
@@ -491,6 +493,7 @@ public final class RogueSelfTest {
         check(has(p, Items.COBBLESTONE), "camp gear is back");
         hall(p, d, r);
         layout(p, d);
+        facilities(p, d);
         // research: a wrong description does not unlock, a right one does
         r.experienced.put("minecraft:sharpness", "item.minecraft.iron_sword");
         r.known.clear();
@@ -504,5 +507,27 @@ public final class RogueSelfTest {
         String sum = "[rogue-test] " + (LOG.size() - fails) + " passed, " + fails + " failed";
         DeutschQuest.LOGGER.info(sum);
         return sum;
+    }
+
+    /** Every workshop, once built, stands in the camp with its station block registered, named, captioned and routed to a menu. */
+    private static void facilities(ServerPlayer p, RogueData d) {
+        var camp = Camp.level(p.server);
+        for (String f : Facilities.ALL) {
+            if (Facilities.isStall(f)) {
+                continue;
+            }
+            int before = d.campaign.level(f);
+            d.campaign.facilities.put(f, 1);
+            Facilities.build(camp, d, f);
+            Labels.keep(p.server);
+            var at = d.stations.get(f);
+            check(at != null && camp.getBlockState(at).is(Facilities.block(f)), "the " + f + " stands with its station block (" + at + ")");
+            check(at != null && f.equals(Camp.stationAt(d, at)), "the block of the " + f + " is its station");
+            check(!Camp.stationName(f).equals(f), "the " + f + " has a proper name (" + Camp.stationName(f) + ")");
+            check(at != null && !Camp.stationHint(f).equals("Rechtsklick"), "the " + f + " has its own hint");
+            check(at != null && Labels.near(camp, at.above(2), 4), "the " + f + " has its caption");
+            d.campaign.facilities.put(f, before);
+        }
+        d.setDirty();
     }
 }

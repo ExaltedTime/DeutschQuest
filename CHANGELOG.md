@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.2.2 – audit fixes
+- **Fix: the Wohnraum (red bed) station did nothing but the vanilla bed action.** Right-click now opens its menu (wolves for expeditions); it also has a name and a hint caption now.
+- **Fix: workshop planning cards could not be clicked when the next level could not be built yet**, so you never saw why. Cards are always clickable now and show the missing requirement in red.
+- Self-test: wolf and handler checks were stale (wolf tag, "handler must be a found resident" rule from 5.0.0); fixed. New facilities check: every workshop builds its station, is recognised as a station, and has a name, a hint and a caption.
+- Verified in the real client: rig self-test 139 passed, 0 failed. Not run: the changed panels were not looked at on screen; most of 6.0.0–6.2.0 is still unplayed.
+
 ## 6.2.1 – menus open again
 - **Fix: no workstation, menu or question screen opened on the client since 4.9.0.** The enchanted-book code added a second client handler with the same class name, method name and event type as the main client setup, and Forge's event bus ran only one of them. The client's menu, question, chest-style, coins and hint hooks were never installed, so right-clicking a station was swallowed while the server waited for an answer. Renamed the clashing handlers (`ModBus.setup`, `ForgeBus.tooltip`, `Hook.opening` in two places each); this also brings back the German item tooltips next to the enchanted-book tooltip, the custom title screen and the camp chest style.
 - A menu the client no longer shows no longer blocks every station: a right click on a station drops the stale menu and opens the new one.

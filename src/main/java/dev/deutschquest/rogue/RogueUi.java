@@ -44,7 +44,7 @@ public final class RogueUi {
             case Camp.UPGRADE -> openUpgrade(p, d);
             case Camp.HALL -> Hall.open(p, d);
             case Camp.KENNEL -> Companions.open(p, d);
-            case Facilities.SMITHY, Facilities.LAB, Facilities.LIBRARY, Facilities.DIMENSION, Facilities.INSTITUTE -> Facilities.use(p, d, st);
+            case Facilities.SMITHY, Facilities.LAB, Facilities.LIBRARY, Facilities.DIMENSION, Facilities.INSTITUTE, Facilities.HOUSING -> Facilities.use(p, d, st);
             default -> {
                 return false;
             }
