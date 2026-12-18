@@ -35,7 +35,16 @@ final class Facilities {
     static final String DIMENSION = "dimensionsstation";
     /** The research institute (tier 3): comparative analysis of the evidence from the three realms. */
     static final String INSTITUTE = "forschungsinstitut";
-    static final List<String> ALL = List.of(SMITHY, LAB, LIBRARY, DIMENSION, INSTITUTE);
+    /** Housing: a place for the companions' keepers, one more wolf per level. */
+    static final String HOUSING = "wohnraum";
+    /** The market's specialist stalls (built on the waiting plots of the Marktplatz). */
+    static final String STALL_GEAR = "markt_ausruester";
+    static final String STALL_RARE = "markt_raritaeten";
+    static final List<String> ALL = List.of(SMITHY, LAB, LIBRARY, DIMENSION, INSTITUTE, HOUSING, STALL_GEAR, STALL_RARE);
+
+    static boolean isStall(String f) {
+        return f.equals(STALL_GEAR) || f.equals(STALL_RARE);
+    }
 
     record Need(Item item, int n) {}
 
@@ -45,6 +54,9 @@ final class Facilities {
             case LAB -> "Alchemielabor";
             case DIMENSION -> "Dimensionsstation";
             case INSTITUTE -> "Forschungsinstitut";
+            case HOUSING -> "Wohnraum";
+            case STALL_GEAR -> "Stand: Ausrüster";
+            case STALL_RARE -> "Stand: Raritäten";
             default -> "Verzauberungsbibliothek";
         };
     }
@@ -54,7 +66,8 @@ final class Facilities {
         return switch (f) {
             case SMITHY -> "smith";
             case LAB -> "alchemist";
-            case DIMENSION -> "";
+            case DIMENSION, HOUSING -> "";
+            case STALL_GEAR, STALL_RARE -> "trader";
             default -> "scholar";
         };
     }
@@ -63,6 +76,7 @@ final class Facilities {
         return switch (f) {
             case SMITHY -> "Schmied";
             case LAB -> "Alchemist";
+            case STALL_GEAR, STALL_RARE -> "Händler";
             default -> "Gelehrter";
         };
     }
@@ -91,6 +105,9 @@ final class Facilities {
             case LAB -> Items.BREWING_STAND;
             case DIMENSION -> Items.CRYING_OBSIDIAN;
             case INSTITUTE -> Items.SPYGLASS;
+            case HOUSING -> Items.RED_BED;
+            case STALL_GEAR -> Items.SHIELD;
+            case STALL_RARE -> Items.EMERALD;
             default -> Items.ENCHANTING_TABLE;
         };
     }
@@ -101,13 +118,16 @@ final class Facilities {
             case LAB -> Blocks.BREWING_STAND;
             case DIMENSION -> Blocks.CRYING_OBSIDIAN;
             case INSTITUTE -> Blocks.LECTERN;
+            case HOUSING -> Blocks.RED_BED;
             default -> Blocks.ENCHANTING_TABLE;
         };
     }
 
     static int minTier(String f, int level) {
         return switch (f) {
-            case INSTITUTE -> 3;
+            case INSTITUTE, STALL_RARE -> 3;
+            case STALL_GEAR -> 2;
+            case HOUSING -> 3;
             case DIMENSION -> level <= 1 ? 2 : 3;
             default -> level <= 1 ? 2 : 3;
         };
@@ -121,6 +141,9 @@ final class Facilities {
             case DIMENSION -> one ? List.of(new Need(Items.OBSIDIAN, 8), new Need(Items.GOLD_INGOT, 8), new Need(Items.STONE_BRICKS, 16))
                     : List.of(new Need(Items.ENDER_EYE, 12), new Need(Items.OBSIDIAN, 8), new Need(Items.STONE_BRICKS, 16));
             case INSTITUTE -> List.of(new Need(Items.STONE_BRICKS, 32), new Need(Items.BOOK, 16), new Need(Items.GLASS, 8));
+            case STALL_GEAR -> List.of(new Need(Items.SPRUCE_PLANKS, 32), new Need(Items.IRON_INGOT, 8), new Need(Items.RED_WOOL, 4));
+            case STALL_RARE -> List.of(new Need(Items.SPRUCE_PLANKS, 48), new Need(Items.GOLD_INGOT, 16), new Need(Items.EMERALD, 8));
+            case HOUSING -> one ? List.of(new Need(Items.SPRUCE_PLANKS, 48), new Need(Items.WHITE_WOOL, 12), new Need(Items.COBBLESTONE, 16)) : List.of(new Need(Items.SPRUCE_PLANKS, 64), new Need(Items.WHITE_WOOL, 16), new Need(Items.STONE_BRICKS, 16));
             default -> one ? List.of(new Need(Items.BOOK, 16), new Need(Items.OBSIDIAN, 4), new Need(Items.DIAMOND, 2)) : List.of(new Need(Items.BOOK, 16), new Need(Items.LAPIS_LAZULI, 32), new Need(Items.DIAMOND, 4));
         };
     }
@@ -130,13 +153,16 @@ final class Facilities {
             case SMITHY -> level <= 1 ? "Der Schmied repariert alles, was du trägst, gegen Münzen." : "Reparatur zum halben Preis.";
             case LAB -> level <= 1 ? "Der Alchemist verkauft Heiltränke." : "Dazu starke Heiltränke und Tränke der Schnelligkeit.";
             case DIMENSION -> level <= 1 ? "Die Nether-Kammer: Nether-Expeditionen stehen auf der Einsatzkarte." : "Die Ende-Kammer: Der Weg zum Enderdrachen steht offen.";
+            case STALL_GEAR -> "Ein Stand auf dem Marktplatz: Rüstung, Schilde, Armbrüste und Pfeile gegen Münzen.";
+            case STALL_RARE -> "Ein Stand auf dem Marktplatz: Enderperlen, Diamanten, Blazestäbe und Seltenes gegen Münzen.";
+            case HOUSING -> level <= 1 ? "Schlafplätze für Hilfskräfte: Der Zwinger hat einen Platz mehr." : "Noch ein Platz im Zwinger (nach dem ersten Wolf).";
             case INSTITUTE -> "Vergleichende Analyse: Jede erfolgreiche Expedition bringt 3 Wissen mehr, und am Pult siehst du das Vermessungsdossier.";
             default -> level <= 1 ? "Jede erfolgreiche Expedition bringt 2 Wissen mehr. Am Tisch erforschst du Verzauberungen." : "4 Wissen mehr pro erfolgreicher Expedition.";
         };
     }
 
     static int maxLevel(String f) {
-        return f.equals(INSTITUTE) ? 1 : 2;
+        return f.equals(INSTITUTE) || isStall(f) ? 1 : 2;
     }
 
     /** Extra Wissen a successful expedition brings. */
@@ -153,6 +179,7 @@ final class Facilities {
             case LAB -> new int[] {-20, 24};
             case DIMENSION -> new int[] {20, 26};
             case INSTITUTE -> new int[] {-20, -14};
+            case HOUSING -> new int[] {-20, 36 - 8};
             default -> new int[] {0, 26};
         };
     }
@@ -163,6 +190,10 @@ final class Facilities {
 
     /** Builds (or rebuilds) one workshop and its station; a level change only needs the caption again. */
     static void build(ServerLevel l, RogueData d, String f) {
+        if (isStall(f)) { // no hut: the stall goes on its waiting plot of the market
+            Market.addStall(l, d, Stalls.slotOf(f));
+            return;
+        }
         int[] c = plot(f);
         Camp.workshop(l, d, f, c[0], c[1], front(f), block(f), new String[] {title(f), "Rechtsklick am Werkstück"}, "Stufe " + d.campaign.level(f));
     }
@@ -281,6 +312,7 @@ final class Facilities {
             case SMITHY -> smithy(p, d);
             case LAB -> lab(p, d);
             case DIMENSION -> dimension(p, d);
+            case HOUSING -> Companions.open(p, d);
             case INSTITUTE -> CampaignUi.openJournal(p, d);
             default -> Enchants.open(p, d);
         }

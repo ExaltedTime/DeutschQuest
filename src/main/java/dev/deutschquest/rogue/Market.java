@@ -64,6 +64,16 @@ final class Market {
         return new BoundingBox(X - 6, Camp.GROUND, z0, X + 6, Camp.GROUND + 6, z1);
     }
 
+    /** A further stand is opened on a waiting plot (slot 1 or 2), when the camp has built it. */
+    static void addStall(ServerLevel l, RogueData d, int slot) {
+        stand(l, d, slot);
+    }
+
+    /** Where the keeper of a stall stands, looking west. */
+    static BlockPos keeperAt(int slot) {
+        return new BlockPos(X, Camp.GROUND + 1, SLOTS[slot]);
+    }
+
     /** A plot that is waiting for a stand: a paved square of polished stone with a post and a lantern at each corner. */
     private static void emptyPlot(ServerLevel l, int cz) {
         for (int x = X - 3; x <= X + 3; x++) {

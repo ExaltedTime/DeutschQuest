@@ -1,5 +1,6 @@
 package dev.deutschquest.rogue;
 
+import java.util.List;
 import dev.deutschquest.DeutschQuest;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -205,6 +206,22 @@ public final class RogueEvents {
         }
     }
 
+    /** A stall keeper of the market opens the stall's wares. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void talkStall(PlayerInteractEvent.EntityInteract e) {
+        if (e.getTarget().getTags().contains(Stalls.TAG)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (e.getEntity() instanceof ServerPlayer p && e.getHand() == InteractionHand.MAIN_HAND && !dev.deutschquest.Net.hasDialog(p.getUUID())) {
+                for (String stall : List.of(Facilities.STALL_GEAR, Facilities.STALL_RARE)) {
+                    if (e.getTarget().getTags().contains(Stalls.TAG + ":" + stall)) {
+                        Stalls.open(p, RogueData.get(p.server), stall);
+                    }
+                }
+            }
+        }
+    }
+
     /** A captive of an expedition: a right click frees it, or tells it to wait or follow (and the villager's own trading stays closed). */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void captive(PlayerInteractEvent.EntityInteract e) {
@@ -382,6 +399,7 @@ public final class RogueEvents {
             if (tick % 100 == 0) {
                 Shop.keep(e.getServer());
                 Companions.keep(e.getServer());
+                Stalls.keep(e.getServer());
                 Labels.keep(e.getServer());
                 Camp.sweep(e.getServer());
             }

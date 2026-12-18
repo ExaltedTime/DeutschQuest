@@ -508,6 +508,7 @@ public final class Missions {
         }
         st.objectives.add(new Objectives.Obj("extract", "", 1, false));
         if (rec == null) {
+            Objectives.rememberOfficer(Campaign.state(p.server), lead.seed);
             Objectives.setup(arena, st, jobs);
         }
         List<Mob> guards = new ArrayList<>();
@@ -523,6 +524,14 @@ public final class Missions {
             }
             placed += Threats.place(arena, plan, st.offer.tier(), standSpots(arena, pl.box(), pl.center(), want));
             guards.addAll(Threats.lastGuards);
+        }
+        if (st.variant != null && ("caravan".equals(st.variant.id()) || "abandoned".equals(st.variant.id()))) {
+            for (Mob m : guards) { // a golden helmet keeps piglins neutral (vanilla): the caravan's people trade, they do not fight
+                if (m instanceof net.minecraft.world.entity.monster.piglin.Piglin) {
+                    m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_HELMET));
+                    m.setDropChance(net.minecraft.world.entity.EquipmentSlot.HEAD, 0f);
+                }
+            }
         }
         Threats.Plan wildPlan = f.isBoss() ? new Threats.Plan("", false, List.of(), List.of()) : f.isExplore() ? Regions.wildPlan(f.region()) : Threats.plan(siteId);
         int wild = Threats.placeWild(arena, Threats.scaled(wildPlan, countF, st.healthScale, st.damageScale), st.box, st.borderCenter, st.half, st.extract);

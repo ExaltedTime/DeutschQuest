@@ -32,6 +32,11 @@ public final class Companions {
         return tier >= 5 ? 3 : tier >= 4 ? 2 : tier >= 3 ? 1 : 0;
     }
 
+    /** The kennel's room with the housing: each level of the Wohnraum gives one more place (once there is a kennel). */
+    public static int cap(RogueData d) {
+        return d.tier >= 3 ? cap(d.tier) + d.campaign.level(Facilities.HOUSING) : 0;
+    }
+
     /** What the next wolf costs when {@code owned} are already there. */
     public static int price(int owned) {
         return 120 + 100 * owned;
@@ -48,7 +53,7 @@ public final class Companions {
     static int bring(ServerPlayer p, ServerLevel arena, Missions.Run st) {
         RogueData d = RogueData.get(p.server);
         RogueData.Rec r = d.of(p.getUUID());
-        int n = Math.min(Math.max(0, r.wolves), cap(d.tier));
+        int n = Math.min(Math.max(0, r.wolves), cap(d));
         r.wolvesAway = n;
         d.setDirty();
         int[][] around = {{-1, 2}, {1, 2}, {0, -2}};
@@ -134,7 +139,7 @@ public final class Companions {
 
     public static void open(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
-        int cap = cap(d.tier);
+        int cap = cap(d);
         int price = price(r.wolves);
         boolean test = TestMode.on();
         boolean room = r.wolves < cap;

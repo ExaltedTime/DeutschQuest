@@ -224,7 +224,7 @@ public final class CampaignUi {
         int carried = r.loadout.size();
         b.text(carried == 0 ? Ui.red("Deine Ausrüstung ist leer: Du würdest ohne alles aufbrechen. Leg sie im Nebenraum der Lagerhalle bereit.") : Ui.green("Du nimmst " + carried + " Gegenstände aus dem Ausrüstungsraum mit."));
         if (d.tier >= 3 && r.wolves > 0) {
-            b.text(Ui.green(Math.min(r.wolves, Companions.cap(d.tier)) + (Math.min(r.wolves, Companions.cap(d.tier)) == 1 ? " Wolf begleitet" : " Wölfe begleiten") + " dich."));
+            b.text(Ui.green(Math.min(r.wolves, Companions.cap(d)) + (Math.min(r.wolves, Companions.cap(d)) == 1 ? " Wolf begleitet" : " Wölfe begleiten") + " dich."));
         }
         b.text(TestMode.on() ? Ui.yellow("Testmodus: Es geht nichts verloren, und der Rückruf (Echo-Splitter) bringt dich sofort zurück.")
                 : Ui.red("Wer stirbt, verliert alles Mitgenommene und Gefundene. Es bleibt als Bergungsauftrag erhalten, aber die Wächter werden stärker."));

@@ -412,6 +412,23 @@ final class Objectives {
     }
 
     /** The marked creature of a hunt: a stronger version of what the site's table names. */
+    /** The officer of the occupation keeps one name through the whole campaign (flavour only), set when an expedition starts. */
+    static String officerName = "Offizier";
+
+    static final String[] OFFICER_NAMES = {"Hauptmann Kessler", "Offizier Brandt", "Leutnant Voss", "Offizier Wendt", "Hauptmann Rauch"};
+
+    /** Reads or draws the officer's name from the campaign's facts. */
+    static void rememberOfficer(dev.deutschquest.campaign.CampaignState c, long seed) {
+        for (String f : c.facts) {
+            if (f.startsWith("officer_name:")) {
+                officerName = f.substring(13);
+                return;
+            }
+        }
+        officerName = OFFICER_NAMES[(int) Math.floorMod(seed, (long) OFFICER_NAMES.length)];
+        c.facts.add("officer_name:" + officerName);
+    }
+
     private static Threats.Guard huntGuard(String key, Missions.Run st) {
         return switch (key) {
             case "captain" -> new Threats.Guard("minecraft:pillager", 1, 2.2, 1.1, List.of("minecraft:resistance:0")).withName("Hauptmann")
@@ -419,7 +436,7 @@ final class Objectives {
             case "brood" -> new Threats.Guard("minecraft:spider", 1, 2.5, 1.0, List.of("minecraft:speed:0")).withName("Brutspinne")
                     .withAbilities(Threats.ab("summon", "type", "minecraft:cave_spider", "count", 2, "every", 300, "max", 4, "range", 18, "delay", 120));
             case "witch" -> new Threats.Guard("minecraft:witch", 1, 1.6, 1.0, List.of()).withAbilities(Threats.ab("defend", "radius", 20));
-            case "officer" -> new Threats.Guard("minecraft:vindicator", 1, 2.0, 1.15, List.of("minecraft:resistance:0")).withName("Offizier")
+            case "officer" -> new Threats.Guard("minecraft:vindicator", 1, 2.0, 1.15, List.of("minecraft:resistance:0")).withName(officerName)
                     .withAbilities(Threats.ab("alert", "radius", 30), Threats.ab("defend", "radius", 30));
             case "commander" -> new Threats.Guard("minecraft:vindicator", 1, 2.4, 1.2, List.of("minecraft:resistance:0", "minecraft:strength:0")).withName("Kommandant")
                     .withAbilities(Threats.ab("alert", "radius", 32), Threats.ab("defend", "radius", 36));

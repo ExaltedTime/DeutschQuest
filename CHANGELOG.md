@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.1.0
+- Marktplatz: two specialist stalls (Ausrüster, Raritäten) with their own keepers and coin wares; built at the Werkstätten panel once the Händler lives in the camp.
+- Wohnraum facility (2 levels): one more kennel place per level.
+- Bastion caravans/abandoned bastions: piglins wear golden helmets (neutral).
+- The occupation's officer keeps one name through the campaign.
+- Not built: anomalies "Der falsche Ort"/"Widerspruch", comparative German study. Nothing here was run in game.
+
 ## 6.0.0 – the vanilla campaign, tiers 2 and 3
 * **The whole vanilla arc is in the game** (see `docs/CAMPAIGN.md`): Illager operations, the mansion, archaeology and excavations, maritime branch with the ocean monument, Nether regions with fortress and bastion, Ancient City, strongholds, a dedicated **Ender Dragon** arena, End cities, an optional Wither ritual and three rare anomalies. Done means the vanilla campaign ends at the threshold of tier 4 with the three-realm survey dossier.
 * **Gates:** tier 3 asks for materials, a Nether room, a first Nether expedition, the survey core and two different major operations. Nether and End leads wait for the rooms of the new **Dimensionsstation**. No German is ever a gate.
