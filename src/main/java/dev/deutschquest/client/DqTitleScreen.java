@@ -226,7 +226,7 @@ public final class DqTitleScreen extends TitleScreen {
         private Hook() {}
 
         @SubscribeEvent
-        public static void opening(ScreenEvent.Opening e) {
+        public static void replaceTitleScreen(ScreenEvent.Opening e) {
             if (Settings.customTitleScreen && e.getNewScreen() != null && e.getNewScreen().getClass() == TitleScreen.class) {
                 e.setNewScreen(new DqTitleScreen());
             }

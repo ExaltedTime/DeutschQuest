@@ -3,6 +3,7 @@ package dev.deutschquest.client;
 import java.lang.reflect.Method;
 import java.io.File;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import dev.deutschquest.Net;
@@ -51,6 +52,8 @@ public final class QuizProbe {
     }
 
     private static int n2 = 0;
+
+    private static BlockPos clickAt;
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
@@ -132,6 +135,23 @@ public final class QuizProbe {
                         walk = -Integer.parseInt(st.substring(6));
                     } else if (st.startsWith("select:")) {
                         mc.player.getInventory().selected = Integer.parseInt(st.substring(7));
+                    } else if (st.startsWith("click:") && mc.getSingleplayerServer() != null) { // click:<station>: go next to the station block and right-click it, as a player would
+                        var srv = mc.getSingleplayerServer();
+                        String station = st.substring(6);
+                        srv.execute(() -> {
+                            var rd = dev.deutschquest.rogue.RogueData.get(srv);
+                            var at = rd.stations.get(station);
+                            System.out.println("[dq-probe] station " + station + " at " + at + " tier=" + rd.tier + " dialog=" + Net.hasDialog(mc.player.getUUID()));
+                            if (at != null) {
+                                var sp = srv.getPlayerList().getPlayer(mc.player.getUUID());
+                                sp.teleportTo(dev.deutschquest.rogue.Camp.level(srv), at.getX() + 0.5, at.getY(), at.getZ() + 2.5, 180f, 30f);
+                                clickAt = at;
+                            }
+                        });
+                    } else if (st.equals("tap") && clickAt != null) {
+                        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(clickAt), net.minecraft.core.Direction.SOUTH, clickAt, false);
+                        var res = mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+                        System.out.println("[dq-probe] right-click on " + clickAt + " -> " + res);
                     } else if (st.equals("use")) {
                         mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
                     } else if (st.equals("fly")) { // creative flight, as a player double-tapping jump would start it

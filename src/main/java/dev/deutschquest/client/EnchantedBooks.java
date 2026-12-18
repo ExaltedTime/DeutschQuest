@@ -97,7 +97,7 @@ public final class EnchantedBooks {
         }
 
         @SubscribeEvent
-        public static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) {
+        public static void registerBookProperty(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) {
             e.enqueueWork(() -> ItemProperties.register(Items.ENCHANTED_BOOK, new ResourceLocation(DeutschQuest.MOD_ID, "kind"), (stack, level, entity, seed) -> kindProperty(stack)));
         }
     }
@@ -106,7 +106,7 @@ public final class EnchantedBooks {
     public static final class ForgeBus {
         /** One grey line at the end of the tooltip per revealed enchantment: what it is for, and which mod it comes from. */
         @SubscribeEvent
-        public static void tooltip(ItemTooltipEvent e) {
+        public static void enchantedBookTooltip(ItemTooltipEvent e) {
             ItemStack s = e.getItemStack();
             if (!s.is(Items.ENCHANTED_BOOK)) {
                 return;

@@ -30,7 +30,8 @@ public final class RogueUi {
             return false;
         }
         if (Net.hasDialog(p.getUUID())) {
-            return true;
+            // a block can only be clicked with no screen open, so a menu still on record is one the client lost: forget it instead of ignoring every station for good
+            Net.dropDialog(p.getUUID());
         }
         if (d.tier < Camp.minTier(st)) {
             p.sendSystemMessage(Component.literal("Das gibt es erst ab Lagerstufe " + Camp.minTier(st) + ". Bau das Lager am Lagerfeuer aus.").withStyle(ChatFormatting.YELLOW));

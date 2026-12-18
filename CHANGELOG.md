@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.2.1 – menus open again
+- **Fix: no workstation, menu or question screen opened on the client since 4.9.0.** The enchanted-book code added a second client handler with the same class name, method name and event type as the main client setup, and Forge's event bus ran only one of them. The client's menu, question, chest-style, coins and hint hooks were never installed, so right-clicking a station was swallowed while the server waited for an answer. Renamed the clashing handlers (`ModBus.setup`, `ForgeBus.tooltip`, `Hook.opening` in two places each); this also brings back the German item tooltips next to the enchanted-book tooltip, the custom title screen and the camp chest style.
+- A menu the client no longer shows no longer blocks every station: a right click on a station drops the stale menu and opens the new one.
+- New test `EventHandlerNamesTest` fails if two event handlers ever share class name, method name and event type again.
+- Dev probe: `click:<station>` and `tap` script steps right-click a camp station in the test rig.
+- Verified in the real client: research lectern, job board, equipment table, hall book and camp fire all open their menu. Not run: the rest of 6.0.0–6.2.0.
+
 ## 6.2.0
 - Structure control: `recover:key:n@high|low|far|near|any` hides an item in the structure's own chest by a rule (used for the end city's ship, the ancient city's depths, the stronghold's far rooms, mines); falls back to a chest of our own.
 - Piglin bartering: data-driven extra offers (`barter.json`), some only after campaign flags; applied by a global loot modifier on vanilla bartering.

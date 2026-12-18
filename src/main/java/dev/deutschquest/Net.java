@@ -445,6 +445,13 @@ public final class Net {
         return DIALOGS.containsKey(id);
     }
 
+    /** Forgets a pending menu or question without answering it (the client no longer shows it); answer screens and written questions are left alone. */
+    public static void dropDialog(UUID id) {
+        if (!RESULTS.contains(id) && !Quiz.hasPending(id)) {
+            DIALOGS.remove(id);
+        }
+    }
+
     /** /deutsch wahl N : the player picked an option of a chat dialog. */
     public static void chatChoice(ServerPlayer p, int index) {
         IntConsumer h = CHAT_DIALOGS.remove(p.getUUID());

@@ -118,7 +118,7 @@ public class CampChestScreen extends AbstractContainerScreen<ChestMenu> {
         }
 
         @SubscribeEvent
-        public static void opening(ScreenEvent.Opening e) {
+        public static void styleChestScreen(ScreenEvent.Opening e) {
             Net.ChestStyle s = pending;
             if (s == null || !(e.getNewScreen() instanceof ContainerScreen cs) || System.currentTimeMillis() - pendingAt > 5000) {
                 return;
