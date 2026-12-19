@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.0.4 – Better Nether
+- Better Nether registers two enchantments that the catalogue missed (Obsidian Breaker, Ruby's Fire); the catalogue now has **543** entries. They were read from the mod's jar (language file and bytecode), not dumped in game: BCLib's world patcher stalls the test client.
+- Species 4.1 matches the file in the pack. Piglet Structures 2.972 needs the mod "Piglet" and was not loaded (it has no enchantment texts); 1.455 was loaded.
+- Not run: the new texts on screen.
+
 ## 7.0.3 – catalogue made with the real mod files
 - The dump was redone with the actual jars from the pack (two uploads, 161 files; a few that were missing were added from the earlier test pack). **541 enchantments** are catalogued (was 262): +113 CarianStyle, +84 Celestial Enchantments, +59 Flowing Agony Reborn, +15 Scorched Guns, +5 Frozen Dominion, +3 Summonity.
 - `enchants.tsv` has a German name and description for every one of them.

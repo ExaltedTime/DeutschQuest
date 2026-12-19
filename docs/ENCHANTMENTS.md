@@ -1,11 +1,13 @@
 # Katalog der Verzauberungen im Modpack
 
-Alle 541 Verzauberungen, die im Prüfstand-Modpack registriert sind, mit Wirkung. Quelle der Liste: ein Abzug der Registry im Spiel (`/deutsch rogue enchantdump`, braucht `-Ddq.test=true`), erzeugt mit den echten Mod-Dateien der Modliste (zwei Uploads, zusammen 161 Dateien).
+Alle 543 Verzauberungen, die im Prüfstand-Modpack registriert sind, mit Wirkung. Quelle der Liste: ein Abzug der Registry im Spiel (`/deutsch rogue enchantdump`, braucht `-Ddq.test=true`), erzeugt mit den echten Mod-Dateien der Modliste (zwei Uploads, zusammen 161 Dateien).
 
 ## Nicht erfasst oder ohne eigene Verzauberungen
 
 - **Nicht geladen:** reine Leistungs- und Hilfsmods (Embeddium, ImmediatelyFast, Flerovium, Entity Culling, Radium, Saturn, BadOptimizations, Smooth Boot, Dynamic FPS, ServerCore, Mobtimizations, FerriteCore, Crash Assistant, Spark, BCLib, WunderLib, JEI, Just Enough Resources, Universal Enchantment Info), weil sie im Prüfstand Speicher kosteten und keine Verzauberungen anlegen. Das ist eine Annahme, nicht geprüft.
-- **Fehlte in den Uploads, aus meinem früheren Prüfstand ergänzt:** Cataclysm 3.31, Terramity 0.9.8, Iron's Spells 3.16.4, Alex's Caves 2.0.2, Under the Moon 1.0.5, Malum 1.6.7, Species 4.1 (die Liste nennt 4.0-alpha), Mowzie's Mobs, Born in Chaos, Piglet Structures (Version 1.455, die Liste nennt 2.954), Cult of Azazel. Better Nether stand in der Liste, fehlte aber in beiden Uploads; ich habe es nicht geladen.
+- **Fehlte in den ersten Uploads, aus meinem früheren Prüfstand ergänzt:** Cataclysm 3.31, Terramity 0.9.8, Iron's Spells 3.16.4, Alex's Caves 2.0.2, Under the Moon 1.0.5, Malum 1.6.7, Mowzie's Mobs, Born in Chaos, Cult of Azazel. Species 4.1 stimmt mit der Datei aus dem dritten Upload überein.
+- **Better Nether (20.0.15):** nicht im Spiel abgezogen, sondern aus der Jar gelesen, weil der Weltpatcher seiner Bibliothek BCLib den Test-Client festhielt. Name, Text, Seltenheit, Stufen und Flags stammen aus Sprachdatei und Bytecode der Mod, nicht aus der Registry im Spiel.
+- **Piglet Structures:** geladen ist Version 1.455, Ihre Liste nennt 2.972 bzw. 2.954; die neuere braucht die Mod „Piglet“, die ich nicht habe. Die Jar 2.972 enthält keine Verzauberungstexte.
 - **Geladen, legen aber keine Verzauberungen an:** Cosmic Entropy, God Wand, SomakeSpells, Cult of Azazel: Wrath of Paimon, T.O Magic 'n Extras (Travel Optics), Enchantment Library at Home, Merge Enchantments, Hex Casting, Artifacts, Relics und andere.
 - **Curse Spells:** die Datei ist eine Mod für Minecraft 1.21.1 (NeoForge), kein Forge 1.20.1, und läuft hier nicht. Sie enthält weder Registry-Einträge noch Datenpaket-Verzauberungen.
 - **Majrusz's Enchantments, Absorber:** der Text steht in der Sprachdatei der Mod, die Registry führt die Verzauberung in dieser Version aber nicht auf. Sie fehlt deshalb hier.
@@ -689,3 +691,10 @@ Spalten: Name (englischer Originalname), Stufen, Seltenheit, Besonderheit, Gegen
 | Wiederholter Stoß (Repeating Thrust) | 5 | ungewöhnlich | nicht handelbar | Waffen | Jeder voll aufgeladene Treffer auf dasselbe Ziel gibt einen Stapel, und jeder Stapel gibt +[Stufe] × 5 % Schaden (ohne Grenze; Stapel verfallen nach 10 Sekunden ohne voll aufgeladenen Treffer oder beim Zielwechsel). |
 | Ziehen der Klinge (Unsheathe) | 3 | selten | nicht handelbar | Waffen | Jeder voll aufgeladene Angriff löst mit 1 % Chance einen Ziehschlag aus: Schaden ×[Stufe] × 330 %, danach [Stufe] × 3,3 Sekunden lang −75 % Angriffsgeschwindigkeit. Löst er nicht aus, steigt die Chance um 0,5 % (addiert sich und fällt nach dem Auslösen auf 1 % zurück). |
 | Zurückweisung (Rejection) | 3 | selten | nicht handelbar | Hose | Wird man von einem Wesen angegriffen, werden alle Wesen im Umkreis von ([Stufe] − 1) × 0,75 + 5 Blöcken mit Kraft 0,5 zurückgestoßen (bis 20). |
+
+## Better Nether (2)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Obsidianbrecher (Obsidian Breaker) | 3 | sehr selten | nur als Fund | Werkzeuge (Abbau) | Erhöht die Abbaugeschwindigkeit von Obsidian. |
+| Rubinfeuer (Rubys' Fire) | 1 | sehr selten | nur als Fund | Spitzhacke, Schwert, Nether-Rüstung (Better Nether) | Schmilzt Erze automatisch (Spitzhacke); Flamme und Rückstoß (Rüstung und Schwert). |
