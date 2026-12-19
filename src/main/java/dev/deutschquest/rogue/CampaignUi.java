@@ -21,7 +21,7 @@ import net.minecraft.world.item.Items;
 
 /**
  * The planning room's screens: the map (leads, not coordinates), the dossier of a lead with the plan the player has pieced together, the journal (what is known and how
- * sure it is) and the German study that reveals more of a lead. None of it is needed to go: the extraction point and the compass are always there, and the study only
+ * sure it is) and the evaluation of a file, which reveals more of a lead. None of it is needed to go: the extraction point and the compass are always there, and the evaluation only
  * changes how much of the enemy, the ground and the loot is known beforehand.
  */
 public final class CampaignUi {
@@ -75,22 +75,6 @@ public final class CampaignUi {
         }
         return f == null ? l.family : f.title();
     }
-
-    private static String stateWord(Lead l, int tier) {
-        if (l.isRecovery()) {
-            return "Bergung";
-        }
-        if (l.minTier > tier) {
-            return "Hinweis";
-        }
-        return switch (l.status) {
-            case UNCERTAIN -> "unsicher";
-            case IDENTIFIED -> "erkannt";
-            case AVAILABLE -> "bereit";
-            case VISITED -> "besucht";
-        };
-    }
-
     // ------------------------------------------------------------------ the map
 
     public static void openMap(ServerPlayer p, RogueData d) {
@@ -229,8 +213,8 @@ public final class CampaignUi {
         b.text(TestMode.on() ? Ui.yellow("Testmodus: Es geht nichts verloren, und der Rückruf (Echo-Splitter) bringt dich sofort zurück.")
                 : Ui.red("Wer stirbt, verliert alles Mitgenommene und Gefundene. Es bleibt als Bergungsauftrag erhalten, aber die Wächter werden stärker."));
         b.button(carried == 0 ? "Trotzdem aufbrechen" : "Aufbrechen", carried == 0 ? 2 : 1);
-        boolean study = rec == null && Integer.bitCount(l.mask) < FIELDS.length;
-        if (study) {
+        boolean canEvaluate = rec == null && Integer.bitCount(l.mask) < FIELDS.length;
+        if (canEvaluate) {
             b.button("Akte auswerten (" + Research.intelLevels(Integer.bitCount(l.mask)) + " Level)", 3);
         }
         b.button("Zurück", 0);
@@ -241,8 +225,8 @@ public final class CampaignUi {
                 if (err != null) {
                     Ui.result(p, Component.literal("Aufbruch nicht möglich").withStyle(ChatFormatting.RED), List.of(Ui.white(err)), () -> openMap(p, d));
                 }
-            } else if (study && i == 1) {
-                study(p, d, l);
+            } else if (canEvaluate && i == 1) {
+                evaluate(p, d, l);
             } else {
                 openMap(p, d);
             }
@@ -288,13 +272,13 @@ public final class CampaignUi {
         return n <= 5 ? "gering" : n <= 10 ? "mittel" : "hoch";
     }
 
-    // ------------------------------------------------------------------ study
+    // ------------------------------------------------------------------ evaluating a file
 
     /**
      * Reading the file of a lead (it costs experience levels) reveals one more field of the plan (who waits there, what the ground is like, what can be found, how
      * dangerous it is). It never changes the fight, only what is known beforehand.
      */
-    static void study(ServerPlayer p, RogueData d, Lead l) {
+    static void evaluate(ServerPlayer p, RogueData d, Lead l) {
         Family f = Families.get(l.family);
         int known = Integer.bitCount(l.mask);
         if (f == null || known >= FIELDS.length) {
@@ -312,8 +296,8 @@ public final class CampaignUi {
         }, () -> detail(p, d, l));
     }
 
-    /** The research lectern's list of leads to study. */
-    public static void openStudy(ServerPlayer p, RogueData d, Runnable back) {
+    /** The research lectern's list of leads whose file can be evaluated. */
+    public static void openFiles(ServerPlayer p, RogueData d, Runnable back) {
         Campaign.ensure(p.server);
         List<Lead> list = new ArrayList<>();
         for (Lead l : d.campaign.available(d.tier)) {
@@ -332,7 +316,7 @@ public final class CampaignUi {
         b.button("Zurück", 0);
         Net.panel(p, b.build(), i -> {
             if (i >= 0 && i < list.size()) {
-                study(p, d, list.get(i));
+                evaluate(p, d, list.get(i));
             } else if (i >= 0) {
                 back.run();
             }

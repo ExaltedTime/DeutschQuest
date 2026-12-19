@@ -138,7 +138,7 @@ public final class Commands {
                     var p = player(ctx);
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     switch (com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "what")) {
-                        case "board" -> dev.deutschquest.rogue.RogueUi.openBoard(p, d);
+                        case "board" -> dev.deutschquest.rogue.CampaignUi.openMap(p, d);
                         case "research" -> dev.deutschquest.rogue.RogueUi.openResearch(p, d);
                         case "upgrade" -> dev.deutschquest.rogue.RogueUi.openUpgrade(p, d);
                         case "shop" -> dev.deutschquest.rogue.Shop.open(p, d);
@@ -161,23 +161,6 @@ public final class Commands {
                     dev.deutschquest.rogue.Camp.teleportHome(player(ctx));
                     return 1;
                 }))
-                .then(literal("go").then(net.minecraft.commands.Commands.argument("job", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 3)).executes(ctx -> {
-                    // operator shortcut: leave on job 1-3 of the board at once (testing)
-                    var p = player(ctx);
-                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
-                    var offers = dev.deutschquest.rogue.Missions.offers(ctx.getSource().getServer(), d);
-                    int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "job");
-                    if (n > offers.size()) {
-                        ctx.getSource().sendFailure(Component.literal("Es gibt nur " + offers.size() + " Aufträge."));
-                        return 0;
-                    }
-                    String err = dev.deutschquest.rogue.Missions.start(p, offers.get(n - 1));
-                    if (err != null) {
-                        ctx.getSource().sendFailure(Component.literal(err));
-                        return 0;
-                    }
-                    return 1;
-                })))
                 .then(literal("start").then(net.minecraft.commands.Commands.argument("structure", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
                     // operator shortcut: leave for one chosen structure at once, e.g. "minecraft:village_plains" (testing)
                     var site = dev.deutschquest.rogue.Vanilla.byId(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "structure").trim());

@@ -17,7 +17,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 /**
  * Everything the roguelite layer remembers: the camp (tier, station positions, built or not) and, per player, the stash, the loadout, the inventory
- * left behind during a mission, researched enchantments and intel, and the mission in progress.
+ * left behind during a mission, researched enchantments and the mission in progress.
  * Items are stored as NBT lists so that nothing depends on a registry staying the same.
  */
 public final class RogueData extends SavedData {
@@ -46,7 +46,6 @@ public final class RogueData extends SavedData {
     /** Whether this world is a test world: 0 not decided yet, 1 yes (it was created in creative mode), 2 no. Decided once, when the mod first meets the world (see {@link TestMode}). */
     public int testWorld;
     public long runCounter;
-    public long offerSeed = 1;
     public final Map<String, BlockPos> stations = new LinkedHashMap<>();
     public final Map<UUID, Rec> players = new HashMap<>();
     /** The campaign: leads, clues, flags, residents and the records of lost equipment (see {@link dev.deutschquest.campaign.CampaignState}). */
@@ -70,8 +69,6 @@ public final class RogueData extends SavedData {
         public long researchReady;
         /** Enchantments carried on an expedition: only these can be researched. Value: translation key of the first item they were seen on. */
         public final Map<String, String> experienced = new LinkedHashMap<>();
-        /** Intel level (0..3) per structure id. */
-        public final Map<String, Integer> intel = new HashMap<>();
         public String mission = "";
         /** State of the open expedition (empty if none), so it can be taken up again after leaving the game. */
         public CompoundTag run = new CompoundTag();
@@ -125,7 +122,6 @@ public final class RogueData extends SavedData {
         d.rescue = n.getList("rescue", Tag.TAG_COMPOUND);
         d.labels = n.getList("labels", Tag.TAG_COMPOUND);
         d.runCounter = n.getLong("runCounter");
-        d.offerSeed = n.contains("offerSeed") ? n.getLong("offerSeed") : 1;
         if (n.contains("campaign")) {
             d.campaign = dev.deutschquest.campaign.CampaignState.load(n.getCompound("campaign"));
         }
@@ -153,10 +149,6 @@ public final class RogueData extends SavedData {
             CompoundTag ex = c.getCompound("experienced");
             for (String k : ex.getAllKeys()) {
                 r.experienced.put(k, ex.getString(k));
-            }
-            CompoundTag in = c.getCompound("intel");
-            for (String k : in.getAllKeys()) {
-                r.intel.put(k, in.getInt(k));
             }
             r.mission = c.getString("mission");
             r.run = c.getCompound("run");
@@ -200,7 +192,6 @@ public final class RogueData extends SavedData {
         n.put("rescue", rescue);
         n.put("labels", labels);
         n.putLong("runCounter", runCounter);
-        n.putLong("offerSeed", offerSeed);
         n.put("campaign", campaign.save());
         CompoundTag st = new CompoundTag();
         stations.forEach((k, v) -> st.putIntArray(k, new int[] {v.getX(), v.getY(), v.getZ()}));
@@ -224,9 +215,6 @@ public final class RogueData extends SavedData {
             CompoundTag ex = new CompoundTag();
             r.experienced.forEach(ex::putString);
             c.put("experienced", ex);
-            CompoundTag in = new CompoundTag();
-            r.intel.forEach(in::putInt);
-            c.put("intel", in);
             c.putString("mission", r.mission);
             c.put("run", r.run);
             c.putBoolean("starterGiven", r.starterGiven);

@@ -247,9 +247,6 @@ public final class Camp {
 
     /** A creature that lives in the camp by itself: not named, tamed, leashed, riding or trading, not persistent, and not the shopkeeper. */
     static boolean sweepable(net.minecraft.world.entity.Mob m) {
-        if (m.getTags().contains("dq_punish")) {
-            return true; // a tutoring monster left over from the old, non-roguelite game: named and persistent, but it does not belong in the camp
-        }
         return !m.getTags().contains(Shop.TAG) && !m.hasCustomName() && !m.isPersistenceRequired() && !m.isLeashed() && !m.isPassenger() && !m.isVehicle()
                 && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame());
     }

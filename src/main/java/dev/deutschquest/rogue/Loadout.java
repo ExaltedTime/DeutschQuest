@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import dev.deutschquest.Net;
 
-/** The camp's two containers: the stash (safe at all times) and the loadout (what goes on the next expedition). Both are saved when the window closes. */
+/** The loadout (what goes on the next expedition): a locked chest window whose slots are saved to the player's record when it closes. The camp's storage is the hall (see {@link Stash}). */
 public final class Loadout {
     private Loadout() {}
 
@@ -30,15 +30,6 @@ public final class Loadout {
             case 3 -> 18;
             case 4 -> 27;
             default -> 36;
-        };
-    }
-
-    public static int stashSlots(int tier) {
-        return switch (tier) {
-            case 1 -> 27;
-            case 2 -> 36;
-            case 3 -> 45;
-            default -> 54;
         };
     }
 
@@ -78,59 +69,6 @@ public final class Loadout {
         s.setHoverName(Component.literal("Gesperrt – wird mit dem Ausbau frei").withStyle(ChatFormatting.DARK_GRAY));
         return s;
     }
-
-    /** Adds a stack to the stash; what does not fit is returned. */
-    public static ItemStack addToStash(RogueData.Rec r, int tier, ItemStack in) {
-        SimpleContainer c = new SimpleContainer(Math.max(stashSlots(tier), highest(r.stash) + 1));
-        fromList(r.stash, c);
-        ItemStack left = c.addItem(in.copy());
-        r.stash = toList(c, c.getContainerSize());
-        return left;
-    }
-
-    private static int highest(ListTag l) {
-        int m = 0;
-        for (Tag t : l) {
-            m = Math.max(m, ((CompoundTag) t).getInt("Slot"));
-        }
-        return m;
-    }
-
-    /** How many of an item the stash holds. */
-    public static int countInStash(RogueData.Rec r, net.minecraft.world.item.Item item) {
-        int n = 0;
-        for (Tag t : r.stash) {
-            ItemStack s = ItemStack.of((CompoundTag) t);
-            if (s.is(item)) {
-                n += s.getCount();
-            }
-        }
-        return n;
-    }
-
-    /** Removes up to {@code n} of an item from the stash; returns how many were removed. */
-    public static int takeFromStash(RogueData.Rec r, net.minecraft.world.item.Item item, int n) {
-        ListTag out = new ListTag();
-        int need = n;
-        for (Tag t : r.stash) {
-            CompoundTag c = (CompoundTag) t;
-            ItemStack s = ItemStack.of(c);
-            if (need > 0 && s.is(item)) {
-                int take = Math.min(need, s.getCount());
-                s.shrink(take);
-                need -= take;
-            }
-            if (!s.isEmpty()) {
-                CompoundTag n2 = new CompoundTag();
-                n2.putInt("Slot", c.getInt("Slot"));
-                s.save(n2);
-                out.add(n2);
-            }
-        }
-        r.stash = out;
-        return n - need;
-    }
-
     // ------------------------------------------------------------------ windows
 
     /** A chest window whose slots from {@code usable} on are locked, saved to the record when it closes. */

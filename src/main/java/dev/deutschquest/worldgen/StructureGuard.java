@@ -286,11 +286,6 @@ public final class StructureGuard {
         }
     }
 
-    /** For tests: the numbers so far. */
-    public static int[] counters() {
-        return new int[] {KEPT.get(), OVERLAP.get(), ZONE.get(), OVERRIDE.get()};
-    }
-
     /** Kept structures remembered for a dimension (for tests and the log). */
     public static int remembered(ResourceKey<Level> dimension) {
         Ledger l = LEDGERS.get(dimension);

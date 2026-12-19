@@ -145,10 +145,6 @@ public final class Threats {
             return new Guard(type, count, health, damage, effects, attributes, equipment, nbt, n, drops, loot, abilities);
         }
 
-        public Guard withDrops(String d) {
-            return new Guard(type, count, health, damage, effects, attributes, equipment, nbt, name, d, loot, abilities);
-        }
-
         public Guard withCount(int c) {
             return new Guard(type, c, health, damage, effects, attributes, equipment, nbt, name, drops, loot, abilities);
         }

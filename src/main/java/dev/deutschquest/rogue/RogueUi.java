@@ -60,7 +60,7 @@ public final class RogueUi {
         Component fresh0 = fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu");
         Panel.Builder pb = Panel.of(Component.literal("Forschung"))
                 .sub(Ui.aqua(r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
-                .text(Ui.gray("Forschung hat zwei Zwecke. Einsatzaufklärung macht den nächsten Auftrag leichter (Kompass, Vorratskiste, leuchtendes Ziel). Verzauberungen erforschen zeigt Name und Wirkung der Verzauberungen, die du von Expeditionen mitbringst; unerforscht sind sie nur Glyphen, wirken aber trotzdem. Beides kostet Erfahrung und Zeit, nichts davon unterwegs. Die Aufträge selbst hängen am Kartentisch daneben."))
+                .text(Ui.gray("Forschung hat zwei Zwecke. Einsatzaufklärung verrät dir vor dem Aufbruch mehr über Ziel, Gegner, Gelände, Beute und Gefahr eines Auftrags (der Kompass ist immer dabei). Verzauberungen erforschen zeigt Name und Wirkung der Verzauberungen, die du von Expeditionen mitbringst; unerforscht sind sie nur Glyphen, wirken aber trotzdem. Beides kostet Erfahrung und Zeit, nichts davon unterwegs. Die Aufträge selbst hängen am Kartentisch daneben."))
                 .card(Ui.icon(Items.FILLED_MAP), Ui.white("Einsatzaufklärung"), Ui.aqua("Akten"),
                         Ui.gray("Werte die Akte zu einem Ziel aus. Jede Stufe kostet Erfahrungslevel und verrät mehr über den Einsatz; ohne gehst du eben mit weniger Information los."))
                 .card(Ui.icon(Items.WRITABLE_BOOK), Ui.white("Journal"), Ui.aqua("Lager"),
@@ -77,7 +77,7 @@ public final class RogueUi {
         final int testIndex = 5;
         Net.panel(p, pb.button("Schließen", 0).build(), i -> {
             switch (i) {
-                case 0 -> CampaignUi.openStudy(p, d, () -> openResearch(p, d));
+                case 0 -> CampaignUi.openFiles(p, d, () -> openResearch(p, d));
                 case 1 -> CampaignUi.openJournal(p, d);
                 case 2 -> Facilities.openBuild(p, d);
                 case 3 -> Enchants.open(p, d);
@@ -90,77 +90,7 @@ public final class RogueUi {
             }
         });
     }
-
-    private static void intelMenu(ServerPlayer p, RogueData d) {
-        RogueData.Rec r = d.of(p.getUUID());
-        List<Missions.Offer> offers = Missions.offers(p.server, d);
-        Panel.Builder b = Panel.of(Component.literal("Einsatzaufklärung"))
-                .sub(Ui.aqua("Stufe 1: Kompass  ·  2: Vorratskiste am Rückholstein  ·  3: Ziel leuchtet, Erfahrungsfläschchen als Zusatzbeute"))
-                .text(Ui.gray("Wähle eines der Ziele, die an der Einsatztafel hängen, lies seine Akte. Jede Stufe kostet Erfahrungslevel (2, 3, 4)."));
-        for (Missions.Offer o : offers) {
-            int lv = r.intel.getOrDefault(o.site(), 0);
-            b.card(Missions.iconOf(o), Ui.white(o.title()), Component.literal(Ui.stars(lv, 3)).withStyle(lv >= 3 ? ChatFormatting.GREEN : ChatFormatting.AQUA), lv < 3,
-                    Ui.gray(o.type().label + " · Stufe " + o.tier() + (lv >= 3 ? " · vollständig aufgeklärt" : "")));
-        }
-        b.button("Zurück", 0);
-        Net.panel(p, b.build(), i -> {
-            if (i >= 0 && i < offers.size()) {
-                dossier(p, d, offers.get(i));
-            } else if (i >= 0) {
-                openResearch(p, d);
-            }
-        });
-    }
-
-    private static void dossier(ServerPlayer p, RogueData d, Missions.Offer o) {
-        RogueData.Rec r = d.of(p.getUUID());
-        int level = r.intel.getOrDefault(o.site(), 0);
-        if (level >= 3) {
-            Ui.result(p, Component.literal("Schon vollständig").withStyle(ChatFormatting.GREEN), List.of(Ui.white("Die Aufklärung zu „" + o.title() + "“ ist vollständig.")), () -> intelMenu(p, d));
-            return;
-        }
-        final String site = o.site();
-        Research.buyIntel(p, o.title(), Research.intelLevels(level), () -> {
-            if (r.intel.getOrDefault(site, 0) == level) {
-                r.intel.put(site, Math.min(3, level + 1));
-                d.setDirty();
-                p.sendSystemMessage(Component.literal("✔ Aufklärung zu „" + o.title() + "“: Stufe " + Math.min(3, level + 1) + " von 3.").withStyle(ChatFormatting.GREEN));
-            }
-            intelMenu(p, d);
-        }, () -> intelMenu(p, d));
-    }
-
     // ------------------------------------------------------------------ board
-
-    public static void openBoard(ServerPlayer p, RogueData d) {
-        RogueData.Rec r = d.of(p.getUUID());
-        List<Missions.Offer> offers = Missions.offers(p.server, d);
-        Panel.Builder b = Panel.of(Component.literal("Einsatztafel"))
-                .sub(Ui.aqua("Lagerstufe " + d.tier));
-        if (offers.isEmpty()) {
-            b.text(Ui.gray("Zurzeit hängt kein Auftrag aus."));
-        } else {
-            b.text(Ui.gray("Drei Aufträge hängen aus. Nach jeder Expedition kommen neue."));
-        }
-        for (Missions.Offer o : offers) {
-            int lv = r.intel.getOrDefault(o.site(), 0);
-            b.card(Missions.iconOf(o), Ui.white(o.title()), Component.literal("Stufe " + o.tier()).withStyle(Ui.tierColor(o.tier())),
-                    Ui.yellow(o.type().label),
-                    Ui.gray("Aufklärung " + Ui.stars(lv, 3) + (o.mod().isBlank() ? "" : "  ·  " + Missions.modName(o.mod()))));
-        }
-        if (TestMode.on()) {
-            b.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Alle Aufträge"), Ui.yellow("Testmodus"), Ui.gray("Jedes Ziel von Minecraft, nicht nur die drei, die aushängen."));
-        }
-        b.button("Schließen", 0);
-        Net.panel(p, b.build(), i -> {
-            if (i >= 0 && i < offers.size()) {
-                detail(p, d, offers.get(i), () -> openBoard(p, d));
-            } else if (i == offers.size() && TestMode.on()) {
-                openAllMissions(p, d);
-            }
-        });
-    }
-
     /** Test mode: every mission target of the game in one list (33 structures), each with both kinds of job. */
     public static void openAllMissions(ServerPlayer p, RogueData d) {
         if (!TestMode.on()) {
@@ -180,55 +110,39 @@ public final class RogueUi {
             if (i >= 0 && i < all.size()) {
                 detail(p, d, all.get(i), () -> openAllMissions(p, d));
             } else if (i >= 0) {
-                openBoard(p, d);
+                TestMode.open(p, d);
             }
         });
     }
 
+    /** Test mode: one structure, with both kinds of job to pick from. */
     private static void detail(ServerPlayer p, RogueData d, Missions.Offer o, Runnable back) {
         RogueData.Rec r = d.of(p.getUUID());
-        int intel = r.intel.getOrDefault(o.site(), 0);
         int carried = r.loadout.size();
         int need = 1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0);
         Panel.Builder b = Panel.of(Component.literal(o.title()))
-                .sub(Component.literal((TestMode.on() ? "Stufe " : o.type().label + "  ·  Stufe ") + o.tier()).withStyle(Ui.tierColor(o.tier())));
-        if (TestMode.on()) {
-            b.text(Ui.white("Beute sichern: Öffne die Beutetruhe in der Mitte der Anlage (oder " + need + " Behälter darin). Jagdziel erlegen: Besiege das Ziel in der Mitte. Dann zurück zum Rückholstein."));
-        } else {
-            b.text(Ui.white(o.type() == Missions.Type.LOOT
-                    ? "Finde die Anlage und öffne " + need + (need == 1 ? " Behälter" : " Behälter") + " darin. Kehre dann zum Rückholstein zurück."
-                    : "Finde und besiege das Jagdziel in der Anlage. Kehre dann zum Rückholstein zurück."));
-        }
-        b.text(Ui.gray("Aufklärung " + Ui.stars(intel, 3) + (intel == 0 ? "  –  kein Kompass, du suchst die Anlage selbst." : intel == 1 ? "  –  Kompass zur Anlage." : intel == 2 ? "  –  Kompass und Vorratskiste am Rückholstein." : "  –  Kompass, Vorratskiste, das Ziel leuchtet.")));
+                .sub(Component.literal("Stufe " + o.tier()).withStyle(Ui.tierColor(o.tier())));
+        b.text(Ui.white("Beute sichern: Öffne die Beutetruhe in der Mitte der Anlage (oder " + need + " Behälter darin). Jagdziel erlegen: Besiege das Ziel in der Mitte. Dann zurück zum Rückholstein."));
+        b.text(Ui.gray("Dein Kompass zeigt zur Anlage."));
         b.text(carried == 0
                 ? Ui.red("Deine Ausrüstung ist leer: Du würdest ohne alles aufbrechen. Leg sie im Nebenraum der Lagerhalle bereit.")
                 : Ui.green("Du nimmst " + carried + " Gegenstände aus dem Ausrüstungsraum mit."));
         if (d.tier >= 3 && r.wolves > 0) {
             b.text(Ui.green(Math.min(r.wolves, Companions.cap(d)) + (Math.min(r.wolves, Companions.cap(d)) == 1 ? " Wolf begleitet" : " Wölfe begleiten") + " dich."));
         }
-        if (TestMode.on()) {
-            b.text(Ui.yellow("Testmodus: Es geht nichts verloren, und der Rückruf (Echo-Splitter) bringt dich sofort zurück."));
-        } else {
-            b.text(Ui.red("Wer stirbt, verliert alles Mitgenommene und alles Gefundene. Beute ist erst am Rückholstein sicher."));
-        }
-        if (TestMode.on()) { // in a test world both kinds of job can be picked for any target
-            b.button("Aufbrechen: Beute sichern", 1);
-            b.button("Aufbrechen: Jagdziel erlegen", 1);
-        } else {
-            b.button(carried == 0 ? "Trotzdem aufbrechen" : "Aufbrechen", carried == 0 ? 2 : 1);
-        }
+        b.text(Ui.yellow("Testmodus: Es geht nichts verloren, und der Rückruf (Echo-Splitter) bringt dich sofort zurück."));
+        b.button("Aufbrechen: Beute sichern", 1);
+        b.button("Aufbrechen: Jagdziel erlegen", 1);
         b.button("Zurück", 0);
-        boolean pick = TestMode.on();
         Net.panel(p, b.build(), i -> {
-            int go = pick ? 2 : 1;
-            if (i >= 0 && i < go) {
-                Missions.Offer chosen = pick ? new Missions.Offer(o.site(), o.title(), i == 0 ? Missions.Type.LOOT : Missions.Type.HUNT, o.tier(), o.mod()) : o;
+            if (i >= 0 && i < 2) {
+                Missions.Offer chosen = new Missions.Offer(o.site(), o.title(), i == 0 ? Missions.Type.LOOT : Missions.Type.HUNT, o.tier(), o.mod());
                 dev.deutschquest.Msg.actionbar(p, Component.literal("Die Expedition wird vorbereitet …").withStyle(ChatFormatting.AQUA));
                 String err = Missions.start(p, chosen);
                 if (err != null) {
                     Ui.result(p, Component.literal("Aufbruch nicht möglich").withStyle(ChatFormatting.RED), List.of(Ui.white(err)), back);
                 }
-            } else if (i == go) {
+            } else if (i == 2) {
                 back.run();
             }
         });

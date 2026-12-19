@@ -46,9 +46,6 @@ public class DeutschQuest {
     }
 
     private void setup(FMLCommonSetupEvent e) {
-        if (Settings.rogueRetireQuestBook) {
-            dev.deutschquest.rogue.Migration.retireQuestBook();
-        }
         if (Platform.isModLoaded("waystones") && Platform.isModLoaded("balm")) {
             dev.deutschquest.compat.WaystonesCompat.init();
         }

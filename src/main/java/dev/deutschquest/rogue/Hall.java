@@ -549,10 +549,6 @@ public final class Hall {
         return d.hallInterior != null && d.hallInterior.isInside(pos) && !isOriginal(d, pos);
     }
 
-    public static boolean mayBreak(RogueData d, BlockPos pos) {
-        return mayPlace(d, pos);
-    }
-
     public static boolean isOriginal(RogueData d, BlockPos pos) {
         return d.hallBarrels.contains(pos) || pos.equals(d.hallConnector) || pos.equals(d.hallTerminal) || pos.equals(d.stations.get(Camp.HALL));
     }

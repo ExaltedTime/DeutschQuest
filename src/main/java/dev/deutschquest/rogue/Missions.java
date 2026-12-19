@@ -35,7 +35,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -90,7 +89,6 @@ public final class Missions {
         public net.minecraft.world.level.ChunkPos startChunk;
         /** The structure (or the points of interest) is set down on land of any kind, not in its home biome: the places that do not belong where they stand. */
         public boolean anyTerrain;
-        public int intel;
         public int need;
         final Set<BlockPos> opened = new HashSet<>();
         public UUID target;
@@ -161,11 +159,6 @@ public final class Missions {
     public static boolean inRun(UUID id) {
         return RUNS.containsKey(id);
     }
-
-    public static boolean inRunDimension(net.minecraft.world.entity.Entity e) {
-        return Dims.isRun(e.level().dimension());
-    }
-
     // ------------------------------------------------------------------ the board
 
     private record Site(String id, String title, int tier, String mod) {}
@@ -227,40 +220,6 @@ public final class Missions {
         return Math.max(1, Math.min(4, base));
     }
 
-    /** The board: three jobs, one a tier easier than the camp, one level, one harder. New jobs appear after every expedition. */
-    public static List<Offer> offers(MinecraftServer server, RogueData d) {
-        List<Site> all = sites(server);
-        if (all.isEmpty()) {
-            return List.of();
-        }
-        Random rnd = new Random(d.offerSeed * 31 + 7);
-        List<Offer> out = new ArrayList<>();
-        Set<String> used = new HashSet<>();
-        int ct = Math.min(4, d.tier); // the danger tiers stop at 4, however far the camp has grown
-        for (int want : new int[] {Math.max(1, ct - 1), ct, Math.min(4, ct + 1)}) {
-            List<Site> pool = new ArrayList<>();
-            for (Site s : all) {
-                if (s.tier() == want && !used.contains(s.id())) {
-                    pool.add(s);
-                }
-            }
-            if (pool.isEmpty()) { // no site of that tier: the nearest one
-                for (Site s : all) {
-                    if (!used.contains(s.id()) && Math.abs(s.tier() - want) <= 1) {
-                        pool.add(s);
-                    }
-                }
-            }
-            if (pool.isEmpty()) {
-                continue;
-            }
-            Site s = pool.get(rnd.nextInt(pool.size()));
-            used.add(s.id());
-            out.add(new Offer(s.id(), s.title(), rnd.nextBoolean() ? Type.LOOT : Type.HUNT, Math.max(1, Math.min(4, s.tier())), s.mod()));
-        }
-        return out;
-    }
-
     /** The picture of a job on a menu card. */
     public static ItemStack iconOf(Offer o) {
         return new ItemStack(o.type() == Type.LOOT ? Items.CHEST : Items.IRON_SWORD);
@@ -317,7 +276,6 @@ public final class Missions {
         st.player = p.getUUID();
         st.key = runKey;
         st.offer = o;
-        st.intel = r.intel.getOrDefault(o.site(), 0);
         try {
             String err = prepare(arena, structure, st);
             if (err != null) {
@@ -362,9 +320,7 @@ public final class Missions {
         p.getFoodData().setFoodLevel(20);
         p.getFoodData().setSaturation(20f);
         p.removeAllEffects();
-        if (st.intel >= 1) {
-            giveCompass(p, st.key, st.center);
-        }
+        giveCompass(p, st.key, st.center);
         buildExtraction(arena, st);
         RUNS.put(p.getUUID(), st);
         persist(p, st);
@@ -379,7 +335,7 @@ public final class Missions {
         arrive(p);
         int wolves = Companions.bring(p, arena, st);
         Arrival.atDeparture(p, () -> later(p, 1, () -> brief(p, st))); // the briefing opens once the loading screen is gone
-        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}, {} guards, {} outside, {} wolves", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half, guards, wild, wolves);
+        DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {}, structure box {}, border {}, {} guards, {} outside, {} wolves", n, o.type(), o.site(), o.tier(), st.box, 2 * st.half, guards, wild, wolves);
         return null;
     }
 
@@ -691,22 +647,6 @@ public final class Missions {
             run.setBlock(c.offset(p[0], 0, p[1]), Blocks.POLISHED_BLACKSTONE_BRICK_WALL.defaultBlockState(), 2);
             run.setBlock(c.offset(p[0], 1, p[1]), Blocks.SOUL_LANTERN.defaultBlockState(), 2);
         }
-        if (st.intel >= 2) {
-            BlockPos cp = c.offset(3, 0, 0);
-            run.setBlock(cp, Blocks.CHEST.defaultBlockState(), 2);
-            if (run.getBlockEntity(cp) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
-                chest.setItem(0, new ItemStack(Items.BREAD, 8 + 4 * st.offer.tier()));
-                chest.setItem(1, new ItemStack(Items.GOLDEN_CARROT, 4));
-                chest.setItem(2, healing(2 + st.offer.tier() / 2));
-                chest.setItem(3, new ItemStack(Items.ARROW, 16));
-            }
-        }
-    }
-
-    private static ItemStack healing(int n) {
-        ItemStack s = new ItemStack(Items.POTION, n);
-        net.minecraft.world.item.alchemy.PotionUtils.setPotion(s, net.minecraft.world.item.alchemy.Potions.STRONG_HEALING);
-        return s;
     }
 
     private static void giveCompass(ServerPlayer p, ResourceKey<Level> key, BlockPos target) {
@@ -810,7 +750,7 @@ public final class Missions {
             }
         }
         b.text(Ui.gray(where));
-        b.text(Ui.gray(st.intel >= 1 || st.center == null ? "Dein Kompass zeigt zur Anlage." : "Ohne Aufklärung hast du keinen Kompass."));
+        b.text(Ui.gray(st.center == null ? "" : "Dein Kompass zeigt zur Anlage."));
         b.text(Ui.red("Wer stirbt, verliert alles, was er mitgenommen oder gefunden hat. Beute ist erst am Rückholstein sicher. Mit Rechtsklick auf den Stein siehst du, wie weit du bist."));
         b.button("Los", 1);
         dev.deutschquest.Net.panel(p, b.build(), i -> { });
@@ -865,9 +805,6 @@ public final class Missions {
         st.targetType = m.getType().getDescriptionId();
         m.setCustomName(Component.literal("Jagdziel: ").append(Component.translatable(st.targetType)).withStyle(ChatFormatting.DARK_RED));
         m.setCustomNameVisible(true);
-        if (st.intel >= 3) {
-            m.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
-        }
         m.addTag("dq_target");
         run.addFreshEntity(m);
         st.target = m.getUUID();
@@ -1208,7 +1145,6 @@ public final class Missions {
             }
         }
         r.mission = "";
-        d.offerSeed++;
         d.setDirty();
         ResourceKey<Level> runKey = st != null ? st.key : Dims.isRun(p.level().dimension()) ? p.level().dimension() : Dims.ARENA;
         ServerLevel arena = p.server.getLevel(runKey);
@@ -1264,9 +1200,6 @@ public final class Missions {
         out.add(new ItemStack(Items.EMERALD, (st.offer.type() == Type.HUNT ? 3 : 2) * t));
         if (st.offer.type() == Type.HUNT) {
             out.add(new ItemStack(Items.DIAMOND, t));
-        }
-        if (st.intel >= 3) {
-            out.add(new ItemStack(Items.EXPERIENCE_BOTTLE, 4 * t));
         }
         return out;
     }
@@ -1355,7 +1288,6 @@ public final class Missions {
         }
         t.putIntArray("start", new int[] {st.startChunk.x, st.startChunk.z});
         t.putDouble("half", st.half);
-        t.putInt("intel", st.intel);
         t.putInt("need", st.need);
         t.putBoolean("done", st.done);
         long[] opened = st.opened.stream().mapToLong(BlockPos::asLong).toArray();
@@ -1435,7 +1367,6 @@ public final class Missions {
             int[] sc = t.getIntArray("start");
             st.startChunk = new ChunkPos(sc[0], sc[1]);
             st.half = t.getDouble("half");
-            st.intel = t.getInt("intel");
             st.need = t.getInt("need");
             st.done = t.getBoolean("done");
             for (long l : t.getLongArray("opened")) {
@@ -1540,9 +1471,5 @@ public final class Missions {
         Map<UUID, String> m = new HashMap<>();
         RUNS.forEach((k, v) -> m.put(k, v.offer.code()));
         return m;
-    }
-
-    static Item itemOf(String id) {
-        return BuiltInRegistries.ITEM.get(new ResourceLocation(id));
     }
 }

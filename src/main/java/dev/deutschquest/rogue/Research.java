@@ -340,7 +340,7 @@ public final class Research {
 
     // ------------------------------------------------------------------ dossiers for experience instead of a question
 
-    /** What a step of intel costs in experience levels when no German question is asked: 2, then 3, 4 ... */
+    /** What a step of intel costs in experience levels: 2, then 3, 4 ... */
     public static int intelLevels(int step) {
         return 2 + Math.max(0, step);
     }

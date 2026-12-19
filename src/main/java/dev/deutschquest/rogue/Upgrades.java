@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.IItemHandlerModifiable;
 
 /**
@@ -226,16 +225,4 @@ final class Upgrades {
         return done;
     }
 
-    /** How many slots (all barrels together), for the menu. */
-    static int capacity(ServerLevel camp, RogueData d) {
-        int n = 0;
-        for (BlockPos p : Stash.blocks(camp, d)) {
-            BlockEntity be = camp.getBlockEntity(p);
-            if (be != null) {
-                IItemHandler h = be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, null).orElse(null);
-                n += h == null ? 0 : h.getSlots();
-            }
-        }
-        return n;
-    }
 }

@@ -46,11 +46,6 @@ public final class Msg {
         return "█".repeat(filled) + "░".repeat(width - filled);
     }
 
-    public static String mmss(long seconds) {
-        seconds = Math.max(0, seconds);
-        return String.format("%02d:%02d", seconds / 60, seconds % 60);
-    }
-
     public static String ago(long millis) {
         long s = Math.max(0, millis / 1000);
         if (s < 90) {

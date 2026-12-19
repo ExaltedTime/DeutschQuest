@@ -25,7 +25,6 @@ public final class DqConfig {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
 
         b.comment("The roguelite layer (camp, expeditions, research).").push("rogue");
-        bool(b, "retireQuestBook", Settings.rogueRetireQuestBook, "Move the old FTB quest chapters of the learning layer to the backup folder (once)", v -> Settings.rogueRetireQuestBook = v);
         bool(b, "enchantBrowserAll", Settings.enchantBrowserAll, "The enchantment catalogue in the research building shows every enchantment with its name and description from the start. Off = only what was researched is readable", v -> Settings.enchantBrowserAll = v);
         bool(b, "defaultGerman", Settings.defaultGerman, "Client: switch the game language to German the first time the game starts (once; later changes in Options stay)", v -> Settings.defaultGerman = v);
         bool(b, "customTitleScreen", Settings.customTitleScreen, "Client: show DeutschQuest's own main menu instead of the vanilla title screen", v -> Settings.customTitleScreen = v);
@@ -88,11 +87,6 @@ public final class DqConfig {
 
     private static void num(ForgeConfigSpec.Builder b, String path, int def, int min, int max, String comment, Consumer<Integer> set) {
         ForgeConfigSpec.IntValue v = b.comment(comment).defineInRange(path, Math.max(min, Math.min(max, def)), min, max);
-        SYNC.add(() -> set.accept(v.get()));
-    }
-
-    private static void dbl(ForgeConfigSpec.Builder b, String path, double def, double min, double max, String comment, Consumer<Double> set) {
-        ForgeConfigSpec.DoubleValue v = b.comment(comment).defineInRange(path, Math.max(min, Math.min(max, def)), min, max);
         SYNC.add(() -> set.accept(v.get()));
     }
 

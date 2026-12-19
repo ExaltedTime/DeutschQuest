@@ -1,11 +1,9 @@
 package dev.deutschquest.rogue;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.Set;
 import java.util.UUID;
 
 import dev.deutschquest.DeutschQuest;
@@ -879,12 +877,6 @@ final class Objectives {
             out.add(Component.literal(mark + label(o) + (o.optional ? "  · freiwillig" : "") + progress).withStyle(c));
         }
         return out;
-    }
-
-    static Set<String> keysOf(Missions.Run st) {
-        Set<String> s = new HashSet<>();
-        st.objectives.forEach(o -> s.add(o.type + ":" + o.key));
-        return s;
     }
 
     static void log(String what) {

@@ -86,11 +86,6 @@ public final class Recovery {
         return 1.10 + 0.07 * failures + 0.06 * campTierAtLoss;
     }
 
-    /** More enemies with each failure, up to a cap that keeps the server's work in bounds (the strength itself has no cap). */
-    public int extraGuards(int base) {
-        return Math.min(base + failures * 2, 28);
-    }
-
     public CompoundTag save() {
         CompoundTag n = new CompoundTag();
         n.putString("id", id);

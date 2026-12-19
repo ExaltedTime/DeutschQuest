@@ -7,7 +7,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import dev.deutschquest.DeutschQuest;
@@ -20,12 +19,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 /**
- * Enchantment research. Every enchantment works from the start, but its name and description are hidden (a glitching glyph font on the client) until the player
- * has carried it on an expedition and then described, in mostly correct German, what it does. The true descriptions live in rogue/enchants.tsv; for enchantments
- * of other mods the mod's own description text is used when it has one.
+ * Enchantment names. Every enchantment works from the start, but its name and description are hidden (a glitching glyph font on the client) until it has been
+ * researched (see {@link Research}). The true descriptions live in rogue/enchants.tsv; for enchantments of other mods the mod's own description text is used when it has one.
  */
 public final class Enchants {
-    public record Info(String id, String name, String description, List<String> keywords) {}
+    public record Info(String id, String name, String description) {}
 
     private static final Map<String, Info> TABLE = new LinkedHashMap<>();
     private static boolean loaded;
@@ -48,8 +46,8 @@ public final class Enchants {
                     continue;
                 }
                 String[] f = line.split("\\|", -1);
-                if (f.length >= 4) {
-                    TABLE.put(f[0].strip(), new Info(f[0].strip(), f[1].strip(), f[2].strip(), List.of(f[3].strip().split(","))));
+                if (f.length >= 3) {
+                    TABLE.put(f[0].strip(), new Info(f[0].strip(), f[1].strip(), f[2].strip()));
                 }
             }
         } catch (java.io.IOException e) {
@@ -79,13 +77,7 @@ public final class Enchants {
             return null;
         }
         String text = lang.getOrDefault(key);
-        List<String> kw = new ArrayList<>();
-        for (String w : text.split("[^\\p{L}]+")) {
-            if (w.length() >= 5 && kw.size() < 6) {
-                kw.add(w.toLowerCase(Locale.ROOT));
-            }
-        }
-        return new Info(id, name(id), text, kw);
+        return new Info(id, name(id), text);
     }
 
     public static String name(String id) {

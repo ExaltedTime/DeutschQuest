@@ -33,8 +33,6 @@ public final class Settings {
     /** Also take a census 25 seconds after leaving a world (client), to see whether the world was really released. */
     public static boolean memoryWatchAfterLeaving = true;
 
-    /** The old FTB quest chapters are moved to the backup folder once (the camp and the research table replace them). */
-    public static boolean rogueRetireQuestBook = true;
     /** The enchantment catalogue in the research building shows every enchantment with name and description from the start. Off by default: only what was researched is readable (test mode shows everything). */
     public static boolean enchantBrowserAll = false;
     /** Test mode: no costs and no losses, every mission can be chosen. Not a setting: it is on only in a world that was created in creative mode (see rogue.TestMode) and is set when the server starts. */

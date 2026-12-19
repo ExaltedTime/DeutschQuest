@@ -1,7 +1,6 @@
 package dev.deutschquest;
 
 import java.nio.file.Path;
-import java.util.List;
 
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
@@ -23,15 +22,5 @@ public final class Platform {
             return id;
         }
         return ModList.get().getModContainerById(id).map(c -> c.getModInfo().getDisplayName()).orElse(id);
-    }
-
-    public static List<String> allModIds() {
-        return ModList.get().getMods().stream().map(m -> m.getModId()).toList();
-    }
-
-    /** Resolves a path inside a mod's jar, or null. */
-    public static Path modPath(String id) {
-        var f = ModList.get().getModFileById(id);
-        return f == null ? null : f.getFile().getSecureJar().getRootPath();
     }
 }

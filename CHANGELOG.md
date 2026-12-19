@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.2.1 – clean-up (no new features)
+Result of `docs/AUDIT_CODE_8.2.md`. About 800 lines are gone; what a player sees is the same except where noted.
+- **Removed what nobody called:** 14 unused methods, the old per-player stash functions of `Loadout`, ten unused imports.
+- **Old board and old intel removed:** the three-job board (`Missions.offers`, `RogueUi.openBoard`, `intelMenu`) and the per-structure intel levels were left over from before the campaign and could not be reached in normal play. With them go
+  the **supply chest at the Rückholstein, the glowing hunt target and the bonus experience bottles**, which only that old intel could switch on, so no real expedition ever had them. Every expedition gets the compass (as the lead expeditions always did).
+  The operator command `/deutsch rogue go` is gone (use `rogue start <structure>`); `rogue ui board` opens the map. Old saves keep working: the old intel values are ignored.
+- **Correction to 8.2.0:** the research panel and the docs said intel gives "compass, supply chest, glowing target". For real expeditions intel never did that; it reveals fields of the briefing (target, enemies, ground, loot, danger). Texts corrected.
+- **German-learning leftovers removed:** the keywords column of `enchants.tsv` (and `Enchants.Info.keywords`), the quest-book migration and its setting `retireQuestBook`, the `dq_punish` sweep; "study" became "evaluate a file" in code and comments.
+- Checked: unit tests 97/0, self-test 163/0.
+
 ## 8.2.0 – the picture code is its own mod, loading around expeditions, a beam at the extraction stone, no Wissen
 - **Folder Images is a separate mod now** (`folderimages-1.0.0.jar`, source in `folderimages/`, own Gradle build; client-only and optional). DeutschQuest works without it. **Set the folder again** in `config/folderimages-client.toml`
   (`imageFolder`, `imageFit`); the old `[rogue]` settings are no longer read. DeutschQuest reaches it by reflection, so it has no dependency.
