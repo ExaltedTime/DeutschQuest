@@ -5,7 +5,8 @@ Lean mode (agreed with the user): make the code change, `./gradlew compileJava -
 ## Build
 - Compile check: `./gradlew compileJava --no-daemon -q`
 - Full: `./gradlew test build --no-daemon -q` (about 3 min; run in background, wait for an `EXIT` line in the output file)
-- Release zip holds only the jar: `cd /home/user/deutschquest/out && zip -q -j deutschquest-<ver>.zip /home/user/dq-repo/build/libs/deutschquest-<ver>.jar`
+- Release zip holds the jar of DeutschQuest and, since 8.2.0, `folderimages-1.0.0.jar` (built with `./gradlew -p folderimages build`): `cd /home/user/deutschquest/out && zip -q -j deutschquest-<ver>.zip /home/user/dq-repo/build/libs/deutschquest-<ver>.jar /home/user/dq-repo/folderimages/build/libs/folderimages-1.0.0.jar`
+- **Every release updates `docs/FEATURES.md`** (the living description of every feature and the ideal playthrough) in the same commit as the CHANGELOG entry; see its last section.
 - Commits end with the two trailer lines from the session; no PR unless asked.
 
 ## Camp layout (version 11, `rogue/Camp.java`, `Hall.java`, `Market.java`)

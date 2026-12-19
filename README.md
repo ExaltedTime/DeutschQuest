@@ -35,6 +35,7 @@ The mod makes no network calls and has no AI or voice features. Players never ne
 | [docs/CAMPAIGN.md](docs/CAMPAIGN.md) | The lead system: families, flags, tiers 1–3 |
 | [docs/ENCHANTMENTS.md](docs/ENCHANTMENTS.md) | The effects of the enchantments of the pack (reference catalogue) |
 | [docs/BOOKS.md](docs/BOOKS.md) | Enchanted-book art |
+| [docs/FEATURES.md](docs/FEATURES.md) | **Every feature and an ideal playthrough** (kept up to date with every release) |
 | [docs/IMAGES.md](docs/IMAGES.md) | Your own pictures (the separate mod Folder Images) for the loading, title, menu and world-loading screens |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `settings.toml`, key bindings, commands |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | Waystones, the structure guard, No Structure Overlap |

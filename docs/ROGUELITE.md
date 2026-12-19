@@ -158,7 +158,7 @@ The library workshop makes research faster (level 1: 25 % less time, level 2: ha
 The German-learning layer is gone: pop-up questions, minigames, punishment monsters, bonus questions, progress gates, the Akademie ruins and their people, scenarios, vocabulary and grammar data, story entries (Fundstücke), the FTB quest chapters, the Aufgabenstempel, Jade tooltips with German words, the German crosshair label. It is in the git history (branch `archive/learning-layer-7.4.0`, the last commit that has all of it).
 
 * Waystones teleport normally in the camp and are blocked on expeditions. Corail Tombstone is not involved because death on an expedition is handled by this mod.
-* The first start after the update moves the old FTB quest chapters to `config/deutschquest/backup_pre_roguelite/` (setting `[rogue] retireQuestBook`).
+* The first start after the 8.0.0 update moved the old FTB quest chapters to `config/deutschquest/backup_pre_roguelite/`. That migration was removed in 8.2.1; a world that skipped 8.0.0 to 8.2.0 keeps its old quest chapters.
 * Old worlds: the saved learning data is ignored (the bestiary entries stay); the Akademie ruins that already stand are just buildings, and their people are ordinary villagers.
 
 ## Settings and commands
