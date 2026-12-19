@@ -611,6 +611,26 @@ public final class RogueSelfTest {
         r.known.clear();
         r.experienced.clear();
         Stash.take(p.server, Items.ENCHANTED_BOOK, 1000);
+        // the catalogue in the research building
+        var mods = EnchantBrowser.byMod();
+        check(!mods.isEmpty() && mods.keySet().iterator().next().equals("minecraft") && mods.get("minecraft").contains("minecraft:sharpness"), "the catalogue lists Minecraft first (" + mods.size() + " sources)");
+        int total = mods.values().stream().mapToInt(java.util.List::size).sum();
+        check(total == net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT.keySet().size(), "the catalogue holds every registered enchantment (" + total + ")");
+        boolean allBefore = dev.deutschquest.Settings.enchantBrowserAll;
+        dev.deutschquest.Settings.enchantBrowserAll = false;
+        if (!TestMode.on()) {
+            check(!EnchantBrowser.visible(r, "minecraft:sharpness"), "an unresearched enchantment stays hidden in the catalogue");
+            r.known.add("minecraft:sharpness");
+            check(EnchantBrowser.visible(r, "minecraft:sharpness") && EnchantBrowser.listOf(r, "minecraft").get(0).equals("minecraft:sharpness"), "a researched enchantment is readable and listed first");
+        }
+        dev.deutschquest.Settings.enchantBrowserAll = true;
+        check(EnchantBrowser.visible(r, "minecraft:mending"), "the config option opens the whole catalogue");
+        dev.deutschquest.Settings.enchantBrowserAll = allBefore;
+        EnchantBrowser.open(p, d);
+        EnchantBrowser.openMod(p, d, "minecraft", 0);
+        EnchantBrowser.openMod(p, d, "minecraft", 99);
+        check(true, "the catalogue screens open without an error");
+        r.known.clear();
         dev.deutschquest.Settings.germanResearch = germanBefore;
     }
 

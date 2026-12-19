@@ -143,7 +143,7 @@ public final class Research {
         return Component.literal("xxxxxxxxxx xxx").withStyle(net.minecraft.network.chat.Style.EMPTY.withFont(new ResourceLocation("minecraft", "alt")).withObfuscated(true).withColor(ChatFormatting.DARK_PURPLE));
     }
 
-    private static String time(int ticks) {
+    static String time(int ticks) {
         int s = Math.max(0, (ticks + 19) / 20);
         return s >= 60 ? (s / 60) + " min" + (s % 60 == 0 ? "" : " " + (s % 60) + " s") : s + " s";
     }
@@ -204,6 +204,20 @@ public final class Research {
             }
         }
         return null;
+    }
+
+    static void openDetail(ServerPlayer p, RogueData d, String id) {
+        detail(p, d, id);
+    }
+
+    /** One line for the catalogue: what researching this enchantment costs. */
+    static String costLine(String id) {
+        Cost c = cost(id);
+        StringBuilder sb = new StringBuilder(c.levels() + " Erfahrungslevel, " + time(c.ticks()));
+        for (Need n : c.needs()) {
+            sb.append(", ").append(n.n()).append(" × ").append(new ItemStack(n.item()).getHoverName().getString());
+        }
+        return sb.toString();
     }
 
     private static void detail(ServerPlayer p, RogueData d, String id) {

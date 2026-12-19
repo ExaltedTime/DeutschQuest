@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.1.0 – enchantment catalogue in the research building
+- The research table has a new entry, **Verzauberungskatalog**: every registered enchantment, sorted by mod (Minecraft first), 12 per page. Each entry shows rarity, maximum level and whether it is a curse or only found as loot.
+- **Spoiler rule:** only researched enchantments show their name and German description; the rest appear as glyphs with rarity and the research cost (levels, time, materials). From the detail page of a hidden enchantment that was brought home you can start the research ("Erforschen"). The test mode and the new setting `[rogue] enchantBrowserAll = true` show everything.
+- Checked: unit tests 275/0; in-game self-test 158/0 (new checks: all registered enchantments listed, hiding and the config option, panels open); screenshots of the mod list, the Minecraft page and a hidden detail page in a test client without Better Nether, BCLib and WunderLib (541 instead of 543 entries).
+- Not run: a researched (readable) entry on screen, the "Erforschen" button, the pages of other mods, a full expedition.
+
 ## 7.0.4 – Better Nether
 - Better Nether registers two enchantments that the catalogue missed (Obsidian Breaker, Ruby's Fire); the catalogue now has **543** entries. They were read from the mod's jar (language file and bytecode), not dumped in game: BCLib's world patcher stalls the test client.
 - Species 4.1 matches the file in the pack. Piglet Structures 2.972 needs the mod "Piglet" and was not loaded (it has no enchantment texts); 1.455 was loaded.

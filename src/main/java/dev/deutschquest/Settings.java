@@ -109,6 +109,8 @@ public final class Settings {
     public static boolean classicFeatures = false;
     /** The camp's research asks German questions again (dossier questions, describing enchantments in German, the language model, the Prüfstand). Off by default: research is done with a sample, experience, time and materials instead. */
     public static boolean germanResearch = false;
+    /** The enchantment catalogue in the research building shows every enchantment with name and description from the start. Off by default: only what was researched is readable (test mode shows everything). */
+    public static boolean enchantBrowserAll = false;
     /** Test mode: no costs and no losses, every mission can be chosen. Not a setting: it is on only in a world that was created in creative mode (see rogue.TestMode) and is set when the server starts. */
     public static boolean testMode = false;
     /** Client: DeutschQuest's own main menu instead of the vanilla title screen. */

@@ -77,7 +77,9 @@ public final class RogueUi {
                         Ui.gray("Schmiede, Alchemielabor und Bibliothek: Sie ziehen ein, wenn du die Menschen dafür gefunden hast."))
                 .card(Ui.icon(Items.ENCHANTED_BOOK), Ui.white("Verzauberungen erforschen"), !r.researching.isEmpty() ? (d.of(p.getUUID()).researchReady <= p.server.overworld().getGameTime() ? Ui.green("fertig") : Ui.yellow("läuft")) : fresh0,
                         Ui.gray(german ? "Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."
-                                : "Erforsche eine Verzauberung, die du von einer Expedition mitgebracht hast: mit einer Probe, Erfahrung, Zeit und bei seltenen auch Material."));
+                                : "Erforsche eine Verzauberung, die du von einer Expedition mitgebracht hast: mit einer Probe, Erfahrung, Zeit und bei seltenen auch Material."))
+                .card(Ui.icon(Items.BOOKSHELF), Ui.white("Verzauberungskatalog"), Ui.aqua("Nachschlagen"),
+                        Ui.gray("Alle Verzauberungen deiner Mods, nach Mod geordnet. Erforschtes steht mit Beschreibung da, der Rest bleibt verborgen."));
         if (german) {
             pb.card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
                     Ui.gray("Die KI beurteilt deine Beschreibungen. Hier richtest du sie ein und testest sie."));
@@ -85,15 +87,16 @@ public final class RogueUi {
         if (TestMode.on()) {
             pb.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), Ui.green("an"), Ui.gray("Die Preise sind die echten, aber alles geht auch ohne Mittel und kostet dann nichts; nichts geht verloren, jeder Auftrag wählbar."));
         }
-        final int testIndex = german ? 5 : 4;
+        final int testIndex = german ? 6 : 5;
         Net.panel(p, pb.button("Schließen", 0).build(), i -> {
             switch (i) {
                 case 0 -> CampaignUi.openStudy(p, d, () -> openResearch(p, d));
                 case 1 -> CampaignUi.openJournal(p, d);
                 case 2 -> Facilities.openBuild(p, d);
                 case 3 -> Enchants.open(p, d);
+                case 4 -> EnchantBrowser.open(p, d);
                 default -> {
-                    if (german && i == 4) {
+                    if (german && i == 5) {
                         AiSetup.open(p, () -> openResearch(p, d));
                     } else if (i == testIndex && TestMode.on()) {
                         TestMode.open(p, d);
