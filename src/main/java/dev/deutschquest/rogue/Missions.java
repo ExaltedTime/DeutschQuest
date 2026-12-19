@@ -623,6 +623,11 @@ public final class Missions {
         Dims.border(arena, st.center.getX() + 0.5, st.center.getZ() + 0.5, 2 * st.half);
         arena.getChunk(st.center.getX() >> 4, st.center.getZ() >> 4); // generates the middle of the structure, so the target has ground
         settle(arena, st);
+        try {
+            Paintings.hang(arena, st.box, 10, rnd);
+        } catch (RuntimeException e) {
+            DeutschQuest.LOGGER.warn("[rogue] could not hang pictures in {}: {}", st.offer.site(), e.toString());
+        }
         if (!spawnPoint(arena, st)) {
             return "Kein sicherer Landeplatz gefunden. Versuche es noch einmal.";
         }

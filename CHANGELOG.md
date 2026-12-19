@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.2.0 – paintings
+- Paintings now hang on the inside walls of the camp's buildings and of the generated mission structures (`Paintings`: a roofed floor tile with a solid wall behind it; the game picks the largest picture that fits; up to 5 per camp building, 10 per structure, with space between them).
+- The camp layout version is 9, so existing camps are built once more on the next visit (the hall's goods are kept, as with earlier layout versions) and get their paintings.
+- Checked: unit tests 275/0, self-test 163/0 (it counts 2 paintings in the test camp). Not run: a look at the pictures in a client, and no mission structure was entered to see its paintings.
+
 ## 7.1.0 – enchantment catalogue in the research building
 - The research table has a new entry, **Verzauberungskatalog**: every registered enchantment, sorted by mod (Minecraft first), 12 per page. Each entry shows rarity, maximum level and whether it is a curse or only found as loot.
 - **Spoiler rule:** only researched enchantments show their name and German description; the rest appear as glyphs with rarity and the research cost (levels, time, materials). From the detail page of a hidden enchantment that was brought home you can start the research ("Erforschen"). The test mode and the new setting `[rogue] enchantBrowserAll = true` show everything.

@@ -637,6 +637,8 @@ public final class RogueSelfTest {
     /** Every workshop, once built, stands in the camp with its station block registered, named, captioned and routed to a menu. */
     private static void facilities(ServerPlayer p, RogueData d) {
         var camp = Camp.level(p.server);
+        int pictures = camp.getEntitiesOfClass(net.minecraft.world.entity.decoration.Painting.class, new net.minecraft.world.phys.AABB(-60, Camp.GROUND, -60, 60, Camp.GROUND + 20, 60)).size();
+        check(pictures > 0, "the camp's buildings have paintings on their inside walls (" + pictures + ")");
         for (String f : Facilities.ALL) {
             if (Facilities.isStall(f)) {
                 continue;
