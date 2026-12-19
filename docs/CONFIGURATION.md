@@ -2,13 +2,11 @@
 
 ## settings.toml (edit in game with the Configured mod)
 
-The settings are a normal Forge config file, `config/deutschquest/settings.toml`, grouped in sections (`[llm]`, `[questions]`, `[world]`, `[punish]`, `[structureGuard]`, `[diagnostics]`).
+The settings are a normal Forge config file, `config/deutschquest/settings.toml`, grouped in sections (`[questions]`, `[world]`, `[punish]`, `[structureGuard]`, `[diagnostics]`).
 With the **Configured** mod installed (user-installed, optional) they can be changed in game: Mods > DeutschQuest > Config. Changes made to the file or in that screen apply at once; the language-model backend is rebuilt on the next use.
 An old `settings.json` is imported once on the first start and renamed to `settings.json.imported`.
 Section `[rogue]`: `cleanBreak` (back up and reset learning progress once, default on) and `retireQuestBook` (move the old FTB chapters aside once, default on). Also `classicFeatures` (the original DeutschQuest features, default off), `germanResearch` (the camp's research asks German questions again; default off, research then costs a sample, experience levels, time and materials), `enchantBrowserAll` (the research building's enchantment catalogue shows names and descriptions of all enchantments, not only researched ones; default off), `defaultGerman` (client: switch the game language to German once at the first start; default on), `customTitleScreen` (DeutschQuest's own main menu, default on), `testMode` (creative mode, free upgrades, nothing lost; default off) and `lockStorageRecipes` (take the crafting recipes of Tom's Storage crafting/wireless terminals and Sophisticated Storage tier/stack upgrades out of the game so the camp hands them out; default on, needs a restart or `/reload`).
-The table below uses the old flat key names; in the file the key sits in its section (`llmEnabled` is now `[llm] backend`, `llmModel` is `[llm] model`, `punishLevel` is `[punish] level`, and so on, see the comments in the file).
-
-`[llm] backend` chooses who judges free-text answers: `OFF` (rules only, default), `CLOUD` (Groq; the key is read from `GROQ_API_KEY` or `config/deutschquest/groq.key`, never from this file), `LOCAL` (an OpenAI-compatible server on this machine, `localUrl`, for example Ollama) or `TEST` (a built-in offline stand-in; it needs nothing and does not grade German, it only checks word overlap).
+The table below uses the old flat key names; in the file the key sits in its section (`punishLevel` is `[punish] level`, and so on, see the comments in the file).
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -21,13 +19,8 @@ The table below uses the old flat key names; in the file the key sits in its sec
 | `fishingQuestions` | `true` | A biting fish asks a question. (Switched off automatically if the bite flag cannot be read; see ARCHITECTURE.) |
 | `waystoneQuestions` | `true` | Waystones teleports need a right answer. |
 | `emergencyCooldownSeconds` | `900` | Minimum time between two near-death emergency questions. |
-| `llmEnabled` | `false` | Old name of `[llm] backend`: `true` meant `CLOUD`. |
-| `llmModel` | `openai/gpt-oss-20b` | Model for feedback. |
-| `llmHoursToExhaust` | `5.0` | The daily token allowance is spread over this many hours of active play. |
 | `crossWorldProfile` | `true` | Keeps each player's cards, skill model and study preferences in `config/deutschquest/profile/` and merges them into every world on login, so a new world does not start from zero. See FEATURES.md. |
 | `inhabitants` | `true` | People and pets live at the nine sites and offer scenarios, stories and questions. See INHABITANTS.md. |
-| `voiceUpload` | `false` | Allows speech-to-text in the writing screen (also needs `llmEnabled`); each player must opt in too. See VOICE.md. |
-| `llmDailyTokens` / `llmDailyRequests` | `160000` / `800` | Hard daily caps of the quota ledger. |
 | `adaptiveSelection` | `true` | Choose the next question with the adaptive model (weakness, review urgency, transfer gap, novelty) instead of at random. |
 | `structureBooks` | `true` | Vanilla structure chests may contain a Fundstück book. |
 | `structureBookChance` | `0.35` | Chance per generated chest. |
@@ -111,3 +104,5 @@ the formats are in [CONTENT.md](CONTENT.md).
 |---|---|
 | `-Ddq.test=true` | Registers the test commands and runs the quest id check at server start |
 | `-Ddeutschquest.selftest=true` | Spawns every tutoring-monster candidate once at start and logs how many worked |
+
+There are no AI or voice settings: since 7.3.0 the mod has no language model, no key and no recording.

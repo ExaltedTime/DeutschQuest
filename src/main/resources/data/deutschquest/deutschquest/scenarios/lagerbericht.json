@@ -122,7 +122,7 @@
     "register",
     "evidence"
    ],
-   "fallback": "Ihr Schreiben wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Verzeichnis und der förmliche Ton."
+   "fallback": "Ihr Schreiben wurde geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Verzeichnis und der förmliche Ton."
   },
   {
    "id": "abschluss",

@@ -1,5 +1,7 @@
 # Roadmap: from vocabulary quizzes to a German-language RPG
 
+> **Since 7.3.0 the mod has no language model and no voice recording** (the Groq gateway, push-to-talk transcription, the key screen and the Prüfstand were removed). Passages below that describe them are history; the keyword rubric judges written answers, and the listening exercise is read aloud locally.
+
 Source: the *DeutschQuest Development Plan* (PDF, 1 December 2026; milestones M0–M6, Groq integration, adaptive learning, B2/C1 progression, content-mod interoperability). This file tracks how far
 the repository has got and records the decisions made while reading the plan. The plan itself is a planning document; its numbers are starting values.
 

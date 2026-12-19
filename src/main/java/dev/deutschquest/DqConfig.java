@@ -17,12 +17,10 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
  * The settings as a Forge config file (config/deutschquest/settings.toml), so the Configured mod can show and edit them in game.
  * {@link Settings} keeps the current values as plain fields; this class defines each entry (the defaults come from those fields, after an old
  * settings.json has been read once) and copies the file's values over them whenever the file is loaded or changed.
- * The API key is deliberately not here: it stays in the environment or in groq.key, so it never lands in a file that is shown on a screen.
  */
 public final class DqConfig {
     private static final List<Runnable> SYNC = new ArrayList<>();
     private static ForgeConfigSpec spec;
-    private static ForgeConfigSpec.ConfigValue<String> backendValue;
 
     private DqConfig() {}
 
@@ -30,17 +28,6 @@ public final class DqConfig {
     public static void register() {
         Settings.loadLegacy();
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
-
-        b.comment("Language model that judges free-text answers (research, scenarios).").push("llm");
-        backendValue = str(b, "backend", Settings.llmBackend, "OFF = rules only, CLOUD = Groq (key in GROQ_API_KEY or config/deutschquest/groq.key), LOCAL = an OpenAI-compatible server on this machine, TEST = built-in offline stand-in",
-                List.of("OFF", "CLOUD", "LOCAL", "TEST"), v -> Settings.llmBackend = v);
-        str(b, "model", Settings.llmModel, "Model name sent to the backend", null, v -> Settings.llmModel = v);
-        str(b, "localUrl", Settings.llmBaseUrl, "Base URL of the LOCAL backend, e.g. http://localhost:11434/v1 for Ollama", null, v -> Settings.llmBaseUrl = v);
-        dbl(b, "hoursToExhaust", Settings.llmHoursToExhaust, 0.5, 100, "The daily token allowance is spread over this many hours of active play", v -> Settings.llmHoursToExhaust = v);
-        num(b, "dailyTokens", Settings.llmDailyTokens, 0, 100_000_000, "Daily token allowance (CLOUD)", v -> Settings.llmDailyTokens = v);
-        num(b, "dailyRequests", Settings.llmDailyRequests, 0, 1_000_000, "Daily request allowance (CLOUD)", v -> Settings.llmDailyRequests = v);
-        bool(b, "voiceUpload", Settings.voiceUpload, "Allow speech-to-text (each player must also opt in)", v -> Settings.voiceUpload = v);
-        b.pop();
 
         b.comment("Questions and pop-ups outside missions.").push("questions");
         num(b, "minigameMinMinutes", Settings.minigameMinMinutes, 1, 600, "A minigame pops up every so many minutes of play (random between min and max)", v -> Settings.minigameMinMinutes = v);
@@ -111,7 +98,6 @@ public final class DqConfig {
             r.run();
         }
         Settings.waystoneQuestions = false; // waystones teleport normally; the question feature is retired
-        Settings.llmEnabled = !"OFF".equals(Settings.llmBackend);
         Settings.minigameMinMinutes = Math.max(1, Settings.minigameMinMinutes);
         Settings.minigameMaxMinutes = Math.max(Settings.minigameMinMinutes, Settings.minigameMaxMinutes);
         Path old = Settings.legacyFile();
@@ -137,7 +123,6 @@ public final class DqConfig {
         public void onReload(ModConfigEvent.Reloading e) {
             if (e.getConfig().getSpec() == spec) {
                 sync();
-                LlmService.shutdown(); // rebuilt with the new backend on the next use
             }
         }
     }
@@ -156,21 +141,6 @@ public final class DqConfig {
     private static void dbl(ForgeConfigSpec.Builder b, String path, double def, double min, double max, String comment, Consumer<Double> set) {
         ForgeConfigSpec.DoubleValue v = b.comment(comment).defineInRange(path, Math.max(min, Math.min(max, def)), min, max);
         SYNC.add(() -> set.accept(v.get()));
-    }
-
-    /** Picks the language-model backend from the in-game menu and writes it to settings.toml. */
-    public static void setBackend(String backend) {
-        Settings.llmBackend = backend;
-        Settings.llmEnabled = !"OFF".equals(backend);
-        LlmService.shutdown();
-        try {
-            if (backendValue != null) {
-                backendValue.set(backend);
-                backendValue.save();
-            }
-        } catch (RuntimeException e) {
-            DeutschQuest.LOGGER.warn("Could not save llm.backend to settings.toml: {}", e.toString());
-        }
     }
 
     private static ForgeConfigSpec.ConfigValue<String> str(ForgeConfigSpec.Builder b, String path, String def, String comment, List<String> allowed, Consumer<String> set) {

@@ -96,7 +96,7 @@
     "evidence",
     "alternatives"
    ],
-   "fallback": "Ihre Begründung wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Bericht und der Ton. Die Qualität Ihrer Argumente kann nur das Sprachmodell einschätzen."
+   "fallback": "Ihre Begründung wurde geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Bericht und der Ton. Die Qualität Ihrer Argumente kann nur das Sprachmodell einschätzen."
   },
   {
    "id": "hagel",
@@ -147,7 +147,7 @@
     "register",
     "consistency"
    ],
-   "fallback": "Ihre Meldung wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahl der Ladungen und der Ton. Passiv und Nominalisierung beurteilt nur das Sprachmodell zuverlässig."
+   "fallback": "Ihre Meldung wurde geprüft: Länge, Nebensätze, Verbindungswörter, die Zahl der Ladungen und der Ton. Passiv und Nominalisierung beurteilt nur das Sprachmodell zuverlässig."
   },
   {
    "id": "abschluss",

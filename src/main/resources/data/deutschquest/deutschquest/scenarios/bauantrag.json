@@ -98,7 +98,7 @@
     "register",
     "consistency"
    ],
-   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Passiv und Nominalisierung beurteilt nur das Sprachmodell zuverlässig."
+   "fallback": "Ihr Text wurde geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Passiv und Nominalisierung beurteilt nur das Sprachmodell zuverlässig."
   },
   {
    "id": "aenderung",
@@ -130,7 +130,7 @@
     "register",
     "consistency"
    ],
-   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die präpositionalen Ausdrücke beurteilt nur das Sprachmodell zuverlässig."
+   "fallback": "Ihr Text wurde geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die präpositionalen Ausdrücke beurteilt nur das Sprachmodell zuverlässig."
   },
   {
    "id": "abschluss",

@@ -140,8 +140,8 @@ Every find goes into the **notebook** (a button against the inventory panel, pla
 ## Scenarios (long tasks)
 
 Longer C1 tasks with stages (read or listen, decide, write, an event, a resolution). Start them by talking to the inhabitants of the ruins (see [INHABITANTS.md](INHABITANTS.md)), from K > *Szenarien* (which says who offers each), at the lectern in the Lesehalle (*Der Rat der Grenzstadt*) or with the stamp on a chest (*Der Lagerbericht*, built from what is really in the chest).
-Written answers are judged by an LLM when `llmEnabled` is on and a Groq key exists, otherwise by a deterministic offline rubric (half XP, never a punishment). The API budget is paced so it lasts about five hours of play.
-Shipped: Rat der Grenzstadt, Lagerbericht, Funkspruch and Wetterbericht (listening), Ernteplan, Expedition ins Gebirge, Marktstreit, Die verschwundene Karawane, Bauantrag. Your own scenarios: see [SCENARIOS.md](SCENARIOS.md). Voice: see [VOICE.md](VOICE.md).
+Written answers are judged by a deterministic keyword rubric (half XP, never a punishment). There is no AI service.
+Shipped: Rat der Grenzstadt, Lagerbericht, Funkspruch and Wetterbericht (listening), Ernteplan, Expedition ins Gebirge, Marktstreit, Die verschwundene Karawane, Bauantrag. Your own scenarios: see [SCENARIOS.md](SCENARIOS.md). The listening scenario reads its text aloud with the computer's own voice.
 
 ## Adaptive learning
 

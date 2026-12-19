@@ -105,7 +105,6 @@ public final class Quiz {
         forget(id);
         Net.forget(id);
         ScenarioService.forget(id);
-        VoiceService.forget(id);
     }
 
     // ================================================================== asking

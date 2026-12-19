@@ -58,9 +58,8 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 | `Question` | server → client | Text lines (as components), option strings, `canHint` |
 | `Hint` | server → client | One component shown at the bottom of the screen |
 | `Answer` | client → server | The typed text or option number |
-| `Write` / `Submit` | server → client / client → server | The multi-line writing screen (title, lines, word bounds, draft, voice allowed) and its result (submit or later) |
+| `Write` / `Submit` | server → client / client → server | The multi-line writing screen (title, lines, word bounds, draft) and its result (submit or later) |
 | `Speak` | server → client | A German text to read aloud with the computer's own voice |
-| `Voice` / `Transcript` | client → server / server → client | A recorded clip in 30 kB chunks (only while a writing screen is open and voice is allowed) and its transcript |
 | `Action` | client → server | `0` hint, `2` open the menu, anything else cancels a dialog |
 
 `Net.dialog(player, lines, options, handler)` shows a choice dialog (the menu, settings) with the same screen and returns the 0-based index (or -1) to `handler`. Without the client it falls back to
@@ -120,12 +119,10 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `Gates` | Data-driven locks |
 | `Lore`, `Journal` | Story entries (triggers, polling, rewards; one unread story per new structure instance) and the notebook (`Journal` sends the found entries; client: `NotebookScreen`, `NotebookButton`; without the client mod, one written book per mod) |
 | `ScenarioService`, `ScenarioTestDriver`, `StorageReport`, `Milestones` | Scenario state machine on the server (stages, judging, rewards, data packs, listening stage), the test driver, the chest scan for the storage report, the milestone advancements |
-| `LlmService`, `LearningGlue`, `LearningExport` | Builds the LLM gateway from settings and environment; records every answer into the skill model; export and deletion of learning data |
-| `VoiceService` | Accepts a recorded clip, validates it, transcribes it through the gateway, returns the transcript |
-| `llm/*` | Plain Java: provider interface, Groq client, quota ledger, play-time pacer, prompt factory, response validator, gateway (see LLM_GATEWAY.md) |
+| `LearningGlue`, `LearningExport` | Records every answer into the skill model; export and deletion of learning data |
 | `learning/*` | Plain Java: skills, mastery update, difficulty band, task selection, dashboard (see LEARNING_ENGINE.md) |
 | `scenario/*` | Plain Java: expression evaluator, scenario model, validator, session state machine, offline rubric, reward policy |
-| `voice/*` | Plain Java: WAV validation, chunk reassembly, the text-to-speech command builder |
+| `voice/SpeechCommand` | Plain Java: the text-to-speech command builder |
 | `QuestInstaller`, `QuestCheck` | Writes FTB Quests chapters for installed mods; test-only id checker |
 | `StructureBooks` | Global loot modifier that adds Fundstück books |
 | `Commands` | `/deutsch` (operator tools and chat fallbacks) |
@@ -135,7 +132,7 @@ production). `Fishing.selfCheck()` runs at server start and switches the feature
 | `compat/JadeCompat` | Jade plugin (`@WailaPlugin`) |
 | `client/DeutschQuestClient` | Key bindings, tooltip hook, crosshair label, packet wiring |
 | `client/QuestionScreen` | The pausing screen |
-| `client/WritingScreen`, `client/Mic`, `client/Tts` | The pausing writing screen with word counter and microphone button; the push-to-talk recorder; reading text aloud (Windows System.Speech, macOS `say`) |
+| `client/WritingScreen`, `client/Tts` | The pausing writing screen with word counter; reading text aloud (Windows System.Speech, macOS `say`) |
 
 ## Client code isolation
 

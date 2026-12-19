@@ -77,8 +77,6 @@ public final class Stempel {
         actions.add(() -> ScenarioService.menu(p));
         options.add("Hörübung: Der Funkspruch");
         actions.add(() -> ScenarioService.offerListening(p));
-        options.add("KI-Status und Budget");
-        actions.add(() -> status(p));
         options.add("Einstellungen");
         actions.add(() -> settings(p));
         options.add("Schließen");
@@ -86,19 +84,6 @@ public final class Stempel {
         Net.dialog(p, lines, options, idx -> {
             if (idx >= 0 && idx < actions.size()) {
                 actions.get(idx).run();
-            }
-        });
-    }
-
-    private static void status(ServerPlayer p) {
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal("KI-Status").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal(LlmService.statusLine()).withStyle(ChatFormatting.WHITE));
-        lines.add(Component.literal("Das Sprachmodell wird sparsam genutzt: nur für längere Texte im Szenario, und das Tagesbudget ist so verteilt, dass es nach etwa "
-                + Settings.llmHoursToExhaust + " Stunden Spielzeit aufgebraucht wäre. Fällt der Dienst aus oder ist das Budget leer, prüft das Spiel lokal; nichts geht dadurch verloren.").withStyle(ChatFormatting.GRAY));
-        Net.dialog(p, lines, List.of("Zurück", "Schließen"), idx -> {
-            if (idx == 0) {
-                use(p);
             }
         });
     }
@@ -142,24 +127,13 @@ public final class Stempel {
         lines.add(Component.literal("Strafmonster: "
                 + punNames[Math.max(0, Math.min(3, pun))]).withStyle(ChatFormatting.WHITE));
         lines.add(Component.literal("Fragen: " + (d.hardQuestions ? "schwer (Texte verschwinden, mehr Antworten, früher tippen)" : "normal")).withStyle(ChatFormatting.WHITE));
-        boolean voiceOffered = Settings.voiceUpload && Settings.llmEnabled;
-        if (voiceOffered) {
-            lines.add(Component.literal("Sprachaufnahme: " + (d.voiceConsent ? "erlaubt" : "aus") + " (nur beim Schreiben, nur auf Knopfdruck; die Aufnahme wird zur Texterkennung an den KI-Dienst gesendet und nicht gespeichert)")
-                    .withStyle(ChatFormatting.WHITE));
-        }
         List<String> options = new ArrayList<>(List.of("Strafmonster: aus", "Strafmonster: mild", "Strafmonster: normal",
                 "Strafmonster: hart", d.hardQuestions ? "Fragen: auf normal stellen" : "Fragen: auf schwer stellen"));
-        int voiceIdx = voiceOffered ? options.size() : -1;
-        if (voiceOffered) {
-            options.add(d.voiceConsent ? "Sprachaufnahme: ausschalten" : "Sprachaufnahme: erlauben");
-        }
         int dataIdx = options.size();
         options.add("Meine Lerndaten: exportieren oder löschen");
         options.add("Zurück");
         Net.dialog(p, lines, options, idx -> {
-            if (idx == voiceIdx) {
-                d.voiceConsent = !d.voiceConsent;
-            } else if (idx == dataIdx) {
+            if (idx == dataIdx) {
                 dataMenu(p);
                 return;
             } else {

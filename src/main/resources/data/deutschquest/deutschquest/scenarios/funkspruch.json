@@ -96,7 +96,7 @@
     "register",
     "evidence"
    ],
-   "fallback": "Ihr Bericht wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Funkspruch und der förmliche Ton. Den Konjunktiv I kann nur das Sprachmodell zuverlässig beurteilen."
+   "fallback": "Ihr Bericht wurde geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus dem Funkspruch und der förmliche Ton. Den Konjunktiv I kann nur das Sprachmodell zuverlässig beurteilen."
   },
   {
    "id": "abschluss",

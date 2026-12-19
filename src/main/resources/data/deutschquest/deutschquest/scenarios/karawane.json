@@ -74,7 +74,7 @@
     "evidence",
     "alternatives"
    ],
-   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Ausdrücke der Vermutung beurteilt nur das Sprachmodell zuverlässig."
+   "fallback": "Ihr Text wurde geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Ausdrücke der Vermutung beurteilt nur das Sprachmodell zuverlässig."
   },
   {
    "id": "hochwasser",
@@ -129,7 +129,7 @@
     "register",
     "consistency"
    ],
-   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Ausdrücke der Vermutung beurteilt nur das Sprachmodell zuverlässig."
+   "fallback": "Ihr Text wurde geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Ausdrücke der Vermutung beurteilt nur das Sprachmodell zuverlässig."
   },
   {
    "id": "abschluss",

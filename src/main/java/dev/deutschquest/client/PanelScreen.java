@@ -70,16 +70,6 @@ public class PanelScreen extends Screen {
         if (sent) {
             return;
         }
-        int bi = index - panel.cards().size();
-        if (index >= 0 && bi >= 0 && bi < panel.buttons().size() && panel.buttons().get(bi).style() == 3) {
-            replaced = true; // the key field takes this screen's place; when it closes it reports the pick, the server shows the menu again
-            Minecraft.getInstance().setScreen(new KeyScreen(() -> {
-                Net.CHANNEL.sendToServer(new Net.Answer(String.valueOf(index + 1)));
-                Minecraft.getInstance().setScreen(null);
-            }));
-            sent = true;
-            return;
-        }
         sent = true;
         if (index < 0) {
             Net.CHANNEL.sendToServer(new Net.Action(1));

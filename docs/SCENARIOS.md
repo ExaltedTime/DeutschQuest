@@ -1,7 +1,7 @@
 # Scenarios and the first C1 quest (milestone M3)
 
-Status: **built and tested end to end on a real Forge server** with a test driver and the real Groq API (all three kinds of outcome: strong answer, thin informal answer, prompt-injection attempt) and with the offline fallback.
-**Not yet exercised in a graphical client:** the new `WritingScreen` and the lectern click. Source: `scenario/` (plain Java), `ScenarioService`, `LlmService`, `client/WritingScreen`.
+Status: built and tested on a real Forge server with a test driver (answers judged by the local rubric). Since 7.3.0 there is no language model.
+**Not yet exercised in a graphical client:** the new `WritingScreen` and the lectern click. Source: `scenario/` (plain Java), `ScenarioService`, `client/WritingScreen`.
 
 ## What the player experiences: *Der Rat der Grenzstadt*
 
@@ -21,10 +21,8 @@ The setting was re-skinned from the plan's village council to a frontier town wi
 
 ## Judging a written answer
 
-1. **If the gateway is available** the model gets only: a pseudonymous task id, the CEFR target, the skills, the task, the scenario facts including the decisions made (and the counter-argument, for stage 4), the rubric dimensions and the player's text, fenced as data (see `LLM_GATEWAY.md`). It returns a verdict, a corrected text, a German explanation, error tags, scores 0–4 per dimension, a follow-up task and evidence spans quoted from the player's text. The validator bounds and sanitises all of it.
 2. **Language and reasoning are scored independently** (0–4): task, grammar, lexis, coherence, register; evidence, consistency, alternatives, responsiveness. Agreement with the NPC or with a preferred opinion is never rewarded.
-3. **If it is not available** (feature off, no key, budget used up, paced, timeout, server error, invalid reply) the stage is judged by **`LocalRubric`**: deterministic heuristics for length, subordinate clauses, connectors, vocabulary variety, formal register, figures from the minutes and whether the reply picks up the counter-argument's keywords. It cannot judge correctness, so it leaves out dimensions it cannot assess, reports the result as *uncertain*, earns **half XP**, and tells the player why. The player always continues.
-4. A model verdict of *uncertain* is treated the same way (half weight).
+1. The stage is judged by **`LocalRubric`**: deterministic heuristics for length, subordinate clauses, connectors, vocabulary variety, formal register, figures from the minutes and whether the reply picks up the counter-argument's keywords. It cannot judge correctness, so it leaves out dimensions it cannot assess, reports the result as *uncertain*, earns **half XP**, and tells the player why. The player always continues.
 
 ## Rewards and fairness
 

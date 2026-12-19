@@ -1,5 +1,7 @@
 # Testing
 
+> **Since 7.3.0 the mod has no language model and no voice recording** (the Groq gateway, push-to-talk transcription, the key screen and the Prüfstand were removed). Passages below that describe them are history; the keyword rubric judges written answers, and the listening exercise is read aloud locally.
+
 DeutschQuest has a JUnit 5 suite for its plain-Java parts (`./gradlew test`: 46 tests for the LLM gateway, 23 for the learning engine) and is otherwise tested by running a **real Forge 1.20.1 server** and driving it with scripted clients and server-side test hooks. This file lists the setup, the hooks, what was
 verified and what was not. Be sceptical about anything in the "not verified" list.
 

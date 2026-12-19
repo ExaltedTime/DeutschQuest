@@ -12,10 +12,6 @@ import java.util.UUID;
 import dev.deutschquest.learning.Attempt;
 import dev.deutschquest.learning.Modality;
 import dev.deutschquest.learning.Skills;
-import dev.deutschquest.llm.EvalRequest;
-import dev.deutschquest.llm.Feedback;
-import dev.deutschquest.llm.LlmGateway;
-import dev.deutschquest.llm.PlayPacer;
 import dev.deutschquest.scenario.LocalRubric;
 import dev.deutschquest.scenario.RewardPolicy;
 import dev.deutschquest.scenario.Scenario;
@@ -33,8 +29,8 @@ import net.minecraft.world.level.block.Blocks;
 
 /**
  * Runs multi-stage scenarios (the first is "Der Rat der Grenzstadt") on the server. A scenario is data; the state machine ({@link ScenarioSession}) decides what happens next;
- * written answers are judged by the LLM gateway when it is available and by the local rubric otherwise. A failed or paced model call is never a penalty: the stage is judged
- * locally and the player continues. The game hops back onto the server thread before touching any state, and drops an answer that is no longer current.
+ * written answers are judged by the local rubric (keywords, length, connectors; the mod has no language model and makes no network calls). The stage is never a penalty:
+ * the player continues. The game hops back onto the server thread before touching any state.
  */
 public final class ScenarioService {
     private static final Map<String, Scenario> SCENARIOS = new HashMap<>();
@@ -56,7 +52,7 @@ public final class ScenarioService {
         for (String file : FILES) {
             try (var in = ScenarioService.class.getResourceAsStream("/data/deutschquest/deutschquest/scenarios/" + file + ".json")) {
                 Scenario sc = Scenario.parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
-                List<String> problems = ScenarioValidator.validate(sc, LlmService.allowedTags());
+                List<String> problems = ScenarioValidator.validate(sc, allowedTags());
                 if (problems.isEmpty()) {
                     SCENARIOS.put(sc.id, sc);
                     SHIPPED.add(sc.id);
@@ -85,7 +81,7 @@ public final class ScenarioService {
                         DeutschQuest.LOGGER.warn("Scenario pack {} skipped: the id {} is already taken", f.getFileName(), sc.id);
                         continue;
                     }
-                    List<String> problems = ScenarioValidator.validate(sc, LlmService.allowedTags());
+                    List<String> problems = ScenarioValidator.validate(sc, allowedTags());
                     if (problems.isEmpty()) {
                         SCENARIOS.put(sc.id, sc);
                         DeutschQuest.LOGGER.info("Scenario pack loaded: {} ({})", sc.id, f.getFileName());
@@ -255,7 +251,6 @@ public final class ScenarioService {
         lines.add(Component.literal(sc.title).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         lines.add(Component.literal(intro != null ? intro : "Auf dem Lesepult liegt das Ratsprotokoll der Grenzstadt Eisenhain. Der Rat bittet um ein Gutachten: Soll die Siedlung ihre Vorräte teilen, während die Nachbarn hungern? "
                 + "Sie lesen, entscheiden, begründen schriftlich, antworten auf einen Einwand und fassen am Ende beide Standpunkte zusammen. Das dauert etwa eine Viertelstunde und lässt sich jederzeit unterbrechen.").withStyle(ChatFormatting.WHITE));
-        lines.add(Component.literal(LlmService.statusLine()).withStyle(ChatFormatting.DARK_GRAY));
         ScenarioSession running = session(p);
         ScenarioSession active = running != null && running.scenario().id.equals(sc.id) ? running : null;
         List<String> opts = new ArrayList<>();
@@ -529,102 +524,24 @@ public final class ScenarioService {
     }
 
     private static void evaluate(ServerPlayer p, ScenarioSession s, Scenario.Stage st, Scenario.Challenge ch, String text) {
-        List<String> keywords = ch == null ? List.of() : ch.keywords();
-        LlmGateway gw = LlmService.gateway();
-        if (gw == null) {
-            String why = !Settings.llmEnabled ? "KI-Feedback ist aus." : "Kein Schlüssel gefunden.";
-            local(p, s, st, text, keywords, why);
-            return;
-        }
-        Msg.actionbar(p, Component.literal("Ihr Text wird geprüft …").withStyle(ChatFormatting.AQUA));
-        EvalRequest req = new EvalRequest(s.scenario().id + ":" + st.id() + ":" + UUID.randomUUID().toString().substring(0, 8), s.scenario().cefr, s.scenario().skills,
-                s.render(st.promptDe()) + (ch != null ? " Der Spieler soll auf diesen Einwand antworten: " + ch.textDe() : ""), facts(s, st, ch), st.rubric(), text);
-        LlmGateway.Handle h = gw.evaluate(p.getUUID(), req, PlayPacer.Priority.HIGH);
-        int idx = s.stageIndex();
-        h.result().thenAccept(outcome -> p.getServer().execute(() -> {
-            ServerPlayer now = p.getServer().getPlayerList().getPlayer(p.getUUID());
-            if (now == null && p instanceof net.minecraftforge.common.util.FakePlayer) {
-                now = p; // the test harness uses a fake player
-            }
-            if (now == null || SESSIONS.get(p.getUUID()) != s || s.stageIndex() != idx || gw.isStale(h)) {
-                return; // the player left, restarted or moved on: this answer is no longer current
-            }
-            if (outcome instanceof LlmGateway.Success ok) {
-                model(now, s, st, text, ok.feedback());
-            } else {
-                LlmGateway.Fallback fb = (LlmGateway.Fallback) outcome;
-                if (fb.reason() == LlmGateway.Reason.CANCELLED) {
-                    return;
-                }
-                DeutschQuest.LOGGER.info("LLM feedback unavailable for stage {}: {} ({})", st.id(), fb.reason(), fb.detail());
-                local(now, s, st, text, keywords, reason(fb.reason()));
-            }
-        }));
+        local(p, s, st, text, ch == null ? List.of() : ch.keywords());
     }
 
-    private static String reason(LlmGateway.Reason r) {
-        return switch (r) {
-            case DISABLED -> "KI-Feedback ist aus.";
-            case NO_KEY -> "Kein Schlüssel gefunden.";
-            case BUDGET -> "Das Tagesbudget für KI-Feedback ist aufgebraucht.";
-            case PACED -> "KI-Anfragen sind über die Spielzeit verteilt; gerade ist keine frei.";
-            case BUSY -> "Eine andere Prüfung läuft noch.";
-            case RATE_LIMITED -> "Der Dienst bittet um eine Pause.";
-            case TIMEOUT -> "Der Dienst hat nicht rechtzeitig geantwortet.";
-            case SERVER_ERROR, NETWORK -> "Der Dienst ist gerade nicht erreichbar.";
-            case AUTH -> "Der Schlüssel wurde abgelehnt.";
-            case INVALID -> "Die Antwort des Sprachmodells war nicht brauchbar.";
-            case CANCELLED -> "";
-        };
+    /** The tags a scenario stage may name (the skills of the learning layer and a few more). */
+    static Set<String> allowedTags() {
+        Set<String> tags = new java.util.HashSet<>(dev.deutschquest.learning.Skills.allMapped());
+        tags.addAll(List.of("discourse.argumentation", "discourse.register", "grammar.mood.subjunctive2", "grammar.case.dative", "grammar.case.accusative", "grammar.case.genitive",
+                "grammar.syntax.subordinate", "lexis.collocation", "mediation.summary"));
+        return Set.copyOf(tags);
     }
 
-    private static void model(ServerPlayer p, ScenarioSession s, Scenario.Stage st, String text, Feedback f) {
-        double score;
-        if (!f.rubricScores().isEmpty()) {
-            score = f.rubricScores().values().stream().mapToInt(Integer::intValue).average().orElse(0) / 4.0;
-        } else {
-            score = switch (f.verdict()) {
-                case CORRECT -> 1.0;
-                case PARTIAL -> 0.6;
-                case INCORRECT -> 0.3;
-                case UNCERTAIN -> 0.5;
-            };
-        }
-        boolean uncertain = f.verdict() == dev.deutschquest.llm.Verdict.UNCERTAIN;
-        ScenarioSession.Source src = uncertain ? ScenarioSession.Source.LOCAL : ScenarioSession.Source.LLM;
-        int xp = RewardPolicy.writeXp(st, score, src);
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal("Rückmeldung").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        lines.add(Component.literal(switch (f.verdict()) {
-            case CORRECT -> "Überzeugend.";
-            case PARTIAL -> "Gut, mit einigen Schwächen.";
-            case INCORRECT -> "Hier gibt es deutliche Probleme.";
-            case UNCERTAIN -> "Das Sprachmodell war sich nicht sicher; deshalb zählt diese Bewertung nur zur Hälfte.";
-        }).withStyle(ChatFormatting.WHITE));
-        if (!f.correctedText().isBlank() && f.verdict() != dev.deutschquest.llm.Verdict.CORRECT) {
-            lines.add(Component.literal("Korrekturvorschlag: " + f.correctedText()).withStyle(ChatFormatting.GREEN));
-        }
-        if (!f.explanationDe().isBlank()) {
-            lines.add(Component.literal(f.explanationDe()).withStyle(ChatFormatting.GRAY));
-        }
-        if (!f.rubricScores().isEmpty()) {
-            lines.add(Component.literal(rubricLine(f.rubricScores())).withStyle(ChatFormatting.AQUA));
-        }
-        if (!f.nextPrompt().isBlank()) {
-            lines.add(Component.literal("Übung: " + f.nextPrompt()).withStyle(ChatFormatting.YELLOW));
-        }
-        finish(p, s, st, score, src, f.verdict().name().toLowerCase(java.util.Locale.ROOT), xp, uncertain, f.errorTags().isEmpty() ? null : f.errorTags().get(0), lines);
-    }
-
-    private static void local(ServerPlayer p, ScenarioSession s, Scenario.Stage st, String text, List<String> keywords, String why) {
+    private static void local(ServerPlayer p, ScenarioSession s, Scenario.Stage st, String text, List<String> keywords) {
         LocalRubric.Result r = LocalRubric.evaluate(text, st, st.requiredFacts().stream().map(s::render).toList(), keywords);
         double score = r.normalised(st.rubric());
         int xp = RewardPolicy.writeXp(st, score, ScenarioSession.Source.LOCAL);
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal("Rückmeldung (lokale Prüfung)").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        if (!why.isEmpty()) {
-            lines.add(Component.literal(why + " Ihr Text wurde deshalb offline geprüft; das zählt zur Hälfte, und nichts geht verloren.").withStyle(ChatFormatting.YELLOW));
-        }
+        lines.add(Component.literal("Geprüft wird, ob die wichtigen Inhalte vorkommen; das zählt zur Hälfte, und nichts geht verloren.").withStyle(ChatFormatting.YELLOW));
         lines.add(Component.literal(st.fallbackDe()).withStyle(ChatFormatting.GRAY));
         r.notesDe().forEach(n -> lines.add(Component.literal("• " + n).withStyle(ChatFormatting.WHITE)));
         if (!r.scores().isEmpty()) {

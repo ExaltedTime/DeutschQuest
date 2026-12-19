@@ -218,6 +218,4 @@ tasks.named('compileJava') {
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
     testLogging { events 'failed', 'skipped'; exceptionFormat 'full' }
-    // the live test only runs when GROQ_API_KEY is set in the environment of the build
-    environment 'GROQ_API_KEY', System.getenv('GROQ_API_KEY') ?: ''
 }

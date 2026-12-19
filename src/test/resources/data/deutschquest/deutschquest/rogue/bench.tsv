@@ -1,4 +1,4 @@
-# Prüfstand: bekannte Antworten. enchant id | erwartetes Urteil (correct, partial, incorrect) | deutsche Antwort
+# Bekannte Antworten für die Stichwort-Prüfung (nur für Tests). enchant id | erwartetes Urteil (correct, partial, incorrect) | deutsche Antwort
 # Die erwarteten Urteile sind eine erste Einschätzung und gehören überprüft und korrigiert (Datei frei bearbeitbar).
 minecraft:sharpness|correct|Die Verzauberung erhöht den Schaden, den man mit der Waffe im Nahkampf anrichtet.
 minecraft:sharpness|correct|Mit dieser Verzauberung richtet das Schwert gegen alle Wesen mehr Schaden an.

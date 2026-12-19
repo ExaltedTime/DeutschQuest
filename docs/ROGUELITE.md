@@ -142,9 +142,7 @@ The camp and the expedition land are fenced by an ordinary Minecraft world borde
 
 ## Who judges the German
 
-`[llm] backend` in the settings: `OFF` (keyword check only), `CLOUD` (Groq, your key in `GROQ_API_KEY` or `config/deutschquest/groq.key`), `LOCAL` (any OpenAI-compatible server on your machine, e.g. Ollama) or `TEST` (offline stand-in). With no model, or when the model fails or is unsure, a **keyword check** is used: it only looks at whether the important words of the true description occur (alternatives with `/`, e.g. `brand/brenn/feuer`) and **does not check grammar**. Every result says which judge was used.
-
-The **Prüfstand** is for trying this out (the hut is gone since 4.3.0; the card "Sprachmodell" and the test panel are at the research lectern (in the Einsatzzentrale), and for operators `rogue ui bench` opens it): judge your own explanation of a sample enchantment and see the model and the keyword check side by side, or run the known-answer set (`rogue/bench.tsv`, 31 answers, expected verdicts written by the author and in need of review) and get the agreement rate, which is also written to `config/deutschquest/bench-report.txt`.
+The German explanation of an enchantment (only with `germanResearch = true`) is judged by a **keyword check**: it only looks at whether the important words of the true description occur (alternatives with `/`, e.g. `brand/brenn/feuer`) and **does not check grammar**. Every result says that it is a keyword check. The mod has no language model.
 
 ## What changed for the old features
 
@@ -157,7 +155,7 @@ Since 4.2.0 all of the following are **off** unless `[rogue] classicFeatures = t
 
 ## Settings and commands
 
-The language model is set up in game (research lectern (in the Einsatzzentrale), card "Sprachmodell": backend, key field in single-player, connection test). Everything else is in `config/deutschquest/settings.toml` (editable in game with the Configured mod). There are no player commands. Operator tools: `/deutsch rogue probe <structure>` (generate the structure in the arena, report the time, wipe it), `rogue endrun` (emergency: closes the current expedition), `rogue camp`, `rogue tier <1-5>`, `rogue rebuild` (rebuild the camp), `rogue test` (says whether this world is a test world), `rogue give <wissen>`, `rogue ui <board|research|upgrade|bench|enchants|armory|shop|hall|test|kennel|missions>`, `rogue coins <n>`, `rogue go <1-3>` (leave on job n of the board at once), and with `-Ddq.test=true` `rogue selftest` (the whole loop, logged as PASS/FAIL), `rogue trial <structure> [hunt]` (start the mission for real, report its guards and objective, close it again) and `rogue wall <true|false>` (switch the border wall off to see vanilla's border alone).
+Everything is in `config/deutschquest/settings.toml` (editable in game with the Configured mod). There are no player commands. Operator tools: `/deutsch rogue probe <structure>` (generate the structure in the arena, report the time, wipe it), `rogue endrun` (emergency: closes the current expedition), `rogue camp`, `rogue tier <1-5>`, `rogue rebuild` (rebuild the camp), `rogue test` (says whether this world is a test world), `rogue give <wissen>`, `rogue ui <board|research|upgrade|enchants|armory|shop|hall|test|kennel|missions>`, `rogue coins <n>`, `rogue go <1-3>` (leave on job n of the board at once), and with `-Ddq.test=true` `rogue selftest` (the whole loop, logged as PASS/FAIL), `rogue trial <structure> [hunt]` (start the mission for real, report its guards and objective, close it again) and `rogue wall <true|false>` (switch the border wall off to see vanilla's border alone).
 
 ## Menus
 
@@ -208,6 +206,6 @@ German learning is switched off in the camp by default (`[rogue] germanResearch 
 - **Cost** (`Research.cost`): levels 2 (common), 3 (uncommon), 5 (rare), 8 (very rare), plus one per enchantment level up to 5 and 2 for a treasure enchantment. Time 1, 2, 5, 10 minutes (treasure x1.5). Rare: 8 lapis + 1 diamond (+1 ender pearl if treasure). Very rare: 16 lapis + 3 diamonds + 2 ender pearls (3 if treasure). A curse costs 1 level and 30 seconds.
 - **Mission intel** (the board's dossiers and a lead's "Akte auswerten"): each step costs experience levels (2, 3, 4) instead of a question. It never changes a fight, only what you know beforehand.
 - **Catalogue** (research table, "Verzauberungskatalog", `EnchantBrowser`): all registered enchantments by mod, paged. Researched ones are readable (name, German description from `enchants.tsv`); others show glyphs, rarity, levels, curse/treasure flags and the research cost. `enchantBrowserAll` or the test mode lifts the hiding.
-- The language model, the Prüfstand and the dossier questions only appear with `germanResearch = true`.
+- The dossier questions and the German explanation only appear with `germanResearch = true`.
 - The test mode makes everything free and quick (100 ticks).
 - `defaultGerman` (client, default on): the first start switches the game language to German once (marker `config/deutschquest/german-default.done`); the mod's own names come from `lang/de_de.json`.

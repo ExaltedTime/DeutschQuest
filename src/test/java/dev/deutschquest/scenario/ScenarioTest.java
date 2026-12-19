@@ -186,11 +186,10 @@ class ScenarioTest {
     @Test
     void rewardsAreBoundedAndNeverNegative() throws Exception {
         Scenario.Stage write = council().stages.get(4);
-        assertEquals(40, RewardPolicy.writeXp(write, 1.0, ScenarioSession.Source.LLM));
-        assertEquals(20, RewardPolicy.writeXp(write, 1.0, ScenarioSession.Source.LOCAL), "the offline judge earns half");
+        assertEquals(20, RewardPolicy.writeXp(write, 1.0, ScenarioSession.Source.LOCAL), "the keyword check earns half");
         assertEquals(0, RewardPolicy.writeXp(write, 1.0, ScenarioSession.Source.NONE));
-        assertEquals(0, RewardPolicy.writeXp(write, -3, ScenarioSession.Source.LLM));
-        assertEquals(40, RewardPolicy.writeXp(write, 9, ScenarioSession.Source.LLM));
+        assertEquals(0, RewardPolicy.writeXp(write, -3, ScenarioSession.Source.LOCAL));
+        assertEquals(20, RewardPolicy.writeXp(write, 9, ScenarioSession.Source.LOCAL));
         Scenario.Stage resolve = council().stages.get(council().stages.size() - 1);
         assertEquals(40, RewardPolicy.resolveXp(resolve, true));
         assertEquals(13, RewardPolicy.resolveXp(resolve, false), "a participation reward, not a penalty");

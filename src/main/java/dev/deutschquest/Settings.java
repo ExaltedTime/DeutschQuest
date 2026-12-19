@@ -35,19 +35,6 @@ public final class Settings {
     public static boolean structureBooks = true;
     /** Choose the next question by weakness, review urgency, transfer gap and novelty instead of at random. */
     public static boolean adaptiveSelection = true;
-    /** Optional LLM feedback (Groq). Off by default; needs the key in the environment variable GROQ_API_KEY of the server. */
-    public static boolean llmEnabled = false;
-    /** Which backend judges free-text answers: OFF (rule-based only), CLOUD (Groq, key in GROQ_API_KEY or groq.key), LOCAL (an OpenAI-compatible server on this machine, e.g. Ollama) or TEST (offline stand-in that needs nothing). */
-    public static String llmBackend = "OFF";
-    /** Base URL of the LOCAL backend (OpenAI-compatible, ends in /v1). */
-    public static String llmBaseUrl = "http://localhost:11434/v1";
-    public static String llmModel = "openai/gpt-oss-20b";
-    /** The daily token allowance is spread over this many hours of active play. */
-    public static double llmHoursToExhaust = 5.0;
-    public static int llmDailyTokens = 160_000;
-    public static int llmDailyRequests = 800;
-    /** Server-wide switch for speech-to-text. Off by default; each player must also opt in (menu > Einstellungen). */
-    public static boolean voiceUpload = false;
     /** People and pets live in the Akademie ruins (Lesehalle, Wortturm, Sprachbrunnen) and offer scenarios, stories and questions. */
     public static boolean inhabitants = true;
     /** Keeps a copy of each player's cards and skill model in the config folder, so a new world starts where the last one stopped. */
@@ -107,7 +94,7 @@ public final class Settings {
     public static boolean rogueRetireQuestBook = true;
     /** The original DeutschQuest features around the roguelite (pop-up questions, minigames, punishment monsters, bonus questions, gates, Akademie people). Off by default. */
     public static boolean classicFeatures = false;
-    /** The camp's research asks German questions again (dossier questions, describing enchantments in German, the language model, the Prüfstand). Off by default: research is done with a sample, experience, time and materials instead. */
+    /** The camp's research asks German questions again (dossier questions, describing enchantments in German). Off by default: research is done with a sample, experience, time and materials instead. */
     public static boolean germanResearch = false;
     /** The enchantment catalogue in the research building shows every enchantment with name and description from the start. Off by default: only what was researched is readable (test mode shows everything). */
     public static boolean enchantBrowserAll = false;
@@ -147,13 +134,6 @@ public final class Settings {
                     waystoneQuestions = o.has("waystoneQuestions") ? o.get("waystoneQuestions").getAsBoolean() : waystoneQuestions;
                     emergencyCooldownSeconds = o.has("emergencyCooldownSeconds") ? o.get("emergencyCooldownSeconds").getAsInt() : emergencyCooldownSeconds;
                     adaptiveSelection = o.has("adaptiveSelection") ? o.get("adaptiveSelection").getAsBoolean() : adaptiveSelection;
-                    llmEnabled = o.has("llmEnabled") ? o.get("llmEnabled").getAsBoolean() : llmEnabled;
-                    llmBackend = llmEnabled ? "CLOUD" : "OFF";
-                    llmModel = o.has("llmModel") ? o.get("llmModel").getAsString() : llmModel;
-                    llmHoursToExhaust = o.has("llmHoursToExhaust") ? Math.max(0.5, o.get("llmHoursToExhaust").getAsDouble()) : llmHoursToExhaust;
-                    llmDailyTokens = o.has("llmDailyTokens") ? o.get("llmDailyTokens").getAsInt() : llmDailyTokens;
-                    llmDailyRequests = o.has("llmDailyRequests") ? o.get("llmDailyRequests").getAsInt() : llmDailyRequests;
-                    voiceUpload = o.has("voiceUpload") ? o.get("voiceUpload").getAsBoolean() : voiceUpload;
                     inhabitants = o.has("inhabitants") ? o.get("inhabitants").getAsBoolean() : inhabitants;
                     crossWorldProfile = o.has("crossWorldProfile") ? o.get("crossWorldProfile").getAsBoolean() : crossWorldProfile;
                     structureBooks = o.has("structureBooks") ? o.get("structureBooks").getAsBoolean() : structureBooks;

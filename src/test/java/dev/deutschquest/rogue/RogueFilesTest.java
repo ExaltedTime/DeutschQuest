@@ -15,7 +15,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import dev.deutschquest.llm.Verdict;
+import dev.deutschquest.rogue.Judge.Verdict;
 
 /** The data files of the roguelite layer and the keyword judge that works without a language model. */
 class RogueFilesTest {
@@ -51,21 +51,20 @@ class RogueFilesTest {
     }
 
     @Test
-    void benchAnswersMatchTheTable() throws Exception {
+    void knownAnswersMatchTheTable() throws Exception {
         Set<String> table = new HashSet<>();
         for (String[] f : rows("enchants.tsv", 4)) {
             table.add(f[0]);
         }
         Set<String> withRight = new HashSet<>();
         for (String[] f : rows("bench.tsv", 3)) {
-            assertTrue(table.contains(f[0]), "bench enchantment is described: " + f[0]);
-            Verdict v = Verdict.parse(f[1]);
-            assertTrue(v != Verdict.UNCERTAIN, "expected verdict of " + f[2]);
+            assertTrue(table.contains(f[0]), "known-answer enchantment is described: " + f[0]);
+            Verdict v = Verdict.valueOf(f[1].toUpperCase(java.util.Locale.ROOT));
             if (v == Verdict.CORRECT) {
                 withRight.add(f[0]);
             }
         }
-        assertEquals(6, withRight.size(), "every bench enchantment has a right answer");
+        assertEquals(6, withRight.size(), "every known-answer enchantment has a right answer");
     }
 
     /** The keyword check must at least tell the clearly right from the clearly wrong answers of the known set. */
@@ -80,7 +79,7 @@ class RogueFilesTest {
         int wrong = 0;
         int wrongOk = 0;
         for (String[] f : rows("bench.tsv", 3)) {
-            Verdict exp = Verdict.parse(f[1]);
+            Verdict exp = Verdict.valueOf(f[1].toUpperCase(java.util.Locale.ROOT));
             Verdict got = Judge.local(f[2], kw.get(f[0]), "").verdict();
             if (exp == Verdict.CORRECT) {
                 right++;

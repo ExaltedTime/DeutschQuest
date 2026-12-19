@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.3.0 – no language model, no voice recording
+- **Removed the whole language-model integration:** the Groq/OpenAI/Ollama gateway (`llm/`), its quota and pacing code, the secret handling (`groq.key`, `GROQ_API_KEY`), the in-game key screen, the "Sprachmodell (KI)" card, the Prüfstand, the "KI-Status" menu entry, the `[llm]` settings and the dev scripts that called Groq (`draft_structure_stories.py`, `model_review.py`). The mod no longer contains any network code.
+- **Removed voice recording:** the microphone button in the writing screen, the upload of clips, their transcription, the per-player consent and the `voiceUpload` setting. The two packets that carried them are gone (client and server must both be 7.3.0).
+- Written answers (scenarios, the German enchantment explanation with `germanResearch`) are judged by the keyword rubric only. The scenario texts no longer mention a language model.
+- Kept: reading the "Funkspruch" aloud with the computer's own voice (nothing is recorded or uploaded) and the known-answer set for the keyword check, now in the test resources.
+- A leftover `config/deutschquest/groq.key` or an `[llm]` section in `settings.toml` is no longer read; delete the key file if you have one.
+- Checked: unit tests 203/0 (the 72 tests of the removed gateway, transcription and recording code are gone with it), self-test 163/0 in a test client without Better Nether, BCLib and WunderLib (Forge dropped the old `[llm]` section of the settings file at start-up, as intended). Not run: the writing screen and the scenario menus on screen after the change.
+
 ## 7.2.0 – paintings
 - Paintings now hang on the inside walls of the camp's buildings and of the generated mission structures (`Paintings`: a roofed floor tile with a solid wall behind it; the game picks the largest picture that fits; up to 5 per camp building, 10 per structure, with space between them).
 - The camp layout version is 9, so existing camps are built once more on the next visit (the hall's goods are kept, as with earlier layout versions) and get their paintings.

@@ -10,8 +10,6 @@ Small scripts used to produce data and to test. None of them is needed to build 
 | `quests/` | `vstruct.py`, `genstruct.py`, `structure_stories_extra.tsv` | Texts of the structure entries (base + hand-written extra stories) → `lore/deutschquest.tsv` and `structure_books.json` |
 | `structures/` | `sg.py`, `build.py` | A tiny structure-template writer (needs `pip install nbtlib`) and the three original ruins |
 | `structures/` | `variants.py` | Five generated layouts per ruin (size, material, decay, furnishing, book) and the template pools |
-| `content/` | `draft_structure_stories.py` | Drafts extra story entries with a Groq model (a draft only; needs review) |
-| `check/` | `languagetool_check.py`, `model_review.py` | German checks (LanguageTool, model review); see `docs/LANGUAGE_CHECKS.md` |
 | `test/` | `*.js` | mineflayer scripts that drive a test server (see `docs/TESTING.md`) |
 
 All Python scripts locate the repository from their own path and write into `src/`. Run them from anywhere:

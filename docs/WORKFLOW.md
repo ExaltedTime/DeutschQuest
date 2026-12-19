@@ -20,4 +20,4 @@ Lean mode (agreed with the user): make the code change, `./gradlew compileJava -
 Scratchpad `.../scratchpad/mc`: `run_rogue.sh` (self-test, or `-Ddq.probe.script='cmd:..;shot:name'`, one step per 50 ticks), `run_new.sh` (fresh 854x480 world). Copy the jar into `game/mods/` only when no rig runs. Screenshots land in `shots/rogue/screenshots/`.
 
 ## Standing rules
-No player commands (op-only dev commands exist); no skip buttons; other mods stay user-installed; the API key never ships or goes in a config/packet/log; German never changes mission difficulty; honest reporting.
+No player commands (op-only dev commands exist); no skip buttons; other mods stay user-installed; the mod makes no network calls (no AI service, no recording); German never changes mission difficulty; honest reporting.

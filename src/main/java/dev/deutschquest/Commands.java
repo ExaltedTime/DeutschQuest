@@ -301,7 +301,6 @@ public final class Commands {
                         case "board" -> dev.deutschquest.rogue.RogueUi.openBoard(p, d);
                         case "research" -> dev.deutschquest.rogue.RogueUi.openResearch(p, d);
                         case "upgrade" -> dev.deutschquest.rogue.RogueUi.openUpgrade(p, d);
-                        case "bench" -> dev.deutschquest.rogue.Bench.open(p, d);
                         case "shop" -> dev.deutschquest.rogue.Shop.open(p, d);
                         case "hall" -> dev.deutschquest.rogue.Hall.open(p, d);
                         case "test" -> dev.deutschquest.rogue.TestMode.open(p, d);

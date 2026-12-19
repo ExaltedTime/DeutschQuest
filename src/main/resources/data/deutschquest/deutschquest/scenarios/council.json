@@ -138,7 +138,7 @@
     "consistency",
     "alternatives"
    ],
-   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, Zahlen aus dem Protokoll und Ton. Eine inhaltliche Bewertung Ihrer Grammatik ist offline nicht möglich."
+   "fallback": "Ihr Text wurde geprüft: Länge, Nebensätze, Verbindungswörter, Zahlen aus dem Protokoll und Ton. Eine inhaltliche Bewertung Ihrer Grammatik ist offline nicht möglich."
   },
   {
    "id": "opposition",
@@ -197,7 +197,7 @@
     "alternatives",
     "responsiveness"
    ],
-   "fallback": "Ihre Antwort wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, Ton und ob Sie die Begriffe des Einwands aufgreifen."
+   "fallback": "Ihre Antwort wurde geprüft: Länge, Nebensätze, Verbindungswörter, Ton und ob Sie die Begriffe des Einwands aufgreifen."
   },
   {
    "id": "event_road",
@@ -268,7 +268,7 @@
     "register",
     "consistency"
    ],
-   "fallback": "Ihre Zusammenfassung wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter und Ton. Ob sie wirklich neutral ist, kann nur ein Mensch oder ein Sprachmodell beurteilen."
+   "fallback": "Ihre Zusammenfassung wurde geprüft: Länge, Nebensätze, Verbindungswörter und Ton. Ob sie wirklich neutral ist, kann nur ein Mensch oder ein Sprachmodell beurteilen."
   },
   {
    "id": "resolve",

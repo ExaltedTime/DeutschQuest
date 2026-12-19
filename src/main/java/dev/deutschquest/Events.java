@@ -105,12 +105,8 @@ public class Events {
         Punish.forget(id);
         Quiz.forget(id);
         Lore.forget(id);
-        VoiceService.forget(id);
         ScenarioService.forget(id);
         Inhabitants.forget(id);
-        if (dev.deutschquest.LlmService.gateway() != null) {
-            dev.deutschquest.LlmService.gateway().cancel(id);
-        }
         Net.forget(id);
         Moments.forget(id);
         Calm.forget(id);
@@ -130,9 +126,6 @@ public class Events {
         CrossWorld.tick(server, tickCounter);
         if (tickCounter % 20 != 0) {
             return;
-        }
-        if (!server.getPlayerList().getPlayers().isEmpty()) {
-            dev.deutschquest.llm.PlayClock.add(1000);
         }
         Punish.tick(server);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {

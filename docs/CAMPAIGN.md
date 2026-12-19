@@ -24,7 +24,7 @@ The lead system replaces the random offer board. Design source: the design docum
 Smithy, alchemy lab and enchanting library, two levels each, bought in the research lectern's "Werkstätten" card. Need the resident (smith/alchemist/scholar), camp tier 2 (level 1) or 3 (level 2) and hall material. Plain huts at fixed plots, restored after a camp rebuild.
 
 ## Not built yet
-Housing and the dimension station (later tiers). Tiers 2–9 content. LLM grading of free-text research is the existing gateway; the offline fallback is the authored answers.
+Housing and the dimension station (later tiers). Tiers 2–9 content. Free-text research is judged by the keyword check.
 
 ## Tiers 2 and 3 (6.0.0; design source: "DeutschQuest Tiers 2 and 3")
 * **Families** (all data, `data/deutschquest/missions/`): Tier 2 Overworld – `border_patrol`, `convoy`, `occupied_village`, `fort_outpost`, `mansion`, `archaeology`, `excavation`, `deep_trace`, `explore_sea`, `sunken_archives`, `lost_fleet`, `monument`, `explore_portal`; Nether – `explore_nether_crimson/basalt/soul`, `fortress`, `bastion`; Tier 3 – `ancient_city`, `stronghold`, `end_city`, `dragon` (boss), optional `wither_lab` and `wither` (boss), three curated anomalies (`anomaly_village`, `anomaly_echo`, `anomaly_stille`). New in the data format: `requires` (flags a lead's family needs, e.g. `nether_room`), `kind: boss` (a dedicated arena), per-variant `scale` (enemy count), and the grant `major` (counts as one major operation for the second gate).

@@ -66,14 +66,9 @@ public final class DeutschQuestClient {
                 }
                 mc.setScreen(new PanelScreen(pn));
             };
-            Net.clientWrite = w -> Minecraft.getInstance().setScreen(new WritingScreen(w.title(), w.lines(), w.minWords(), w.maxWords(), w.initial(), w.voice()));
+            Net.clientWrite = w -> Minecraft.getInstance().setScreen(new WritingScreen(w.title(), w.lines(), w.minWords(), w.maxWords(), w.initial()));
             EnchantMask.init();
             Net.clientSpeak = m -> Tts.speak(m.text(), m.rate());
-            Net.clientTranscript = t -> {
-                if (Minecraft.getInstance().screen instanceof WritingScreen ws) {
-                    ws.onTranscript(t.text(), t.message());
-                }
-            };
             Net.clientNotebook = d -> {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.screen instanceof NotebookScreen ns) {

@@ -58,7 +58,7 @@ the changes were a wider spot search, a message instead of silence, and punishme
 
 ## Things deliberately not done
 
-* **AI features are optional and never required.** An earlier plan skipped an AI tutor; the later Development Plan asked for LLM feedback, so it exists behind `llmEnabled`, with offline fallbacks, a play-time-paced budget and no punishment on failure (see LLM_GATEWAY.md).
+* **There are no AI features (removed in 7.3.0); earlier versions had an optional language-model gateway.** Written answers are judged by a keyword rubric; nothing is sent anywhere, nothing is recorded.
 * **No level exams.** `DeutschQuestEvents.EXAM_PASSED` and the "exam" flag in `ANSWERED` are leftovers of an earlier design; nothing triggers an exam in this version.
 * **No Fabric code in this repository.**
 * **No Lootr support** (it would replace loot chests with its own block entities and bypass the chest hook).

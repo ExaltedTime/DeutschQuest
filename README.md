@@ -10,7 +10,7 @@ village or a stronghold), and being wrong has in-world consequences (a tutoring 
 * **Long C1 tasks (scenarios):** read or listen, decide, write; a council session, a storage report built from a real chest, a radio message, a weather report, a harvest plan, an expedition, a market dispute, a missing caravan, a building application. Named people live in the Akademie ruins and offer them ([docs/INHABITANTS.md](docs/INHABITANTS.md)). Written answers are judged by an optional LLM (Groq) and always have an offline fallback. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
 * **Progress follows you from world to world** (same game folder): cards and the skill model are kept in the config folder and merged into each new world.
 * **Adaptive learning:** a skill model with spaced review chooses what you practise next; the K menu shows skills and trends.
-* **Speaking and listening (optional):** push-to-talk transcription and local text-to-speech, off by default. See [docs/VOICE.md](docs/VOICE.md).
+* **Listening exercise:** the "Funkspruch" is read aloud with the computer's own voice (nothing is recorded or uploaded).
 * **Resource use** (3.7.0): a start-up report of conflicts between performance mods and memory-saving settings that are off, and a memory census that says what is in memory when it runs high ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)).
 * **A calm start, and structures that do not grow into each other** (3.6.0): nothing is asked for the first minutes in a new world, and a built-in guard cancels a structure only when its pieces would really touch another's, keeping every kind and never the rare ones ([docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)).
 * **Every ruin is different:** the three Akademie ruins come in several layouts with different books, and each new structure of a kind tells a story you have not read yet.
@@ -40,7 +40,7 @@ menu fall back to chat with numbered buttons, so it also works on a server whose
    the quest chapters into `config/ftbquests/quests/`.
 4. In game: you receive a paper item, the **Aufgabenstempel**. Right-click it, or press **K**, for the menu (tasks, focus timer, progress, settings).
 
-The mod also needs a free Groq API key only if you switch the AI features on (`llmEnabled`); without it everything works offline.
+The mod makes no network calls and has no AI or voice-recording features.
 
 Players never need a command. The chat commands that exist (`/deutsch …`) are operator tools.
 
@@ -61,11 +61,9 @@ Players never need a command. The chat commands that exist (`/deutsch …`) are 
 | [docs/TESTING.md](docs/TESTING.md) | The test setup, the test hooks, what was verified, known gaps |
 | [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) | Why things are the way they are: decisions, dead ends, bugs found and fixed |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M6 from the development plan: status, decisions, open questions |
-| [docs/LLM_GATEWAY.md](docs/LLM_GATEWAY.md) | The Groq gateway (scenario feedback, transcription): design, pacing to about five hours of play, security, measurements |
 | [docs/LEARNING_ENGINE.md](docs/LEARNING_ENGINE.md) | The adaptive skill model: mastery, scheduling, selection, dashboard, migration |
 | [docs/INHABITANTS.md](docs/INHABITANTS.md) | The people of the ruins: roles, what they offer, how the ruins come alive, settings, test aid |
 | [docs/SCENARIOS.md](docs/SCENARIOS.md) | All scenarios, stages, judging, rewards, writing your own (data packs), live-test findings |
-| [docs/VOICE.md](docs/VOICE.md) | Listening exercise, push-to-talk, text-to-speech, privacy, what is not yet verified |
 | [docs/LANGUAGE_CHECKS.md](docs/LANGUAGE_CHECKS.md) | How the German is checked without a native speaker (LanguageTool, model review), results and limits |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 

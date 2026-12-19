@@ -133,7 +133,7 @@ public class DeutschQuest {
                         var srv = ctx.getSource().getServer();
                         var fp = net.minecraftforge.common.util.FakePlayerFactory.get(srv.overworld(), new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(("dqs-" + profile).getBytes()), "Dq" + profile));
                         Net.testDriver = new ScenarioTestDriver(profile);
-                        LOGGER.info("[test:{}] starting the council scenario with a fake player; llm {}", profile, LlmService.statusLine());
+                        LOGGER.info("[test:{}] starting the council scenario with a fake player", profile);
                         if (profile.equals("funk")) {
                             ScenarioService.offerListening(fp);
                         } else {

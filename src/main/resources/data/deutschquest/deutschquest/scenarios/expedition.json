@@ -112,7 +112,7 @@
     "evidence",
     "alternatives"
    ],
-   "fallback": "Ihr Antrag wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus der Unterlage und der förmliche Ton."
+   "fallback": "Ihr Antrag wurde geprüft: Länge, Nebensätze, Verbindungswörter, die Zahlen aus der Unterlage und der förmliche Ton."
   },
   {
    "id": "sturm",
@@ -140,7 +140,7 @@
     "coherence",
     "register"
    ],
-   "fallback": "Ihr Tagebucheintrag wurde ohne Sprachmodell geprüft: Länge, Nebensätze und Verbindungswörter. Ob die Zeitformen stimmen, kann nur das Sprachmodell beurteilen."
+   "fallback": "Ihr Tagebucheintrag wurde geprüft: Länge, Nebensätze und Verbindungswörter. Ob die Zeitformen stimmen, kann nur das Sprachmodell beurteilen."
   },
   {
    "id": "abschluss",

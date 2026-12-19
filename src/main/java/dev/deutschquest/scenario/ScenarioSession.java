@@ -17,7 +17,7 @@ import com.google.gson.JsonParser;
  */
 public final class ScenarioSession {
     /** How a written answer was judged. */
-    public enum Source { LLM, LOCAL, NONE }
+    public enum Source { LOCAL, NONE }
 
     public record Evaluation(String stageId, double score, Source source, String verdict, int xp) {}
     public record Outcome(boolean objectiveMet, int xp, int emeralds, Map<String, Integer> variables) {}

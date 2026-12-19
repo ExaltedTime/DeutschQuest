@@ -169,9 +169,9 @@ public final class Enchants {
 
     private static void ask(ServerPlayer p, RogueData d, String id) {
         Info info = info(id);
-        if (info == null && dev.deutschquest.LlmService.gateway() == null) {
+        if (info == null) {
             Ui.result(p, Component.literal("Keine Vergleichsbeschreibung").withStyle(ChatFormatting.GOLD),
-                    List.of(Ui.white("Für diese Verzauberung gibt es keine Beschreibung zum Vergleichen. Ohne Sprachmodell kann deine Erklärung nicht geprüft werden (Einstellung llm.backend).")), () -> open(p, d));
+                    List.of(Ui.white("Für diese Verzauberung gibt es keine Beschreibung zum Vergleichen. Deine Erklärung kann deshalb nicht geprüft werden.")), () -> open(p, d));
             return;
         }
         RogueData.Rec r = d.of(p.getUUID());
@@ -196,9 +196,7 @@ public final class Enchants {
     public static void submit(ServerPlayer p, RogueData d, String id, String text) {
         Info info = info(id);
         Msg("Deine Erklärung wird geprüft …", p);
-        String facts = info == null ? "Unbekannt (nur das Sprachmodell kann hier urteilen)." : name(id) + ": " + info.description();
-        Judge.judge(p, "ench:" + id, "Der Spieler beschreibt auf Deutsch, was die Verzauberung bewirkt. Akzeptiere jede sinngemäß richtige Beschreibung.",
-                facts, text, info == null ? List.of() : info.keywords(), res -> finish(p, d, id, text, res));
+        Judge.judge(p, text, info == null ? List.of() : info.keywords(), res -> finish(p, d, id, text, res));
     }
 
     private static void Msg(String s, ServerPlayer p) {
@@ -213,7 +211,7 @@ public final class Enchants {
         if (res.accepted()) {
             r.known.add(id);
             r.experienced.remove(id);
-            int w = res.verdict() == dev.deutschquest.llm.Verdict.CORRECT ? 15 : 8;
+            int w = res.verdict() == Judge.Verdict.CORRECT ? 15 : 8;
             r.wissen += w;
             d.setDirty();
             sync(p, d);
@@ -228,9 +226,6 @@ public final class Enchants {
         }
         if (!res.explanation().isBlank()) {
             lines.add(Ui.gray(res.explanation()));
-        }
-        if (!res.corrected().isBlank() && res.verdict() != dev.deutschquest.llm.Verdict.CORRECT) {
-            lines.add(Ui.green("Korrekturvorschlag: " + res.corrected()));
         }
         lines.add(Component.literal("Geprüft von: " + res.backend()).withStyle(ChatFormatting.DARK_GRAY));
         Ui.result(p, title, lines, () -> open(p, d));

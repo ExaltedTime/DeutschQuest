@@ -80,14 +80,10 @@ public final class RogueUi {
                                 : "Erforsche eine Verzauberung, die du von einer Expedition mitgebracht hast: mit einer Probe, Erfahrung, Zeit und bei seltenen auch Material."))
                 .card(Ui.icon(Items.BOOKSHELF), Ui.white("Verzauberungskatalog"), Ui.aqua("Nachschlagen"),
                         Ui.gray("Alle Verzauberungen deiner Mods, nach Mod geordnet. Erforschtes steht mit Beschreibung da, der Rest bleibt verborgen."));
-        if (german) {
-            pb.card(Ui.icon(Items.ENDER_EYE), Ui.white("Sprachmodell (KI)"), "OFF".equals(dev.deutschquest.Settings.llmBackend) ? Ui.gray("aus") : Ui.green("an"),
-                    Ui.gray("Die KI beurteilt deine Beschreibungen. Hier richtest du sie ein und testest sie."));
-        }
         if (TestMode.on()) {
             pb.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), Ui.green("an"), Ui.gray("Die Preise sind die echten, aber alles geht auch ohne Mittel und kostet dann nichts; nichts geht verloren, jeder Auftrag wählbar."));
         }
-        final int testIndex = german ? 6 : 5;
+        final int testIndex = 5;
         Net.panel(p, pb.button("Schließen", 0).build(), i -> {
             switch (i) {
                 case 0 -> CampaignUi.openStudy(p, d, () -> openResearch(p, d));
@@ -96,9 +92,7 @@ public final class RogueUi {
                 case 3 -> Enchants.open(p, d);
                 case 4 -> EnchantBrowser.open(p, d);
                 default -> {
-                    if (german && i == 5) {
-                        AiSetup.open(p, () -> openResearch(p, d));
-                    } else if (i == testIndex && TestMode.on()) {
+                    if (i == testIndex && TestMode.on()) {
                         TestMode.open(p, d);
                     }
                 }

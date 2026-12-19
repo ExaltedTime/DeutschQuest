@@ -99,7 +99,7 @@
     "register",
     "consistency"
    ],
-   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Höflichkeit im Konjunktiv II beurteilt nur das Sprachmodell zuverlässig."
+   "fallback": "Ihr Text wurde geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Die Höflichkeit im Konjunktiv II beurteilt nur das Sprachmodell zuverlässig."
   },
   {
    "id": "konkurrenz",
@@ -150,7 +150,7 @@
     "register",
     "consistency"
    ],
-   "fallback": "Ihr Text wurde ohne Sprachmodell geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Das Passiv beurteilt nur das Sprachmodell zuverlässig."
+   "fallback": "Ihr Text wurde geprüft: Länge, Nebensätze, Verbindungswörter, die genannten Zahlen und der Ton. Das Passiv beurteilt nur das Sprachmodell zuverlässig."
   },
   {
    "id": "abschluss",

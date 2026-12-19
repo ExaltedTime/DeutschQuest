@@ -1,5 +1,7 @@
 # Checking the German without a native speaker
 
+> **Since 7.3.0 the mod has no language model and no voice recording** (the Groq gateway, push-to-talk transcription, the key screen and the Prüfstand were removed). Passages below that describe them are history; the keyword rubric judges written answers, and the listening exercise is read aloud locally.
+
 No native speaker is available to review the German in this project, so the content is cross-checked with online tools. This reduces the risk of errors; it is **not** the same as a human review, and the
 plan's "100 human-reviewed samples" gate (ROADMAP) is still open. Both tools live in `tools/check/` (standard library only).
 
@@ -28,7 +30,7 @@ habits (a shared idiom, a register choice) are not what these tools find.
 Findings that were checked and deliberately left alone: official law wording ("auf Grund", "ein den Schutz eines anderen bezweckendes Gesetz" are the BGB's own); idioms ("das ist mir Wurst"); LanguageTool false positives
 ("behaupten das erfahrene Angler", "ein lautes Kollern", "Grüner Tee" at a sentence start, "Das Wissen, dass …").
 
-## 2. Second opinion from language models (Groq)
+## 2. Second opinion from language models (Groq; the script was removed in 7.3.0)
 
 `GROQ_API_KEY=… python3 tools/check/model_review.py` gives batches of ten quiz entries (text, question, options, marked answer) to three models in parallel (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) with
 strict JSON output and asks only for **definite** problems of four kinds: `language`, `answer_wrong` (the marked option is not supported by the text), `ambiguous` (another option is also defensible), `answer_not_in_text`.
