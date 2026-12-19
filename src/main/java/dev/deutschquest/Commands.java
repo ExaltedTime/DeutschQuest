@@ -178,6 +178,10 @@ public final class Commands {
                     }
                     return 1;
                 })))
+                .then(literal("loading").executes(ctx -> {
+                    dev.deutschquest.rogue.Arrival.atLogin(player(ctx), () -> { });
+                    return 1;
+                }))
                 .then(literal("endrun").executes(ctx -> {
                     var p = player(ctx);
                     dev.deutschquest.rogue.Missions.end(p, dev.deutschquest.rogue.Missions.End.RECOVER);

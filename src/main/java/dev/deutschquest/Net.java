@@ -61,6 +61,10 @@ public final class Net {
     public static java.util.function.Consumer<Known> clientKnown = m -> {};
     public static java.util.function.Consumer<Panel> clientPanel = m -> {};
     /** Server -> client, just before a camp chest window opens: how to draw it (usable slots, title, subtitle, accent colour). */
+    /** The loading screen: what is going on and how far along it is (0 to 100); a negative percentage closes it. */
+    public record Loading(String text, int percent) {}
+    public static java.util.function.Consumer<Loading> clientLoading = m -> {};
+
     public record ChestStyle(int usable, Component title, Component sub, int accent) {}
     public static java.util.function.Consumer<ChestStyle> clientChest = m -> {};
     /** Test aid: answers dialogs without a client. */
@@ -117,6 +121,11 @@ public final class Net {
         }, b -> new ChestStyle(b.readVarInt(), b.readComponent(), b.readComponent(), b.readInt()), (m, ctx) -> handle(ctx, () -> clientChest.accept(m)),
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Panel.class, Panel::encode, Panel::decode, (m, ctx) -> handle(ctx, () -> clientPanel.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Loading.class, (m, b) -> {
+            b.writeUtf(m.text(), 120);
+            b.writeVarInt(m.percent() + 1);
+        }, b -> new Loading(b.readUtf(120), b.readVarInt() - 1), (m, ctx) -> handle(ctx, () -> clientLoading.accept(m)),
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /**
@@ -234,6 +243,13 @@ public final class Net {
         DIALOGS.remove(id);
         CHAT_DIALOGS.remove(id);
         SCREEN.remove(id);
+    }
+
+    /** Shows (or updates) the loading screen on the player's client; without the client part nothing happens. */
+    public static void loading(ServerPlayer p, String text, int percent) {
+        if (supportsScreen(p)) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Loading(text, percent));
+        }
     }
 
     public static void sendCoins(ServerPlayer p, int coins) {

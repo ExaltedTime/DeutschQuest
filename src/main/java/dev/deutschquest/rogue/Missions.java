@@ -372,7 +372,7 @@ public final class Missions {
         // the client is still loading the land: a menu now would pause the game before the ground arrives, and a fall through not yet loaded ground must not hurt
         arrive(p);
         int wolves = Companions.bring(p, arena, st);
-        later(p, 3, () -> brief(p, st));
+        Arrival.atDeparture(p, () -> later(p, 1, () -> brief(p, st))); // the briefing opens once the loading screen is gone
         DeutschQuest.LOGGER.info("[rogue] expedition {} started: {} {} tier {} (intel {}), structure box {}, border {}, {} guards, {} outside, {} wolves", n, o.type(), o.site(), o.tier(), st.intel, st.box, 2 * st.half, guards, wild, wolves);
         return null;
     }
@@ -551,7 +551,7 @@ public final class Missions {
         }
         arrive(p);
         int wolves = Companions.bring(p, arena, st);
-        later(p, 3, () -> Campaign.brief(p, st));
+        Arrival.atDeparture(p, () -> later(p, 1, () -> Campaign.brief(p, st)));
         DeutschQuest.LOGGER.info("[campaign] expedition {} started: {} / {} lead {} seed {} attempt {}, {} places, border {}, {} guards, {} outside, {} wolves{}", n, f.id(), lead.variant, lead.id, lead.seed, lead.attempts,
                 st.sites.size(), 2 * st.half, placed, wild, wolves, rec != null ? ", recovery " + rec.id + " (" + rec.outstanding.size() + " stacks owed)" : "");
         return null;

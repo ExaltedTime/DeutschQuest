@@ -296,7 +296,7 @@ public final class RogueUi {
             }
             default -> { }
         }
-        out.add(new Perk(Items.GRASS_BLOCK, "Bauland bis " + r + " Blöcke", "Außerhalb des Zauns darfst du bauen, wie du willst; das Lager selbst bleibt unverändert."));
+        out.add(new Perk(Items.GRASS_BLOCK, "Bauland bis " + r + " Blöcke", "Du darfst im Lager und davor bauen, wie du willst. Nur Zaun, Stationen und die Blöcke der Lagerhalle bleiben."));
         return out;
     }
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.1.0 – a loading screen, a camp you can change, a new picture every time
+- **Loading screen:** at a login and at the start of an expedition a screen covers the game (the loading picture from the image folder if there is one, a bar, a line saying what is going on)
+  while the camp is checked, other mods' handbooks are taken out of the inventory and the next menu is prepared. It goes away when everything is ready, and only then do the welcome menu and the
+  briefing open. The player cannot be hurt behind it; it gives up by itself after 20 seconds of silence. (`Arrival`, `LoadingScreen`, packet `Loading`.)
+- **The camp can be changed:** inside the fence you may now break and build everything (houses, paths, lamps, the floor) except the wall (the outer five blocks of the core), the stations, the
+  hall's own blocks and the ground below the grass. Outside the fence nothing changed. **Heads up:** the next camp tier lays the plaza, paths and wall afresh, and a new camp layout version
+  (this release does not change it) clears the core; the hall's goods survive both.
+- **Image folder:** a place picks a new picture on every visit, never the one it showed last time. Before, each place picked once and kept it for the whole session. At most six pictures stay in memory.
+- Test command `/deutsch rogue loading` shows the loading screen. Camp texts say what may be changed. Docs: `AUDIT_8.1.md` lists what is missing or does not feel right.
+- Checked: unit tests 102/0, self-test 166/0 (six new checks: what is locked in the camp, a loading job).
+
 ## 8.0.0 – the learning layer is gone
 DeutschQuest is now only what the vision says: a camp that grows in tiers, expeditions into the vanilla structures, enchantment research, a catalogue and a bestiary.
 German stays as the language of the interface and the language pack; it never changes a mission.

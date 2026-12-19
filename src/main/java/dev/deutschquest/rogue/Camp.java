@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
- * The base camp: a flat dimension of its own with a prebuilt core that grows with each tier, a protected core and free building land around it.
+ * The base camp: a flat dimension of its own with a prebuilt core that grows with each tier, a core of which the player may change everything but the wall, the stations and the hall's own blocks, and free building land around it.
  * The buildings are taken from other mods' structure files where those are installed (they look far better than anything built here); the stations are ordinary
  * blocks of those buildings (lectern, smithing table, ...) found again by position. Without the other mods a plain hut stands in.
  */
@@ -55,7 +55,7 @@ public final class Camp {
         };
     }
 
-    /** Buildable land: the radius around the origin up to which players may build; the core itself is protected. */
+    /** Buildable land: the radius around the origin up to which players may build. */
     public static int plotRadius(int tier) {
         return 40 + 16 * tier;
     }
@@ -914,6 +914,23 @@ public final class Camp {
 
     public static boolean inCore(BlockPos p) {
         return Math.abs(p.getX()) <= CORE + 1 && Math.abs(p.getZ()) <= CORE + 1;
+    }
+
+    /**
+     * What the player may not break or set in the camp's core: the wall (the outer band, with its gates and towers), the stations and the hall's own blocks. Everything
+     * else in the core (houses, paths, lamps, flowers, the floor) can be changed, and so can the land outside. The next tier lays the plaza, the paths and the wall afresh.
+     */
+    public static boolean locked(RogueData d, BlockPos p) {
+        if (!inCore(p)) {
+            return false;
+        }
+        if (Math.max(Math.abs(p.getX()), Math.abs(p.getZ())) >= CORE - 2) {
+            return true;
+        }
+        if (p.getY() < GROUND) {
+            return true; // the ground itself stays
+        }
+        return stationAt(d, p) != null || Hall.isOriginal(d, p);
     }
 
     public static boolean inPlot(BlockPos p, int tier) {

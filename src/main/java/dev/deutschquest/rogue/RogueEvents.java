@@ -50,6 +50,7 @@ public final class RogueEvents {
         // an open run is kept: its state is in the player's record and the arena keeps its land (see Dims.mark)
         Missions.forgetAll();
         Gallery.reset();
+        Arrival.clear();
         WELCOME.clear();
     }
 
@@ -101,6 +102,13 @@ public final class RogueEvents {
         }
         Enchants.sync(p, d);
         Gifts.watch(p);
+        // a loading screen until the camp, the inventory and the research list are ready; then, for a new player, the welcome menu
+        boolean welcome = WELCOME.containsKey(p.getUUID());
+        Arrival.atLogin(p, () -> {
+            if (welcome) {
+                WELCOME.put(p.getUUID(), 2); // the menu opens within a second of the screen going away
+            }
+        });
     }
 
     /** Players who just arrived for the first time: the welcome menu opens a little later, when their screen is up. */
@@ -109,6 +117,7 @@ public final class RogueEvents {
     @SubscribeEvent
     public void logout(PlayerEvent.PlayerLoggedOutEvent e) {
         WELCOME.remove(e.getEntity().getUUID());
+        Arrival.forget(e.getEntity().getUUID());
         SENT_COINS.remove(e.getEntity().getUUID());
         if (e.getEntity() instanceof ServerPlayer lp) {
             Missions.release(lp);
@@ -256,9 +265,9 @@ public final class RogueEvents {
         if (Hall.mayPlace(d, pos)) {
             return false; // the hall's floor is for more barrels and cables
         }
-        boolean no = Camp.inCore(pos) || !Camp.inPlot(pos, d.tier);
+        boolean no = Camp.locked(d, pos) || !Camp.inPlot(pos, d.tier);
         if (no) {
-            dev.deutschquest.Msg.actionbar(p, Component.literal(Camp.inCore(pos) ? "Das Lager selbst bleibt, wie es ist. Bau außerhalb des Zauns." : "Hier endet das Bauland.").withStyle(ChatFormatting.YELLOW));
+            dev.deutschquest.Msg.actionbar(p, Component.literal(Camp.inCore(pos) ? "Zaun, Stationen und die Blöcke der Lagerhalle bleiben, wie sie sind." : "Hier endet das Bauland.").withStyle(ChatFormatting.YELLOW));
         }
         return no;
     }
@@ -300,7 +309,7 @@ public final class RogueEvents {
     /** In the camp nobody is hurt: damage from anything but the void and commands is cancelled (hunger and health are kept up in {@link #tick}). */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void safe(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && Camp.inCamp(p.level()) && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (e.getEntity() instanceof ServerPlayer p && (Camp.inCamp(p.level()) || Arrival.loading(p.getUUID())) && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             e.setCanceled(true);
         }
     }
@@ -383,6 +392,7 @@ public final class RogueEvents {
     public void tick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END) {
             Gallery.tick(e.getServer());
+            Arrival.tick(e.getServer());
             Dims.enforce(e.getServer()); // every tick: the wall must hold the moment something carries a player past it
             Objectives.tick(e.getServer(), tick);
             if (tick % 5 == 4) {
@@ -407,7 +417,7 @@ public final class RogueEvents {
                 ServerPlayer p = e.getServer().getPlayerList().getPlayer(en.getKey());
                 if (p == null) {
                     it.remove();
-                } else if (en.setValue(en.getValue() + 1) >= 3 && Camp.inCamp(p.level())) {
+                } else if (!Arrival.loading(p.getUUID()) && en.setValue(en.getValue() + 1) >= 3 && Camp.inCamp(p.level())) {
                     it.remove();
                     Camp.welcome(p);
                 }

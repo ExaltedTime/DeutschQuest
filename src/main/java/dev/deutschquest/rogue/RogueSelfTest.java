@@ -130,6 +130,19 @@ public final class RogueSelfTest {
         float far = Labels.scaleNear(camp, firePos, 3);
         check(near > 0 && far > 0 && near < far * 0.8f, "the caption of the fire is smaller close up than far away (" + near + " against " + far + ")");
         Camp.teleportHome(p);
+        // the player may change the camp, except the wall, the stations and the hall's own blocks
+        RogueData dd = RogueData.get(p.server);
+        var anyStation = dd.stations.values().stream().findFirst().orElse(null);
+        check(anyStation != null && Camp.locked(dd, anyStation), "a station block cannot be broken");
+        check(Camp.locked(dd, new net.minecraft.core.BlockPos(Camp.CORE - 1, Camp.GROUND + 1, 0)), "the wall band is locked");
+        check(!Camp.locked(dd, new net.minecraft.core.BlockPos(14, Camp.GROUND + 1, -14)) && !Camp.locked(dd, new net.minecraft.core.BlockPos(Camp.CORE + 5, Camp.GROUND + 1, 0)),
+                "a free spot in the core, and the land outside it, can be built on");
+        check(!Camp.locked(dd, new net.minecraft.core.BlockPos(14, Camp.GROUND, -14)) && Camp.locked(dd, new net.minecraft.core.BlockPos(14, Camp.GROUND - 1, -14)), "the floor can be dug up, the ground below it cannot");
+        // the loading screen: a job ends and takes the player's invulnerability with it
+        Arrival.atLogin(p, () -> { });
+        check(Arrival.loading(p.getUUID()), "a loading screen job is running after a login");
+        Arrival.forget(p.getUUID());
+        check(!Arrival.loading(p.getUUID()), "and it can be dropped");
         // handbooks of other mods are taken away
         var book = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("patchouli:guide_book"));
         if (book != Items.AIR) {

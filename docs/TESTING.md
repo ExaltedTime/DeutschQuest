@@ -19,7 +19,7 @@ To count the tests, parse `build/test-results/test/*.xml`.
 
 ## In-game self-test (`-Ddq.test=true`)
 
-`rogue/RogueSelfTest` runs inside a real world and checks about 160 things (camp build, facilities, missions, research, shop, recovery, storage lock, ...).
+`rogue/RogueSelfTest` runs inside a real world and checks about 165 things (camp build, facilities, missions, research, shop, recovery, storage lock, ...).
 It is started by the test command `/deutsch rogue selftest` or by the dev probe (below), and logs `[rogue-test] N passed, M failed`.
 
 Other test commands (only with `-Ddq.test=true`): `/deutsch rogue probe|lab|gallery|ui|enchantdump|camp|go|endrun|tier|test|rebuild|coins|give` and `/dqbestiary`.

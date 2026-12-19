@@ -45,6 +45,12 @@ final class ImageSlots {
     /** Every picture that has been read, by file, so a picture picked by two places is in memory once. */
     private static final Map<Path, Img> BY_FILE = new HashMap<>();
     private static final Random RND = new Random();
+    /** When a slot's picture was last drawn: a slot that was not drawn for a moment is a new visit and gets a new picture. */
+    private static final Map<String, Long> SEEN = new HashMap<>();
+    /** The file each slot shows now, so the next pick can be a different one. */
+    private static final Map<String, Path> CURRENT = new HashMap<>();
+    private static final long NEW_VISIT_MS = 1500L;
+    private static final int KEEP_IN_MEMORY = 6;
     private static String folderOfLoaded = "";
     private static int serial;
 
@@ -59,6 +65,29 @@ final class ImageSlots {
         BY_FILE.clear();
         LOADED.clear();
         TRIED.clear();
+        SEEN.clear();
+        CURRENT.clear();
+    }
+
+    /** The slot picks again the next time it is asked for (a new visit of a screen). */
+    static void reroll(String slot) {
+        LOADED.remove(slot);
+        TRIED.remove(slot);
+    }
+
+    /** Frees pictures that no slot shows any more once more than a few are in memory. */
+    private static void trim() {
+        if (BY_FILE.size() <= KEEP_IN_MEMORY) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        BY_FILE.entrySet().removeIf(en -> {
+            if (CURRENT.containsValue(en.getKey())) {
+                return false;
+            }
+            mc.getTextureManager().release(en.getValue().texture());
+            return true;
+        });
     }
 
     static boolean enabled() {
@@ -103,6 +132,9 @@ final class ImageSlots {
             return null;
         }
         files.sort(null);
+        if (files.size() > 1) {
+            files.remove(CURRENT.get(slot)); // not the one this slot showed last time
+        }
         while (!files.isEmpty()) {
             Path f = files.remove(RND.nextInt(files.size()));
             Img i = BY_FILE.get(f);
@@ -114,6 +146,8 @@ final class ImageSlots {
             }
             if (i != null) {
                 DeutschQuest.LOGGER.info("[images] {}: {} ({}x{})", slot, f.getFileName(), i.w(), i.h());
+                CURRENT.put(slot, f);
+                trim();
                 return i;
             }
         }
@@ -149,6 +183,14 @@ final class ImageSlots {
 
     /** Draws the picture over the whole screen (the gui's width and height) with the configured fit; false if the slot has no picture. */
     static boolean draw(GuiGraphics g, String slot, float alpha) {
+        if (!enabled()) {
+            return false;
+        }
+        long now = net.minecraft.Util.getMillis();
+        Long last = SEEN.put(slot, now);
+        if (last != null && now - last > NEW_VISIT_MS) {
+            reroll(slot);
+        }
         Img i = get(slot);
         if (i == null) {
             return false;

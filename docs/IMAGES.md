@@ -1,6 +1,6 @@
 # Your own pictures for the loading and menu screens
 
-Set `[rogue] imageFolder` in `config/deutschquest/settings.toml` (or in game with the Configured mod) to a folder. A relative path starts at the game folder. Put pictures in it. **The file names do not matter**: any picture can show up on any of the places below, and each place picks one at random.
+Set `[rogue] imageFolder` in `config/deutschquest/settings.toml` (or in game with the Configured mod) to a folder. A relative path starts at the game folder. Put pictures in it. **The file names do not matter**: any picture can show up on any of the places below, and each place picks one at random. **Every visit picks again** (since 8.1.0): a place that was not shown for a moment (the title screen after you leave a world, a menu you open again, the next loading screen) shows a different picture from the one it showed last time, as long as the folder has more than one. Until then it picked once per game session and kept the same picture. At most a handful of pictures are kept in memory.
 
 | Place | What it is |
 | --- | --- |

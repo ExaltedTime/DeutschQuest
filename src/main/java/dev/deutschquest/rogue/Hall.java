@@ -553,7 +553,7 @@ public final class Hall {
         return mayPlace(d, pos);
     }
 
-    static boolean isOriginal(RogueData d, BlockPos pos) {
+    public static boolean isOriginal(RogueData d, BlockPos pos) {
         return d.hallBarrels.contains(pos) || pos.equals(d.hallConnector) || pos.equals(d.hallTerminal) || pos.equals(d.stations.get(Camp.HALL));
     }
 

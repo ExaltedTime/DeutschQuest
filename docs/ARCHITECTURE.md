@@ -41,6 +41,7 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 
 | Class | Role |
 |---|---|
+| `Arrival` | The loading screen for a login and for the start of an expedition (below) |
 | `Camp`, `Hall`, `Prefab`, `Skin`, `Ground`, `Regions`, `Facilities` | The camp dimension: layout (version in WORKFLOW.md), houses re-skinned from templates, the workstations and where they stand |
 | `Campaign`, `CampaignUi`, `Gate`, `Recoveries`, `Companions` | Tiers, unlocks, the run loop (go out, extract, come back), recovery of lost gear, companions |
 | `Missions`, `Objectives`, `Threats`, `Boss`, `Dims`, `ArenaGenerator`, `StructureChests` | Expeditions: a mission per vanilla structure, objectives, enemies, the arena dimension and its generator |
@@ -61,10 +62,19 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 | `Action` | client → server | `2` opens the bestiary (the K key); anything else cancels the open dialog |
 | `NotebookData` / `NotebookReq` | server → client / client → server | The bestiary pages and a request for one |
 | `Coins` | server → client | The coin balance for the HUD |
+| `Loading` | server → client | A line of text and a percentage for the loading screen; a negative percentage closes it |
 | `Known`, `ChestStyle` | server → client | Which enchantments are researched; the look of the camp chest screen |
 
 `Net.panel(player, panel, handler)` shows a panel and returns the index (or -1) to `handler`. Without the client mod the same panel is sent as chat lines with buttons
 (`/deutsch wahl N`). `Net.supportsScreen` asks `CHANNEL.isRemotePresent(connection)`, guarded against a missing connection (fake players in tests).
+
+## The loading screen
+
+`rogue/Arrival` keeps one job per player. `atLogin` (about 3 s) and `atDeparture` (about 2.5 s, when an expedition starts) send `Net.Loading` packets; the client opens `client/LoadingScreen`
+(not pausing, so the server keeps working; the picture of the `loading` slot of the image folder behind a dark veil, a bar, one line of text). While a job runs the player cannot be hurt
+(`RogueEvents.safe`). Each tick `Arrival.tick` moves the bar; at the second step it takes other mods' handbooks out of the inventory (`Gifts.strip`); when the minimum time is over and
+the chunk under the player is loaded (or after 15 s at the latest) it sends the closing packet and runs the follow-up (the welcome menu, the briefing). The client closes the screen by itself
+after 20 s without news. Without the client part (a vanilla client) nothing is sent and the follow-up runs at once.
 
 ## Persistence
 
