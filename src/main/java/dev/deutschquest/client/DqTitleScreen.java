@@ -38,8 +38,7 @@ public final class DqTitleScreen extends TitleScreen {
             "Je mehr du über ein Ziel weißt, desto besser die Belohnung.",
             "Verkauf beim Händler, was du nicht brauchst, und kauf, was fehlt.",
             "In der Lagerhalle liegt alles, was du sammelst. Neue Fässer stellst du einfach dazu.",
-            "Erforsche eine Verzauberung am Forschungstisch, dann kannst du ihren Namen lesen.",
-            "Ein Wort pro Tag, und nach einem Monat sprichst du anders."
+            "Erforsche eine Verzauberung am Forschungstisch, dann kannst du ihren Namen lesen."
     };
 
     private final PanoramaRenderer panorama = new PanoramaRenderer(CUBE_MAP);
@@ -176,7 +175,7 @@ public final class DqTitleScreen extends TitleScreen {
         g.pose().popPose();
         int ruleY = top + (int) (9 * scale) + 4;
         g.fill(cx - 90, ruleY, cx + 90, ruleY + 1, GOLD);
-        Component sub = Component.literal("Deutsch lernen. Expeditionen überleben.").withStyle(net.minecraft.ChatFormatting.GRAY);
+        Component sub = Component.literal("Expeditionen überleben. Verzauberungen erforschen.").withStyle(net.minecraft.ChatFormatting.GRAY);
         g.drawCenteredString(this.font, sub, cx, ruleY + 6, 0xFFAAAAAA);
         for (var r : this.renderables) {
             r.render(g, mx, my, pt);

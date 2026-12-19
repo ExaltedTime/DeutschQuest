@@ -12,8 +12,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * The notebook: an open book on screen. Left page: the chapters (one per mod) or, inside a chapter, the story entries you have found;
- * right page: the entry text with the answer and the grammar note. Drawn with plain rectangles, no texture files.
+ * The notebook: an open book on screen. Left page: the chapters (one per mod) or, inside a chapter, the creatures you have met;
+ * right page: the entry text with stats and loot. Drawn with plain rectangles, no texture files.
  */
 public class NotebookScreen extends Screen {
     private static final int PAPER = 0xFFF3E7C9;
@@ -223,16 +223,15 @@ public class NotebookScreen extends Screen {
         g.fill(rx, top + 21, rx + rw, top + 22, GOLD);
         int y = wrapped(g, data.stats(), rx, top + 28, rw, INK);
         y = wrapped(g, "Jedes Wesen, das du siehst, wird hier eingetragen. Wer ein Wesen besiegt, erfährt seine Werte und seine Beute.", rx, y + 8, rw, INK_SOFT);
-        wrapped(g, "Wähle links eine Welt (ein Mod) und sieh dir die Wesen an. Die Beschreibungen sind auf Deutsch; die wichtigen Wörter stehen unten.", rx, y + 8, rw, INK_SOFT);
+        wrapped(g, "Wähle links eine Welt (ein Mod) und sieh dir die Wesen an. Die Beschreibungen sind auf Deutsch.", rx, y + 8, rw, INK_SOFT);
     }
 
     private void renderCoverRight(GuiGraphics g, int rx, int rw) {
         g.drawString(font, "Dein Weg", rx, top + 10, INK, false);
         g.fill(rx, top + 21, rx + rw, top + 22, GOLD);
         int y = wrapped(g, data.stats(), rx, top + 28, rw, INK);
-        y = wrapped(g, "Jede Geschichte, die du beim Spielen findest, wird hier gesammelt. Wähle links ein Kapitel und lies sie noch einmal, ganz ohne Frage.", rx, y + 8, rw, INK_SOFT);
         y = wrapped(g, "Das Bestiarium sammelt alle Wesen, die du gesehen hast – mit Werten und Beute.", rx, y + 8, rw, INK_SOFT);
-        wrapped(g, "Mit der Taste K öffnest du das Menü mit Aufgaben, Fokus und Fortschritt.", rx, y + 8, rw, INK_SOFT);
+        wrapped(g, "Wähle links ein Kapitel. Mit der Taste K öffnest du das Bestiarium jederzeit wieder.", rx, y + 8, rw, INK_SOFT);
     }
 
     private void renderEntry(GuiGraphics g, Net.NbEntry e, int rx, int rw) {

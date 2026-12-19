@@ -15,21 +15,18 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Development aid, off unless the game is started with {@code -Ddq.probe=true}: asks one question, answers it and writes to the log whether the game stayed
- * paused while the next screen was on its way. Not used in normal play.
+ * Development aid, off unless the game is started with one of {@code -Ddq.probe.rogue=<dir>}, {@code -Ddq.probe.title=<dir>} or {@code -Ddq.probe.layout}: takes
+ * pictures, runs the in-game self test or a script of steps (cmd, shot, ans, click, tap, ...) and writes what it saw to the log. Not used in normal play.
  */
 @Mod.EventBusSubscriber(modid = "deutschquest", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
-public final class QuizProbe {
+public final class DevProbe {
     private static final String TITLE_DIR = System.getProperty("dq.probe.title");
     private static int titleTicks = 0;
-    private static final boolean ON = Boolean.getBoolean("dq.probe") || System.getProperty("dq.probe.rogue") != null || System.getProperty("dq.probe.layout") != null;
+    private static final boolean ON = System.getProperty("dq.probe.rogue") != null || false;
     private static int ticks = 0;
     private static int walk = 0;
-    private static int phase = 0;
-    private static int since = 0;
-    private static Screen last;
 
-    private QuizProbe() {
+    private DevProbe() {
     }
 
     private static String clientTop(Minecraft mc) {
@@ -111,14 +108,6 @@ public final class QuizProbe {
                         mc.player.connection.sendCommand(st.substring(4));
                     } else if (st.startsWith("shot:")) {
                         Screenshot.grab(new File(rogueDir), st.substring(5) + ".png", mc.getMainRenderTarget(), c -> {});
-                    } else if (st.startsWith("ans:") && mc.screen instanceof QuestionScreen qs) {
-                        try {
-                            Method m = QuestionScreen.class.getDeclaredMethod("answer", String.class);
-                            m.setAccessible(true);
-                            m.invoke(qs, st.substring(4));
-                        } catch (ReflectiveOperationException ex) {
-                            ex.printStackTrace();
-                        }
                     } else if (st.startsWith("ans:") && mc.screen instanceof PanelScreen ps) {
                         ps.pick(Integer.parseInt(st.substring(4)) - 1);
                     } else if (st.equals("esc") && mc.screen != null) {
@@ -183,52 +172,6 @@ public final class QuizProbe {
                 mc.stop();
             }
             return;
-        }
-        String shotDir = System.getProperty("dq.probe.layout");
-        if (shotDir != null) { // layout check: an answer screen with a second button, photographed
-            if (ticks == 250) {
-                Net.clientQuestion.accept(new Net.Question(List.of(Component.literal(" "), Component.literal("✔ Richtig!").withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD),
-                        Component.literal("Regel: Nach \"dass\" steht das Verb am Ende."), Component.literal(" ")), List.of("Weiter", "Alle 3 wartenden Fundstücke jetzt durchgehen"), false));
-            } else if (ticks == 330) {
-                Screenshot.grab(new File(shotDir), "answer_two_buttons.png", mc.getMainRenderTarget(), c -> {});
-            } else if (ticks == 380) {
-                mc.stop();
-            }
-            return;
-        }
-        if (ticks == 240 && mc.getSingleplayerServer() != null) {
-            var srv = mc.getSingleplayerServer();
-            var profile = mc.player.getGameProfile();
-            srv.execute(() -> srv.getPlayerList().op(profile)); // the test world has no cheats: make the player an operator so the quiz command is allowed
-        }
-        if (phase == 0 && ticks == 290) {
-            mc.player.connection.sendCommand("deutsch quiz");
-            System.out.println("[dq-probe] asked for a question");
-            phase = 1;
-        } else if (phase == 1 && mc.screen instanceof QuestionScreen qs) {
-            System.out.println("[dq-probe] question open, paused=" + mc.isPaused() + " single=" + mc.hasSingleplayerServer());
-            last = qs;
-            if (Boolean.getBoolean("dq.probe.lose")) { // as if a container closing packet had closed it
-                mc.setScreen(null);
-                System.out.println("[dq-probe] screen closed from outside");
-                phase = 2;
-                return;
-            }
-            try {
-                Method m = QuestionScreen.class.getDeclaredMethod("answer", String.class);
-                m.setAccessible(true);
-                m.invoke(qs, "1");
-            } catch (ReflectiveOperationException ex) {
-                ex.printStackTrace();
-            }
-            phase = 2;
-        } else if (phase == 2) {
-            since++;
-            String name = mc.screen == null ? "none" : mc.screen.getClass().getSimpleName() + (mc.screen == last ? "(same)" : "(new)");
-            System.out.println("[dq-probe] t+" + since + " screen=" + name + " paused=" + mc.isPaused());
-            if (since >= 60) {
-                mc.stop();
-            }
         }
     }
 }

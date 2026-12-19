@@ -2,9 +2,9 @@
 
 ## Prerequisites
 
-* JDK 17 or newer (the Gradle toolchain is Java 17; Gradle can fetch it).
+* JDK 21 (the Gradle toolchain; Gradle can fetch it).
 * Network access for the first build (ForgeGradle downloads Minecraft, Forge and mappings; the compile-only integration jars come from Modrinth).
-* Optional: Python 3 (data generators; `nbtlib` for structures), Node.js 20+ (test bots).
+* Optional: Python 3 (data generators).
 
 ## Build
 
@@ -17,7 +17,7 @@
 * Build setup: ForgeGradle **7** (`net.minecraftforge.gradle` `[7.0,8)`) with the `net.minecraftforge.renamer` plugin, Forge `1.20.1-47.4.29`, `mapping_channel=official` (Mojang names, so code in this repo
   uses `ServerPlayer`, `Component`, `ResourceLocation`, …). Gradle wrapper 9.8.2. These versions are set in `gradle.properties`.
 * `build.gradle` raises `-Xmaxerrs` to 1000 (the default 100 hides the second page of errors).
-* `fetchCompileLibs` downloads Waystones, Balm and Jade into `compile-libs/` (SHA-512 checked) before `compileJava`; they are `compileOnly` and never shipped.
+* `fetchCompileLibs` downloads Waystones and Balm into `compile-libs/` (SHA-512 checked) before `compileJava`; they are `compileOnly` and never shipped.
   If a URL ever disappears, update the `compileLibs` map in `build.gradle`.
 * Warnings about `ResourceLocation(String…)` being deprecated for removal come from Forge 47.4.29 and are harmless on 1.20.1.
 
@@ -41,7 +41,7 @@ echo "eula=true" > eula.txt
 mkdir mods && cp /path/to/build/libs/deutschquest-*.jar mods/
 ```
 
-`server.properties`: `online-mode=false`, `server-port=25570` (what the bots expect). `ops.json`: add the player `Tester` with level 4 (the op bot).
+`server.properties`: `online-mode=false`, `server-port=25570` . Add yourself to `ops.json` with level 4 to use the test commands.
 Add `-Ddq.test=true` on its own line of `user_jvm_args.txt` (not on a `#` comment line). Send console commands through a FIFO:
 
 ```bash
@@ -52,37 +52,24 @@ echo "forceload add 0 0" > cmd.fifo
 
 Stop with `echo stop > cmd.fifo`. **Two servers on one world lock each other** (`session.lock`); kill the old Java process before starting a new one.
 
-Drop other mods into `mods/` as needed (FTB Quests needs FTB Library, FTB Teams and Architectury; Waystones needs Balm). Libraries, mods and versions used so far:
+Drop other mods into `mods/` as needed (Waystones needs Balm). Libraries, mods and versions used so far:
 
 | Mod | Version tested |
 |---|---|
 | Forge | 47.4.29 |
-| FTB Quests / Library / Teams | 2001.4.22 / 2001.2.13 / 2001.3.2 (from maven.ftb.dev) |
-| Architectury API | 9.2.14 |
 | Waystones / Balm | 14.1.21 / 7.3.44 |
-| Jade | 11.13.3 |
 
-**Vanilla clients cannot join** a server that has Waystones, Balm, Jade or FTB loaded (they require Forge on the client), so the bots only work against DeutschQuest alone; use the simulated-player hooks for
-the Waystones flow (see [TESTING.md](TESTING.md)).
+**Vanilla clients cannot join** a server that has Waystones or Balm loaded (they require Forge on the client); use a Forge client, or the in-game self-test (see [TESTING.md](TESTING.md)).
 
 ## Regenerating data
 
 | Generator | Writes | Run |
 |---|---|---|
-| `tools/quests/vanilla.py` + `quest_common.py` + `ftbgen2.py` + `chapters.py` + `build_progress.py` (+ `progress/*.txt`, `registry.json`) | `src/main/resources/ftbquests/parts.json` | `python3 tools/quests/ftbgen2.py` |
-| `tools/quests/genbg.py` + `genbg_themes.py` | `assets/deutschquest/textures/quests/bg_*.png` | `python3 tools/quests/genbg.py` |
-| `tools/content/names_de.py` | German structure and biome names (read by `build_progress.py` and the lore generator) | – |
-| `tools/content/compat_hand2.py` | hand-written compat names for 8 mods | `python3 tools/content/compat_hand2.py <dir of lang_<ns>.json>` |
-| `tools/lore/gen_modded_structures.py` | block of structure story entries in `lore/<modid>.tsv` | `python3 tools/lore/gen_modded_structures.py` |
-| `tools/quests/vstruct.py` + `genstruct.py` + `structure_stories_extra.tsv` | `lore/deutschquest.tsv` (three own ruins + 24 vanilla structures, 62 entries), `structure_books.json` | `python3 tools/quests/genstruct.py` |
-| `tools/structures/sg.py` + `build.py` | the three original `structures/*.nbt` | `pip install nbtlib && python3 tools/structures/build.py` |
-| `tools/structures/variants.py` | `structures/<name>_1..5.nbt` and `worldgen/template_pool/*.json` | `cd tools/structures && python3 variants.py` |
+| `tools/gen_book_layers.py` | the layer textures of the catalogue book | `python3 tools/gen_book_layers.py` |
+| `tools/content/beast_facts.py` | `bestiary_facts.tsv` | `python3 tools/content/beast_facts.py` |
 
-Both quest generators were verified to reproduce the committed files byte for byte.
-
-**Important:** `QuestInstaller` skips rewriting if its stamp (`VERSION` + installed mods) is unchanged. When you change `parts.json`, **bump `QuestInstaller.VERSION`**, otherwise existing installs keep the old quests.
-
-Other data (vocabulary, grammar, practice, story entries, contracts) is hand-maintained TSV; see [CONTENT.md](CONTENT.md). Malformed lines in story entries and external packs are logged at startup and skipped.
+Everything else (missions, threats, `enchants.tsv`, the barter table) is hand-maintained; see [ROGUELITE.md](ROGUELITE.md) and [CAMPAIGN.md](CAMPAIGN.md).
+Malformed lines are logged at startup.
 
 ## Common tasks
 
@@ -92,22 +79,14 @@ Other data (vocabulary, grammar, practice, story entries, contracts) is hand-mai
 
 **Add a per-player field.** Add it to `PlayerData`, write it in `toNbt`, read it in `fromNbt` **with a default for old saves**.
 
-**Add a question trigger.** Call `Quiz.ask(player, item, typed, introComponent, verdict -> …)` from an event. Check first that the player is not creative/spectating, and has no
-question open (see `Moments.unavailable`). Call `Punish.onWrong(player, data, label)` on a wrong verdict if the trigger should punish.
-
-**Add a story entry.** Add a line to `lore/<mod>.tsv` (and the mod id to `lore/index.txt`). The trigger ids are checked at server start.
-
-**Add a quest.** Vanilla: add a tuple to `tools/quests/vanilla.py`; mod: add a line to `contracts/<mod>.tsv`; regenerate, bump `QuestInstaller.VERSION`, rebuild.
-
-**Add a Forge event handler.** Put a `@SubscribeEvent` method in one of the handler classes registered in the `DeutschQuest` constructor (`Events`, `Moments`, `Fishing`). Interact events fire for both hands and on both sides.
+**Add a Forge event handler.** Put a `@SubscribeEvent` method in one of the handler classes registered in the `DeutschQuest` constructor (`Events`, `RogueEvents`, `Abilities`). Interact events fire for both hands and on both sides.
 
 ## Release checklist
 
 1. Update `mod_version` in `gradle.properties` and `CHANGELOG.md`.
-2. If quest data changed, bump `QuestInstaller.VERSION`.
-3. `./gradlew build`; start a real Forge server with the new jar (alone, then with FTB Quests and Waystones); run the bot scripts.
-4. Check the server log for `ERROR` lines mentioning `deutschquest` and for `Lore`/`Packs` validation warnings.
-5. Zip `build/libs/deutschquest-<version>.jar`.
+2. `./gradlew test build`; start a real Forge client or server with the new jar and run the in-game self-test (`[rogue-test] N passed, 0 failed`).
+3. Check the log for `ERROR` lines mentioning `deutschquest` and for data validation warnings.
+4. Zip `build/libs/deutschquest-<version>.jar`.
 
 ## Conventions
 

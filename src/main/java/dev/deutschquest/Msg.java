@@ -34,24 +34,6 @@ public final class Msg {
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(hover))));
     }
 
-    public static ChatFormatting genderColor(String article) {
-        return switch (article) {
-            case "der" -> ChatFormatting.BLUE;
-            case "die" -> ChatFormatting.RED;
-            case "das" -> ChatFormatting.GREEN;
-            default -> ChatFormatting.WHITE;
-        };
-    }
-
-    /** "der Apfel" with the article colored by gender (blue/red/green). */
-    public static MutableComponent word(Word w) {
-        if (!w.isNoun()) {
-            return Component.literal(w.de()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
-        }
-        return Component.literal(w.article() + " ").withStyle(genderColor(w.article()), ChatFormatting.BOLD)
-                .append(Component.literal(w.de()).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
-    }
-
     public static MutableComponent line(String s, ChatFormatting f) {
         return Component.literal(s).withStyle(f);
     }

@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import dev.deutschquest.Punish;
 import dev.deutschquest.mixin.StructurePlacementAccessor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -98,9 +97,9 @@ public final class Tiers {
                 int tier = base;
                 if (id != null) {
                     String name = id.toString();
-                    if (Punish.matches(landmarkIds, name)) {
+                    if (matches(landmarkIds, name)) {
                         tier = 2;
-                    } else if (Punish.matches(commonIds, name)) {
+                    } else if (matches(commonIds, name)) {
                         tier = 0;
                     }
                 }
@@ -253,6 +252,22 @@ public final class Tiers {
             Holder<Biome> b = source.getNoiseBiome(x, QuartPos.fromBlock(y), z, state.randomState().sampler());
             for (HolderSet<Biome> set : lm.biomes()) {
                 if (set.contains(b)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** True if the id equals a pattern or fits one with {@code *} wildcards (for example {@code somemod:*} or {@code somemod:*_minion}). */
+    static boolean matches(Iterable<String> patterns, String id) {
+        for (String pat : patterns) {
+            if (pat.equals(id)) {
+                return true;
+            }
+            if (pat.indexOf('*') >= 0) {
+                String regex = java.util.Arrays.stream(pat.split("\\*", -1)).map(java.util.regex.Pattern::quote).collect(java.util.stream.Collectors.joining(".*"));
+                if (id.matches(regex)) {
                     return true;
                 }
             }

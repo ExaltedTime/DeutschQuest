@@ -12,14 +12,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.StandingSignBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
@@ -252,7 +247,7 @@ public final class Camp {
 
     /** A creature that lives in the camp by itself: not named, tamed, leashed, riding or trading, not persistent, and not the shopkeeper. */
     static boolean sweepable(net.minecraft.world.entity.Mob m) {
-        if (m.getTags().contains(dev.deutschquest.Punish.TAG)) {
+        if (m.getTags().contains("dq_punish")) {
             return true; // a tutoring monster left over from the old, non-roguelite game: named and persistent, but it does not belong in the camp
         }
         return !m.getTags().contains(Shop.TAG) && !m.hasCustomName() && !m.isPersistenceRequired() && !m.isLeashed() && !m.isPassenger() && !m.isVehicle()

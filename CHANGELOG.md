@@ -1,5 +1,19 @@
 # Changelog
 
+## 8.0.0 – the learning layer is gone
+DeutschQuest is now only what the vision says: a camp that grows in tiers, expeditions into the vanilla structures, enchantment research, a catalogue and a bestiary.
+German stays as the language of the interface and the language pack; it never changes a mission.
+- **Removed the whole German-learning layer:** questions and their screen, vocabulary, grammar and practice data, the learning engine, minigames, punishments (tutoring monsters),
+  stamp and menu, story entries and the notebook's story chapters, scenarios, the writing screen and reading aloud, cross-world profiles, the plugin API, the own ruins
+  (Lesehalle and the other eight sites), the 29 advancements, the FTB Quests chapter installer and its data, the Jade integration, the chest and trade questions and the fishing hook.
+- **Removed what depended on it:** the keys G and H, the crosshair label and tooltips, the settings of those parts (and the old `settings.json` import), the data and generators in `tools/`, most of the docs, and the tests for all of it.
+- **Research** no longer has a German-explanation variant: intel and the "Akte auswerten" button always cost levels.
+- **Kept:** camp, expeditions, research, the catalogue browser, the bestiary (key K, now in the inventory button too), the structure guard, diagnostics, the storage lock, the Waystones block on expeditions, the image folder.
+- **Image folder:** every slot now picks a random picture from the folder, whatever its file name is. A picture is held in memory once even if several slots use it.
+- **Saves:** old per-player learning data is ignored (not deleted). Old FTB Quests chapters are still retired once (`retireQuestBook`). A leftover `config/deutschquest/groq.key` is not read.
+- The jar is about 830 KB (7.4.0: about 8 MB unpacked, now 1.9 MB). The last version with the learning layer is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
+- Checked: unit tests 102/0.
+
 ## 7.4.0 – your own pictures; paintings removed
 - **Paintings removed** (7.2.0). The camp layout version is 11, so an existing camp is built once more on the next visit and the pictures that 7.2.0 hung up are taken down (the hall's goods are kept, as before). Mission structures no longer get paintings.
 - **Pictures from a folder:** `[rogue] imageFolder` points at a folder; files named `loading*`, `title*`, `menu*` and `world*` replace the loading overlay, the main menu background, the other menus outside a world and the world loading/saving screens. `imageFit` = `COVER` (default, crops from the middle), `CONTAIN` or `STRETCH` for any window size and shape. See `docs/IMAGES.md`. The long red Forge screen while the mods load is Forge's own early display and cannot be replaced by a mod; `loading*` covers the loading overlay (resource reloads, the last moment of start-up).

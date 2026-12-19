@@ -12,8 +12,6 @@ import java.util.Map;
 
 import dev.deutschquest.DeutschQuest;
 import dev.deutschquest.Net;
-import dev.deutschquest.Panel;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -123,112 +121,9 @@ public final class Enchants {
         return lines.size() - 1;
     }
 
-    // ------------------------------------------------------------------ the research table
-
+    /** The research table: the costs of studying an enchantment are in {@link Research}. */
     public static void open(ServerPlayer p, RogueData d) {
-        if (!dev.deutschquest.Settings.germanResearch) {
-            Research.open(p, d);
-            return;
-        }
-        RogueData.Rec r = d.of(p.getUUID());
-        List<String> ids = new ArrayList<>(r.experienced.keySet());
-        ids.removeAll(r.known);
-        Panel.Builder b = Panel.of(Component.literal("Verzauberungen erforschen")).sub(Ui.aqua(r.known.size() + " erforscht"));
-        if (ids.isEmpty()) {
-            b.text(Ui.white("Nichts zu erforschen. Nimm verzauberte Ausrüstung auf eine Expedition mit: Was du dort erlebst, kannst du hier beschreiben."));
-        } else {
-            b.text(Ui.gray("Diese Verzauberungen hast du auf einer Expedition getragen. Beschreibe auf Deutsch, was eine davon bewirkt, dann kennst du ihren Namen und ihre Beschreibung."));
-        }
-        int shown = Math.min(40, ids.size());
-        for (int i = 0; i < shown; i++) {
-            String item = r.experienced.get(ids.get(i));
-            net.minecraft.world.item.Item it = item == null ? null : itemOfDescription(item);
-            b.card(new net.minecraft.world.item.ItemStack(it == null ? net.minecraft.world.item.Items.ENCHANTED_BOOK : it),
-                    Component.literal("xxxxxxxxxx xxx").withStyle(net.minecraft.network.chat.Style.EMPTY.withFont(new ResourceLocation("minecraft", "alt")).withObfuscated(true).withColor(ChatFormatting.DARK_PURPLE)),
-                    Component.literal("unbekannt").withStyle(ChatFormatting.LIGHT_PURPLE),
-                    Component.literal("Getragen auf: ").append(Component.translatable(item == null ? "item.minecraft.air" : item)).withStyle(ChatFormatting.GRAY));
-        }
-        b.button("Zurück", 0);
-        Net.panel(p, b.build(), i -> {
-            if (i >= 0 && i < shown) {
-                ask(p, d, ids.get(i));
-            } else if (i >= 0) {
-                RogueUi.openResearch(p, d);
-            }
-        });
-    }
-
-    private static net.minecraft.world.item.Item itemOfDescription(String descriptionId) {
-        for (net.minecraft.world.item.Item it : BuiltInRegistries.ITEM) {
-            if (descriptionId.equals(it.getDescriptionId())) {
-                return it;
-            }
-        }
-        return null;
-    }
-
-    private static void ask(ServerPlayer p, RogueData d, String id) {
-        Info info = info(id);
-        if (info == null) {
-            Ui.result(p, Component.literal("Keine Vergleichsbeschreibung").withStyle(ChatFormatting.GOLD),
-                    List.of(Ui.white("Für diese Verzauberung gibt es keine Beschreibung zum Vergleichen. Deine Erklärung kann deshalb nicht geprüft werden.")), () -> open(p, d));
-            return;
-        }
-        RogueData.Rec r = d.of(p.getUUID());
-        String item = r.experienced.get(id);
-        List<Component> lines = List.of(
-                Component.literal("Was bewirkt diese Verzauberung?").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                Component.literal("Sie war auf: ").append(Component.translatable(item == null ? "item.minecraft.air" : item)),
-                Component.literal("Beschreibe in ein bis drei Sätzen auf Deutsch, was du von ihr erlebt hast."));
-        boolean ok = Net.write(p, "Verzauberung erforschen", lines, 4, 80, "", (action, text) -> {
-            if (action != 0 || text == null) {
-                open(p, d);
-                return;
-            }
-            submit(p, d, id, text);
-        });
-        if (!ok) {
-            p.sendSystemMessage(Component.literal("Das Schreibfenster konnte nicht geöffnet werden.").withStyle(ChatFormatting.RED));
-        }
-    }
-
-    /** Judges the player's description of an enchantment and unlocks it if it is right (also used by the self test). */
-    public static void submit(ServerPlayer p, RogueData d, String id, String text) {
-        Info info = info(id);
-        Msg("Deine Erklärung wird geprüft …", p);
-        Judge.judge(p, text, info == null ? List.of() : info.keywords(), res -> finish(p, d, id, text, res));
-    }
-
-    private static void Msg(String s, ServerPlayer p) {
-        dev.deutschquest.Msg.actionbar(p, Component.literal(s).withStyle(ChatFormatting.AQUA));
-    }
-
-    private static void finish(ServerPlayer p, RogueData d, String id, String text, Judge.Result res) {
-        RogueData.Rec r = d.of(p.getUUID());
-        List<Component> lines = new ArrayList<>();
-        Info info = info(id);
-        Component title;
-        if (res.accepted()) {
-            r.known.add(id);
-            r.experienced.remove(id);
-            int w = res.verdict() == Judge.Verdict.CORRECT ? 15 : 8;
-            r.wissen += w;
-            d.setDirty();
-            sync(p, d);
-            title = Component.literal("Erforscht: " + name(id)).withStyle(ChatFormatting.GREEN);
-            if (info != null) {
-                lines.add(Ui.white(info.description()));
-            }
-            lines.add(Ui.aqua("+" + w + " Wissen"));
-        } else {
-            title = Component.literal("Noch nicht erforscht").withStyle(ChatFormatting.YELLOW);
-            lines.add(Ui.white("Das trifft es noch nicht. Beobachte die Verzauberung auf der nächsten Expedition genauer; du kannst es jederzeit wieder versuchen."));
-        }
-        if (!res.explanation().isBlank()) {
-            lines.add(Ui.gray(res.explanation()));
-        }
-        lines.add(Component.literal("Geprüft von: " + res.backend()).withStyle(ChatFormatting.DARK_GRAY));
-        Ui.result(p, title, lines, () -> open(p, d));
+        Research.open(p, d);
     }
 
     /** Tells the client which enchantments are known (everything else is shown in glyphs). */

@@ -6,7 +6,6 @@ import java.util.List;
 import dev.deutschquest.Net;
 import dev.deutschquest.Panel;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;

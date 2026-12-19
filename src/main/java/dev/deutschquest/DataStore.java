@@ -27,7 +27,6 @@ public final class DataStore extends SavedData {
             fresh.owner = id;
             return fresh;
         });
-        d.rollDay();
         return d;
     }
 
@@ -42,7 +41,6 @@ public final class DataStore extends SavedData {
     }
 
     public static DataStore fromNbt(CompoundTag nbt) {
-        Vocab.ensureLoaded();
         DataStore s = new DataStore();
         for (Tag el : nbt.getList("players", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) el;

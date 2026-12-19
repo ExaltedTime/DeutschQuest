@@ -3,14 +3,9 @@ package dev.deutschquest.rogue;
 import java.util.ArrayList;
 import java.util.List;
 
-import dev.deutschquest.Lore;
 import dev.deutschquest.Net;
 import dev.deutschquest.Panel;
-import dev.deutschquest.Quiz;
 import net.minecraft.ChatFormatting;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,22 +57,18 @@ public final class RogueUi {
                 fresh++;
             }
         }
-        boolean german = dev.deutschquest.Settings.germanResearch;
         Component fresh0 = fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu");
         Panel.Builder pb = Panel.of(Component.literal("Forschung"))
                 .sub(Ui.aqua("Wissen " + r.wissen + "  ·  " + r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
-                .text(Ui.gray(german ? "Hier bereitest du dich vor und wertest aus, was du erlebt hast. Alles geschieht auf Deutsch, und unterwegs stört dich nichts davon. Die Aufträge selbst hängen am Kartentisch daneben."
-                        : "Hier bereitest du dich vor und wertest aus, was du erlebt hast. Forschung kostet Erfahrung und Zeit; unterwegs stört dich nichts davon. Die Aufträge selbst hängen am Kartentisch daneben."))
+                .text(Ui.gray("Hier bereitest du dich vor und wertest aus, was du erlebt hast. Forschung kostet Erfahrung und Zeit; unterwegs stört dich nichts davon. Die Aufträge selbst hängen am Kartentisch daneben."))
                 .card(Ui.icon(Items.FILLED_MAP), Ui.white("Einsatzaufklärung"), Ui.aqua("Akten"),
-                        Ui.gray(german ? "Studiere die Akte zu einem Ziel auf Deutsch. Jede richtige Antwort verrät mehr über den Einsatz; ohne Deutsch gehst du eben mit weniger Wissen los."
-                                : "Werte die Akte zu einem Ziel aus. Jede Stufe kostet Erfahrungslevel und verrät mehr über den Einsatz; ohne gehst du eben mit weniger Wissen los."))
+                        Ui.gray("Werte die Akte zu einem Ziel aus. Jede Stufe kostet Erfahrungslevel und verrät mehr über den Einsatz; ohne gehst du eben mit weniger Wissen los."))
                 .card(Ui.icon(Items.WRITABLE_BOOK), Ui.white("Journal"), Ui.aqua("Lager"),
                         Ui.gray("Was dir fürs Ausbauen noch fehlt, wer im Lager lebt und was du über die Ziele weißt."))
                 .card(Ui.icon(Items.ANVIL), Ui.white("Werkstätten"), Ui.aqua("Lager"),
                         Ui.gray("Schmiede, Alchemielabor und Bibliothek: Sie ziehen ein, wenn du die Menschen dafür gefunden hast."))
                 .card(Ui.icon(Items.ENCHANTED_BOOK), Ui.white("Verzauberungen erforschen"), !r.researching.isEmpty() ? (d.of(p.getUUID()).researchReady <= p.server.overworld().getGameTime() ? Ui.green("fertig") : Ui.yellow("läuft")) : fresh0,
-                        Ui.gray(german ? "Beschreibe auf Deutsch, was eine Verzauberung bewirkt, die du auf einer Expedition getragen hast."
-                                : "Erforsche eine Verzauberung, die du von einer Expedition mitgebracht hast: mit einer Probe, Erfahrung, Zeit und bei seltenen auch Material."))
+                        Ui.gray("Erforsche eine Verzauberung, die du von einer Expedition mitgebracht hast: mit einer Probe, Erfahrung, Zeit und bei seltenen auch Material."))
                 .card(Ui.icon(Items.BOOKSHELF), Ui.white("Verzauberungskatalog"), Ui.aqua("Nachschlagen"),
                         Ui.gray("Alle Verzauberungen deiner Mods, nach Mod geordnet. Erforschtes steht mit Beschreibung da, der Rest bleibt verborgen."));
         if (TestMode.on()) {
@@ -105,7 +96,7 @@ public final class RogueUi {
         List<Missions.Offer> offers = Missions.offers(p.server, d);
         Panel.Builder b = Panel.of(Component.literal("Einsatzaufklärung"))
                 .sub(Ui.aqua("Stufe 1: Kompass  ·  2: Vorratskiste am Rückholstein  ·  3: Ziel leuchtet, mehr Wissen"))
-                .text(Ui.gray("Wähle eines der Ziele, die an der Einsatztafel hängen, lies seine Akte"+(dev.deutschquest.Settings.germanResearch ? " und beantworte die Frage dazu. Jede richtige Antwort erhöht die Aufklärung um eine Stufe." : ". Jede Stufe kostet Erfahrungslevel (2, 3, 4).")));
+                .text(Ui.gray("Wähle eines der Ziele, die an der Einsatztafel hängen, lies seine Akte. Jede Stufe kostet Erfahrungslevel (2, 3, 4)."));
         for (Missions.Offer o : offers) {
             int lv = r.intel.getOrDefault(o.site(), 0);
             b.card(Missions.iconOf(o), Ui.white(o.title()), Component.literal(Ui.stars(lv, 3)).withStyle(lv >= 3 ? ChatFormatting.GREEN : ChatFormatting.AQUA), lv < 3,
@@ -129,51 +120,14 @@ public final class RogueUi {
             return;
         }
         final String site = o.site();
-        if (!dev.deutschquest.Settings.germanResearch) {
-            Research.buyIntel(p, o.title(), Research.intelLevels(level), () -> {
-                if (r.intel.getOrDefault(site, 0) == level) {
-                    r.intel.put(site, Math.min(3, level + 1));
-                    d.setDirty();
-                    p.sendSystemMessage(Component.literal("✔ Aufklärung zu „" + o.title() + "“: Stufe " + Math.min(3, level + 1) + " von 3.").withStyle(ChatFormatting.GREEN));
-                }
-                intelMenu(p, d);
-            }, () -> intelMenu(p, d));
-            return;
-        }
-        List<Lore.Entry> entries = Lore.BY_TRIGGER.getOrDefault("structure:" + Vanilla.dossier(o.site()), List.of());
-        if (entries.isEmpty()) {
-            intelMenu(p, d);
-            return;
-        }
-        // level 0: the dossier of the structure itself; later levels: another file of the same mod
-        Lore.Entry e = entries.get(0);
-        if (level > 0) {
-            List<Lore.Entry> more = new ArrayList<>();
-            for (Lore.Entry x : Lore.BY_ID.values()) {
-                if (x.mod().equals(o.mod()) && !x.key().equals(e.key())) {
-                    more.add(x);
-                }
-            }
-            if (!more.isEmpty()) {
-                e = more.get(Math.floorMod((o.site().hashCode() + level * 7919), more.size()));
-            }
-        }
-        Component intro = Component.literal("Akte · " + e.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                .append(Component.literal("   (Ziel: " + o.title() + ")").withStyle(ChatFormatting.GRAY));
-        boolean ok = Quiz.askResearch(p, e.item(), false, intro, v -> {
-            int now = r.intel.getOrDefault(site, 0);
-            if (v == dev.deutschquest.Answers.Verdict.CORRECT && now == level) {
+        Research.buyIntel(p, o.title(), Research.intelLevels(level), () -> {
+            if (r.intel.getOrDefault(site, 0) == level) {
                 r.intel.put(site, Math.min(3, level + 1));
-                r.wissen += 3;
                 d.setDirty();
-                p.sendSystemMessage(Component.literal("✔ Aufklärung zu „" + o.title() + "“: Stufe " + Math.min(3, level + 1) + " von 3 (+3 Wissen).").withStyle(ChatFormatting.GREEN));
-            } else {
-                p.sendSystemMessage(Component.literal("Die Akte bleibt unvollständig. Lies sie noch einmal und versuche es erneut.").withStyle(ChatFormatting.YELLOW));
+                p.sendSystemMessage(Component.literal("✔ Aufklärung zu „" + o.title() + "“: Stufe " + Math.min(3, level + 1) + " von 3.").withStyle(ChatFormatting.GREEN));
             }
-        });
-        if (!ok) {
-            p.sendSystemMessage(Component.literal("Eine andere Frage ist noch offen.").withStyle(ChatFormatting.YELLOW));
-        }
+            intelMenu(p, d);
+        }, () -> intelMenu(p, d));
     }
 
     // ------------------------------------------------------------------ board

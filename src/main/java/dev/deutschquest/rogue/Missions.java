@@ -13,11 +13,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.mojang.datafixers.util.Pair;
 
 import dev.deutschquest.DeutschQuest;
-import dev.deutschquest.Lore;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -172,9 +170,6 @@ public final class Missions {
 
     private static List<Site> sitesCache;
 
-    /** The structures of other mods are not offered for now (their danger levels were all over the place); they come back one mod at a time, each with its own table. Set to true to bring the old pool back. */
-    static final boolean MOD_MISSIONS = false;
-
     /** Every vanilla structure as a mission target (a loot job; the type is chosen when it is put on the board). */
     public static List<Offer> vanillaSites() {
         List<Offer> out = new ArrayList<>();
@@ -184,7 +179,7 @@ public final class Missions {
         return out;
     }
 
-    /** Which structures can be mission targets: all of vanilla's that this world has (and, if {@link #MOD_MISSIONS}, those of other mods with a story entry that the overworld generator can place). */
+    /** Which structures can be mission targets: all of vanilla's that this world has. */
     private static synchronized List<Site> sites(MinecraftServer server) {
         if (sitesCache != null) {
             return sitesCache;
@@ -196,23 +191,6 @@ public final class Missions {
                 out.add(new Site(v.id(), v.title(), v.tier(), "minecraft"));
             } else {
                 DeutschQuest.LOGGER.warn("[rogue] the structure {} does not exist in this world", v.id());
-            }
-        }
-        if (MOD_MISSIONS) {
-            ServerLevel ow = server.overworld();
-            Set<Holder<Biome>> possible = ow.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
-            for (var e : Lore.BY_TRIGGER.entrySet()) {
-                if (!e.getKey().startsWith("structure:") || e.getKey().startsWith("structure:minecraft:")) {
-                    continue;
-                }
-                String id = e.getKey().substring("structure:".length());
-                ResourceLocation rl = ResourceLocation.tryParse(id);
-                Structure st = rl == null || e.getValue().isEmpty() ? null : reg.get(rl);
-                if (st == null || st.biomes().stream().noneMatch(possible::contains)) {
-                    continue;
-                }
-                Lore.Entry le = e.getValue().get(0);
-                out.add(new Site(id, le.title(), tierOf(id), le.mod()));
             }
         }
         sitesCache = out;

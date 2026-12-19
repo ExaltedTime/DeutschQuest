@@ -24,9 +24,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 /**
- * Pictures from a folder the player points the mod at ({@code [rogue] imageFolder}): {@code loading*} for the start-up screen, {@code title*} for the main menu,
- * {@code menu*} for the other menus outside a world, {@code world*} for the screens that load or leave a world. A slot may have several files
- * (loading_1.png, loading_2.jpg ...); one of them is picked at random per slot and start. Files are read once, on the render thread, and a bad file is skipped with a log line.
+ * Pictures from a folder the player points the mod at ({@code [rogue] imageFolder}). The file names do not matter: every picture in the folder (png, jpg, bmp) can
+ * show up on any of the places, which are the start-up screen, the main menu, the other menus outside a world and the screens that load or leave a world. Each place
+ * picks one of the files at random when it is first needed (so two places usually differ) and keeps it until the game restarts or the resources reload. Files are
+ * read once, on the render thread, and a bad file is skipped with a log line.
  */
 final class ImageSlots {
     static final String LOADING = "loading";
@@ -41,6 +42,8 @@ final class ImageSlots {
 
     private static final Map<String, Img> LOADED = new HashMap<>();
     private static final Map<String, Boolean> TRIED = new HashMap<>();
+    /** Every picture that has been read, by file, so a picture picked by two places is in memory once. */
+    private static final Map<Path, Img> BY_FILE = new HashMap<>();
     private static final Random RND = new Random();
     private static String folderOfLoaded = "";
     private static int serial;
@@ -50,9 +53,10 @@ final class ImageSlots {
     /** Forget everything that was read (the folder or the fit changed); the next use reads the folder again. */
     static void reset() {
         Minecraft mc = Minecraft.getInstance();
-        for (Img i : LOADED.values()) {
+        for (Img i : BY_FILE.values()) {
             mc.getTextureManager().release(i.texture());
         }
+        BY_FILE.clear();
         LOADED.clear();
         TRIED.clear();
     }
@@ -90,7 +94,7 @@ final class ImageSlots {
         try (Stream<Path> s = Files.list(dir)) {
             s.filter(Files::isRegularFile).forEach(f -> {
                 String n = f.getFileName().toString().toLowerCase(Locale.ROOT);
-                if (n.startsWith(slot) && EXT.stream().anyMatch(n::endsWith)) {
+                if (EXT.stream().anyMatch(n::endsWith)) {
                     files.add(f);
                 }
             });
@@ -101,7 +105,13 @@ final class ImageSlots {
         files.sort(null);
         while (!files.isEmpty()) {
             Path f = files.remove(RND.nextInt(files.size()));
-            Img i = read(slot, f);
+            Img i = BY_FILE.get(f);
+            if (i == null) {
+                i = read(slot, f);
+                if (i != null) {
+                    BY_FILE.put(f, i);
+                }
+            }
             if (i != null) {
                 DeutschQuest.LOGGER.info("[images] {}: {} ({}x{})", slot, f.getFileName(), i.w(), i.h());
                 return i;
@@ -126,7 +136,7 @@ final class ImageSlots {
                 int w = img.getWidth();
                 int h = img.getHeight();
                 DynamicTexture tex = new DynamicTexture(img);
-                ResourceLocation id = new ResourceLocation(DeutschQuest.MOD_ID, "userimage/" + slot + "_" + (serial++));
+                ResourceLocation id = new ResourceLocation(DeutschQuest.MOD_ID, "userimage/p" + (serial++));
                 Minecraft.getInstance().getTextureManager().register(id, tex);
                 tex.setFilter(true, false);
                 return new Img(id, w, h);

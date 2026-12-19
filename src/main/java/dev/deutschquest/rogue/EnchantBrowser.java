@@ -191,7 +191,7 @@ public final class EnchantBrowser {
                 b.text(Ui.yellow("Du hast sie schon auf einer Expedition erlebt."));
             }
         }
-        boolean research = r.experienced.containsKey(id) && !r.known.contains(id) && !Settings.germanResearch;
+        boolean research = r.experienced.containsKey(id) && !r.known.contains(id);
         if (research) {
             b.button("Erforschen", 1);
         }

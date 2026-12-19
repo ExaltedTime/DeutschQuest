@@ -2,6 +2,10 @@
 
 Decisions, dead ends and bugs, in roughly the order they happened. Useful if you wonder why something is the way it is.
 
+> **Since 8.0.0 this file is history.** The notes below describe DeutschQuest as a German-learning mod (questions, punishments, scenarios, quest book).
+> That whole layer was removed in 8.0.0; the last version that has it is the branch `archive/learning-layer-7.4.0`. What the mod is now is in
+> [ROGUELITE.md](ROGUELITE.md) and the [README](../README.md).
+
 ## Goal
 
 Teach advanced German (B2 to C1) to one player who plays Minecraft anyway, **without a separate study mode**, mostly in single-player, with questions that interrupt the game, consequences that

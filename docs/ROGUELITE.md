@@ -1,6 +1,6 @@
-# The roguelite layer (4.7.0)
+# The roguelite layer
 
-DeutschQuest is now played as a small roguelite: a **camp** that grows, **expeditions** that are won or lost, and German that is used for **research**, not as an interruption.
+DeutschQuest is a small roguelite: a **camp** that grows, **expeditions** that are won or lost, and **research** of enchantments. German is only the language of the pack (UI and texts); it never changes how hard a mission is.
 
 ## The loop
 
@@ -135,23 +135,18 @@ Other mods hand every new player a handbook (Terramity's Patchouli guidebook, Ir
 
 The camp and the expedition land are fenced by an ordinary Minecraft world border (red warning at the edge, no damage). **What was wrong:** vanilla only stops a player who is within about a block of the border (its collision only exists near it), and **nothing stops an ender pearl, a chorus fruit, a command or a spell**: they carry the player past it, and from there on the player walks free outside (the screen is red, no wall, no damage). Reproduced in the real client with the wall switched off: a pearl thrown from 2.5 blocks inside landed 32 blocks outside, and the player then flew on to 94 blocks beyond the border without anything stopping them. **Now:** every server tick anyone at or past the border is put back 0.3 blocks inside (where vanilla's own collision leaves a walker), with no damage and no speed, and a teleport that would end outside is moved to the border before it happens (`EntityTeleportEvent`: pearls, chorus fruit, commands). Whoever walks up to the border (also with the Speed effect at 0.49 blocks per tick) or flies up to it (creative flight at its top speed, 0.98 blocks per tick) is stopped by vanilla's collision as before, 0.3 blocks inside it.
 
-## Research (all German, none of it during an expedition)
+## Research (none of it during an expedition)
 
-* **Intel**: at the research lectern (in the Einsatzzentrale) pick a job and answer the question of its dossier (the story entries the mod already had, 500 structures). Each right answer raises the intel on that target by one (max 3): 1 = compass to the structure, 2 = supply chest at the Rückholstein, 3 = the target glows and the Wissen reward is 1.5×.
-* **Enchantments**: every enchantment works from the start, but its name and description are hidden (shown as changing glyphs in the enchanting-table font) until researched. Carry an enchanted item on an expedition (it must be in your loadout), then at the research lectern (in the Einsatzzentrale) describe in German what it does. A description that is right in substance and mostly correct German unlocks the name and description (and pays Wissen). Descriptions for all vanilla enchantments are in `rogue/enchants.tsv`; for other mods' enchantments the mod's own description text is used if it has one, otherwise only a language model can judge.
+* **Intel**: at the research lectern (in the Einsatzzentrale) pick a job and evaluate its dossier. Each step costs experience levels (2, 3, 4) and raises the intel on that target by one (max 3): 1 = compass to the structure, 2 = supply chest at the Rückholstein, 3 = the target glows and the Wissen reward is 1.5×. It never changes a fight, only what you know beforehand.
+* **Enchantments**: every enchantment works from the start, but its name and description are hidden (shown as changing glyphs in the enchanting-table font) until researched; see "Research" at the end of this document for the costs. The catalogue in the same building lists every enchantment of the installed mods.
 
-## Who judges the German
+## What was removed in 8.0.0
 
-The German explanation of an enchantment (only with `germanResearch = true`) is judged by a **keyword check**: it only looks at whether the important words of the true description occur (alternatives with `/`, e.g. `brand/brenn/feuer`) and **does not check grammar**. Every result says that it is a keyword check. The mod has no language model.
+The German-learning layer is gone: pop-up questions, minigames, punishment monsters, bonus questions, progress gates, the Akademie ruins and their people, scenarios, vocabulary and grammar data, story entries (Fundstücke), the FTB quest chapters, the Aufgabenstempel, Jade tooltips with German words, the German crosshair label. It is in the git history (branch `archive/learning-layer-7.4.0`, the last commit that has all of it).
 
-## What changed for the old features
-
-Since 4.2.0 all of the following are **off** unless `[rogue] classicFeatures = true`: questions of every kind outside the camp's research, minigames, punishment monsters, word/lore/bestiary notices, progress gates, the Akademie people.
-
-* Questions, story entries, minigames and punishment monsters are **off during expeditions** and work as before in the camp.
-* Waystones teleport normally (no question) and are blocked on expeditions. Corail Tombstone is not involved because death on an expedition is handled by this mod.
-* CEFR levels (B2, C1) are no longer shown to the player; the content keeps its labels internally.
-* The first login after the update backs up the old learning progress (`config/deutschquest/backup_pre_roguelite/`) and starts afresh; the old FTB quest chapters are moved to the same folder. Both can be switched off (`[rogue] cleanBreak`, `retireQuestBook`).
+* Waystones teleport normally in the camp and are blocked on expeditions. Corail Tombstone is not involved because death on an expedition is handled by this mod.
+* The first start after the update moves the old FTB quest chapters to `config/deutschquest/backup_pre_roguelite/` (setting `[rogue] retireQuestBook`).
+* Old worlds: the saved learning data is ignored (the bestiary entries stay); the Akademie ruins that already stand are just buildings, and their people are ordinary villagers.
 
 ## Settings and commands
 
@@ -159,12 +154,12 @@ Everything is in `config/deutschquest/settings.toml` (editable in game with the 
 
 ## Menus
 
-All roguelite screens (board, mission brief, research, upgrade, enchantments, language-model test panel, shop, hall, summary, welcome) share one design: a dark panel with a gold rule, item-icon cards with a tag, flat buttons, keys 1–9, arrow keys, Enter, mouse wheel, and **Esc closes every one of them** (the old mission screen could not be left). The equipment window (the hall's side room) is a real chest window with a themed header and capacity; locked slots are shown hatched and cannot be used. Panels pause a single-player game; the brief and the summary are shown a few seconds after arrival/return so they never replace the "loading terrain" screen.
+All roguelite screens (board, mission brief, research, upgrade, enchantments, shop, hall, summary, welcome) share one design: a dark panel with a gold rule, item-icon cards with a tag, flat buttons, keys 1–9, arrow keys, Enter, mouse wheel, and **Esc closes every one of them** (the old mission screen could not be left). The equipment window (the hall's side room) is a real chest window with a themed header and capacity; locked slots are shown hatched and cannot be used. Panels pause a single-player game; the brief and the summary are shown a few seconds after arrival/return so they never replace the "loading terrain" screen.
 
 
 ## Title screen
 
-The main menu is DeutschQuest's own (`[rogue] customTitleScreen`, on by default; switch it off to get the vanilla menu or another mod's): the panorama under a dark veil, the two-colour title, a rule and a subtitle, flat buttons (Weiterspielen with the last world, Einzelspieler, Mehrspieler, Optionen, Mods, Beenden), a random German tip and the version. It replaces exactly the vanilla title screen and nothing else.
+The main menu is DeutschQuest's own (`[rogue] customTitleScreen`, on by default; switch it off to get the vanilla menu or another mod's): the panorama under a dark veil, the two-colour title, a rule and a subtitle, flat buttons (Weiterspielen with the last world, Einzelspieler, Mehrspieler, Optionen, Mods, Beenden), a random German tip and the version; with an image folder set (see IMAGES.md) its pictures replace the panorama. It replaces exactly the vanilla title screen and nothing else.
 
 ## How it works and what it costs
 
@@ -198,14 +193,10 @@ Not verified in 4.6.0: a human playing any of it (the difficulty of the new defa
 4.8.0: the Einsatzzentrale is `acacia_house_medium_3` (lectern and cartography table are placed by the mod, the template has none) and the storage base is `prison_large_1` (barrel wall, Tom's connector and terminal and the hall's book on the ground floor, the smithing table on the second floor, the kennel's bone block and hay on the roof; iron doors become wooden ones, the ender chest is removed). The Händler moves to a market stand from tier 2. No signs in front of buildings (floating captions only). No beacon at tier 5 (see the hall section). Coins are shown in the top right corner of the screen (`client/CoinsHud`, fed once a second by `Net.Coins`). Camp layout version 6: an existing camp is rebuilt once.
 
 
-## Research without German (7.0.0)
-
-German learning is switched off in the camp by default (`[rogue] germanResearch = false`; `classicFeatures` was already off). All the learning code stays in the mod for later; the setting brings the old research back.
+## Research costs (since 7.0.0)
 
 - **Enchantments** (research table, "Verzauberungen erforschen"): an enchantment counts as brought home when an enchanted item or book carrying it came back from an expedition (in the loadout or the haul). To research it you need a **sample** (an item or book with that enchantment, in your pockets or in the hall; it is not used up), **experience levels**, **time**, and for the rarer ones **materials** from the hall. One project runs at a time and keeps running while you are on an expedition.
 - **Cost** (`Research.cost`): levels 2 (common), 3 (uncommon), 5 (rare), 8 (very rare), plus one per enchantment level up to 5 and 2 for a treasure enchantment. Time 1, 2, 5, 10 minutes (treasure x1.5). Rare: 8 lapis + 1 diamond (+1 ender pearl if treasure). Very rare: 16 lapis + 3 diamonds + 2 ender pearls (3 if treasure). A curse costs 1 level and 30 seconds.
-- **Mission intel** (the board's dossiers and a lead's "Akte auswerten"): each step costs experience levels (2, 3, 4) instead of a question. It never changes a fight, only what you know beforehand.
 - **Catalogue** (research table, "Verzauberungskatalog", `EnchantBrowser`): all registered enchantments by mod, paged. Researched ones are readable (name, German description from `enchants.tsv`); others show glyphs, rarity, levels, curse/treasure flags and the research cost. `enchantBrowserAll` or the test mode lifts the hiding.
-- The dossier questions and the German explanation only appear with `germanResearch = true`.
 - The test mode makes everything free and quick (100 ticks).
 - `defaultGerman` (client, default on): the first start switches the game language to German once (marker `config/deutschquest/german-default.done`); the mod's own names come from `lang/de_de.json`.

@@ -8,7 +8,7 @@ Lean mode (agreed with the user): make the code change, `./gradlew compileJava -
 - Release zip holds only the jar: `cd /home/user/deutschquest/out && zip -q -j deutschquest-<ver>.zip /home/user/dq-repo/build/libs/deutschquest-<ver>.jar`
 - Commits end with the two trailer lines from the session; no PR unless asked.
 
-## Camp layout (version 6, `rogue/Camp.java`, `Hall.java`, `Market.java`)
+## Camp layout (version 11, `rogue/Camp.java`, `Hall.java`, `Market.java`)
 - Dimension `deutschquest:camp`, ground y=64, core radius 34, tiers 1-5. Bump `Camp.VERSION` to rebuild existing camps.
 - Einsatzzentrale: `acacia_house_medium_3` at (0,-22), front south. Lectern/cartography table set by `Rule.put` at template-local (4,2,3) / (8,2,3).
 - Lagerhalle: `prison_large_1` at (24,13), front west (template door is east). Template-local coordinates: barrel wall x=5 (z 5-10, y 2-3), connector (5,2,7), terminal (6,2,7), book (8,2,5), smithing table (7,6,3), kennel bone block (13,10,7). World x = 32 - local x, world z = 20 - local z (180 degree turn). Use `Prefab.Placed.world(local)`.

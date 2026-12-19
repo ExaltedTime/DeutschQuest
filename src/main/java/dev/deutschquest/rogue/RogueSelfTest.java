@@ -496,18 +496,6 @@ public final class RogueSelfTest {
         facilities(p, d);
         familyJobs();
         research(p, d, r);
-        // the German way of research (switched off by default): a wrong description does not unlock, a right one does
-        boolean germanBefore = dev.deutschquest.Settings.germanResearch;
-        dev.deutschquest.Settings.germanResearch = true;
-        r.experienced.put("minecraft:sharpness", "item.minecraft.iron_sword");
-        r.known.clear();
-        Enchants.submit(p, d, "minecraft:sharpness", "Das ist ein Fisch im Wasser und sonst nichts weiter.");
-        check(!r.known.contains("minecraft:sharpness"), "a wrong description does not unlock the enchantment");
-        int before = r.wissen;
-        Enchants.submit(p, d, "minecraft:sharpness", "Die Verzauberung erhöht den Schaden, den man mit der Waffe im Nahkampf anrichtet.");
-        check(r.known.contains("minecraft:sharpness") && !r.experienced.containsKey("minecraft:sharpness"), "a right description unlocks the enchantment");
-        check(r.wissen > before, "research paid Wissen");
-        dev.deutschquest.Settings.germanResearch = germanBefore;
         long fails = LOG.stream().filter(s -> s.contains("FAIL")).count();
         String sum = "[rogue-test] " + (LOG.size() - fails) + " passed, " + fails + " failed";
         DeutschQuest.LOGGER.info(sum);
@@ -551,10 +539,8 @@ public final class RogueSelfTest {
         check(bad.isEmpty(), "every job of every family reads well" + (bad.isEmpty() ? "" : ": " + bad));
     }
 
-    /** The research without a language test: a sample, experience levels, time, materials for the rare ones; one project at a time. */
+    /** The research: a sample, experience levels, time, materials for the rare ones; one project at a time. */
     private static void research(ServerPlayer p, RogueData d, RogueData.Rec r) {
-        boolean germanBefore = dev.deutschquest.Settings.germanResearch;
-        dev.deutschquest.Settings.germanResearch = false;
         r.known.clear();
         r.experienced.clear();
         r.researching = "";
@@ -631,7 +617,6 @@ public final class RogueSelfTest {
         EnchantBrowser.openMod(p, d, "minecraft", 99);
         check(true, "the catalogue screens open without an error");
         r.known.clear();
-        dev.deutschquest.Settings.germanResearch = germanBefore;
     }
 
     /** Every workshop, once built, stands in the camp with its station block registered, named, captioned and routed to a menu. */

@@ -5,7 +5,6 @@ import dev.deutschquest.DeutschQuest;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -78,7 +77,6 @@ public final class RogueEvents {
         Dims.resend(p);
         RogueData d = RogueData.get(p.server);
         RogueData.Rec r = d.of(p.getUUID());
-        Migration.player(p, r);
         if (!r.mission.isEmpty() && !Missions.inRun(p.getUUID())) {
             if (Missions.resume(p)) {
                 p.sendSystemMessage(Component.literal("Deine Expedition geht weiter, genau dort, wo du aufgehört hast.").withStyle(ChatFormatting.GREEN));

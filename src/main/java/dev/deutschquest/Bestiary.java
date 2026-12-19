@@ -30,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The bestiary (Bestiarium) in the notebook: every living creature of every installed mod, found by reading the registries, so modded creatures need no
  * list. Like in Terraria, an entry fills up as you play: seen = name and kind, defeated = values and loot. The texts are German with the key words
- * explained, so reading the bestiary is itself practice. A few dozen creatures have a hand-written description ({@code bestiary.tsv}), the rest get one
+ * explained. A few dozen creatures have a hand-written description ({@code bestiary.tsv}), the rest get one
  * built from their values.
  */
 public final class Bestiary {
@@ -95,7 +95,7 @@ public final class Bestiary {
         }
         if (System.getProperty("dq.test") != null) {
             for (Beast b : ALL.values()) {
-                DeutschQuest.LOGGER.info("[test:beast] {} {} hp={} dmg={} {}", b.id(), b.category(), b.health(), b.damage(), Vocab.BY_MC.containsKey(b.id()) ? "vocab" : "-");
+                DeutschQuest.LOGGER.info("[test:beast] {} {} hp={} dmg={} {}", b.id(), b.category(), b.health(), b.damage(), "-");
             }
         }
         int known = 0;
@@ -243,32 +243,20 @@ public final class Bestiary {
 
     // ------------------------------------------------------------------ names and words
 
-    /** German name with article when the vocabulary knows it, else "@translation.key" for the client to translate. */
+    /** "@translation.key" for the client to translate (the language pack gives the name). */
     public static String nameToken(String id) {
-        Word w = Vocab.BY_MC.get(id);
-        if (w != null) {
-            return w.full();
-        }
         EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(id));
         return "@" + t.getDescriptionId();
     }
 
-    /** A readable name on the server side (chat/action bar): the German word, else the registry name made readable. */
+    /** A readable name on the server side (chat/action bar): the registry name made readable. */
     public static String displayName(String id) {
-        Word w = Vocab.BY_MC.get(id);
-        if (w != null) {
-            return w.full();
-        }
         String path = id.substring(id.indexOf(':') + 1).replace('_', ' ');
         return path.isEmpty() ? id : Character.toUpperCase(path.charAt(0)) + path.substring(1);
     }
 
-    /** The German word if the vocabulary has the item, else "@translation.key" for the client to translate. */
+    /** "@translation.key" for the client to translate. */
     private static String itemName(String itemId) {
-        Word w = Vocab.BY_MC.get(itemId);
-        if (w != null) {
-            return w.full();
-        }
         var item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemId));
         return "@" + item.getDescriptionId();
     }
@@ -312,6 +300,14 @@ public final class Bestiary {
     // ------------------------------------------------------------------ the notebook pages
 
     /** The chapter list ("~b") or the creatures of one mod ("~b:mod"). */
+    /** Sends the bestiary to the client: the chapter list ({@code selected} empty or the bestiary root) or the entries of one mod's chapter. */
+    public static void send(ServerPlayer p, String selected) {
+        if (!Net.supportsScreen(p)) {
+            return;
+        }
+        Net.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), page(p, selected.startsWith(ROOT) ? selected : ROOT));
+    }
+
     public static Net.NotebookData page(ServerPlayer p, String selected) {
         PlayerData d = DeutschQuest.data(p);
         Map<String, List<Beast>> mods = byMod();
@@ -359,7 +355,6 @@ public final class Bestiary {
     private static Net.NbEntry entry(PlayerData d, Beast b) {
         int kills = d.beastKills.getOrDefault(b.id(), 0);
         Text t = TEXTS.get(b.id());
-        Word w = Vocab.BY_MC.get(b.id());
         String modName = Platform.modName(b.ns());
         StringBuilder text = new StringBuilder();
         Facts f = FACTS.get(b.id());
@@ -421,19 +416,8 @@ public final class Bestiary {
                 drops = String.join("|", names); // the client translates the "@key" parts and joins them
             }
         }
-        List<String> vocab = new ArrayList<>();
-        if (w != null) {
-            vocab.add(w.full() + " = " + w.en());
-        }
-        if (kills > 0) {
-            vocab.add("die Lebenspunkte = health points");
-            vocab.add("der Schaden = damage");
-            vocab.add("die Beute = loot");
-        } else {
-            vocab.add("das Wesen = creature");
-        }
         String level = kindName(b) + " · " + modName;
-        return new Net.NbEntry(nameToken(b.id()), level, text.toString(), drops, "Wörter: " + String.join(" · ", vocab));
+        return new Net.NbEntry(nameToken(b.id()), level, text.toString(), drops, "");
     }
 
     private static String speedWord(double s) {

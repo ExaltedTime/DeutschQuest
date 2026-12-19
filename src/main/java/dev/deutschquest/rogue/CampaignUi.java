@@ -4,10 +4,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import dev.deutschquest.Lore;
 import dev.deutschquest.Net;
 import dev.deutschquest.Panel;
-import dev.deutschquest.Quiz;
 import dev.deutschquest.campaign.CampaignState;
 import dev.deutschquest.campaign.Families;
 import dev.deutschquest.campaign.Family;
@@ -233,7 +231,7 @@ public final class CampaignUi {
         b.button(carried == 0 ? "Trotzdem aufbrechen" : "Aufbrechen", carried == 0 ? 2 : 1);
         boolean study = rec == null && Integer.bitCount(l.mask) < FIELDS.length;
         if (study) {
-            b.button(dev.deutschquest.Settings.germanResearch ? "Akte studieren (Deutsch)" : "Akte auswerten (" + Research.intelLevels(Integer.bitCount(l.mask)) + " Level)", 3);
+            b.button("Akte auswerten (" + Research.intelLevels(Integer.bitCount(l.mask)) + " Level)", 3);
         }
         b.button("Zurück", 0);
         Net.panel(p, b.build(), i -> {
@@ -290,11 +288,11 @@ public final class CampaignUi {
         return n <= 5 ? "gering" : n <= 10 ? "mittel" : "hoch";
     }
 
-    // ------------------------------------------------------------------ German study
+    // ------------------------------------------------------------------ study
 
     /**
-     * Reading the file of a lead and answering the question about it reveals one more field of the plan (who waits there, what the ground is like, what can be found, how
-     * dangerous it is). A wrong answer changes nothing and may be tried again. It never changes the fight, only what is known beforehand.
+     * Reading the file of a lead (it costs experience levels) reveals one more field of the plan (who waits there, what the ground is like, what can be found, how
+     * dangerous it is). It never changes the fight, only what is known beforehand.
      */
     static void study(ServerPlayer p, RogueData d, Lead l) {
         Family f = Families.get(l.family);
@@ -304,49 +302,14 @@ public final class CampaignUi {
             return;
         }
         String site = siteOf(f);
-        if (!dev.deutschquest.Settings.germanResearch) {
-            Research.buyIntel(p, titleOf(l), Research.intelLevels(known), () -> {
-                if (Integer.bitCount(l.mask) == known) {
-                    l.mask |= FIELDS[known];
-                    d.setDirty();
-                    p.sendSystemMessage(Component.literal("✔ Die Akte verrät mehr: Aufklärung " + (known + 1) + " von " + FIELDS.length + ".").withStyle(ChatFormatting.GREEN));
-                }
-                detail(p, d, l);
-            }, () -> detail(p, d, l));
-            return;
-        }
-        List<Lore.Entry> entries = Lore.BY_TRIGGER.getOrDefault("structure:" + Vanilla.dossier(site), List.of());
-        if (entries.isEmpty()) {
-            Ui.result(p, Component.literal("Keine Akte").withStyle(ChatFormatting.YELLOW), List.of(Ui.white("Zu dieser Spur gibt es keine Akte zum Lesen.")), () -> detail(p, d, l));
-            return;
-        }
-        Lore.Entry e = entries.get(0);
-        if (known > 0) { // later fields: another file of the same mod, so the question is not the same again
-            List<Lore.Entry> more = new ArrayList<>();
-            for (Lore.Entry x : Lore.BY_ID.values()) {
-                if (x.mod().equals(e.mod()) && !x.key().equals(e.key())) {
-                    more.add(x);
-                }
-            }
-            if (!more.isEmpty()) {
-                e = more.get(Math.floorMod(site.hashCode() + known * 7919, more.size()));
-            }
-        }
-        Component intro = Component.literal("Akte · " + e.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                .append(Component.literal("   (Spur: " + titleOf(l) + ")").withStyle(ChatFormatting.GRAY));
-        boolean ok = Quiz.askResearch(p, e.item(), false, intro, v -> {
-            if (v == dev.deutschquest.Answers.Verdict.CORRECT && Integer.bitCount(l.mask) == known) {
+        Research.buyIntel(p, titleOf(l), Research.intelLevels(known), () -> {
+            if (Integer.bitCount(l.mask) == known) {
                 l.mask |= FIELDS[known];
-                d.of(p.getUUID()).wissen += 3;
                 d.setDirty();
-                p.sendSystemMessage(Component.literal("✔ Die Akte verrät mehr: Aufklärung " + (known + 1) + " von " + FIELDS.length + " (+3 Wissen).").withStyle(ChatFormatting.GREEN));
-            } else {
-                p.sendSystemMessage(Component.literal("Die Akte bleibt unvollständig. Lies sie noch einmal und versuche es erneut. Gehen kannst du trotzdem.").withStyle(ChatFormatting.YELLOW));
+                p.sendSystemMessage(Component.literal("✔ Die Akte verrät mehr: Aufklärung " + (known + 1) + " von " + FIELDS.length + ".").withStyle(ChatFormatting.GREEN));
             }
-        });
-        if (!ok) {
-            p.sendSystemMessage(Component.literal("Eine andere Frage ist noch offen.").withStyle(ChatFormatting.YELLOW));
-        }
+            detail(p, d, l);
+        }, () -> detail(p, d, l));
     }
 
     /** The research lectern's list of leads to study. */
