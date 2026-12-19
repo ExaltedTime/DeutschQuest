@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.0.3 – catalogue made with the real mod files
+- The dump was redone with the actual jars from the pack (two uploads, 161 files; a few that were missing were added from the earlier test pack). **541 enchantments** are catalogued (was 262): +113 CarianStyle, +84 Celestial Enchantments, +59 Flowing Agony Reborn, +15 Scorched Guns, +5 Frozen Dominion, +3 Summonity.
+- `enchants.tsv` has a German name and description for every one of them.
+- Celestial Enchantments only ships text templates; the numbers come from its default config. Summonity ships no text at all, so its three entries are marked as undocumented.
+- Curse Spells in the pack is a 1.21.1 (NeoForge) file and cannot load on 1.20.1; it has no enchantments. Cosmic Entropy, God Wand, SomakeSpells, Wrath of Paimon, T.O Magic 'n Extras and Enchantment Library at Home load but register none.
+- Not covered: Better Nether (was in the list, in neither upload). Performance mods were left out of the dump run (assumed to add no enchantments, not checked).
+- Not run: the new texts on screen, and the in-game self-test with this pack.
+
 ## 7.0.2 – the catalogue now covers the whole mod list
 - 7.0.1 only covered the 80 mods of the first test pack. The test pack now runs 115 jars (Majrusz's Enchantments, Fancy Enchantments, Malum, Fangs 'n Claws, Species, Under the Moon, Forbidden & Arcanus, Celestisynth, Pact Magic, Windswept and others added). **262 enchantments** are catalogued (was 128): +86 Fancy Enchantments, +24 Majrusz's, +6 Malum, +5 Fangs 'n Claws, +5 Under the Moon, +4 Species, +1 each Forbidden & Arcanus, Celestisynth, Pact Magic, Windswept.
 - `enchants.tsv` has German name and description for all of them, so a finished research shows what each does.

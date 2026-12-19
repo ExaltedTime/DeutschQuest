@@ -1,13 +1,16 @@
 # Katalog der Verzauberungen im Modpack
 
-Alle 262 Verzauberungen, die im Prüfstand-Modpack registriert sind, mit Wirkung. Quelle der Liste: ein Abzug der Registry im Spiel (`/deutsch rogue enchantdump`, braucht `-Ddq.test=true`). Im Prüfstand liefen 115 Mod-Dateien aus der vollständigen Modliste, darunter die Mods der Liste, von denen ich Verzauberungen erwartete (nach Namen und Beschreibung ausgewählt, nicht alle 190 einzeln geprüft) und die sich auf Modrinth fanden. Eine Mod der Liste, die ich nicht eingebaut habe und die trotzdem Verzauberungen anlegt, fehlt hier.
+Alle 541 Verzauberungen, die im Prüfstand-Modpack registriert sind, mit Wirkung. Quelle der Liste: ein Abzug der Registry im Spiel (`/deutsch rogue enchantdump`, braucht `-Ddq.test=true`), erzeugt mit den echten Mod-Dateien der Modliste (zwei Uploads, zusammen 161 Dateien).
 
-## Nicht erfasst
+## Nicht erfasst oder ohne eigene Verzauberungen
 
-- **Nicht im Prüfstand (nur auf CurseForge oder anderweitig nicht beschaffbar):** Celestial Enchantments, Scorched Guns, Cosmic Entropy, Frozen Dominion, T.O Magic 'n Extras, Curse Spells, God Wand, Summonity, SomakeSpells, Cult of Azazel: Wrath of Paimon, Enchantment Library at Home. Ob und welche Verzauberungen sie anlegen, ist hier unbekannt. Die Liste lässt sich auf dem echten Modpack mit `/deutsch rogue enchantdump` neu erzeugen; fehlende Einträge stehen dann ohne Beschreibung da.
+- **Nicht geladen:** reine Leistungs- und Hilfsmods (Embeddium, ImmediatelyFast, Flerovium, Entity Culling, Radium, Saturn, BadOptimizations, Smooth Boot, Dynamic FPS, ServerCore, Mobtimizations, FerriteCore, Crash Assistant, Spark, BCLib, WunderLib, JEI, Just Enough Resources, Universal Enchantment Info), weil sie im Prüfstand Speicher kosteten und keine Verzauberungen anlegen. Das ist eine Annahme, nicht geprüft.
+- **Fehlte in den Uploads, aus meinem früheren Prüfstand ergänzt:** Cataclysm 3.31, Terramity 0.9.8, Iron's Spells 3.16.4, Alex's Caves 2.0.2, Under the Moon 1.0.5, Malum 1.6.7, Species 4.1 (die Liste nennt 4.0-alpha), Mowzie's Mobs, Born in Chaos, Piglet Structures (Version 1.455, die Liste nennt 2.954), Cult of Azazel. Better Nether stand in der Liste, fehlte aber in beiden Uploads; ich habe es nicht geladen.
+- **Geladen, legen aber keine Verzauberungen an:** Cosmic Entropy, God Wand, SomakeSpells, Cult of Azazel: Wrath of Paimon, T.O Magic 'n Extras (Travel Optics), Enchantment Library at Home, Merge Enchantments, Hex Casting, Artifacts, Relics und andere.
+- **Curse Spells:** die Datei ist eine Mod für Minecraft 1.21.1 (NeoForge), kein Forge 1.20.1, und läuft hier nicht. Sie enthält weder Registry-Einträge noch Datenpaket-Verzauberungen.
 - **Majrusz's Enchantments, Absorber:** der Text steht in der Sprachdatei der Mod, die Registry führt die Verzauberung in dieser Version aber nicht auf. Sie fehlt deshalb hier.
 - **Limitless Enchantments:** hebt die Stufengrenze von Verzauberungsbüchern im Überlebensmodus auf. Die Spalte „Stufen“ zeigt die Registry-Grenze; mit Büchern lassen sich höhere Stufen erreichen.
-- **Merge Enchantments:** legt keine eigenen Verzauberungen an, sondern erlaubt, sonst unvereinbare Verzauberungen zusammenzuführen. **Universal Enchantment Info** zeigt Beschreibungen in JEI an und legt ebenfalls nichts an.
+- **Merge Enchantments:** legt keine eigenen Verzauberungen an, sondern erlaubt, sonst unvereinbare Verzauberungen zusammenzuführen.
 
 ## Herkunft der Beschreibungen
 
@@ -16,6 +19,11 @@ Alle 262 Verzauberungen, die im Prüfstand-Modpack registriert sind, mit Wirkung
 - **Fangs 'n Claws:** übersetzt aus den JEI-Hinweisen der Mod.
 - **Fancy Enchantments:** Melter und Stacking Waves tragen in der Mod denselben Beschreibungstext; ich habe ihn so übernommen. „Fluch“ steht in der Spalte Besonderheit, wo die Registry die Verzauberung als Fluch führt.
 - **Majrusz's Enchantments:** der Gegenstand steht nur dort, wo die Beschreibung ihn nennt; sonst gilt die Kategorie der Registry („Alles mit Haltbarkeit“).
+- **Celestial Enchantments:** die Mod bringt nur Textvorlagen mit Platzhaltern mit (`%s`). Die Zahlen stammen aus den Standardwerten in `config/celestial_configs/celestial_enchantments-common.toml`; wo der Platzhalter einen Effekt statt einer Zahl meint, nennt die Mod den Effekt erst im Spiel, und ich schreibe dann nur „einen Effekt“. Die Verzauberungen sind Funde und nicht handelbar.
+- **CarianStyle:** übersetzt aus den ausführlichen Beschreibungen der Mod; [Stufe] steht für die Stufe der Verzauberung. Die Zahlen sind die der Mod.
+- **Flowing Agony Reborn:** übersetzt aus den (teils poetischen) Beschreibungen der Mod; ich habe nichts dazuerfunden.
+- **Scorched Guns, Frozen Dominion:** übersetzt aus den Beschreibungen der Mods.
+- **Summonity:** die Mod bringt keinen Beschreibungstext für ihre drei Verzauberungen mit; ihre Wirkung ist unbelegt.
 - **Terramity:** übersetzt aus den englischen Beschreibungen des Ressourcenpakets „Terramity x Enchantment Descriptions“ (Modrinth); die Mod bringt selbst keine mit.
 - **Bloxy's Structures, Violettes Gift:** unbelegt (siehe dort).
 
@@ -372,3 +380,312 @@ Spalten: Name (englischer Originalname), Stufen, Seltenheit, Besonderheit, Gegen
 | Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
 |---|---|---|---|---|---|
 | Fluch des Ausrutschens (Curse of Slipping) | 1 | sehr selten | nur als Fund, Fluch | Stiefel | Der Träger rutscht auf jedem Block wie auf Eis, und die Stiefel nehmen dabei Schaden. |
+
+## Scorched Guns (15)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Banzai (Banzai) | 3 | gewöhnlich | – | Bajonette (Scorched Guns) | Erhöht den Schadensmultiplikator je nach Tempo während des Banzai. |
+| Bleifinger (Lead Finger) | 2 | ungewöhnlich | – | Schusswaffen (Scorched Guns, nur geeignete) | Erhöht, wie schnell man schießen kann. |
+| Dichte Abdichtung (Tight Seal) | 1 | ungewöhnlich | – | Schusswaffen (Scorched Guns, nur geeignete) | Verringert den Waffenschaden beim Schießen unter Wasser und erhöht dort den Schaden. |
+| Durchschlagend (Perforator) | 1 | selten | – | Schusswaffen (Scorched Guns, nur geeignete) | Abgefeuerte Kugeln fliegen durch mehrere Wesen hindurch. |
+| Elementarknall (Elemental Pop) | 2 | sehr selten | – | Schusswaffen (Scorched Guns) | Abgefeuerte Kugeln lösen mit einer gewissen Chance verschiedene Statuseffekte aus. |
+| Flinker Nachlader (Swift Reloader) | 2 | ungewöhnlich | – | Schusswaffen (Scorched Guns) | Beschleunigt das Nachladen. |
+| Fluch des Waffenrosts (Curse of Gun Rust) | 1 | sehr selten | nur als Fund, Fluch | Schusswaffen (Scorched Guns) | Die Waffe klemmt häufig. |
+| Heißer Lauf (Hot Barrel) | 2 | sehr selten | – | Schusswaffen (Scorched Guns) | Schießen füllt eine Leiste, die sich leert. Ihre Stufe erhöht Schaden und Feuerrate, aber auch Rückstoß und Streuung stark. |
+| Hyper-Geschwindigkeit (Hyper Velocity) | 3 | ungewöhnlich | – | Schusswaffen (Scorched Guns) | Erhöht Grundschaden und Geschossgeschwindigkeit, kostet aber mehr Haltbarkeit. |
+| Hülsenfänger (Shell Catcher) | 3 | ungewöhnlich | – | Schusswaffen mit Hülsen (Scorched Guns, nur geeignete) | Erhöht, wie viele verbrauchte Hülsen man beim Schießen zurückbekommt. |
+| Korrodiert (Corroded) | 4 | ungewöhnlich | – | Waffen | Erhöht den Schaden gegen Automaten-Gegner und kann bei allen anderen Gift verursachen. |
+| Leichtbau (Light Frame) | 2 | selten | – | Schusswaffen (Scorched Guns) | Erhöht das Lauftempo mit einer Schusswaffe in der Hand und verringert den Tempoverlust beim Nachladen. Schwere Waffen bremsen nicht mehr. |
+| Phantomgeschosse (Phantom Rounds) | 2 | selten | – | Schusswaffen (Scorched Guns) | Mit einer gewissen Chance wird beim Schießen keine Kugel verbraucht. |
+| Scharfschütze (Sharpshooter) | 3 | ungewöhnlich | – | Schusswaffen (Scorched Guns) | Erhöht die Chance auf kritische Treffer und verbessert die Rüstungsdurchdringung, senkt aber den Grundschaden. |
+| Schwerer Schuss (Heavy Shot) | 3 | ungewöhnlich | – | Schusswaffen (Scorched Guns) | Erhöht den Schaden, senkt aber Feuerrate und Geschossgeschwindigkeit. |
+
+## Frozen Dominion (5)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Echo des Königs (King's Echo) | 2 | selten | – | Bogen | Dort, wo der Pfeil einschlägt, wächst eine Sekunde später ein Eisdorn aus dem Boden. |
+| Frostbissklinge (Frostbite Edge) | 3 | selten | – | Waffen | Ein Hieb legt Erfrierung auf alles, was er trifft. |
+| Herdglut (Hearth Ember) | 3 | ungewöhnlich | – | Brustpanzer | Nur die Kälte eines Frostherzens: Sie dringt langsamer in den Träger ein, 15 % pro Stufe. |
+| Sicherer Tritt (Sure Footing) | 3 | ungewöhnlich | – | Stiefel | Rückstoß, der den Träger trifft, fällt kürzer aus, 20 % pro Stufe. |
+| Zersplittern (Shattering) | 5 | ungewöhnlich | – | Waffen | Mehr Schaden gegen Frostwesen: den Hohlen König, seine Diener, seine Kopien und seinen Koloss sowie die gefrorenen Tiere und Toten anderer Länder. Gegen Bosse lässt ein Schlag zusätzlich 1 Punkt mehr an ihrer Schadensgrenze vorbei, nur mit der verzauberten Waffe in der Hand. |
+
+## Summonity (3)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Grausamer Knall (Cruel Snap) | 5 | gewöhnlich | – | Peitschen (Summonity) | Beschreibung unbelegt: Die Mod bringt für diese Verzauberung keinen Text mit. Sie ist für Summonity-Peitschen angelegt; ihre Wirkung ist nicht bekannt. |
+| Lange Peitsche (Long Lash) | 3 | selten | – | Peitschen (Summonity) | Beschreibung unbelegt: Die Mod bringt für diese Verzauberung keinen Text mit. Sie ist für Summonity-Peitschen angelegt; ihre Wirkung ist nicht bekannt. |
+| Spaltung (Sundering) | 3 | ungewöhnlich | – | Peitschen (Summonity) | Beschreibung unbelegt: Die Mod bringt für diese Verzauberung keinen Text mit. Sie ist für Summonity-Peitschen angelegt; ihre Wirkung ist nicht bekannt. |
+
+## Celestial Enchantments (84)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Abgrundkontakt (Abyssal Contact) | 4 | sehr selten | nur als Fund | Alle Rüstungsteile | Verringert Abgrundschaden um 6 % pro Stufe, erhöht dafür anderen Schaden um 12 % pro Stufe. |
+| Aufwärtshieb (Upward Pick) | 3 | selten | nur als Fund | Waffen | Das Ziel erhält Schweben (1 Sekunde pro Stufe). |
+| Augen im Schatten (Eyes in the Shadows) | 1 | sehr selten | nur als Fund | Helm | An Orten mit Helligkeit bis 5 erhält man einen Effekt (Nachtsicht laut Konfiguration). |
+| Blitzpfeil (Lightning Arrow) | 3 | selten | nur als Fund | Bogen, Armbrust | Nach einem Treffer schlägt mit einer gewissen Chance ein Blitz im Ziel ein. |
+| Delfin-Angleichung (Dolphin Assimilation) | 1 | selten | nur als Fund | Hose | Man erhält einen Effekt, solange man nass ist. |
+| Dimensionsforscher (Dimension Explorer) | 3 | selten | nur als Fund | Stiefel | Beim Wechsel der Dimension erhält man 60 Sekunden lang drei Effekte. |
+| Echo-Effekt (Echo Effect) | 3 | sehr selten | nur als Fund | Hose | Bei einem tödlichen Treffer wird der Schaden geblockt und 5 % der maximalen Gesundheit wiederhergestellt. Abklingzeit 600 Sekunden. |
+| Erfahrungsschürfer (Experience Prospector) | 4 | sehr selten | nur als Fund | Werkzeuge (Abbau) | Beim Abbauen von Blöcken besteht eine Chance von 20 %, zusätzlich 2 Erfahrung fallen zu lassen. |
+| Explosionspfeil (Explosive Arrow) | 3 | sehr selten | nur als Fund | Bogen, Armbrust | Beim Treffer besteht eine Chance zu explodieren, ohne Blöcke zu zerstören. |
+| Explosive Hellebarde (Explosive Halberd) | 5 | gewöhnlich | nur als Fund | Dreizack | Der geworfene Dreizack explodiert mit 20 % Chance pro Stufe (Stärke wie ein Creeper). |
+| Feste Rüstung (Solid Armor) | 4 | ungewöhnlich | nur als Fund | Alle Rüstungsteile | Bei weniger als der Hälfte der Gesundheit sinkt der erlittene Schaden um 3 % pro Stufe. |
+| Feuerfeste Stiefel (Fireproof Boots) | 1 | gewöhnlich | nur als Fund | Stiefel | Immunität gegen Schaden durch heiße Böden und 85 % weniger Feuerschaden. |
+| Flammenschlag (Flame Strike) | 5 | selten | nur als Fund | Alle Rüstungsteile | Der Angreifer brennt 2 Sekunden pro Stufe, wenn er einen trifft. |
+| Flinke Füße (Fleet of Foot) | 3 | selten | nur als Fund | Stiefel | +10 % Lauftempo pro Stufe. |
+| Fluch der Korrosion (Cures of Corrosion) | 5 | selten | nur als Fund, Fluch | Alles mit Haltbarkeit | Getragen verliert der Gegenstand regelmäßig Haltbarkeit (alle 5 Sekunden 1 pro Stufe), bis weniger als die Hälfte übrig ist. |
+| Fluch der Kraftlosigkeit (Powerless Curse) | 5 | ungewöhnlich | nur als Fund, Fluch | Werkzeuge (Abbau) | Senkt die Abbaugeschwindigkeit um 15 % pro Stufe. |
+| Fluch der Schwerkraft (Curse of Gravity) | 5 | selten | nur als Fund, Fluch | Waffen | Senkt die Angriffsgeschwindigkeit um 10 % pro Stufe. |
+| Fluch der Schwäche (Curse of Weakness) | 5 | ungewöhnlich | nur als Fund, Fluch | Waffen | Senkt den Angriffsschaden um 15 % pro Stufe. |
+| Fluch der Unwissenheit (Curse of Illiteracy) | 3 | ungewöhnlich | nur als Fund, Fluch | Helm | Senkt die Erfahrung beim Einsammeln um 15 % pro Stufe. |
+| Fluch der Völlerei (Overeating Curse) | 5 | selten | nur als Fund, Fluch | Brustpanzer | Man erhält einen Effekt; welchen, zeigt die Mod erst im Spiel. |
+| Fluch der Zerstörung (Destruction Curse) | 3 | ungewöhnlich | nur als Fund, Fluch | Alle Rüstungsteile | Erhöht erlittenen Explosionsschaden um 40 % pro Stufe und anderen eingehenden Schaden um 25 % pro Stufe. |
+| Fluch des Schleppens (Dragging Curse) | 5 | selten | nur als Fund, Fluch | Hose | Man erhält einen Effekt; welchen, zeigt die Mod erst im Spiel. |
+| Fluch des Verwelkens (Curse of Withering) | 4 | selten | nur als Fund, Fluch | Alle Rüstungsteile | Senkt die maximale Gesundheit um 5 % pro Stufe und Rüstungsteil. |
+| Frostdornen (Frost Thorns) | 5 | selten | nur als Fund | Alle Rüstungsteile | Fügt dem Angreifer 1 Schaden zu und verlangsamt ihn 2 Sekunden pro Stufe. |
+| Gabe des Donnergottes (Gift of Thunder God) | 3 | ungewöhnlich | nur als Fund | Brustpanzer | Bei einem Blitzschlag werden 10 % des verlorenen Lebens pro Stufe wiederhergestellt, dazu zwei Effekte für 10 Sekunden. |
+| Gelöschte Klinge (Quenched Blade) | 3 | sehr selten | nur als Fund | Waffen | Beim Angriff auf ein brennendes Ziel wird das Feuer gelöscht, und der Schaden steigt um 0,8 % pro verbleibender Sekunde Feuer, bis höchstens 60 Sekunden. |
+| Gnade von Regen und Tau (Rain and Dew Grace) | 3 | selten | nur als Fund | Helm | Man erhält einen Effekt, solange man nass ist. |
+| Göttliche Projektion (Divine Projection) | 1 | sehr selten | nur als Fund | Bogen, Armbrust | Je weiter das Ziel entfernt ist, desto höher der Schaden (3 % pro Block). |
+| Hand des Diebes (Hand of Thief) | 1 | sehr selten | nur als Fund | Waffen | Beim Töten lässt das Ziel seine gesamte Ausrüstung fallen. |
+| Hasen-Angleichung (Rabbit Assimilation) | 4 | selten | nur als Fund | Hose | Man erhält beim Schleichen einen Effekt. |
+| Heiliger Schild (Holy Shield) | 3 | selten | nur als Fund | Schild | Nach dem Blocken erhält man 5 Sekunden lang Absorption. |
+| Heiliges Gebet (Holy Prayer) | 3 | selten | nur als Fund | Hose | Wird man beim Schleichen angegriffen, erhält man einen Effekt. |
+| Himmlischer Unterschlupf (Celestial Shelter) | 1 | sehr selten | nur als Fund | Brustpanzer | Ein einzelner Angriff kann höchstens 25 % der maximalen Gesundheit des Trägers abziehen. |
+| Im Schatten geboren (Born in Shadow) | 5 | gewöhnlich | nur als Fund | Alles mit Haltbarkeit | Stellt in dunklen Gebieten (Helligkeit bis 5) alle 10 Sekunden 1 Haltbarkeit pro Stufe wieder her. |
+| Instabile Klinge (Unstable Blade) | 3 | gewöhnlich | nur als Fund | Waffen | Mit 10 % Chance steigt der Schaden um 25 % pro Stufe. |
+| Körper der Verderbnis (Corruption Body) | 5 | ungewöhnlich | nur als Fund | Hose | Wird man angegriffen, wird der Angreifer 30 Sekunden lang mit einem Effekt der Verderbnis belegt (stufenabhängig). |
+| Laubschnitt (Leaf Cutting) | 1 | gewöhnlich | nur als Fund | Axt | Das Werkzeug zerstört Laub sofort. |
+| Lebensschild (Life Shield) | 5 | ungewöhnlich | nur als Fund | Brustpanzer | Beim Heilen erhält man Absorption in Höhe von 20 % der Heilung, begrenzt auf einen Anteil der maximalen Gesundheit. |
+| Leerenkette (Void Chain) | 3 | ungewöhnlich | nur als Fund | Waffen | Ein Treffer verursacht 10 % des Schadens als Abgrundschaden bei Monstern im Umkreis von 6 Blöcken. |
+| Leerenschutz (Void Protection) | 4 | ungewöhnlich | nur als Fund | Alle Rüstungsteile | Verringert Leerenschaden um 4 % pro Stufe. |
+| Leichtrüstungsjäger (Light Armor Killer) | 3 | ungewöhnlich | nur als Fund | Waffen | +25 % Schaden pro Stufe gegen Ziele mit weniger als 8 Rüstungspunkten. |
+| Leoparden-Angleichung (Leopard Assimilation) | 3 | ungewöhnlich | nur als Fund | Hose | Man erhält beim Sprinten zwei Effekte. |
+| Letzter Wunsch (Parting Wish) | 3 | ungewöhnlich | nur als Fund | Helm | Beim Tod heilen Spieler im Umkreis von 12 Blöcken 30 % ihrer maximalen Gesundheit. |
+| Magieklinge (Magic Blade) | 3 | selten | nur als Fund | Waffen | Ein Treffer verursacht zusätzlich 20 % pro Stufe des ursprünglichen Schadens als magischen Schaden. |
+| Mondkraft (Moon Power) | 3 | ungewöhnlich | nur als Fund | Werkzeuge (Abbau) | Erhöht die Abbaugeschwindigkeit je nach Mondphase, bei Vollmond um bis zu 100 %. |
+| Mondsegen (Moon Blessing) | 2 | ungewöhnlich | nur als Fund | Helm | Nachts erhält man einen Effekt. |
+| Pfeilsturm (Arrow Storm) | 3 | selten | nur als Fund | Bogen, Armbrust | Ein Treffer richtet 10 % des ursprünglichen Schadens als magischen Schaden bei Feinden im Umkreis von 5 Blöcken an. |
+| Photodynamik (Photo Dynamic) | 3 | selten | nur als Fund | Werkzeuge (Abbau) | An Orten mit Helligkeit über 10 erhält man 12 % Abbaugeschwindigkeit pro Stufe. |
+| Photosynthese (Photosynthesis) | 5 | gewöhnlich | nur als Fund | Alles mit Haltbarkeit | Stellt an hellen Orten (Helligkeit über 10) alle 10 Sekunden 1 Haltbarkeit pro Stufe wieder her. |
+| Quelle der Sünde (The Source of Sin) | 3 | selten | nur als Fund | Brustpanzer | Wird man angegriffen, besteht eine Chance von 10 %, dass der Angreifer von Monstern im Umkreis von 3 Blöcken ins Visier genommen wird. |
+| Rache (Revenge) | 3 | ungewöhnlich | nur als Fund | Waffen | Schaden gegen Ziele, die einen kürzlich angegriffen haben, steigt um 8 % pro Stufe. |
+| Reaktiver Block (Reactive Block) | 3 | selten | nur als Fund | Schild | Nach einem geblockten Angriff wird der Angreifer zurückgestoßen. |
+| Reiner Körper (Pure Body) | 1 | sehr selten | nur als Fund | Hose | Löscht fortlaufend alle Trankeffekte vom Träger. |
+| Ritterhieb (Knight Slash) | 3 | selten | nur als Fund | Waffen | Auf einem Reittier steigt der Schaden um 15 % pro Stufe. |
+| Rudelbewusstsein (Cluster Awareness) | 3 | ungewöhnlich | nur als Fund | Waffen | Für jedes Wesen derselben Art im Umkreis von 12 Blöcken steigt der Schaden um 3 % pro Stufe. |
+| Scharfe Hellebardenspitze (Sharp Halberd Tip) | 5 | gewöhnlich | nur als Fund | Dreizack | +20 % Nahkampf- und Wurfschaden pro Stufe. |
+| Scharfer Pfeil (Sharp Arrow) | 3 | sehr selten | nur als Fund | Bogen, Armbrust | +20 % Pfeilschaden pro Stufe. |
+| Schattenberührung (Shadow Touch) | 5 | ungewöhnlich | nur als Fund | Waffen | Bei Angriffen an Orten mit Helligkeit unter 5 entsteht zusätzlich 2 Abgrundschaden. |
+| Schild der Beschränkung (Constraints Shield) | 3 | selten | nur als Fund | Schild | Nach dem Blocken von 4 Treffern wird der nächste geblockte Schaden zu 20 % pro Stufe als magischer Schaden zurückgeworfen. |
+| Schildkröten-Angleichung (Turtle Assimilation) | 3 | ungewöhnlich | nur als Fund | Brustpanzer | Man erhält beim Schleichen zwei Effekte. |
+| Schlaf gut (Have a Nice Dream) | 3 | selten | nur als Fund | Helm | Nach dem Aufwachen erhält man zwei Effekte für 60 Sekunden. |
+| Schnellschritt-Stich (Quick Step Puncture) | 5 | ungewöhnlich | nur als Fund | Waffen | Beim Sprinten +16 % Schaden pro Stufe, und das Ziel wird zurückgestoßen. |
+| Sengender Schild (Scorching Shield) | 3 | selten | nur als Fund | Schild | Ein geblockter Angriff setzt den Angreifer 20 Sekunden in Brand. |
+| Sonnensegen (Sun Blessing) | 2 | ungewöhnlich | nur als Fund | Helm | Tagsüber erhält man einen Effekt. |
+| Todeshass (Death Hatred) | 3 | selten | nur als Fund | Brustpanzer | Beim Tod erleiden Wesen im Umkreis von 6 Blöcken 15 magischen Schaden (stufenabhängig). |
+| Todesklinge (Death Blade) | 5 | selten | nur als Fund | Waffen | Erhöht den Schaden um 0,8 % der maximalen Gesundheit des Ziels pro Stufe. |
+| Todespakt (Death Pact) | 5 | ungewöhnlich | nur als Fund | Brustpanzer | Stirbt ein Spieler im Umkreis von 12 Blöcken mit dem Effekt dieser Verzauberung, besteht eine Chance von 20 %, vier Effekte für 10 Sekunden zu erhalten. Sonst stirbt man mit. |
+| Trankaffinität (Potion Affinity) | 3 | selten | nur als Fund | Hose | Die Dauer erhaltener Trankeffekte verlängert sich um 15 % pro Stufe. |
+| Traumaaufnahme (Trauma Absorption) | 5 | ungewöhnlich | nur als Fund | Alle Rüstungsteile | Beim Angegriffenwerden werden 4 % pro Stufe des verlorenen Lebens wiederhergestellt. |
+| Tödlicher Schlag (Fatal Blow) | 3 | selten | nur als Fund | Waffen | +25 % kritischer Schaden pro Stufe. |
+| Unglücksklinge (Misfortune Blade) | 3 | selten | nur als Fund | Waffen | Befindet sich das Ziel in einem bestimmten Zustand, steigt der Schaden um 12 % pro Stufe. |
+| Unterdrückungsklinge (Suppression Blade) | 3 | ungewöhnlich | nur als Fund | Waffen | Das Ziel kann 10 Sekunden pro Stufe nicht heilen. |
+| Ursprung des Lebens (Origin of Life) | 3 | selten | nur als Fund | Brustpanzer | Beim Heilen besteht eine Chance von 10 % pro Stufe auf einen von zwei positiven Effekten für 5 Sekunden. |
+| Vampirhieb (Vampire Slash) | 5 | ungewöhnlich | nur als Fund | Waffen | Beim Angriff werden 10 % des verursachten Schadens als Gesundheit zurückgewonnen. |
+| Verborgene Klinge (Hidden Blade) | 3 | selten | nur als Fund | Waffen | Unter einem bestimmten Zustand steigt der Schaden um 10 % pro Stufe. |
+| Verderbter Gelehrter (Corrupt Scholar) | 3 | ungewöhnlich | nur als Fund | Helm | +80 % Erfahrung beim Einsammeln pro Stufe, aber beim Einsammeln besteht eine Chance von 25 % pro Stufe auf schädliche Effekte für 5 Sekunden. |
+| Wachstumsbeschleunigung (Accelerate Growth) | 1 | ungewöhnlich | nur als Fund | Hacke | Rechtsklick düngt Pflanzen. Jedes Düngen kostet 20 Haltbarkeit. |
+| Welkklinge (Withering Blade) | 3 | ungewöhnlich | nur als Fund | Waffen | Das Ziel erhält einen Welk-Effekt (2 Sekunden pro Stufe). |
+| Wilder Hieb (Fierce Slash) | 3 | selten | nur als Fund | Waffen | Nahkampfschaden gegen dasselbe Ziel steigt um 8 % pro Stufe. |
+| Wissensgelehrter (Knowledge Scholar) | 3 | ungewöhnlich | nur als Fund | Helm | +10 % Erfahrung beim Einsammeln pro Stufe. |
+| Worte der Weisheit (Words of Wisdom) | 3 | selten | nur als Fund | Waffen | Der Schaden steigt um 0,2 % pro Erfahrungslevel, bis Level 300. |
+| Zerstörungsresonanz (Destroy Resonance) | 3 | selten | nur als Fund | Alle Rüstungsteile | Nach einem Angriff erleiden Ziele im Umkreis von 6 Blöcken 10 % des erlittenen Schadens. |
+| Zerstörungsriss (Destruction Crack) | 3 | sehr selten | nur als Fund | Waffen | Das Ziel hat 5 Sekunden lang keine Unverwundbarkeits-Frames. |
+| Zugpfeil (Arrow of Traction) | 3 | selten | nur als Fund | Bogen, Armbrust | Nach einem Treffer werden alle Wesen in einem Radius (stufenabhängig) zum getroffenen Ziel gezogen. |
+
+## Flowing Agony Reborn (59)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Ansteckende Bosheit (Infectious Malice) | 1 | sehr selten | – | Alle Rüstungsteile | Wird man angegriffen, überträgt sich ein zufälliger Schwächungseffekt vom Angreifer auf Wesen derselben Art in der Umgebung. |
+| Ausbruch der Bosheit (Malice Outbreak) | 5 | selten | – | Helm | Stößt den Angreifer zurück. |
+| Blutlinie des Hasses (Hatred Bloodline) | 3 | ungewöhnlich | – | Alle Rüstungsteile | Der eigene Tod erzürnt dich: Nach dem Wiedereinstieg bist du kurze Zeit stärker. |
+| Brandphobie (Burning Phobia) | 3 | sehr selten | – | Helm | Wird man getroffen, während man brennt, entsteht gewaltige Angst, die alle Feinde verbrennt. |
+| Das Gekostete auskosten (Savor The Tasted) | 3 | selten | – | Axt, Schwert | Erhöht den Angriffsschaden, wenn man wiederholt dieselbe Art Wesen angreift. |
+| Diebesglaube (Pilferage Creed) | 1 | sehr selten | nur als Fund | Stiefel | Erlaubt, beim Landen in der Nähe eines Dorfes Gegenstände zu stehlen. |
+| Dorn im Auge (Eyesore) | 3 | sehr selten | nur als Fund | Armbrust | Dein Neid lässt den Pfeil detonieren. |
+| Dorn im Fleisch (Thorn in Flesh) | 3 | sehr selten | – | Armbrust | Dein Neid wächst zu einem Dorn heran. |
+| Durchdringendes Fieber (Piercing Fever) | 1 | ungewöhnlich | – | Brustpanzer | Schaden aus bestimmten Quellen schenkt eine abnorme Freude, die Kraft bringt. |
+| Ein Verzauberter Goldapfel am Tag (An Enchanted Gold Apple A Day) | 1 | sehr selten | – | Alle Rüstungsteile | Bei jedem Dimensionswechsel erhält man die Effekte, die ein verzauberter Goldapfel bringt. |
+| Empörter Geist (Outrageous Spirit) | 5 | ungewöhnlich | – | Axt, Schwert | Schwächungen, die dich treffen, erzürnen dich und erhöhen deinen Angriffsschaden. |
+| Erosion der Erbsünde (Original Sin Erosion) | 3 | selten | nur als Fund | Brustpanzer | Die Erosion der Erbsünde zieht Kraft aus dir, macht dich aber geübter im Auswerten von Erfahrung. |
+| Ertrinkungsphobie (Drowning Phobia) | 3 | sehr selten | – | Helm | Wird man getroffen, während man schwimmt, entsteht gewaltige Angst, die alle Feinde verbrennt. |
+| Flinker Finger (Nimble Finger) | 3 | selten | – | Schwert, Rüstung, Werkzeuge | Im Amboss lassen sich zwei Ausrüstungsstücke derselben Kategorie zusammenführen. |
+| Fremdartiger Heiler (Exotic Healer) | 2 | sehr selten | – | Alle Rüstungsteile | Deine Heilfähigkeit hat jetzt einen eigenen Willen. Ist sie das wirklich wert?. |
+| Frische Rache (Fresh Revenge) | 3 | ungewöhnlich | – | Axt, Schwert | Gibt Kraft, wenn man das Wesen angreift, das einen gerade angegriffen hat. |
+| Gebet des Schmerzes (Prayer of Pain) | 3 | sehr selten | – | Helm | Bei schwerer Verletzung schenkt jeder erlittene Treffer mächtige Kraft. |
+| Gebändigtes Herz (Constrained Heart) | 1 | ungewöhnlich | – | Brustpanzer | Schaden aus bestimmten Quellen schenkt eine abnorme Freude, die Kraft bringt. |
+| Gelehrter der Erbsünde (Scholar of Original Sin) | 3 | selten | nur als Fund | Brustpanzer | Das Lernen und Erforschen der Erbsünde macht den Körper zerbrechlicher, aber auch geübter im Auswerten von Erfahrung. |
+| Grabbeigabe (Burial Object) | 1 | sehr selten | Fluch | Alle Rüstungsteile | Tötet dich, sobald ein Spieler in der Nähe stirbt. |
+| Guidens Reue (Guiden's Regret) | 1 | sehr selten | nur als Fund | Alles mit Haltbarkeit | Guidens letzter Wunsch lässt die Ausrüstung sich durch Töten selbst reparieren. |
+| Hin und Her (Back and Fill) | 3 | sehr selten | – | Bogen, Armbrust | Monster, die nicht dich als Hauptziel gewählt haben, erleiden mehr Schaden von dir. |
+| Irrer Dichter (Insane Poet) | 5 | sehr selten | – | Bogen | Was ist das für eine Melodie?. |
+| Jetzt sehe ich dich (I See You Now) | 1 | ungewöhnlich | – | Helm | Hebt feindliche Wesen hervor. |
+| Komm in der Dämmerung wieder (Come Back at Dusk) | 1 | selten | nur als Fund | Alle Rüstungsteile | Gibt in der Abenddämmerung den Effekt „Held des Dorfes“. |
+| Leichtfertiger Schritt (Frivolous Step) | 2 | sehr selten | – | Stiefel | Entfernt Langsamkeit und erhöht das Tempo, wenn man angegriffen wird. |
+| Letzter süßer Traum (Last Sweet Dream) | 1 | sehr selten | nur als Fund | Alles mit Haltbarkeit | Wenn die Ausrüstung zerbrechen würde, wird sie weggeworfen und kehrt unversehrt aus deinem Traum zurück. |
+| Lichtbrand-Pilzparasit (Lightburn Fungal Parasitic) | 3 | sehr selten | nur als Fund | Brustpanzer | Ein besonderer Pilz bietet besonderen Schutz. |
+| Morirs Lebensband (Morir's Lifebound) | 1 | sehr selten | nur als Fund | Alles mit Haltbarkeit | Das letzte Geschenk des Roten Drachen Morir lässt die Ausrüstung sich reparieren, indem sie Kraft aus deiner Erleichterung zieht. |
+| Morirs Todeswunsch (Morir's Deathwish) | 1 | sehr selten | nur als Fund | Alles mit Haltbarkeit | Der letzte Wunsch des Roten Drachen Morir lässt die Ausrüstung sich reparieren, indem sie Kraft aus deinem Schmerz zieht. |
+| Nachtragende Seele (Resentful Soul) | 3 | sehr selten | nur als Fund | Helm | Dein Hass auf den Angreifer bewahrt dich vor dem Tod. |
+| Neidische Art (Envious Kind) | 1 | sehr selten | – | Brustpanzer | Dein Neid auf Feinde, die stärker sind als du, macht dich mächtiger. |
+| Notwendiges Übel (Necessary Evil) | 3 | sehr selten | – | Brustpanzer | Extrem schwerer Schaden trifft dich nicht, sondern alle Monster in der Nähe gemeinsam. |
+| Papiergehirn (Paper Brain) | 3 | selten | – | Waffen | Hält den Feind vom Denken ab. |
+| Potenzialausbruch (Potential Burst) | 3 | sehr selten | – | Stiefel | Bei schwerer Verletzung steigt das Lauftempo allmählich. Nichts Anstrengendes tun. |
+| Prototyp Chaotisch (Prototype Chaotic) | 3 | sehr selten | – | Brustpanzer | Wer einen Statuseffekt erhält, bekommt vorübergehend mehr Lebenspunkte. |
+| Prototyp Chaotisch Typ β (Prototype Chaotic Type β) | 1 | sehr selten | – | Brustpanzer | Die Dauer jedes erhaltenen positiven Effekts verlängert sich um 100 %. |
+| Qualschreier (Agony Screamer) | 3 | sehr selten | – | Bogen | Das Opfer nimmt den Schmerz anderer Wesen auf sich. |
+| Quelle des Neids (Source of Envy) | 5 | sehr selten | – | Brustpanzer | Aus Neid macht es das Wesen, das dich angegriffen hat, zum Angriffsziel seiner eigenen Art. |
+| Reinigung vor Gebrauch (Cleansing Before Using) | 1 | selten | nur als Fund | Alles Verzauberbare | Reinigt die Ausrüstung in Fleisch und Blut von Dorfbewohnern. |
+| Rüstung hoch! (Armor Up!) | 3 | selten | – | Brustpanzer | Bei schwerer Verletzung gibt jeder erlittene Treffer vorübergehend zusätzliche Gesundheit. |
+| Schattengeboren (Shadowborn) | 1 | selten | – | Helm | Verleiht die Anpassung an die Dunkelheit. |
+| Schmutziges Geld (Dirty Money) | 2 | sehr selten | nur als Fund | Alle Rüstungsteile | Beim Töten von Dorfbewohnern erbeutet man Smaragde und Gold. |
+| Schocktherapie (Shock Therapy) | 3 | selten | – | Waffen | Halllt den Feind vom Deeeenken ab. |
+| Sorgfältig bestimmt (Carefully Identified) | 5 | sehr selten | – | Spitzhacke | Man erkennt versteckte Erze im Stein. |
+| Stammkundenprogramm (Regular Customer Program) | 1 | sehr selten | nur als Fund | Axt, Schwert | Tötet man einen Zombiedorfbewohner oder eine Hexe, sind die Dorfbewohner in der Umgebung dankbar. |
+| Sturer Schritt (Stubborn Step) | 3 | ungewöhnlich | – | Stiefel | Entfernt Schweben und schwächt den Rückstoß, wenn man angegriffen wird. |
+| Todespunk (Deathpunk) | 1 | ungewöhnlich | – | Brustpanzer | Dein Tod wird von unbekannten Dingen übernommen. |
+| Trickser (Trickster) | 2 | sehr selten | – | Axt, Schwert | Dein Angriff belegt das Opfer mit einer zufälligen Schwächung. |
+| Verdecktes Messer (Covert Knife) | 3 | selten | – | Bogen | Der Albtraum der Endermen. |
+| Verderbte Verwandtschaft (Corrupted Kindred) | 5 | sehr selten | – | Brustpanzer | Verringert den Schaden von Untoten. |
+| Vergeltung (Vengeance) | 5 | sehr selten | – | Helm | Belegt Wesen, die dich angreifen, mit „Verfluchtem Hass“. |
+| Wahrgenommene Bosheit (Perceived Malice) | 5 | sehr selten | – | Helm | Belegt Wesen, die dich angreifen, mit „Verfluchter Abneigung“. |
+| Wassermelonentraum (Cutting Watermelon Dream) | 1 | sehr selten | nur als Fund | Werkzeuge (Abbau) | Alle Monster in der Nähe erleiden schweren magischen Schaden, wenn du eine Wassermelone zerstörst. |
+| Wundersame Flucht (Miraculous Escape) | 1 | sehr selten | – | Stiefel | Gibt die Chance, dem Tod zu entkommen. |
+| Zerstörungsverehrung (Destruction Worship) | 1 | ungewöhnlich | – | Brustpanzer | Schaden aus bestimmten Quellen schenkt eine abnorme Freude, die Kraft bringt. |
+| Zu nachtragend zum Sterben (Too Resentful to Die) | 3 | sehr selten | nur als Fund | Helm | Ein Preis und drei Gelegenheiten, dem Tod zu entkommen. |
+| Überlebensabkürzung (Survival Shortcut) | 3 | sehr selten | – | Brustpanzer | Schwerer Schaden trifft dich nicht, sondern ein friedliches oder neutrales Wesen in der Nähe. |
+| Überlebenslist (Survival Ruse) | 3 | sehr selten | – | Brustpanzer | Schwerer Schaden trifft dich nicht, sondern ein feindliches Monster in der Nähe. |
+
+## CarianStyle (113)
+
+| Name | Stufen | Seltenheit | Besonderheit | Gegenstand | Wirkung |
+|---|---|---|---|---|---|
+| Adulas Mondklinge (Adula's Moonblade) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe verursachen magischen Schaden und belegen das Ziel und jedes Wesen im Umkreis von [Stufe] Blöcken um es mit Erfrierung 1 für 10 Sekunden. Eigene Art, Teamkameraden und Haustiere bleiben verschont. Die Stufe steigt um 1, wenn schon vorhanden, bis 10. Erfrierung senkt das Lauftempo um [Stufe] × 7,5 % und verursacht alle 0,5 Sekunden [Stufe] × 0,25 % der maximalen Gesundheit als physischen Schaden (+100 % pro Stufe). Nachts stapelt es doppelt so schnell. |
+| Ahnengeist (Ancestral Spirit) | 1 | sehr selten | nicht handelbar | Brustpanzer | 50 % Magieschadens-Negation. Nach erlittenem Schaden werden 5 % des verlorenen Lebens über 10 Sekunden zurückgegeben. |
+| Ansteckende Wut (Contagious Fury) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Würde ein Treffer die Gesundheit auf 30 % oder weniger senken: Er wird negiert, die Gesundheit wird auf 30 % gesetzt, alle Wesen im Umkreis von [Stufe] × 4 Blöcken werden zurückgestoßen, und man bleibt unverwundbar, aber bewegungslos, bis man stirbt. Nach 1,5 Sekunden brennen diese Wesen über 3 Sekunden für [Stufe] × 60 % der eigenen maximalen Gesundheit, dann stirbt man. Zählt das höchste Rüstungsteil; Abklingzeit 90 Sekunden. |
+| Assassinen-Gambit (Assassin's Gambit) | 3 | selten | nur als Fund | Waffen | Nach einem Nahkampftreffer eines Wesens wird man [Stufe] Sekunden unsichtbar. Ein Nahkampftreffer in diesem Zustand bricht die Tarnung und verursacht zusätzlich [Stufe] × 25 % Schaden (bei einem kritischen Treffer wird stattdessen der Kritmultiplikator verdoppelt: 1,5× wird 3×). |
+| Ausharren (Endure) | 3 | selten | nicht handelbar | Waffen | Wird man im Nahkampf getroffen, speichert man [Stufe] × 10 % des Schadens (begrenzt auf maximale Gesundheit × [Stufe] × 40 %). Der nächste Angriff gibt die gesamte gespeicherte Menge als Zusatzschaden ab. |
+| Bestimmter Tod (Destined Death) | 1 | sehr selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe verbrennen das Ziel über 2 Sekunden für 2 % seiner maximalen Gesundheit plus 20 % des ursprünglichen Schadens und senken seine maximale Gesundheit 45 Sekunden lang um 10 %. Brandschaden gegen Bosse halbiert. |
+| Betender Schlag (Prayerful Strike) | 1 | sehr selten | nur als Fund | Waffen | Im Kampf lädt sich alle 4 Sekunden eine Ladung auf (sie geht verloren, wenn man nicht binnen 4 Sekunden nach dem Aufladen zuschlägt oder ein Wesen einen trifft, solange sie bereit ist). Der nächste Angriff verursacht zusätzlich 2,5 % der eigenen maximalen Gesundheit plus 7,5 % der aktuellen Gesundheit des Ziels (höchstens 10 % von dessen maximaler), stellt dieselbe Menge Gesundheit wieder her und erhöht die eigene maximale Gesundheit dauerhaft um die Hälfte davon (höchstens 5 % des aktuellen Maximums pro Treffer; alles geht beim Tod verloren). |
+| Blasphemie (Blasphemy) | 1 | sehr selten | nicht handelbar | Waffen | Beim Töten eines Wesens im Nahkampf werden 10 % seiner maximalen Gesundheit abgesaugt und 10 % des eigenen maximalen Hungers wiederhergestellt. |
+| Blaugefiedertes Zweigschwert (Blue-Feathered Branchsword) | 5 | ungewöhnlich | nicht handelbar | Waffen | Bei 20 % Gesundheit oder weniger: [Stufe] × 10 % Negation von Schaden durch Wesen. |
+| Blitzschlag der Uralten Drachen (Ancient Dragons' Lightning Strike) | 3 | selten | nicht handelbar | Brustpanzer | Bei tödlichem Schaden schlagen bis zu [Stufe] × 100 Blitze auf alle Wesen im Umkreis von 60 Blöcken ein, höchstens [Stufe] × 15 pro Ziel. Jeder Blitz richtet 5 % der aktuellen plus 0,5 % der maximalen Gesundheit an (Letzteres ×2 bei Regen, ×4 bei Gewitter). Abklingzeit 90 Sekunden. |
+| Blutiger Schnitt (Bloody Slash) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe verbrauchen 10 % der maximalen Gesundheit (bei 10 % oder weniger stirbt man stattdessen) und verursachen zusätzlich [Stufe] × 5 % der aktuellen Gesundheit des Ziels als Schaden. Bei einem Kill werden [Stufe] × 2,5 % der maximalen Gesundheit wiederhergestellt. Trägt die Waffe auch Bluttribut, wird die Heilung verdoppelt. |
+| Blutklinge (Blood Blade) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe verbrauchen 15 % der eigenen maximalen Gesundheit (kann man nicht zahlen, stirbt man, ein Totem der Unsterblichkeit kann retten) und verursachen Zusatzschaden von bis zu [Stufe] × 33 % plus [Stufe] × 3,3 % der aktuellen Gesundheit des Ziels, skaliert mit dem Verhältnis der eigenen aktuellen Gesundheit. |
+| Blutrausch (Rapture of Blood) | 1 | sehr selten | nicht handelbar | Waffen | Jeder dritte voll aufgeladene Treffer (auf beliebige Ziele) saugt 12 % der aktuellen Gesundheit des Ziels ab (höchstens 18 % der eigenen maximalen Gesundheit werden zurückgegeben) und verursacht 1,5 Sekunden Blutverlust, der 7 % der maximalen Gesundheit abzieht. Trägt die Waffe in der Haupthand auch Blutiger Schnitt und Bluttribut: Blutverlust +7 %. |
+| Bluttribut (Blood Tax) | 3 | selten | nicht handelbar | Waffen | Bei voll aufgeladenen Treffern: Schaden +[Stufe] × 0,15 % für jedes Prozent verlorener Gesundheit. Nach verursachtem Schaden werden [Stufe] × 2 % der verlorenen Gesundheit wiederhergestellt. Trägt die Waffe auch Blutiger Schnitt, wird die Heilung verdoppelt. |
+| Daedicars Leid (Daedicar's Woe) | 1 | sehr selten | nur als Fund, Fluch | Alle Rüstungsteile | Fluch: Erlittener Schaden ×3. Unverwundbarkeits-Frames nach einem Treffer −50 %. |
+| Die im Tod leben (Those Who Live in Death) | 1 | sehr selten | nicht handelbar | Brustpanzer | Bei tödlichem Schaden wird der Tod verhindert und die Gesundheit vollständig wiederhergestellt, dann verblutet man rasch und stirbt. (Stirbt man beim Verbluten, gibt es keine erneute Wiederbelebung; Abklingzeit 240 Sekunden.). |
+| Doppelhieb (Double Slash) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe lösen mit [Stufe] × 5 % + 20 % Chance einen Nachschlag aus, der [Stufe] × 20 % Schaden verursacht (magischer Schaden, der Rüstung ignoriert). |
+| Drachenwappen-Großschild (Dragoncrest Greatshield) | 1 | sehr selten | nicht handelbar | Alle Rüstungsteile | Jeder erlittene physische Schaden gibt einen Stapel: Rüstung und Rüstungshärte +7,5 %, Lauftempo −1 %, 30 Sekunden lang (bei jedem Treffer erneuert), bis 20 Stapel. Bei vollen Stapeln zusätzlich 25 % Negation von physischem Schaden. |
+| Dungfresser (Dung Eater) | 5 | ungewöhnlich | nicht handelbar | Waffen | Nach verursachtem Schaden durch einen voll aufgeladenen Nahkampftreffer: Man hat [Stufe] × 1,5 Sekunden Übelkeit; das Ziel hat [Stufe] × 4 Sekunden Übelkeit und ist [Stufe] × 4 Sekunden besudelt, was erhaltene Heilung um 75 % senkt. |
+| Dunkler Mond (Dark Moon) | 1 | sehr selten | nicht handelbar | Waffen | Nachts: Magieschaden −25 %, voll aufgeladener magischer Nahkampfschaden +25 %, erhaltene Heilung +25 %, und man erhält Nachtsicht. Trifft so ein Treffer ein Wesen, das einen im Visier hat, verursacht er zusätzlich 5 % von dessen aktueller Gesundheit und stellt 5 % des gesamten Schadens als Gesundheit wieder her (höchstens 5 % der eigenen maximalen). Trägt die Rüstung Vollmond: alle Werte +50 %. |
+| Ekzykes’ Verfall (Ekzykes's Decay) | 3 | selten | nicht handelbar | Bogen | Wo der Pfeil landet, erhält jedes Wesen im Umkreis von [Stufe] × 2 Blöcken, auch man selbst, Scharlachfäule [Stufe] für [Stufe] × 5 Sekunden: pro Sekunde 3 % der aktuellen plus 0,075 % der maximalen Gesundheit als magischer Schaden (ignoriert Rüstung, +33 % pro Stufe), erhaltene Heilung −25 %, Rüstung −[Stufe] × 50 %. |
+| Felsklinge (Cragblade) | 3 | selten | nicht handelbar | Waffen | 10 Sekunden nach verursachtem Schaden (neuer Schaden setzt den Zähler zurück): Man kann nicht springen; Angriffskraft, Rüstung und Rüstungshärte je +[Stufe] × 10 %; Rückstoßresistenz +[Stufe] × 10 % (absolut; 100 % heißt volle Immunität). |
+| Flamme, beschütze mich (Flame, Protect Me) | 5 | ungewöhnlich | nicht handelbar | Alle Rüstungsteile | Solange man brennt: [Stufe] × 2 % Schadensnegation und [Stufe] × 0,1 % der maximalen Gesundheit pro Sekunde zurück (jedes Rüstungsteil zählt einzeln). |
+| Flamme, gib mir Kraft (Flame, Grant Me Strength) | 5 | ungewöhnlich | nicht handelbar | Waffen | Angriffe setzen einen selbst 10 Sekunden in Brand. Solange man brennt: Schaden +[Stufe] × 7,5 % und [Stufe] × 3,75 % Negation von nichtmagischem Schaden. |
+| Flamme, heile mich (Flame, Heal Me) | 5 | ungewöhnlich | nicht handelbar | Alle Rüstungsteile | Solange man brennt: Beim Angegriffenwerden besteht eine Chance von [Stufe] × 2,5 %, einen negativen Effekt zu entfernen (Stufen aller Rüstungsteile addieren sich). Jede Entfernung gibt dauerhaft einen schadensabsorbierenden Schild von 10 % der maximalen Gesundheit. |
+| Flamme, verschlinge sie alle (Flame, Devour Them All) | 3 | selten | nicht handelbar | Waffen | Solange man brennt: Voll aufgeladene Angriffe verursachen Feuerschaden in Höhe von [Stufe] × 15 % des Schadens bei bis zu 16 weiteren Wesen im Umkreis von [Stufe] Blöcken um das Ziel (andere Spieler, Teamkameraden und Haustiere bleiben verschont) und setzen sie 10 Sekunden in Brand. |
+| Geschliffener Blitz (Honed Bolt) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Wird man von einem Fernangriff getroffen, schlagen [Stufe] Blitze auf den Angreifer ein (Stufen addieren sich über Rüstungsteile), je 30 % des erlittenen Schadens (×2 bei Regen, ×4 bei Gewitter). |
+| Gesegneter Tau (Blessed Dew) | 5 | ungewöhnlich | nicht handelbar | Brustpanzer | Solange die Hungerleiste voll ist, werden pro Sekunde [Stufe] × 0,2 % der maximalen Gesundheit wiederhergestellt. |
+| Gesetz der Kausalität (Law of Causality) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Nach 5 Treffern durch Wesen wird [Stufe] × 75 % dieses Schadens als Vergeltung an alle Wesen im Umkreis von [Stufe] × 3 Blöcken (höchstens 10) zurückgegeben. Abklingzeit 1 Sekunde; [Stufe] ist die Summe über alle getragenen Rüstungsteile. |
+| Gesetz der Rückkehr (Law of Regression) | 3 | selten | nur als Fund | Alle Rüstungsteile | Löscht häufig (etwa einmal pro Sekunde) alle positiven und negativen Effekte aller Wesen im Umkreis von [Stufe] × 3 Blöcken (höchstens 8), dich eingeschlossen. [Stufe] ist die Summe über alle getragenen Rüstungsteile. |
+| Glintstein-Eisklippe (Glintstone Icecrag) | 5 | ungewöhnlich | nicht handelbar | Bogen | Schaden wird in magischen Schaden umgewandelt. Pfeiltreffer belegen das Ziel 10 Sekunden mit Erfrierung [Stufe]: Lauftempo −[Stufe] × 7,5 %, und alle 0,5 Sekunden [Stufe] × 0,25 % der maximalen Gesundheit als physischer Schaden (+100 % pro Stufe). |
+| Glintstein-Schleuder (Glintstone Fling) | 1 | sehr selten | nicht handelbar | Waffen | Verursachter Magieschaden wird in physischen Schaden umgewandelt, und der Schaden steigt um 50 %. (Gilt auch für Schaden, den Adulas Mondklinge oder Verlassenes Kind der Dunkelheit umgewandelt haben.). |
+| Goldene Ordnung (Golden Order) | 1 | sehr selten | nicht handelbar | Waffen | Schaden +15 %, skaliert mit verlorener Gesundheit bis +60 %. 15 % Schadensnegation. Immun gegen jeden Treffer von höchstens 15 % der aktuellen Gesundheit, und alle 5 Sekunden wird ein Treffer vollständig negiert. |
+| Goldener Schwur (Golden Vow) | 3 | selten | nur als Fund | Alle Rüstungsteile | Angreifen oder Angegriffenwerden gibt Goldenen Schwur [Stufe] für [Stufe] × 2,5 Sekunden: Schaden +[Stufe] × 15 %, Schadensnegation +[Stufe] × 10 %. (Stufen mehrerer Rüstungsteile addieren sich, höchstens Stufe 9 beim Angegriffenwerden und Stufe 5 beim Angreifen.). |
+| Goldskarabäus (Gold Scarab) | 5 | ungewöhnlich | nicht handelbar | Waffen | Die Erfahrung, die getötete Ziele fallen lassen, steigt um [Stufe] × 30 %. |
+| Gravitas (Gravitas) | 5 | ungewöhnlich | nicht handelbar | Waffen | Angriffe senken Angriffs-, Lauf- und Fluggeschwindigkeit des Ziels [Stufe] × 2 Sekunden lang um 10 % + [Stufe] × 4 % und erzeugen [Stufe] × 4 Sekunden lang ein Schwerefeld um einen selbst: Jedes Wesen im Umkreis von 12 Blöcken hat −10 % Angriffs-, Lauf- und Fluggeschwindigkeit und kann nicht springen. |
+| Großklingen-Phalanx (Greatblade Phalanx) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Bei tödlichem Schaden beschwört man 3 Großklingen-Glintklingen, die den Angreifer verfolgen und je magischen Schaden in Höhe von [Stufe] × 10 % von dessen verlorener Gesundheit verursachen und eine gewaltige Explosion auslösen. Zählt das höchste Rüstungsteil; Abklingzeit 300 Sekunden. |
+| Grundgesteinsprengung (Bedrock Blast) | 3 | selten | nur als Fund | Spitzhacke | Beim Abbauen eines Blocks mit einer Spitzhacke werden auch alle verbundenen Blöcke derselben Art zerstört (3×3×3 bei Stufe I, 5×5×5 bei Stufe II, 7×7×7 bei Stufe III), jeder für 1 Haltbarkeit. Bei 1 verbleibender Haltbarkeit weigert sich die Spitzhacke zu arbeiten, sie zerbricht also nie. |
+| Grüne Schildkröte (Green Turtle) | 5 | ungewöhnlich | nicht handelbar | Alle Rüstungsteile | Erhaltene Heilung +[Stufe] × 7,5 %, und jede Heilung stellt bis zu [Stufe] × 0,15 zusätzliche Gesundheit wieder her, je nach Anteil der verlorenen Gesundheit. Stufen mehrerer Rüstungsteile addieren sich. |
+| Götterhaut-Wickeltuch (Godskin Swaddling Cloth) | 3 | selten | nicht handelbar | Waffen | Alle 4 voll aufgeladenen Treffer werden ([Stufe] − 1) × 1 % + 3 % der maximalen Gesundheit wiederhergestellt. |
+| Göttin der Fäulnis (Goddess of Rot) | 1 | sehr selten | nicht handelbar | Waffen | In der Haupthand hat man dauerhaft Scharlachfäule 1. Im Umkreis von 32 Blöcken steigt der Fäuleschaden auf 250 %, fäulebefallene Wesen stecken mit 25 % Chance alles an, was sie im Nahkampf treffen, und stirbt ein solches Wesen, fängt es jedes Wesen im Umkreis von 16 Blöcken mit 50 % Chance für 10 Sekunden. Voll aufgeladene Angriffe auf ein infiziertes Ziel stellen 10 % der maximalen Gesundheit wieder her. |
+| Heilige Klinge (Sacred Blade) | 5 | ungewöhnlich | nicht handelbar | Waffen | Schaden gegen Nicht-Untote −80 %. Gegen Untote: bis zu [Stufe] × 25 % Zusatzschaden, je nach aktueller Gesundheit des Ziels. Bei voll aufgeladenen Treffern werden außerdem 20 % dieses Zusatzschadens als Gesundheit wiederhergestellt (höchstens 10 % der eigenen maximalen) und der Angriffsschaden des Ziels dauerhaft um [Stufe] × 5 % geschwächt (addiert sich, bis 99 %). |
+| Heilige Ordnung (Sacred Order) | 1 | sehr selten | nicht handelbar | Alle Rüstungsteile | Man kann nicht geheilt werden. Beim ersten Betreten einer Welt pro Leben erhält man einen schadensabsorbierenden Schild von 100 % der maximalen Gesundheit, falls man keinen hat (Dimensionswechsel oder erneutes Einloggen geben ihn nicht erneut). Das Töten eines Wesens gibt einen Absorptionsschild von 10 % der maximalen Gesundheit (begrenzt auf 300 %). Mit Schild: Schaden +50 % und erlittener Schaden −25 %; Treffer, die den Schild stehen lassen, werfen magischen Schaden in Höhe von 5 % des Restschilds zurück. |
+| Heiliger Boden (Holy Ground) | 3 | selten | nicht handelbar | Schild | Beim Blocken: Jeder Spieler im Umkreis von 16 Blöcken, auch man selbst (Freund oder Feind), erleidet [Stufe] × 5 % weniger Schaden. Alle 3 Sekunden stellt jeder von ihnen zudem [Stufe] × 1,5 % der maximalen Gesundheit wieder her und erhält einen dauerhaften Absorptionsschild von [Stufe] × 3 % der maximalen Gesundheit (begrenzt auf [Stufe] × 33 %). |
+| Heulen von Shabriri (Howl of Shabriri) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe verbrennen einen selbst über 3 Sekunden für 5 % der maximalen Gesundheit (erhaltene Heilung dabei −90 %) und belegen das Ziel [Stufe] × 3 Sekunden mit Wahnsinn: Rüstung und Rüstungshärte −15 % und erhaltene Heilung −10 % pro Stapel, bis 6 Stapel. Ziele mit vollen Stapeln erleiden zusätzlich [Stufe] × 15 % Schaden. |
+| Himmelsschuss (Sky Shot) | 3 | selten | nicht handelbar | Bogen | Schüsse auf Ziele, die mindestens 5 Blöcke über einem sind, richten zusätzlich [Stufe] × 100 % Schaden plus etwa 30 % der aktuellen Gesundheit des Ziels an (bei vollem Zug; skaliert mit der Pfeilgeschwindigkeit). Preis: Das Auslösen verursacht 5 Sekunden Langsamkeit II. |
+| Horn des Ahnengeistes (Ancestral Spirit's Horn) | 3 | selten | nicht handelbar | Brustpanzer | Magieschadens-Negation +25 %. Nach magischem Schaden werden [Stufe] × 5 % dieses Schadens über 10 Sekunden als Gesundheit zurückgegeben. |
+| Karianische Phalanx (Carian Phalanx) | 3 | selten | nicht handelbar | Bogen | Bei einem Pfeiltreffer beschwört man mit [Stufe] × 2 % Chance 9 Glintklingen, die das Ziel verfolgen und je [Stufe] × 5 % magischen Schaden verursachen. |
+| Karianische Vergeltung (Carian Retaliation) | 3 | selten | nicht handelbar | Schild | Erleidet man beim Blocken magischen oder Fernkampfschaden, beschwört das 3 Glintklingen, die den Angreifer verfolgen und je [Stufe] × 20 % magischen Schaden verursachen. |
+| Klarheit (Lucidity) | 5 | ungewöhnlich | nur als Fund | Alle Rüstungsteile | Erhaltene negative Effekte sind eine Stufe höher, dauern aber um [Stufe] × 15 % kürzer (Stufen addieren sich über Rüstungsteile). Unendliche Effekte bleiben unberührt. |
+| Klinge der Schwarzen Flamme (Black Flame Blade) | 3 | selten | nur als Fund | Waffen | Angriffe verbrennen das Ziel über 5 Sekunden für [Stufe] × 15 % des ursprünglichen Schadens. |
+| Klinge des Todes (Blade of Death) | 1 | sehr selten | nur als Fund | Waffen | Grundschaden sinkt auf 50 %. Voll aufgeladene Angriffe verbrennen das Ziel über 5 Sekunden für 50 % des ursprünglichen Schadens und senken seine maximale Gesundheit 45 Sekunden lang um 10 %. Brandschaden gegen Bosse halbiert. |
+| Krieger (Warrior) | 1 | sehr selten | nicht handelbar | Waffen | Nahkampfschaden +25 %. Beim Töten eines Wesens im Nahkampf werden 25 % der verlorenen Gesundheit wiederhergestellt. Die Hälfte des erlittenen Schadens wird in einen langsamen Abzug über 3 Sekunden umgewandelt. |
+| Langschwanzkatze (Longtail Cat) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Immun gegen Fallschaden unter ([Stufe] − 1) × 25 % + 50 % der maximalen Gesundheit (Stufen mehrerer Rüstungsteile addieren sich). |
+| Leichenstapler (Corpse Piler) | 3 | selten | nur als Fund | Waffen | Nahkampf-Kills geben mit 50 % Chance einen Leichenhaufen-Stapel. Bei voll aufgeladenen Angriffen gibt jeder Stapel +[Stufe] × 1 % Schaden und stellt [Stufe] × 0,05 % der maximalen Gesundheit wieder her, bis 50 Stapel. Alle Stapel gehen nach 5 Minuten ohne neuen verloren, beim Tod die Hälfte. |
+| Lorettas Großbogen (Loretta's Greatbow) | 1 | sehr selten | nicht handelbar | Bogen | Pfeilschaden +50 %, und Pfeile explodieren beim Aufprall. |
+| Lorettas Meisterschaft (Loretta's Mastery) | 1 | sehr selten | nur als Fund | Bogen | Pfeilschaden −25 %, aber Pfeile lösen beim Aufprall vier große Explosionen aus. |
+| Löwenklaue (Lion's Claw) | 3 | selten | nicht handelbar | Waffen | Angriffe ignorieren mit 20 % Chance die Rüstung und verursachen zusätzlich [Stufe] × 15 % Schaden. |
+| Magischer Skorpionanhänger (Magic Scorpion Charm) | 5 | ungewöhnlich | nicht handelbar | Brustpanzer | Magieschaden +[Stufe] × 10 %, und verursachter Magieschaden stellt [Stufe] × 1 % der verlorenen Gesundheit wieder her. Preis: erlittener physischer Schaden +[Stufe] × 10 %. |
+| Millicents Prothese (Millicent's Prosthesis) | 3 | selten | nicht handelbar | Waffen | Im gestärkten Zustand: Schaden +[Stufe] × 5 %. Voll aufgeladene Angriffe geben einen Stapel (je Angriffsschaden +[Stufe] × 1 %, Angriffsgeschwindigkeit +[Stufe] × 2 %), der 1,5 Sekunden hält. Bei 7 Stapeln verdoppelt sich der Schadensbonus, und der nächste voll aufgeladene Angriff hebt auf 16 Stapel mit 3 Sekunden Dauer. |
+| Miquellas Klinge (Miquella's Blade) | 1 | sehr selten | nicht handelbar | Waffen | Grundschaden −60 %. Jeder voll aufgeladene Angriff gibt einen Stapel (ohne Grenze): verursachter Schaden +20 %, erlittener Schaden +10 %. Alle Stapel gehen verloren, wenn man 2 Sekunden keinen voll aufgeladenen Angriff ausführt. |
+| Mond von Nokstella (Moon of Nokstella) | 1 | sehr selten | nur als Fund | Alle Rüstungsteile | Nachts besteht pro Sekunde eine Chance von 2,5 %, dass Wesen im Umkreis von 32 Blöcken, die einen im Visier haben, sich gegen ein anderes Wesen wenden, das sie sehen und das ihnen nicht ferner ist als man selbst. |
+| Omen (Omen) | 1 | sehr selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe belegen das Ziel 10 Sekunden mit Omen: erlittener Schaden +25 %, erhaltene Heilung −50 %, Angriffskraft und Angriffsgeschwindigkeit −20 %. Bei einem voll aufgeladenen Treffer auf ein Omen-Ziel kann die Hälfte des Schadens nicht negiert werden (das Ziel stirbt sofort, wenn diese Hälfte tödlich ist). Nicht voll aufgeladene Treffer richten 50 % weniger Schaden an. |
+| Opferklinge (Offering Blade) | 5 | ungewöhnlich | nicht handelbar | Waffen | Bei voller Gesundheit richten Angriffe zusätzlich [Stufe] × 10 % Schaden an. |
+| Parade (Parry) | 5 | ungewöhnlich | nicht handelbar | Schild | Ein Gegenangriff innerhalb von 0,5 Sekunden nach einem frontalen Nahkampftreffer auf den Schild verursacht zusätzlich [Stufe] × 25 % Schaden (Abklingzeit 2 Sekunden). |
+| Pfeil der Heiligen Trina (St. Trina's Arrow) | 5 | ungewöhnlich | nicht handelbar | Bogen | Bei einem Pfeiltreffer besteht eine Chance von [Stufe] × 3 %, Schlaf [Stufe] für [Stufe] × 3 Sekunden auszulösen: Blindheit, das Ziel kann sich nicht bewegen, springen oder angreifen. Der erste Treffer eines Wesens weckt das Ziel, verursacht +75 % + [Effektstufe] × 25 % Schaden und beendet den Schlaf. |
+| Placidusax’ Zeitumkehr (Placidusax's Rewind) | 1 | sehr selten | nicht handelbar | Brustpanzer | Bei tödlichem Schaden wird der Tod verhindert, und man ist 5 Sekunden unverwundbar. Schaden in dieser Zeit wird gespeichert und auf Angreifer zurückgeworfen; Brand und Blutverlust ziehen währenddessen keine Gesundheit ab und werden nicht gespeichert. Danach werden 25 % des gespeicherten Schadens als Gesundheit wiederhergestellt (Abklingzeit 300 Sekunden). |
+| Rauhreif-Stampfen (Hoarfrost Stomp) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Löst aus, wenn ein einzelner Treffer eines Wesens mindestens 25 % der maximalen Gesundheit verursacht (Stufen aller Rüstungsteile addieren sich): schleudert bis zu 20 Wesen am Boden im Umkreis von 3 + ([Stufe] − 1) × 2 Blöcken (höchstens 10) mit Kraft [Stufe] × 0,35 weg und belegt sie [Stufe] × 5 Sekunden mit Erfrierung [Stufe]: Lauftempo −[Stufe] × 7,5 % und alle 0,5 Sekunden [Stufe] × 0,25 % der maximalen Gesundheit als physischer Schaden. |
+| Reich der Zauberei (Realm of Sorcery) | 1 | sehr selten | nur als Fund | Alle Rüstungsteile | Der Magieschaden aller Wesen deiner Art im Umkreis von 6 Blöcken, dich eingeschlossen, steigt um 50 % (von einem Spieler getragen, betrifft das alle Spieler in der Nähe). |
+| Riesenflamme, nimm dich (Giantsflame Take Thee) | 1 | sehr selten | nicht handelbar | Brustpanzer | 0,25 % Schadensnegation für jedes Prozent verbleibender Gesundheit. Immun gegen Feuerschaden, der stattdessen heilt (höchstens zweimal pro Sekunde). Solange man brennt: Nahkampfangreifer erleiden Feuerschaden in Höhe von 50 % des Schadens, den sie einem zufügen. |
+| Ritual der Schwarzen Flamme (Black Flame Ritual) | 1 | sehr selten | nicht handelbar | Brustpanzer | Der verursachte Schaden steigt um 10 % für jeden positiven Effekt (+20 % für jeden negativen). Preis: Solange man einen Statuseffekt hat, brennt man pro Sekunde 5 % der aktuellen Gesundheit weg. |
+| Rotgefiedertes Zweigschwert (Red-Feathered Branchsword) | 5 | ungewöhnlich | nicht handelbar | Waffen | Bei 20 % Gesundheit oder weniger: Schaden +[Stufe] × 20 %. |
+| Ruf der Sternenrufer (Starcaller Cry) | 3 | selten | nicht handelbar | Bogen | Wo der Pfeil landet, werden Wesen im Umkreis von [Stufe] × 2 Blöcken zur Mitte gezogen. Eine Sekunde später schlägt ein Blitz in jedes Wesen im Umkreis von [Stufe] Blöcken ein und verursacht [Stufe] × 30 % des Pfeilgrundschadens (nachts ×3). |
+| Scharlach-Aeonia (Scarlet Aeonia) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Bei tödlichem Schaden wird der Tod verhindert: Wesen im Umkreis von [Stufe] × 4 Blöcken werden weggestoßen, und man ist 1,5 Sekunden unverwundbar, aber bewegungslos. Danach verlieren Wesen im Umkreis von [Stufe] × 2 Blöcken [Stufe] × 5 % ihrer aktuellen Gesundheit, erhalten Scharlachfäule [Stufe] für [Stufe] × 10 Sekunden und werden mit Kraft [Stufe] × 0,75 zurückgestoßen, dann stirbt man. Zählt das höchste Rüstungsteil; Abklingzeit 90 Sekunden. |
+| Scharlachfäule (Scarlet Rot) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe belegen das Ziel [Stufe] × 20 Sekunden mit Scharlachfäule 1: pro Sekunde 3 % der aktuellen plus 0,075 % der maximalen Gesundheit als magischer Schaden (ignoriert Rüstung und Resistenz, +33 % pro Stufe), erhaltene Heilung −25 %, Rüstung −50 %. |
+| Schild des Gelehrten (Scholar's Shield) | 5 | ungewöhnlich | nicht handelbar | Schild | Beim Blocken: Schadensnegation +[Stufe] × 7,5 % (nicht gegen Umweltschaden), und Nahkampfangriffe werfen [Stufe] × 10 % ihres Schadens auf den Angreifer zurück (auch wenn geblockt). |
+| Schildstoß (Shield Bash) | 5 | ungewöhnlich | nicht handelbar | Schild | Trifft einen ein Nahkampfangriff bei erhobenem Schild, wird der Angreifer mit zusätzlicher Kraft [Stufe] × 0,25 zurückgestoßen. |
+| Schlafnebel (Sleep Mist) | 5 | ungewöhnlich | nicht handelbar | Waffen | Nach einem voll aufgeladenen Angriff besteht eine Chance von [Stufe] × 2 %, Schlaf [Stufe] für [Stufe] × 3 Sekunden auszulösen: Blindheit, das Ziel kann sich nicht bewegen, springen oder angreifen. Der erste Treffer eines Wesens weckt das Ziel, verursacht +75 % + [Effektstufe] × 25 % Schaden und beendet den Schlaf. |
+| Schnellschritt (Quickstep) | 5 | ungewöhnlich | nicht handelbar | Stiefel | Lauftempo bis zu +[Stufe] × 20 %, je nach aktuell verlorener Gesundheit (steigt und fällt mit der Gesundheit). |
+| Schutz der Schwarzen Flamme (Black Flame Protection) | 3 | selten | nicht handelbar | Brustpanzer | Negation von physischem Schaden +[Stufe] × 12,5 % (rüstungsignorierender Schaden kommt trotzdem durch). Preis: erhaltene Heilung −[Stufe] × 25 %. |
+| Schutz des Erdbaums (Protection of the Erdtree) | 3 | selten | nur als Fund | Alle Rüstungsteile | Angreifen oder Angegriffenwerden gibt Schutz des Erdbaums [Stufe] für [Stufe] × 2,5 Sekunden: Negation von Schaden, der nicht von Wesen stammt, +[Stufe] × 20 %. (Stufen mehrerer Rüstungsteile addieren sich, höchstens Stufe 5; die Negation endet bei 100 %.). |
+| Schwerttanz (Sword Dance) | 1 | sehr selten | nur als Fund | Waffen | Angegriffene Ziele erhalten keine Unverwundbarkeits-Frames. Preis: Der eigene Schaden wird zusätzlich mit der Angriffsladung multipliziert (mindestens 40 %). |
+| Schwur der Rache (Vow of Vengeance) | 3 | selten | nicht handelbar | Waffen | Schaden +[Stufe] × 2,5 % für jedes Wesen im Umkreis von [Stufe] × 2 Blöcken (das Ziel eingeschlossen, bis 20), dazu weitere [Stufe] × 5 % gegen das Wesen, das einen zuletzt binnen 5 Sekunden angegriffen hat. |
+| Schwur der Unbezwingbaren (Vow of the Indomitable) | 1 | sehr selten | nur als Fund | Brustpanzer | Je nach verlorener Gesundheit wird eingehender Schaden mit bis zu 75 % Chance vollständig negiert. |
+| Segen des Erdbaums (Blessing of the Erdtree) | 3 | selten | nur als Fund | Brustpanzer | Angreifen oder Angegriffenwerden gibt Segen des Erdbaums [Stufe] für [Stufe] × 2,5 Sekunden: maximale Gesundheit +[Stufe] × 15 %, und immer wenn die Restdauer ein Vielfaches von 3 Sekunden erreicht, werden [Stufe] × 4 % der maximalen Gesundheit wiederhergestellt (Stufe 1 hält unter 3 Sekunden und heilt nie). |
+| Seppuku (Seppuku) | 1 | sehr selten | nicht handelbar | Waffen | Löst bei einem voll aufgeladenen Treffer mit 75 % Gesundheit oder mehr aus: Man opfert 50 % der maximalen Gesundheit und tritt 10 Sekunden in Seppuku ein. Man verliert pro Sekunde 12,5 % der maximalen Gesundheit (kann tödlich sein), Lauftempo +120 % (sinkt auf +30 %), Schaden +40 %, Angriffsgeschwindigkeit +80 %, Rüstung und Rüstungshärte −75 %, erhaltene Heilung +60 %. Währenddessen stellen voll aufgeladene Treffer 25 % des Schadens als Gesundheit wieder her (höchstens 25 % der maximalen) und verursachen 1,5 Sekunden Blutverlust, der 7 % der maximalen Gesundheit des Ziels abzieht. Ein Nahkampf-Kill verlängert Seppuku um 5 Sekunden (bis 10), erneuert den Tempobonus und stellt 10 % der fehlenden Gesundheit wieder her. |
+| Shabriris Unheil (Shabriri's Calamity) | 1 | sehr selten | Fluch, nicht handelbar | Brustpanzer | Fluch: Erlittener Schaden ×1,5. Feindliche Wesen nehmen dich bevorzugt ins Visier. |
+| Sperrfeuer (Barrage) | 1 | sehr selten | nicht handelbar | Bogen | Spanngeschwindigkeit des Bogens ×5. Pfeilschaden −50 %. |
+| Stampfen (Aufwärtsschnitt) (Stamp (Upward Cut)) | 3 | selten | nicht handelbar | Waffen | Ein voll aufgeladener Sprintangriff bricht den Sprint ab und wird zu einem aufgeladenen Aufwärtsschnitt, der das Ziel mit Kraft [Stufe] × 0,3 hochschleudert und zusätzlich [Stufe] × 15 % Schaden verursacht. |
+| Stampfen (Rundumschlag) (Stamp (Sweep)) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Sprintangriffe werden zu einem wirbelnden Schnitt: Dieser Treffer verursacht +[Stufe] × 10 % Schaden, und jedes andere Wesen im Umkreis von 3 Blöcken (Teamkameraden ausgenommen) erleidet denselben Schaden (bis zu 20). |
+| Starrer Pfeil (Rigid Arrow) | 5 | ungewöhnlich | nicht handelbar | Bogen | Bogenschaden +[Stufe] × 80 %. Preis: Ist ein anderes Wesen im Umkreis von 12 Blöcken, steigt der Schaden durch Wesen um [Stufe] × 80 % und der Rückstoß um [Stufe] × 75 %. |
+| Sternengeißel (Starscourge) | 1 | sehr selten | nicht handelbar | Waffen | Bei 50 % Gesundheit oder mehr: Schaden +50 %. Darunter: 25 % Schadensnegation. (Beides ist nachts doppelt so stark.). |
+| Sternenlicht (Starlight) | 5 | ungewöhnlich | nicht handelbar | Alle Rüstungsteile | Erhellt dauerhaft die Stelle, an der man steht, mit einer Lichtstufe von Gesamtstufe Sternenlicht über die Rüstung × 3, höchstens 15 (nicht im Wasser oder in anderen Blöcken). |
+| Sternenordnung (Stellar Order) | 1 | sehr selten | nicht handelbar | Waffen | Nachts: erhaltene Heilung +50 %, Lauftempo +25 %. Voll aufgeladene Treffer belegen das Ziel, und erlittener physischer Schaden belegt den Angreifer, 10 Sekunden mit Erfrierung 1 (+1 Stufe, wenn schon vorhanden, bis 10). Voll aufgeladener Magieschaden gegen Erfrorene +[Erfrierungsstufe] × 7,5 %. |
+| Thops’ Barriere (Thops's Barrier) | 1 | sehr selten | nur als Fund | Alle Rüstungsteile | Kein Wesen im Umkreis von 6 Blöcken, dich eingeschlossen, kann magischen Schaden verursachen oder erleiden. |
+| Tiegelfeder (Crucible Feather) | 3 | selten | nur als Fund | Alle Rüstungsteile | Erlittener Schaden ×(Gesamtstufe über die Rüstung × 50 % + 100 %). Unverwundbarkeits-Frames nach einem Treffer +[Stufe] × 150 %, dazu Tempo [Stufe] und Sprungkraft [Stufe] für [Stufe] × 2 Sekunden (diese beiden zählen das höchste Teil und addieren sich nicht). |
+| Tiegelknoten (Crucible Knot) | 3 | selten | nicht handelbar | Brustpanzer | Schaden von Angreifern, die höher stehen als man selbst, −[Stufe] × 25 %. |
+| Tiegelschuppe (Crucible Scale) | 3 | selten | nicht handelbar | Alle Rüstungsteile | Verursacht ein einzelner Treffer mindestens die maximale Gesundheit, sinkt dieser Schaden um [Stufe] × 15 % (Stufen mehrerer Rüstungsteile addieren sich bis −90 %). |
+| Tierische Konstitution (Bestial Constitution) | 1 | sehr selten | nur als Fund | Brustpanzer | Die Stufen aller positiven und negativen Effekte werden verdoppelt, ihre Dauer aber um 60 % verkürzt (Sofort- und unendliche Effekte bleiben unberührt). |
+| Tierische Vitalität (Bestial Vitality) | 5 | ungewöhnlich | nur als Fund | Brustpanzer | Die Dauer aller positiven und negativen Effekte steigt um [Stufe] × 30 % (unendliche Effekte bleiben unberührt). |
+| Unerträgliche Raserei (Unendurable Frenzy) | 3 | selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe verbrennen einen selbst über 3 Sekunden für 20 % der maximalen Gesundheit und das Ziel für [Stufe] × 0,1 des selbst zugefügten Schadens. Solange man brennt: erhaltene Heilung −90 %. |
+| Unsichtbare Klinge (Unseen Blade) | 3 | selten | nur als Fund | Waffen und Fernwaffen | Nach verursachtem Schaden wird man [Stufe] × 1 Sekunde unsichtbar (3× so lang bei einem Pfeiltreffer). |
+| Unveränderlicher Schild (Immutable Shield) | 3 | selten | nicht handelbar | Schild | Beim Blocken: Schaden, der am Schild vorbeikommt, −[Stufe] × 10 %. Jedes Mal, wenn der Schild einen Angriff vollständig blockt, werden [Stufe] × 1 % der maximalen Gesundheit wiederhergestellt und alle positiven und negativen Effekte des Angreifers gelöscht. |
+| Verbergender Schleier (Concealing Veil) | 1 | sehr selten | nicht handelbar | Alle Rüstungsteile | Beim Schleichen wird man getarnt: andere Spieler sehen einen nicht, und kein Wesen kann einen aufspüren. Angreifen oder Schaden nehmen verhindert die Tarnung 3 Sekunden lang. |
+| Verlassenes Kind der Dunkelheit (Forsaken Child of Darkness) | 1 | sehr selten | nicht handelbar | Waffen | Voll aufgeladene Angriffe werden zu magischem Schaden, ignorieren Rüstung und stehlen einen zufälligen positiven Effekt des Ziels. Nachts: 10 % Schadensnegation und 1,5 % der maximalen Gesundheit pro Sekunde zurück. |
+| Verrottetes Flügelschwert (Rotten Winged Sword) | 5 | ungewöhnlich | nicht handelbar | Waffen | Voll aufgeladene Angriffe geben einen Stapel (bis 20; jeder verfällt nach 15 Sekunden). Jeder Stapel: Schaden +[Stufe] × 0,75 %. |
+| Vollmond (Full Moon) | 1 | sehr selten | nicht handelbar | Brustpanzer | Nachts: erhaltene Heilung +25 %. Bei tödlichem Schaden wird der Tod verhindert und 10 Sekunden lang 10 % der maximalen Gesundheit pro Sekunde wiederhergestellt, mit 50 % Schadensnegation in dieser Zeit (Abklingzeit 180 Sekunden, nachts halbiert). Trägt die Waffe in der Haupthand Dunkler Mond: Wiederherstellung und Negation halten doppelt so lang. |
+| Vykes Drachenblitz (Vyke's Dragonbolt) | 3 | selten | nicht handelbar | Waffen | Blitzschadens-Negation +[Stufe] × 15 %. Nach verursachtem Schaden durch einen voll aufgeladenen Nahkampfangriff besteht eine Chance von [Stufe] × 5 % (×2 bei Regen, sicher bei Gewitter), einen Blitz herabzurufen, der [Stufe] × 50 % Schaden verursacht (×2 bei Regen, ×4 bei Gewitter). |
+| Wahnsinns-Ausbruch (Frenzied Burst) | 3 | selten | nicht handelbar | Bogen | Pfeiltreffer verbrennen einen selbst über 3 Sekunden für 10 % der maximalen Gesundheit und das Ziel für [Stufe] × 0,2 des selbst zugefügten Schadens. Solange man brennt: erhaltene Heilung −90 %. |
+| Wasservogeltanz (Waterfowl Dance) | 3 | selten | nur als Fund | Waffen | Voll aufgeladene Angriffe teilen ihren Schaden gleichmäßig auf [Stufe] + 1 Schläge auf, die im Abstand von 0,1 Sekunden treffen (und die Treffer-Unverwundbarkeit ignorieren). |
+| Wiederholter Stoß (Repeating Thrust) | 5 | ungewöhnlich | nicht handelbar | Waffen | Jeder voll aufgeladene Treffer auf dasselbe Ziel gibt einen Stapel, und jeder Stapel gibt +[Stufe] × 5 % Schaden (ohne Grenze; Stapel verfallen nach 10 Sekunden ohne voll aufgeladenen Treffer oder beim Zielwechsel). |
+| Ziehen der Klinge (Unsheathe) | 3 | selten | nicht handelbar | Waffen | Jeder voll aufgeladene Angriff löst mit 1 % Chance einen Ziehschlag aus: Schaden ×[Stufe] × 330 %, danach [Stufe] × 3,3 Sekunden lang −75 % Angriffsgeschwindigkeit. Löst er nicht aus, steigt die Chance um 0,5 % (addiert sich und fällt nach dem Auslösen auf 1 % zurück). |
+| Zurückweisung (Rejection) | 3 | selten | nicht handelbar | Hose | Wird man von einem Wesen angegriffen, werden alle Wesen im Umkreis von ([Stufe] − 1) × 0,75 + 5 Blöcken mit Kraft 0,5 zurückgestoßen (bis 20). |
