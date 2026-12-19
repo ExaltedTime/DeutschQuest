@@ -17,7 +17,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 /**
  * Everything the roguelite layer remembers: the camp (tier, station positions, built or not) and, per player, the stash, the loadout, the inventory
- * left behind during a mission, Wissen (knowledge points), researched enchantments and intel, and the mission in progress.
+ * left behind during a mission, researched enchantments and intel, and the mission in progress.
  * Items are stored as NBT lists so that nothing depends on a registry staying the same.
  */
 public final class RogueData extends SavedData {
@@ -54,7 +54,6 @@ public final class RogueData extends SavedData {
 
     /** One player's roguelite record. */
     public static final class Rec {
-        public int wissen;
         /** Münzen from the shop. */
         public int coins;
         /** Not used any more (the hall's upgrades are bought now); kept so that old saves load. */
@@ -140,7 +139,6 @@ public final class RogueData extends SavedData {
         for (Tag el : n.getList("players", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) el;
             Rec r = new Rec();
-            r.wissen = c.getInt("wissen");
             r.coins = c.getInt("coins");
             r.kits = c.getInt("kits");
             r.terminals = c.getInt("terminals");
@@ -212,7 +210,6 @@ public final class RogueData extends SavedData {
             Rec r = e.getValue();
             CompoundTag c = new CompoundTag();
             c.putUUID("uuid", e.getKey());
-            c.putInt("wissen", r.wissen);
             c.putInt("coins", r.coins);
             c.putInt("kits", r.kits);
             c.putInt("terminals", r.terminals);

@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 /**
  * What the camp asks for before it grows. The second tier is the first real step of the campaign: ordinary materials from the hall, contact with survivors, a
  * successful stand against the raiders and the settlement blueprint (a physical item that is used up). Later tiers still ask for materials only. Nothing here asks for
- * German: Wissen is for research and facilities, not for the camp's tier.
+ * German.
  */
 final class Gate {
     private Gate() {}

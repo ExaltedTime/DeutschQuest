@@ -1,11 +1,11 @@
-package dev.deutschquest.client;
+package dev.folderimages;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import dev.deutschquest.client.ImageFit.Mode;
-import dev.deutschquest.client.ImageFit.Region;
+import dev.folderimages.ImageFit.Mode;
+import dev.folderimages.ImageFit.Region;
 
 class ImageFitTest {
     /** The shape on the screen of the part of the picture that is shown must equal the shape of the screen (within a pixel of rounding). */

@@ -1,4 +1,4 @@
-package dev.deutschquest.client;
+package dev.folderimages;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,8 +15,6 @@ import java.util.stream.Stream;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import dev.deutschquest.DeutschQuest;
-import dev.deutschquest.Settings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -24,16 +22,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 /**
- * Pictures from a folder the player points the mod at ({@code [rogue] imageFolder}). The file names do not matter: every picture in the folder (png, jpg, bmp) can
+ * Pictures from a folder the player points the mod at ({@code imageFolder} of this mod). The file names do not matter: every picture in the folder (png, jpg, bmp) can
  * show up on any of the places, which are the start-up screen, the main menu, the other menus outside a world and the screens that load or leave a world. Each place
  * picks one of the files at random when it is first needed (so two places usually differ) and keeps it until the game restarts or the resources reload. Files are
  * read once, on the render thread, and a bad file is skipped with a log line.
  */
-final class ImageSlots {
-    static final String LOADING = "loading";
-    static final String TITLE = "title";
-    static final String MENU = "menu";
-    static final String WORLD = "world";
+public final class ImageSlots {
+    public static final String LOADING = "loading";
+    public static final String TITLE = "title";
+    public static final String MENU = "menu";
+    public static final String WORLD = "world";
     private static final List<String> EXT = List.of(".png", ".jpg", ".jpeg", ".bmp");
     private static final long MAX_BYTES = 64L << 20;
     private static final int MAX_SIDE = 8192;
@@ -57,7 +55,7 @@ final class ImageSlots {
     private ImageSlots() {}
 
     /** Forget everything that was read (the folder or the fit changed); the next use reads the folder again. */
-    static void reset() {
+    public static void reset() {
         Minecraft mc = Minecraft.getInstance();
         for (Img i : BY_FILE.values()) {
             mc.getTextureManager().release(i.texture());
@@ -90,8 +88,8 @@ final class ImageSlots {
         });
     }
 
-    static boolean enabled() {
-        return !Settings.imageFolder.isBlank();
+    public static boolean enabled() {
+        return !Config.folder().isBlank();
     }
 
     /** The picture of this slot, or null if the folder has none (or is not set). */
@@ -99,9 +97,9 @@ final class ImageSlots {
         if (!enabled()) {
             return null;
         }
-        if (!folderOfLoaded.equals(Settings.imageFolder)) {
+        if (!folderOfLoaded.equals(Config.folder())) {
             reset();
-            folderOfLoaded = Settings.imageFolder;
+            folderOfLoaded = Config.folder();
         }
         if (TRIED.put(slot, Boolean.TRUE) == null) {
             Img i = load(slot);
@@ -113,7 +111,7 @@ final class ImageSlots {
     }
 
     private static Path folder() {
-        Path p = Path.of(Settings.imageFolder.trim());
+        Path p = Path.of(Config.folder().trim());
         return p.isAbsolute() ? p : FMLPaths.GAMEDIR.get().resolve(p);
     }
 
@@ -128,7 +126,7 @@ final class ImageSlots {
                 }
             });
         } catch (IOException e) {
-            DeutschQuest.LOGGER.warn("[images] cannot read the folder {}: {}", dir, e.toString());
+            FolderImages.LOGGER.warn("[images] cannot read the folder {}: {}", dir, e.toString());
             return null;
         }
         files.sort(null);
@@ -145,7 +143,7 @@ final class ImageSlots {
                 }
             }
             if (i != null) {
-                DeutschQuest.LOGGER.info("[images] {}: {} ({}x{})", slot, f.getFileName(), i.w(), i.h());
+                FolderImages.LOGGER.info("[images] {}: {} ({}x{})", slot, f.getFileName(), i.w(), i.h());
                 CURRENT.put(slot, f);
                 trim();
                 return i;
@@ -157,32 +155,32 @@ final class ImageSlots {
     private static Img read(String slot, Path f) {
         try {
             if (Files.size(f) > MAX_BYTES) {
-                DeutschQuest.LOGGER.warn("[images] {} is larger than 64 MB and is skipped", f.getFileName());
+                FolderImages.LOGGER.warn("[images] {} is larger than 64 MB and is skipped", f.getFileName());
                 return null;
             }
             try (InputStream in = Files.newInputStream(f)) {
                 NativeImage img = NativeImage.read(in);
                 if (img.getWidth() > MAX_SIDE || img.getHeight() > MAX_SIDE) {
-                    DeutschQuest.LOGGER.warn("[images] {} is larger than {} pixels on a side and is skipped", f.getFileName(), MAX_SIDE);
+                    FolderImages.LOGGER.warn("[images] {} is larger than {} pixels on a side and is skipped", f.getFileName(), MAX_SIDE);
                     img.close();
                     return null;
                 }
                 int w = img.getWidth();
                 int h = img.getHeight();
                 DynamicTexture tex = new DynamicTexture(img);
-                ResourceLocation id = new ResourceLocation(DeutschQuest.MOD_ID, "userimage/p" + (serial++));
+                ResourceLocation id = new ResourceLocation(FolderImages.MOD_ID, "userimage/p" + (serial++));
                 Minecraft.getInstance().getTextureManager().register(id, tex);
                 tex.setFilter(true, false);
                 return new Img(id, w, h);
             }
         } catch (IOException | RuntimeException e) {
-            DeutschQuest.LOGGER.warn("[images] {} could not be read and is skipped: {}", f.getFileName(), e.toString());
+            FolderImages.LOGGER.warn("[images] {} could not be read and is skipped: {}", f.getFileName(), e.toString());
             return null;
         }
     }
 
     /** Draws the picture over the whole screen (the gui's width and height) with the configured fit; false if the slot has no picture. */
-    static boolean draw(GuiGraphics g, String slot, float alpha) {
+    public static boolean draw(GuiGraphics g, String slot, float alpha) {
         if (!enabled()) {
             return false;
         }
@@ -197,7 +195,7 @@ final class ImageSlots {
         }
         int sw = g.guiWidth();
         int sh = g.guiHeight();
-        ImageFit.Mode mode = ImageFit.Mode.parse(Settings.imageFit);
+        ImageFit.Mode mode = ImageFit.Mode.parse(Config.fit());
         if (mode == ImageFit.Mode.CONTAIN) {
             g.fill(0, 0, sw, sh, 0xFF000000);
         }

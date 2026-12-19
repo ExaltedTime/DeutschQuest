@@ -53,6 +53,11 @@ public final class Arrival {
         begin(p, 50, new String[] {"Das Gelände entsteht", "Ausrüstung wird geprüft", "Aufbruch"}, done);
     }
 
+    /** Puts the loading screen up for the way home from an expedition. */
+    public static void atReturn(ServerPlayer p, Runnable done) {
+        begin(p, 30, new String[] {"Zurück ins Lager", "Beute wird eingelagert", "Das Lager öffnet"}, done);
+    }
+
     private static void begin(ServerPlayer p, int minTicks, String[] steps, Runnable done) {
         if (p instanceof net.minecraftforge.common.util.FakePlayer) {
             done.run();

@@ -1,8 +1,7 @@
-package dev.deutschquest.client;
+package dev.folderimages;
 
 import java.lang.reflect.Field;
 
-import dev.deutschquest.DeutschQuest;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -23,7 +22,7 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 /**
  * Puts the player's pictures (see {@link ImageSlots}) where the game draws its own backdrops: over the start-up screen, behind the menus outside a world and on the
- * screens that load or leave a world. The mod's own main menu draws its picture itself. Nothing here runs when no folder is set.
+ * screens that load or leave a world. Screens that another mod registered with {@link Images#skip} draw their picture themselves. Nothing here runs when no folder is set.
  */
 public final class ImageEvents {
     private ImageEvents() {}
@@ -45,7 +44,7 @@ public final class ImageEvents {
             try {
                 ImageSlots.draw(g, ImageSlots.LOADING, fade(inner));
             } catch (RuntimeException e) {
-                DeutschQuest.LOGGER.warn("[images] the start-up picture could not be drawn: {}", e.toString());
+                FolderImages.LOGGER.warn("[images] the start-up picture could not be drawn: {}", e.toString());
             }
         }
 
@@ -62,7 +61,7 @@ public final class ImageEvents {
                 return new ImageOverlay(o);
             }
         } catch (RuntimeException | LinkageError e) {
-            DeutschQuest.LOGGER.warn("[images] the start-up picture could not be set up: {}", e.toString());
+            FolderImages.LOGGER.warn("[images] the start-up picture could not be set up: {}", e.toString());
         }
         return o;
     }
@@ -91,7 +90,7 @@ public final class ImageEvents {
         }
     }
 
-    @Mod.EventBusSubscriber(modid = DeutschQuest.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+    @Mod.EventBusSubscriber(modid = FolderImages.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static final class Hook {
         private Hook() {}
 
@@ -114,7 +113,7 @@ public final class ImageEvents {
             String slot;
             if (s instanceof LevelLoadingScreen || s instanceof ReceivingLevelScreen || s instanceof ProgressScreen || s instanceof GenericDirtMessageScreen) {
                 slot = ImageSlots.WORLD;
-            } else if (mc.level == null && !(s instanceof DqTitleScreen) && !(s instanceof TitleScreen)) {
+            } else if (mc.level == null && !Images.skipped(s) && !(s instanceof TitleScreen)) {
                 slot = ImageSlots.MENU;
             } else {
                 return;

@@ -8,8 +8,6 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 |---|---|---|
 | `[rogue] retireQuestBook` | `true` | Move the old FTB quest chapters of the learning layer to `config/deutschquest/backup_pre_roguelite/` once. |
 | `[rogue] enchantBrowserAll` | `false` | The enchantment catalogue shows every enchantment with its name and description from the start (off: only researched ones are readable). |
-| `[rogue] imageFolder` | empty | Client: a folder with pictures for the loading, title, menu and world screens, any file name (see [IMAGES.md](IMAGES.md)). |
-| `[rogue] imageFit` | `COVER` | Client: `COVER`, `CONTAIN` or `STRETCH`. |
 | `[rogue] defaultGerman` | `true` | Client: the first start switches the game language to German, once. |
 | `[rogue] customTitleScreen` | `true` | Client: DeutschQuest's own main menu instead of the vanilla one. |
 | `[rogue] lockStorageRecipes` | `true` | Remove the crafting recipes of the storage mods' key items (Tom's Storage terminals, Sophisticated Storage upgrades); the camp hands them out as it grows. |
@@ -43,3 +41,5 @@ The bestiary (creatures seen, defeated, loot seen) is saved in the world's `data
 | `-Ddq.test=true` | Enables the self test and lab commands (`/deutsch rogue selftest`, `lab`, `trial`, `wall`) |
 
 The mod makes no network calls and has no AI or voice features.
+
+The picture folder is not set here any more: the separate mod Folder Images has its own client file `config/folderimages-client.toml` (`imageFolder`, `imageFit`; see [IMAGES.md](IMAGES.md)).

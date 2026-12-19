@@ -201,7 +201,6 @@ public final class Campaign {
     static final class Haul {
         final List<ItemStack> items = new ArrayList<>();
         final List<Component> lines = new ArrayList<>();
-        int wissen;
     }
 
     /** A successful extraction: rewards, flags, new leads, residents, clues. All of it is decided here, on the server. */
@@ -306,8 +305,6 @@ public final class Campaign {
                 h.lines.add(Ui.aqua((nl.minTier > d.tier ? "Hinweis: " : "Neue Spur: ") + nf.title()));
             }
         }
-        h.wissen = 5 + Facilities.wissenBonus(d);
-        d.of(p.getUUID()).wissen += h.wissen;
         d.setDirty();
         return h;
     }

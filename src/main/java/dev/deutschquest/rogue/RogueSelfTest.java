@@ -388,7 +388,6 @@ public final class RogueSelfTest {
         r.loadout = Loadout.toList(lo, 9);
         r.stash = new ListTag();
         Stash.clearAll(p.server); // the hall is the storage: start with empty barrels
-        r.wissen = 0;
         final int deaths0 = r.deaths;
         final int wins0 = r.wins;
         r.known.clear();
@@ -423,6 +422,8 @@ public final class RogueSelfTest {
         check(s1 != null && s1.cache != null && arena.getBlockState(s1.cache).is(net.minecraft.world.level.block.Blocks.CHEST), "the loot chest stands in the middle of the structure");
         check(arena.getWorldBorder().getSize() < 2000, "the area is fenced (border " + (int) arena.getWorldBorder().getSize() + ")");
         check(s1 != null && Missions.isExtractionBlock(s1.extract), "the extraction stone is protected");
+        check(s1 != null && arena.getBlockState(ExtractionFx.beacon(s1.extract)).is(net.minecraft.world.level.block.Blocks.BEACON) && Missions.isExtractionBlock(ExtractionFx.pane(s1.extract)) && arena.getBlockState(ExtractionFx.beacon(s1.extract).below()).is(net.minecraft.world.level.block.Blocks.IRON_BLOCK),
+                "a beam of light marks the extraction stone, and it cannot be broken");
         check(s1 != null && !r.run.isEmpty(), "the run is saved in the player's record");
         // the structure's guards, and nothing else that appears by itself
         var plan = Threats.plan("minecraft:desert_pyramid");
@@ -502,7 +503,7 @@ public final class RogueSelfTest {
         check(Stash.count(p.server, Items.GOLD_INGOT) == 7, "the loot is in the hall's barrels");
         check(Stash.count(p.server, Items.IRON_SWORD) == swords1 + 1, "the surviving loadout is in the hall");
         check(Stash.count(p.server, Items.EMERALD) > 0, "the reward items are in the hall");
-        check(r.wissen > 0 && r.wins == wins0 + 1, "Wissen was paid (" + r.wissen + ")");
+        check(r.wins == wins0 + 1, "the win was counted");
         check(has(p, Items.COBBLESTONE), "camp gear is back");
         hall(p, d, r);
         layout(p, d);

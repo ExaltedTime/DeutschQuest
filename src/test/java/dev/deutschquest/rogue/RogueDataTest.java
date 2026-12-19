@@ -34,7 +34,7 @@ class RogueDataTest {
         RogueData.Rec r = d.of(id);
         r.coins = 123;
         r.kits = 0b10100;
-        r.wissen = 77;
+        r.wins = 77;
 
         CompoundTag tag = d.save(new CompoundTag());
         RogueData back = RogueData.fromNbt(tag);
@@ -48,7 +48,7 @@ class RogueDataTest {
         assertEquals(90f, back.shopYaw);
         assertEquals(123, back.of(id).coins);
         assertEquals(0b10100, back.of(id).kits);
-        assertEquals(77, back.of(id).wissen);
+        assertEquals(77, back.of(id).wins);
         // both lecterns of the research house are the research station
         assertEquals(Camp.RESEARCH, Camp.stationAt(back, new BlockPos(-18, 66, -20)));
         assertEquals(Camp.RESEARCH, Camp.stationAt(back, new BlockPos(-18, 66, -21)));

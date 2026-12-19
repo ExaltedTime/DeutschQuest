@@ -41,10 +41,6 @@ public final class Settings {
     public static boolean testMode = false;
     /** Client: DeutschQuest's own main menu instead of the vanilla title screen. */
     public static boolean customTitleScreen = true;
-    /** Client: a folder with pictures (png, jpg, bmp) for the start-up, title, menu and world-loading screens; any picture can show on any of them, whatever its name. Empty = off. A relative path starts at the game folder. */
-    public static String imageFolder = "";
-    /** Client: how a picture is laid onto a screen: COVER (fill, crop the overflow), CONTAIN (whole picture, black bars) or STRETCH. */
-    public static String imageFit = "COVER";
     /** Client: the first time the game starts, the language is switched to German (once). */
     public static boolean defaultGerman = true;
     /** The key recipes of the storage mods (Tom's Storage terminals, Sophisticated Storage tier and stack upgrades) are removed, so the camp's progression cannot be bypassed. */

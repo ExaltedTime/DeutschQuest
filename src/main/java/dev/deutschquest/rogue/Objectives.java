@@ -660,7 +660,8 @@ final class Objectives {
     private static void announce(ServerPlayer p, Missions.Run st, Obj o) {
         p.sendSystemMessage(Component.literal("✔ " + label(o)).withStyle(ChatFormatting.GREEN));
         if (!o.optional && requiredDone(st.objectives)) {
-            p.sendSystemMessage(Component.literal("Alle Aufgaben sind erledigt. Kehre zum Rückholstein zurück und halte dort kurz still.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+            p.sendSystemMessage(Component.literal("Alle Aufgaben sind erledigt. Kehre zum Rückholstein zurück und halte dort kurz still. Der Lichtstrahl dort leuchtet jetzt grün.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+            ExtractionFx.ready(p.serverLevel(), st);
             Missions.retarget(p, st);
         }
     }
@@ -785,7 +786,7 @@ final class Objectives {
         st.channelHow = how;
         st.channelAt = p.position();
         st.channelHealth = p.getHealth();
-        p.sendSystemMessage(Component.literal("Rückholung läuft. Bleib stehen und lass dich nicht treffen.").withStyle(ChatFormatting.AQUA));
+        ExtractionFx.started(p, st, how == Missions.End.SUCCESS);
     }
 
     private static void channel(ServerPlayer p, Missions.Run st) {
@@ -796,15 +797,16 @@ final class Objectives {
         boolean hurt = p.getHealth() < st.channelHealth - 0.01f || p.hurtTime > 0;
         if (moved || hurt) {
             st.channel = 0;
-            dev.deutschquest.Msg.actionbar(p, Component.literal(hurt ? "Rückholung abgebrochen: Du wurdest getroffen." : "Rückholung abgebrochen: Du hast dich bewegt.").withStyle(ChatFormatting.RED));
+            ExtractionFx.interrupted(p, st, hurt ? "Du wurdest getroffen." : "Du hast dich bewegt.");
             return;
         }
         st.channelHealth = Math.max(st.channelHealth, p.getHealth());
         st.channel--;
         if (st.channel % 20 == 0 && st.channel > 0) {
-            dev.deutschquest.Msg.actionbar(p, Component.literal("Rückholung … " + (st.channel / 20) + " s").withStyle(ChatFormatting.AQUA));
+            ExtractionFx.second(p, st, st.channel / 20, (TestMode.on() ? 20 : 80) / 20);
         }
         if (st.channel == 0) {
+            ExtractionFx.finished(p, st);
             Missions.End how = st.channelHow;
             if (how == Missions.End.SUCCESS && !verify(p, st)) {
                 how = Missions.End.ABORT; // something was lost on the way

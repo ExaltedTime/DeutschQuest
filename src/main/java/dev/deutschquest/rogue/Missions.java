@@ -114,6 +114,8 @@ public final class Missions {
         /** Keys of the clues found on the way (committed when the expedition succeeds). */
         public final Set<String> found = new java.util.LinkedHashSet<>();
         public int channel;
+        /** Ticks the extraction beam stays red after an interruption. */
+        public int fxRed;
         public End channelHow = End.SUCCESS;
         public net.minecraft.world.phys.Vec3 channelAt = net.minecraft.world.phys.Vec3.ZERO;
         public float channelHealth;
@@ -307,6 +309,8 @@ public final class Missions {
         if (structure == null) {
             return "Dieses Ziel gibt es in dieser Welt nicht.";
         }
+        // building the land takes the server a few seconds: the loading screen has to be up before it starts
+        dev.deutschquest.Net.loading(p, "Das Gelände entsteht", 4);
         long n = ++d.runCounter;
         d.setDirty();
         Run st = new Run();
@@ -318,11 +322,13 @@ public final class Missions {
             String err = prepare(arena, structure, st);
             if (err != null) {
                 wipe(arena);
+                dev.deutschquest.Net.loading(p, "", -1);
                 return err;
             }
         } catch (RuntimeException ex) {
             DeutschQuest.LOGGER.error("[rogue] preparing the expedition failed", ex);
             wipe(arena);
+            dev.deutschquest.Net.loading(p, "", -1);
             return "Die Expedition konnte nicht vorbereitet werden (siehe Protokoll).";
         }
         st.sites.add(new Place(o.site(), st.box, st.center, "main", st.startChunk));
@@ -440,6 +446,7 @@ public final class Missions {
         st.anyTerrain = "any".equals(f.region());
         String siteId = f.isBoss() ? (f.id().equals("dragon") ? "minecraft:end_city" : "minecraft:fortress") : f.isExplore() ? f.pois().get(0).site() : f.sites().get(rnd.nextInt(f.sites().size()));
         st.offer = new Offer(siteId, f.title(), Type.LOOT, Math.max(1, Math.min(4, f.danger())), "minecraft");
+        dev.deutschquest.Net.loading(p, "Das Gelände entsteht", 4);
         Structure structure = null;
         try {
             String err;
@@ -451,6 +458,7 @@ public final class Missions {
                 ResourceLocation rl = ResourceLocation.tryParse(siteId);
                 structure = rl == null ? null : server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(rl);
                 if (structure == null) {
+                    dev.deutschquest.Net.loading(p, "", -1);
                     return "Dieses Ziel gibt es in dieser Welt nicht.";
                 }
                 err = prepare(arena, structure, st);
@@ -461,11 +469,13 @@ public final class Missions {
             }
             if (err != null) {
                 wipe(arena);
+                dev.deutschquest.Net.loading(p, "", -1);
                 return err;
             }
         } catch (RuntimeException ex) {
             DeutschQuest.LOGGER.error("[campaign] preparing the expedition failed", ex);
             wipe(arena);
+            dev.deutschquest.Net.loading(p, "", -1);
             return "Die Expedition konnte nicht vorbereitet werden (siehe Protokoll).";
         }
         // the jobs, then the creatures
@@ -676,6 +686,7 @@ public final class Missions {
             }
         }
         run.setBlock(c, Blocks.LODESTONE.defaultBlockState(), 2);
+        ExtractionFx.build(run, c);
         for (int[] p : new int[][] {{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
             run.setBlock(c.offset(p[0], 0, p[1]), Blocks.POLISHED_BLACKSTONE_BRICK_WALL.defaultBlockState(), 2);
             run.setBlock(c.offset(p[0], 1, p[1]), Blocks.SOUL_LANTERN.defaultBlockState(), 2);
@@ -1014,6 +1025,7 @@ public final class Missions {
         persist(p, st);
         p.sendSystemMessage(Component.literal("✔ Auftrag erfüllt. Kehre jetzt zum Rückholstein zurück, erst dort ist die Beute sicher.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
         retargetCompass(p, st.extract);
+        ExtractionFx.ready(p.serverLevel(), st);
     }
 
     /** Right click on the stone in a campaign run: everything done starts the four-second channel; otherwise the player sees what is open and may give up. */
@@ -1061,6 +1073,9 @@ public final class Missions {
     /** Right click on the extraction stone. Returns true if the click was ours. */
     public static boolean onExtractionClick(ServerPlayer p, BlockPos pos) {
         Run st = RUNS.get(p.getUUID());
+        if (st != null && st.key.equals(p.level().dimension()) && st.extract != null && ExtractionFx.isBeam(st.extract, pos)) {
+            return true; // the beacon of the beam has no menu worth opening
+        }
         if (st == null || !st.key.equals(p.level().dimension()) || !pos.equals(st.extract)) {
             return false;
         }
@@ -1111,7 +1126,6 @@ public final class Missions {
         }
         List<Component> haulLines = new ArrayList<>();
         List<Component> lines = new ArrayList<>();
-        int wissen = 0;
         List<ItemStack> shownStacks = new ArrayList<>();
         Component title;
         Component sub = Component.empty();
@@ -1137,7 +1151,6 @@ public final class Missions {
                 } else if (how == End.SUCCESS) {
                     Campaign.Haul haul = Campaign.success(p, st);
                     back.addAll(haul.items);
-                    wissen = haul.wissen;
                     haulLines.addAll(haul.lines);
                     r.wins++;
                 } else {
@@ -1147,8 +1160,6 @@ public final class Missions {
                 for (ItemStack reward : rewardItems(st)) {
                     back.add(reward);
                 }
-                wissen = (int) Math.round((st.offer.type() == Type.HUNT ? 18 : 12) * st.offer.tier() * (st.intel >= 3 ? 1.5 : 1.0));
-                r.wissen += wissen;
                 r.wins++;
             }
             p.getInventory().clearContent();
@@ -1168,7 +1179,7 @@ public final class Missions {
             Research.noteBroughtHome(r, back);
             shownStacks = back;
             title = Component.literal(how == End.SUCCESS ? "Expedition gelungen" : "Expedition abgebrochen").withStyle(how == End.SUCCESS ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
-            sub = how == End.SUCCESS ? Ui.aqua("+" + wissen + " Wissen") : Ui.gray("ohne Belohnung");
+            sub = how == End.SUCCESS ? Ui.aqua("Beute gesichert") : Ui.gray("ohne Belohnung");
             lines.add(Ui.white("Ausrüstung und Beute liegen jetzt in den Fässern der Lagerhalle." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste (die Halle ist voll), hast du bei dir: Stell weitere Fässer auf oder rüste sie am Lagerbuch auf.")));
             lines.addAll(haulLines);
         } else {
@@ -1204,6 +1215,9 @@ public final class Missions {
         Companions.finish(p, r, arena, how); // while the land still holds the wolves
         if (how != End.RECOVER || Dims.isRun(p.level().dimension())) {
             Camp.teleportHome(p);
+            if (!quiet) {
+                Arrival.atReturn(p, () -> { });
+            }
         }
         r.run = new CompoundTag();
         Dims.mark(p.server, runKey, false);
@@ -1504,7 +1518,7 @@ public final class Missions {
     /** True for the extraction stone of the current run: it may not be broken or blown up. */
     public static boolean isExtractionBlock(BlockPos pos) {
         for (Run st : RUNS.values()) {
-            if (pos.equals(st.extract)) {
+            if (pos.equals(st.extract) || st.extract != null && ExtractionFx.isBeam(st.extract, pos)) {
                 return true;
             }
         }

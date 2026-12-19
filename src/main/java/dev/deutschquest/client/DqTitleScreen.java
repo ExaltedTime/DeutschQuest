@@ -156,7 +156,7 @@ public final class DqTitleScreen extends TitleScreen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        if (!ImageSlots.draw(g, ImageSlots.TITLE, 1f)) {
+        if (!Pictures.draw(g, Pictures.TITLE, 1f)) {
             panorama.render(pt, 1.0f);
         }
         g.fillGradient(0, 0, this.width, this.height, 0x88050510, 0xDD050510);

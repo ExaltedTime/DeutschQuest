@@ -1,10 +1,10 @@
-package dev.deutschquest.mixin;
+package dev.folderimages.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-import dev.deutschquest.client.ImageEvents;
+import dev.folderimages.ImageEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Overlay;
 
@@ -12,7 +12,7 @@ import net.minecraft.client.gui.screens.Overlay;
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
     @ModifyVariable(method = "setOverlay", at = @At("HEAD"), argsOnly = true)
-    private Overlay dq$overlay(Overlay overlay) {
+    private Overlay fi$overlay(Overlay overlay) {
         return ImageEvents.wrap(overlay);
     }
 }

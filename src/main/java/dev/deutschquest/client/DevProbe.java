@@ -105,7 +105,7 @@ public final class DevProbe {
                 if (ticks >= 330 && (ticks - 330) % 50 == 0 && i < steps.length) {
                     String st = steps[i];
                     if (st.startsWith("cmd:")) {
-                        mc.player.connection.sendCommand(st.substring(4));
+                        mc.player.connection.sendCommand(st.substring(4).replace("@@", ";")); // "@@" stands for a semicolon, which separates the steps
                     } else if (st.startsWith("shot:")) {
                         Screenshot.grab(new File(rogueDir), st.substring(5) + ".png", mc.getMainRenderTarget(), c -> {});
                     } else if (st.startsWith("ans:") && mc.screen instanceof PanelScreen ps) {
@@ -143,6 +143,29 @@ public final class DevProbe {
                         var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(clickAt), net.minecraft.core.Direction.SOUTH, clickAt, false);
                         var res = mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
                         System.out.println("[dq-probe] right-click on " + clickAt + " -> " + res);
+                    } else if (st.startsWith("useentity:")) { // useentity:<type id>: right-click the nearest entity of that type, as a player would
+                        String want = st.substring(10);
+                        net.minecraft.world.entity.Entity best = null;
+                        for (var en : mc.level.entitiesForRendering()) {
+                            if (en == mc.player || !net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(en.getType()).toString().equals(want)) continue;
+                            if (best == null || en.distanceToSqr(mc.player) < best.distanceToSqr(mc.player)) best = en;
+                        }
+                        if (best == null) {
+                            System.out.println("[dq-probe] useentity: none of " + want + " near");
+                        } else {
+                            var res = mc.gameMode.interact(mc.player, best, net.minecraft.world.InteractionHand.MAIN_HAND);
+                            System.out.println("[dq-probe] right-click on " + want + " at " + best.blockPosition() + " -> " + res + " hp=" + mc.player.getHealth());
+                        }
+                    } else if (st.equals("toextract") && mc.getSingleplayerServer() != null) { // stand 7 blocks from the extraction stone and look at it
+                        var srv = mc.getSingleplayerServer();
+                        srv.execute(() -> {
+                            var run = dev.deutschquest.rogue.Missions.RUNS.get(mc.player.getUUID());
+                            var sp = srv.getPlayerList().getPlayer(mc.player.getUUID());
+                            if (run != null && run.extract != null && sp != null) {
+                                sp.teleportTo((net.minecraft.server.level.ServerLevel) sp.level(), run.extract.getX() + 8.5, run.extract.getY() + 1, run.extract.getZ() + 0.5, 90f, 10f);
+                                System.out.println("[dq-probe] at extraction " + run.extract);
+                            }
+                        });
                     } else if (st.equals("use")) {
                         mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
                     } else if (st.equals("fly")) { // creative flight, as a player double-tapping jump would start it

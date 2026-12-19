@@ -178,6 +178,20 @@ public final class Commands {
                     }
                     return 1;
                 })))
+                .then(literal("start").then(net.minecraft.commands.Commands.argument("structure", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
+                    // operator shortcut: leave for one chosen structure at once, e.g. "minecraft:village_plains" (testing)
+                    var site = dev.deutschquest.rogue.Vanilla.byId(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "structure").trim());
+                    if (site == null) {
+                        ctx.getSource().sendFailure(Component.literal("Keine solche Struktur (zum Beispiel minecraft:village_plains)."));
+                        return 0;
+                    }
+                    String err = dev.deutschquest.rogue.Missions.start(player(ctx), new dev.deutschquest.rogue.Missions.Offer(site.id(), site.title(), dev.deutschquest.rogue.Missions.Type.LOOT, site.tier(), "minecraft"));
+                    if (err != null) {
+                        ctx.getSource().sendFailure(Component.literal(err));
+                        return 0;
+                    }
+                    return 1;
+                })))
                 .then(literal("loading").executes(ctx -> {
                     dev.deutschquest.rogue.Arrival.atLogin(player(ctx), () -> { });
                     return 1;
@@ -209,11 +223,6 @@ public final class Commands {
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     d.of(player(ctx).getUUID()).coins = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "n");
                     d.setDirty();
-                    return 1;
-                })))
-                .then(literal("give").then(net.minecraft.commands.Commands.argument("wissen", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100000)).executes(ctx -> {
-                    var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
-                    d.of(player(ctx).getUUID()).wissen += com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wissen");
                     return 1;
                 }))));
         dispatcher.register(literal("unscrew").executes(ctx -> unscrew(player(ctx))));

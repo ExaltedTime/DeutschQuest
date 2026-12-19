@@ -10,7 +10,7 @@ JUnit 5, plain Java only (no Minecraft bootstrap). About 100 tests in `src/test/
 |---|---|
 | `campaign/` | the lead graph, families, rewards, recovery ledger (`CampaignModelTest`, `CampaignT23Test`) |
 | `rogue/` | data and rules (`RogueDataTest`, `RogueRulesTest`), campaign data files (`CampaignDataTest`), the gallery packer, the shipped data files (`RogueFilesTest`: enchantments, missions, threats, barter) |
-| `client/` | image fitting for any resolution (`ImageFitTest`), panel and button layout maths, the book style |
+| `client/` | panel and button layout maths, the book style |
 | `worldgen/` | `LedgerTest`: piece-level overlap, vertical axis, margin, add/remove/replace, tier threshold |
 | `perf/` | `MixinOverlapTest` (jars generated with ASM), `OptimizationCheckTest`, `MemoryWatchTest` |
 | root | `BestiaryFilesTest`, `NotebookCodecTest`, `EventHandlerNamesTest` (no two `@SubscribeEvent` handlers may share class name, method and event type) |
@@ -42,7 +42,8 @@ or a GPU extension may have to be moved out of `mods/` for such a run.
 
 * The mod loads alone and with a large modpack; the structure guard, the memory report and the optimisation check run at start.
 * The camp, the expeditions, the research and the bestiary through the in-game self-test and screenshots (software rendering, 1280×720).
-* The image folder with different resolutions and aspect ratios: `ImageFitTest` and screenshots of the title screen.
+* The picture folder (now the separate mod Folder Images; its own `ImageFitTest` runs with `./gradlew -p folderimages test`) and screenshots of the title and loading screens.
+* The extraction beam (screenshot from a headless client) and the loading screen before and after an expedition.
 
 ## Not verified
 

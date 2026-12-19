@@ -59,10 +59,10 @@ public final class RogueUi {
         }
         Component fresh0 = fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu");
         Panel.Builder pb = Panel.of(Component.literal("Forschung"))
-                .sub(Ui.aqua("Wissen " + r.wissen + "  ·  " + r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
-                .text(Ui.gray("Hier bereitest du dich vor und wertest aus, was du erlebt hast. Forschung kostet Erfahrung und Zeit; unterwegs stört dich nichts davon. Die Aufträge selbst hängen am Kartentisch daneben."))
+                .sub(Ui.aqua(r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
+                .text(Ui.gray("Forschung hat zwei Zwecke. Einsatzaufklärung macht den nächsten Auftrag leichter (Kompass, Vorratskiste, leuchtendes Ziel). Verzauberungen erforschen zeigt Name und Wirkung der Verzauberungen, die du von Expeditionen mitbringst; unerforscht sind sie nur Glyphen, wirken aber trotzdem. Beides kostet Erfahrung und Zeit, nichts davon unterwegs. Die Aufträge selbst hängen am Kartentisch daneben."))
                 .card(Ui.icon(Items.FILLED_MAP), Ui.white("Einsatzaufklärung"), Ui.aqua("Akten"),
-                        Ui.gray("Werte die Akte zu einem Ziel aus. Jede Stufe kostet Erfahrungslevel und verrät mehr über den Einsatz; ohne gehst du eben mit weniger Wissen los."))
+                        Ui.gray("Werte die Akte zu einem Ziel aus. Jede Stufe kostet Erfahrungslevel und verrät mehr über den Einsatz; ohne gehst du eben mit weniger Information los."))
                 .card(Ui.icon(Items.WRITABLE_BOOK), Ui.white("Journal"), Ui.aqua("Lager"),
                         Ui.gray("Was dir fürs Ausbauen noch fehlt, wer im Lager lebt und was du über die Ziele weißt."))
                 .card(Ui.icon(Items.ANVIL), Ui.white("Werkstätten"), Ui.aqua("Lager"),
@@ -95,7 +95,7 @@ public final class RogueUi {
         RogueData.Rec r = d.of(p.getUUID());
         List<Missions.Offer> offers = Missions.offers(p.server, d);
         Panel.Builder b = Panel.of(Component.literal("Einsatzaufklärung"))
-                .sub(Ui.aqua("Stufe 1: Kompass  ·  2: Vorratskiste am Rückholstein  ·  3: Ziel leuchtet, mehr Wissen"))
+                .sub(Ui.aqua("Stufe 1: Kompass  ·  2: Vorratskiste am Rückholstein  ·  3: Ziel leuchtet, Erfahrungsfläschchen als Zusatzbeute"))
                 .text(Ui.gray("Wähle eines der Ziele, die an der Einsatztafel hängen, lies seine Akte. Jede Stufe kostet Erfahrungslevel (2, 3, 4)."));
         for (Missions.Offer o : offers) {
             int lv = r.intel.getOrDefault(o.site(), 0);
@@ -136,7 +136,7 @@ public final class RogueUi {
         RogueData.Rec r = d.of(p.getUUID());
         List<Missions.Offer> offers = Missions.offers(p.server, d);
         Panel.Builder b = Panel.of(Component.literal("Einsatztafel"))
-                .sub(Ui.aqua("Lagerstufe " + d.tier + "  ·  Wissen " + r.wissen));
+                .sub(Ui.aqua("Lagerstufe " + d.tier));
         if (offers.isEmpty()) {
             b.text(Ui.gray("Zurzeit hängt kein Auftrag aus."));
         } else {
@@ -246,10 +246,6 @@ public final class RogueUi {
             case 5 -> List.of(new Cost(Items.NETHERITE_INGOT, 4), new Cost(Items.DIAMOND, 32), new Cost(Items.EMERALD, 64));
             default -> List.of();
         };
-    }
-
-    static int wissenCost(int toTier) {
-        return 0; // the camp's tiers never ask for Wissen: German stays optional
     }
 
     /** One thing a camp tier brings: a picture, a name and what it does. */

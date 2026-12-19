@@ -6,6 +6,8 @@ judgements from reading how the game is built; they need a playthrough to confir
 
 ## A. Defects and contradictions (code)
 
+> **Update, 8.2.0:** A1 (Wissen) is resolved: Wissen is gone, and the library workshop now shortens research instead (C2 is moot). A3 is fixed for Wissen and the German study text. The rest still stands.
+
 1. **Wissen is a currency that buys nothing.** Expeditions pay it (`Missions`, `Campaign`, workshops raise it), the camp menus show it, but no code ever subtracts it or requires a minimum
    (`RogueUi.wissenCost` returns 0; a search for `wissen -=` and `wissen >=` finds nothing). Since 8.0.0 removed the German points it is only a score. Either it gets a use (see C) or it goes.
 2. **Camp tiers 4 and 5 cannot be reached outside test mode.** `RogueUi.openUpgrade` stops at tier 3 ("the vanilla campaign ends at tier 3"). Everything attached to them is therefore dead content for a
@@ -45,7 +47,7 @@ judgements from reading how the game is built; they need a playthrough to confir
 
 1. **A real balance pass with real runs.** Add a one-line log per finished run (structure, danger, camp tier, time, how it ended, what was carried) to a file; play ten runs; fix `threats.json` from the log.
    Everything else depends on this.
-2. **Give Wissen a job** (or delete it): e.g. a research slot, unlocking harder variants of a job ("Stufe II" of a structure with better pay), or the price of reading a dossier. Without a use it is noise.
+2. ~~**Give Wissen a job** (or delete it)~~ *(done in 8.2.0: deleted)*: e.g. a research slot, unlocking harder variants of a job ("Stufe II" of a structure with better pay), or the price of reading a dossier. Without a use it is noise.
 3. **Pay for risk.** Scale the reward with the danger actually faced (intel level 3 already ×1.5; add "no deaths of companions", "no detours", a time bonus) and tell the player before they go.
 4. **Open tiers 4 and 5**, or fold their goods into tiers 2 and 3. Tier 4 could simply be "after the Dragon", asking for materials only; it unlocks the second and third wolf and the big hall.
 5. **A goal line** on the screen (the next step of the campaign in one sentence; K or the lectern shows the long version), and a welcome menu that ends with "Geh zum Kartentisch und nimm den ersten Auftrag an".

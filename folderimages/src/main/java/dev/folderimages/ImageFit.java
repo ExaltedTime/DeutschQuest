@@ -1,4 +1,4 @@
-package dev.deutschquest.client;
+package dev.folderimages;
 
 import java.util.Locale;
 

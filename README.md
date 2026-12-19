@@ -7,7 +7,7 @@ A Minecraft **Forge 1.20.1** mod: a small roguelite for a modpack. You live in a
 * **A campaign** of leads and dossiers decides which structures are on offer, and tiers 1–3 lead from a village to the Ender Dragon.
 * **Enchantment research:** enchantments work from the start, but their names and descriptions are hidden until you research them: bring home a sample, spend experience levels and time, and for rare ones materials. A **catalogue** lists every enchantment of the installed mods.
 * **A bestiary** (key **K**) fills as you see and defeat creatures of any mod.
-* **Your own pictures** for the loading, title and menu screens, from a folder, whatever the file names ([docs/IMAGES.md](docs/IMAGES.md)).
+* **Your own pictures** for the loading, title and menu screens, from a folder, whatever the file names: the separate small mod Folder Images (`folderimages-1.0.0.jar`, optional; [docs/IMAGES.md](docs/IMAGES.md)).
 
 The mod makes no network calls and has no AI or voice features. Players never need a command.
 
@@ -35,7 +35,7 @@ The mod makes no network calls and has no AI or voice features. Players never ne
 | [docs/CAMPAIGN.md](docs/CAMPAIGN.md) | The lead system: families, flags, tiers 1–3 |
 | [docs/ENCHANTMENTS.md](docs/ENCHANTMENTS.md) | The effects of the enchantments of the pack (reference catalogue) |
 | [docs/BOOKS.md](docs/BOOKS.md) | Enchanted-book art |
-| [docs/IMAGES.md](docs/IMAGES.md) | Your own pictures for the loading, title, menu and world-loading screens |
+| [docs/IMAGES.md](docs/IMAGES.md) | Your own pictures (the separate mod Folder Images) for the loading, title, menu and world-loading screens |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `settings.toml`, key bindings, commands |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | Waystones, the structure guard, No Structure Overlap |
 | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | What the "90% memory usage" message means and what to change |

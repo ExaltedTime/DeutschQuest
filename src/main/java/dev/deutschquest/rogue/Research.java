@@ -173,7 +173,7 @@ public final class Research {
             Cost c = cost(id);
             boolean sample = sampleAt(p, id) != null;
             b.card(new ItemStack(it == null ? Items.ENCHANTED_BOOK : it), glyphs(), sample ? Ui.green("Probe da") : Ui.yellow("Probe fehlt"),
-                    Ui.gray(c.levels() + " Level  ·  " + time(c.ticks()) + (c.needs().isEmpty() ? "" : "  ·  Material")),
+                    Ui.gray(c.levels() + " Level  ·  " + time(ticks(d, c)) + (c.needs().isEmpty() ? "" : "  ·  Material")),
                     Ui.gray("Gesehen auf: ").copy().append(Component.translatable(item == null ? "item.minecraft.air" : item).withStyle(ChatFormatting.GRAY)));
         }
         if (ids.isEmpty() && !active) {
@@ -210,6 +210,11 @@ public final class Research {
         detail(p, d, id);
     }
 
+    /** The time a project really takes in this camp: the library (a workshop) shortens it. */
+    static int ticks(RogueData d, Cost c) {
+        return Math.max(20, (int) Math.round(c.ticks() * Facilities.researchTimeFactor(d)));
+    }
+
     /** One line for the catalogue: what researching this enchantment costs. */
     static String costLine(String id) {
         Cost c = cost(id);
@@ -238,7 +243,7 @@ public final class Research {
                 missing.add(new ItemStack(n.item()).getHoverName().getString());
             }
         }
-        b.text(Ui.gray("Dauer: " + (free() ? time(100) + " (Testmodus)" : time(c.ticks())) + ". Die Probe bleibt dir; Level und Material werden verbraucht, sobald du beginnst."));
+        b.text(Ui.gray("Dauer: " + (free() ? time(100) + " (Testmodus)" : time(ticks(d, c))) + ". Die Probe bleibt dir; Level und Material werden verbraucht, sobald du beginnst."));
         if (!r.researching.isEmpty()) {
             b.text(Ui.yellow("Es läuft schon eine Forschung. Warte, bis sie fertig ist."));
         }
@@ -290,11 +295,11 @@ public final class Research {
             }
         }
         r.researching = id;
-        r.researchReady = p.server.overworld().getGameTime() + (free() ? 100 : c.ticks());
+        r.researchReady = p.server.overworld().getGameTime() + (free() ? 100 : ticks(d, c));
         d.setDirty();
         notified.remove(p.getUUID());
         Ui.result(p, Component.literal("Forschung begonnen").withStyle(ChatFormatting.GREEN),
-                List.of(Ui.white("Das Ergebnis liegt in " + time(free() ? 100 : c.ticks()) + " bereit. Du kannst unterdessen auf Expedition gehen.")), () -> open(p, d));
+                List.of(Ui.white("Das Ergebnis liegt in " + time(free() ? 100 : ticks(d, c)) + " bereit. Du kannst unterdessen auf Expedition gehen.")), () -> open(p, d));
     }
 
     /** The project is done: the enchantment is known from now on, with its true description. */

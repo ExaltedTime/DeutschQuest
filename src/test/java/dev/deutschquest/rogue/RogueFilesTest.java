@@ -68,7 +68,7 @@ class RogueFilesTest {
         d.stations.put("lager", new net.minecraft.core.BlockPos(-8, 65, 7));
         java.util.UUID id = java.util.UUID.randomUUID();
         RogueData.Rec r = d.players.computeIfAbsent(id, k -> new RogueData.Rec());
-        r.wissen = 77;
+        r.wins = 77;
         r.known.add("minecraft:mending");
         r.experienced.put("minecraft:sharpness", "item.minecraft.iron_sword");
         r.intel.put("minecraft:desert_pyramid", 2);
@@ -79,7 +79,7 @@ class RogueFilesTest {
         assertEquals(12, back.runCounter);
         assertEquals(new net.minecraft.core.BlockPos(-8, 65, 7), back.stations.get("lager"));
         RogueData.Rec b = back.players.get(id);
-        assertEquals(77, b.wissen);
+        assertEquals(77, b.wins);
         assertTrue(b.known.contains("minecraft:mending"));
         assertEquals("item.minecraft.iron_sword", b.experienced.get("minecraft:sharpness"));
         assertEquals(2, b.intel.get("minecraft:desert_pyramid"));

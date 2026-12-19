@@ -1,5 +1,20 @@
 # Changelog
 
+## 8.2.0 – the picture code is its own mod, loading around expeditions, a beam at the extraction stone, no Wissen
+- **Folder Images is a separate mod now** (`folderimages-1.0.0.jar`, source in `folderimages/`, own Gradle build; client-only and optional). DeutschQuest works without it. **Set the folder again** in `config/folderimages-client.toml`
+  (`imageFolder`, `imageFit`); the old `[rogue]` settings are no longer read. DeutschQuest reaches it by reflection, so it has no dependency.
+- **Loading screen around expeditions:** the screen now shows before the arena is built ("Das Gelände entsteht"; building blocked the game for seconds with nothing on screen) and when you come back to camp ("Zurück ins Lager", "Beute wird eingelagert").
+  Any error while preparing closes it again.
+- **Extraction cue:** a beacon beam stands beside the Rückholstein (cyan while the job is open, green when the stone can be used), with a particle column where a roof hides the beam. While the channel runs: a closing ring, a progress bar and a rising note
+  each second. When it is interrupted: a red title with the reason, a shattering sound, a red burst and a red beam for three seconds, and a line in the chat.
+  **Bug fixed:** the countdown and the "abgebrochen" messages were never shown on expeditions, because the action bar is switched off in expedition dimensions. They are shown now. The beam blocks are protected like the stone.
+- **Wissen is removed** (it bought nothing). Nothing pays or shows it; old saves keep a harmless unused value. The library workshop now shortens research (×0.75, ×0.5). `docs/ROGUELITE.md` has a new section "What research is for"; the research panel says it, too.
+  `/deutsch rogue give` is gone; `/deutsch rogue start <structure>` is new (operators, testing).
+- **Villager in a bed:** checked in a real client in the camp and in an expedition village, with a sleeping villager and a right click: nothing in DeutschQuest hurts the player (the only things a click on a villager does are the trader, the kennel, the stalls and the rescue of a captive).
+  In both tests the player stayed at full health. If it still happens, it comes from another mod in the pack. Please send the death message and the item in your hand.
+- Dev rig: probe steps `useentity:<type>` and `toextract`; `@@` stands for a semicolon in `cmd:` steps.
+- Checked: unit tests (97 in DeutschQuest, 5 in Folder Images), self-test 163/0 (with the beam check), screenshots of the loading screen and the beam.
+
 ## 8.1.0 – a loading screen, a camp you can change, a new picture every time
 - **Loading screen:** at a login and at the start of an expedition a screen covers the game (the loading picture from the image folder if there is one, a bar, a line saying what is going on)
   while the camp is checked, other mods' handbooks are taken out of the inventory and the next menu is prepared. It goes away when everything is ready, and only then do the welcome menu and the

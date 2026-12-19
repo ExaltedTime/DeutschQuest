@@ -10,7 +10,7 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 2. **The client part is optional.** A vanilla-protocol client can join: every panel has a chat fallback (`/deutsch wahl N`). The network channel accepts any remote version.
 3. **Data, not code.** Missions, threats, the barter table and the enchantment catalogue are data files; Java loads and indexes them.
 4. **Optional everything.** Waystones/Balm are compile-only dependencies, touched only when present.
-5. **Pure logic stays pure.** `campaign/*`, `ImageFit`, `PanelMath`, `NotebookCodec`, `Ledger` contain no game state, so they are unit-tested.
+5. **Pure logic stays pure.** `campaign/*`, `PanelMath`, `NotebookCodec`, `Ledger` contain no game state, so they are unit-tested.
 
 ## Startup order
 
@@ -18,7 +18,7 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 |---|---|---|
 | Mod construction | `DeutschQuest()` | Registers the items (`coin`, `blueprint`), the arena chunk generator, the loot-modifier codec, and the handler objects `Events`, `RogueEvents`, `Abilities`, `StorageLock`, `StructureGuard.Events` |
 | `FMLCommonSetupEvent` | `DeutschQuest.setup` | `Settings.load`, `Migration.retireQuestBook`, `WaystonesCompat.init` (only with Waystones and Balm), structure guard and diagnostics setup, `Net.register` |
-| `FMLClientSetupEvent` | `DeutschQuestClient.ModBus` | Key binding, packet handlers for panels, chest, notebook and coin HUD, image folder |
+| `FMLClientSetupEvent` | `DeutschQuestClient.ModBus` | Key binding, packet handlers for panels, chest, notebook and coin HUD, the bridge to Folder Images (`Pictures.init`) |
 | `RegisterCommandsEvent` | `DeutschQuest.onCommands` | `Commands.register`; test commands if `-Ddq.test` is set |
 | `ServerStartedEvent` | `DeutschQuest.onStarted` | `Bestiary.init` and, in test mode, the memory census |
 
@@ -34,8 +34,8 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 | `worldgen` | The structure guard: `StructureGuard` (piece-level overlap check per dimension), `Ledger` (kept boxes), `Tiers` (rarity tiers from the placements) |
 | `perf` | Diagnostics: `OptimizationCheck`, `MixinOverlap` (reads mod jars and reports overlapping mixins), `MemoryWatch` |
 | `compat` | `WaystonesCompat` (blocks teleports on expeditions) |
-| `mixin` | `ChunkGeneratorMixin` (the guard hook), `MinecraftMixin` (image folder), two accessors |
-| `client` | Screens (`PanelScreen`, `NotebookScreen`, `CampChestScreen`, `DqTitleScreen`), the image folder (`ImageSlots`, `ImageFit`, `ImageEvents`), `DevProbe` (rig driver, only with a system property) |
+| `mixin` | `ChunkGeneratorMixin` (the guard hook), two accessors |
+| `client` | Screens (`PanelScreen`, `NotebookScreen`, `CampChestScreen`, `DqTitleScreen`), `LoadingScreen`, `Pictures` (reaches the mod Folder Images by reflection; without it nothing is drawn), `DevProbe` (rig driver, only with a system property) |
 
 ## The `rogue` package
 
@@ -70,11 +70,24 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 
 ## The loading screen
 
-`rogue/Arrival` keeps one job per player. `atLogin` (about 3 s) and `atDeparture` (about 2.5 s, when an expedition starts) send `Net.Loading` packets; the client opens `client/LoadingScreen`
-(not pausing, so the server keeps working; the picture of the `loading` slot of the image folder behind a dark veil, a bar, one line of text). While a job runs the player cannot be hurt
+`rogue/Arrival` keeps one job per player. `atLogin` (about 3 s), `atDeparture` (about 2.5 s, when an expedition starts) and `atReturn` (about 1.5 s, back in the camp) send `Net.Loading` packets; the client opens `client/LoadingScreen`
+(not pausing, so the server keeps working; the picture of the `loading` slot of Folder Images, if installed, behind a dark veil, a bar, one line of text). While a job runs the player cannot be hurt
 (`RogueEvents.safe`). Each tick `Arrival.tick` moves the bar; at the second step it takes other mods' handbooks out of the inventory (`Gifts.strip`); when the minimum time is over and
 the chunk under the player is loaded (or after 15 s at the latest) it sends the closing packet and runs the follow-up (the welcome menu, the briefing). The client closes the screen by itself
 after 20 s without news. Without the client part (a vanilla client) nothing is sent and the follow-up runs at once.
+
+Before an expedition is built, `Missions.start` sends the first loading packet ("Das Gelände entsteht") and only then does the heavy part (the arena, the boss and the region set-up), which blocks the server thread for seconds;
+every error path closes the screen again. `atDeparture` takes over after the teleport.
+
+## The extraction cue
+
+`rogue/ExtractionFx` owns what the player sees and hears at the Rückholstein: a beacon on an iron base two blocks beside the stone with a stained-glass pane above it (cyan while the job is open, green when it is done,
+red for 3 s after an interruption), a particle column for places where a roof closes the beam, a closing ring and a rising note while the channel runs, and a red title with the reason when it breaks.
+The countdown goes through `actionbarAlways`: `Msg.actionbar` is silent in expedition dimensions, which is why the countdown and "abgebrochen" were never visible before 8.2.0. The beam blocks are protected like the stone (`Missions.isExtractionBlock`).
+
+## The separate mod Folder Images
+
+`folderimages/` is a second Gradle project (mod id `folderimages`, package `dev.folderimages`): `Config`, `ImageSlots`, `ImageFit`, `ImageEvents`, `Images` (the public calls) and `MinecraftMixin`. DeutschQuest does not depend on it.
 
 ## Persistence
 

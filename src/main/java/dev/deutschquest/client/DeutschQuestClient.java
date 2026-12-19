@@ -45,6 +45,7 @@ public final class DeutschQuestClient {
             };
             Net.clientCoins = c -> CoinsHud.coins = c;
             Net.clientLoading = LoadingScreen::news;
+            Pictures.init();
         }
 
         @SubscribeEvent

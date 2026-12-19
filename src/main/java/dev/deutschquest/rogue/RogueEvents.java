@@ -395,6 +395,7 @@ public final class RogueEvents {
             Arrival.tick(e.getServer());
             Dims.enforce(e.getServer()); // every tick: the wall must hold the moment something carries a player past it
             Objectives.tick(e.getServer(), tick);
+            ExtractionFx.tick(e.getServer(), tick);
             if (tick % 5 == 4) {
                 Labels.fit(e.getServer());
             }

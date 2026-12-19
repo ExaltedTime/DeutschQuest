@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 
 /**
  * The camp's workshops, built once the right survivor lives in the camp: the smithy (repairs gear), the alchemy lab (sells potions) and the enchanting library
- * (more Wissen from every successful expedition, and the shortcut to enchantment research). Each has two levels. Material comes from the hall; no German is asked.
+ * (a second research table that works faster, and the survey dossier). Each has two levels. Material comes from the hall; no German is asked.
  * Housing and the dimension station belong to later tiers and are not built yet.
  */
 final class Facilities {
@@ -227,8 +227,8 @@ final class Facilities {
             case STALL_GEAR -> "Ein Stand auf dem Marktplatz: Rüstung, Schilde, Armbrüste und Pfeile gegen Münzen.";
             case STALL_RARE -> "Ein Stand auf dem Marktplatz: Enderperlen, Diamanten, Blazestäbe und Seltenes gegen Münzen.";
             case HOUSING -> level <= 1 ? "Schlafplätze für Hilfskräfte: Der Zwinger hat einen Platz mehr." : "Noch ein Platz im Zwinger (nach dem ersten Wolf).";
-            case INSTITUTE -> "Vergleichende Analyse: Jede erfolgreiche Expedition bringt 3 Wissen mehr, und am Pult siehst du das Vermessungsdossier.";
-            default -> level <= 1 ? "Jede erfolgreiche Expedition bringt 2 Wissen mehr. Am Tisch erforschst du Verzauberungen." : "4 Wissen mehr pro erfolgreicher Expedition.";
+            case INSTITUTE -> "Am Pult siehst du das Vermessungsdossier: was fehlt, wer im Lager lebt, was du über die Ziele weißt.";
+            default -> level <= 1 ? "Ein zweiter Forschungstisch: Verzauberungen erforschst du hier ein Viertel schneller." : "Die Forschung dauert nur noch halb so lang.";
         };
     }
 
@@ -236,9 +236,13 @@ final class Facilities {
         return f.equals(INSTITUTE) || isStall(f) ? 1 : 2;
     }
 
-    /** Extra Wissen a successful expedition brings. */
-    static int wissenBonus(RogueData d) {
-        return 2 * d.campaign.level(LIBRARY) + 3 * d.campaign.level(INSTITUTE);
+    /** The share of its normal time a research project takes: the library makes it faster (level 1: three quarters, level 2: half). */
+    static double researchTimeFactor(RogueData d) {
+        return switch (d.campaign.level(LIBRARY)) {
+            case 0 -> 1.0;
+            case 1 -> 0.75;
+            default -> 0.5;
+        };
     }
 
     // ------------------------------------------------------------------ where they stand

@@ -11,6 +11,7 @@
 ```bash
 ./gradlew build            # jar in build/libs/
 ./gradlew compileJava      # fast check
+./gradlew -p folderimages build   # the separate mod Folder Images (folderimages/build/libs/)
 ```
 
 * `build/libs/deutschquest-<version>.jar` is the **reobfuscated** jar (SRG names) that you ship. `…-unobfuscated.jar` uses Mojang names and is only useful for inspection.

@@ -14,7 +14,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 
 /**
- * The test mode: free upgrades and purchases, nothing is lost on an expedition, every mission can be chosen, and a few shortcuts (more Wissen and Münzen, any
+ * The test mode: free upgrades and purchases, nothing is lost on an expedition, every mission can be chosen, and a few shortcuts (more Münzen, any
  * camp tier). It is not a setting: a world is a test world if and only if it was created in creative mode, and that is decided once, when the mod first meets
  * the world. A survival world never has it, and nothing in the game can turn it on there.
  */
@@ -90,7 +90,6 @@ public final class TestMode {
                 .text(Ui.gray("Zum Ausprobieren, ohne dafür zu arbeiten: Ausbau und Einkäufe zeigen ihre echten Preise, gehen aber auch ohne genug Mittel durch und kosten dann nichts; auf Expeditionen geht nichts verloren, und du kannst jeden Auftrag wählen. In einer Überlebenswelt gibt es das nicht."));
         b.card(Ui.icon(Items.ANVIL), Ui.white("Lagerstufe erhöhen"), Ui.aqua("Stufe " + d.tier + " von " + Camp.MAX_TIER), d.tier < Camp.MAX_TIER,
                         Ui.gray("Baut die nächste Stufe sofort, ohne Kosten. Das geht auch am Lagerfeuer."))
-                .card(Ui.icon(Items.EXPERIENCE_BOTTLE), Ui.white("+200 Wissen"), Ui.aqua("jetzt " + r.wissen), Ui.gray("Für Ausbau und Forschung."))
                 .card(Ui.coin(), Ui.white("+500 Münzen"), Component.literal("jetzt " + r.coins).withStyle(ChatFormatting.GOLD), Ui.gray("Beim Händler und im Lagerbuch zum Einkaufen."))
                 .card(Ui.icon(Items.FILLED_MAP), Ui.white("Alle Aufträge"), Ui.aqua(Missions.vanillaSites().size() + " Ziele"), Ui.gray("Jedes Ziel von Minecraft, nicht nur die drei, die aushängen."))
                 .card(Ui.icon(Items.BRICKS), Ui.white("Lager neu bauen"), Ui.yellow("Vorsicht"), Ui.gray("Reißt den Kern des Lagers ab und baut ihn neu, mit allen Stufen."))
@@ -109,24 +108,19 @@ public final class TestMode {
                     open(p, d);
                 }
                 case 1 -> {
-                    r.wissen += 200;
-                    d.setDirty();
-                    open(p, d);
-                }
-                case 2 -> {
                     r.coins += 500;
                     d.setDirty();
                     open(p, d);
                 }
-                case 3 -> RogueUi.openAllMissions(p, d);
-                case 4 -> {
+                case 2 -> RogueUi.openAllMissions(p, d);
+                case 3 -> {
                     d.campVersion = 0;
                     d.setDirty();
                     Camp.build(Camp.level(p.server), d);
                     open(p, d);
                 }
-                case 5 -> Gallery.menu(p, d);
-                case 6 -> RogueUi.openResearch(p, d);
+                case 4 -> Gallery.menu(p, d);
+                case 5 -> RogueUi.openResearch(p, d);
                 default -> { }
             }
         });

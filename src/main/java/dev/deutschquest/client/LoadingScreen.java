@@ -65,7 +65,7 @@ final class LoadingScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        if (!ImageSlots.draw(g, ImageSlots.LOADING, 1f)) {
+        if (!Pictures.draw(g, Pictures.LOADING, 1f)) {
             g.fill(0, 0, this.width, this.height, 0xFF0B0A12);
         }
         g.fillGradient(0, 0, this.width, this.height, 0xAA050510, 0xEE050510);
