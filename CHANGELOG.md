@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.4.0 – your own pictures; paintings removed
+- **Paintings removed** (7.2.0). The camp layout version is 11, so an existing camp is built once more on the next visit and the pictures that 7.2.0 hung up are taken down (the hall's goods are kept, as before). Mission structures no longer get paintings.
+- **Pictures from a folder:** `[rogue] imageFolder` points at a folder; files named `loading*`, `title*`, `menu*` and `world*` replace the loading overlay, the main menu background, the other menus outside a world and the world loading/saving screens. `imageFit` = `COVER` (default, crops from the middle), `CONTAIN` or `STRETCH` for any window size and shape. See `docs/IMAGES.md`. The long red Forge screen while the mods load is Forge's own early display and cannot be replaced by a mod; `loading*` covers the loading overlay (resource reloads, the last moment of start-up).
+- Checked: self-test 163/0 (it checks that a camp that had paintings loses them on the rebuild), unit tests 208/0 (`ImageFitTest`: cover/contain/stretch for many window shapes), and in a test client at 1200x400: the main menu picture, the world-loading picture, and the loading picture on a resource reload. Not looked at: the `menu*` picture, CONTAIN and STRETCH on screen, the start-up moment.
+- The title screen's enchantment tip no longer promises the German explanation.
+
 ## 7.3.0 – no language model, no voice recording
 - **Removed the whole language-model integration:** the Groq/OpenAI/Ollama gateway (`llm/`), its quota and pacing code, the secret handling (`groq.key`, `GROQ_API_KEY`), the in-game key screen, the "Sprachmodell (KI)" card, the Prüfstand, the "KI-Status" menu entry, the `[llm]` settings and the dev scripts that called Groq (`draft_structure_stories.py`, `model_review.py`). The mod no longer contains any network code.
 - **Removed voice recording:** the microphone button in the writing screen, the upload of clips, their transcription, the per-player consent and the `voiceUpload` setting. The two packets that carried them are gone (client and server must both be 7.3.0).

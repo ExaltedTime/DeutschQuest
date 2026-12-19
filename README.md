@@ -62,6 +62,7 @@ Players never need a command. The chat commands that exist (`/deutsch …`) are 
 | [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) | Why things are the way they are: decisions, dead ends, bugs found and fixed |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M6 from the development plan: status, decisions, open questions |
 | [docs/LEARNING_ENGINE.md](docs/LEARNING_ENGINE.md) | The adaptive skill model: mastery, scheduling, selection, dashboard, migration |
+| [docs/IMAGES.md](docs/IMAGES.md) | Your own pictures for the loading, title, menu and world-loading screens (`imageFolder`) |
 | [docs/INHABITANTS.md](docs/INHABITANTS.md) | The people of the ruins: roles, what they offer, how the ruins come alive, settings, test aid |
 | [docs/SCENARIOS.md](docs/SCENARIOS.md) | All scenarios, stages, judging, rewards, writing your own (data packs), live-test findings |
 | [docs/LANGUAGE_CHECKS.md](docs/LANGUAGE_CHECKS.md) | How the German is checked without a native speaker (LanguageTool, model review), results and limits |

@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  */
 public final class Camp {
     /** Which layout is built. A new number makes the camp rebuild itself once, on the next start. */
-    public static final int VERSION = 9;
+    public static final int VERSION = 11;
     public static final int CORE = 34;
     public static final int GROUND = 64;
     public static final BlockPos ORIGIN = new BlockPos(0, GROUND, 0);
@@ -204,11 +204,6 @@ public final class Camp {
             }
         }
         DeutschQuest.LOGGER.info("[rogue] {} fences, panes, walls and stairs given their shape", n);
-        Random rnd = new Random(d.hashCode() ^ 0x70A1);
-        for (BoundingBox b : BUILT) { // pictures on the inside walls
-            Paintings.clear(l, b);
-            Paintings.hang(l, b, 5, rnd);
-        }
         sweepDrops(l);
         dropSweeps = 20;
         Stash.flush(l.getServer(), d, null);
@@ -228,8 +223,12 @@ public final class Camp {
                 n++;
             }
         }
+        for (net.minecraft.world.entity.decoration.Painting old : l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Painting.class, core)) {
+            old.discard(); // the pictures that 7.2.0 hung up (entities load a little after their chunk, so the follow-up sweeps catch them too)
+            n++;
+        }
         if (n > 0) {
-            DeutschQuest.LOGGER.info("[rogue] {} stray items removed from the camp's core", n);
+            DeutschQuest.LOGGER.info("[rogue] {} stray items and paintings removed from the camp's core", n);
         }
         return n;
     }

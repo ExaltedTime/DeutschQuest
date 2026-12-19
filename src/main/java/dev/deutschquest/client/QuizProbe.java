@@ -127,6 +127,8 @@ public final class QuizProbe {
                         for (String k : st.substring(4).split(",")) {
                             mc.screen.keyPressed(Integer.parseInt(k.trim()), 0, 0);
                         }
+                    } else if (st.equals("reload")) { // like F3+T: the resource reload puts the loading overlay up again
+                        mc.reloadResourcePacks();
                     } else if (st.equals("close")) {
                         mc.setScreen(null);
                     } else if (st.startsWith("walk:")) {

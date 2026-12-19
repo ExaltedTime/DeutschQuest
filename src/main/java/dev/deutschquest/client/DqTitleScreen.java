@@ -38,7 +38,7 @@ public final class DqTitleScreen extends TitleScreen {
             "Je mehr du über ein Ziel weißt, desto besser die Belohnung.",
             "Verkauf beim Händler, was du nicht brauchst, und kauf, was fehlt.",
             "In der Lagerhalle liegt alles, was du sammelst. Neue Fässer stellst du einfach dazu.",
-            "Erkläre eine Verzauberung auf Deutsch, und sie gehört dir.",
+            "Erforsche eine Verzauberung am Forschungstisch, dann kannst du ihren Namen lesen.",
             "Ein Wort pro Tag, und nach einem Monat sprichst du anders."
     };
 
@@ -157,7 +157,9 @@ public final class DqTitleScreen extends TitleScreen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        panorama.render(pt, 1.0f);
+        if (!ImageSlots.draw(g, ImageSlots.TITLE, 1f)) {
+            panorama.render(pt, 1.0f);
+        }
         g.fillGradient(0, 0, this.width, this.height, 0x88050510, 0xDD050510);
         int cx = this.width / 2;
         // the name
