@@ -2,7 +2,7 @@
 
 **This is the living description of the mod.** It says what exists and how a player meets it. It is kept up to date with every release (rules in the last section). If this file and the code disagree, the code is right and this file has a bug: fix it.
 
-*Describes version **8.2.1** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-19.*
+*Describes version **8.3.0** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-20.*
 
 **Status marks** (honest about what was actually checked):
 
@@ -31,13 +31,14 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 | Feature | What the player sees | Status |
 | --- | --- | --- |
 | **Loading screen** | A dark screen with a bar and one line of text (and a picture from your folder if Folder Images is installed) covers the game at login, when an expedition is being built ("Das Gelände entsteht"), when you leave and when you come back to camp. The player cannot be hurt behind it; it closes by itself after 20 s without news. | ✔ |
-| **First login** | You arrive in the camp, get a small starter kit (stone tools, a bow, leather armour, bread, torches; the boots wait in the hall) and a welcome menu that explains the stations. The ordinary overworld stays untouched. | ◐ (the menu is a wall of text; see the audit) |
+| **First login** | You arrive in the camp and get a small starter kit (stone tools, a bow, leather armour, bread, torches; the boots wait in the hall). After the loading screen a short **opening film** plays: black bars slide in, the camera turns once around the camp, five lines of text come and go, the title closes it. Space, Enter or Esc skips it. Then the welcome menu explains the stations. The ordinary overworld stays untouched. `/deutsch intro` plays the film again. | ◐ (the menu is a wall of text; see the audit) |
+| **Voices for the film** | Each of the five lines can have a voice: a resource pack that defines the sound events `deutschquest:intro.line1` to `line5` in its `sounds.json` gets them played when the line appears. The mod ships no recordings (it cannot make any); without a pack the film has soft chimes only. | ○ (no recordings ship; the hook was not tried with a resource pack) |
 | **Panels** | Every menu is one design: dark panel, gold rule, cards, buttons; keys 1–9, arrows, Enter, mouse wheel; Esc closes all of them. A single-player game pauses while one is open. | ✔ |
 | **Coins HUD** | Your Münzen in the top right corner. | ✔ |
 | **Floating captions** | Every building and station has its name floating over it; it shrinks only when you are very close. | ✔ |
-| **Own main menu** | DeutschQuest's title screen instead of vanilla's (setting `customTitleScreen`). | ◐ |
+| **Own main menu** | DeutschQuest's title screen instead of vanilla's (setting `customTitleScreen`): the game's panorama (or a picture) under a dark veil, the name in gold and white with a breathing glow behind it, embers rising through the screen, a band of light passing over the name, a compass and a book beside it, flat buttons with a gold edge, a way back into the last world, and a tip. | ◐ |
 | **German by default** | The first start switches the game language to German once (client setting `defaultGerman`). All texts are German; there is no English text (see the audit). | ◐ |
-| **Keys** | **K** opens the bestiary (also a button in the inventory screen; `notebookButton`: auto, corner or hidden). No other keys, no player commands. | ✔ |
+| **Keys** | **K** opens the bestiary (also a button in the inventory screen; `notebookButton`: auto, corner or hidden). **J** opens the journal (in the camp and on an expedition). No player commands. | ◐ |
 | **Folder Images** (separate mod) | Random pictures from your folder on the loading overlay, the main menu, other menus and the world loading screens; a new picture every visit; any window size. See [IMAGES.md](IMAGES.md). | ✔ |
 
 ### 2.2 The camp
@@ -65,6 +66,7 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 | **Terminal tiers** | Tier 1 storage terminal, tier 3 crafting terminal. | ◐ |
 | **Recipes locked** | The crafting recipes for Tom's wireless/crafting terminals and Sophisticated Storage's tier and stack upgrades are removed (`lockStorageRecipes`), so the progression cannot be skipped. | ◐ |
 | **Equipment room** (smithing table, upper floor) | A chest window whose slots are your **loadout**: what you put in goes on the next expedition and can be lost. Slots by tier: 9, 14, 18, 27, 36; locked slots are shown hatched. | ✔ |
+| **Loadout memory** | The loadout you leave with is remembered. When you come home (success, or abort at the stone) whatever of it you still carry goes back into **the same loadout slots**, worn gear included, so you need not put it in again; only the rest goes to the hall. Items count as the same despite wear; a used-up stack comes back as far as anything is left. Death loses it as before. The journal shows what you last went with. | ◐ (the return into the slots is checked by the self-test with the old start path; the map's lead path, stacks and wear were not run) |
 | **Swap on departure** | When you leave, your own inventory is stored safely and replaced by the loadout; on return it is handed back. | ✔ |
 
 ### 2.4 Money and trade
@@ -80,10 +82,10 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 
 | Feature | What it does | Status |
 | --- | --- | --- |
-| **Map of leads** (cartography table) | Not a list of structures but leads: a *family* (e.g. "Die verstreuten Höfe") with a *variant* (occupied village, evacuation, abandoned village) and a seed. You always have at least one lead. Aborting keeps the lead; success and death use it up. | ◐ |
+| **Map of leads** (cartography table) | The mission-select screen. A **route map** sits above the list: one place for every lead you can follow (click it), every hint at something the camp is not ready for (veiled), and every kind of expedition you have done (ticked), in a column for each camp tier (1 Lager, 2 Siedlung, 3 Operationen), ringed green (Oberwelt), red (Nether) or violet (Ende), with dashed lines wherever finishing one can reveal the next. Below the map, the same leads as cards with intel stars. A lead is a *family* (e.g. "Die verstreuten Höfe") with a *variant* and a seed; you always have at least one. Aborting keeps the lead; success and death use it up. | ◐ (seen in a screenshot of a tier-5 test camp: columns, rings, dashed line, wrapped names; clicking a place and the lead path in a live mission were not run) |
 | **Start** | A new campaign begins with two safe exploration leads (a forest, plus plains or coast). | ◐ |
 | **Chains** | Finishing a lead can unlock others with a clue ("Ein Bewohner beschreibt Plünderer ..."): village -> outpost / mine / witch hut, outpost -> mansion, and so on. About 40 families; optional rare *anomalies*. | ◐ |
-| **Journal** | What you still miss for the next tier, who lives in the camp, the clues you found. Opens at the lectern ("Journal") or the institute. | ◐ |
+| **Journal** (**J**, or the button on the map) | Works in the camp and on an expedition. Shows what you are doing now (on an expedition: every job with its progress, optional ones marked), what the camp still needs for its next tier, and what you last went out with. Three books behind it: the **Einsatzbuch** (every expedition so far: which family and variant, what came of it, the run number), the **Hinweise** (clues you carry, sorted newest first, with how sure they are) and the **Lager** (who lives in the camp, which workshops stand). | ◐ (the camp view was seen in a screenshot; the view during an expedition and the Einsatzbuch/Hinweise/Lager pages were not) |
 | **Flags and gates** | Tier 2 needs contact with survivors, a stand against the raiders (security), and the physical settlement blueprint (used up), plus 32 iron, 64 logs, 16 stone. Tier 3 needs the Nether room, a first Nether extraction, the survey core and two different major operations, plus materials. The Dragon family needs the End room. The game never leaves you without a lead and always keeps a route to every missing flag. | ◐ (the graph is unit-tested with hundreds of random playthroughs; the in-game gate screens are not) |
 | **Vanilla complete** | Dragon down and the dossier of all three realms assembled; the journal shows the closing report. This is the end of the campaign. | ○ |
 | **Residents** | Captives you rescue on expeditions move into the camp with a role: trader, animal handler, smith, alchemist, scholar. Workshops and the Händler need their person. | ◐ |
@@ -121,14 +123,15 @@ All workshops are built at the research lectern's "Werkstätten" card once a **p
 | **The 33 structures** | Villages (5), igloo, swamp hut, ocean ruins, shipwrecks, buried treasure, ruined portals (tier 1); pyramids, outpost, mineshafts, trail ruins (2); mansion, monument, stronghold, ancient city, fortress, bastion, ... up to the End city (see ROGUELITE.md). | ✔ |
 | **Briefing** | Story of the job, the objectives, what you know (by intel), the compass, the death warning. | ✔ |
 | **Compass** | Every expedition gives a compass to the target; when the required jobs are done it points to the Rückholstein. | ✔ |
-| **Objectives** | Open placed loot chests; free captives (they follow you and are escorted); kill a marked hunt target; recover or investigate tagged items; defend something; evidence that must reach the stone. Required and optional ones are listed. | ◐ |
+| **Objectives** | Open the structure's **own containers** (chests, barrels) a job names; free captives (they follow you and are escorted); kill a marked hunt target; recover or investigate tagged items; defend something; evidence that must reach the stone. Required and optional ones are listed. **The mod never adds a chest to a structure**: marked items are hidden among the structure's own loot, and a structure with no container left gets the item lying on the floor, glowing and unburnable; a job that asks for more containers than exist asks only for those that do. A data file can ask for a chest of our own with `@own`. | ◐ |
 | **Guards and wild groups** | Every structure has its guards inside and wild groups outside, from an editable table (`config/deutschquest/threats.json`) with health/damage factors, effects, attributes, equipment, drops and abilities (summon, defend, alert, ambush, enrage, onhit, aura). Nothing else hostile spawns. **The numbers are a first guess.** | ✔ (the mechanics); ○ (the balance) |
 | **Boss arenas** | The Dragon on a vanilla-style island with ten pillars and crystals; the Wither on a blackstone platform in the Nether arena. | ○ |
 | **Extraction** | Right-click the **Rückholstein** where you landed. Once the required jobs are done, a **4-second channel** starts: a ring of light closes in, a bar fills, a note rises each second. **Moving or taking damage interrupts it**: red title with the reason, shattering sound, red burst, a red beam for 3 seconds, a line in the chat. | ✔ (the beam, the code path); ○ (the channel cues in play) |
 | **Beam of light** | A beacon on an iron base beside the stone: cyan while the job is open, green when the stone can be used, red after an interruption. A particle column stands where a roof hides the beam. The blocks cannot be broken. | ✔ |
 | **Success** | Everything you carry (surviving loadout and loot) goes into the hall; reward items are added; your own gear is handed back; the campaign advances (flags, residents, new leads, clues). An **abort** at the stone returns everything without reward. | ✔ |
-| **Death** | What you took along or found is gone; your own gear and the hall are untouched; you wake in the camp. The loss is recorded and a **recovery lead** appears: a run where each lost stack is hidden once in a chest or a guard's hand; failed attempts make the guards stronger. | ◐ (the loss and the return are checked; the recovery run is not) |
+| **Death** | What you took along or found is gone; your own gear and the hall are untouched; you wake in the camp. The loss is recorded and a **recovery lead** appears: a run where each lost stack is hidden once in one of the structure's own containers or in a guard's hand (on the floor if there is no container); failed attempts make the guards stronger. | ◐ (the loss and the return are checked; the recovery run is not) |
 | **Waystones** | Teleport normally in the camp, blocked on expeditions. | ◐ |
+| **Mowzie's Mobs: Earthrend Gauntlet** | A boulder thrown with the gauntlet normally explodes after 60 ticks in mid-air (its death timer). With Mowzie's Mobs installed it now flies until it hits a block or a creature, or until its chunk unloads (setting `compat.mowzieGauntletFix`). It still explodes if the thrower is gone. Found by class name, no dependency. | ○ (the cause was read from the mod's code; not yet thrown in a game) |
 
 ### 2.9 Side services of the mod
 
@@ -144,43 +147,111 @@ All workshops are built at the research lectern's "Werkstätten" card once a **p
 | Feature | What it does |
 | --- | --- |
 | **Test mode** | Only in a world that was **created in Creative mode** (decided once; a survival world cannot get it). Everything is free and fast, you can pick any of the 33 structures with either job type ("Alle Aufträge"), nothing is lost on death, and a **Rückruf** (echo shard) brings you home at once. |
-| **Commands** (operators; there are no player commands) | `/deutsch rogue camp`, `tier <1-5>`, `rebuild`, `coins <n>`, `start <structure>`, `endrun`, `probe <structure>`, `ui <...>`, `test`, `loading` (shows the loading screen); with `-Ddq.test=true` also `selftest`, `trial`, `lab`, `wall`, `gallery`. |
+| **Commands** (operators; there are no player commands) | `/deutsch rogue camp`, `tier <1-5>`, `rebuild`, `coins <n>`, `start <structure>`, `endrun`, `probe <structure>`, `ui <...>` (board, journal, research, upgrade, shop, hall, test, enchants, armory, kennel, missions), `test`, `loading` (shows the loading screen); with `-Ddq.test=true` also `selftest`, `trial`, `lab`, `wall`, `gallery`. `/deutsch intro` (everyone) plays the opening film. |
 | **Settings** | `config/deutschquest/settings.toml` (editable in game with the Configured mod); the client picture settings live in `config/folderimages-client.toml`. See CONFIGURATION.md. |
 
 ---
 
 ## 3. An ideal playthrough
 
-What a player who plays well would do. Times are guesses; the order is what matters. Nothing here was played end to end.
+The game is the **mission**. The camp exists to send you out, to keep what you bring back and to grow because of it, so an ideal playthrough is mostly a list of missions with short stops in the camp between them. Section 3.1 is the loop you repeat every time; 3.2 says what a mission can ask of you; 3.3 is the campaign mission by mission; 3.4 is what to do in the camp between two missions.
 
-**Phase 0 – Arrival (first 10 minutes)**
-1. Log in. The loading screen runs, you stand on the plaza of the camp with the starter kit; read the welcome menu.
-2. Walk the camp: the **Einsatzzentrale** (north), the **Lagerhalle** (south-east), the campfire in the middle. Read the captions.
-3. In the hall's **equipment room** (upstairs, smithing table), put your best gear into the loadout (9 slots at tier 1). Keep your boots in mind: they wait in the hall.
+*Nobody has played all of this end to end. Times are guesses; the order is what matters.*
 
-**Phase 1 – Tier 1: first expeditions**
-4. At the **cartography table** open the map: two exploration leads (a forest, plus plains or coast). Pick the forest. Optionally, first at the **lectern**, evaluate its file for one level of intel (2 levels).
-5. Leave. Walk to the marked place, finish the jobs, return to the **Rückholstein**, stand still for four seconds. Loot lands in the hall, the exploration may unlock a **village** lead.
-6. Do the village (occupied village: free a captive and bring him home, contact and security flags). The rescued villager moves in as a resident, perhaps the **trader**.
-7. Sell loot to the **Händler** (once the trader lives here and the camp is tier 2), buy a first barrel upgrade at the **Lagerbuch**.
-8. Do the **outpost** (security, and the settlement blueprint if you still lack it), maybe the **mine** (a smith) or the **witch hut** (an alchemy clue and a possible alchemist).
-9. Bring home an enchanted item from a run. At the lectern **research** it (sample + levels + time) while you are away on the next run.
+### 3.1 One mission, start to finish
 
-**Phase 2 – Tier 2: a larger camp**
-10. When the journal says contact, security and blueprint are in hand, gather 32 iron, 64 logs and 16 stone in the hall and **upgrade at the campfire**. The wall rises; you get 14 loadout slots and copper barrels.
-11. Build workshops from plans the expeditions bring: smithy first (repairs), then the library (faster research), then the alchemy lab.
-12. New leads appear: border patrol, convoy, occupied village, mansion, archaeology and excavation, the sea (sunken archives, lost fleet, monument). Do several different **major operations** (fort outpost, mansion, excavation, monument) for the survey core. Do the **portal** lead for the portal component.
-13. Build the **dimension station level 1** (the Nether room). Nether exploration leads appear; do one for the first Nether extraction, then fortress and bastion.
+| # | Stage | What you do | What the game does |
+| --- | --- | --- | --- |
+| 1 | **Prepare** (camp) | Press **J** and read the journal: what the camp still needs, what you did last. In the hall's equipment room put the gear you want to risk into the **loadout** slots. | Your last loadout is shown in the journal. What you brought home last time is already back in its slots. |
+| 2 | **Choose** (cartography table) | Open the **map**. Each place is a lead; click one (or pick its card). Grey, veiled places are things the camp is not ready for; ticked ones are done. | The map links places that lead to each other with dashed lines and sorts them into columns by camp tier. |
+| 3 | **Brief** | Read the dossier: the story, the plan, how much is known (stars), how many items you take. Optionally evaluate the file at the research lectern first (costs levels, reveals enemies, ground, loot, risk). Press **Aufbrechen**. | The compass is always included, the file is never needed. |
+| 4 | **Depart** | Wait for the loading screen. | The land is built; you stand at the **Rückholstein**, a beam of light beside it, with a few seconds of protection. Your own inventory is stored safely; you carry the loadout only. |
+| 5 | **Work** | Follow the compass to the structure. Open its containers, free captives, kill the marked target, carry marked items. Press **J** to see the job list with progress. | Guards sit in the structure, wild groups wander outside. **Containers are the structure's own; the mod never adds a chest.** |
+| 6 | **Return** | When the required jobs are done the compass turns to the stone. Right-click it and **stand still for four seconds**. Take the optional jobs on the way if you can. | Moving or taking damage breaks the channel: red cue, red beam, try again. |
+| 7 | **Home** | Read the result screen. | Loot and surviving gear go into the hall. What you went out with and still have returns to the **loadout slots**. Rewards, flags, residents, clues and new leads are added. |
+| 8 | **If it goes wrong** | Dying loses everything you carried. Aborting at the stone keeps it but pays nothing. | A death makes a **recovery lead**: the lost items lie in the structure's own containers or in guards' hands (on the floor, glowing, if the structure has none), and the guards are stronger after each failed try. |
 
-**Phase 3 – Tier 3: the end of the vanilla campaign**
-14. With the flags and materials (48 iron, 24 gold, 32 stone bricks, 8 obsidian) **upgrade to tier 3**: stone wall with towers, the Zwinger and a first wolf, 18 slots.
-15. Follow the chain: ancient city hint -> ancient city -> stronghold (portal access). Build the **End room** (12 Eyes of Ender).
-16. Optionally the **Wither** (a fortress ritual lead, then the Wither lab and the Wither).
-17. Fight the **Ender Dragon**; extract. The End city opens. Assemble the dossier of all three realms: **vanilla complete**.
+### 3.2 What a mission can ask of you
 
-**Throughout:** keep your loadout light so a death costs little; do **recovery runs** at once after a death (each failure makes the guards stronger); research enchantments so your finds become readable; check the **bestiary** to learn what you meet.
+| Job | What you do | Notes |
+| --- | --- | --- |
+| **Open containers** (recover) | Open N chests, barrels or similar containers that belong to the structure. | Some jobs place a *marked item* in one of them instead; carry it to the stone. A hint such as "high" or "low" says where in the structure it is. |
+| **Rescue** | Free a captive and bring them to the stone alive. | Rescued people can move into the camp as residents (trader, handler, smith, alchemist, scholar). |
+| **Hunt** | Kill the marked target. |  |
+| **Investigate / activate** | Use a desk or lectern in the structure. | Gives a clue for the journal. |
+| **Destroy** | Break supply barrels or spider nests. | |
+| **Defend** | Hold a cauldron while a sample is taken. | Waves come. |
+| **Extract** | Always last: the four-second channel at the stone. | |
+| **Exploration leads** | Open land with two or three points of interest; you choose which to visit and may do several. | They carry no flag themselves but unlock the real leads. |
+| **Boss** (Dragon, Wither) | A dedicated arena with a single fight. | Tier 3. |
 
-**Where this plan is weak** (from the audits): a first-time player is told little about what to do first; the number of leads, the balance of the guards and the length of the middle game are untested; after tier 3 there is nothing to play for; research has no payoff beyond readable names.
+### 3.3 The campaign, mission by mission
+
+#### Phase 0: arrival (before the first mission, about 10 minutes)
+
+1. Log in. A loading screen, then the **opening film**: the camera turns once around the camp, five lines of text, the title. Space skips it. (`/deutsch intro` plays it again.)
+2. Read the welcome menu. Walk the camp: the **Einsatzzentrale** (north: cartography table, research lectern), the **Lagerhalle** (south-east, with the equipment room upstairs), the campfire in the middle.
+3. Put your best gear into the **loadout** (9 slots at tier 1). Press **J** once to see what the first goal is.
+
+#### Phase 1: tier 1, the first missions (about 5 to 8 missions)
+
+| Mission (lead) | Jobs and variants | Gives | Can open |
+| --- | --- | --- | --- |
+| **Erkundung** (forest, plains or coast; you start with two) | Wander an open region, visit its points of interest (ruined portal, village, mineshaft), open their containers. | Nothing by itself | Always a **village**; also mine, witch hut, outpost |
+| **Die verstreuten Höfe** (village) | *Besetztes Dorf*: drive the raiders out. *Evakuierung*: guide people out. *Verlassenes Dorf*: search it. Optional: a ledger, a survivor, supplies. | **Kontakt** (all three), **Sicherheit** (occupied), the **Siedlungsbauplan** if you still lack it (evacuation) | Outpost, mine, witch hut |
+| **Verschollen** (mine) | *Verschollener Arbeiter*: find the notes and the ore. *Befall*: break the spider nests, free a miner. *Verlassener Nachschub*. | Kontakt (first variant); the freed miner of *Befall* always becomes the **smith** | Outpost, witch hut, village |
+| **Die verschwundene Rezeptur** (witch hut) | *Rezeptur sichern*, *Gefangener Brauer*, *Kessel halten*. Kill the witch; optional mushrooms. | **Alchemie-Hinweis**; the brewer of *Gefangener Brauer* always becomes the **alchemist** | Igloo, outpost |
+| **Der letzte Versuch** (igloo) | *Notizen bergen* or *Kranker Gefangener*. | Alchemie-Hinweis, Kontakt | Village, mine |
+| **Hinter den Linien** (pillager outpost) | *Nachschublager*: destroy barrels. *Gefängnis*: free two prisoners. *Kommandoposten*: secure the records. | **Sicherheit**, the blueprint if still missing | **Mansion** (always), village |
+
+**The gate to tier 2:** you need **Kontakt**, **Sicherheit** and the **Siedlungsbauplan** (the journal ticks them), then 32 iron, 64 logs and 16 stone in the hall. Any other rescued villager has a chance to be the **trader**. Between missions: sell loot to the **Händler** (once the trader lives in the camp), buy a first barrel upgrade at the **Lagerbuch**, bring an enchanted item home and start a **research** at the lectern. Upgrade at the campfire.
+
+#### Phase 2: tier 2, a larger camp (about 10 missions)
+
+| Group | Missions | What they give |
+| --- | --- | --- |
+| **Major operations** (you need two different ones) | *Befestigter Außenposten*, *Das Anwesen* (mansion), *Ausgrabungslager* (desert/jungle pyramid, trail ruins), *Ozeanmonument* | The **Vermessungskern**, and the **Portalbauteil** from mansion and excavation |
+| **Overworld support** | Border patrol, convoy, occupied village, archaeology, deep trace, sunken archives, lost fleet, coast journey, portal traces | Contacts, clues, paths to the majors; *Portalspuren* also carries the portal component |
+| **Camp building** | Workshops from the plans the missions bring: **Schmiede** first, then the library (faster research), the alchemy lab, the **Dimensionsstation** | The **Nether room** (level 1 of the station) |
+| **Nether** | One *Nether exploration* (crimson, basalt, soul sand) for the **first Nether extraction**; then *Die Feuerfestung* and *Bastionen und Piglins* | Nether pattern, survey core, the ritual clue for the Wither |
+
+**The gate to tier 3:** portal component, Nether room, first Nether extraction, survey core, two different major operations, then 48 iron, 24 gold, 32 stone bricks and 8 obsidian. Upgrade: stone wall with towers, the **Zwinger** and a first wolf, 18 loadout slots.
+
+#### Phase 3: tier 3, the end of the vanilla campaign (about 8 missions)
+
+| Order | Mission | What it gives |
+| --- | --- | --- |
+| 1 | *Spur in die Tiefe* (ancient city hint), then **Was in der Tiefe schläft** (ancient city) | The **pattern of the overworld**; the way to the strongholds |
+| 2 | **Die Festungen** (stronghold) | **Portalzugang** |
+| 3 | Build the **End room** (12 Eyes of Ender) | Opens the Dragon |
+| 4 | Optional: *Ritualstätte* in the fortress, **Das verlorene Labor**, then **Der Wither** | The Wither is defeated |
+| 5 | **Der Enderdrache** | The Dragon is down; the End city opens |
+| 6 | **Endstadt** | The **pattern of the End**. With the patterns of the other two realms the journal shows the closing report: **vanilla complete** |
+
+Anomalies (rare extra leads such as *Das Echo* or *Die Stille*) can appear in tier 3; they add to the overworld pattern and nothing else.
+
+### 3.4 Between missions: the camp chores
+
+| When | Do this |
+| --- | --- |
+| **After every success** | Look at the hall: the new loot is in the barrels. Your loadout is already back in its slots; swap what wore out. |
+| **After a death** | Do the **recovery lead** first, with fresh gear: each failure makes the guards stronger. |
+| **Every few missions** | Sell surplus to the Händler; buy a barrel or stack upgrade at the Lagerbuch; check the **journal** (J) for the next gate. |
+| **When a plan arrives** | Build the workshop at the lectern's *Werkstätten* panel as soon as you have the materials. |
+| **When you hold an enchanted item** | Start a research; read the **bestiary** (K) for what you met. |
+| **When the gate list is full** | Upgrade at the campfire. |
+
+### 3.5 Habits of a good player
+
+* Keep the loadout light so a death costs little; the hall is safe, the loadout is not.
+* Take one mission you can win rather than the next big one: aborting at the stone keeps everything.
+* Read the file of a lead before a major operation; skip it for the first village.
+* Do exploration leads early: they are the only ones that cannot fail you badly and they open the others.
+* Watch the extraction cue; the red beam means start again, not that the run is lost.
+
+### 3.6 Where this plan is weak
+
+From the audits: a first-time player is still told little about what to do first (the journal and the opening film help); the number of leads, the balance of the guards and the length of the middle game are untested; after tier 3 there is nothing to play for; research has no payoff beyond readable names.
 
 ---
 

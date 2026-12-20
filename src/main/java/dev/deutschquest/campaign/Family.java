@@ -18,8 +18,11 @@ public record Family(String id, String title, String kind, int minTier, String r
 
     /** What the player has to do (or may do on the side), as written in the data file: {@code type:key:count}. */
     public record Obj(String type, String key, int count, String where) {
-        /** Where a recovered item is hidden inside the structure: any, high, low, far, near (see the rogue package's StructureChests). */
-        public static final List<String> PLACES = List.of("", "any", "high", "low", "far", "near");
+        /**
+         * Where a recovered item is hidden inside the structure: any, high, low, far, near (see the rogue package's StructureChests). Only {@code own} puts a chest of our
+         * own into the structure; a data file has to ask for it, nothing does it by default.
+         */
+        public static final List<String> PLACES = List.of("", "any", "high", "low", "far", "near", "own");
 
         public Obj(String type, String key, int count) {
             this(type, key, count, "");

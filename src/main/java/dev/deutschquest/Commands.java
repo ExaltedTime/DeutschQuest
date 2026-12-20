@@ -55,6 +55,10 @@ public final class Commands {
                     return 1;
                 }));
         root.then(literal("unscrew").executes(ctx -> unscrew(player(ctx))));
+        root.then(literal("intro").executes(ctx -> {
+            Net.intro(player(ctx), () -> { });
+            return 1;
+        }));
         root.then(literal("rogue").requires(OP)
                 .then(literal("probe").then(net.minecraft.commands.Commands.argument("structure", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
                     String r = dev.deutschquest.rogue.Missions.probe(ctx.getSource().getServer(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "structure"));
@@ -139,6 +143,7 @@ public final class Commands {
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     switch (com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "what")) {
                         case "board" -> dev.deutschquest.rogue.CampaignUi.openMap(p, d);
+                        case "journal" -> dev.deutschquest.rogue.CampaignUi.openJournal(p, d);
                         case "research" -> dev.deutschquest.rogue.RogueUi.openResearch(p, d);
                         case "upgrade" -> dev.deutschquest.rogue.RogueUi.openUpgrade(p, d);
                         case "shop" -> dev.deutschquest.rogue.Shop.open(p, d);

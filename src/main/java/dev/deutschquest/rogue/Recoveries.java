@@ -7,17 +7,13 @@ import java.util.Random;
 import java.util.Set;
 
 import dev.deutschquest.campaign.Recovery;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 
 /**
  * The runtime side of lost equipment (the numbers are in {@link Recovery}). A death puts every carried stack, with its exact tag, into a record. A recovery expedition
@@ -53,7 +49,7 @@ final class Recoveries {
     }
 
     /**
-     * Hides the owed stacks in the arena: each number gets exactly one place. About two thirds go into chests (up to three to a chest), the rest into the hands of the
+     * Hides the owed stacks in the arena: each number gets exactly one place. About two thirds go into containers of the structure (up to three to a container; on the floor if it has none), the rest into the hands of the
      * guards (their drop chance is more than certain). If there are no guards, everything is in chests. {@code guards} are the creatures just placed.
      */
     static void deploy(ServerLevel arena, Missions.Run st, List<Mob> guards, Random rnd) {
@@ -78,32 +74,27 @@ final class Recoveries {
             m.setDropChance(EquipmentSlot.MAINHAND, 2.0f);
             m.setCanPickUpLoot(false);
         }
-        int chests = (chestItems.size() + 2) / 3;
+        // the rest is hidden in the structure's own containers (up to three to a container); a structure without containers gets the stacks on its floor, glowing.
+        // We never add a chest of our own to a structure.
         Missions.Place site = st.sites.get(0);
-        List<BlockPos> spots = Missions.standSpots(arena, site.box(), site.center(), chests + 2);
+        List<BlockPos> spots = Missions.standSpots(arena, site.box(), site.center(), chestItems.size() + 2);
+        List<BlockPos> taken = new ArrayList<>();
         int next = 0;
-        for (int i = 0; i < chests; i++) {
-            BlockPos at = spots.isEmpty() ? site.center().offset(i, 0, 0) : spots.get(Math.min(spots.size() - 1, i));
-            arena.getChunk(at.getX() >> 4, at.getZ() >> 4);
-            arena.setBlock(at, Blocks.CHEST.defaultBlockState(), 2);
-            if (arena.getBlockEntity(at) instanceof ChestBlockEntity c) {
-                c.setCustomName(Component.literal("Verlorene Ausrüstung").withStyle(ChatFormatting.GOLD));
-                int slot = 0;
-                for (int k = 0; k < 3 && next < chestItems.size(); k++) {
-                    c.setItem(slot, chestItems.get(next++));
-                    slot += 4;
-                }
-            }
-        }
-        // anything that found no chest (too few places) goes to the first chest's neighbours
+        int floor = 0;
         while (next < chestItems.size()) {
-            BlockPos at = site.center().offset(next, 0, 1);
-            arena.setBlock(at, Blocks.CHEST.defaultBlockState(), 2);
-            if (arena.getBlockEntity(at) instanceof ChestBlockEntity c) {
-                c.setItem(0, chestItems.get(next++));
-            } else {
-                next++;
+            BlockPos box = StructureChests.pick(arena, site.box(), "any", site.center(), taken, rnd);
+            if (box == null) {
+                BlockPos at = spots.isEmpty() ? site.center().offset(floor, 0, 0) : spots.get(Math.min(spots.size() - 1, floor));
+                floor++;
+                StructureChests.lay(arena, at, chestItems.get(next++));
+                continue;
             }
+            taken.add(box);
+            List<ItemStack> group = new ArrayList<>();
+            for (int k = 0; k < 3 && next < chestItems.size(); k++) {
+                group.add(chestItems.get(next++));
+            }
+            StructureChests.hide(arena, box, group, rnd);
         }
     }
 

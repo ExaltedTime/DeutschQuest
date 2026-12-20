@@ -6,7 +6,7 @@ A Minecraft **Forge 1.20.1** mod: a small roguelite for a modpack. You live in a
 * **Expeditions** go into the 33 structures of vanilla Minecraft. Each one is generated in an arena dimension of its own (Overworld, Nether or End), with guards, a target (secure the loot, or hunt the marked creature) and an extraction stone. What you carry is lost if you die; what lies in the hall is never lost.
 * **A campaign** of leads and dossiers decides which structures are on offer, and tiers 1–3 lead from a village to the Ender Dragon.
 * **Enchantment research:** enchantments work from the start, but their names and descriptions are hidden until you research them: bring home a sample, spend experience levels and time, and for rare ones materials. A **catalogue** lists every enchantment of the installed mods.
-* **A bestiary** (key **K**) fills as you see and defeat creatures of any mod.
+* **A bestiary** (key **K**) fills as you see and defeat creatures of any mod, and a **journal** (key **J**) keeps the campaign: what you are doing, what the camp needs next, every expedition so far.
 * **Your own pictures** for the loading, title and menu screens, from a folder, whatever the file names: the separate small mod Folder Images (`folderimages-1.0.0.jar`, optional; [docs/IMAGES.md](docs/IMAGES.md)).
 
 The mod makes no network calls and has no AI or voice features. Players never need a command.

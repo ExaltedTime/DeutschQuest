@@ -420,7 +420,7 @@ public final class RogueEvents {
                     it.remove();
                 } else if (!Arrival.loading(p.getUUID()) && en.setValue(en.getValue() + 1) >= 3 && Camp.inCamp(p.level())) {
                     it.remove();
-                    Camp.welcome(p);
+                    dev.deutschquest.Net.intro(p, () -> Camp.welcome(p));
                 }
             }
         }

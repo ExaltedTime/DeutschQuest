@@ -2,7 +2,7 @@
 
 ## settings.toml (edit in game with the Configured mod)
 
-The settings are a normal Forge config file, `config/deutschquest/settings.toml`, grouped in sections (`[rogue]`, `[bestiary]`, `[structureGuard]`, `[diagnostics]`). With the **Configured** mod installed (user-installed, optional) they can be changed in game: Mods > DeutschQuest > Config. Changes made to the file or in that screen apply at once. Keys that an older version wrote and this one no longer knows (the learning layer's) are ignored.
+The settings are a normal Forge config file, `config/deutschquest/settings.toml`, grouped in sections (`[rogue]`, `[bestiary]`, `[compat]`, `[structureGuard]`, `[diagnostics]`). With the **Configured** mod installed (user-installed, optional) they can be changed in game: Mods > DeutschQuest > Config. Changes made to the file or in that screen apply at once. Keys that an older version wrote and this one no longer knows (the learning layer's) are ignored.
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -12,6 +12,7 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 | `[rogue] customTitleScreen` | `true` | Client: DeutschQuest's own main menu instead of the vanilla one. |
 | `[rogue] lockStorageRecipes` | `true` | Remove the crafting recipes of the storage mods' key items (Tom's Storage terminals, Sophisticated Storage upgrades); the camp hands them out as it grows. |
 | `[bestiary] notebookButton` | `auto` | Where the bestiary button goes on the inventory screen: `auto` (against the inventory panel, clear of other widgets), `corner` or `hidden`. The K key always opens the bestiary. |
+| `[compat] mowzieGauntletFix` | `true` | Mowzie's Mobs: a boulder thrown with the Earthrend Gauntlet keeps flying until it hits something instead of exploding after three seconds in the air. Does nothing without Mowzie's Mobs. |
 | `[structureGuard] enabled` | `true` | A new structure is cancelled when its pieces would touch another structure; the rarer kind wins. Off automatically while No Structure Overlap is installed (see [INTEGRATIONS.md](INTEGRATIONS.md)). |
 | `[structureGuard] margin` / `protect` / `reach` / `landmarkArea` | `1` / `5` / `160` / `900` | Clearance in blocks; kinds with fewer than this many kept are never cancelled; look-ahead distance; chunk area per placement point from which a kind counts as a landmark. |
 | `[structureGuard] landmarks` / `common` | villages, ancient city, mansion, monument, stronghold, outpost, fortress, bastion, end city, trail ruins, `cataclysm:*` / empty | Kinds that always count as landmarks or as common (`*` is a wildcard). |
@@ -25,6 +26,7 @@ Other files in `config/deutschquest/`: `threats.json` (the guards' table, writte
 | Key | Action |
 |---|---|
 | **K** | Open the bestiary (rebindable in Controls > DeutschQuest) |
+| **J** | Open the journal, in the camp and on an expedition (rebindable) |
 
 ## Commands
 

@@ -57,11 +57,12 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 
 | Message | Direction | Content |
 |---|---|---|
-| `Panel` (dialog) | server → client | A `Panel`: title, text, cards and buttons |
+| `Panel` (dialog) | server → client | A `Panel`: title, text, cards and buttons, and optionally a route map (`Panel.MapView`: columns, nodes with a card index to pick, edges) drawn above the text |
 | `Answer` | client → server | The 0-based index of the pressed button, or -1 |
-| `Action` | client → server | `2` opens the bestiary (the K key); anything else cancels the open dialog |
+| `Action` | client → server | `2` opens the bestiary (the K key); `3` opens the journal (the J key); anything else cancels the open dialog |
 | `NotebookData` / `NotebookReq` | server → client / client → server | The bestiary pages and a request for one |
 | `Coins` | server → client | The coin balance for the HUD |
+| `Intro` | server → client | Plays the opening film (`IntroScreen`); the client answers with `Answer("1")` when it ends or is skipped, which runs the server's `after` callback (the welcome menu) |
 | `Loading` | server → client | A line of text and a percentage for the loading screen; a negative percentage closes it |
 | `Known`, `ChestStyle` | server → client | Which enchantments are researched; the look of the camp chest screen |
 

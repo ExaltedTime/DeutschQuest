@@ -49,6 +49,9 @@ public class DeutschQuest {
         if (Platform.isModLoaded("waystones") && Platform.isModLoaded("balm")) {
             dev.deutschquest.compat.WaystonesCompat.init();
         }
+        if (Platform.isModLoaded("mowziesmobs")) {
+            dev.deutschquest.compat.MowzieCompat.init();
+        }
         if (Platform.isModLoaded("nostructureoverlap")) {
             LOGGER.warn("No Structure Overlap is installed: it cancels every structure that lies within 160 blocks of a structure of another kind, in all dimensions at once. "
                     + "In a test with a large modded pack it removed about 85% of all structures, including most villages. "

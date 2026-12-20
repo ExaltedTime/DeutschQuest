@@ -278,7 +278,7 @@ public final class RogueLab {
         Missions.Run st = Missions.RUNS.get(p.getUUID());
         check(back && st != null && st.key.equals(key) && p.level().dimension().equals(key), id + " is taken up again in " + key.location().getPath());
         var arena = (ServerLevel) p.level();
-        check(st != null && st.cache != null && arena.getBlockState(st.cache).is(net.minecraft.world.level.block.Blocks.CHEST), "its chest is still in the structure");
+        check(st != null && st.need >= 0 && !StructureChests.find(arena, st.box).isEmpty() == (st.need > 0), "the job still counts the structure's own containers");
         check(arena.getWorldBorder().getSize() < 2000, "the border is set again (" + (int) arena.getWorldBorder().getSize() + ")");
         Missions.quiet = true;
         try {

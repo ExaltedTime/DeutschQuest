@@ -102,6 +102,10 @@ public final class DevProbe {
                     String st = steps[i];
                     if (st.startsWith("cmd:")) {
                         mc.player.connection.sendCommand(st.substring(4).replace("@@", ";")); // "@@" stands for a semicolon, which separates the steps
+                    } else if (st.equals("screen:intro")) { // opens the first-arrival film directly, without the server
+                        mc.setScreen(new IntroScreen());
+                    } else if (st.equals("screen:title")) {
+                        mc.setScreen(new DqTitleScreen());
                     } else if (st.startsWith("shot:")) {
                         Screenshot.grab(new File(rogueDir), st.substring(5) + ".png", mc.getMainRenderTarget(), c -> {});
                     } else if (st.startsWith("ans:") && mc.screen instanceof PanelScreen ps) {

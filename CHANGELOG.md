@@ -1,5 +1,18 @@
 # Changelog
 
+## 8.3.0 – a map, a journal, a loadout that stays, no chests of ours, an opening film
+- **Map on the mission-select screen.** The cartography table now shows a route map above the list: a place for every lead you can follow (click it), every hint at something the camp is not ready for (veiled) and every kind of expedition you have done (ticked), in columns by camp tier, ringed by world (green Oberwelt, red Nether, violet Ende), with dashed lines wherever finishing one can reveal the next. `Panel` can now carry a map (`Panel.MapView`).
+- **Journal (key J, or the map's button).** What you are doing now (on an expedition: every job and its progress), what the camp still needs, what you last took along, and three books: the **Einsatzbuch** (every expedition and how it ended), the **Hinweise** (clues and how sure they are) and the **Lager** (residents and workshops). Works on expeditions too. `/deutsch rogue ui journal` for operators.
+- **The loadout stays.** The loadout you leave with is remembered; coming home (success, or abort at the stone) puts whatever of it you still carry back into the same slots instead of into the hall. Death loses it as before. New field `lastLoadout` in the player record (old saves load).
+- **The mod never adds a chest to a structure.** The loot chest of the direct mission path ("Expeditionsbeute"), the fallback chest of "open containers" jobs ("Vorratskiste", "Verstecktes Lager") and the chests of recovery runs ("Verlorene Ausrüstung") are gone. Loot jobs now ask for the structure's own containers (as many as exist, or reaching the middle if there are none); marked items and lost gear are hidden among the structure's own loot, and lie glowing on the floor when it has no container left. A data file can still ask for a chest of our own with `@own`.
+- **Opening film on the first login.** Black bars slide in, the camera turns once around the camp, five lines of text, the title; Space skips it; `/deutsch intro` plays it again. Each line has a hook for a voice (sound events `deutschquest:intro.line1` to `line5` from a resource pack); no recordings are included.
+- **Livelier main menu:** a breathing glow behind the name, embers rising, a band of light over the logo, a compass and a book beside it, buttons with a gold edge on hover, tips that match the current game.
+- **Mowzie's Mobs: Earthrend Gauntlet.** Its boulder exploded after 60 ticks in the air (a death timer set when it is thrown). It now flies until it hits something or unloads (`[compat] mowzieGauntletFix`).
+- Docs: the ideal playthrough in `FEATURES.md` is rewritten around the missions (the loop, the jobs, each phase as a table, the camp chores).
+- A fix found on the way: the structure's recorded box misses the cellars of some structures (the desert pyramid's four chests lie 7 blocks below it), so the container search now reaches 24 blocks below the box.
+- Checks: 97 unit tests; the in-game self-test 164 passed, 0 failed; screenshots of the map and the journal and of the film (letterbox, captions, turning camera) and the title screen. Not run: a mission started from the map, the film's title card, the Mowzie fix (no Mowzie in the test rig), voices.
+- Not done: the "specialist trader" (see the notes in the release message); the two market stalls (Ausrüster, Raritäten) still exist and have still never been run in a game.
+
 ## 8.2.1 – clean-up (no new features)
 Result of `docs/AUDIT_CODE_8.2.md`. About 400 lines of Java are gone; what a player sees is the same except where noted.
 - **Removed what nobody called:** 14 unused methods, the old per-player stash functions of `Loadout`, ten unused imports.

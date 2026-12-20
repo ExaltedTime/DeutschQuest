@@ -45,15 +45,17 @@ final class Objectives {
     static final class Obj {
         final String type;
         final String key;
-        final int count;
+        int count;
         final boolean optional;
-        /** Where in the structure a recovered item is hidden (see {@link StructureChests}); empty = a chest of our own. */
+        /** Where in the structure a recovered item is hidden (see {@link StructureChests}); empty = any container; {@code own} = a chest of our own (only when a data file asks). */
         String where = "";
         int progress;
         boolean done;
         boolean failed;
         int timer;
         int waves;
+        /** Units that found no container in the structure (set while the arena is being built; see {@link #setup}). */
+        int missing;
         final List<BlockPos> pos = new ArrayList<>();
         final List<UUID> ids = new ArrayList<>();
 
@@ -293,6 +295,15 @@ final class Objectives {
                 BlockPos at = list.isEmpty() ? site.center() : list.remove(Math.min(list.size() - 1, list.size() > 3 ? rnd.nextInt(3) : 0));
                 place(arena, st, o, at, rnd, i);
             }
+            if (o.missing > 0) { // fewer containers than asked: the job asks only for those that exist
+                o.count = Math.max(0, o.count - o.missing);
+                o.missing = 0;
+                if (o.count == 0) {
+                    o.done = true;
+                    o.count = 1;
+                    o.progress = 1;
+                }
+            }
         }
     }
 
@@ -324,12 +335,20 @@ final class Objectives {
         arena.getChunk(at.getX() >> 4, at.getZ() >> 4);
         switch (o.type) {
             case "recover" -> {
-                BlockPos own = o.where.isEmpty() ? null : StructureChests.pick(arena, siteBox(st, at), o.where, at, used(st, o), rnd);
-                if (own != null) { // the structure's own chest: hide the item there, among what it already holds
-                    if (StructureChests.hide(arena, own, tagged(o.key) ? List.of(evidence(st.runId, o.key)) : rolled(st, rnd), rnd)) {
+                if (!o.where.equals("own")) {
+                    // the structure's own container: hide the item there, among what it already holds (we never add a chest to a structure on our own)
+                    BlockPos own = StructureChests.pick(arena, siteBox(st, at), o.where, at, used(st, o), rnd);
+                    if (own != null && StructureChests.hide(arena, own, tagged(o.key) ? List.of(evidence(st.runId, o.key)) : rolled(st, rnd), rnd)) {
                         o.pos.add(own.immutable());
                         return;
                     }
+                    // the structure has no container left: a marked item lies on the floor, a "open the chests" unit is dropped from the count
+                    if (tagged(o.key)) {
+                        StructureChests.lay(arena, at, evidence(st.runId, o.key));
+                    } else {
+                        o.missing++;
+                    }
+                    return;
                 }
                 chest(arena, at, c -> {
                     if (tagged(o.key)) {

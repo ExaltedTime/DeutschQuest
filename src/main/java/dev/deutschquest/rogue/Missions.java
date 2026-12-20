@@ -85,7 +85,6 @@ public final class Missions {
         public BlockPos extract;
         public double half;
         public float facing;
-        public BlockPos cache;
         public net.minecraft.world.level.ChunkPos startChunk;
         /** The structure (or the points of interest) is set down on land of any kind, not in its home biome: the places that do not belong where they stand. */
         public boolean anyTerrain;
@@ -291,12 +290,11 @@ public final class Missions {
         }
         st.sites.add(new Place(o.site(), st.box, st.center, "main", st.startChunk));
         int area = st.box.getXSpan() * st.box.getZSpan();
-        st.need = o.type() == Type.LOOT ? Math.min(1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0), 1 + area / 900) : 0;
+        // a loot job asks for as many of the structure's own containers as it has (never a chest of ours); none at all: reaching the middle is enough
+        st.need = o.type() == Type.LOOT ? Math.min(Math.min(1 + o.tier() / 2 + (o.tier() >= 4 ? 1 : 0), 1 + area / 900), StructureChests.find(arena, st.box).size()) : 0;
         Threats.begin(structure, st.box, o.site());
         if (o.type() == Type.HUNT) {
             spawnTarget(arena, st);
-        } else {
-            placeCache(arena, st);
         }
         int guards = Threats.place(arena, o.site(), o.tier(), standSpots(arena, st, guardCount(o.site())));
         int wild = Threats.placeWild(arena, o.site(), st.box, st.center, st.half, st.extract);
@@ -306,6 +304,7 @@ public final class Missions {
         noteEnchants(r, r.loadout);
         p.getInventory().clearContent();
         giveLoadout(p, r.loadout);
+        r.lastLoadout = r.loadout.copy();
         r.loadout = new ListTag();
         if (TestMode.on()) {
             if (p.getInventory().getItem(8).isEmpty()) {
@@ -490,6 +489,7 @@ public final class Missions {
         noteEnchants(r, r.loadout);
         p.getInventory().clearContent();
         giveLoadout(p, r.loadout);
+        r.lastLoadout = r.loadout.copy();
         r.loadout = new ListTag();
         if (TestMode.on()) {
             if (p.getInventory().getItem(8).isEmpty()) {
@@ -711,7 +711,7 @@ public final class Missions {
         dev.deutschquest.Panel.Builder b = dev.deutschquest.Panel.of(Component.literal(st.offer.title()))
                 .sub(Component.literal(st.offer.type().label + "  ·  Stufe " + st.offer.tier()).withStyle(Ui.tierColor(st.offer.tier())));
         if (st.offer.type() == Type.LOOT) {
-            b.text(Ui.white("Öffne die Beutetruhe in der Mitte der Anlage" + (st.need > 0 ? " (oder " + st.need + (st.need == 1 ? " Behälter" : " Behälter") + " darin)" : "") + ". Kehre dann zum Rückholstein zurück, dort landest du jetzt."));
+            b.text(Ui.white((st.need > 0 ? "Öffne " + st.need + (st.need == 1 ? " Behälter" : " Behälter") + " in der Anlage" : "Erreiche die Mitte der Anlage, hier gibt es nichts zu öffnen") + ". Kehre dann zum Rückholstein zurück, dort landest du jetzt."));
         } else {
             b.text(Component.literal("Finde und besiege ").append(Component.translatable(st.targetType)).append(Component.literal(" in der Mitte der Anlage. Kehre dann zum Rückholstein zurück, dort landest du jetzt.")).withStyle(ChatFormatting.WHITE));
         }
@@ -754,18 +754,6 @@ public final class Missions {
         b.text(Ui.red("Wer stirbt, verliert alles, was er mitgenommen oder gefunden hat. Beute ist erst am Rückholstein sicher. Mit Rechtsklick auf den Stein siehst du, wie weit du bist."));
         b.button("Los", 1);
         dev.deutschquest.Net.panel(p, b.build(), i -> { });
-    }
-
-    /** A chest with the mission's loot in the middle of the structure: opening it completes a loot mission, so a structure without chests cannot trap the player. */
-    private static void placeCache(ServerLevel arena, Run st) {
-        BlockPos at = floorIn(arena, st);
-        arena.setBlock(at, Blocks.CHEST.defaultBlockState(), 2);
-        if (arena.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
-            String[] tables = {"chests/simple_dungeon", "chests/abandoned_mineshaft", "chests/woodland_mansion", "chests/ancient_city"};
-            chest.setLootTable(new ResourceLocation("minecraft", tables[st.offer.tier() - 1]), arena.getRandom().nextLong());
-            chest.setCustomName(Component.literal("Expeditionsbeute").withStyle(ChatFormatting.GOLD));
-        }
-        st.cache = at.immutable();
     }
 
     // ------------------------------------------------------------------ the hunt
@@ -926,11 +914,7 @@ public final class Missions {
         if (st == null || st.done || st.offer.type() != Type.LOOT || !st.key.equals(p.level().dimension())) {
             return;
         }
-        if (pos.equals(st.cache)) {
-            complete(p, st);
-            return;
-        }
-        if (st.box.isInside(pos) && st.opened.add(pos.immutable())) {
+        if (StructureChests.inside(st.box, pos) && st.opened.add(pos.immutable())) {
             p.sendSystemMessage(Component.literal("Behälter " + st.opened.size() + " von " + st.need + " geöffnet.").withStyle(ChatFormatting.YELLOW));
             persist(p, st);
             if (st.opened.size() >= st.need) {
@@ -1024,7 +1008,7 @@ public final class Missions {
         } else {
             dev.deutschquest.Panel pn = dev.deutschquest.Panel.of(Component.literal("Rückholstein"))
                     .sub(Ui.yellow("Der Auftrag ist noch nicht erfüllt"))
-                    .text(Ui.white(st.offer.type() == Type.LOOT ? "Öffne die Beutetruhe in der Mitte der Anlage" + (st.need > 0 ? " oder noch " + Math.max(0, st.need - st.opened.size()) + " Behälter darin." : ".") : "Das Jagdziel lebt noch."))
+                    .text(Ui.white(st.offer.type() == Type.LOOT ? (st.need > 0 ? "Öffne noch " + Math.max(0, st.need - st.opened.size()) + " Behälter in der Anlage." : "Erreiche die Mitte der Anlage.") : "Das Jagdziel lebt noch."))
                     .text(Ui.gray("Wer jetzt zurückkehrt, behält Ausrüstung und Beute, bekommt aber keine Belohnung."))
                     .button("Abbrechen, zurück ins Lager", 2).button("Weitermachen", 1).build();
             dev.deutschquest.Net.panel(p, pn, i -> {
@@ -1101,6 +1085,10 @@ public final class Missions {
             }
             p.getInventory().clearContent();
             restoreAway(p, r);
+            ListTag kept = Loadout.keep(r.lastLoadout, back); // what the player went with and still has stays in its loadout slot
+            if (!kept.isEmpty()) {
+                r.loadout = kept;
+            }
             List<ItemStack> overflow = new ArrayList<>();
             for (ItemStack s : back) {
                 ItemStack left = Stash.add(p.server, s);
@@ -1117,7 +1105,10 @@ public final class Missions {
             shownStacks = back;
             title = Component.literal(how == End.SUCCESS ? "Expedition gelungen" : "Expedition abgebrochen").withStyle(how == End.SUCCESS ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
             sub = how == End.SUCCESS ? Ui.aqua("Beute gesichert") : Ui.gray("ohne Belohnung");
-            lines.add(Ui.white("Ausrüstung und Beute liegen jetzt in den Fässern der Lagerhalle." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste (die Halle ist voll), hast du bei dir: Stell weitere Fässer auf oder rüste sie am Lagerbuch auf.")));
+            if (!kept.isEmpty()) {
+                lines.add(Ui.white("Deine Ausrüstung (" + kept.size() + (kept.size() == 1 ? " Stück" : " Stücke") + ") liegt wieder im Ausrüstungsfach bereit."));
+            }
+            lines.add(Ui.white("Beute" + (kept.isEmpty() ? " und Ausrüstung" : "") + " liegen jetzt in den Fässern der Lagerhalle." + (overflow.isEmpty() ? "" : " Was nicht mehr hineinpasste (die Halle ist voll), hast du bei dir: Stell weitere Fässer auf oder rüste sie am Lagerbuch auf.")));
             lines.addAll(haulLines);
         } else {
             shownStacks = carried(p);
@@ -1258,6 +1249,14 @@ public final class Missions {
                 v[0] = (int) v[0] - 1;
             }
         }
+        for (Run st : List.copyOf(RUNS.values())) { // a structure with no container to open: reaching its middle completes the loot job
+            if (!st.done && st.lead == null && st.offer.type() == Type.LOOT && st.need == 0 && st.center != null) {
+                ServerPlayer rp = server.getPlayerList().getPlayer(st.player);
+                if (rp != null && rp.level().dimension().equals(st.key) && rp.distanceToSqr(st.center.getX() + 0.5, rp.getY(), st.center.getZ() + 0.5) < 100) {
+                    complete(rp, st);
+                }
+            }
+        }
         for (ResourceKey<Level> k : Dims.ARENAS) {
             ServerLevel arena = server.getLevel(k);
             if (arena == null || arena.players().isEmpty()) {
@@ -1283,9 +1282,6 @@ public final class Missions {
         t.putString("mod", st.offer.mod());
         t.putIntArray("box", new int[] {st.box.minX(), st.box.minY(), st.box.minZ(), st.box.maxX(), st.box.maxY(), st.box.maxZ()});
         t.putIntArray("extract", new int[] {st.extract.getX(), st.extract.getY(), st.extract.getZ()});
-        if (st.cache != null) {
-            t.putIntArray("cache", new int[] {st.cache.getX(), st.cache.getY(), st.cache.getZ()});
-        }
         t.putIntArray("start", new int[] {st.startChunk.x, st.startChunk.z});
         t.putDouble("half", st.half);
         t.putInt("need", st.need);
@@ -1360,10 +1356,6 @@ public final class Missions {
             st.center = st.box.getCenter();
             int[] e = t.getIntArray("extract");
             st.extract = new BlockPos(e[0], e[1], e[2]);
-            if (t.contains("cache")) {
-                int[] k = t.getIntArray("cache");
-                st.cache = new BlockPos(k[0], k[1], k[2]);
-            }
             int[] sc = t.getIntArray("start");
             st.startChunk = new ChunkPos(sc[0], sc[1]);
             st.half = t.getDouble("half");

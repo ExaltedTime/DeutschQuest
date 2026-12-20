@@ -93,7 +93,7 @@ public final class CampaignUi {
         }
         Panel.Builder b = Panel.of(Component.literal("Einsatzkarte"))
                 .sub(Ui.aqua("Lagerstufe " + d.tier + "  ·  " + avail.size() + (avail.size() == 1 ? " Spur" : " Spuren")))
-                .text(Ui.gray("Keine Aufträge, sondern Spuren: Jede ist ein Grund, irgendwohin zu gehen. Sie bleiben, bis du sie verfolgt hast. Wer sich vorher am Lesepult kundig macht, erfährt mehr über Gegner und Gelände."));
+                .text(Ui.gray("Keine Aufträge, sondern Spuren: Jede bleibt, bis du ihr gefolgt bist. Am Lesepult erfährst du vorher mehr über Gegner und Gelände."));
         if (entries.isEmpty()) {
             b.text(Ui.gray("Gerade ist keine Spur bekannt."));
         }
@@ -125,7 +125,11 @@ public final class CampaignUi {
             b.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Alle Ziele"), Ui.yellow("Testmodus"), Ui.gray("Jede Anlage von Minecraft einzeln, mit Beute oder Jagdziel."));
             cards++;
         }
-        b.button("Journal", 2);
+        if (!entries.isEmpty() || !hints.isEmpty() || !s.history.isEmpty()) {
+            b.map(routeMap(s, entries, hints));
+            b.text(Ui.gray("Gestrichelte Linien führen von einer Spur zu dem, was sie verrät. Ring: grün Oberwelt, rot Nether, violett Ende. Ein Haken heißt erledigt."));
+        }
+        b.button("Journal", 0);
         b.button("Schließen", 0);
         final int count = entries.size();
         final int hintCount = hints.size();
@@ -141,6 +145,94 @@ public final class CampaignUi {
                 openJournal(p, d);
             }
         });
+    }
+
+    private static int realmTint(Family f) {
+        return switch (f.realm()) {
+            case "nether" -> 0xFFE86040;
+            case "end" -> 0xFFB070E0;
+            default -> 0xFF6CC070;
+        };
+    }
+
+    /**
+     * The route map of the planning room: one place for each lead you can follow (clickable), each hint at something the camp is not ready for (veiled), and each kind of
+     * expedition you have done (ticked), in a column for the camp tier it belongs to, joined by a line wherever finishing one can reveal the other.
+     */
+    static Panel.MapView routeMap(CampaignState s, List<Lead> entries, List<Lead> hints) {
+        List<Component> labels = new ArrayList<>();
+        List<Family> fams = new ArrayList<>();
+        List<Item> icons = new ArrayList<>();
+        List<Integer> state = new ArrayList<>();
+        List<Integer> card = new ArrayList<>();
+        List<Integer> col = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (int i = 0; i < entries.size(); i++) {
+            Lead l = entries.get(i);
+            Family f = Families.get(l.family);
+            if (f == null || !seen.add(l.family)) {
+                continue;
+            }
+            fams.add(f);
+            labels.add(Component.literal(titleOf(l)));
+            icons.add(l.isRecovery() ? Items.CHEST : iconOf(f));
+            state.add(l.isRecovery() ? 3 : 1);
+            card.add(i);
+            col.add(Math.max(0, Math.min(2, Math.max(l.minTier, f.minTier()) - 1)));
+        }
+        for (int j = 0; j < hints.size(); j++) {
+            Lead h = hints.get(j);
+            Family f = Families.get(h.family);
+            if (f == null || !seen.add(h.family)) {
+                continue;
+            }
+            fams.add(f);
+            labels.add(Component.literal(f.title()));
+            icons.add(iconOf(f));
+            state.add(0);
+            card.add(entries.size() + j);
+            col.add(Math.max(0, Math.min(2, Math.max(h.minTier, f.minTier()) - 1)));
+        }
+        int done = 0;
+        for (int k = s.history.size() - 1; k >= 0 && done < 8; k--) {
+            CampaignState.History h = s.history.get(k);
+            Family f = Families.get(h.family());
+            if (f == null || !seen.add(h.family())) {
+                continue;
+            }
+            done++;
+            fams.add(f);
+            labels.add(Component.literal(f.title()));
+            icons.add(iconOf(f));
+            state.add(2);
+            card.add(-1);
+            col.add(Math.max(0, Math.min(2, f.minTier() - 1)));
+        }
+        int[] perCol = new int[3];
+        int rows = 1;
+        List<int[]> slot = new ArrayList<>();
+        for (int c : col) {
+            slot.add(new int[] {c, perCol[c]++});
+            rows = Math.max(rows, perCol[c]);
+        }
+        List<Panel.MapNode> nodes = new ArrayList<>();
+        for (int i = 0; i < fams.size(); i++) {
+            int[] sl = slot.get(i);
+            float x = (sl[0] + 0.5f) / 3f + (sl[1] % 2 == 0 ? -0.06f : 0.06f);
+            float y = (sl[1] + 0.5f) / rows;
+            nodes.add(new Panel.MapNode(x, y, new ItemStack(icons.get(i)), labels.get(i), state.get(i), card.get(i), realmTint(fams.get(i))));
+        }
+        List<int[]> edges = new ArrayList<>();
+        for (int a = 0; a < fams.size(); a++) {
+            for (Family.Unlock u : fams.get(a).unlocks()) {
+                for (int b = 0; b < fams.size(); b++) {
+                    if (a != b && fams.get(b).id().equals(u.family())) {
+                        edges.add(new int[] {a, b});
+                    }
+                }
+            }
+        }
+        return new Panel.MapView(List.of(Component.literal("Stufe 1  ·  Lager"), Component.literal("Stufe 2  ·  Siedlung"), Component.literal("Stufe 3  ·  Operationen")), nodes, edges, rows);
     }
 
     // ------------------------------------------------------------------ one lead
@@ -340,9 +432,33 @@ public final class CampaignUi {
         return rel >= 3 ? "bestätigt" : rel == 2 ? "vermutlich" : "unbestätigt";
     }
 
+    /**
+     * The journal: what you are doing now (on an expedition: the jobs and how far each is), what the camp still needs for its next tier, what you last went out with,
+     * and three books behind it: every expedition so far, the clues you carry home, the camp and who lives in it. It opens from the map, with the J key, and works on an
+     * expedition too.
+     */
     public static void openJournal(ServerPlayer p, RogueData d) {
         CampaignState s = d.campaign;
-        Panel.Builder b = Panel.of(Component.literal("Journal")).sub(Ui.aqua(s.history.size() + (s.history.size() == 1 ? " Expedition" : " Expeditionen") + "  ·  " + s.clues.size() + (s.clues.size() == 1 ? " Hinweis" : " Hinweise")));
+        RogueData.Rec r = d.of(p.getUUID());
+        Missions.Run run = Missions.RUNS.get(p.getUUID());
+        int wins = 0;
+        for (CampaignState.History h : s.history) {
+            wins += h.outcome().equals("SUCCESS") ? 1 : 0;
+        }
+        Panel.Builder b = Panel.of(Component.literal("Journal")).sub(Ui.aqua(s.history.size() + (s.history.size() == 1 ? " Expedition" : " Expeditionen") + " (" + wins + " gelungen)  ·  " + s.clues.size() + (s.clues.size() == 1 ? " Hinweis" : " Hinweise")));
+        if (run != null) {
+            b.text(Ui.yellow("Gerade unterwegs: " + run.offer.title()));
+            if (run.lead != null && !run.objectives.isEmpty()) {
+                for (Objectives.Obj o : run.objectives) {
+                    String prog = o.done ? "" : o.count > 1 && o.progress > 0 ? "  (" + o.progress + " von " + o.count + ")" : "";
+                    b.text(flag(o.done, (o.optional ? "Nebenher: " : "") + Objectives.label(o) + prog));
+                }
+            } else {
+                b.text(Ui.gray(run.done ? "Der Auftrag ist erfüllt: zurück zum Rückholstein." : "Erfülle den Auftrag und kehre zum Rückholstein zurück."));
+            }
+        } else {
+            b.text(Ui.white("Gerade im Lager. Am Kartentisch wartest du auf die nächste Spur."));
+        }
         if (d.tier <= 1) {
             b.text(Ui.white("Für den Ausbau auf Stufe 2:"));
             b.text(flag(s.has(LeadGraph.CONTACT), "Kontakt zu Überlebenden"));
@@ -367,21 +483,100 @@ public final class CampaignUi {
                 b.text(Ui.gray("Bericht: In allen drei Dimensionen zeigen sich dieselben unmöglichen Eigenschaften, obwohl ihre Herkunft verschieden ist. Eine Erklärung gibt es nicht."));
             }
         }
-        if (!s.residents.isEmpty()) {
-            b.text(Ui.green("Im Lager leben: " + String.join(", ", s.residents.stream().map(Campaign::roleName).toList())));
-        } else {
-            b.text(Ui.gray("Im Lager lebt noch niemand außer dir. Händler und Tierpfleger musst du erst finden."));
+        if (!r.lastLoadout.isEmpty()) {
+            List<String> names = new ArrayList<>();
+            for (net.minecraft.nbt.Tag t : r.lastLoadout) {
+                ItemStack st = ItemStack.of((net.minecraft.nbt.CompoundTag) t);
+                if (!st.isEmpty() && names.size() < 6) {
+                    names.add((st.getCount() > 1 ? st.getCount() + " × " : "") + st.getHoverName().getString());
+                }
+            }
+            b.text(Ui.gray("Zuletzt mitgenommen: " + String.join(", ", names) + (r.lastLoadout.size() > names.size() ? " …" : "")));
         }
-        List<CampaignState.Clue> clues = new ArrayList<>(s.clues.values());
-        int from = Math.max(0, clues.size() - 6);
-        for (CampaignState.Clue c : clues.subList(from, clues.size())) {
-            b.text(Component.literal(sure(c.reliability()) + ": ").withStyle(ChatFormatting.AQUA).append(Component.literal(c.text()).withStyle(ChatFormatting.GRAY)));
+        b.card(Ui.icon(Items.WRITABLE_BOOK), Ui.white("Einsatzbuch"), Ui.aqua(String.valueOf(s.history.size())), Ui.gray("Jede Expedition bisher: wohin, und wie sie ausging."));
+        b.card(Ui.icon(Items.PAPER), Ui.white("Hinweise"), Ui.aqua(String.valueOf(s.clues.size())), Ui.gray("Was du von Expeditionen mitgebracht hast, und wie sicher es ist."));
+        b.card(Ui.icon(Items.CAMPFIRE), Ui.white("Lager"), Ui.aqua("Stufe " + d.tier), Ui.gray("Wer im Lager lebt, und was gebaut ist."));
+        if (run == null) {
+            b.button("Karte", 0);
         }
-        if (clues.isEmpty()) {
-            b.text(Ui.gray("Noch keine Hinweise. Sie entstehen auf Expeditionen."));
+        b.button("Schließen", 0);
+        boolean map = run == null;
+        Net.panel(p, b.build(), i -> {
+            switch (i) {
+                case 0 -> openHistory(p, d);
+                case 1 -> openClues(p, d);
+                case 2 -> openCampPage(p, d);
+                case 3 -> {
+                    if (map) {
+                        openMap(p, d);
+                    }
+                }
+                default -> { }
+            }
+        });
+    }
+
+    private static void openHistory(ServerPlayer p, RogueData d) {
+        CampaignState s = d.campaign;
+        Panel.Builder b = Panel.of(Component.literal("Einsatzbuch")).sub(Ui.aqua(s.history.size() + (s.history.size() == 1 ? " Eintrag" : " Einträge")));
+        if (s.history.isEmpty()) {
+            b.text(Ui.gray("Noch keine Expedition. Am Kartentisch findest du die erste Spur."));
+        }
+        int shown = 0;
+        for (int k = s.history.size() - 1; k >= 0 && shown < 40; k--, shown++) {
+            CampaignState.History h = s.history.get(k);
+            Family f = Families.get(h.family());
+            String title = f == null ? h.family() : f.title();
+            String variant = f == null || f.isExplore() ? "" : f.variant(h.variant()).title();
+            Component tag = switch (h.outcome()) {
+                case "SUCCESS" -> Ui.green("gelungen");
+                case "DEATH" -> Ui.red("gescheitert");
+                default -> Ui.yellow("abgebrochen");
+            };
+            b.card(Ui.icon(f == null ? Items.FILLED_MAP : iconOf(f)), Ui.white(title), tag, false, Ui.gray((variant.isEmpty() ? "" : variant + "  ·  ") + "Expedition Nr. " + h.run()));
         }
         b.button("Zurück", 0);
-        Net.panel(p, b.build(), i -> openMap(p, d));
+        Net.panel(p, b.build(), i -> openJournal(p, d));
+    }
+
+    private static void openClues(ServerPlayer p, RogueData d) {
+        CampaignState s = d.campaign;
+        Panel.Builder b = Panel.of(Component.literal("Hinweise")).sub(Ui.aqua(s.clues.size() + (s.clues.size() == 1 ? " Hinweis" : " Hinweise")));
+        if (s.clues.isEmpty()) {
+            b.text(Ui.gray("Noch keine Hinweise. Sie entstehen auf Expeditionen und führen zu neuen Spuren."));
+        }
+        List<CampaignState.Clue> clues = new ArrayList<>(s.clues.values());
+        for (int k = clues.size() - 1, shown = 0; k >= 0 && shown < 40; k--, shown++) {
+            CampaignState.Clue c = clues.get(k);
+            Family f = Families.get(c.family());
+            Component tag = c.reliability() >= 3 ? Ui.green(sure(c.reliability())) : c.reliability() == 2 ? Ui.aqua(sure(c.reliability())) : Ui.gray(sure(c.reliability()));
+            b.card(Ui.icon(f == null ? Items.PAPER : iconOf(f)), Ui.white(f == null ? "Hinweis" : f.title()), tag, false, Ui.gray(c.text()));
+        }
+        b.button("Zurück", 0);
+        Net.panel(p, b.build(), i -> openJournal(p, d));
+    }
+
+    private static void openCampPage(ServerPlayer p, RogueData d) {
+        CampaignState s = d.campaign;
+        Panel.Builder b = Panel.of(Component.literal("Lager")).sub(Ui.aqua("Stufe " + d.tier));
+        if (s.residents.isEmpty()) {
+            b.text(Ui.gray("Im Lager lebt noch niemand außer dir. Händler und Tierpfleger musst du erst auf einer Expedition finden."));
+        } else {
+            b.text(Ui.green("Im Lager leben: " + String.join(", ", s.residents.stream().map(Campaign::roleName).toList())));
+        }
+        boolean any = false;
+        for (String f : Facilities.ALL) {
+            int lv = s.level(f);
+            if (lv > 0) {
+                any = true;
+                b.text(Ui.white("✔ " + Facilities.title(f) + (lv > 1 ? " (Stufe " + lv + ")" : "")));
+            }
+        }
+        if (!any) {
+            b.text(Ui.gray("Noch keine Werkstätten gebaut. Sie entstehen am Pult der Forschung unter „Werkstätten“, sobald die Spuren dafür gefunden sind."));
+        }
+        b.button("Zurück", 0);
+        Net.panel(p, b.build(), i -> openJournal(p, d));
     }
 
     private static Component flag(boolean done, String text) {

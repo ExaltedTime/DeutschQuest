@@ -63,6 +63,10 @@ public final class Net {
     /** Server -> client, just before a camp chest window opens: how to draw it (usable slots, title, subtitle, accent colour). */
     /** The loading screen: what is going on and how far along it is (0 to 100); a negative percentage closes it. */
     public record Loading(String text, int percent) {}
+
+    /** The first-arrival film: the client plays it and answers with "1" when it is over (or skipped). */
+    public record Intro(int version) {}
+    public static java.util.function.Consumer<Intro> clientIntro = m -> {};
     public static java.util.function.Consumer<Loading> clientLoading = m -> {};
 
     public record ChestStyle(int usable, Component title, Component sub, int accent) {}
@@ -121,6 +125,8 @@ public final class Net {
         }, b -> new ChestStyle(b.readVarInt(), b.readComponent(), b.readComponent(), b.readInt()), (m, ctx) -> handle(ctx, () -> clientChest.accept(m)),
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Panel.class, Panel::encode, Panel::decode, (m, ctx) -> handle(ctx, () -> clientPanel.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Intro.class, (m, b) -> b.writeVarInt(m.version()), b -> new Intro(b.readVarInt()), (m, ctx) -> handle(ctx, () -> clientIntro.accept(m)),
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Loading.class, (m, b) -> {
             b.writeUtf(m.text(), 120);
             b.writeVarInt(m.percent() + 1);
@@ -143,6 +149,16 @@ public final class Net {
         DIALOGS.put(p.getUUID(), handler);
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), panel);
         return true;
+    }
+
+    /** Plays the first-arrival film on the player's client; {@code after} runs when it is over. Without the client part (or in a test) it runs at once. */
+    public static void intro(ServerPlayer p, Runnable after) {
+        if (testDriver != null || !supportsScreen(p)) {
+            after.run();
+            return;
+        }
+        DIALOGS.put(p.getUUID(), i -> after.run());
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Intro(1));
     }
 
     /** A menu with one "Weiter" button; Esc counts as Weiter. {@code after} runs once. */
@@ -188,6 +204,14 @@ public final class Net {
 
     private static void onAction(ServerPlayer player, int action) {
         if (player == null) {
+            return;
+        }
+        if (action == 3) { // the journal key: in the camp or on an expedition
+            if (dev.deutschquest.rogue.Camp.inCamp(player.level()) || dev.deutschquest.rogue.Missions.inRun(player.getUUID())) {
+                dev.deutschquest.rogue.CampaignUi.openJournal(player, dev.deutschquest.rogue.RogueData.get(player.server));
+            } else {
+                player.sendSystemMessage(Component.literal("Das Journal gibt es im Lager und auf Expeditionen.").withStyle(ChatFormatting.GRAY));
+            }
             return;
         }
         IntConsumer dlg = DIALOGS.remove(player.getUUID());

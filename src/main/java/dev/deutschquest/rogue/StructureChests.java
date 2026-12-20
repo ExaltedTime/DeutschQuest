@@ -23,14 +23,24 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 final class StructureChests {
     private StructureChests() {}
 
-    /** Every chest or barrel whose position lies inside the box (the chunks are generated first). */
+    /**
+     * Whether a container belongs to the structure: inside its box across, and below it down to {@link #DEPTH} blocks. The recorded box of some structures leaves out their
+     * cellars (the desert pyramid's four chests lie 7 blocks under the box it reports), and a structure's chests are never far above its roof either.
+     */
+    static boolean inside(BoundingBox box, BlockPos p) {
+        return p.getX() >= box.minX() && p.getX() <= box.maxX() && p.getZ() >= box.minZ() && p.getZ() <= box.maxZ() && p.getY() >= box.minY() - DEPTH && p.getY() <= box.maxY() + 8;
+    }
+
+    private static final int DEPTH = 24;
+
+    /** Every chest or barrel that belongs to the structure (see {@link #inside}); the chunks are generated first. */
     static List<BlockPos> find(ServerLevel level, BoundingBox box) {
         List<BlockPos> out = new ArrayList<>();
         for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
             for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
                 LevelChunk chunk = level.getChunk(cx, cz);
                 for (BlockEntity be : new ArrayList<>(chunk.getBlockEntities().values())) {
-                    if ((be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity) && box.isInside(be.getBlockPos())) {
+                    if ((be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity) && inside(box, be.getBlockPos())) {
                         out.add(be.getBlockPos().immutable());
                     }
                 }
@@ -62,6 +72,17 @@ final class StructureChests {
         }
         all.sort(rule(where, from));
         return all.get(rnd.nextInt(Math.min(3, all.size())));
+    }
+
+    /** Lays a stack on the floor where no container can be used: it never despawns, cannot be destroyed and glows, so it can be found. */
+    static void lay(ServerLevel level, BlockPos at, ItemStack stack) {
+        level.getChunk(at.getX() >> 4, at.getZ() >> 4);
+        net.minecraft.world.entity.item.ItemEntity e = new net.minecraft.world.entity.item.ItemEntity(level, at.getX() + 0.5, at.getY() + 0.25, at.getZ() + 0.5, stack);
+        e.setDeltaMovement(0, 0, 0);
+        e.setUnlimitedLifetime();
+        e.setInvulnerable(true);
+        e.setGlowingTag(true);
+        level.addFreshEntity(e);
     }
 
     /** Puts the stacks into free slots of the chest at {@code at}, or over the least useful stack if it is full. False if it is not a container. */

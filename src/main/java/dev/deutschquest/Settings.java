@@ -9,6 +9,8 @@ public final class Settings {
      * Off automatically when "No Structure Overlap" is installed (which it replaces).
      */
     public static boolean structureGuard = true;
+    /** Mowzie's Mobs: a boulder thrown with the Earthrend Gauntlet flies until it hits something instead of exploding after three seconds. */
+    public static boolean mowzieGauntletFix = true;
     /** A kind of which fewer than this many have been kept in a dimension is scarce, and never cancelled for touching a more common one. */
     public static int structureGuardProtect = 5;
     /** Blocks of clearance kept around the pieces of a structure. */

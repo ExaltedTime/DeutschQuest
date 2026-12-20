@@ -45,6 +45,10 @@ public final class DqConfig {
         list(b, "common", new ArrayList<>(Settings.structureGuardCommon), "Kinds that always count as common", v -> Settings.structureGuardCommon = new ArrayList<>(v));
         b.pop();
 
+        b.comment("Compatibility with other mods.").push("compat");
+        bool(b, "mowzieGauntletFix", Settings.mowzieGauntletFix, "Mowzie's Mobs: a boulder thrown with the Earthrend Gauntlet keeps flying until it hits something (normally it explodes after three seconds)", v -> Settings.mowzieGauntletFix = v);
+        b.pop();
+
         b.comment("Start-up checks and memory.").push("diagnostics");
         bool(b, "optimizationCheck", Settings.optimizationCheck, "Look at the installed performance mods for conflicts at start-up", v -> Settings.optimizationCheck = v);
         bool(b, "memoryWatch", Settings.memoryWatch, "Take a memory census when memory stays high", v -> Settings.memoryWatch = v);

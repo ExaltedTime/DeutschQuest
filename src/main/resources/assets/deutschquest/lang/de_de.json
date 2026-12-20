@@ -1,6 +1,7 @@
 {
   "key.categories.deutschquest": "DeutschQuest",
   "key.deutschquest.menu": "Bestiarium öffnen",
+  "key.deutschquest.journal": "Journal öffnen",
   "item.deutschquest.coin": "Münze",
   "item.deutschquest.blueprint": "Siedlungsbauplan"
 }

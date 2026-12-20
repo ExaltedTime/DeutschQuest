@@ -59,6 +59,61 @@ public final class Loadout {
         }
     }
 
+    /**
+     * What the player went with and brought home goes back into the same slot of the loadout, so it need not be put in again for every expedition. {@code went} is the
+     * loadout the expedition began with; {@code back} is what the player carries when it ends, and what is kept is taken out of it (the rest goes to the hall). An item
+     * counts as the same if it is the same item with the same tags apart from its wear, so a sword that lost durability is still the sword; a stack that was used up in
+     * part (arrows, food) comes back as far as there is any.
+     */
+    public static ListTag keep(ListTag went, java.util.List<ItemStack> back) {
+        ListTag out = new ListTag();
+        for (Tag el : went) {
+            CompoundTag t = (CompoundTag) el;
+            ItemStack want = ItemStack.of(t);
+            if (want.isEmpty()) {
+                continue;
+            }
+            int need = want.getCount();
+            ItemStack got = ItemStack.EMPTY;
+            for (var it = back.iterator(); it.hasNext() && need > 0;) {
+                ItemStack s = it.next();
+                if (!same(s, want)) {
+                    continue;
+                }
+                int take = Math.min(need, s.getCount());
+                if (got.isEmpty()) {
+                    got = s.copy();
+                    got.setCount(take);
+                } else {
+                    got.grow(take);
+                }
+                s.shrink(take);
+                need -= take;
+                if (s.isEmpty()) {
+                    it.remove();
+                }
+            }
+            if (!got.isEmpty()) {
+                CompoundTag n = new CompoundTag();
+                n.putInt("Slot", t.getInt("Slot"));
+                got.save(n);
+                out.add(n);
+            }
+        }
+        return out;
+    }
+
+    private static boolean same(ItemStack a, ItemStack b) {
+        if (!ItemStack.isSameItem(a, b)) {
+            return false;
+        }
+        CompoundTag ta = a.hasTag() ? a.getTag().copy() : new CompoundTag();
+        CompoundTag tb = b.hasTag() ? b.getTag().copy() : new CompoundTag();
+        ta.remove("Damage");
+        tb.remove("Damage");
+        return ta.equals(tb);
+    }
+
     public static boolean isLock(ItemStack s) {
         return s.is(Items.BARRIER) && s.hasTag() && s.getTag().getBoolean("dq_lock");
     }

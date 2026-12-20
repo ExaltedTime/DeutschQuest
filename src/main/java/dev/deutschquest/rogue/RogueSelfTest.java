@@ -228,7 +228,7 @@ public final class RogueSelfTest {
                 }
             }
         }
-        String goal = hunt ? "target " + st.targetType + (st.target != null && arena.getEntity(st.target) != null ? " loaded" : " MISSING") : "chest " + (st.cache != null && arena.getBlockState(st.cache).is(net.minecraft.world.level.block.Blocks.CHEST) ? "ok" : "MISSING");
+        String goal = hunt ? "target " + st.targetType + (st.target != null && arena.getEntity(st.target) != null ? " loaded" : " MISSING") : "containers " + StructureChests.find(arena, st.box).size() + " (need " + st.need + ")";
         String line = "[rogue-trial] " + id + " ok in " + ms + " ms in " + st.key.location().getPath() + ", landing " + st.extract.toShortString() + " (" + arena.getBlockState(st.extract.below()).getBlock().getDescriptionId() + "): tier " + site.tier() + ", box " + st.box.getXSpan() + "x" + st.box.getYSpan() + "x" + st.box.getZSpan() + ", border " + (int) (2 * st.half)
                 + ", " + goal + ", guards " + kinds + " (" + outside + " outside the structure, " + fx + " with effects)" + (TestMode.on() ? ", recall item" : "");
         Missions.quiet = true;
@@ -419,7 +419,9 @@ public final class RogueSelfTest {
         check(r.loadout.isEmpty() && !r.away.isEmpty(), "loadout and left-behind gear are recorded");
         Missions.Run s1 = Missions.RUNS.get(p.getUUID());
         var arena = (net.minecraft.server.level.ServerLevel) p.level();
-        check(s1 != null && s1.cache != null && arena.getBlockState(s1.cache).is(net.minecraft.world.level.block.Blocks.CHEST), "the loot chest stands in the middle of the structure");
+        var own = s1 == null ? java.util.List.<net.minecraft.core.BlockPos>of() : StructureChests.find(arena, s1.box);
+        check(s1 != null && !own.isEmpty() && s1.need >= 1, "the structure has containers of its own, and the job asks for " + (s1 == null ? 0 : s1.need) + " of them");
+        check(own.stream().noneMatch(b -> arena.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c && c.hasCustomName()), "no chest of ours was added to the structure");
         check(arena.getWorldBorder().getSize() < 2000, "the area is fenced (border " + (int) arena.getWorldBorder().getSize() + ")");
         check(s1 != null && Missions.isExtractionBlock(s1.extract), "the extraction stone is protected");
         check(s1 != null && arena.getBlockState(ExtractionFx.beacon(s1.extract)).is(net.minecraft.world.level.block.Blocks.BEACON) && Missions.isExtractionBlock(ExtractionFx.pane(s1.extract)) && arena.getBlockState(ExtractionFx.beacon(s1.extract).below()).is(net.minecraft.world.level.block.Blocks.IRON_BLOCK),
@@ -465,8 +467,10 @@ public final class RogueSelfTest {
         check(!Missions.inRun(p.getUUID()), "(the game was closed)");
         check(Missions.resume(p) && Missions.inRun(p.getUUID()), "the run is taken up again");
         s1 = Missions.RUNS.get(p.getUUID());
-        Missions.onContainerOpened(p, s1.cache);
-        check(s1.done, "opening the loot chest completes a loot mission");
+        for (var b : StructureChests.find((net.minecraft.server.level.ServerLevel) p.level(), s1.box).stream().limit(Math.max(1, s1.need)).toList()) {
+            Missions.onContainerOpened(p, b);
+        }
+        check(s1.done, "opening the structure's own containers completes a loot mission");
         p.getInventory().add(new ItemStack(Items.DIAMOND, 3)); // loot found in the run
         p.hurt(p.damageSources().genericKill(), 10_000f);
         check(Camp.inCamp(p.level()), "after death the player is back in the camp");
@@ -501,7 +505,8 @@ public final class RogueSelfTest {
         check(clicked, "the extraction stone accepted the click");
         check(Camp.inCamp(p.level()), "after extraction the player is in the camp");
         check(Stash.count(p.server, Items.GOLD_INGOT) == 7, "the loot is in the hall's barrels");
-        check(Stash.count(p.server, Items.IRON_SWORD) == swords1 + 1, "the surviving loadout is in the hall");
+        check(Stash.count(p.server, Items.IRON_SWORD) == swords1 && r.loadout.stream().anyMatch(t -> ItemStack.of((net.minecraft.nbt.CompoundTag) t).is(Items.IRON_SWORD)),
+                "the surviving loadout is back in the loadout slot, not in the hall");
         check(Stash.count(p.server, Items.EMERALD) > 0, "the reward items are in the hall");
         check(r.wins == wins0 + 1, "the win was counted");
         check(has(p, Items.COBBLESTONE), "camp gear is back");

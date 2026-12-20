@@ -45,6 +45,10 @@ public class PanelScreen extends Screen {
     private final List<int[]> cardBox = new ArrayList<>(); // x, y (unscrolled, relative to list top), w, h
     private final List<int[]> buttonBox = new ArrayList<>(); // x, y, w, h (screen)
     private List<FormattedCharSequence> bodyLines = List.of();
+    private int mapHover = -1;
+    private int mapShift; // what the map pushes the text and the cards down by
+    private int mapTop; // relative to the list top, unscrolled
+    private int mapH;
 
     public PanelScreen(Panel panel) {
         super(panel.title());
@@ -108,7 +112,11 @@ public class PanelScreen extends Screen {
         int bodyH = bodyLines.isEmpty() ? 0 : bodyLines.size() * 10 + 6;
         // the text and the cards form one scrolling column: on a small window a long text no longer pushes the list out of the panel (and the buttons stay in view)
         cardBox.clear();
-        int y = bodyH;
+        Panel.MapView map = panel.map();
+        mapTop = 0; // the map comes first: it is what the screen is for
+        mapH = map == null ? 0 : Math.min(230, 40 + map.rows() * 34);
+        mapShift = mapH > 0 ? mapH + 6 : 0;
+        int y = mapShift + bodyH;
         for (Panel.Card c : panel.cards()) {
             int textW = inner - 12 - 44 - tagWidth(c) - (tagWidth(c) > 0 ? 8 : 0);
             int lines = 0;
@@ -184,6 +192,32 @@ public class PanelScreen extends Screen {
         return -1;
     }
 
+    /** The map's node under the pointer, or -1. */
+    private int nodeAt(double mx, double my) {
+        Panel.MapView map = panel.map();
+        if (map == null || my < listTop || my > listBottom) {
+            return -1;
+        }
+        for (int i = 0; i < map.nodes().size(); i++) {
+            int[] b = nodeBox(map, i);
+            if (mx >= b[0] - 4 && mx < b[0] + b[2] + 4 && my >= b[1] - 4 && my < b[1] + b[3] + 14) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** x, y, w, h of a node's picture on the screen (scrolled). */
+    private int[] nodeBox(Panel.MapView map, int i) {
+        Panel.MapNode n = map.nodes().get(i);
+        int mw = pw - 28;
+        int x0 = px + 14;
+        int y0 = (int) (listTop + mapTop - scroll);
+        int cx = x0 + 10 + (int) (n.x() * (mw - 20));
+        int cy = y0 + 26 + (int) (n.y() * (mapH - 26 - 30));
+        return new int[] {cx - 11, cy - 11, 22, 22};
+    }
+
     private int buttonAt(double mx, double my) {
         for (int i = 0; i < buttonBox.size(); i++) {
             int[] b = buttonBox.get(i);
@@ -197,6 +231,14 @@ public class PanelScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
+            int nd = nodeAt(mx, my);
+            if (nd >= 0) {
+                int card = panel.map().nodes().get(nd).card();
+                if (card >= 0 && card < panel.cards().size() && panel.cards().get(card).enabled()) {
+                    send(card);
+                }
+                return true;
+            }
             int c = cardAt(mx, my);
             if (c >= 0 && panel.cards().get(c).enabled()) {
                 send(c);
@@ -283,6 +325,97 @@ public class PanelScreen extends Screen {
         scroll = Math.max(0, Math.min(maxScroll(), scroll));
     }
 
+    /** The route map: a parchment-dark field with a title for each column, dashed lines between places that lead to each other, and a picture for each place. */
+    private void drawMap(GuiGraphics g, int mx, int my) {
+        Panel.MapView map = panel.map();
+        Font f = font;
+        int x0 = px + 14;
+        int y0 = (int) (listTop + mapTop - scroll);
+        int w = pw - 28;
+        if (y0 + mapH < listTop || y0 > listBottom) {
+            return;
+        }
+        g.fill(x0 - 1, y0 - 1, x0 + w + 1, y0 + mapH + 1, 0xFF4A3C22);
+        g.fillGradient(x0, y0, x0 + w, y0 + mapH, 0xFF2A2417, 0xFF1B1810);
+        int cols = Math.max(1, map.columns().size());
+        for (int i = 0; i < cols; i++) {
+            int cx0 = x0 + i * w / cols;
+            if (i > 0) {
+                for (int yy = y0 + 20; yy < y0 + mapH - 6; yy += 4) {
+                    g.fill(cx0, yy, cx0 + 1, yy + 2, 0x44E0B040);
+                }
+            }
+            if (i < map.columns().size()) {
+                Component h = map.columns().get(i);
+                g.drawString(f, h, cx0 + (w / cols - f.width(h)) / 2, y0 + 6, 0xFFE0B040, false);
+            }
+        }
+        g.fill(x0 + 6, y0 + 17, x0 + w - 6, y0 + 18, 0x55E0B040);
+        for (int[] e : map.edges()) {
+            int[] a = nodeBox(map, e[0]);
+            int[] b = nodeBox(map, e[1]);
+            double ax = a[0] + 11;
+            double ay = a[1] + 11;
+            double dx = b[0] + 11 - ax;
+            double dy = b[1] + 11 - ay;
+            int steps = (int) Math.max(1, Math.hypot(dx, dy) / 3);
+            boolean lit = map.nodes().get(e[0]).state() == 2;
+            for (int s = 0; s < steps; s += 2) {
+                int lx = (int) (ax + dx * s / steps);
+                int ly = (int) (ay + dy * s / steps);
+                g.fill(lx, ly, lx + 2, ly + 2, lit ? 0xAA58C878 : 0x88B09040);
+            }
+        }
+        int hover = nodeAt(mx, my);
+        for (int i = 0; i < map.nodes().size(); i++) {
+            Panel.MapNode n = map.nodes().get(i);
+            int[] b = nodeBox(map, i);
+            int ring = switch (n.state()) {
+                case 2 -> 0xFF58C878;
+                case 3 -> 0xFFE8C040;
+                case 0 -> 0xFF5A5A68;
+                default -> n.tint();
+            };
+            boolean hot = i == hover && n.card() >= 0;
+            g.fill(b[0] - 2, b[1] - 2, b[0] + b[2] + 2, b[1] + b[3] + 2, ring);
+            g.fill(b[0] - 1, b[1] - 1, b[0] + b[2] + 1, b[1] + b[3] + 1, hot ? 0xFF3A3A4E : 0xFF11111A);
+            if (!n.icon().isEmpty()) {
+                g.renderItem(n.icon(), b[0] + 3, b[1] + 3);
+            }
+            if (n.state() == 0) { // not reachable yet: veiled
+                g.fill(b[0] - 1, b[1] - 1, b[0] + b[2] + 1, b[1] + b[3] + 1, 0x99101018);
+            }
+            if (n.state() == 2) {
+                g.drawString(f, "✔", b[0] + b[2] - 6, b[1] - 3, 0xFF58C878, true);
+            }
+            // the name wraps onto up to two lines under the picture (the whole name is in the tooltip)
+            var lines = f.split(n.label(), 78);
+            g.pose().pushPose();
+            g.pose().translate(b[0] + b[2] / 2f, b[1] + b[3] + 3, 0);
+            g.pose().scale(0.75f, 0.75f, 1f);
+            for (int li = 0; li < Math.min(2, lines.size()); li++) {
+                g.drawString(f, lines.get(li), -f.width(lines.get(li)) / 2, li * 9, n.state() == 0 ? 0xFF8A8A98 : 0xFFE6E6EE, false);
+            }
+            g.pose().popPose();
+        }
+        mapHover = hover;
+    }
+
+    private void drawMapTooltip(GuiGraphics g, int mx, int my) {
+        Panel.MapView map = panel.map();
+        if (map == null || mapHover < 0 || mapHover >= map.nodes().size()) {
+            return;
+        }
+        Panel.MapNode n = map.nodes().get(mapHover);
+        String st = switch (n.state()) {
+            case 2 -> "erledigt";
+            case 3 -> "Bergung";
+            case 0 -> "noch nicht erreichbar";
+            default -> "offen: anklicken";
+        };
+        g.renderComponentTooltip(font, List.of(n.label(), Component.literal(st).withStyle(net.minecraft.ChatFormatting.GRAY)), mx, my);
+    }
+
     private static int shade(int argb, double f) {
         int r = (int) Math.min(255, ((argb >> 16) & 255) * f);
         int g = (int) Math.min(255, ((argb >> 8) & 255) * f);
@@ -312,12 +445,15 @@ public class PanelScreen extends Screen {
         // text and cards scroll together
         int hover = cardAt(mx, my);
         g.enableScissor(px, listTop, px + pw, listBottom);
-        int y = (int) (listTop + 4 - scroll);
+        int y = (int) (listTop + 4 - scroll) + mapShift;
         for (FormattedCharSequence l : bodyLines) {
             if (y + 10 >= listTop && y <= listBottom) {
                 g.drawString(f, l, px + 14, y, 0xFFC8C8D0, false);
             }
             y += 10;
+        }
+        if (mapH > 0) {
+            drawMap(g, mx, my);
         }
         for (int i = 0; i < cardBox.size(); i++) {
             int[] b = cardBox.get(i);
@@ -373,6 +509,7 @@ public class PanelScreen extends Screen {
             }
         }
         g.disableScissor();
+        drawMapTooltip(g, mx, my);
         // scroll bar
         if (maxScroll() > 0) {
             int[] th = PanelMath.thumb(listBottom - listTop, contentH, scroll, maxScroll());

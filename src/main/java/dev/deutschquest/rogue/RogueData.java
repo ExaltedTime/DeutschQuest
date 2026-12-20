@@ -61,6 +61,8 @@ public final class RogueData extends SavedData {
         /** The old personal stash (before 4.4.0, when the hall became the only storage): what is in it moves into the hall's barrels. The loadout is an item list with a "Slot" byte. */
         public ListTag stash = new ListTag();
         public ListTag loadout = new ListTag();
+        /** What the player went on the last expedition with (slots and stacks as they were); a returning player gets what is left of it back into the loadout, see {@link Loadout#keep}. */
+        public ListTag lastLoadout = new ListTag();
         /** What the player carried when the expedition started (all of it, including armour and off hand), restored when it ends. */
         public ListTag away = new ListTag();
         public final Set<String> known = new LinkedHashSet<>();
@@ -140,6 +142,7 @@ public final class RogueData extends SavedData {
             r.terminals = c.getInt("terminals");
             r.stash = c.getList("stash", Tag.TAG_COMPOUND);
             r.loadout = c.getList("loadout", Tag.TAG_COMPOUND);
+            r.lastLoadout = c.getList("lastLoadout", Tag.TAG_COMPOUND);
             r.away = c.getList("away", Tag.TAG_COMPOUND);
             for (Tag s : c.getList("known", Tag.TAG_STRING)) {
                 r.known.add(s.getAsString());
@@ -206,6 +209,7 @@ public final class RogueData extends SavedData {
             c.putInt("terminals", r.terminals);
             c.put("stash", r.stash);
             c.put("loadout", r.loadout);
+            c.put("lastLoadout", r.lastLoadout);
             c.put("away", r.away);
             ListTag known = new ListTag();
             r.known.forEach(s -> known.add(StringTag.valueOf(s)));

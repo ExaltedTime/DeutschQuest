@@ -20,6 +20,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class DeutschQuestClient {
     static final KeyMapping MENU = new KeyMapping("key.deutschquest.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.deutschquest");
 
+    static final KeyMapping JOURNAL = new KeyMapping("key.deutschquest.journal", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "key.categories.deutschquest");
+
     private DeutschQuestClient() {}
 
     @Mod.EventBusSubscriber(modid = DeutschQuest.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -45,12 +47,14 @@ public final class DeutschQuestClient {
             };
             Net.clientCoins = c -> CoinsHud.coins = c;
             Net.clientLoading = LoadingScreen::news;
+            Net.clientIntro = m -> Minecraft.getInstance().setScreen(new IntroScreen());
             Pictures.init();
         }
 
         @SubscribeEvent
         public static void keys(RegisterKeyMappingsEvent e) {
             e.register(MENU);
+            e.register(JOURNAL);
         }
     }
 
@@ -77,6 +81,11 @@ public final class DeutschQuestClient {
             while (MENU.consumeClick()) {
                 if (mc.player != null && mc.screen == null) {
                     Net.CHANNEL.sendToServer(new Net.Action(2));
+                }
+            }
+            while (JOURNAL.consumeClick()) {
+                if (mc.player != null && mc.screen == null) {
+                    Net.CHANNEL.sendToServer(new Net.Action(3));
                 }
             }
         }

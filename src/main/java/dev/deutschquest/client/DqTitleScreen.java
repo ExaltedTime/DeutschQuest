@@ -33,9 +33,10 @@ public final class DqTitleScreen extends TitleScreen {
     private static final int GOLD = 0xFFE0B040;
     private static final String[] TIPS = {
             "Kehre immer über den Rückholstein zurück: Erst dort ist die Beute sicher.",
-            "Nur was im Ausrüstungsraum liegt, geht auf die Expedition mit.",
-            "Wer eine Akte liest, bevor er aufbricht, findet sein Ziel leichter.",
-            "Je mehr du über ein Ziel weißt, desto besser die Belohnung.",
+            "Nur was im Ausrüstungsraum liegt, geht auf die Expedition mit. Was du heil heimbringst, liegt dort wieder bereit.",
+            "Eine Akte am Lesepult verrät dir vorher, wer dich erwartet. Nötig ist sie nicht.",
+            "Mit J öffnest du das Journal: was du gerade tust, was dem Lager fehlt und was bisher geschah.",
+            "Die Karte am Kartentisch zeigt, wie die Spuren zusammenhängen: Gestrichelte Linien führen von einer zur nächsten.",
             "Verkauf beim Händler, was du nicht brauchst, und kauf, was fehlt.",
             "In der Lagerhalle liegt alles, was du sammelst. Neue Fässer stellst du einfach dazu.",
             "Erforsche eine Verzauberung am Forschungstisch, dann kannst du ihren Namen lesen."
@@ -161,6 +162,23 @@ public final class DqTitleScreen extends TitleScreen {
         }
         g.fillGradient(0, 0, this.width, this.height, 0x88050510, 0xDD050510);
         int cx = this.width / 2;
+        long ms = net.minecraft.Util.getMillis();
+        // a warm glow behind the name that breathes, and embers rising through the whole screen
+        int glowA = (int) (34 + 14 * Math.sin(ms / 1400.0));
+        int gy0 = Math.max(0, top - 14);
+        int gy1 = top + (int) (9 * scale) + 40;
+        g.fillGradient(0, gy0, this.width, (gy0 + gy1) / 2, 0x00E0A030, (glowA << 24) | 0xE0A030);
+        g.fillGradient(0, (gy0 + gy1) / 2, this.width, gy1, (glowA << 24) | 0xE0A030, 0x00E0A030);
+        for (int i = 0; i < 38; i++) {
+            float seed = i * 12.9898f;
+            float fx = frac((float) Math.sin(seed) * 43758.547f);
+            float sp = 0.012f + 0.028f * frac((float) Math.sin(seed * 1.7f) * 9137.1f);
+            float y = this.height + 10 - ((ms * sp + fx * this.height * 3f) % (this.height + 20f));
+            float x = fx * this.width + (float) Math.sin(ms / 900.0 + seed) * 9f;
+            int a = (int) Math.max(0, Math.min(190, 210 * (1f - Math.abs(y / this.height - 0.55f) * 1.5f)));
+            int sz = i % 5 == 0 ? 3 : 2;
+            g.fill((int) x, (int) y, (int) x + sz, (int) y + sz, (a << 24) | (i % 3 == 0 ? 0xFFD060 : 0xE08030));
+        }
         // the name
         String a = "Deutsch";
         String b = "Quest";
@@ -173,8 +191,30 @@ public final class DqTitleScreen extends TitleScreen {
         g.drawString(this.font, a, 0, 0, GOLD, true);
         g.drawString(this.font, b, wa, 0, 0xFFFFFFFF, true);
         g.pose().popPose();
+        // a band of light passing over the name every few seconds
+        float sweep = (ms % 6500L) / 6500f;
+        int shineX = (int) (cx - total / 2f - 30 + (total + 60) * sweep);
+        g.enableScissor((int) (cx - total / 2f), top, (int) (cx + total / 2f), top + (int) (9 * scale));
+        g.fillGradient(shineX, top, shineX + 10, top + (int) (9 * scale), 0x00FFFFFF, 0x55FFFFFF);
+        g.fillGradient(shineX + 10, top, shineX + 20, top + (int) (9 * scale), 0x55FFFFFF, 0x00FFFFFF);
+        g.disableScissor();
+        // the compass that always points home, and the book of research, on either side
+        int iy = top + (int) (9 * scale) / 2 - 8;
+        float bob = (float) Math.sin(ms / 700.0) * 2f;
+        g.pose().pushPose();
+        g.pose().translate(cx - total / 2f - 44, iy + bob, 0);
+        g.pose().scale(2f, 2f, 1f);
+        g.renderItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COMPASS), 0, 0);
+        g.pose().popPose();
+        g.pose().pushPose();
+        g.pose().translate(cx + total / 2f + 12, iy - bob, 0);
+        g.pose().scale(2f, 2f, 1f);
+        g.renderItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK), 0, 0);
+        g.pose().popPose();
         int ruleY = top + (int) (9 * scale) + 4;
-        g.fill(cx - 90, ruleY, cx + 90, ruleY + 1, GOLD);
+        g.fillGradient(cx - 120, ruleY, cx, ruleY + 1, 0x00E0B040, GOLD);
+        g.fillGradient(cx, ruleY, cx + 120, ruleY + 1, GOLD, 0x00E0B040);
+        g.fill(cx - 2, ruleY - 1, cx + 2, ruleY + 3, GOLD);
         Component sub = Component.literal("Expeditionen überleben. Verzauberungen erforschen.").withStyle(net.minecraft.ChatFormatting.GRAY);
         g.drawCenteredString(this.font, sub, cx, ruleY + 6, 0xFFAAAAAA);
         for (var r : this.renderables) {
@@ -192,6 +232,10 @@ public final class DqTitleScreen extends TitleScreen {
         g.drawString(this.font, mcv, this.width - this.font.width(mcv) - 4, this.height - 11, 0xFF6C6C7C, false);
     }
 
+    private static float frac(float v) {
+        return v - (float) Math.floor(v);
+    }
+
     /** A flat dark button with a gold edge when it is hovered (or the main one). */
     private static final class Flat extends Button {
         private final boolean main;
@@ -207,7 +251,10 @@ public final class DqTitleScreen extends TitleScreen {
             int bg = hot ? 0xF02A2A3C : 0xF0181824;
             int edge = hot ? GOLD : main ? 0xFF9A7A28 : 0xFF3C3C4E;
             g.fill(getX(), getY(), getX() + width, getY() + height, edge);
-            g.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, bg);
+            g.fillGradient(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, bg, hot ? 0xF03A3040 : 0xF00E0E18);
+            if (hot) {
+                g.fill(getX() + 1, getY() + 1, getX() + 4, getY() + height - 1, GOLD);
+            }
             if (main) {
                 g.fill(getX() + 1, getY() + height - 3, getX() + width - 1, getY() + height - 1, 0x66E0B040);
             }
