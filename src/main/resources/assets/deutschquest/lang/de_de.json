@@ -3,5 +3,8 @@
   "key.deutschquest.menu": "Bestiarium öffnen",
   "key.deutschquest.journal": "Journal öffnen",
   "item.deutschquest.coin": "Münze",
-  "item.deutschquest.blueprint": "Siedlungsbauplan"
+  "item.deutschquest.blueprint": "Siedlungsbauplan",
+  "deutschquest.world.enabled": "Mod DeutschQuest in dieser Welt aktivieren (Lager und Expeditionen)",
+  "gamerule.deutschquestEnabled": "DeutschQuest in dieser Welt aktivieren (Lager und Expeditionen)",
+  "deutschquest.subtitle.intro_music": "Filmmusik"
 }

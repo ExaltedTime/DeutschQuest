@@ -61,6 +61,11 @@ public final class EnchantedBooks {
         };
     }
 
+    /** The kind (glyph layer) of a book: 0 for none, else 1 to 8. */
+    static float kindFor(ItemStack s) {
+        return kindProperty(s);
+    }
+
     /** The model predicate {@code deutschquest:kind}: which glyph layer the book gets. */
     private static float kindProperty(ItemStack s) {
         ResourceLocation id = first(s);

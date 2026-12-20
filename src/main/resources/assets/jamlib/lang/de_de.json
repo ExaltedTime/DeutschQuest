@@ -1,0 +1,16 @@
+{
+ "config.jamlib.edit_manually": "Manuell bearbeiten",
+ "config.jamlib.matches_regex_tooltip": "Der Wert sollte mit dem folgenden regulären Ausdruck übereinstimmen: %s",
+ "config.jamlib.open": "Öffnen",
+ "config.jamlib.requires_restart_tooltip": "Ein Neustart ist erforderlich, damit diese Änderung wirksam wird",
+ "config.jamlib.reset": "Zurücksetzen",
+ "config.jamlib.reset_tooltip": "Auf Standardwert zurücksetzen",
+ "config.jamlib.within_range_tooltip": "Der Wert sollte zwischen %d und %d liegen.",
+ "text.jamlib.renamed_1": "Die folgenden Mod-Dateien wurden umbenannt - dies ist oft ein Zeichen dafür, dass ein Mod %s ist.",
+ "text.jamlib.renamed_1.1": "ohne Genehmigung weiterverteilt",
+ "text.jamlib.renamed_2": "Sites wie %s %s und kann für %s verwendet werden. Mods können offiziell auf %s und %s gefunden werden.",
+ "text.jamlib.renamed_2.2": "Schaden modders",
+ "text.jamlib.renamed_2.3": "Verbreitung von Malware",
+ "text.jamlib.renamed_2.4": "Fluchschmiede",
+ "text.jamlib.renamed_3": "Diese Nachricht erscheint nur einmal. %s."
+}

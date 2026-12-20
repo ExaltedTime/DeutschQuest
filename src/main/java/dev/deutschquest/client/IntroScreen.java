@@ -43,6 +43,39 @@ public final class IntroScreen extends Screen {
     private float pitch0;
     private boolean hideGui;
     private boolean done;
+    private MusicInstance music;
+
+    /** The film's music: fades in, fades out before its end, and stops with the film. Its volume follows the music slider (sound category music). */
+    private final class MusicInstance extends net.minecraft.client.resources.sounds.AbstractTickableSoundInstance {
+        private boolean fadeOutNow;
+        private final long t0 = System.currentTimeMillis();
+
+        MusicInstance() {
+            super(SoundEvent.createVariableRangeEvent(new ResourceLocation("deutschquest", "intro.music")), net.minecraft.sounds.SoundSource.MUSIC, net.minecraft.util.RandomSource.create());
+            this.looping = false;
+            this.relative = true;
+            this.attenuation = net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE;
+            this.volume = 0.01f;
+        }
+
+        void fadeOut() {
+            fadeOutNow = true;
+        }
+
+        @Override
+        public void tick() {
+            float ms = System.currentTimeMillis() - t0;
+            float v = Math.min(1f, ms / 2500f); // in
+            v = Math.min(v, Mth.clamp((34_000f - ms) / 3000f, 0f, 1f)); // out before the recording ends
+            if (fadeOutNow) {
+                v = 0f;
+            }
+            this.volume = Math.max(0.0001f, v * 0.85f);
+            if (fadeOutNow && ms > 0) {
+                this.stop();
+            }
+        }
+    }
 
     public IntroScreen() {
         super(Component.literal("Intro"));
@@ -78,6 +111,18 @@ public final class IntroScreen extends Screen {
         }
         hideGui = mc.options.hideGui;
         mc.options.hideGui = true;
+        if (mc.getSoundManager().getSoundEvent(new ResourceLocation("deutschquest", "intro.music")) != null) {
+            mc.getMusicManager().stopPlaying();
+            music = new MusicInstance();
+            mc.getSoundManager().play(music);
+        }
+    }
+
+    private void stopMusic() {
+        if (music != null) {
+            music.fadeOut();
+            music = null;
+        }
     }
 
     private void finish() {
@@ -85,6 +130,7 @@ public final class IntroScreen extends Screen {
             return;
         }
         done = true;
+        stopMusic();
         Minecraft mc = Minecraft.getInstance();
         mc.options.hideGui = hideGui;
         Net.CHANNEL.sendToServer(new Net.Answer("1"));
@@ -98,6 +144,7 @@ public final class IntroScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         if (!done) {
             done = true;
+            stopMusic();
             mc.options.hideGui = hideGui;
             if (mc.getConnection() != null && mc.player != null) {
                 Net.CHANNEL.sendToServer(new Net.Action(1));

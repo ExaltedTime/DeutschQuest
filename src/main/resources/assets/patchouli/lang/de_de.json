@@ -1,0 +1,10 @@
+{
+ "item.patchouli.comprehensive_test_book.landing": "Was hoffentlich zu einem umfassenden Testbuch für alle Patchouli werden wird, statt dem Mischmasch von zufälligen Spaghetti, die wir jetzt haben.",
+ "item.patchouli.guide_book": "Handbuch",
+ "item.patchouli.guide_book.invalid": "Ungültiges Buch: %s",
+ "item.patchouli.guide_book.undefined": "Ungültiges Buch: keine ID definiert",
+ "item.patchouli:pamphlet.landing": "Ein Test-Broschüre, das ist ein Buch mit nur einer Kategorie.",
+ "patchouli.gui.lexicon.button.mark_all_read": "Alle als gelesen markieren",
+ "patchouli.gui.lexicon.button.toggle_mock_header": "Mock Header umschalten",
+ "patchouli.gui.lexicon.no_entries": "Keine Einträge"
+}

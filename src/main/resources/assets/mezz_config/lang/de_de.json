@@ -1,0 +1,17 @@
+{
+ "mezz_config.config.defaultValue": "Standardwert: %s",
+ "mezz_config.config.description": "Beschreibung: %s",
+ "mezz_config.config.fileWatcher": "Datei ansehen",
+ "mezz_config.config.fileWatcher.changeSettlingDelayMilliseconds": "Verzögerungseinstellung ändern",
+ "mezz_config.config.fileWatcher.description": "Steuert automatische Konfigurationsdatei beobachten und laden Timing.",
+ "mezz_config.config.fileWatcher.enabled": "Automatische Dateiüberwachung",
+ "mezz_config.config.fileWatcher.missingDirectoryRetryIntervalMilliseconds": "Fehlende Verzeichniswiederholung Intervall",
+ "mezz_config.config.fileWatcher.missingDirectoryRetryIntervalMilliseconds.description": "Millisekunden zwischen Versuchen, Konfigurationsverzeichnissen zu beobachten, die noch nicht existieren.",
+ "mezz_config.config.logging": "Protokollierung",
+ "mezz_config.config.logging.description": "Steuert optionale MezzConfig-Diagnoseprotokollierung.",
+ "mezz_config.config.logging.logUntranslatedKeys": "Unübersetzte Schlüssel protokollieren",
+ "mezz_config.config.logging.logUntranslatedKeys.description": "Log Kategorie und Wert Lokalisierungsschlüssel, die in der aktiven Sprache fehlen. Standardmäßig in Entwicklungsumgebungen aktiviert.",
+ "mezz_config.config.requiresGameRestart": "Erfordert einen Neustart des Spiels, um wirksam zu werden.",
+ "mezz_config.config.requiresWorldRestart": "Erfordert einen Neustart der Welt, um wirksam zu werden.",
+ "mezz_config.config.valueValues": "Gültige Werte: %s"
+}

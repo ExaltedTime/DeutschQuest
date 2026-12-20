@@ -1,0 +1,7 @@
+{
+  "intro.music": {
+    "category": "music",
+    "sounds": [{ "name": "deutschquest:intro_music", "stream": true }],
+    "subtitle": "deutschquest.subtitle.intro_music"
+  }
+}

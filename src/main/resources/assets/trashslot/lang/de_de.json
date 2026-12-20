@@ -1,0 +1,20 @@
+{
+ "config.trashslot.allowDeletionWhileTrashSlotIsInvisible": "Deletion zulassen, während TrashSlot unsichtbar ist",
+ "config.trashslot.deletionDenyList": "Liste der Löschungsverweigerung",
+ "config.trashslot.deletionDenyList.tooltip": "Liste der Elemente, die nicht gelöscht werden können, im durch Komma getrennten Format von \"modid:name\".",
+ "config.trashslot.enableDeleteKeysInCreative": "Schlüssel im Kreativen löschen",
+ "config.trashslot.enableHints": "Hinweise aktivieren",
+ "config.trashslot.enableHints.tooltip": "TrashSlot zeigt einen Hinweis, wenn der Papierkorb zum ersten Mal ausgeschaltet wird oder auf einem unterstützten Bildschirm aktiviert werden kann.",
+ "config.trashslot.instantDeletion": "Sofortige Löschung",
+ "config.trashslot.instantDeletion.tooltip": "Dies bewirkt, dass der Löschen-Slot, um Elemente sofort zu löschen, ähnlich wie Creative Mode.",
+ "config.trashslot.title": "Müllabfuhr",
+ "key.categories.trashslot": "Müllabfuhr",
+ "key.trashslot.delete": "Eintrag löschen",
+ "key.trashslot.deleteAll": "Alle Einträge des Typs löschen",
+ "key.trashslot.toggle": "Papierkorb anzeigen/verbergen",
+ "key.trashslot.toggle_lock": "Sperren/Entsperren von Papierkorbslot",
+ "trashslot.config.instantDeletion": "Sofortige Löschung",
+ "trashslot.hint.deletedWhileHidden": "Ein Stück verwüstet!",
+ "trashslot.hint.deletionDenied": "Artikel kann nicht zerstört werden!",
+ "trashslot.serverNotInstalled": "Der Server hat keinen TrashSlot installiert. Dieser Mod wird deaktiviert."
+}

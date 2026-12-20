@@ -10,6 +10,7 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 | `[rogue] enchantBrowserAll` | `false` | The enchantment catalogue shows every enchantment with its name and description from the start (off: only researched ones are readable). |
 | `[rogue] defaultGerman` | `true` | Client: the first start switches the game language to German, once. |
 | `[rogue] customTitleScreen` | `true` | Client: DeutschQuest's own main menu instead of the vanilla one. |
+| `[rogue] titleStyle` | `dusk` | Client: look of that menu: `dusk` (camp under the stars), `grimoire` (an open book) or `classic` (the earlier design with the picture folder behind it). |
 | `[rogue] lockStorageRecipes` | `true` | Remove the crafting recipes of the storage mods' key items (Tom's Storage terminals, Sophisticated Storage upgrades); the camp hands them out as it grows. |
 | `[bestiary] notebookButton` | `auto` | Where the bestiary button goes on the inventory screen: `auto` (against the inventory panel, clear of other widgets), `corner` or `hidden`. The K key always opens the bestiary. |
 | `[compat] mowzieGauntletFix` | `true` | Mowzie's Mobs: a boulder thrown with the Earthrend Gauntlet keeps flying until it hits something instead of exploding after three seconds in the air. Does nothing without Mowzie's Mobs. |
@@ -20,6 +21,10 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 | `[diagnostics] memoryWatch` / `memoryWatchPercent` / `memoryWatchAfterLeaving` | `true` / `80` / `true` | Memory census into `logs/deutschquest-memory-*.txt` when memory stays high, and after leaving a world. |
 
 Other files in `config/deutschquest/`: `threats.json` (the guards' table, written from the defaults on first start and editable), `enchant-dump.tsv` (written by `/deutsch rogue enchantdump`), `optimization-report.txt`.
+
+## Game rule
+
+`deutschquestEnabled` (default `true`; set on the create-world screen with the checkbox, or with `/gamerule`). Off: no camp, expeditions or loadout in that world; the catalogue, bestiary, book art and Jade articles still work.
 
 ## Key bindings
 

@@ -104,6 +104,12 @@ public final class DevProbe {
                         mc.player.connection.sendCommand(st.substring(4).replace("@@", ";")); // "@@" stands for a semicolon, which separates the steps
                     } else if (st.equals("screen:intro")) { // opens the first-arrival film directly, without the server
                         mc.setScreen(new IntroScreen());
+                    } else if (st.equals("screen:create")) {
+                        net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(mc, null);
+                    } else if (st.equals("screen:inv")) {
+                        mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                    } else if (st.startsWith("style:")) {
+                        dev.deutschquest.Settings.titleStyle = st.substring(6);
                     } else if (st.equals("screen:title")) {
                         mc.setScreen(new DqTitleScreen());
                     } else if (st.startsWith("shot:")) {

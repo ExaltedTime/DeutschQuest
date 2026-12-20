@@ -28,6 +28,7 @@ public final class DqConfig {
         bool(b, "enchantBrowserAll", Settings.enchantBrowserAll, "The enchantment catalogue in the research building shows every enchantment with its name and description from the start. Off = only what was researched is readable", v -> Settings.enchantBrowserAll = v);
         bool(b, "defaultGerman", Settings.defaultGerman, "Client: switch the game language to German the first time the game starts (once; later changes in Options stay)", v -> Settings.defaultGerman = v);
         bool(b, "customTitleScreen", Settings.customTitleScreen, "Client: show DeutschQuest's own main menu instead of the vanilla title screen", v -> Settings.customTitleScreen = v);
+        str(b, "titleStyle", Settings.titleStyle, "Client: the look of the main menu: dusk (the camp at dusk), grimoire (an open book) or classic (the first design)", List.of("dusk", "grimoire", "classic"), v -> Settings.titleStyle = v);
         bool(b, "lockStorageRecipes", Settings.lockStorageRecipes, "Remove the crafting recipes of Tom's Storage terminals and of Sophisticated Storage tier and stack upgrades; the camp hands them out as it grows (needs a restart or /reload)", v -> Settings.lockStorageRecipes = v);
         b.pop();
 

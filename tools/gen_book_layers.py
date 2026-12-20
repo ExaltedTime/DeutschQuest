@@ -1,3 +1,5 @@
+# NOTE (8.4.0): the book model layout changed: item/enchanted_book.json is now a builtin/entity stub and the layered models live in
+# assets/deutschquest/models/item/enchanted_book_0..8.json. This script still writes the old layout; adapt it before running it again.
 """
 Builds the layer textures and models of the procedural enchanted book from the vanilla texture.
 

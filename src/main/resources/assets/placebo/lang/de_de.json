@@ -1,0 +1,8 @@
+{
+ "key.categories.placebo": "Plazebo",
+ "placebo.cmd.not_found": "%s wurde nicht gefunden.",
+ "placebo.cmd.serialize_failure": "Während des Serialisierungsprozesses ist ein Fehler aufgetreten.",
+ "placebo.cmd.serialize_success": "%s in %s gespeichert.",
+ "placebo.toggleTrails": "Anhänger-Trails umschalten",
+ "placebo.toggleWings": "Anhänger Wings umschalten"
+}

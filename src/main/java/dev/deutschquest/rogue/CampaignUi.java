@@ -127,7 +127,7 @@ public final class CampaignUi {
         }
         if (!entries.isEmpty() || !hints.isEmpty() || !s.history.isEmpty()) {
             b.map(routeMap(s, entries, hints));
-            b.text(Ui.gray("Gestrichelte Linien führen von einer Spur zu dem, was sie verrät. Ring: grün Oberwelt, rot Nether, violett Ende. Ein Haken heißt erledigt."));
+            b.text(Ui.gray("Ziehen verschiebt die Karte, das Mausrad zoomt. Eine Linie führt von einer Spur zu dem, was sie verrät; ein Fragezeichen ist noch unbekannt. Ring: grün Oberwelt, rot Nether, violett Ende. Ein Haken heißt erledigt."));
         }
         b.button("Journal", 0);
         b.button("Schließen", 0);
@@ -156,83 +156,196 @@ public final class CampaignUi {
     }
 
     /**
-     * The route map of the planning room: one place for each lead you can follow (clickable), each hint at something the camp is not ready for (veiled), and each kind of
-     * expedition you have done (ticked), in a column for the camp tier it belongs to, joined by a line wherever finishing one can reveal the other.
+     * The web map of the planning room. The camp is the middle; every kind of expedition is a place around it that grows outward from the place that revealed it: the
+     * leads you can follow (clickable), the hints at what the camp is not ready for (veiled), what you have done (ticked), and a faint question mark for each place that
+     * a known one will lead to but that is not known yet. The places are laid out in rays: each starting place gets a sector in proportion to how much hangs on it, and
+     * what it reveals sits further out in the same sector.
      */
     static Panel.MapView routeMap(CampaignState s, List<Lead> entries, List<Lead> hints) {
-        List<Component> labels = new ArrayList<>();
         List<Family> fams = new ArrayList<>();
+        List<Component> labels = new ArrayList<>();
         List<Item> icons = new ArrayList<>();
         List<Integer> state = new ArrayList<>();
         List<Integer> card = new ArrayList<>();
-        List<Integer> col = new ArrayList<>();
-        java.util.Set<String> seen = new java.util.HashSet<>();
+        java.util.Map<String, Integer> index = new java.util.HashMap<>();
         for (int i = 0; i < entries.size(); i++) {
             Lead l = entries.get(i);
             Family f = Families.get(l.family);
-            if (f == null || !seen.add(l.family)) {
+            if (f == null || index.containsKey(l.family)) {
                 continue;
             }
+            index.put(l.family, fams.size());
             fams.add(f);
             labels.add(Component.literal(titleOf(l)));
             icons.add(l.isRecovery() ? Items.CHEST : iconOf(f));
             state.add(l.isRecovery() ? 3 : 1);
             card.add(i);
-            col.add(Math.max(0, Math.min(2, Math.max(l.minTier, f.minTier()) - 1)));
         }
         for (int j = 0; j < hints.size(); j++) {
-            Lead h = hints.get(j);
-            Family f = Families.get(h.family);
-            if (f == null || !seen.add(h.family)) {
+            Family f = Families.get(hints.get(j).family);
+            if (f == null || index.containsKey(f.id())) {
                 continue;
             }
+            index.put(f.id(), fams.size());
             fams.add(f);
             labels.add(Component.literal(f.title()));
             icons.add(iconOf(f));
             state.add(0);
             card.add(entries.size() + j);
-            col.add(Math.max(0, Math.min(2, Math.max(h.minTier, f.minTier()) - 1)));
         }
         int done = 0;
-        for (int k = s.history.size() - 1; k >= 0 && done < 8; k--) {
-            CampaignState.History h = s.history.get(k);
-            Family f = Families.get(h.family());
-            if (f == null || !seen.add(h.family())) {
+        for (int k = s.history.size() - 1; k >= 0 && done < 10; k--) {
+            Family f = Families.get(s.history.get(k).family());
+            if (f == null || index.containsKey(f.id())) {
                 continue;
             }
             done++;
+            index.put(f.id(), fams.size());
             fams.add(f);
             labels.add(Component.literal(f.title()));
             icons.add(iconOf(f));
             state.add(2);
             card.add(-1);
-            col.add(Math.max(0, Math.min(2, f.minTier() - 1)));
         }
-        int[] perCol = new int[3];
-        int rows = 1;
-        List<int[]> slot = new ArrayList<>();
-        for (int c : col) {
-            slot.add(new int[] {c, perCol[c]++});
-            rows = Math.max(rows, perCol[c]);
-        }
-        List<Panel.MapNode> nodes = new ArrayList<>();
-        for (int i = 0; i < fams.size(); i++) {
-            int[] sl = slot.get(i);
-            float x = (sl[0] + 0.5f) / 3f + (sl[1] % 2 == 0 ? -0.06f : 0.06f);
-            float y = (sl[1] + 0.5f) / rows;
-            nodes.add(new Panel.MapNode(x, y, new ItemStack(icons.get(i)), labels.get(i), state.get(i), card.get(i), realmTint(fams.get(i))));
-        }
+        int known = fams.size();
+        // the places that a known one leads to and that are not known yet: one question mark each
+        java.util.Map<String, Integer> unknown = new java.util.HashMap<>();
         List<int[]> edges = new ArrayList<>();
-        for (int a = 0; a < fams.size(); a++) {
+        for (int a = 0; a < known && fams.size() < 56; a++) {
             for (Family.Unlock u : fams.get(a).unlocks()) {
-                for (int b = 0; b < fams.size(); b++) {
-                    if (a != b && fams.get(b).id().equals(u.family())) {
-                        edges.add(new int[] {a, b});
+                Integer b = index.get(u.family());
+                if (b == null) {
+                    b = unknown.get(u.family());
+                }
+                if (b == null) {
+                    Family t = Families.get(u.family());
+                    if (t == null) {
+                        continue;
                     }
+                    b = fams.size();
+                    unknown.put(u.family(), b);
+                    fams.add(t);
+                    labels.add(Component.literal("?"));
+                    icons.add(Items.AIR);
+                    state.add(4);
+                    card.add(-1);
+                }
+                if (a != b) {
+                    edges.add(new int[] {a, b});
                 }
             }
         }
-        return new Panel.MapView(List.of(Component.literal("Stufe 1  ·  Lager"), Component.literal("Stufe 2  ·  Siedlung"), Component.literal("Stufe 3  ·  Operationen")), nodes, edges, rows);
+        int n = fams.size();
+        // the tree: the parent of a place is the nearest of the places that point at it; those with none hang on the camp
+        int[] parent = new int[n];
+        int[] depth = new int[n];
+        java.util.Arrays.fill(parent, -1);
+        java.util.Arrays.fill(depth, 0);
+        boolean[] hasIn = new boolean[n];
+        for (int[] e : edges) {
+            hasIn[e[1]] = true;
+        }
+        java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
+        for (int i = 0; i < n; i++) {
+            if (!hasIn[i]) {
+                depth[i] = 1;
+                queue.add(i);
+            }
+        }
+        while (!queue.isEmpty()) {
+            int a = queue.poll();
+            for (int[] e : edges) {
+                if (e[0] == a && depth[e[1]] == 0) {
+                    depth[e[1]] = depth[a] + 1;
+                    parent[e[1]] = a;
+                    queue.add(e[1]);
+                }
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            if (depth[i] == 0) { // in a ring of its own: next to the camp
+                depth[i] = 1;
+            }
+        }
+        List<List<Integer>> kids = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            kids.add(new ArrayList<>());
+        }
+        List<Integer> roots = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (parent[i] >= 0) {
+                kids.get(parent[i]).add(i);
+            } else {
+                roots.add(i);
+            }
+        }
+        // neighbours in a ray share a world: sort by realm, then by name
+        java.util.Comparator<Integer> order = java.util.Comparator.<Integer, String>comparing(i -> fams.get(i).realm()).thenComparing(i -> fams.get(i).title());
+        roots.sort(order);
+        kids.forEach(k -> k.sort(order));
+        double[] leaves = new double[n];
+        for (int i = 0; i < n; i++) {
+            leaves[i] = weight(i, kids);
+        }
+        double total = 0;
+        for (int r : roots) {
+            total += leaves[r];
+        }
+        double[] xs = new double[n];
+        double[] ys = new double[n];
+        double start = -Math.PI / 2 - Math.PI * 0.92;
+        double full = Math.PI * 2 * (roots.size() > 1 ? 1.0 : 0.6);
+        double at = start;
+        for (int r : roots) {
+            double span = full * leaves[r] / total;
+            place(r, at, at + span, kids, leaves, depth, fams, xs, ys);
+            at += span;
+        }
+        List<Panel.MapNode> nodes = new ArrayList<>();
+        nodes.add(new Panel.MapNode(0f, 0f, new ItemStack(Items.CAMPFIRE), Component.literal("Lager"), 5, -1, 0xFFE0B040));
+        for (int i = 0; i < n; i++) {
+            int tint = state.get(i) == 4 ? 0xFF6A6A7A : realmTint(fams.get(i));
+            nodes.add(new Panel.MapNode((float) xs[i], (float) ys[i], new ItemStack(icons.get(i)), labels.get(i), state.get(i), card.get(i), tint));
+        }
+        List<int[]> out = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (parent[i] < 0) {
+                out.add(new int[] {0, i + 1});
+            }
+        }
+        for (int[] e : edges) {
+            out.add(new int[] {e[0] + 1, e[1] + 1});
+        }
+        return new Panel.MapView(nodes, out);
+    }
+
+    private static double weight(int i, List<List<Integer>> kids) {
+        double w = 0;
+        for (int k : kids.get(i)) {
+            w += weight(k, kids);
+        }
+        return Math.max(1, w);
+    }
+
+    /** Puts a place at the middle of its sector, at a distance by its depth, and its followers in the same sector further out. */
+    private static void place(int i, double a0, double a1, List<List<Integer>> kids, double[] leaves, int[] depth, List<Family> fams, double[] xs, double[] ys) {
+        double mid = (a0 + a1) / 2;
+        int h = Math.abs(fams.get(i).id().hashCode());
+        double jr = ((h % 100) / 100.0 - 0.5) * 0.22;
+        double ja = (((h / 100) % 100) / 100.0 - 0.5) * 0.12 * (a1 - a0);
+        double rad = 1.3 * depth[i] + (depth[i] > 1 ? 0.15 * (depth[i] - 1) : 0) + jr;
+        xs[i] = Math.cos(mid + ja) * rad;
+        ys[i] = Math.sin(mid + ja) * rad;
+        double total = 0;
+        for (int k : kids.get(i)) {
+            total += leaves[k];
+        }
+        double at = a0;
+        for (int k : kids.get(i)) {
+            double span = (a1 - a0) * leaves[k] / total;
+            place(k, at, at + span, kids, leaves, depth, fams, xs, ys);
+            at += span;
+        }
     }
 
     // ------------------------------------------------------------------ one lead

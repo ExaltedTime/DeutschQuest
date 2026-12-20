@@ -1,0 +1,12 @@
+{
+ "enchlibathome.ench.library": "Zauberbibliothek",
+ "info.enchlibathome.library": "Die Verzauberung Bibliothek ist ein Block, der Verzauberungen speichert. Einfügen eines verzauberten Buches wird es hinterlegen. Linksklicken auf eine gespeicherte Verzauberung wird eine Ebene davon extrahieren.",
+ "itemGroup.enchlibathome": "Zauberbibliothek zu Hause",
+ "tooltip.enchlib.capacity": "Füllstand: %s",
+ "tooltip.enchlib.cost": "Punktkosten: %s",
+ "tooltip.enchlib.extracting": "Extrahieren von Level %s",
+ "tooltip.enchlib.item": "%d-Verzauberung speichern.",
+ "tooltip.enchlib.max_lvl": "Max Level verfügbar: %s",
+ "tooltip.enchlib.points": "Punkte gespeichert: %s/%s",
+ "tooltip.enchlib.unavailable": "Nächste Ebene nicht verfügbar"
+}

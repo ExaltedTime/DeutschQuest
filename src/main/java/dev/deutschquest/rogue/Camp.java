@@ -72,7 +72,7 @@ public final class Camp {
             return;
         }
         RogueData d = RogueData.get(server);
-        Dims.border(camp, 0, 0, 2 * (plotRadius(d.tier) + 8));
+        Dims.border(camp, 0, 0, 59_999_968); // the camp has no border (only expeditions do): the vanilla maximum, so nothing fences the plots in
         if (!d.built || d.builtTier < d.tier || d.campVersion != VERSION) {
             build(camp, d);
         }

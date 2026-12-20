@@ -38,6 +38,10 @@ public final class RogueEvents {
             Threats.load();
             Hall.noBeacon();
             TestMode.init(e.getServer(), RogueData.get(e.getServer()));
+            if (!dev.deutschquest.Toggle.on(e.getServer())) {
+                DeutschQuest.LOGGER.info("[rogue] the game rule deutschquestEnabled is off in this world: no camp and no expeditions");
+                return;
+            }
             Camp.ensure(e.getServer());
             Campaign.ensure(e.getServer());
         } catch (RuntimeException ex) {
@@ -77,6 +81,10 @@ public final class RogueEvents {
         Missions.release(p); // the hovering flag is saved with the player
         Dims.resend(p);
         RogueData d = RogueData.get(p.server);
+        if (!dev.deutschquest.Toggle.on(p.server)) {
+            Enchants.sync(p, d); // the enchantment art keeps working; nothing else of the game
+            return;
+        }
         RogueData.Rec r = d.of(p.getUUID());
         if (!r.mission.isEmpty() && !Missions.inRun(p.getUUID())) {
             if (Missions.resume(p)) {
@@ -106,7 +114,7 @@ public final class RogueEvents {
         boolean welcome = WELCOME.containsKey(p.getUUID());
         Arrival.atLogin(p, () -> {
             if (welcome) {
-                WELCOME.put(p.getUUID(), 2); // the menu opens within a second of the screen going away
+                WELCOME.put(p.getUUID(), 3); // the film starts at once when the loading screen goes away (the check below runs every few ticks)
             }
         });
     }
@@ -390,6 +398,9 @@ public final class RogueEvents {
 
     @SubscribeEvent
     public void tick(TickEvent.ServerTickEvent e) {
+        if (!dev.deutschquest.Toggle.on(e.getServer())) {
+            return;
+        }
         if (e.phase == TickEvent.Phase.END) {
             Gallery.tick(e.getServer());
             Arrival.tick(e.getServer());
@@ -413,6 +424,8 @@ public final class RogueEvents {
                 Labels.keep(e.getServer());
                 Camp.sweep(e.getServer());
             }
+        }
+        if (e.phase == TickEvent.Phase.END && tick % 4 == 0) {
             for (var it = WELCOME.entrySet().iterator(); it.hasNext();) {
                 var en = it.next();
                 ServerPlayer p = e.getServer().getPlayerList().getPlayer(en.getKey());

@@ -41,6 +41,8 @@ public final class Settings {
     public static boolean testMode = false;
     /** Client: DeutschQuest's own main menu instead of the vanilla title screen. */
     public static boolean customTitleScreen = true;
+    /** Client: the look of DeutschQuest's main menu: "dusk" (the camp at dusk), "grimoire" (an open book) or "classic". */
+    public static String titleStyle = "dusk";
     /** Client: the first time the game starts, the language is switched to German (once). */
     public static boolean defaultGerman = true;
     /** The key recipes of the storage mods (Tom's Storage terminals, Sophisticated Storage tier and stack upgrades) are removed, so the camp's progression cannot be bypassed. */

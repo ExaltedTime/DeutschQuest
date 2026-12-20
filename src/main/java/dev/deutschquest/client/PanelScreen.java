@@ -114,7 +114,10 @@ public class PanelScreen extends Screen {
         cardBox.clear();
         Panel.MapView map = panel.map();
         mapTop = 0; // the map comes first: it is what the screen is for
-        mapH = map == null ? 0 : Math.min(230, 40 + map.rows() * 34);
+        mapH = map == null ? 0 : Math.max(110, Math.min(300, this.height / 2));
+        if (map != null) {
+            fitMap(map, inner);
+        }
         mapShift = mapH > 0 ? mapH + 6 : 0;
         int y = mapShift + bodyH;
         for (Panel.Card c : panel.cards()) {
@@ -173,6 +176,17 @@ public class PanelScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double delta) {
+        if (inMap(mx, my)) {
+            float before = zoom;
+            zoom = Math.max(0.2f, Math.min(2.2f, zoom * (delta > 0 ? 1.15f : 1f / 1.15f)));
+            // zoom towards the pointer: the map point under it stays under it
+            int mw = pw - 28;
+            double ox = mx - (mapX0() + mw / 2.0);
+            double oy = my - (mapY0() + mapH / 2.0);
+            panX += (float) (ox / (UNIT * STRETCH * before) - ox / (UNIT * STRETCH * zoom));
+            panY += (float) (oy / (UNIT * before) - oy / (UNIT * zoom));
+            return true;
+        }
         scroll = Math.max(0, Math.min(maxScroll(), scroll - delta * 18));
         return true;
     }
@@ -192,30 +206,76 @@ public class PanelScreen extends Screen {
         return -1;
     }
 
+    // ------------------------------------------------------------------ the web map (pan with the mouse, zoom with the wheel)
+
+    private static final float UNIT = 96f; // pixels per map unit at zoom 1
+    private static final float STRETCH = 1.75f; // the field is wider than it is high: the web is laid out wider too
+    private float zoom = 1f;
+    private float panX; // in map units: the map point at the middle of the field
+    private float panY;
+    private boolean dragging;
+    private boolean dragMoved;
+    private int pressedNode = -1;
+    private double pressX;
+    private double pressY;
+
+    /** Sets the first view so that every place is in sight. */
+    private void fitMap(Panel.MapView map, int w) {
+        float minX = 0;
+        float maxX = 0;
+        float minY = 0;
+        float maxY = 0;
+        for (Panel.MapNode n : map.nodes()) {
+            minX = Math.min(minX, n.x());
+            maxX = Math.max(maxX, n.x());
+            minY = Math.min(minY, n.y());
+            maxY = Math.max(maxY, n.y());
+        }
+        float spanX = (maxX - minX) * UNIT * STRETCH + 120;
+        float spanY = (maxY - minY) * UNIT + 90;
+        zoom = Math.max(0.2f, Math.min(1.5f, Math.min(w / spanX, mapH / spanY)));
+        panX = (minX + maxX) / 2;
+        panY = (minY + maxY) / 2;
+    }
+
+    private int mapX0() {
+        return px + 14;
+    }
+
+    private int mapY0() {
+        return (int) (listTop + mapTop - scroll);
+    }
+
+    private boolean inMap(double mx, double my) {
+        if (panel.map() == null || my < listTop || my > listBottom) {
+            return false;
+        }
+        int y0 = mapY0();
+        return mx >= mapX0() && mx < mapX0() + pw - 28 && my >= Math.max(y0, listTop) && my < Math.min(y0 + mapH, listBottom);
+    }
+
+    /** The screen position of the middle of a place. */
+    private int[] nodePos(Panel.MapNode n) {
+        int mw = pw - 28;
+        int cx = mapX0() + mw / 2 + Math.round((n.x() - panX) * UNIT * STRETCH * zoom);
+        int cy = mapY0() + mapH / 2 + Math.round((n.y() - panY) * UNIT * zoom);
+        return new int[] {cx, cy};
+    }
+
     /** The map's node under the pointer, or -1. */
     private int nodeAt(double mx, double my) {
         Panel.MapView map = panel.map();
-        if (map == null || my < listTop || my > listBottom) {
+        if (map == null || !inMap(mx, my)) {
             return -1;
         }
-        for (int i = 0; i < map.nodes().size(); i++) {
-            int[] b = nodeBox(map, i);
-            if (mx >= b[0] - 4 && mx < b[0] + b[2] + 4 && my >= b[1] - 4 && my < b[1] + b[3] + 14) {
+        for (int i = map.nodes().size() - 1; i >= 0; i--) {
+            int[] c = nodePos(map.nodes().get(i));
+            int r = map.nodes().get(i).state() == 5 ? 15 : 13;
+            if (Math.abs(mx - c[0]) <= r && Math.abs(my - c[1]) <= r) {
                 return i;
             }
         }
         return -1;
-    }
-
-    /** x, y, w, h of a node's picture on the screen (scrolled). */
-    private int[] nodeBox(Panel.MapView map, int i) {
-        Panel.MapNode n = map.nodes().get(i);
-        int mw = pw - 28;
-        int x0 = px + 14;
-        int y0 = (int) (listTop + mapTop - scroll);
-        int cx = x0 + 10 + (int) (n.x() * (mw - 20));
-        int cy = y0 + 26 + (int) (n.y() * (mapH - 26 - 30));
-        return new int[] {cx - 11, cy - 11, 22, 22};
     }
 
     private int buttonAt(double mx, double my) {
@@ -231,12 +291,12 @@ public class PanelScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
-            int nd = nodeAt(mx, my);
-            if (nd >= 0) {
-                int card = panel.map().nodes().get(nd).card();
-                if (card >= 0 && card < panel.cards().size() && panel.cards().get(card).enabled()) {
-                    send(card);
-                }
+            if (inMap(mx, my)) { // a press on the map starts a drag; whether it was a click is decided on release
+                dragging = true;
+                dragMoved = false;
+                pressedNode = nodeAt(mx, my);
+                pressX = mx;
+                pressY = my;
                 return true;
             }
             int c = cardAt(mx, my);
@@ -251,6 +311,35 @@ public class PanelScreen extends Screen {
             }
         }
         return super.mouseClicked(mx, my, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (dragging && button == 0) {
+            if (dragMoved || Math.hypot(mx - pressX, my - pressY) > 3) {
+                dragMoved = true;
+                panX -= (float) (dx / (UNIT * STRETCH * zoom));
+                panY -= (float) (dy / (UNIT * zoom));
+            }
+            return true;
+        }
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        if (dragging && button == 0) {
+            dragging = false;
+            if (!dragMoved && pressedNode >= 0 && pressedNode == nodeAt(mx, my)) {
+                int card = panel.map().nodes().get(pressedNode).card();
+                if (card >= 0 && card < panel.cards().size() && panel.cards().get(card).enabled()) {
+                    send(card);
+                }
+            }
+            pressedNode = -1;
+            return true;
+        }
+        return super.mouseReleased(mx, my, button);
     }
 
     @Override
@@ -325,80 +414,114 @@ public class PanelScreen extends Screen {
         scroll = Math.max(0, Math.min(maxScroll(), scroll));
     }
 
-    /** The route map: a parchment-dark field with a title for each column, dashed lines between places that lead to each other, and a picture for each place. */
+    /** The web map: a dark field of stars, rings around the camp, lines from each place to what it reveals, and a picture with a name for each place. */
     private void drawMap(GuiGraphics g, int mx, int my) {
         Panel.MapView map = panel.map();
         Font f = font;
-        int x0 = px + 14;
-        int y0 = (int) (listTop + mapTop - scroll);
+        int x0 = mapX0();
+        int y0 = mapY0();
         int w = pw - 28;
         if (y0 + mapH < listTop || y0 > listBottom) {
+            mapHover = -1;
             return;
         }
+        long ms = net.minecraft.Util.getMillis();
         g.fill(x0 - 1, y0 - 1, x0 + w + 1, y0 + mapH + 1, 0xFF4A3C22);
-        g.fillGradient(x0, y0, x0 + w, y0 + mapH, 0xFF2A2417, 0xFF1B1810);
-        int cols = Math.max(1, map.columns().size());
-        for (int i = 0; i < cols; i++) {
-            int cx0 = x0 + i * w / cols;
-            if (i > 0) {
-                for (int yy = y0 + 20; yy < y0 + mapH - 6; yy += 4) {
-                    g.fill(cx0, yy, cx0 + 1, yy + 2, 0x44E0B040);
-                }
-            }
-            if (i < map.columns().size()) {
-                Component h = map.columns().get(i);
-                g.drawString(f, h, cx0 + (w / cols - f.width(h)) / 2, y0 + 6, 0xFFE0B040, false);
+        g.fillGradient(x0, y0, x0 + w, y0 + mapH, 0xFF14121F, 0xFF0B0A12);
+        g.enableScissor(x0, Math.max(y0, listTop), x0 + w, Math.min(y0 + mapH, listBottom));
+        int[] camp = nodePos(map.nodes().get(0));
+        // stars that drift a little slower than the map, so that it has depth
+        for (int i = 0; i < 70; i++) {
+            float sx = (frac((float) Math.sin(i * 12.9898) * 43758.547f) - 0.5f) * 9f;
+            float sy = (frac((float) Math.sin(i * 78.233) * 9137.1f) - 0.5f) * 7f;
+            int px0 = x0 + w / 2 + Math.round((sx - panX * 0.6f) * UNIT * STRETCH * zoom * 0.6f);
+            int py0 = y0 + mapH / 2 + Math.round((sy - panY * 0.6f) * UNIT * zoom * 0.6f);
+            int a = (int) (70 + 60 * Math.sin(ms / (700.0 + i * 31) + i));
+            g.fill(px0, py0, px0 + 1, py0 + 1, (a << 24) | 0xE8E0FF);
+        }
+        // rings around the camp
+        for (int ring = 1; ring <= 4; ring++) {
+            float rr = (1.3f * ring + 0.15f * Math.max(0, ring - 1)) * UNIT * zoom;
+            int steps = Math.max(24, (int) (rr * 1.2f));
+            for (int k = 0; k < steps; k += 2) {
+                double ang = Math.PI * 2 * k / steps;
+                int rx = camp[0] + (int) (Math.cos(ang) * rr * STRETCH);
+                int ry = camp[1] + (int) (Math.sin(ang) * rr);
+                g.fill(rx, ry, rx + 1, ry + 1, 0x33E0B040);
             }
         }
-        g.fill(x0 + 6, y0 + 17, x0 + w - 6, y0 + 18, 0x55E0B040);
+        // the lines
         for (int[] e : map.edges()) {
-            int[] a = nodeBox(map, e[0]);
-            int[] b = nodeBox(map, e[1]);
-            double ax = a[0] + 11;
-            double ay = a[1] + 11;
-            double dx = b[0] + 11 - ax;
-            double dy = b[1] + 11 - ay;
-            int steps = (int) Math.max(1, Math.hypot(dx, dy) / 3);
-            boolean lit = map.nodes().get(e[0]).state() == 2;
-            for (int s = 0; s < steps; s += 2) {
-                int lx = (int) (ax + dx * s / steps);
-                int ly = (int) (ay + dy * s / steps);
-                g.fill(lx, ly, lx + 2, ly + 2, lit ? 0xAA58C878 : 0x88B09040);
+            Panel.MapNode na = map.nodes().get(e[0]);
+            Panel.MapNode nb = map.nodes().get(e[1]);
+            int[] a = nodePos(na);
+            int[] b = nodePos(nb);
+            double dx = b[0] - a[0];
+            double dy = b[1] - a[1];
+            double len = Math.max(1, Math.hypot(dx, dy));
+            boolean faint = nb.state() == 4;
+            boolean lit = nb.state() == 2 || (na.state() == 2 && nb.state() != 0);
+            int step = faint ? 6 : 3;
+            for (int sdist = 12; sdist < len - 12; sdist += step) {
+                int lx = (int) (a[0] + dx * sdist / len);
+                int ly = (int) (a[1] + dy * sdist / len);
+                int col = faint ? 0x445A5A70 : lit ? 0xCC58C878 : 0x99C09848;
+                g.fill(lx, ly, lx + (faint ? 1 : 2), ly + (faint ? 1 : 2), col);
             }
         }
         int hover = nodeAt(mx, my);
         for (int i = 0; i < map.nodes().size(); i++) {
             Panel.MapNode n = map.nodes().get(i);
-            int[] b = nodeBox(map, i);
+            int[] c = nodePos(n);
+            int half = n.state() == 5 ? 13 : 11;
+            int nx = c[0] - half;
+            int ny = c[1] - half;
+            int size = half * 2;
+            boolean hot = i == hover && n.card() >= 0;
+            if (n.state() == 4) { // not known yet: a faint glow and a question mark
+                int pulse = (int) (40 + 24 * Math.sin(ms / 600.0 + i));
+                g.fill(c[0] - 9, c[1] - 9, c[0] + 9, c[1] + 9, (pulse << 24) | 0x8080A0);
+                g.drawCenteredString(f, "?", c[0], c[1] - 4, 0xAAB0B0C8);
+                continue;
+            }
             int ring = switch (n.state()) {
                 case 2 -> 0xFF58C878;
                 case 3 -> 0xFFE8C040;
                 case 0 -> 0xFF5A5A68;
+                case 5 -> 0xFFE0B040;
                 default -> n.tint();
             };
-            boolean hot = i == hover && n.card() >= 0;
-            g.fill(b[0] - 2, b[1] - 2, b[0] + b[2] + 2, b[1] + b[3] + 2, ring);
-            g.fill(b[0] - 1, b[1] - 1, b[0] + b[2] + 1, b[1] + b[3] + 1, hot ? 0xFF3A3A4E : 0xFF11111A);
+            if (n.state() == 1 || n.state() == 3 || n.state() == 5) { // open places glow
+                int pulse = (int) (30 + 18 * Math.sin(ms / 500.0 + i * 1.7));
+                g.fill(nx - 4, ny - 4, nx + size + 4, ny + size + 4, (pulse << 24) | (ring & 0xFFFFFF));
+            }
+            g.fill(nx - 2, ny - 2, nx + size + 2, ny + size + 2, ring);
+            g.fill(nx - 1, ny - 1, nx + size + 1, ny + size + 1, hot ? 0xFF3A3A4E : 0xFF11111A);
             if (!n.icon().isEmpty()) {
-                g.renderItem(n.icon(), b[0] + 3, b[1] + 3);
+                int off = (size - 16) / 2;
+                g.renderItem(n.icon(), nx + off, ny + off);
             }
             if (n.state() == 0) { // not reachable yet: veiled
-                g.fill(b[0] - 1, b[1] - 1, b[0] + b[2] + 1, b[1] + b[3] + 1, 0x99101018);
+                g.fill(nx - 1, ny - 1, nx + size + 1, ny + size + 1, 0x99101018);
             }
             if (n.state() == 2) {
-                g.drawString(f, "✔", b[0] + b[2] - 6, b[1] - 3, 0xFF58C878, true);
+                g.drawString(f, "✔", nx + size - 6, ny - 3, 0xFF58C878, true);
             }
-            // the name wraps onto up to two lines under the picture (the whole name is in the tooltip)
-            var lines = f.split(n.label(), 78);
+            var lines = f.split(n.label(), 84);
             g.pose().pushPose();
-            g.pose().translate(b[0] + b[2] / 2f, b[1] + b[3] + 3, 0);
+            g.pose().translate(c[0], ny + size + 4, 0);
             g.pose().scale(0.75f, 0.75f, 1f);
             for (int li = 0; li < Math.min(2, lines.size()); li++) {
-                g.drawString(f, lines.get(li), -f.width(lines.get(li)) / 2, li * 9, n.state() == 0 ? 0xFF8A8A98 : 0xFFE6E6EE, false);
+                g.drawString(f, lines.get(li), -f.width(lines.get(li)) / 2, li * 9, n.state() == 0 ? 0xFF8A8A98 : n.state() == 5 ? 0xFFE0B040 : 0xFFE6E6EE, false);
             }
             g.pose().popPose();
         }
+        g.disableScissor();
         mapHover = hover;
+    }
+
+    private static float frac(float v) {
+        return v - (float) Math.floor(v);
     }
 
     private void drawMapTooltip(GuiGraphics g, int mx, int my) {
@@ -411,8 +534,14 @@ public class PanelScreen extends Screen {
             case 2 -> "erledigt";
             case 3 -> "Bergung";
             case 0 -> "noch nicht erreichbar";
+            case 4 -> "noch unbekannt: eine Spur führt hierher weiter";
+            case 5 -> "dein Lager";
             default -> "offen: anklicken";
         };
+        if (n.state() == 4 || n.state() == 5) {
+            g.renderComponentTooltip(font, List.of(Component.literal(st).withStyle(net.minecraft.ChatFormatting.GRAY)), mx, my);
+            return;
+        }
         g.renderComponentTooltip(font, List.of(n.label(), Component.literal(st).withStyle(net.minecraft.ChatFormatting.GRAY)), mx, my);
     }
 

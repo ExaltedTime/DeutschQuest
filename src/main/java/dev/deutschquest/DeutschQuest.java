@@ -27,6 +27,7 @@ public class DeutschQuest {
             net.minecraftforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.CHUNK_GENERATOR, MOD_ID);
 
     public DeutschQuest() {
+        Toggle.init();
         DqConfig.register();
         ITEMS.register("coin", () -> new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties()));
         ITEMS.register("blueprint", () -> new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties().stacksTo(1)));

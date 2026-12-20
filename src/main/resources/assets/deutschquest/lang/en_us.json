@@ -3,5 +3,8 @@
   "item.deutschquest.coin": "Coin (Münze)",
   "key.deutschquest.menu": "Open the bestiary",
   "key.deutschquest.journal": "Open the journal",
-  "item.deutschquest.blueprint": "Siedlungsbauplan"
+  "item.deutschquest.blueprint": "Siedlungsbauplan",
+  "deutschquest.world.enabled": "Enable DeutschQuest in this world (camp and expeditions)",
+  "gamerule.deutschquestEnabled": "DeutschQuest game (camp and expeditions)",
+  "deutschquest.subtitle.intro_music": "Film music"
 }

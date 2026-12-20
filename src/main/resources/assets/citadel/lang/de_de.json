@@ -1,0 +1,22 @@
+{
+ "block.citadel.lectern": "Lektern",
+ "book.citadel_book.hover_text_pillager_example": "Entity Links sind kleine, niedliche Knöpfe!",
+ "book.citadel_book.link_example": "Beispiel für einen Link",
+ "book.citadel_book.root": "Zitadelle Buch!!!",
+ "citadel.follower.citadel": "Raumstation",
+ "citadel.follower.citadel_gray": "Raumstation (Gray)",
+ "citadel.follower.citadel_red": "Raumstation (rot)",
+ "citadel.follower.none": "Keine",
+ "citadel.gui.cape_type": "Typ:",
+ "citadel.gui.follower_type": "Typ:",
+ "citadel.gui.no_cape": "Kein Modded Cape",
+ "citadel.gui.orbit_dist": "Abstand drehen",
+ "citadel.gui.orbit_height": "Drehhöhe",
+ "citadel.gui.orbit_speed": "Drehgeschwindigkeit",
+ "citadel.gui.patreon_customization": "Zitadelle Patreon Anpassung",
+ "citadel.gui.patreon_rewards_option": "Zitadelle Patreon Anpassung...",
+ "citadel.gui.reset": "Zurücksetzen",
+ "item.citadel.effect_item": "Trankeffekt",
+ "item.citadel.fancy_item": "Vorzüglicher Eintrag",
+ "item.citadel.icon_item": "Ikoneneintrag"
+}

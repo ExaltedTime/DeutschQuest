@@ -13,13 +13,14 @@ import net.minecraft.world.item.ItemStack;
  */
 public record Panel(Component title, Component subtitle, List<Component> body, List<Card> cards, List<Btn> buttons, MapView map) {
     /**
-     * One place on a route map. {@code x} and {@code y} are positions from 0 to 1 inside the map; {@code state}: 0 not yet reachable, 1 open, 2 done, 3 lost gear to recover;
-     * {@code card} is the card that a click on the node picks (-1: the node cannot be picked); {@code tint} is the colour of its ring (a realm).
+     * One place on the web map. {@code x} and {@code y} are positions in map units around the camp at (0, 0) (about -4 to 4); {@code state}: 0 not yet reachable, 1 open,
+     * 2 done, 3 lost gear to recover, 4 not known yet (a faint question mark), 5 the camp itself; {@code card} is the card that a click on the node picks (-1: the node
+     * cannot be picked); {@code tint} is the colour of its ring (a realm).
      */
     public record MapNode(float x, float y, ItemStack icon, Component label, int state, int card, int tint) {}
 
-    /** A map drawn above the cards: a title for each column, the places and the lines between them (pairs of node indices). */
-    public record MapView(List<Component> columns, List<MapNode> nodes, List<int[]> edges, int rows) {}
+    /** The web map drawn above the cards: places that can be dragged around and zoomed, and the lines between them (pairs of node indices). */
+    public record MapView(List<MapNode> nodes, List<int[]> edges) {}
 
     /** One pickable entry. {@code tag} is a short label at the right (a tier, a price), coloured by its own style. */
     public record Card(ItemStack icon, Component title, List<Component> lines, Component tag, boolean enabled) {}
@@ -77,9 +78,6 @@ public record Panel(Component title, Component subtitle, List<Component> body, L
         }
         b.writeBoolean(map != null);
         if (map != null) {
-            b.writeVarInt(map.rows());
-            b.writeVarInt(map.columns().size());
-            map.columns().forEach(b::writeComponent);
             b.writeVarInt(map.nodes().size());
             for (MapNode n : map.nodes()) {
                 b.writeFloat(n.x());
@@ -125,18 +123,12 @@ public record Panel(Component title, Component subtitle, List<Component> body, L
         }
         MapView map = null;
         if (b.readBoolean()) {
-            int rows = Math.max(1, Math.min(b.readVarInt(), 12));
-            int nc = Math.min(b.readVarInt(), 6);
-            List<Component> cols = new ArrayList<>();
-            for (int i = 0; i < nc; i++) {
-                cols.add(b.readComponent());
-            }
-            int nn = Math.min(b.readVarInt(), 48);
+            int nn = Math.min(b.readVarInt(), 64);
             List<MapNode> nodes = new ArrayList<>();
             for (int i = 0; i < nn; i++) {
                 nodes.add(new MapNode(b.readFloat(), b.readFloat(), b.readItem(), b.readComponent(), b.readByte(), b.readVarInt() - 1, b.readInt()));
             }
-            int ne = Math.min(b.readVarInt(), 96);
+            int ne = Math.min(b.readVarInt(), 128);
             List<int[]> edges = new ArrayList<>();
             for (int i = 0; i < ne; i++) {
                 int a = b.readVarInt();
@@ -145,7 +137,7 @@ public record Panel(Component title, Component subtitle, List<Component> body, L
                     edges.add(new int[] {a, c});
                 }
             }
-            map = new MapView(cols, nodes, edges, rows);
+            map = new MapView(nodes, edges);
         }
         return new Panel(title, sub, body, cards, btns, map);
     }

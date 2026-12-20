@@ -57,7 +57,7 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 
 | Message | Direction | Content |
 |---|---|---|
-| `Panel` (dialog) | server → client | A `Panel`: title, text, cards and buttons, and optionally a route map (`Panel.MapView`: columns, nodes with a card index to pick, edges) drawn above the text |
+| `Panel` (dialog) | server → client | A `Panel`: title, text, cards and buttons, and optionally a route map (`Panel.MapView`: nodes with a card index to pick, positions in map units around the camp at (0,0), and edges; the client pans and zooms it) drawn above the text |
 | `Answer` | client → server | The 0-based index of the pressed button, or -1 |
 | `Action` | client → server | `2` opens the bestiary (the K key); `3` opens the journal (the J key); anything else cancels the open dialog |
 | `NotebookData` / `NotebookReq` | server → client / client → server | The bestiary pages and a request for one |

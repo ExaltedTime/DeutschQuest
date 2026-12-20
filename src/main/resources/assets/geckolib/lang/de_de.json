@@ -1,0 +1,22 @@
+{
+ "entity.geckolib.bat": "Fledermaus",
+ "entity.geckolib.mutant_zombie.equip": "%1$s an die Entität übergeben",
+ "item.geckolib.bat_spawn_egg": "Fledermaus Spawn Egg",
+ "item.geckolib.bike_spawn_egg": "Bike-Spawn-Ei",
+ "item.geckolib.cool_kid_spawn_egg": "Cool Kid-Spawn-Ei",
+ "item.geckolib.fake_glass_spawn_egg": "Fake Glass-Spawn-Ei",
+ "item.geckolib.gecko_armor_boots": "Gecko Armor-Stiefel",
+ "item.geckolib.gecko_armor_chestplate": "Gecko Armor-Brustplatte",
+ "item.geckolib.gecko_armor_helmet": "Gecko Armor-Helm",
+ "item.geckolib.gecko_armor_leggings": "Gecko Armor-Beinschutz",
+ "item.geckolib.gremlin_spawn_egg": "Gremlin-Spawn-Ei",
+ "item.geckolib.jack_in_the_box": "Jack in der Box",
+ "item.geckolib.jack_in_the_box.opening": "Öffnen Sie die Jack-in-the-Box!",
+ "item.geckolib.mutant_zombie_spawn_egg": "Mutant Zombie-Spawn-Ei",
+ "item.geckolib.parasite_spawn_egg": "Parasite-Spawn-Ei",
+ "item.geckolib.race_car_spawn_egg": "Race Car-Spawn-Ei",
+ "item.geckolib.wolf_armor_boots": "Wolf Panzerstiefel",
+ "item.geckolib.wolf_armor_chestplate": "Wolf Panzer Brustplatte",
+ "item.geckolib.wolf_armor_helmet": "Wolf Armor Helm",
+ "itemGroup.geckolib.geckolib_examples": "Geckolib-Beispiele"
+}
