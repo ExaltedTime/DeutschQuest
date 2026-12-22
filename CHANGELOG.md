@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.5.4 – one creative tab per mod
+- A mod that adds several creative tabs now has **one** tab (its first). Its other tabs are **subtabs in a vertical strip at the left** of the creative screen, with an **"Alle"** subtab on top that shows everything of the mod once. The title over the grid says which subtab is open ("Mod: Subtab"). Vanilla tabs and mods with a single tab are untouched; search still finds everything; nothing is deleted (`CompactTabs`, `CreativeScreenMixin`). The mod's open subtab is remembered while the game runs. If a mod has more subtabs than fit under each other, they continue in a second column. `[rogue] compactCreativeTabs = false` turns it off.
+- *Verified* in the real client with the test mod set: 16 mods were folded (e.g. Malum 6 tabs, Alex's Caves 6), the creative screen went down to 6 pages, subtab clicks switched the items. *Not verified:* next to JEI/EMI side panels, other mods that also change the creative screen, and the effects display on the left when the player has potion effects (the strip may overlap it).
+
 ## 8.5.3 – our own start-up screen
 - The long loading screen while the game loads its resources (the one with the progress bar and the Mojang logo) is drawn in the mod's look: the picture from your folder (Folder Images) or a dark ground, "DEUTSCHQUEST", "Spiel wird geladen", the bar and the percent. The game's own overlay keeps doing all the work and decides when it is done; ours is drawn over it by a small mixin (`GameRendererMixin`, `BootOverlay`) and fades out with it. The letters are read from the game's own font file because the font is not ready that early. Later reloads (F3+T) keep the game's overlay. `[rogue] customLoading = false` brings the game's back. If anything fails, it logs once and leaves the game's overlay alone.
 - *Not changed (cannot be from a mod):* the very first window while mods are being found is Forge's own and stays.

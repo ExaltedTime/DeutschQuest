@@ -108,6 +108,17 @@ public final class DevProbe {
                         net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(mc, null);
                     } else if (st.equals("screen:inv")) {
                         mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                    } else if (st.equals("screen:creative") || st.startsWith("ctab:")) { // the creative screen (ctab:<mod> opens it on that mod's folded tab); csub:N clicks the N-th subtab
+                        if (st.startsWith("ctab:")) {
+                            var rep = CompactTabs.repOf(st.substring(5));
+                            System.out.println("[dq-probe] creative tab for " + st.substring(5) + ": " + rep);
+                            CompactTabs.wanted = rep;
+                        }
+                        mc.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
+                        System.out.println("[dq-probe] folded creative tabs: " + CompactTabs.namespaces());
+                    } else if (st.startsWith("csub:") && mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) {
+                        int n = Integer.parseInt(st.substring(5));
+                        mc.screen.mouseClicked(cs.getGuiLeft() - 15 - (n / 12) * 26, cs.getGuiTop() + 4 + (n % 12) * 26 + 10, 0);
                     } else if (st.startsWith("tpd:")) { // tpd:x,y,z,yaw,pitch: into the overworld (the way out of the camp is closed to commands), for capturing the film's stills
                         String[] c = st.substring(4).split(",");
                         var srv = mc.getSingleplayerServer();

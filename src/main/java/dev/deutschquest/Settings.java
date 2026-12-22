@@ -49,6 +49,8 @@ public final class Settings {
     public static boolean customLoading = true;
     /** Client: answer the game's "Experimental settings" question for a world with yes, without showing it. */
     public static boolean skipExperimentalWarning = true;
+    /** Client: a mod with several creative tabs gets one tab, the others become subtabs in a strip at the left. */
+    public static boolean compactCreativeTabs = true;
     /** Client: the first time the game starts, the language is switched to German (once). */
     public static boolean defaultGerman = true;
     /** The key recipes of the storage mods (Tom's Storage terminals, Sophisticated Storage tier and stack upgrades) are removed, so the camp's progression cannot be bypassed. */

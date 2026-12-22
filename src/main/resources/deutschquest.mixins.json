@@ -10,7 +10,8 @@
     "StructurePlacementAccessor"
   ],
   "client": [
-    "GameRendererMixin"
+    "GameRendererMixin",
+    "CreativeScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
