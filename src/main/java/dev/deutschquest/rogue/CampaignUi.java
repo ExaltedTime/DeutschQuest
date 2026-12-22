@@ -27,7 +27,7 @@ import net.minecraft.world.item.Items;
 public final class CampaignUi {
     private CampaignUi() {}
 
-    private static final int[] FIELDS = {Lead.STRUCTURE, Lead.THREATS, Lead.HAZARDS, Lead.LOOT, Lead.RISK};
+    private static final int[] FIELDS = Scouting.FIELDS;
 
     static Item iconOf(Family f) {
         return switch (f.id()) {
@@ -93,7 +93,7 @@ public final class CampaignUi {
         }
         Panel.Builder b = Panel.of(Component.literal("Einsatzkarte"))
                 .sub(Ui.aqua("Lagerstufe " + d.tier + "  ·  " + avail.size() + (avail.size() == 1 ? " Spur" : " Spuren")))
-                .text(Ui.gray("Keine Aufträge, sondern Spuren: Jede bleibt, bis du ihr gefolgt bist. Am Lesepult erfährst du vorher mehr über Gegner und Gelände."));
+                .text(Ui.gray("Keine Aufträge, sondern Spuren: Jede bleibt, bis du ihr gefolgt bist. Je öfter du Spuren einer Art folgst, desto mehr weißt du vorher über Gegner und Gelände."));
         if (entries.isEmpty()) {
             b.text(Ui.gray("Gerade ist keine Spur bekannt."));
         }
@@ -102,6 +102,7 @@ public final class CampaignUi {
             if (f == null) {
                 continue;
             }
+            Scouting.refresh(s, l);
             Component tag = l.isRecovery() ? Ui.yellow("Bergung") : Component.literal(Ui.stars(Integer.bitCount(l.mask), 5)).withStyle(Integer.bitCount(l.mask) >= 5 ? ChatFormatting.GREEN : ChatFormatting.AQUA);
             List<Component> lines = new ArrayList<>();
             if (l.isRecovery()) {
@@ -356,6 +357,7 @@ public final class CampaignUi {
             return;
         }
         CampaignState s = d.campaign;
+        Scouting.refresh(s, l);
         RogueData.Rec r = d.of(p.getUUID());
         Recovery rec = l.isRecovery() ? s.recoveries.get(l.recovery) : null;
         Family.Variant v = f.variant(l.variant);
@@ -388,7 +390,7 @@ public final class CampaignUi {
         }
         // what research has revealed so far
         if (rec == null) {
-            b.text(Ui.aqua("Aufklärung " + Ui.stars(Integer.bitCount(l.mask), 5)));
+            b.text(Ui.aqua("Kundschaft " + Ui.stars(Integer.bitCount(l.mask), 5)));
             if ((l.mask & Lead.STRUCTURE) != 0) {
                 Family fam = f;
                 String where = fam.isBoss() ? "eine eigene Kampfarena" : fam.isExplore() ? String.join(", ", fam.pois().stream().map(x -> Vanilla.title(x.site())).distinct().limit(4).toList()) : String.join(", ", fam.sites().stream().map(Vanilla::title).distinct().limit(4).toList());
@@ -406,8 +408,8 @@ public final class CampaignUi {
             if ((l.mask & Lead.RISK) != 0) {
                 b.text(Ui.gray("Gefahr: " + riskOf(f)));
             }
-            if (l.mask == 0) {
-                b.text(Ui.gray("Noch nichts über Gegner, Gelände und Beute bekannt. Die Akte am Lesepult hilft, ist aber nicht nötig."));
+            if (Integer.bitCount(l.mask) < FIELDS.length) {
+                b.text(Ui.gray("Mehr erfährst du, wenn du Spuren dieser Art verfolgst: Jeder Einsatz verrät etwas über den nächsten."));
             }
         }
         int carried = r.loadout.size();
@@ -418,10 +420,6 @@ public final class CampaignUi {
         b.text(TestMode.on() ? Ui.yellow("Testmodus: Es geht nichts verloren, und der Rückruf (Echo-Splitter) bringt dich sofort zurück.")
                 : Ui.red("Wer stirbt, verliert alles Mitgenommene und Gefundene. Es bleibt als Bergungsauftrag erhalten, aber die Wächter werden stärker."));
         b.button(carried == 0 ? "Trotzdem aufbrechen" : "Aufbrechen", carried == 0 ? 2 : 1);
-        boolean canEvaluate = rec == null && Integer.bitCount(l.mask) < FIELDS.length;
-        if (canEvaluate) {
-            b.button("Akte auswerten (" + Research.intelLevels(Integer.bitCount(l.mask)) + " Level)", 3);
-        }
         b.button("Zurück", 0);
         Net.panel(p, b.build(), i -> {
             if (i == 0) {
@@ -430,8 +428,6 @@ public final class CampaignUi {
                 if (err != null) {
                     Ui.result(p, Component.literal("Aufbruch nicht möglich").withStyle(ChatFormatting.RED), List.of(Ui.white(err)), () -> openMap(p, d));
                 }
-            } else if (canEvaluate && i == 1) {
-                evaluate(p, d, l);
             } else {
                 openMap(p, d);
             }
@@ -475,57 +471,6 @@ public final class CampaignUi {
             n += Math.max(0, g.count());
         }
         return n <= 5 ? "gering" : n <= 10 ? "mittel" : "hoch";
-    }
-
-    // ------------------------------------------------------------------ evaluating a file
-
-    /**
-     * Reading the file of a lead (it costs experience levels) reveals one more field of the plan (who waits there, what the ground is like, what can be found, how
-     * dangerous it is). It never changes the fight, only what is known beforehand.
-     */
-    static void evaluate(ServerPlayer p, RogueData d, Lead l) {
-        Family f = Families.get(l.family);
-        int known = Integer.bitCount(l.mask);
-        if (f == null || known >= FIELDS.length) {
-            openMap(p, d);
-            return;
-        }
-        String site = siteOf(f);
-        Research.buyIntel(p, titleOf(l), Research.intelLevels(known), () -> {
-            if (Integer.bitCount(l.mask) == known) {
-                l.mask |= FIELDS[known];
-                d.setDirty();
-                p.sendSystemMessage(Component.literal("✔ Die Akte verrät mehr: Aufklärung " + (known + 1) + " von " + FIELDS.length + ".").withStyle(ChatFormatting.GREEN));
-            }
-            detail(p, d, l);
-        }, () -> detail(p, d, l));
-    }
-
-    /** The research lectern's list of leads whose file can be evaluated. */
-    public static void openFiles(ServerPlayer p, RogueData d, Runnable back) {
-        Campaign.ensure(p.server);
-        List<Lead> list = new ArrayList<>();
-        for (Lead l : d.campaign.available(d.tier)) {
-            if (list.size() < 8) {
-                list.add(l);
-            }
-        }
-        Panel.Builder b = Panel.of(Component.literal("Akten zu den Spuren"))
-                .sub(Ui.aqua("Jede richtige Antwort verrät ein Feld mehr: Ziel, Gegner, Gelände, Beute, Gefahr"))
-                .text(Ui.gray("Das ist freiwillig. Ohne Akte gehst du blind los: Du weißt dann nicht, was dich erwartet. Zum Ziel findest du auch so."));
-        for (Lead l : list) {
-            Family f = Families.get(l.family);
-            b.card(Ui.icon(f == null ? Items.FILLED_MAP : iconOf(f)), Ui.white(titleOf(l)), Component.literal(Ui.stars(Integer.bitCount(l.mask), 5)).withStyle(ChatFormatting.AQUA), Integer.bitCount(l.mask) < FIELDS.length,
-                    Ui.gray(Integer.bitCount(l.mask) >= FIELDS.length ? "vollständig aufgeklärt" : "noch " + (FIELDS.length - Integer.bitCount(l.mask)) + " Felder offen"));
-        }
-        b.button("Zurück", 0);
-        Net.panel(p, b.build(), i -> {
-            if (i >= 0 && i < list.size()) {
-                evaluate(p, d, list.get(i));
-            } else if (i >= 0) {
-                back.run();
-            }
-        });
     }
 
     // ------------------------------------------------------------------ the journal

@@ -11,6 +11,8 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 | `[rogue] defaultGerman` | `true` | Client: the first start switches the game language to German, once. |
 | `[rogue] customTitleScreen` | `true` | Client: DeutschQuest's own main menu instead of the vanilla one. |
 | `[rogue] titleStyle` | `dusk` | Client: look of that menu: `dusk` (camp under the stars), `grimoire` (an open book) or `classic` (the earlier design with the picture folder behind it). |
+| `[rogue] bookGlint` | `55` | Client: strength of the tinted glint on enchanted books, in percent of the full glint (5 to 150). |
+| `[rogue] customLoading` | `true` | Client: draw the game's own loading screens (world, terrain, dimension change) in DeutschQuest's look; `false` keeps the vanilla ones. |
 | `[rogue] lockStorageRecipes` | `true` | Remove the crafting recipes of the storage mods' key items (Tom's Storage terminals, Sophisticated Storage upgrades); the camp hands them out as it grows. |
 | `[bestiary] notebookButton` | `auto` | Where the bestiary button goes on the inventory screen: `auto` (against the inventory panel, clear of other widgets), `corner` or `hidden`. The K key always opens the bestiary. |
 | `[compat] mowzieGauntletFix` | `true` | Mowzie's Mobs: a boulder thrown with the Earthrend Gauntlet keeps flying until it hits something instead of exploding after three seconds in the air. Does nothing without Mowzie's Mobs. |
@@ -20,7 +22,7 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 | `[diagnostics] optimizationCheck` | `true` | Write `config/deutschquest/optimization-report.txt` at start (conflicts between performance mods, memory-saving settings that are off); changes nothing. See [PERFORMANCE.md](PERFORMANCE.md). |
 | `[diagnostics] memoryWatch` / `memoryWatchPercent` / `memoryWatchAfterLeaving` | `true` / `80` / `true` | Memory census into `logs/deutschquest-memory-*.txt` when memory stays high, and after leaving a world. |
 
-Other files in `config/deutschquest/`: `threats.json` (the guards' table, written from the defaults on first start and editable), `enchant-dump.tsv` (written by `/deutsch rogue enchantdump`), `optimization-report.txt`.
+Other files in `config/deutschquest/`: `arena-biomes.json` (narrows the biomes an expedition's structure may be set down in: `{"rules": {"minecraft:village_plains": {"allow": [...], "deny": ["#minecraft:is_forest"]}, "minecraft:*": {...}}}`; biome ids or `#tags`; read again on change; if the rules leave no biome they are ignored for that expedition), `threats.json` (the guards' table, written from the defaults on first start and editable), `enchant-dump.tsv` (written by `/deutsch rogue enchantdump`), `optimization-report.txt`.
 
 ## Game rule
 
@@ -32,6 +34,7 @@ Other files in `config/deutschquest/`: `threats.json` (the guards' table, writte
 |---|---|
 | **K** | Open the bestiary (rebindable in Controls > DeutschQuest) |
 | **J** | Open the journal, in the camp and on an expedition (rebindable) |
+| **O** | Show or hide the objectives overlay on an expedition (rebindable) |
 
 ## Commands
 

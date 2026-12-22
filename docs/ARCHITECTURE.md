@@ -33,9 +33,9 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 | `campaign` | Pure model of the campaign: the lead graph, families, rewards, barter, recoveries, `CampaignState` |
 | `worldgen` | The structure guard: `StructureGuard` (piece-level overlap check per dimension), `Ledger` (kept boxes), `Tiers` (rarity tiers from the placements) |
 | `perf` | Diagnostics: `OptimizationCheck`, `MixinOverlap` (reads mod jars and reports overlapping mixins), `MemoryWatch` |
-| `compat` | `WaystonesCompat` (blocks teleports on expeditions) |
+| `compat` | `WaystonesCompat` (blocks teleports on expeditions), `CuriosCompat` (Curios slots in the loadout swap; touches the Curios API only when it is loaded) |
 | `mixin` | `ChunkGeneratorMixin` (the guard hook), two accessors |
-| `client` | Screens (`PanelScreen`, `NotebookScreen`, `CampChestScreen`, `DqTitleScreen`), `LoadingScreen`, `Pictures` (reaches the mod Folder Images by reflection; without it nothing is drawn), `DevProbe` (rig driver, only with a system property) |
+| `client` | Screens (`PanelScreen`, `NotebookScreen`, `CampChestScreen`, `DqTitleScreen`), `LoadingScreen`, `LoadingLook` / `LoadingOverride` (one look for all loading screens, also replacing the game's own by cancelling their render), `ObjectivesHud`, `IntroScreen` (the film: stills in `textures/gui/intro/`), `Pictures` (reaches the mod Folder Images by reflection; without it nothing is drawn), `DevProbe` (rig driver, only with a system property) |
 
 ## The `rogue` package
 
@@ -46,6 +46,7 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 | `Campaign`, `CampaignUi`, `Gate`, `Recoveries`, `Companions` | Tiers, unlocks, the run loop (go out, extract, come back), recovery of lost gear, companions |
 | `Missions`, `Objectives`, `Threats`, `Boss`, `Dims`, `ArenaGenerator`, `StructureChests` | Expeditions: a mission per vanilla structure, objectives, enemies, the arena dimension and its generator |
 | `Research`, `Enchants`, `EnchantBrowser`, `EnchantMask`-side client code | Enchantment research (sample, levels, time, materials), glyph masking, the catalogue |
+| `Scouting`, `ArenaBiomes`, `ExtractionFx` | What the briefing shows by experience of a family; the arena biome rules (`arena-biomes.json`); the extraction beam |
 | `Shop`, `Market`, `Stalls`, `Gifts`, `Loadout`, `Stash`, `Upgrades`, `Abilities` | Economy and gear: coins, the shop and stalls, the loadout, the storage hall, abilities |
 | `RogueEvents`, `StorageLock`, `Migration` | Forge event handlers for the camp and expeditions; the storage recipe lock; removal of old quest chapters |
 | `RogueData`, `Labels`, `Ui`, `RogueUi`, `Wall`, `Gallery`, `GalleryPacker`, `Vanilla` | Per-player state, names, panel helpers, the wall of missions, the gallery of workstations |
@@ -60,9 +61,10 @@ One `SimpleChannel` `deutschquest:main`, protocol `"1"`, accepting any remote ve
 | `Panel` (dialog) | server → client | A `Panel`: title, text, cards and buttons, and optionally a route map (`Panel.MapView`: nodes with a card index to pick, positions in map units around the camp at (0,0), and edges; the client pans and zooms it) drawn above the text |
 | `Answer` | client → server | The 0-based index of the pressed button, or -1 |
 | `Action` | client → server | `2` opens the bestiary (the K key); `3` opens the journal (the J key); anything else cancels the open dialog |
-| `NotebookData` / `NotebookReq` | server → client / client → server | The bestiary pages and a request for one |
+| `NotebookData` / `NotebookReq` | server → client / client → server | The bestiary pages (each entry carries the creature's id, so the client can draw its model) and a request for one |
 | `Coins` | server → client | The coin balance for the HUD |
 | `Intro` | server → client | Plays the opening film (`IntroScreen`); the client answers with `Answer("1")` when it ends or is skipped, which runs the server's `after` callback (the welcome menu) |
+| `Hud` | server → client | The objectives overlay: a title and lines (text, state open/done/failed/way home, progress, count, optional); sent from `Objectives.hud` when the list changes and every ten seconds |
 | `Loading` | server → client | A line of text and a percentage for the loading screen; a negative percentage closes it |
 | `Known`, `ChestStyle` | server → client | Which enchantments are researched; the look of the camp chest screen |
 

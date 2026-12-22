@@ -55,7 +55,6 @@ public final class RogueEvents {
         Missions.forgetAll();
         Gallery.reset();
         Arrival.clear();
-        WELCOME.clear();
     }
 
     private static final java.util.Map<java.util.UUID, Integer> SENT_COINS = new java.util.HashMap<>();
@@ -103,28 +102,23 @@ public final class RogueEvents {
             d.setDirty();
         }
         Stash.flush(p.server, d, r); // an old personal stash (and the first pair of boots) goes into the hall's barrels
-        if (!r.campSpawnDone) {
+        boolean firstTime = !r.campSpawnDone;
+        if (firstTime) {
             r.campSpawnDone = true;
             d.setDirty();
-            WELCOME.put(p.getUUID(), 0);
         }
         Enchants.sync(p, d);
         Gifts.watch(p);
-        // a loading screen until the camp, the inventory and the research list are ready; then, for a new player, the welcome menu
-        boolean welcome = WELCOME.containsKey(p.getUUID());
-        Arrival.atLogin(p, () -> {
-            if (welcome) {
-                WELCOME.put(p.getUUID(), 3); // the film starts at once when the loading screen goes away (the check below runs every few ticks)
-            }
-        });
+        // a loading screen until the camp, the inventory and the research list are ready; for a new player the film starts at once instead (it is made of pictures, so it
+        // needs no world and covers the loading screen), and the welcome menu follows when it ends
+        Arrival.atLogin(p, () -> { });
+        if (firstTime) {
+            dev.deutschquest.Net.intro(p, () -> Camp.welcome(p));
+        }
     }
-
-    /** Players who just arrived for the first time: the welcome menu opens a little later, when their screen is up. */
-    private static final java.util.Map<java.util.UUID, Integer> WELCOME = new java.util.concurrent.ConcurrentHashMap<>();
 
     @SubscribeEvent
     public void logout(PlayerEvent.PlayerLoggedOutEvent e) {
-        WELCOME.remove(e.getEntity().getUUID());
         Arrival.forget(e.getEntity().getUUID());
         SENT_COINS.remove(e.getEntity().getUUID());
         if (e.getEntity() instanceof ServerPlayer lp) {
@@ -423,18 +417,6 @@ public final class RogueEvents {
                 Stalls.keep(e.getServer());
                 Labels.keep(e.getServer());
                 Camp.sweep(e.getServer());
-            }
-        }
-        if (e.phase == TickEvent.Phase.END && tick % 4 == 0) {
-            for (var it = WELCOME.entrySet().iterator(); it.hasNext();) {
-                var en = it.next();
-                ServerPlayer p = e.getServer().getPlayerList().getPlayer(en.getKey());
-                if (p == null) {
-                    it.remove();
-                } else if (!Arrival.loading(p.getUUID()) && en.setValue(en.getValue() + 1) >= 3 && Camp.inCamp(p.level())) {
-                    it.remove();
-                    dev.deutschquest.Net.intro(p, () -> Camp.welcome(p));
-                }
             }
         }
     }

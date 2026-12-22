@@ -43,6 +43,10 @@ public final class Settings {
     public static boolean customTitleScreen = true;
     /** Client: the look of DeutschQuest's main menu: "dusk" (the camp at dusk), "grimoire" (an open book) or "classic". */
     public static String titleStyle = "dusk";
+    /** Client: strength of the enchanted books' glint, in percent of the game's own (8.4.0 used 28, which was too faint). */
+    public static int bookGlint = 55;
+    /** Client: draw the game's own loading screens (world, terrain, dimension change) in the mod's look. */
+    public static boolean customLoading = true;
     /** Client: the first time the game starts, the language is switched to German (once). */
     public static boolean defaultGerman = true;
     /** The key recipes of the storage mods (Tom's Storage terminals, Sophisticated Storage tier and stack upgrades) are removed, so the camp's progression cannot be bypassed. */

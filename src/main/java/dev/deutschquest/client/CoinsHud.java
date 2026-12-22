@@ -19,15 +19,8 @@ public final class CoinsHud {
 
     private CoinsHud() {}
 
-    @SubscribeEvent
-    public static void hud(RenderGuiOverlayEvent.Post e) {
-        if (coins < 0 || e.getOverlay() != VanillaGuiOverlay.HOTBAR.type()) {
-            return;
-        }
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.options.renderDebug) {
-            return;
-        }
+    /** The top of the free space in the top right corner: below the status effect icons, if there are any. */
+    static int belowY(Minecraft mc) {
         int y = 4;
         boolean good = false;
         boolean bad = false;
@@ -40,7 +33,19 @@ public final class CoinsHud {
                 }
             }
         }
-        y += bad ? 54 : good ? 28 : 0;
+        return y + (bad ? 54 : good ? 28 : 0);
+    }
+
+    @SubscribeEvent
+    public static void hud(RenderGuiOverlayEvent.Post e) {
+        if (coins < 0 || e.getOverlay() != VanillaGuiOverlay.HOTBAR.type()) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.options.hideGui || mc.options.renderDebug) {
+            return;
+        }
+        int y = belowY(mc);
         GuiGraphics g = e.getGuiGraphics();
         String text = Integer.toString(coins);
         int w = mc.font.width(text);

@@ -41,7 +41,7 @@ final class LoadingScreen extends Screen {
             s.text = m.text();
             s.target = Mth.clamp(m.percent(), 0, 100);
             s.lastNews = System.currentTimeMillis();
-        } else if (mc.level != null) {
+        } else if (mc.level != null && !(mc.screen instanceof IntroScreen)) { // the film covers everything already
             mc.setScreen(new LoadingScreen(m.text(), m.percent()));
         }
     }
@@ -65,22 +65,8 @@ final class LoadingScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        if (!Pictures.draw(g, Pictures.LOADING, 1f)) {
-            g.fill(0, 0, this.width, this.height, 0xFF0B0A12);
-        }
-        g.fillGradient(0, 0, this.width, this.height, 0xAA050510, 0xEE050510);
         shown += (target - shown) * 0.12f;
-        int cx = this.width / 2;
-        int cy = this.height / 2;
-        g.drawCenteredString(this.font, Component.literal("DEUTSCHQUEST"), cx, cy - 34, GOLD);
-        g.drawCenteredString(this.font, Component.literal(text), cx, cy - 14, 0xFFFFFFFF);
-        int w = Math.min(200, this.width - 40);
-        int x0 = cx - w / 2;
-        g.fill(x0 - 1, cy + 2, x0 + w + 1, cy + 10, 0xFF3A3A44);
-        g.fill(x0, cy + 3, x0 + w, cy + 9, 0xFF14141C);
-        g.fill(x0, cy + 3, x0 + (int) (w * shown / 100f), cy + 9, GOLD);
-        int dots = (int) ((System.currentTimeMillis() - since) / 400 % 4);
-        g.drawCenteredString(this.font, Component.literal(".".repeat(dots)), cx, cy + 16, 0xFF888899);
+        LoadingLook.draw(g, this.font, this.width, this.height, text, shown, System.currentTimeMillis() - since);
     }
 
     @Override

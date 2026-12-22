@@ -7,6 +7,7 @@ import java.util.Random;
 import java.util.UUID;
 
 import dev.deutschquest.DeutschQuest;
+import dev.deutschquest.campaign.Families;
 import dev.deutschquest.campaign.Family;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -160,6 +161,7 @@ final class Objectives {
         return switch (o.type) {
             case "recover" -> tagged(o.key) ? name + " sichern" + n : "Vorratskisten öffnen: " + name + n;
             case "rescue" -> name + " befreien und zum Rückholstein bringen" + n;
+            case "free" -> "Die Gefangenen in den Käfigen befreien" + n;
             case "hunt" -> name + " erlegen" + n;
             case "investigate" -> "Spuren untersuchen: " + readable(o.key);
             case "destroy" -> readable(o.key) + " zerstören" + n;
@@ -217,7 +219,7 @@ final class Objectives {
             out.add(req);
         }
         for (Family.Obj o : v.optional()) {
-            int chance = o.type().equals("rescue") && o.key().equals("witness") ? 15 : o.type().equals("rescue") ? 25 : 60;
+            int chance = o.type().equals("free") ? 100 : o.type().equals("rescue") && o.key().equals("witness") ? 15 : o.type().equals("rescue") ? 25 : 60;
             if (rnd.nextInt(100) < chance) {
                 Obj opt = new Obj(o.type(), o.key(), o.count(), true);
                 opt.where = o.where();
@@ -295,6 +297,9 @@ final class Objectives {
                 BlockPos at = list.isEmpty() ? site.center() : list.remove(Math.min(list.size() - 1, list.size() > 3 ? rnd.nextInt(3) : 0));
                 place(arena, st, o, at, rnd, i);
             }
+            if (o.type.equals("free")) {
+                findPrisoners(arena, st, o);
+            }
             if (o.missing > 0) { // fewer containers than asked: the job asks only for those that exist
                 o.count = Math.max(0, o.count - o.missing);
                 o.missing = 0;
@@ -305,11 +310,33 @@ final class Objectives {
                 }
             }
         }
+        st.objectives.removeIf(o -> o.type.equals("free") && o.missing < 0);
+    }
+
+    /** The animals a structure keeps in cages (the pillager outpost's allays and iron golem): they are marked, kept safe and counted; the job drops out if there are none. */
+    private static void findPrisoners(ServerLevel arena, Missions.Run st, Obj o) {
+        net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(st.box.minX() - 2, st.box.minY() - 4, st.box.minZ() - 2, st.box.maxX() + 3, st.box.maxY() + 6, st.box.maxZ() + 3);
+        for (Mob m : arena.getEntitiesOfClass(Mob.class, area, e -> e instanceof net.minecraft.world.entity.animal.allay.Allay || e instanceof net.minecraft.world.entity.animal.IronGolem)) {
+            if (o.ids.size() >= 8) {
+                break;
+            }
+            m.addTag("dq_prisoner");
+            m.getPersistentData().putString(RUN, st.runId);
+            m.setPersistenceRequired();
+            m.setInvulnerable(true);
+            m.setGlowingTag(true);
+            o.ids.add(m.getUUID());
+            o.pos.add(m.blockPosition().immutable());
+        }
+        o.count = Math.max(1, o.ids.size());
+        if (o.ids.isEmpty()) {
+            o.missing = -1; // no cages here: the job is taken out of the list afterwards
+        }
     }
 
     private static int unitsOf(Obj o) {
         return switch (o.type) {
-            case "extract" -> 0;
+            case "extract", "free" -> 0;
             case "defend" -> 1;
             case "investigate", "activate" -> o.count;
             default -> o.count;
@@ -677,7 +704,7 @@ final class Objectives {
     private static void announce(ServerPlayer p, Missions.Run st, Obj o) {
         p.sendSystemMessage(Component.literal("✔ " + label(o)).withStyle(ChatFormatting.GREEN));
         if (!o.optional && requiredDone(st.objectives)) {
-            p.sendSystemMessage(Component.literal("Alle Aufgaben sind erledigt. Kehre zum Rückholstein zurück und halte dort kurz still. Der Lichtstrahl dort leuchtet jetzt grün.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+            p.sendSystemMessage(Component.literal("Alle Aufgaben sind erledigt. Kehre zum Rückholstein zurück und halte dort kurz still. Dort erscheint jetzt ein grüner Lichtstrahl.").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
             ExtractionFx.ready(p.serverLevel(), st);
             Missions.retarget(p, st);
         }
@@ -701,10 +728,44 @@ final class Objectives {
             }
             defend(p, arena, st);
             if (time % 20 == 0) {
+                hud(p, st, time);
+                countFreed(p, arena, st);
                 countEscorts(p, st);
                 refresh(p, st);
             }
             channel(p, st);
+        }
+    }
+
+    /** A caged animal counts as freed once it stands more than four blocks from where the structure put it (the cage was opened). */
+    private static void countFreed(ServerPlayer p, ServerLevel arena, Missions.Run st) {
+        for (Obj o : st.objectives) {
+            if (!o.type.equals("free") || o.done) {
+                continue;
+            }
+            int n = 0;
+            for (int i = 0; i < o.ids.size() && i < o.pos.size(); i++) {
+                Entity e = arena.getEntity(o.ids.get(i));
+                if (e == null) {
+                    continue;
+                }
+                if (e.getTags().contains("dq_freed") || e.blockPosition().distSqr(o.pos.get(i)) > 16) {
+                    if (!e.getTags().contains("dq_freed")) {
+                        e.addTag("dq_freed");
+                        e.setGlowingTag(false);
+                        p.sendSystemMessage(Component.literal("Du hast " + (e instanceof net.minecraft.world.entity.animal.IronGolem ? "den Eisengolem" : "einen Allay") + " befreit.").withStyle(ChatFormatting.GREEN));
+                    }
+                    n++;
+                }
+            }
+            if (n != o.progress) {
+                o.progress = n;
+                if (n >= o.count) {
+                    o.done = true;
+                    announce(p, st, o);
+                }
+                Missions.persist(p, st);
+            }
         }
     }
 
@@ -878,6 +939,26 @@ final class Objectives {
                     announce(p, st, o);
                 }
             }
+        }
+    }
+
+    /** Sends the jobs to the player's overlay: when something changed, and at least every ten seconds (a client that joined later gets it too). */
+    private static void hud(ServerPlayer p, Missions.Run st, long time) {
+        List<dev.deutschquest.Net.HudLine> lines = new ArrayList<>();
+        boolean ready = requiredDone(st.objectives);
+        for (Obj o : st.objectives) {
+            if (o.type.equals("extract")) {
+                continue;
+            }
+            lines.add(new dev.deutschquest.Net.HudLine(label(o), o.failed ? 2 : o.done ? 1 : 0, Math.min(o.progress, o.count), o.count, o.optional));
+        }
+        lines.add(new dev.deutschquest.Net.HudLine("Zum Rückholstein", ready ? 3 : 0, 0, 1, false));
+        Family f = Families.get(st.family);
+        String title = f == null ? "Expedition" : f.title();
+        int hash = java.util.Objects.hash(title, lines);
+        if (hash != st.hudHash || time % 200 == 0) {
+            st.hudHash = hash;
+            dev.deutschquest.Net.hud(p, title, lines);
         }
     }
 

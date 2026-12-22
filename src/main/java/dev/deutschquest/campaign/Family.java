@@ -28,7 +28,7 @@ public record Family(String id, String title, String kind, int minTier, String r
             this(type, key, count, "");
         }
 
-        public static final List<String> TYPES = List.of("recover", "rescue", "hunt", "investigate", "destroy", "activate", "defend", "extract");
+        public static final List<String> TYPES = List.of("recover", "rescue", "hunt", "investigate", "destroy", "activate", "defend", "free", "extract");
 
         public static Obj parse(String s) {
             String where = "";

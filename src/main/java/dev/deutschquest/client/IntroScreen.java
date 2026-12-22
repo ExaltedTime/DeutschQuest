@@ -39,8 +39,6 @@ public final class IntroScreen extends Screen {
     private long[] begins;
     private long total;
     private int line = -1;
-    private float yaw0;
-    private float pitch0;
     private boolean hideGui;
     private boolean done;
     private MusicInstance music;
@@ -105,10 +103,7 @@ public final class IntroScreen extends Screen {
             t += SCENES.get(i).ms();
         }
         total = t + TITLE_MS;
-        if (mc.player != null) {
-            yaw0 = mc.player.getYRot();
-            pitch0 = mc.player.getXRot();
-        }
+        loadStills();
         hideGui = mc.options.hideGui;
         mc.options.hideGui = true;
         if (mc.getSoundManager().getSoundEvent(new ResourceLocation("deutschquest", "intro.music")) != null) {
@@ -178,6 +173,61 @@ public final class IntroScreen extends Screen {
         mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7f + 0.1f * i, 0.6f));
     }
 
+    /** The stills of the film: structures of the old world and the camp, in the order they are shown. A file that is missing is left out. */
+    private static final String[] STILLS = {"camp", "village", "outpost", "end", "village2", "jungle"};
+    /** The size every still has (the files are scaled to it when they are made). */
+    private static final int PW = 1024;
+    private static final int PH = 576;
+    private final List<ResourceLocation> stills = new java.util.ArrayList<>();
+
+    private void loadStills() {
+        stills.clear();
+        var rm = Minecraft.getInstance().getResourceManager();
+        for (String s : STILLS) {
+            ResourceLocation id = new ResourceLocation("deutschquest", "textures/gui/intro/" + s + ".png");
+            if (rm.getResource(id).isPresent()) {
+                stills.add(id);
+            }
+        }
+    }
+
+    private void pictures(GuiGraphics g, long now) {
+        int n = stills.size();
+        if (n == 0) {
+            g.fillGradient(0, 0, this.width, this.height, 0xFF10101C, 0xFF05050A);
+            return;
+        }
+        float per = (total - 1500f) / n;
+        float t = Math.max(0f, now - 400f);
+        int i = Math.min(n - 1, (int) (t / per));
+        float local = Math.min(1f, (t - i * per) / per);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        float fade = 700f; // milliseconds of crossfade at the start of each picture
+        float into = t - i * per;
+        if (i > 0 && into < fade) { // the previous one still stands under the new one
+            still(g, stills.get(i - 1), i - 1, 1f, 1f);
+        }
+        still(g, stills.get(i), i, local, i > 0 ? Mth.clamp(into / fade, 0f, 1f) : 1f);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
+    /** One still, covering the screen, slowly zooming and drifting (the direction alternates), with the given opacity. */
+    private void still(GuiGraphics g, ResourceLocation tex, int index, float progress, float alpha) {
+        float base = Math.max(this.width / (float) PW, this.height / (float) PH);
+        float zoom = base * (1.04f + 0.10f * (index % 2 == 0 ? progress : 1f - progress));
+        float iw = PW * zoom;
+        float ih = PH * zoom;
+        float drift = (progress - 0.5f) * (iw - this.width) * (index % 3 == 1 ? -1f : 1f);
+        float x = (this.width - iw) / 2f + drift * 0.6f;
+        float y = (this.height - ih) / 2f;
+        g.setColor(1f, 1f, 1f, alpha);
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(zoom, zoom, 1f);
+        g.blit(tex, 0, 0, 0, 0, PW, PH, PW, PH);
+        g.pose().popPose();
+    }
+
     private static float ease(float t) {
         t = Mth.clamp(t, 0f, 1f);
         return t * t * (3 - 2 * t);
@@ -191,18 +241,11 @@ public final class IntroScreen extends Screen {
             finish();
             return;
         }
-        // the camera: one slow turn, the head coming up from a low look
-        if (mc.player != null) {
-            float k = (float) now / total;
-            float yaw = yaw0 + 360f * ease(k) * 0.92f;
-            float pitch = Mth.lerp(ease(k * 1.4f), pitch0, -6f);
-            mc.player.setYRot(yaw);
-            mc.player.yRotO = yaw;
-            mc.player.setYHeadRot(yaw);
-            mc.player.yHeadRotO = yaw;
-            mc.player.setXRot(pitch);
-            mc.player.xRotO = pitch;
-        }
+        // the pictures: one after the other, each drifting slowly, joined by a crossfade (no world is needed, so the film can start the moment the game does)
+        g.fill(0, 0, this.width, this.height, 0xFF000000);
+        pictures(g, now);
+        g.fillGradient(0, 0, this.width, this.height / 3, 0x66000000, 0x00000000);
+        g.fillGradient(0, this.height * 2 / 3, this.width, this.height, 0x00000000, 0x99000000);
         // black at first, then the world; black again at the very end of the title
         float fadeIn = 1f - ease(now / 1400f);
         float fadeOut = ease((now - (total - 1200)) / 1200f);

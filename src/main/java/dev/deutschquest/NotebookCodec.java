@@ -29,6 +29,7 @@ final class NotebookCodec {
             writeCut(b, x.text(), 4000);
             writeCut(b, x.answer(), 1000);
             writeCut(b, x.rule(), 1000);
+            writeCut(b, x.entity(), 120);
         }
     }
 
@@ -43,7 +44,7 @@ final class NotebookCodec {
         int k = b.readVarInt();
         List<Net.NbEntry> ents = new java.util.ArrayList<>();
         for (int i = 0; i < k; i++) {
-            ents.add(new Net.NbEntry(b.readUtf(200), b.readUtf(120), b.readUtf(4000), b.readUtf(1000), b.readUtf(1000)));
+            ents.add(new Net.NbEntry(b.readUtf(200), b.readUtf(120), b.readUtf(4000), b.readUtf(1000), b.readUtf(1000), b.readUtf(120)));
         }
         return new Net.NotebookData(sel, stats, secs, ents);
     }

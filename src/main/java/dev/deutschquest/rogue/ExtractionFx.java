@@ -19,7 +19,7 @@ import org.joml.Vector3f;
 
 /**
  * What the player sees and hears at the extraction stone: a beam of light that marks the place from far away (a beacon beside the stone with a coloured pane above it;
- * where the sky is closed a column of particles does the same), cyan while the job is open and green once the stone can be used; a ring that closes in while the
+ * where the sky is closed a column of particles does the same), none while the job is open, green once the stone can be used; a ring that closes in while the
  * channel runs, with a note that rises every second; and, when the channel breaks, a red title, a red beam, a shattering sound and a red burst.
  */
 final class ExtractionFx {
@@ -46,7 +46,16 @@ final class ExtractionFx {
         return pos.getY() == b.getY() - 1 && Math.abs(pos.getX() - b.getX()) <= 1 && Math.abs(pos.getZ() - b.getZ()) <= 1;
     }
 
-    static void build(ServerLevel run, BlockPos stone) {
+    /** True while the beam stands (it is only built once the stone can be used). */
+    static boolean shown(ServerLevel run, BlockPos stone) {
+        return run.getBlockState(beacon(stone)).is(Blocks.BEACON);
+    }
+
+    /** Builds the beam: nothing marks the stone while the job is open; this is called when it becomes usable. */
+    static void show(ServerLevel run, BlockPos stone) {
+        if (shown(run, stone)) {
+            return;
+        }
         // a beacon sends no beam without a base of metal blocks under it (the smallest one is 3 x 3)
         BlockPos b = beacon(stone);
         for (int x = -1; x <= 1; x++) {
@@ -55,7 +64,6 @@ final class ExtractionFx {
             }
         }
         run.setBlock(b, Blocks.BEACON.defaultBlockState(), 2);
-        color(run, stone, Blocks.CYAN_STAINED_GLASS);
     }
 
     private static void color(ServerLevel run, BlockPos stone, Block glass) {
@@ -67,6 +75,7 @@ final class ExtractionFx {
 
     /** The job is done: the stone may be used, the beam turns green. */
     static void ready(ServerLevel run, Missions.Run st) {
+        show(run, st.extract);
         if (st.fxRed <= 0) {
             color(run, st.extract, Blocks.LIME_STAINED_GLASS);
         }
@@ -86,6 +95,12 @@ final class ExtractionFx {
             double y = st.extract.getY();
             double z = st.extract.getZ() + 0.5;
             boolean live = st.channel > 0;
+            if (time % 20 == 0 && !shown(run, st.extract) && (st.done || Objectives.requiredDone(st.objectives))) {
+                ready(run, st); // a run taken up again with its job already done
+            }
+            if (!shown(run, st.extract)) {
+                continue;
+            }
             if (time % 10 == 0 || live) {
                 // the column of particles: always there, so the place is found even where a roof closes the beam
                 boolean red = st.fxRed > 0;
@@ -114,6 +129,7 @@ final class ExtractionFx {
     /** The channel starts: green flash, a rising hum. */
     static void started(ServerPlayer p, Missions.Run st, boolean success) {
         ServerLevel run = p.serverLevel();
+        show(run, st.extract);
         color(run, st.extract, success ? Blocks.WHITE_STAINED_GLASS : Blocks.YELLOW_STAINED_GLASS);
         run.playSound(null, st.extract, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.2f, 1.0f);
         title(p, Component.literal("Rückholung").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),

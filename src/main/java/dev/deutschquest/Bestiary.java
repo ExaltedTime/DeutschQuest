@@ -346,7 +346,7 @@ public final class Bestiary {
                 entries.add(entry(d, b));
             }
             for (Beast b : unseen) {
-                entries.add(new Net.NbEntry("???", "Unbekannt", "Dieses Wesen hast du noch nicht gesehen. Erkunde die Welt, dann trägt das Notizbuch es von selbst ein.", "", ""));
+                entries.add(new Net.NbEntry("???", "Unbekannt", "Dieses Wesen hast du noch nicht gesehen. Erkunde die Welt, dann trägt das Notizbuch es von selbst ein.", "", "", ""));
             }
         }
         return new Net.NotebookData(selected, stats, sections, entries);
@@ -417,7 +417,7 @@ public final class Bestiary {
             }
         }
         String level = kindName(b) + " · " + modName;
-        return new Net.NbEntry(nameToken(b.id()), level, text.toString(), drops, "");
+        return new Net.NbEntry(nameToken(b.id()), level, text.toString(), drops, "", b.id());
     }
 
     private static String speedWord(double s) {

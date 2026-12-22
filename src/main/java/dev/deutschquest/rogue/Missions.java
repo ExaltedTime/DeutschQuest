@@ -113,6 +113,8 @@ public final class Missions {
         public int channel;
         /** Ticks the extraction beam stays red after an interruption. */
         public int fxRed;
+        /** What the overlay was last sent (see Objectives.hud). */
+        public int hudHash;
         public End channelHow = End.SUCCESS;
         public net.minecraft.world.phys.Vec3 channelAt = net.minecraft.world.phys.Vec3.ZERO;
         public float channelHealth;
@@ -301,6 +303,7 @@ public final class Missions {
 
         // what the player brings: only the loadout; everything else stays safe in camp
         r.away = p.getInventory().save(new ListTag());
+        r.awayCurios = dev.deutschquest.compat.CuriosCompat.takeAll(p);
         noteEnchants(r, r.loadout);
         p.getInventory().clearContent();
         giveLoadout(p, r.loadout);
@@ -486,6 +489,7 @@ public final class Missions {
         }
 
         r.away = p.getInventory().save(new ListTag());
+        r.awayCurios = dev.deutschquest.compat.CuriosCompat.takeAll(p);
         noteEnchants(r, r.loadout);
         p.getInventory().clearContent();
         giveLoadout(p, r.loadout);
@@ -529,10 +533,17 @@ public final class Missions {
      */
     static String prepare(ServerLevel arena, Structure structure, Run st) {
         ChunkGenerator gen = arena.getChunkSource().getGenerator();
-        java.util.function.Predicate<Holder<Biome>> fits = b -> structure.biomes().contains(b);
         // a structure of the Nether or the End has no biome in this land: it is set down anywhere that the ground allows
         Set<Holder<Biome>> possible = gen.getBiomeSource().possibleBiomes();
         boolean homeBiome = !st.anyTerrain && structure.biomes().stream().anyMatch(possible::contains);
+        // the structure's own biomes, narrowed by config/deutschquest/arena-biomes.json (ignored if it would leave nothing)
+        String siteId = st.offer == null ? "" : st.offer.site();
+        boolean narrowed = homeBiome && structure.biomes().stream().anyMatch(b -> possible.contains(b) && ArenaBiomes.allows(siteId, b));
+        if (homeBiome && !narrowed) {
+            dev.deutschquest.DeutschQuest.LOGGER.warn("[rogue] arena-biomes.json leaves no biome for {}: its rules are ignored for this expedition", siteId);
+        }
+        final boolean useRules = narrowed;
+        java.util.function.Predicate<Holder<Biome>> fits = b -> structure.biomes().contains(b) && (!useRules || ArenaBiomes.allows(siteId, b));
         Random rnd = st.seed != 0 ? new Random(st.seed) : new Random();
         StructureStart start = null;
         long t0 = System.currentTimeMillis();
@@ -642,7 +653,6 @@ public final class Missions {
             }
         }
         run.setBlock(c, Blocks.LODESTONE.defaultBlockState(), 2);
-        ExtractionFx.build(run, c);
         for (int[] p : new int[][] {{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
             run.setBlock(c.offset(p[0], 0, p[1]), Blocks.POLISHED_BLACKSTONE_BRICK_WALL.defaultBlockState(), 2);
             run.setBlock(c.offset(p[0], 1, p[1]), Blocks.SOUL_LANTERN.defaultBlockState(), 2);
@@ -684,6 +694,8 @@ public final class Missions {
                 p.setItemSlot(slot, s);
             } else if (slot == EquipmentSlot.OFFHAND && p.getOffhandItem().isEmpty() && !(s.getItem() instanceof net.minecraft.world.item.BlockItem)) {
                 p.setItemSlot(slot, s);
+            } else if (dev.deutschquest.compat.CuriosCompat.equip(p, s)) {
+                continue; // a ring, amulet or charm: worn in its own slot
             } else if (!p.getInventory().add(s)) {
                 p.drop(s, false);
             }
@@ -1176,12 +1188,16 @@ public final class Missions {
                 }
             }
         }
+        out.addAll(dev.deutschquest.compat.CuriosCompat.worn(p)); // worn curios count as carried
         return out;
     }
 
     private static void restoreAway(ServerPlayer p, RogueData.Rec r) {
         p.getInventory().load(r.away);
         r.away = new ListTag();
+        dev.deutschquest.compat.CuriosCompat.clear(p);
+        dev.deutschquest.compat.CuriosCompat.restore(p, r.awayCurios);
+        r.awayCurios = new ListTag();
         p.inventoryMenu.broadcastChanges();
     }
 

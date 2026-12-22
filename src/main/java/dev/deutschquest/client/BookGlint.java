@@ -43,7 +43,10 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
  */
 public final class BookGlint extends BlockEntityWithoutLevelRenderer {
     /** How much of the game's glint is left (1 = unchanged). */
-    private static final float STRENGTH = 0.28f;
+    /** The glint's strength as a fraction of the game's own, from the setting {@code bookGlint} (percent), read each time the glint is drawn. */
+    private static float strength() {
+        return dev.deutschquest.Settings.bookGlint / 100f;
+    }
     private static final Map<Integer, RenderType> TYPES = new ConcurrentHashMap<>();
 
     public BookGlint() {
@@ -100,9 +103,9 @@ public final class BookGlint extends BlockEntityWithoutLevelRenderer {
         }
 
         static RenderType create(int rgb) {
-            float r = (rgb >> 16 & 255) / 255f * STRENGTH;
-            float g = (rgb >> 8 & 255) / 255f * STRENGTH;
-            float b = (rgb & 255) / 255f * STRENGTH;
+            float r0 = (rgb >> 16 & 255) / 255f;
+            float g0 = (rgb >> 8 & 255) / 255f;
+            float b0 = (rgb & 255) / 255f;
             CompositeState state = CompositeState.builder()
                     .setShaderState(RENDERTYPE_GLINT_DIRECT_SHADER)
                     .setTextureState(new TextureStateShard(new ResourceLocation("textures/misc/enchanted_item_glint.png"), true, false))
@@ -112,7 +115,8 @@ public final class BookGlint extends BlockEntityWithoutLevelRenderer {
                     .setTransparencyState(GLINT_TRANSPARENCY)
                     .setTexturingState(new TexturingStateShard("dq_glint_texturing_" + Integer.toHexString(rgb), () -> {
                         GLINT_TEXTURING.setupRenderState();
-                        RenderSystem.setShaderColor(r, g, b, 1f);
+                        float k = strength();
+                        RenderSystem.setShaderColor(r0 * k, g0 * k, b0 * k, 1f);
                     }, () -> {
                         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
                         GLINT_TEXTURING.clearRenderState();

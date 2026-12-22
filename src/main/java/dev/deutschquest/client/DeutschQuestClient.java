@@ -22,6 +22,8 @@ public final class DeutschQuestClient {
 
     static final KeyMapping JOURNAL = new KeyMapping("key.deutschquest.journal", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "key.categories.deutschquest");
 
+    static final KeyMapping OBJECTIVES = new KeyMapping("key.deutschquest.objectives", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, "key.categories.deutschquest");
+
     private DeutschQuestClient() {}
 
     @Mod.EventBusSubscriber(modid = DeutschQuest.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -46,6 +48,7 @@ public final class DeutschQuestClient {
                 }
             };
             Net.clientCoins = c -> CoinsHud.coins = c;
+            Net.clientHud = ObjectivesHud::news;
             Net.clientLoading = LoadingScreen::news;
             Net.clientIntro = m -> Minecraft.getInstance().setScreen(new IntroScreen());
             Pictures.init();
@@ -55,6 +58,7 @@ public final class DeutschQuestClient {
         public static void keys(RegisterKeyMappingsEvent e) {
             e.register(MENU);
             e.register(JOURNAL);
+            e.register(OBJECTIVES);
         }
     }
 
@@ -81,6 +85,11 @@ public final class DeutschQuestClient {
             while (MENU.consumeClick()) {
                 if (mc.player != null && mc.screen == null) {
                     Net.CHANNEL.sendToServer(new Net.Action(2));
+                }
+            }
+            while (OBJECTIVES.consumeClick()) {
+                if (mc.player != null && mc.screen == null) {
+                    ObjectivesHud.visible = !ObjectivesHud.visible;
                 }
             }
             while (JOURNAL.consumeClick()) {

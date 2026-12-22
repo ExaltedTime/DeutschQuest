@@ -68,6 +68,7 @@ public final class Campaign {
         if (f == null) {
             return "Zu dieser Spur fehlt die Beschreibung (siehe Protokoll).";
         }
+        Scouting.refresh(s, lead);
         if (!lead.isRecovery() && lead.minTier > d.tier) {
             return "Dafür ist das Lager noch nicht bereit.";
         }
@@ -452,7 +453,7 @@ public final class Campaign {
             any = true;
         }
         if (!any && st.recovery == null) {
-            b.text(Ui.gray("Über Gegner und Gelände weißt du nichts. Wer sich vorher am Lesepult im Planungsraum kundig macht, erfährt mehr."));
+            b.text(Ui.gray("Über Gegner und Gelände weißt du noch nichts. Du erfährst mehr, wenn du Spuren dieser Art verfolgst."));
         }
         b.text(Ui.gray("Dein Kompass zeigt zum Ziel. Rechtsklick auf den Rückholstein zeigt dir den Stand."));
         b.text(Ui.red("Wer stirbt, verliert alles, was er mitgenommen oder gefunden hat. Es bleibt in einem Bergungsauftrag am Kartentisch erhalten."));

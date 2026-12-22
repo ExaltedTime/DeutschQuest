@@ -173,6 +173,8 @@ public class NotebookScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+        lastMouseX = mouseX;
+        lastMouseY = mouseY;
         renderBackground(g);
         // cover, pages and the spine in the middle
         g.fill(left - 4, top - 4, left + bookW + 4, top + bookH + 4, LEATHER);
@@ -247,6 +249,9 @@ public class NotebookScreen extends Screen {
             g.drawString(font, e.level(), rx, y, GOLD, false);
         }
         y += 12;
+        if (bestiary() && !e.entity().isEmpty()) {
+            y = model(g, e.entity(), rx, y, rw);
+        }
         y = wrapped(g, e.text(), rx, y, rw, INK);
         y += 6;
         g.fill(rx, y, rx + rw, y + 1, PAPER_SHADE);
@@ -272,6 +277,54 @@ public class NotebookScreen extends Screen {
         }
         g.disableScissor();
     }
+
+    /** Creatures that could not be built or drawn (a mod's model that needs something we do not have): they get no picture instead of a crash. */
+    private static final java.util.Set<String> NO_MODEL = new java.util.HashSet<>();
+    private static final java.util.Map<String, net.minecraft.world.entity.LivingEntity> MODELS = new java.util.HashMap<>();
+    private static net.minecraft.world.level.Level modelsLevel;
+
+    /** The creature itself, drawn live on a pale field (it turns to follow the pointer); returns the y position under the field. */
+    private int model(GuiGraphics g, String id, int rx, int y, int rw) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || NO_MODEL.contains(id)) {
+            return y;
+        }
+        if (modelsLevel != mc.level) { // a new world: the creatures of the old one are of no use
+            MODELS.clear();
+            modelsLevel = mc.level;
+        }
+        int fieldH = 86;
+        net.minecraft.world.entity.LivingEntity e = MODELS.get(id);
+        try {
+            if (e == null) {
+                var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(id));
+                if (type == null || !(type.create(mc.level) instanceof net.minecraft.world.entity.LivingEntity le)) {
+                    NO_MODEL.add(id);
+                    return y;
+                }
+                e = le;
+                MODELS.put(id, e);
+            }
+            g.fill(rx, y, rx + rw, y + fieldH, 0x33FFFFFF);
+            g.fill(rx, y + fieldH - 1, rx + rw, y + fieldH, PAPER_SHADE);
+            float size = Math.max(0.3f, Math.max(e.getBbHeight(), e.getBbWidth() * 0.8f));
+            int scale = Math.max(4, Math.min(48, (int) (76f / size)));
+            e.tickCount = mc.player == null ? 0 : mc.player.tickCount;
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g, rx + rw / 2, y + fieldH - 8, scale, rx + rw / 2f - lastMouseX, y + fieldH / 2f - lastMouseY, e);
+        } catch (RuntimeException | LinkageError ex) {
+            NO_MODEL.add(id);
+            MODELS.remove(id);
+            while (!g.pose().clear()) { // the failed drawing may have left transforms on the stack
+                g.pose().popPose();
+            }
+            dev.deutschquest.DeutschQuest.LOGGER.warn("[bestiary] no model for {}: {}", id, ex.toString());
+            return y;
+        }
+        return y + fieldH + 6;
+    }
+
+    private int lastMouseX;
+    private int lastMouseY;
 
     /** Draws wrapped text and returns the y position under it. */
     private int wrapped(GuiGraphics g, String text, int x, int y, int w, int color) {

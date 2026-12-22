@@ -424,8 +424,13 @@ public final class RogueSelfTest {
         check(own.stream().noneMatch(b -> arena.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c && c.hasCustomName()), "no chest of ours was added to the structure");
         check(arena.getWorldBorder().getSize() < 2000, "the area is fenced (border " + (int) arena.getWorldBorder().getSize() + ")");
         check(s1 != null && Missions.isExtractionBlock(s1.extract), "the extraction stone is protected");
-        check(s1 != null && arena.getBlockState(ExtractionFx.beacon(s1.extract)).is(net.minecraft.world.level.block.Blocks.BEACON) && Missions.isExtractionBlock(ExtractionFx.pane(s1.extract)) && arena.getBlockState(ExtractionFx.beacon(s1.extract).below()).is(net.minecraft.world.level.block.Blocks.IRON_BLOCK),
-                "a beam of light marks the extraction stone, and it cannot be broken");
+        check(s1 != null && !ExtractionFx.shown(arena, s1.extract) && Missions.isExtractionBlock(ExtractionFx.pane(s1.extract)),
+                "no beam marks the stone while the job is open (its place stays protected)");
+        if (s1 != null) {
+            ExtractionFx.ready(arena, s1); // what finishing the job does
+            check(arena.getBlockState(ExtractionFx.beacon(s1.extract)).is(net.minecraft.world.level.block.Blocks.BEACON) && arena.getBlockState(ExtractionFx.beacon(s1.extract).below()).is(net.minecraft.world.level.block.Blocks.IRON_BLOCK),
+                    "the beam of light appears once the stone can be used");
+        }
         check(s1 != null && !r.run.isEmpty(), "the run is saved in the player's record");
         // the structure's guards, and nothing else that appears by itself
         var plan = Threats.plan("minecraft:desert_pyramid");
@@ -523,7 +528,7 @@ public final class RogueSelfTest {
 
     /** Every job of every mission family is a known kind, has a German name and (for desks) a story line, so nothing shows a raw key to the player. */
     private static void familyJobs() {
-        java.util.Set<String> types = java.util.Set.of("recover", "rescue", "hunt", "investigate", "destroy", "activate", "defend", "extract");
+        java.util.Set<String> types = java.util.Set.of("recover", "rescue", "hunt", "investigate", "destroy", "activate", "defend", "extract", "free");
         java.util.Set<String> where = java.util.Set.of("", "high", "low", "far", "near", "any");
         java.util.List<String> bad = new java.util.ArrayList<>();
         for (var f : dev.deutschquest.campaign.Families.all().values()) {

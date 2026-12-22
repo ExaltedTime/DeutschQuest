@@ -142,6 +142,7 @@ public final class Commands {
                     var p = player(ctx);
                     var d = dev.deutschquest.rogue.RogueData.get(ctx.getSource().getServer());
                     switch (com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "what")) {
+                        case "bestiary" -> dev.deutschquest.Bestiary.send(p, "");
                         case "board" -> dev.deutschquest.rogue.CampaignUi.openMap(p, d);
                         case "journal" -> dev.deutschquest.rogue.CampaignUi.openJournal(p, d);
                         case "research" -> dev.deutschquest.rogue.RogueUi.openResearch(p, d);

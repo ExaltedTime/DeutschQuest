@@ -18,12 +18,13 @@
    "title": "Nachschublager",
    "weight": 40,
    "objectives": [
-    "recover:manifest:1",
+    "recover:manifest:1@high",
     "recover:stock:3",
     "extract"
    ],
    "optional": [
-    "destroy:sabotage:2"
+    "destroy:sabotage:2",
+    "free:prisoners:3"
    ],
    "grants": [
     "security",
@@ -42,7 +43,8 @@
    ],
    "optional": [
     "rescue:survivor:2",
-    "recover:orders:1"
+    "recover:orders:1",
+    "free:prisoners:3"
    ],
    "grants": [
     "security",
@@ -58,11 +60,12 @@
    "weight": 25,
    "objectives": [
     "hunt:captain:1",
-    "recover:orders:1",
+    "recover:orders:1@high",
     "extract"
    ],
    "optional": [
-    "recover:records:1"
+    "recover:records:1",
+    "free:prisoners:3"
    ],
    "grants": [
     "security",

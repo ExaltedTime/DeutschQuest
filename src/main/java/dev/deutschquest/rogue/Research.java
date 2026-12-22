@@ -337,33 +337,4 @@ public final class Research {
             p.sendSystemMessage(Component.literal("Die Forschung ist abgeschlossen: Am Forschungstisch wartet das Ergebnis.").withStyle(ChatFormatting.GREEN));
         }
     }
-
-    // ------------------------------------------------------------------ dossiers for experience instead of a question
-
-    /** What a step of intel costs in experience levels: 2, then 3, 4 ... */
-    public static int intelLevels(int step) {
-        return 2 + Math.max(0, step);
-    }
-
-    /** Asks the player to pay experience levels for a step of intel; {@code onPaid} runs once they did. */
-    static void buyIntel(ServerPlayer p, String title, int levels, Runnable onPaid, Runnable back) {
-        Panel.Builder b = Panel.of(Component.literal(title)).sub(Ui.aqua("Aufklärung"))
-                .text(Ui.white("Du wertest die Akte aus und fragst dich durch. Das kostet " + levels + " Erfahrungslevel" + (free() ? " (im Testmodus nichts)" : "") + ". Du hast " + p.experienceLevel + "."))
-                .text(Ui.gray("Es ändert nichts am Kampf, nur was du vorher weißt."));
-        b.button("Auswerten", 1).button("Zurück", 0);
-        Net.panel(p, b.build(), i -> {
-            if (i != 0) {
-                back.run();
-                return;
-            }
-            if (!(free() || p.experienceLevel >= levels)) {
-                Ui.result(p, Component.literal("Zu wenig Erfahrung").withStyle(ChatFormatting.YELLOW), List.of(Ui.white("Dir fehlen " + (levels - p.experienceLevel) + " Erfahrungslevel.")), back);
-                return;
-            }
-            if (!free()) {
-                p.giveExperienceLevels(-levels);
-            }
-            onPaid.run();
-        });
-    }
 }

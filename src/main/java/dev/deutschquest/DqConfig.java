@@ -28,7 +28,9 @@ public final class DqConfig {
         bool(b, "enchantBrowserAll", Settings.enchantBrowserAll, "The enchantment catalogue in the research building shows every enchantment with its name and description from the start. Off = only what was researched is readable", v -> Settings.enchantBrowserAll = v);
         bool(b, "defaultGerman", Settings.defaultGerman, "Client: switch the game language to German the first time the game starts (once; later changes in Options stay)", v -> Settings.defaultGerman = v);
         bool(b, "customTitleScreen", Settings.customTitleScreen, "Client: show DeutschQuest's own main menu instead of the vanilla title screen", v -> Settings.customTitleScreen = v);
+        bool(b, "customLoading", Settings.customLoading, "Client: draw the loading screens of the game itself (loading a world, terrain, changing dimension) in DeutschQuest's look; off = the vanilla ones", v -> Settings.customLoading = v);
         str(b, "titleStyle", Settings.titleStyle, "Client: the look of the main menu: dusk (the camp at dusk), grimoire (an open book) or classic (the first design)", List.of("dusk", "grimoire", "classic"), v -> Settings.titleStyle = v);
+        num(b, "bookGlint", Settings.bookGlint, 5, 150, "Client: how strong the glint of enchanted books is, in percent of the game's own (the tint follows the mod the enchantment comes from)", v -> Settings.bookGlint = v);
         bool(b, "lockStorageRecipes", Settings.lockStorageRecipes, "Remove the crafting recipes of Tom's Storage terminals and of Sophisticated Storage tier and stack upgrades; the camp hands them out as it grows (needs a restart or /reload)", v -> Settings.lockStorageRecipes = v);
         b.pop();
 

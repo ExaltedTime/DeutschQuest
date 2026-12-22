@@ -60,9 +60,7 @@ public final class RogueUi {
         Component fresh0 = fresh > 0 ? Ui.green(fresh + " neu") : Ui.gray("nichts neu");
         Panel.Builder pb = Panel.of(Component.literal("Forschung"))
                 .sub(Ui.aqua(r.known.size() + (r.known.size() == 1 ? " Verzauberung" : " Verzauberungen") + " erforscht"))
-                .text(Ui.gray("Forschung hat zwei Zwecke. Einsatzaufklärung verrät dir vor dem Aufbruch mehr über Ziel, Gegner, Gelände, Beute und Gefahr eines Auftrags (der Kompass ist immer dabei). Verzauberungen erforschen zeigt Name und Wirkung der Verzauberungen, die du von Expeditionen mitbringst; unerforscht sind sie nur Glyphen, wirken aber trotzdem. Beides kostet Erfahrung und Zeit, nichts davon unterwegs. Die Aufträge selbst hängen am Kartentisch daneben."))
-                .card(Ui.icon(Items.FILLED_MAP), Ui.white("Einsatzaufklärung"), Ui.aqua("Akten"),
-                        Ui.gray("Werte die Akte zu einem Ziel aus. Jede Stufe kostet Erfahrungslevel und verrät mehr über den Einsatz; ohne gehst du eben mit weniger Information los."))
+                .text(Ui.gray("Hier erforschst du die Verzauberungen, die du von Expeditionen mitbringst: Name und Wirkung sind erst nur Glyphen, die Verzauberung wirkt aber trotzdem. Das kostet Erfahrung und Zeit, nichts davon unterwegs. Was du über einen Auftrag weißt, wächst mit jeder Expedition derselben Art; die Aufträge selbst hängen am Kartentisch daneben."))
                 .card(Ui.icon(Items.WRITABLE_BOOK), Ui.white("Journal"), Ui.aqua("Lager"),
                         Ui.gray("Was dir fürs Ausbauen noch fehlt, wer im Lager lebt und was du über die Ziele weißt."))
                 .card(Ui.icon(Items.ANVIL), Ui.white("Werkstätten"), Ui.aqua("Lager"),
@@ -74,14 +72,13 @@ public final class RogueUi {
         if (TestMode.on()) {
             pb.card(Ui.icon(Items.COMMAND_BLOCK), Ui.white("Testmodus"), Ui.green("an"), Ui.gray("Die Preise sind die echten, aber alles geht auch ohne Mittel und kostet dann nichts; nichts geht verloren, jeder Auftrag wählbar."));
         }
-        final int testIndex = 5;
+        final int testIndex = 4;
         Net.panel(p, pb.button("Schließen", 0).build(), i -> {
             switch (i) {
-                case 0 -> CampaignUi.openFiles(p, d, () -> openResearch(p, d));
-                case 1 -> CampaignUi.openJournal(p, d);
-                case 2 -> Facilities.openBuild(p, d);
-                case 3 -> Enchants.open(p, d);
-                case 4 -> EnchantBrowser.open(p, d);
+                case 0 -> CampaignUi.openJournal(p, d);
+                case 1 -> Facilities.openBuild(p, d);
+                case 2 -> Enchants.open(p, d);
+                case 3 -> EnchantBrowser.open(p, d);
                 default -> {
                     if (i == testIndex && TestMode.on()) {
                         TestMode.open(p, d);

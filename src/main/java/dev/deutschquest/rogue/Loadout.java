@@ -197,7 +197,7 @@ public final class Loadout {
 
     public static void openArmory(ServerPlayer p, RogueData d) {
         RogueData.Rec r = d.of(p.getUUID());
-        open(p, Component.literal("Ausrüstung"), Component.literal("Das nimmst du mit. Es kann verloren gehen."), 0xFFE0B040, r.loadout, loadoutSlots(d.tier), l -> {
+        open(p, Component.literal("Ausrüstung"), Component.literal(dev.deutschquest.compat.CuriosCompat.on() ? "Das nimmst du mit, auch Ringe und Amulette (Curios). Es kann verloren gehen." : "Das nimmst du mit. Es kann verloren gehen."), 0xFFE0B040, r.loadout, loadoutSlots(d.tier), l -> {
             r.loadout = l;
             d.setDirty();
         });

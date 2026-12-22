@@ -108,6 +108,21 @@ public final class DevProbe {
                         net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(mc, null);
                     } else if (st.equals("screen:inv")) {
                         mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                    } else if (st.startsWith("tpd:")) { // tpd:x,y,z,yaw,pitch: into the overworld (the way out of the camp is closed to commands), for capturing the film's stills
+                        String[] c = st.substring(4).split(",");
+                        var srv = mc.getSingleplayerServer();
+                        var id = mc.player.getUUID();
+                        srv.execute(() -> {
+                            var sp = srv.getPlayerList().getPlayer(id);
+                            dev.deutschquest.rogue.Missions.TELEPORTING.add(id);
+                            try {
+                                sp.teleportTo(srv.overworld(), Double.parseDouble(c[0]), Double.parseDouble(c[1]), Double.parseDouble(c[2]), Float.parseFloat(c[3]), Float.parseFloat(c[4]));
+                            } finally {
+                                dev.deutschquest.rogue.Missions.TELEPORTING.remove(id);
+                            }
+                        });
+                    } else if (st.startsWith("hud:")) { // hud:off hides the game's interface (like F1), hud:on shows it again
+                        mc.options.hideGui = st.endsWith("off");
                     } else if (st.startsWith("style:")) {
                         dev.deutschquest.Settings.titleStyle = st.substring(6);
                     } else if (st.equals("screen:title")) {

@@ -175,7 +175,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Optional integrations (Waystones, Balm) are compiled against but never bundled. Their jars are downloaded from
+// Optional integrations (Waystones, Balm, Curios) are compiled against but never bundled. Their jars are downloaded from
 // Modrinth into compile-libs/ (git-ignored) and checked against these SHA-512 hashes before the first compile.
 // ---------------------------------------------------------------------------------------------------------------------
 def compileLibs = [
@@ -185,6 +185,9 @@ def compileLibs = [
     'balm-forge-1.20.1-7.3.44.jar': [
         url: 'https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar',
         sha512: 'bdabc656c7f60d6476a7d8c3d1f7a3d174854c9c4a466a9ff9b220737b717bc8069229471f7cf7eac574ba15e1263b76da8fef2ed1a5273d53e1c9cbf041ad9b'],
+    'curios-forge-5.14.1+1.20.1.jar': [
+        url: 'https://cdn.modrinth.com/data/vvuO3ImH/versions/IPQlZkz1/curios-forge-5.14.1%2B1.20.1.jar',
+        sha512: '1373f95fd111c977db2f6adcef8e4eb486a2d926a3e17374692dee4ac3d65857de6446c16922b531aa5ace2c23c666a7fcc28c720b2917c1e04808d15648ba87'],
 ]
 
 tasks.register('fetchCompileLibs') {

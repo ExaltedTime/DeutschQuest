@@ -450,7 +450,7 @@ public final class Camp {
 
     static String stationHint(String station) {
         return switch (station) {
-            case RESEARCH -> "Rechtsklick: Akten und Verzauberungen";
+            case RESEARCH -> "Rechtsklick: Verzauberungen erforschen";
             case BOARD -> "Rechtsklick: Aufträge";
             case ARMORY -> "Rechtsklick: was mit auf Expedition geht";
             case UPGRADE -> "Rechtsklick: Lager ausbauen";

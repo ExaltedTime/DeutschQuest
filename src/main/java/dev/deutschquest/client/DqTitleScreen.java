@@ -35,7 +35,7 @@ public final class DqTitleScreen extends TitleScreen {
     private static final String[] TIPS = {
             "Kehre immer über den Rückholstein zurück: Erst dort ist die Beute sicher.",
             "Nur was im Ausrüstungsraum liegt, geht auf die Expedition mit. Was du heil heimbringst, liegt dort wieder bereit.",
-            "Eine Akte am Lesepult verrät dir vorher, wer dich erwartet. Nötig ist sie nicht.",
+            "Je öfter du Spuren einer Art verfolgst, desto mehr weißt du vorher über Gegner und Gelände.",
             "Mit J öffnest du das Journal: was du gerade tust, was dem Lager fehlt und was bisher geschah.",
             "Die Karte am Kartentisch zeigt, wie die Spuren zusammenhängen: Eine Linie führt von einer zur nächsten.",
             "Verkauf beim Händler, was du nicht brauchst, und kauf, was fehlt.",

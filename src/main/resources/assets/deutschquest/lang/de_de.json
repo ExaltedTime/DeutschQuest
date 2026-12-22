@@ -6,5 +6,6 @@
   "item.deutschquest.blueprint": "Siedlungsbauplan",
   "deutschquest.world.enabled": "Mod DeutschQuest in dieser Welt aktivieren (Lager und Expeditionen)",
   "gamerule.deutschquestEnabled": "DeutschQuest in dieser Welt aktivieren (Lager und Expeditionen)",
-  "deutschquest.subtitle.intro_music": "Filmmusik"
+  "deutschquest.subtitle.intro_music": "Filmmusik",
+  "key.deutschquest.objectives": "Aufgaben-Anzeige ein/aus"
 }

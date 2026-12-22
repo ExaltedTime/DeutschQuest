@@ -34,7 +34,7 @@ public final class Net {
     public record NbSection(String id, String name, int found, int total) {}
 
     /** One creature entry in the bestiary. */
-    public record NbEntry(String title, String level, String text, String answer, String rule) {}
+    public record NbEntry(String title, String level, String text, String answer, String rule, String entity) {}
 
     /** Server -> client: the bestiary (the chapter list, and the entries of the chapter {@code selected}). */
     public record NotebookData(String selected, String stats, List<NbSection> sections, List<NbEntry> entries) {}
@@ -53,6 +53,11 @@ public final class Net {
     private static final Map<UUID, IntConsumer> CHAT_DIALOGS = new HashMap<>();
     /** Players whose client answered the handshake with our channel (screen-capable). */
     private static final java.util.Set<UUID> SCREEN = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Server -> client: the jobs of the expedition the player is on, for the overlay (an empty list hides it). state: 0 open, 1 done, 2 failed, 3 the way home is open. */
+    public record Hud(String title, List<HudLine> lines) {}
+    public record HudLine(String text, int state, int progress, int count, boolean optional) {}
+    public static java.util.function.Consumer<Hud> clientHud = h -> {};
 
     public static java.util.function.IntConsumer clientCoins = c -> {};
     public static java.util.function.Consumer<NotebookData> clientNotebook = m -> {};
@@ -127,6 +132,26 @@ public final class Net {
         CHANNEL.registerMessage(id++, Panel.class, Panel::encode, Panel::decode, (m, ctx) -> handle(ctx, () -> clientPanel.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Intro.class, (m, b) -> b.writeVarInt(m.version()), b -> new Intro(b.readVarInt()), (m, ctx) -> handle(ctx, () -> clientIntro.accept(m)),
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, Hud.class, (m, b) -> {
+            b.writeUtf(m.title(), 80);
+            b.writeVarInt(Math.min(16, m.lines().size()));
+            for (int i = 0; i < Math.min(16, m.lines().size()); i++) {
+                HudLine l = m.lines().get(i);
+                b.writeUtf(l.text(), 160);
+                b.writeByte(l.state());
+                b.writeVarInt(l.progress());
+                b.writeVarInt(l.count());
+                b.writeBoolean(l.optional());
+            }
+        }, b -> {
+            String title = b.readUtf(80);
+            int n = Math.min(16, b.readVarInt());
+            List<HudLine> lines = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                lines.add(new HudLine(b.readUtf(160), b.readByte(), b.readVarInt(), b.readVarInt(), b.readBoolean()));
+            }
+            return new Hud(title, lines);
+        }, (m, ctx) -> handle(ctx, () -> clientHud.accept(m)), java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, Loading.class, (m, b) -> {
             b.writeUtf(m.text(), 120);
             b.writeVarInt(m.percent() + 1);
@@ -273,6 +298,13 @@ public final class Net {
     public static void loading(ServerPlayer p, String text, int percent) {
         if (supportsScreen(p)) {
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Loading(text, percent));
+        }
+    }
+
+    /** Sends the expedition's jobs to the overlay; without the client part nothing happens. */
+    public static void hud(ServerPlayer p, String title, List<HudLine> lines) {
+        if (supportsScreen(p)) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Hud(title, lines));
         }
     }
 

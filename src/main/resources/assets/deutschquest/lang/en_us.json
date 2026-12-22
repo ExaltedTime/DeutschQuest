@@ -6,5 +6,6 @@
   "item.deutschquest.blueprint": "Siedlungsbauplan",
   "deutschquest.world.enabled": "Enable DeutschQuest in this world (camp and expeditions)",
   "gamerule.deutschquestEnabled": "DeutschQuest game (camp and expeditions)",
-  "deutschquest.subtitle.intro_music": "Film music"
+  "deutschquest.subtitle.intro_music": "Film music",
+  "key.deutschquest.objectives": "Show / hide the objectives overlay"
 }
