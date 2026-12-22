@@ -64,7 +64,7 @@ public final class IntroScreen extends Screen {
         public void tick() {
             float ms = System.currentTimeMillis() - t0;
             float v = Math.min(1f, ms / 2500f); // in
-            v = Math.min(v, Mth.clamp((34_000f - ms) / 3000f, 0f, 1f)); // out before the recording ends
+            v = Math.min(v, Mth.clamp((36_500f - ms) / 3500f, 0f, 1f)); // out before the recording (37 s) ends
             if (fadeOutNow) {
                 v = 0f;
             }
@@ -106,10 +106,26 @@ public final class IntroScreen extends Screen {
         loadStills();
         hideGui = mc.options.hideGui;
         mc.options.hideGui = true;
-        if (mc.getSoundManager().getSoundEvent(new ResourceLocation("deutschquest", "intro.music")) != null) {
+        mc.getMusicManager().stopPlaying();
+    }
+
+    /** The music starts with the first line (not before the bars are in), so that its 37 seconds end over the title instead of before it. */
+    private static final long MUSIC_AT = 3000;
+    private boolean musicStarted;
+    private long lastQuiet;
+
+    /** Every frame of the film: starts the music on time and keeps the game's own music (which can start a few seconds after joining) from playing over it. */
+    private void sound(Minecraft mc, long now) {
+        if (!musicStarted && now >= MUSIC_AT) {
+            musicStarted = true;
+            if (mc.getSoundManager().getSoundEvent(new ResourceLocation("deutschquest", "intro.music")) != null) {
+                music = new MusicInstance();
+                mc.getSoundManager().play(music);
+            }
+        }
+        if (now - lastQuiet > 1500) {
+            lastQuiet = now;
             mc.getMusicManager().stopPlaying();
-            music = new MusicInstance();
-            mc.getSoundManager().play(music);
         }
     }
 
@@ -241,6 +257,7 @@ public final class IntroScreen extends Screen {
             finish();
             return;
         }
+        sound(mc, now);
         // the pictures: one after the other, each drifting slowly, joined by a crossfade (no world is needed, so the film can start the moment the game does)
         g.fill(0, 0, this.width, this.height, 0xFF000000);
         pictures(g, now);
@@ -288,7 +305,9 @@ public final class IntroScreen extends Screen {
         if (now >= titleAt) {
             if (line != SCENES.size()) {
                 line = SCENES.size();
-                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1f, 0.7f));
+                // two soft chimes, a fifth apart (the toast fanfare, slowed down, sounded broken)
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7f, 0.9f));
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.05f, 0.6f));
             }
             float a = ease((now - titleAt) / 1500f);
             int alpha = (int) (255 * a) << 24;
