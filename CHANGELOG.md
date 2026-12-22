@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.5.3 – our own start-up screen
+- The long loading screen while the game loads its resources (the one with the progress bar and the Mojang logo) is drawn in the mod's look: the picture from your folder (Folder Images) or a dark ground, "DEUTSCHQUEST", "Spiel wird geladen", the bar and the percent. The game's own overlay keeps doing all the work and decides when it is done; ours is drawn over it by a small mixin (`GameRendererMixin`, `BootOverlay`) and fades out with it. The letters are read from the game's own font file because the font is not ready that early. Later reloads (F3+T) keep the game's overlay. `[rogue] customLoading = false` brings the game's back. If anything fails, it logs once and leaves the game's overlay alone.
+- *Not changed (cannot be from a mod):* the very first window while mods are being found is Forge's own and stays.
+- *Verified:* real client start-up, the bar was seen running from 14 % to 100 % in 12 screenshots, then handing over to the world loading. *Not verified:* a start without Folder Images, other window sizes, and the look next to other mods that also draw over this overlay.
+
 ## 8.5.2 – no "Experimental settings" question
 - The game's confirmation "Experimental settings" (and the other `selectWorld.warning.*` questions) is answered with yes at once and not shown, when creating or opening a world (`WarningSkipper`; `[rogue] skipExperimentalWarning`, default true). *Verified:* a screen with that title opened in the test client was answered by itself. *Not verified:* the real create-world flow (the test client cannot open that screen) and whether the opening-a-world question is the same screen; if a different warning still appears, tell me its exact wording.
 
