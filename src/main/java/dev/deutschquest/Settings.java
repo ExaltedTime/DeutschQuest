@@ -47,6 +47,8 @@ public final class Settings {
     public static int bookGlint = 55;
     /** Client: draw the game's own loading screens (world, terrain, dimension change) in the mod's look. */
     public static boolean customLoading = true;
+    /** Client: answer the game's "Experimental settings" question for a world with yes, without showing it. */
+    public static boolean skipExperimentalWarning = true;
     /** Client: the first time the game starts, the language is switched to German (once). */
     public static boolean defaultGerman = true;
     /** The key recipes of the storage mods (Tom's Storage terminals, Sophisticated Storage tier and stack upgrades) are removed, so the camp's progression cannot be bypassed. */

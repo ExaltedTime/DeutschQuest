@@ -121,6 +121,8 @@ public final class DevProbe {
                                 dev.deutschquest.rogue.Missions.TELEPORTING.remove(id);
                             }
                         });
+                    } else if (st.equals("screen:warn")) { // the experimental-settings question: it must be answered by itself
+                        mc.setScreen(new net.minecraft.client.gui.screens.ConfirmScreen(b -> System.out.println("[dq-probe] warning answered " + b), net.minecraft.network.chat.Component.translatable("selectWorld.warning.experimental.title"), net.minecraft.network.chat.Component.translatable("selectWorld.warning.experimental.question")));
                     } else if (st.startsWith("hud:")) { // hud:off hides the game's interface (like F1), hud:on shows it again
                         mc.options.hideGui = st.endsWith("off");
                     } else if (st.startsWith("style:")) {

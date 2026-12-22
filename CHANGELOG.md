@@ -1,5 +1,8 @@
 # Changelog
 
+## 8.5.2 – no "Experimental settings" question
+- The game's confirmation "Experimental settings" (and the other `selectWorld.warning.*` questions) is answered with yes at once and not shown, when creating or opening a world (`WarningSkipper`; `[rogue] skipExperimentalWarning`, default true). *Verified:* a screen with that title opened in the test client was answered by itself. *Not verified:* the real create-world flow (the test client cannot open that screen) and whether the opening-a-world question is the same screen; if a different warning still appears, tell me its exact wording.
+
 ## 8.5.1 – the film's sound
 - **The sound at the title.** Three causes found by reading the code (I cannot hear the test rig, so this is not confirmed by ear): the music was 37 s long but started with the film and faded out at 34 s, so the title (at about 39 s) came in over silence; the title sound was the achievement fanfare slowed to 70 % pitch; and the game's own music, which can start a few seconds after joining, was only stopped once at the start. Now: the music starts with the first line (3 s in) and fades out at the end of the recording, so it runs into the title; the title gets two soft chimes instead of the slowed fanfare; the game's own music is held back during the whole film.
 ## 8.5.0 – a beam only when you can leave, our own loading screens, a film of stills, scouting, bestiary models, an objectives overlay

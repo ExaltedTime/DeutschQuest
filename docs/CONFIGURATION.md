@@ -13,6 +13,7 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 | `[rogue] titleStyle` | `dusk` | Client: look of that menu: `dusk` (camp under the stars), `grimoire` (an open book) or `classic` (the earlier design with the picture folder behind it). |
 | `[rogue] bookGlint` | `55` | Client: strength of the tinted glint on enchanted books, in percent of the full glint (5 to 150). |
 | `[rogue] customLoading` | `true` | Client: draw the game's own loading screens (world, terrain, dimension change) in DeutschQuest's look; `false` keeps the vanilla ones. |
+| `[rogue] skipExperimentalWarning` | `true` | Client: the game's "Experimental settings" question when a world is created or opened is answered with yes and not shown. |
 | `[rogue] lockStorageRecipes` | `true` | Remove the crafting recipes of the storage mods' key items (Tom's Storage terminals, Sophisticated Storage upgrades); the camp hands them out as it grows. |
 | `[bestiary] notebookButton` | `auto` | Where the bestiary button goes on the inventory screen: `auto` (against the inventory panel, clear of other widgets), `corner` or `hidden`. The K key always opens the bestiary. |
 | `[compat] mowzieGauntletFix` | `true` | Mowzie's Mobs: a boulder thrown with the Earthrend Gauntlet keeps flying until it hits something instead of exploding after three seconds in the air. Does nothing without Mowzie's Mobs. |

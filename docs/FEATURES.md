@@ -2,7 +2,7 @@
 
 **This is the living description of the mod.** It says what exists and how a player meets it. It is kept up to date with every release (rules in the last section). If this file and the code disagree, the code is right and this file has a bug: fix it.
 
-*Describes version **8.5.1** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-22.*
+*Describes version **8.5.2** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-22.*
 
 **Status marks** (honest about what was actually checked):
 
@@ -40,6 +40,7 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 | **German by default** | The first start switches the game language to German once (client setting `defaultGerman`). All texts are German; there is no English text (see the audit). | ◐ |
 | **Keys** | **K** opens the bestiary (also a button in the inventory screen; `notebookButton`: auto, corner or hidden). **J** opens the journal (in the camp and on an expedition). **O** shows or hides the objectives overlay on an expedition. No player commands. | ◐ |
 | **Folder Images** (separate mod) | Random pictures from your folder on the loading overlay, the main menu, other menus and the world loading screens; a new picture every visit; any window size. See [IMAGES.md](IMAGES.md). | ✔ |
+| **No experimental warning** | The game's "Experimental settings" confirmation for a world is answered with yes without being shown (`[rogue] skipExperimentalWarning`). | ◐ (a test screen was auto-answered; the real create-world screen was not opened) |
 | **World switch** | The create-world screen has a checkbox (game rule `deutschquestEnabled`). Off: no camp, expeditions or loadout in that world; the catalogue, bestiary, book art and Jade articles stay. | ◐ (the rule gates the camp, login and tick code and the self-test runs with it on; the checkbox could not be opened in the test client, so its position and clicks are unchecked) |
 | **Jade article** | Hovering a block or creature (vanilla or modded) shows der/die/das (blue/red/green), the German name and the English one: *das Gras · Grass*. About 4,800 nouns; the rest show the name only. | ✔ (seen: "das Gras · grass") |
 | **German for the mod list** | `lang/de_de.json` for 53 mods (Cataclysm, Alex's Caves, Iron's Spells, Scorched Guns, Relics, Artifacts, Mowzie's, ...), about 8,000 strings, only where a mod has no German. Machine-translated and cleaned; names of invented things stay English. | ◐ (Relics and Artifacts names seen in game; descriptions and most names not reviewed by a person) |
