@@ -77,6 +77,9 @@ Priority: a coherent, replayable expedition system with enough variety **without
 | 6 | Special jukebox | Not built. | Small, independent: a block that mutes the game's music while it plays. |
 | 6 | Data-driven missions | Built: `data/deutschquest/missions/*.json` (families, variants, objectives, grants, unlocks). | Extend for per-tier behaviour and for modded structures. |
 
+| 2/5 | Knowledge through clues | Today the briefing's knowledge comes from **earlier expeditions of the same family** (8.5.0 "Kundschaft": structure 1, enemies 3, ground 4, loot and danger 5; recoveries are known in full). The campaign model already stores **clues** (unconfirmed, probable, confirmed, with a reliability), and a lead has five knowledge fields (structure, threats, hazards, loot, risk). | The clue system becomes the source of knowledge, replacing or joining the family-experience count; the knowledge fields need two more (coordination, objective) and a *nothing / a structure exists* stage. |
+| 1/4 | Coordination rating | Not stored anywhere. | New field per variant next to the danger tier and `scale`, shown on the briefing once known. |
+
 ### Systems this design needs (not built)
 1. **Coordination and formations** (reusable): roles, patrol routes, retreat/regroup, protect-the-ranged. Used by outposts, convoys, borders, bastions.
 2. **Stealth and detection** (reusable): suspicion, investigation, patrols that can be observed. Used by theft, intelligence, sabotage.
@@ -87,8 +90,12 @@ Priority: a coherent, replayable expedition system with enough variety **without
 ### Decided after the discussion
 * **Villages (settled 2026-12-23):** a village is **found through clues** (like a pillager patrol hinting at an outpost, or intelligence from another village) and then **stays on the campaign map**. It can be **lost** through **raids or bad reputation**, but a loss is **recoverable, never permanent**. Still open inside this: what the way back looks like (a recovery-style lead to relieve or win back the village is the obvious candidate) and whether a lost village keeps its reputation.
 
+* **Two related ratings (settled 2026-12-23):** a structure has a **danger tier** (1–4, as now) and a **coordination** rating. They are **two ratings, not unrelated**: the player must be able to tell from the briefing what kind of fight to expect. How tightly they are tied is open (see below).
+* **Knowledge comes from clues (settled 2026-12-23):** a discovered expedition does **not unlock with its details**. What the player knows grows with the **clues** found, in this order: with **no clue** there is nothing; with **one clue** the player only knows *there is a structure* (where, nothing about it); with **more clues** they learn *what it is*, *how coordinated the enemies are*, *how dangerous it is*, and, with still more, *what loot* can be found and *what the objective is*. The exact number of clues per step is open.
+
 ### Open questions for the author
-* Do **tiers of coordination** replace the current danger tier 1–4 of a structure, or sit on top of it (a tier-2 outpost at difficulty 3)?
+* How tightly are **coordination and danger tied** (e.g. never more than one step apart)? Range of coordination: 1–3 or 1–4?
+* The clue ladder: how many clues per step, what counts as a clue (a find on an expedition, a village's intelligence, a patrol met), and does a **wrong or unconfirmed clue** show wrong information (the clue model already has *unconfirmed / probable / confirmed* and a reliability)?
 * Should **night groups** in the forest scale with the camp tier, or stay fixed so the first expedition stays peaceful?
 * Which structure mods first? (None chosen; the village mods in point 5 are candidates, not decisions.)
 * Special missions taken from other maps (parkour; see the private repository `DeutschQuest-Special_Missions`) are a separate track and are not part of this document.
