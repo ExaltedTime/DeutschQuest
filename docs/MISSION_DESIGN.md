@@ -257,3 +257,17 @@ The sorting of these into *places in explorations*, *clue-led missions* and *spe
 * **Ocean monument (said 2026-12-23):** its own **mission** (it is one today, tier 2 with danger 4). How it is found (which clue, from which exploration) is not said yet.
 * **Nether fossil (said 2026-12-23):** found **on an exploration** (a place inside a Nether exploration; which one is open: the basalt and soul explorations are the likely fit, I guess). Not a mission of its own.
 * **Ocean ruins (said 2026-12-23):** found **on an exploration** (cold and warm ocean ruins, a place inside the sea exploration or the icy one for the cold ruin). This replaces the `sunken_archives` mission (tier 2, danger 3), which is an ocean ruin mission today; whether it stays is open.
+* **Ruined portals (said 2026-12-23):** found **on explorations**; their **loot is to be nerfed a little** (same override or loot-modifier approach as the desert pyramid).
+* **Shipwrecks (said 2026-12-23):** found **on explorations**; the author said "all RC expeditions", where "RC" was unclear on the voice line (read as the sea and coast ones; to confirm).
+* **Stronghold:** a **mission**.
+* **Swamp hut:** found **on an exploration** (the swamp one, the obvious fit). The `witch` mission (tier 1) is a swamp hut mission today.
+* **Trail ruins:** found **on explorations** (which ones is open; trail ruins generate in taiga, snowy taiga, old growth and jungle biomes, so the forest exploration is the likely fit).
+
+### Vanilla sorting, summary (2026-12-23, first pass)
+| Role | Structures |
+|---|---|
+| **Missions** (clue-led) | ancient city (tier 3), woodland mansion (clue through an outpost), ocean monument, stronghold, nether fortress, bastion remnant (clue in the Nether), end city |
+| **Places inside explorations** | desert pyramid (loot nerfed), igloo, mineshaft, mineshaft mesa, buried treasure (icy), nether fossil, ocean ruins, ruined portals (loot nerfed), shipwrecks, swamp hut, trail ruins |
+| **Not decided yet** | **jungle pyramid** (the sentence broke off), **pillager outpost** (only said that it gives the mansion's clue; mission or place?), **villages** (special: found by clues, persistent, can be lost; see the village decision above) |
+
+Consequences to settle when building: the families that become places (`mine`, `deep_trace`, `witch`, `igloo`, `lost_fleet`, `sunken_archives`, `archaeology`, `excavation`) are one-visit missions today and would turn into places inside explorations, which is a larger change than a data edit; and explorations need the matching biomes (for example snowy beach for the buried treasure, jungle for the jungle pyramid if it becomes a place).
