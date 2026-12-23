@@ -1,0 +1,92 @@
+# Mission design (design discussion, supplement to the campaign documents)
+
+Design source: the discussion "DeutschQuest – Mission Design Discussion" (December 2026). It **supplements** the earlier design documents summarised in
+[CAMPAIGN.md](CAMPAIGN.md) ("DeutschQuest Design and Tier 1", "DeutschQuest Tiers 2 and 3"). Part A is the decisions as they were made; part B compares them with
+what the mod does today (8.5.5) and lists what is new, what conflicts, and what is still open. Nothing in part A is built just because it is written here.
+
+---
+
+## Part A – the decisions
+
+### 1. General mission philosophy
+* Combat rewards **tactical thinking** over rushing into structures: the player is encouraged to isolate enemies, observe their surroundings and choose engagements carefully.
+* Use existing **vanilla and modded structures** extensively instead of hand-designed environments.
+* Missions vary in **objectives, enemy compositions, loot and secondary objectives**; they do not always revolve around retrieving an item.
+* A structure can have **several difficulty tiers**. Higher tiers raise enemy *coordination* and bring more complex compositions, not merely more health and damage.
+* Vanilla **mining and building** stay generally unrestricted.
+
+### 2. Starting expedition: forest exploration
+* The first expedition is a relatively **peaceful, open-ended forest exploration**.
+* It covers several predefined biomes and low-tier **surface** structures, **no significant underground** structures.
+* **No mandatory objective** beyond returning safely.
+* Single enemies by day, **small groups at night**.
+* The player can find **clues that unlock other expeditions** (e.g. meeting a pillager patrol can reveal an outpost).
+* Suitable structure-generation mods are to be investigated and tested with **Just Enough Structures**.
+
+### 3. Availability and recovery
+* Discovered expeditions are generally available for **one visit**, not permanently unlocked.
+* **Dying turns the expedition into a recovery mission**: the player's equipment is distributed among chests throughout the structure.
+* Recovery difficulty rises with **every further death** and with **every camp tier**; it should always stay **slightly ahead of the player's progression**.
+* A potentially **endless death spiral is intentional and acceptable**. The player must still be able to progress through other expeditions.
+
+### 4. Pillager outposts
+Possible primary objectives: eliminate the garrison; assassinate a commander; rescue prisoners; raid supplies; sabotage operations; gather intelligence; defend a position; steal a valuable item.
+
+Higher difficulties add: more diverse compositions; **predetermined patrol routes**; **retreating and regrouping**; **defensive formations** (vindicators protecting ranged pillagers); stronger commanders and specialised enemies.
+
+**Stealth:** some missions, especially theft, have deliberately **disproportionately strong enemies** so that the player looks for alternatives to open combat. A custom **stealth system** handles detection, suspicion, investigation and patrols, so the player can watch and exploit openings.
+
+### 5. Villages
+* Unlike ordinary expeditions, a discovered village **stays on the campaign map**.
+* Its purpose: **trading, gathering intelligence, discovering further expeditions**. It is not a source of consequence-free loot.
+* **Stealing alerts guards and iron golems and damages reputation.** Guard strength scales with the value of the loot on offer.
+* Falling reputation causes, in this order: (1) higher prices; (2) less willingness to give intelligence; (3) refusal to trade or give clues; (4) guards hostile on sight.
+* Candidate supporting mods: ChoiceTheorem's Overhauled Village, Towns and Towers, Better Villages, Guard Villagers. **No final selection.**
+
+### 6. Further ideas
+* A special **jukebox** that replaces Minecraft's ambient music with the inserted disc.
+* A reusable **enemy coordination and formation system**.
+* A reusable **stealth and detection system**.
+* A **village reputation and property-ownership system**.
+* **Data-driven mission definitions** so large numbers of modded structures can be integrated.
+
+### 7. Next steps
+Review the vanilla structures one by one, then the modded ones, then pick content mods for the first demonstration playthrough. For **every structure** define:
+primary and optional objectives; difficulty tiers; enemy compositions and behaviour; expected loot; eligible biomes; discoverable clues and follow-up expeditions; required gameplay systems; possible exploits, balance problems and sources of repetition.
+Priority: a coherent, replayable expedition system with enough variety **without** heavy hand-crafting per structure.
+
+---
+
+## Part B – status against the mod (8.5.5)
+
+| # | Decision | Today | What it means |
+|---|----------|-------|---------------|
+| 1 | Tactical combat | The threat toolkit (`threats.json`) already gives per-structure compositions, wild groups, summoners, equipment and effects. Nothing yet makes isolating or luring enemies pay off (no formations, no detection). | Needs the **coordination** and **stealth** systems (below). |
+| 1 | Vanilla and **modded** structures | Only the 33 vanilla structures are offered; the mod structures are **switched off** (`Missions.MOD_MISSIONS`) because their danger was uneven. | **Reverses** the earlier "vanilla only" decision: modded structures come back one mod at a time, each with its own table (ROGUELITE.md). |
+| 1 | Varied objectives | Objective types exist: chests, captives (escort), hunt targets, lecterns, barrels/cobwebs, defend the cauldron, evidence, "free prisoners" (outpost). | Add types per structure as listed in part A, point 4; the data format already allows it. |
+| 1 | Difficulty tiers by coordination | Only `scale` per variant (enemy count) and the structure's danger tier 1–4. | Tiers must change **behaviour**, which needs the coordination system. |
+| 1 | Mining and building free | In expeditions only the extraction stone is protected; the camp's fences and stations are protected. | Already as decided. |
+| 2 | Forest exploration first | `explore_forest` exists next to plains, desert, snow, coast, sea and portal explorations; exploration regions have 2–4 points of interest, a clue site first, and need nothing but a safe return. | Needs a check against the wording: day singles / night groups, surface structures only, the clue to a pillager outpost. Structure mods: **not yet tested with Just Enough Structures.** |
+| 3 | One visit; death becomes recovery | A lead is consumed on success and on death; an aborted run keeps it. A death creates a recovery lead with the lost items in chests and guards, scaled by earlier failures and camp tier; the loss only grows. | Largely built. "Slightly ahead of progression" is only approximated by the scale; the endless spiral is already the behaviour. |
+| 4 | Outpost objectives | Built: free the prisoners (optional), the top chest (required). The data also has hunt, defend, evidence. | Missing: commander assassination as its own objective, sabotage, intelligence, steal-with-stealth. |
+| 4 | Patrols, regrouping, formations | Not built. | New system: **enemy coordination** (patrol routes, retreat and regroup, protect-the-ranged formations). |
+| 4 | Stealth | Not built. | New system: **detection** (sight/sound, suspicion levels), **investigation**, patrol timing, exploitable openings; theft missions get deliberately overpowered guards. |
+| 5 | Persistent villages | A village is an ordinary one-visit lead (tier 1 `village`, tier 2 `occupied_village`); villagers are rescued as camp residents. | **New**: a place on the campaign map that stays, with trade, intelligence and clues. Conflicts with the current "a lead is consumed" model, so it needs a second kind of map entry. |
+| 5 | Theft, reputation, guard scaling | Not built. | New: **reputation and property** system with the four-step deterioration; guards and golems alerted by stealing. |
+| 5 | Village mods | None chosen. | Open decision. |
+| 6 | Special jukebox | Not built. | Small, independent: a block that mutes the game's music while it plays. |
+| 6 | Data-driven missions | Built: `data/deutschquest/missions/*.json` (families, variants, objectives, grants, unlocks). | Extend for per-tier behaviour and for modded structures. |
+
+### Systems this design needs (not built)
+1. **Coordination and formations** (reusable): roles, patrol routes, retreat/regroup, protect-the-ranged. Used by outposts, convoys, borders, bastions.
+2. **Stealth and detection** (reusable): suspicion, investigation, patrols that can be observed. Used by theft, intelligence, sabotage.
+3. **Reputation and property**: per village, with the four stages; hooks for stealing from containers and killing villagers.
+4. **Persistent places on the campaign map** (villages), next to one-visit leads.
+5. **Structure-mod pipeline**: find structures with Just Enough Structures, give each a table (objectives, tiers, threats, biomes, loot, clues).
+
+### Open questions for the author
+* Persistent villages: is there still a **village lead** that discovers them, and does a village ever get **destroyed or lost** (raid, hostile reputation)?
+* Do **tiers of coordination** replace the current danger tier 1–4 of a structure, or sit on top of it (a tier-2 outpost at difficulty 3)?
+* Should **night groups** in the forest scale with the camp tier, or stay fixed so the first expedition stays peaceful?
+* Which structure mods first? (None chosen; the village mods in point 5 are candidates, not decisions.)
+* Special missions taken from other maps (parkour; see the private repository `DeutschQuest-Special_Missions`) are a separate track and are not part of this document.

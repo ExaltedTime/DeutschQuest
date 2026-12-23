@@ -1,5 +1,7 @@
 # Campaign (tiers 1–3, version 6.0.0)
 
+> A later design discussion (persistent villages, stealth, coordination, modded structures, forest start) is in [MISSION_DESIGN.md](MISSION_DESIGN.md), with a status table against the mod.
+
 The lead system replaces the random offer board. Design source: the design document "DeutschQuest Design and Tier 1" (scope: tier 1 content; the architecture is built for nine tiers, the vanilla campaign plays tiers 1–3).
 
 ## Model (`dev.deutschquest.campaign`, pure Java, unit-tested)
