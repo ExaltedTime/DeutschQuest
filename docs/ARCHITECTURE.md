@@ -30,7 +30,7 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 |---|---|
 | (root) | `DeutschQuest`, `Settings` / `DqConfig` (the settings and their Forge config), `Net` (channel and packets), `Panel` (the dialog model), `Commands`, `Events`, `Bestiary`, `PlayerData` / `DataStore`, `Msg`, `PiglinBarter`, `NotebookCodec` |
 | `rogue` | The game itself, see below |
-| `campaign` | Pure model of the campaign: the lead graph, families, rewards, barter, recoveries, `CampaignState` |
+| `campaign` | Pure model of the campaign: the lead graph, families (with the optional `places` of an exploration, `Place`), rewards, barter, recoveries, `CampaignState` |
 | `loot` | `LootNerf` (a global loot modifier plus the reload listener for its rule files) and `LootRules` (pure: parsing, table matching, stack arithmetic); see [LOOT.md](LOOT.md) |
 | `worldgen` | The structure guard: `StructureGuard` (piece-level overlap check per dimension), `Ledger` (kept boxes), `Tiers` (rarity tiers from the placements) |
 | `perf` | Diagnostics: `OptimizationCheck`, `MixinOverlap` (reads mod jars and reports overlapping mixins), `MemoryWatch` |

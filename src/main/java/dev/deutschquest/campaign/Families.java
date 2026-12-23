@@ -13,6 +13,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Reads the mission families from {@code /data/deutschquest/missions/} (an {@code index.json} lists the files). Everything is checked when it is read: a file that is
@@ -22,12 +24,16 @@ public final class Families {
     private static final String DIR = "/data/deutschquest/missions/";
     private static volatile Map<String, Family> loaded;
     private static final List<String> PROBLEMS = new ArrayList<>();
+    /** Things that were left out of a family that is otherwise sound (an invalid entry of {@code places}); the family still loads. */
+    private static final List<String> WARNINGS = new ArrayList<>();
+    private static final Logger LOG = LoggerFactory.getLogger("deutschquest");
 
     private Families() {}
 
     public static synchronized Map<String, Family> all() {
         if (loaded == null) {
             PROBLEMS.clear();
+            WARNINGS.clear();
             Map<String, Family> m = new LinkedHashMap<>();
             try (InputStream in = Families.class.getResourceAsStream(DIR + "index.json")) {
                 if (in == null) {
@@ -41,7 +47,7 @@ public final class Families {
                                 PROBLEMS.add(name + ": file is missing");
                                 continue;
                             }
-                            Family fam = parse(JsonParser.parseReader(new InputStreamReader(fin, StandardCharsets.UTF_8)).getAsJsonObject());
+                            Family fam = parse(JsonParser.parseReader(new InputStreamReader(fin, StandardCharsets.UTF_8)).getAsJsonObject(), WARNINGS);
                             List<String> p = fam.problems();
                             if (p.isEmpty()) {
                                 m.put(fam.id(), fam);
@@ -64,6 +70,7 @@ public final class Families {
                     }
                 }
             }
+            WARNINGS.forEach(w -> LOG.warn("[campaign] {}", w));
             loaded = m;
         }
         return loaded;
@@ -75,11 +82,22 @@ public final class Families {
         return List.copyOf(PROBLEMS);
     }
 
+    /** Invalid entries that were ignored while reading the families (for the log and for a test); empty if everything was sound. */
+    public static synchronized List<String> warnings() {
+        all();
+        return List.copyOf(WARNINGS);
+    }
+
     public static Family get(String id) {
         return all().get(id);
     }
 
     static Family parse(JsonObject o) {
+        return parse(o, new ArrayList<>());
+    }
+
+    /** Reads one family file; invalid entries of the optional {@code places} list are left out and added to {@code warnings}, the family itself still loads. */
+    static Family parse(JsonObject o, List<String> warnings) {
         List<Family.Variant> variants = new ArrayList<>();
         for (JsonElement e : arr(o, "variants")) {
             JsonObject v = e.getAsJsonObject();
@@ -103,10 +121,15 @@ public final class Families {
             JsonObject u = e.getAsJsonObject();
             unlocks.add(new Family.Unlock(str(u, "family"), u.has("chance") ? u.get("chance").getAsInt() : 100, str(u, "clue"), u.has("onlyIfMissing") && u.get("onlyIfMissing").getAsBoolean()));
         }
+        Place.Parsed places = Place.parse(str(o, "id"), o.get("places"));
+        warnings.addAll(places.problems());
+        if (!places.places().isEmpty() && !(o.has("kind") ? str(o, "kind") : Family.STRUCTURE).equals(Family.EXPLORE)) {
+            warnings.add(str(o, "id") + ": 'places' is only used by explorations (kind explore)");
+        }
         JsonObject clues = o.has("clues") ? o.getAsJsonObject("clues") : new JsonObject();
         return new Family(str(o, "id"), str(o, "title"), o.has("kind") ? str(o, "kind") : Family.STRUCTURE, o.has("minCampTier") ? o.get("minCampTier").getAsInt() : 1,
                 o.has("realm") ? str(o, "realm") : "overworld", o.has("danger") ? o.get("danger").getAsInt() : 1, strs(o, "sites"), variants, pois, unlocks,
-                strs(clues, "guaranteedWhenMissing"), strs(clues, "optional"), str(o, "story"), str(o, "horror"), str(o, "threat"), str(o, "reward"), str(o, "region"), strs(o, "requires"));
+                strs(clues, "guaranteedWhenMissing"), strs(clues, "optional"), str(o, "story"), str(o, "horror"), str(o, "threat"), str(o, "reward"), str(o, "region"), strs(o, "requires"), List.copyOf(places.places()));
     }
 
     private static JsonArray arr(JsonObject o, String key) {

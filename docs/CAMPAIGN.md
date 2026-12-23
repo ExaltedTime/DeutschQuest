@@ -36,6 +36,30 @@ Housing and the dimension station (later tiers). Tiers 2–9 content.
 * **Boss arenas** (`Boss`): the Dragon fights on a vanilla-style island at the world origin (the dragon's flight path circles the origin) with ten obsidian pillars, healing crystals and three cages; the Wither on a wide blackstone platform in the Nether arena. Extraction is on the platform's edge. Killing the Dragon leaves the egg on a plinth; the flag is granted only after extraction. A death on a boss lead creates a recovery lead with the lost items in chests on the platform (no second boss kill is needed).
 * **Anomalies** are rare, curated unlocks (8–10 % from archaeology, occupied villages and the mansion), never a global effect.
 
+## Places inside explorations (data format, not wired in yet)
+The design (MISSION_DESIGN.md, Part E) turns many vanilla structures (desert pyramid, igloo, mineshaft, shipwreck, ocean ruins, ruined portals, swamp hut, trail ruins, nether fossil, buried treasure, jungle pyramid) and modded ones (for example Iron's Spells' mangrove hut) into *places inside an exploration*: the exploration has a home region and 2 to 4 points of interest per run, and a place is a structure that can be one of them. The family file format has an optional field for it; **no existing family uses it yet and nothing reads it at run time yet**.
+
+```json
+"places": [
+  { "structure": "minecraft:desert_pyramid", "weight": 3, "optional": true, "role": "loot" },
+  { "structure": "minecraft:mineshaft_mesa" },
+  { "structure": "irons_spellbooks:mangrove_hut", "weight": 2 }
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `structure` | Required. The structure id with its namespace, lower case (`namespace:path`). **Modded structures are allowed here**, although modded structures are not mission leads today. The id is not checked against the structure registry when the file is read (a mod may be absent); the hook has to skip a place whose structure does not exist in the world, as `Regions.prepare` already does for a point of interest. |
+| `weight` | Optional, default 1, a whole number from 1 to 1000: how likely the place is picked next. |
+| `optional` | Optional, default `false`. Meaning for the hook: a run does not fail if this place cannot be set down; a place that is not optional is one the attempt should be retried for. Stored and validated now, **not used by anything yet** (the meaning is a proposal, not decided). |
+| `role` | Optional, default empty: free text for the hook (`clue`, `loot`, ...), like the `role` of a point of interest. |
+
+Reading (`Place.parse`, called by `Families.parse`): a family without `places` loads exactly as before (an empty list, tested). An entry that is not sound (not an object, a structure id that is not `namespace:path`, a weight that is not a whole number from 1 to 1000, a structure listed twice in one family) is **ignored and reported**: the other entries and the family still load, and each problem is a `[campaign]` warning in the log with the family id and the entry number (`Families.warnings()`). `places` on a family that is not an exploration is reported too (kept, but unused).
+
+Picking (`Family.pickPlaces(Random)` or `pickPlaces(Random, n)`): `n` distinct places drawn by weight without putting one back; `n` is limited to 2..4 (`Family.MIN_PLACES`, `MAX_PLACES`: the range `Regions.prepare` uses today, `2 + rnd.nextInt(3)`) and to the number of places the family has. The same seed gives the same picks, so a lead can keep its places the way it keeps its variant.
+
+**Where the hook would go.** `Regions.prepare` builds an exploration today from `Family.pois()`: it wants `2 + rnd.nextInt(3)` places, puts one point of interest with role `clue` first, orders the rest by weight, and sets each down with `structure.generate` near a biome that fits (skipping a structure missing from the world, needing at least two sites and one clue). To use `places`, that method would take its candidates from `f.pickPlaces(rnd)` (converted to the same shape as a `Family.Poi`: `site` = `structure`, `role`, and a reward profile from the family) instead of, or next to, `f.pois()`; the clue-first rule and the retry for non-optional places stay in `Regions`. The region itself (the biomes of the exploration, `home(f.region())`) is unchanged. How `pois` and `places` combine in one family, and the rewards of a place, are decisions for that later task.
+
 ## Deviations from the document (decisions to review)
 * No per-facility blueprint IDs: a facility needs its resident (rescued on an expedition), camp tier, the flag it names and material. The document's "found blueprint alone does not construct" holds (a found resident does not either).
 * The survey core is a flag granted by any variant of a major operation (not a physical item), so several routes reach it.

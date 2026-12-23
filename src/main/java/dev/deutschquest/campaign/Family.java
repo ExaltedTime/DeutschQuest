@@ -9,7 +9,11 @@ import java.util.Random;
  * (its story), which variants it can have (with weights), what each variant asks for and what finishing it grants. A lead picks one variant once, from its seed.
  */
 public record Family(String id, String title, String kind, int minTier, String realm, int danger, List<String> sites, List<Variant> variants, List<Poi> pois,
-        List<Unlock> unlocks, List<String> guaranteedClues, List<String> optionalClues, String story, String horror, String threat, String reward, String region, List<String> requires) {
+        List<Unlock> unlocks, List<String> guaranteedClues, List<String> optionalClues, String story, String horror, String threat, String reward, String region, List<String> requires, List<Place> places) {
+
+    /** How many places a run holds (the range of points of interest an exploration is built with today, see Regions.prepare). */
+    public static final int MIN_PLACES = 2;
+    public static final int MAX_PLACES = 4;
 
     public static final String STRUCTURE = "structure";
     public static final String EXPLORE = "explore";
@@ -105,6 +109,44 @@ public record Family(String id, String title, String kind, int minTier, String r
             }
         }
         return false;
+    }
+
+    /** True if the family file has a {@code places} list (see {@link Place}); a family without one behaves as before. */
+    public boolean hasPlaces() {
+        return !places.isEmpty();
+    }
+
+    /** {@link #pickPlaces(Random, int)} with a count drawn from the usual range, MIN_PLACES to MAX_PLACES. */
+    public List<Place> pickPlaces(Random rnd) {
+        return pickPlaces(rnd, MIN_PLACES + rnd.nextInt(MAX_PLACES - MIN_PLACES + 1));
+    }
+
+    /**
+     * Picks {@code n} distinct places by weight (without putting one back). {@code n} is first limited to MIN_PLACES..MAX_PLACES, then to the number of
+     * places the family has; a family without places gives an empty list. The same generator state gives the same picks. The order is the order of picking.
+     */
+    public List<Place> pickPlaces(Random rnd, int n) {
+        List<Place> pool = new ArrayList<>(places);
+        List<Place> out = new ArrayList<>();
+        int want = Math.min(Math.max(MIN_PLACES, Math.min(MAX_PLACES, n)), pool.size());
+        while (out.size() < want) {
+            int total = 0;
+            for (Place p : pool) {
+                total += Math.max(1, p.weight());
+            }
+            int roll = rnd.nextInt(total);
+            Place chosen = pool.get(pool.size() - 1);
+            for (Place p : pool) {
+                roll -= Math.max(1, p.weight());
+                if (roll < 0) {
+                    chosen = p;
+                    break;
+                }
+            }
+            out.add(chosen);
+            pool.remove(chosen);
+        }
+        return out;
     }
 
     public boolean isBoss() {
