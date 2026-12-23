@@ -71,7 +71,7 @@ Priority: a coherent, replayable expedition system with enough variety **without
 | 4 | Outpost objectives | Built: free the prisoners (optional), the top chest (required). The data also has hunt, defend, evidence. | Missing: commander assassination as its own objective, sabotage, intelligence, steal-with-stealth. |
 | 4 | Patrols, regrouping, formations | Not built. | New system: **enemy coordination** (patrol routes, retreat and regroup, protect-the-ranged formations). |
 | 4 | Stealth | Not built. | New system: **detection** (sight/sound, suspicion levels), **investigation**, patrol timing, exploitable openings; theft missions get deliberately overpowered guards. |
-| 5 | Persistent villages | A village is an ordinary one-visit lead (tier 1 `village`, tier 2 `occupied_village`); villagers are rescued as camp residents. | **New**: a place on the campaign map that stays, with trade, intelligence and clues. Conflicts with the current "a lead is consumed" model, so it needs a second kind of map entry. |
+| 5 | Persistent villages | A village is an ordinary one-visit lead (tier 1 `village`, tier 2 `occupied_village`); villagers are rescued as camp residents. | **New**: a place on the campaign map that stays, found by clues, lost to raids or bad reputation and recoverable (decided). Conflicts with the current "a lead is consumed" model, so it needs a second kind of map entry. |
 | 5 | Theft, reputation, guard scaling | Not built. | New: **reputation and property** system with the four-step deterioration; guards and golems alerted by stealing. |
 | 5 | Village mods | None chosen. | Open decision. |
 | 6 | Special jukebox | Not built. | Small, independent: a block that mutes the game's music while it plays. |
@@ -84,8 +84,10 @@ Priority: a coherent, replayable expedition system with enough variety **without
 4. **Persistent places on the campaign map** (villages), next to one-visit leads.
 5. **Structure-mod pipeline**: find structures with Just Enough Structures, give each a table (objectives, tiers, threats, biomes, loot, clues).
 
+### Decided after the discussion
+* **Villages (settled 2026-12-23):** a village is **found through clues** (like a pillager patrol hinting at an outpost, or intelligence from another village) and then **stays on the campaign map**. It can be **lost** through **raids or bad reputation**, but a loss is **recoverable, never permanent**. Still open inside this: what the way back looks like (a recovery-style lead to relieve or win back the village is the obvious candidate) and whether a lost village keeps its reputation.
+
 ### Open questions for the author
-* Persistent villages: is there still a **village lead** that discovers them, and does a village ever get **destroyed or lost** (raid, hostile reputation)?
 * Do **tiers of coordination** replace the current danger tier 1–4 of a structure, or sit on top of it (a tier-2 outpost at difficulty 3)?
 * Should **night groups** in the forest scale with the camp tier, or stay fixed so the first expedition stays peaceful?
 * Which structure mods first? (None chosen; the village mods in point 5 are candidates, not decisions.)
