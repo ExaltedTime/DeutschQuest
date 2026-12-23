@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased – infrastructure: a data-driven loot nerf, and places inside explorations (data format)
+- **Loot nerf.** A global loot modifier `deutschquest:loot_nerf` lowers the loot of chosen loot tables by data, without another mod: rule files in `data/<namespace>/loot_nerf/*.json` name tables (exact ids and/or a regex over the whole id), optionally filter items (ids, `#tags`, `@modid`) and multiply stack counts (rounded, at least 1 unless the factor is 0) and/or drop stacks with a chance. A malformed file or rule is logged and ignored. One rule set ships, a **placeholder** (factor 0.7, not decided by the author) for the desert pyramid and ruined portal chests; no other table is touched. Format in [docs/LOOT.md](docs/LOOT.md). *Verified:* unit tests of parsing, matching and arithmetic. *Not run:* a real loot roll or `/reload` in the game.
 ## 8.5.6 – the stars on the mission map fill the whole map
 - **The star field behind the constellation map** used to sit in a small patch around the middle, whatever the size of the map box. Now the stars are spread over the **whole box**, their number follows the box's area, and they **wrap around** at the edges when you drag the map, so panning never runs out of stars. A few are slightly larger. *Verified* in the real client (screenshot of the map at camp tier 5); other window sizes not checked.
 

@@ -16,7 +16,7 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 
 | Step | Where | What |
 |---|---|---|
-| Mod construction | `DeutschQuest()` | Registers the items (`coin`, `blueprint`), the arena chunk generator, the loot-modifier codec, and the handler objects `Events`, `RogueEvents`, `Abilities`, `StorageLock`, `StructureGuard.Events` |
+| Mod construction | `DeutschQuest()` | Registers the items (`coin`, `blueprint`), the arena chunk generator, the loot-modifier codecs (`piglin_barter`, `loot_nerf`), and the handler objects `Events`, `RogueEvents`, `Abilities`, `StorageLock`, `StructureGuard.Events` |
 | `FMLCommonSetupEvent` | `DeutschQuest.setup` | `Settings.load`, `Migration.retireQuestBook`, `WaystonesCompat.init` (only with Waystones and Balm), structure guard and diagnostics setup, `Net.register` |
 | `FMLClientSetupEvent` | `DeutschQuestClient.ModBus` | Key binding, packet handlers for panels, chest, notebook and coin HUD, the bridge to Folder Images (`Pictures.init`) |
 | `RegisterCommandsEvent` | `DeutschQuest.onCommands` | `Commands.register`; test commands if `-Ddq.test` is set |
@@ -31,6 +31,7 @@ that has it is the branch `archive/learning-layer-7.4.0` (commit `0634d71`).
 | (root) | `DeutschQuest`, `Settings` / `DqConfig` (the settings and their Forge config), `Net` (channel and packets), `Panel` (the dialog model), `Commands`, `Events`, `Bestiary`, `PlayerData` / `DataStore`, `Msg`, `PiglinBarter`, `NotebookCodec` |
 | `rogue` | The game itself, see below |
 | `campaign` | Pure model of the campaign: the lead graph, families, rewards, barter, recoveries, `CampaignState` |
+| `loot` | `LootNerf` (a global loot modifier plus the reload listener for its rule files) and `LootRules` (pure: parsing, table matching, stack arithmetic); see [LOOT.md](LOOT.md) |
 | `worldgen` | The structure guard: `StructureGuard` (piece-level overlap check per dimension), `Ledger` (kept boxes), `Tiers` (rarity tiers from the placements) |
 | `perf` | Diagnostics: `OptimizationCheck`, `MixinOverlap` (reads mod jars and reports overlapping mixins), `MemoryWatch` |
 | `compat` | `WaystonesCompat` (blocks teleports on expeditions), `CuriosCompat` (Curios slots in the loadout swap; touches the Curios API only when it is loaded) |
@@ -109,6 +110,7 @@ Event handlers are static or instance methods with `@SubscribeEvent` in the clas
 | `RogueEvents` | Camp protection, the core and extraction block, explosions, interactions with villagers (shop, stall, kennel, captives), deaths and extraction on expeditions |
 | `Abilities`, `StorageLock` | Ability triggers; the lock on storage recipes |
 | `StructureGuard.Events` | Level load and unload for the structure ledger |
+| `LootNerf.Reload` | Adds the reload listener that reads `data/*/loot_nerf/*.json` |
 
 The interact events are cancelled with `setCanceled(true)` + `setCancellationResult(...)`. Both hands fire the events; handlers act on the main hand and on the server only.
 

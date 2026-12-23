@@ -36,12 +36,14 @@ public class DeutschQuest {
         GENERATORS.register(FMLJavaModLoadingContext.get().getModEventBus());
         FMLJavaModLoadingContext.get().getModEventBus().register(new DqConfig.Events());
         LOOT.register("piglin_barter", PiglinBarter.CODEC);
+        LOOT.register("loot_nerf", dev.deutschquest.loot.LootNerf.CODEC);
         LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         MinecraftForge.EVENT_BUS.register(new Events());
         MinecraftForge.EVENT_BUS.register(new dev.deutschquest.rogue.RogueEvents());
         MinecraftForge.EVENT_BUS.register(new dev.deutschquest.rogue.Abilities());
         MinecraftForge.EVENT_BUS.register(new dev.deutschquest.rogue.StorageLock());
+        MinecraftForge.EVENT_BUS.register(new dev.deutschquest.loot.LootNerf.Reload());
         MinecraftForge.EVENT_BUS.register(new dev.deutschquest.worldgen.StructureGuard.Events());
         MinecraftForge.EVENT_BUS.register(this);
     }

@@ -26,6 +26,10 @@ The settings are a normal Forge config file, `config/deutschquest/settings.toml`
 
 Other files in `config/deutschquest/`: `arena-biomes.json` (narrows the biomes an expedition's structure may be set down in: `{"rules": {"minecraft:village_plains": {"allow": [...], "deny": ["#minecraft:is_forest"]}, "minecraft:*": {...}}}`; biome ids or `#tags`; read again on change; if the rules leave no biome they are ignored for that expedition), `threats.json` (the guards' table, written from the defaults on first start and editable), `enchant-dump.tsv` (written by `/deutsch rogue enchantdump`), `optimization-report.txt`.
 
+## Loot nerf
+
+The loot of chosen vanilla or modded loot tables can be lowered by data (`data/<namespace>/loot_nerf/*.json`, in a data pack or in the mod): see [LOOT.md](LOOT.md). The mod ships a placeholder rule set for the desert pyramid and ruined portal chests.
+
 ## Game rule
 
 `deutschquestEnabled` (default `true`; set on the create-world screen with the checkbox, or with `/gamerule`). Off: no camp, expeditions or loadout in that world; the catalogue, bestiary, book art and Jade articles still work.

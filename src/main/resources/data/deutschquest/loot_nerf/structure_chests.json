@@ -1,0 +1,10 @@
+{
+  "comment": "PLACEHOLDER AMOUNTS: the author has not decided how strong the nerf is. 0.7 is a conservative guess for a mild nerf. Change 'multiply' (and 'dropChance') here, or override this file in a data pack. Format: docs/LOOT.md.",
+  "placeholder": true,
+  "rules": [
+    {
+      "tables": ["minecraft:chests/desert_pyramid", "minecraft:chests/ruined_portal"],
+      "multiply": 0.7
+    }
+  ]
+}
