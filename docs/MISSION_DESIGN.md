@@ -266,8 +266,10 @@ The sorting of these into *places in explorations*, *clue-led missions* and *spe
 ### Vanilla sorting, summary (2026-12-23, first pass)
 | Role | Structures |
 |---|---|
-| **Missions** (clue-led) | ancient city (tier 3), woodland mansion (clue through an outpost), ocean monument, stronghold, nether fortress, bastion remnant (clue in the Nether), end city |
+| **Missions** (clue-led) | ancient city (tier 3), woodland mansion (clue through an outpost), ocean monument, stronghold, nether fortress, bastion remnant (clue in the Nether), end city, **pillager outpost** (already designed, see below) |
 | **Places inside explorations** | desert pyramid (loot nerfed), igloo, mineshaft, mineshaft mesa, buried treasure (icy), nether fossil, ocean ruins, ruined portals (loot nerfed), shipwrecks, swamp hut, trail ruins |
-| **Not decided yet** | **jungle pyramid** (the sentence broke off), **pillager outpost** (only said that it gives the mansion's clue; mission or place?), **villages** (special: found by clues, persistent, can be lost; see the village decision above) |
+| **Not decided yet** | **jungle pyramid** (the sentence broke off), **villages** (special: found by clues, persistent, can be lost; see the village decision above) |
 
 Consequences to settle when building: the families that become places (`mine`, `deep_trace`, `witch`, `igloo`, `lost_fleet`, `sunken_archives`, `archaeology`, `excavation`) are one-visit missions today and would turn into places inside explorations, which is a larger change than a data edit; and explorations need the matching biomes (for example snowy beach for the buried treasure, jungle for the jungle pyramid if it becomes a place).
+
+* **Correction: the pillager outpost is already designed and stays a mission (author, 2026-12-23).** It was one of the places that were properly designed earlier: Part A point 4 (objectives, patrols, formations, stealth) and the status row 4 in Part B (built: free the prisoners, the top chest as the required job; hunt, defend and evidence also exist in the data). In the code it is the `outpost` family (tier 1, danger 2, variants *Nachschublager*, *Gefängnis*, *Kommandoposten*) and `fort_outpost` (tier 2, danger 3). Its chain to the **woodland mansion already exists** (finishing an outpost always gives the mansion's clue; also a village clue), which is exactly the link said above, so that link is **not new**. My earlier "undecided" entry for the outpost was wrong, and the line above that called the outpost → mansion link new is corrected here.
