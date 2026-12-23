@@ -275,7 +275,7 @@ public final class RogueUi {
         d.setDirty();
         ServerLevel camp = Camp.level(p.server);
         Camp.build(camp, d);
-        Dims.border(camp, 0, 0, 2 * (Camp.plotRadius(d.tier) + 8));
+        Camp.openBorder(camp); // the camp never has a border, however far it has grown
         Dims.resend(p);
         Panel.Builder b = Panel.of(Component.literal("Lager ausgebaut: Stufe " + to).withStyle(ChatFormatting.GREEN))
                 .sub(Ui.aqua("Neu in diesem Lager"))

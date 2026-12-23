@@ -2,7 +2,7 @@
 
 **This is the living description of the mod.** It says what exists and how a player meets it. It is kept up to date with every release (rules in the last section). If this file and the code disagree, the code is right and this file has a bug: fix it.
 
-*Describes version **8.5.4** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-22.*
+*Describes version **8.5.5** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-22.*
 
 **Status marks** (honest about what was actually checked):
 
@@ -40,7 +40,7 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 | **German by default** | The first start switches the game language to German once (client setting `defaultGerman`). All texts are German; there is no English text (see the audit). | ◐ |
 | **Keys** | **K** opens the bestiary (also a button in the inventory screen; `notebookButton`: auto, corner or hidden). **J** opens the journal (in the camp and on an expedition). **O** shows or hides the objectives overlay on an expedition. No player commands. | ◐ |
 | **Folder Images** (separate mod) | Random pictures from your folder on the loading overlay, the main menu, other menus and the world loading screens; a new picture every visit; any window size. See [IMAGES.md](IMAGES.md). | ✔ |
-| **One creative tab per mod** | A mod with several creative tabs shows one tab; the others are subtabs in a vertical strip at the left, with "Alle" first (`[rogue] compactCreativeTabs`). | ◐ (seen working in the real client with 16 folded mods; not checked next to JEI/EMI or with potion effects on screen) |
+| **One creative tab per mod** | A mod with several creative tabs shows one tab named after the mod; the others are subtabs in a vertical strip at the left, with "Alle" first (`[rogue] compactCreativeTabs`). | ◐ (seen working in the real client with 16 folded mods; not checked next to JEI/EMI or with potion effects on screen) |
 | **No experimental warning** | The game's "Experimental settings" confirmation for a world is answered with yes without being shown (`[rogue] skipExperimentalWarning`). | ◐ (a test screen was auto-answered; the real create-world screen was not opened) |
 | **World switch** | The create-world screen has a checkbox (game rule `deutschquestEnabled`). Off: no camp, expeditions or loadout in that world; the catalogue, bestiary, book art and Jade articles stay. | ◐ (the rule gates the camp, login and tick code and the self-test runs with it on; the checkbox could not be opened in the test client, so its position and clicks are unchecked) |
 | **Jade article** | Hovering a block or creature (vanilla or modded) shows der/die/das (blue/red/green), the German name and the English one: *das Gras · Grass*. About 4,800 nouns; the rest show the name only. | ✔ (seen: "das Gras · grass") |
@@ -60,7 +60,7 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 | **Workshops** | Smithy, alchemy lab, library, dimension station, research institute, housing, each on its own plot (2.6). | ✔ (they stand and have captions) |
 | **You can build** | Inside the fence you may break and build everything except the wall band, the stations, the hall's own blocks and the ground below the grass; outside the fence freely up to a radius that grows with the tier. The next tier and a new camp layout version lay the plaza, paths and wall afresh and overwrite what you built there. Explosions never damage the core. | ✔ |
 | **Re-skin** | The houses come from the Adorabuild structures and are re-coloured to one wood palette; without that mod a small hut of our own is built. | ✔ |
-| **Border** | Expeditions only: an ordinary world border, plus a server-side wall that also stops ender pearls, chorus fruit and teleport spells from leaving the area. The camp itself has no border (8.4.0). | ✔ |
+| **Border** | Expeditions only: an ordinary world border, plus a server-side wall that also stops ender pearls, chorus fruit and teleport spells from leaving the area. The camp itself has no border, also after an upgrade (8.4.0, upgrades fixed in 8.5.5). | ◐ (the border helper is tested; a real upgrade was not run) |
 
 ### 2.3 Storage and gear
 

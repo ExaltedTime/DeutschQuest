@@ -53,6 +53,12 @@ public abstract class CreativeScreenMixin {
         return CompactTabs.title(tab, tab.getDisplayName());
     }
 
+    /** The tab's own name over the tab bar (when the mouse is on it): the folded tab is called after the mod. */
+    @Redirect(method = "checkTabHovering", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CreativeModeTab;getDisplayName()Lnet/minecraft/network/chat/Component;"))
+    private Component dq$tabName(CreativeModeTab tab) {
+        return CompactTabs.tabName(tab, tab.getDisplayName());
+    }
+
     @Inject(method = "render", at = @At("TAIL"))
     private void dq$strip(GuiGraphics g, int mx, int my, float pt, CallbackInfo ci) {
         AbstractContainerScreen<?> s = (AbstractContainerScreen<?>) (Object) this;

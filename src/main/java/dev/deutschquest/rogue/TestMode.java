@@ -102,7 +102,7 @@ public final class TestMode {
                         d.tier++;
                         d.setDirty();
                         Camp.build(Camp.level(p.server), d);
-                        Dims.border(Camp.level(p.server), 0, 0, 2 * (Camp.plotRadius(d.tier) + 8));
+                        Camp.openBorder(Camp.level(p.server));
                         Dims.resend(p);
                     }
                     open(p, d);

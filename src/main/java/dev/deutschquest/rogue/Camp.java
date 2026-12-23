@@ -60,6 +60,11 @@ public final class Camp {
         return 40 + 16 * tier;
     }
 
+    /** The camp has no border (only expeditions do): the vanilla maximum, so nothing fences the plots in. Set at every start and after every upgrade. */
+    public static void openBorder(ServerLevel camp) {
+        Dims.border(camp, 0, 0, 59_999_968);
+    }
+
     public static ServerLevel level(MinecraftServer server) {
         return server.getLevel(Dims.CAMP);
     }
@@ -72,7 +77,7 @@ public final class Camp {
             return;
         }
         RogueData d = RogueData.get(server);
-        Dims.border(camp, 0, 0, 59_999_968); // the camp has no border (only expeditions do): the vanilla maximum, so nothing fences the plots in
+        openBorder(camp);
         if (!d.built || d.builtTier < d.tier || d.campVersion != VERSION) {
             build(camp, d);
         }

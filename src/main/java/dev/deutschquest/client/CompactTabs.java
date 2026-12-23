@@ -136,15 +136,20 @@ public final class CompactTabs {
         return all;
     }
 
-    /** The name over the item grid: "Mod: subtab" for a folded tab, else the tab's own name. */
+    /** The name of a folded tab on the tab bar: the mod's name ("Alex's Caves"), not the name of the mod's first tab. Other tabs keep theirs. */
+    public static Component tabName(CreativeModeTab tab, Component own) {
+        Group g = group(tab);
+        return g == null ? own : Component.literal(g.modName());
+    }
+
+    /** The name over the item grid: the mod's name for "Alle", else the proper name of the open subtab. */
     public static Component title(CreativeModeTab tab, Component own) {
         Group g = group(tab);
         if (g == null) {
             return own;
         }
-        Component sub = subName(g, open(g));
-        // many mods already put their own name in the tab's name ("Malum: Born from Arcana")
-        return sub.getString().toLowerCase().startsWith(g.modName().toLowerCase()) ? sub : Component.literal(g.modName() + ": ").append(sub);
+        int o = open(g);
+        return o == 0 ? tabName(tab, own) : g.subs.get(o - 1).getDisplayName();
     }
 
     private static Component subName(Group g, int i) {

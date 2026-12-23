@@ -377,6 +377,10 @@ public final class RogueSelfTest {
         Camp.teleportHome(p);
         check(Camp.inCamp(p.level()), "player is in the camp");
         check(Camp.level(p.getServer()).getWorldBorder().getSize() > 1_000_000, "the camp has no border of its own (" + (int) Camp.level(p.getServer()).getWorldBorder().getSize() + ")");
+        // what both camp upgrades call after building: a camp border left over from an old version (or anything else) is opened again
+        Dims.border(Camp.level(p.getServer()), 0, 0, 200);
+        Camp.openBorder(Camp.level(p.getServer()));
+        check(Camp.level(p.getServer()).getWorldBorder().getSize() > 1_000_000, "Camp.openBorder removes a narrow camp border (" + (int) Camp.level(p.getServer()).getWorldBorder().getSize() + ")");
         // camp gear: cobblestone in the inventory, an iron sword and a chestplate in the loadout
         p.getInventory().clearContent();
         p.getInventory().add(new ItemStack(Items.COBBLESTONE, 5));
