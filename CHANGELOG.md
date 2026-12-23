@@ -1,5 +1,8 @@
 # Changelog
 
+## 8.5.6 – the stars on the mission map fill the whole map
+- **The star field behind the constellation map** used to sit in a small patch around the middle, whatever the size of the map box. Now the stars are spread over the **whole box**, their number follows the box's area, and they **wrap around** at the edges when you drag the map, so panning never runs out of stars. A few are slightly larger. *Verified* in the real client (screenshot of the map at camp tier 5); other window sizes not checked.
+
 ## 8.5.5 – no camp border after an upgrade, creative tab named after the mod
 - **The camp has no border, also after an upgrade.** Both ways of upgrading the camp (the board and the test menu) used to set a border around the plots again; they now keep the camp open (`Camp.openBorder`, the same call that opens it at every start). A border that an older version left in a saved world is gone at the next start. *Verified:* the real-client self-test (166 checks) passes, including that `Camp.openBorder` removes a narrow border. *Not run:* a real upgrade in play (the test world is at the highest camp tier); the two upgrade paths were changed by code and no other place sets a camp border.
 - **A folded creative tab is named after the mod** ("Alex's Caves"), on the tab bar and in the hover text, not after the mod's first tab. Over the item grid, "Alle" shows the mod name and each subtab shows its own proper name.

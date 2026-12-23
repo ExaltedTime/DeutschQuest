@@ -2,7 +2,7 @@
 
 **This is the living description of the mod.** It says what exists and how a player meets it. It is kept up to date with every release (rules in the last section). If this file and the code disagree, the code is right and this file has a bug: fix it.
 
-*Describes version **8.5.5** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-22.*
+*Describes version **8.5.6** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-23.*
 
 **Status marks** (honest about what was actually checked):
 
@@ -88,7 +88,7 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 
 | Feature | What it does | Status |
 | --- | --- | --- |
-| **Map of leads** (cartography table) | The mission-select screen. A **constellation map** sits above the list: the camp in the middle, every family of leads growing outward from it, faint "?" for what you do not know yet, done places ticked, glowing places you can follow (click). No tiers or levels are shown. Drag to move, wheel to zoom. Below it, the same leads as cards with intel stars. A lead is a *family* (e.g. "Die verstreuten Höfe") with a *variant* and a seed; you always have at least one. Aborting keeps the lead; success and death use it up. | ◐ (web, rings and "?" seen in a screenshot; the last layout tweak, click-to-select and the lead path in a live mission were not run) |
+| **Map of leads** (cartography table) | The mission-select screen. A **constellation map** sits above the list (a star field fills the whole box and wraps while you drag): the camp in the middle, every family of leads growing outward from it, faint "?" for what you do not know yet, done places ticked, glowing places you can follow (click). No tiers or levels are shown. Drag to move, wheel to zoom. Below it, the same leads as cards with intel stars. A lead is a *family* (e.g. "Die verstreuten Höfe") with a *variant* and a seed; you always have at least one. Aborting keeps the lead; success and death use it up. | ◐ (web, rings and "?" seen in a screenshot; the last layout tweak, click-to-select and the lead path in a live mission were not run) |
 | **Start** | A new campaign begins with two safe exploration leads (a forest, plus plains or coast). | ◐ |
 | **Chains** | Finishing a lead can unlock others with a clue ("Ein Bewohner beschreibt Plünderer ..."): village -> outpost / mine / witch hut, outpost -> mansion, and so on. About 40 families; optional rare *anomalies*. | ◐ |
 | **Journal** (**J**, or the button on the map) | Works in the camp and on an expedition. Shows what you are doing now (on an expedition: every job with its progress, optional ones marked), what the camp still needs for its next tier, and what you last went out with. Three books behind it: the **Einsatzbuch** (every expedition so far: which family and variant, what came of it, the run number), the **Hinweise** (clues you carry, sorted newest first, with how sure they are) and the **Lager** (who lives in the camp, which workshops stand). | ◐ (the camp view was seen in a screenshot; the view during an expedition and the Einsatzbuch/Hinweise/Lager pages were not) |

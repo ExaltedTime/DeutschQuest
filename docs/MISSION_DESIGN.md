@@ -144,3 +144,9 @@ AdoraBuild: Structures (100 houses in many wood types), Piglet Structures (80 ru
 
 **Structure mods that are not in the set (from memory, not checked)**
 Candidates commonly used with 1.20.1: the YUNG's Better series (dungeons, mineshafts, strongholds, fortresses, desert and jungle temples, ocean monuments, witch huts), Repurposed Structures (biome variants of vanilla structures), Dungeons and Taverns, Towns and Towers, When Dungeons Arise, Integrated Dungeons and Structures, ChoiceTheorem's Overhauled Village, Better Villages and Guard Villagers (the last three from point 5). Their availability and licences for 1.20.1 would need checking one by one.
+
+---
+
+## Part D – notes on the mod list (2026-12-23)
+
+The author is still working out what the intended mod list is. For now: **no map mods, no minimaps (Xaero's Minimap is no longer meant to be played with the mod) and no waystones**. The mod's own mission map and the camp are meant to cover finding places and getting around. Nothing in the code depends on those mods (checked: no reference to Xaero in the repository).
