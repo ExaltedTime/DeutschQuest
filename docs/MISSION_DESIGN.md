@@ -213,3 +213,32 @@ Its 9 structures (from its worldgen files): **ancient battleground** and **citad
 | pyromancer tower | clue-led mission | clue from the swamp |
 
 Open: how many places an exploration shows per run (2–4 today), and how the clue-led missions rank by danger tier.
+
+---
+
+## Part E – vanilla structures (sorting started 2026-12-23)
+
+**Where each vanilla structure sits today** (from the mission data files; "camp tier" is when it opens; every structure is its own one-visit mission lead today, nothing is yet a place inside an exploration):
+
+| Camp tier | Mission family (danger) | Vanilla structures |
+|---|---|---|
+| 1 | `village` (1) | village plains, savanna, taiga, snowy, desert |
+| 1 | `mine` (1) | mineshaft, mineshaft mesa |
+| 1 | `igloo` (1) | igloo |
+| 1 | `witch` (1) | swamp hut |
+| 1 | `outpost` (2) | pillager outpost |
+| 2 | `occupied_village` (3) | the same five villages |
+| 2 | `fort_outpost` (3) | pillager outpost |
+| 2 | `archaeology` (2), `excavation` (3) | desert pyramid, jungle pyramid, trail ruins, mineshaft mesa |
+| 2 | `lost_fleet` (2) | shipwreck, shipwreck beached |
+| 2 | `sunken_archives` (3) | ocean ruin cold, warm |
+| 2 | `deep_trace` (3) | mineshaft, mesa |
+| 2 | `mansion` (4), `monument` (4) | woodland mansion, ocean monument |
+| 2 (Nether) | `fortress` (4), `bastion` (4) | nether fortress, bastion remnant |
+| 3 | `ancient_city` (4), `stronghold` (4), `end_city` (4) | ancient city, stronghold, end city |
+| 3 | `wither_lab` (3) | mansion, ruined portal |
+| 3 | `anomaly_*` | mixes of village, igloo, pyramid, swamp hut, mineshaft, mansion |
+
+**Not used by any mission family today:** buried treasure, nether fossil, and the ruined portals as a mission of their own (one variant appears only inside `wither_lab`; the `explore_portal` exploration is about a portal ruin as a place, not the structure mission).
+
+The sorting of these into *places in explorations*, *clue-led missions* and *special cases* is still to be decided with the author.
