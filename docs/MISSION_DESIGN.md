@@ -99,10 +99,10 @@ Priority: a coherent, replayable expedition system with enough variety **without
   * when the minute **starts** (after the arena has loaded and the player can move) and whether it ends **early** at the first kill or the first item taken (so a chest cannot be emptied and then aborted for free);
   * what an abort inside the minute costs (nothing, or the lead, or a clue); with the objective known from the first clue, a free peek matters much less;
   * the name: "Kundschaft" is already the 8.5.0 star rating on a lead.
+* **The forest's night groups do not scale with the camp tier (settled 2026-12-23).** The forest is the starter area and stays peaceful: day singles and small night groups, the same at every camp tier.
 * **Knowledge comes from clues (settled 2026-12-23):** a discovered expedition does **not unlock with its details**. What the player knows grows with the **clues** found, in this order: with **no clue** there is nothing; with **one clue** the player knows *there is a structure* (where) and *what the objective is*, nothing else about it; with **more clues** they learn *what it is*, *how coordinated the enemies are*, *how dangerous it is*, and, with still more, *what loot* can be found and *what the objective is*. The exact number of clues per step is open.
 
 ### Open questions for the author
 * The clue ladder: how many clues per step, what counts as a clue (a find on an expedition, a village's intelligence, a patrol met), and does a **wrong or unconfirmed clue** show wrong information (the clue model already has *unconfirmed / probable / confirmed* and a reliability)?
-* Should **night groups** in the forest scale with the camp tier, or stay fixed so the first expedition stays peaceful?
 * Which structure mods first? (None chosen; the village mods in point 5 are candidates, not decisions.)
 * Special missions taken from other maps (parkour; see the private repository `DeutschQuest-Special_Missions`) are a separate track and are not part of this document.
