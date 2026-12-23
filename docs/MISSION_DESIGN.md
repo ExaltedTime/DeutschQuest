@@ -150,3 +150,7 @@ Candidates commonly used with 1.20.1: the YUNG's Better series (dungeons, minesh
 ## Part D – notes on the mod list (2026-12-23)
 
 The author is still working out what the intended mod list is. For now: **no map mods, no minimaps (Xaero's Minimap is no longer meant to be played with the mod) and no waystones**. The mod's own mission map and the camp are meant to cover finding places and getting around. Nothing in the code depends on those mods (checked: no reference to Xaero in the repository).
+
+**Update, same day:** the mod list in the test client was only a **test**, not the final list. Mods can be added or taken out. **Iron's Spells 'n Spellbooks stays for certain**: the author wants a magic mod, and this one fits well.
+
+Its 9 structures (from its worldgen files): **ancient battleground** and **citadel** (both Nether, in bastion biomes), **catacombs**, **evoker fort**, **pyromancer tower**, **mountain tower**, **ice spider den**, **impaled icebreaker**, **mangrove hut**. Roles are still to be decided with the author.
