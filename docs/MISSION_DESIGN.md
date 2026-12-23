@@ -71,7 +71,7 @@ Priority: a coherent, replayable expedition system with enough variety **without
 | 4 | Outpost objectives | Built: free the prisoners (optional), the top chest (required). The data also has hunt, defend, evidence. | Missing: commander assassination as its own objective, sabotage, intelligence, steal-with-stealth. |
 | 4 | Patrols, regrouping, formations | Not built. | New system: **enemy coordination** (patrol routes, retreat and regroup, protect-the-ranged formations). |
 | 4 | Stealth | Not built. | New system: **detection** (sight/sound, suspicion levels), **investigation**, patrol timing, exploitable openings; theft missions get deliberately overpowered guards. |
-| 5 | Persistent villages | A village is an ordinary one-visit lead (tier 1 `village`, tier 2 `occupied_village`); villagers are rescued as camp residents. | **New**: a place on the campaign map that stays, found by clues, lost to raids or bad reputation and recoverable (decided). Conflicts with the current "a lead is consumed" model, so it needs a second kind of map entry. |
+| 5 | Persistent villages | A village is an ordinary one-visit lead (tier 1 `village`, tier 2 `occupied_village`); villagers are rescued as camp residents. | **New**: a place on the campaign map that stays, found by clues, lost to raids or bad reputation, then lost for good (decided). Conflicts with the current "a lead is consumed" model, so it needs a second kind of map entry. |
 | 5 | Theft, reputation, guard scaling | Not built. | New: **reputation and property** system with the four-step deterioration; guards and golems alerted by stealing. |
 | 5 | Village mods | None chosen. | Open decision. |
 | 6 | Special jukebox | Not built. | Small, independent: a block that mutes the game's music while it plays. |
