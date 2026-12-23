@@ -431,13 +431,18 @@ public class PanelScreen extends Screen {
         g.enableScissor(x0, Math.max(y0, listTop), x0 + w, Math.min(y0 + mapH, listBottom));
         int[] camp = nodePos(map.nodes().get(0));
         // stars that drift a little slower than the map, so that it has depth
-        for (int i = 0; i < 70; i++) {
-            float sx = (frac((float) Math.sin(i * 12.9898) * 43758.547f) - 0.5f) * 9f;
-            float sy = (frac((float) Math.sin(i * 78.233) * 9137.1f) - 0.5f) * 7f;
-            int px0 = x0 + w / 2 + Math.round((sx - panX * 0.6f) * UNIT * STRETCH * zoom * 0.6f);
-            int py0 = y0 + mapH / 2 + Math.round((sy - panY * 0.6f) * UNIT * zoom * 0.6f);
+        // the field covers the whole box whatever its size (about one star per 1400 pixels) and wraps around at the edges, so panning never runs out of stars
+        int stars = Math.max(50, w * mapH / 1400);
+        float offX = panX * UNIT * STRETCH * zoom * 0.6f;
+        float offY = panY * UNIT * zoom * 0.6f;
+        for (int i = 0; i < stars; i++) {
+            float u = frac((float) Math.sin(i * 12.9898) * 43758.547f);
+            float v = frac((float) Math.sin(i * 78.233) * 9137.1f);
+            int px0 = x0 + Math.floorMod(Math.round(u * w - offX), w);
+            int py0 = y0 + Math.floorMod(Math.round(v * mapH - offY), mapH);
             int a = (int) (70 + 60 * Math.sin(ms / (700.0 + i * 31) + i));
-            g.fill(px0, py0, px0 + 1, py0 + 1, (a << 24) | 0xE8E0FF);
+            int size = i % 9 == 0 ? 2 : 1; // a few larger ones
+            g.fill(px0, py0, px0 + size, py0 + size, (a << 24) | 0xE8E0FF);
         }
         // rings around the camp
         for (int ring = 1; ring <= 4; ring++) {
