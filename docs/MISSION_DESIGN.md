@@ -197,3 +197,19 @@ Its 9 structures (from its worldgen files): **ancient battleground** and **citad
 * **Confirmed (2026-12-23): the desert exploration is tier 1.** This settles the conflict flagged above; the code already has it at camp tier 1, so no change is needed. Its unlock by a villager quest (see the desert note) is still only a design.
 
 * **Iron's Spells: the evoker fort is its own mission, clued in the swamp (said 2026-12-23).** A clue-led mission whose clue comes from the **swamp exploration**. Note: the fort itself does not generate in swamps (its biomes: hills, forests, deserts, plains, savanna); that is fine for a mission, since the mission builds its own arena and looks for a suitable biome there, so the clue's origin and the structure's home biome need not match. Iron's so far: icebreaker = icy exploration; battleground = Nether exploration; mangrove hut = swamp exploration; ice spider den, citadel, catacombs, evoker fort = clue-led missions. Undecided: pyromancer tower, mountain tower.
+
+* **Iron's Spells: the last two roles (said 2026-12-23).** The **mountain tower** is a place in the **icy exploration**. The **pyromancer tower** is **its own mission** (the author corrected "exploration" to "mission"), found through the **swamp exploration** as well (so the swamp exploration hands out clues for both the evoker fort and the pyromancer tower; "also" read as: in addition to the evoker fort). **All nine Iron's structures now have a role:**
+
+| Structure | Role | Where |
+|---|---|---|
+| impaled icebreaker | place in an exploration | icy |
+| mountain tower | place in an exploration | icy |
+| ancient battleground | place in an exploration | Nether |
+| mangrove hut | place in an exploration | swamp |
+| ice spider den | clue-led mission | clue from the icy exploration |
+| citadel | clue-led mission | clue in the Nether |
+| catacombs | clue-led mission | clue in the Overworld (which exploration: open) |
+| evoker fort | clue-led mission | clue from the swamp |
+| pyromancer tower | clue-led mission | clue from the swamp |
+
+Open: how many places an exploration shows per run (2–4 today), and how the clue-led missions rank by danger tier.
