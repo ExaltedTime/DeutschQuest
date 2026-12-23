@@ -242,3 +242,6 @@ Open: how many places an exploration shows per run (2–4 today), and how the cl
 **Not used by any mission family today:** buried treasure, nether fossil, and the ruined portals as a mission of their own (one variant appears only inside `wither_lab`; the `explore_portal` exploration is about a portal ruin as a place, not the structure mission).
 
 The sorting of these into *places in explorations*, *clue-led missions* and *special cases* is still to be decided with the author.
+
+**Decisions so far for vanilla structures**
+* **Buried treasure is a reward you can find inside the icy exploration (said 2026-12-23; I read "ICC" as icy, as before).** So it is a *find within an exploration*, not a mission of its own. Vanilla buried treasure generates on **beaches**, so for it to appear the icy exploration's biomes need the **snowy beach** (and its shore) as well as cold seas and peaks. Not built.
