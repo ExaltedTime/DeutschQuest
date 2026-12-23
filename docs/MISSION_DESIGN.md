@@ -106,3 +106,41 @@ Priority: a coherent, replayable expedition system with enough variety **without
 * The clue ladder: how many clues per step, what counts as a clue (a find on an expedition, a village's intelligence, a patrol met), and does a **wrong or unconfirmed clue** show wrong information (the clue model already has *unconfirmed / probable / confirmed* and a reliability)?
 * Which structure mods first? (None chosen; the village mods in point 5 are candidates, not decisions.)
 * Special missions taken from other maps (parkour; see the private repository `DeutschQuest-Special_Missions`) are a separate track and are not part of this document.
+
+---
+
+## Part C – which structures exist (inventory of the test mod set, 2026-12-23)
+
+Counted from the `worldgen/structure` files of the mods in the test client's mod folder (a superset of the author's list; the count of the author's own folder may differ). 553 structure definitions in 37 mods besides vanilla's 33. A "structure" here is whatever the mod registers: dungeons and fortresses, but also small houses, camps and single trees. Roles are a first guess from the names and need the review of part A, point 7.
+
+**Big, expedition-sized places (candidates for missions)**
+
+| Mod | # | Examples |
+|---|---|---|
+| Cataclysm | 14 | abandoned spire, abandoned temple, abandoned village, acropolis |
+| Born in Chaos | 31 | dark tower, clown caravans (many biome variants) |
+| Terramity | 17 | chthonic cathedral, chthonic dungeon, chthonian breach, ancient outcrop |
+| Moog's Nether / Ocean / End / Soaring structures | 48 / 27 / 24 / 35 | nether bridges, Atlantis tribune, conduit arch, astral hideaway, ender spire, arena, castle ruin |
+| ATi Structures | 55 | ancient temple, arachnid dwelling, stoneworks |
+| Iron's Spells 'n Spellbooks | 9 | citadel, evoker fort, catacombs, ancient battleground |
+| Threateningly Mobs | 13 | distortion dungeon, flame palace, creature nests |
+| Cult of Azazel (+ Wrath of Paimon) | 11 + 1 | believer house, gast chamber, Paimon's castle |
+| Mowzie's Mobs | 4 | monastery, umvuthana grove, wrought chamber, frostmaw spawn |
+| Scorched Guns | 6 | Asgharian citadel and tower, Osgood lab |
+| Bloxy's Structures | 9 | battle tower, catacombs, forgotten ruins |
+| Frozen Dominion | 4 | frozen citadel, expedition camp, powder shaft |
+| T.O Magic 'n Extras | 4 | ancient laboratory, void cathedral, echo shrine |
+| Awesome Dungeon: The End | 5 | end castle, end palace |
+| Alex's Caves | 14 | abyssal ruins, acid pit, cake cave, dino bowl (cave biomes) |
+| Species / Call of Yucatán / Malum / Dungeon Crawl / Masik's Puzzle Dungeon | 4 / 2 / 1 / 1 / 1 | dig site, crypt, weeping well, dungeon, puzzle dungeon |
+
+**Small or ambient (flavour, village-like, camps; probably not missions on their own)**
+AdoraBuild: Structures (100 houses in many wood types), Piglet Structures (80 ruins, houses, pillager barrel outposts per biome), Caves and Creatures (15, candy cottages), Windswept (5), Autumnity, Environmental, Under the Moon, Eldritch End, Saloon, Corail Tombstone (abandoned graves), Forbidden & Arcanus (floating nipa), ISS: Magic From The East, Pact Magic.
+
+**Things to settle before testing**
+* Which of these are *expeditions* (a mission with objectives), which are *ambient* (they only appear along the way, or give clues), and which are *village variants* (AdoraBuild and Piglet could supply occupied villages, outposts and camps).
+* A structure of a mod needs a table (objectives, tiers, threats, biomes, loot, clues). The mod's own monsters (Cataclysm, Born in Chaos, Mowzie's) already hold part of the danger: the toolkit can name their creatures.
+* The structure gallery dimension (4.7.0, test menu) shows every structure of one mod in a grid, which is the fastest way to look at them before choosing.
+
+**Structure mods that are not in the set (from memory, not checked)**
+Candidates commonly used with 1.20.1: the YUNG's Better series (dungeons, mineshafts, strongholds, fortresses, desert and jungle temples, ocean monuments, witch huts), Repurposed Structures (biome variants of vanilla structures), Dungeons and Taverns, Towns and Towers, When Dungeons Arise, Integrated Dungeons and Structures, ChoiceTheorem's Overhauled Village, Better Villages and Guard Villagers (the last three from point 5). Their availability and licences for 1.20.1 would need checking one by one.
