@@ -13,6 +13,15 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 class BestiaryFilesTest {
+    /** The values of a creature are shown once it was defeated, or at once in a test world where the bestiary shows everything. */
+    @Test
+    void valuesAreKnownAfterAKillOrInTestWorlds() {
+        assertTrue(!Bestiary.known(false, 0), "an unmet creature stays hidden in a normal world");
+        assertTrue(Bestiary.known(false, 1), "a defeated creature shows its values");
+        assertTrue(Bestiary.known(true, 0), "a test world shows everything");
+        assertTrue(Bestiary.known(true, 3));
+    }
+
     @Test
     void textFileIsWellFormed() throws Exception {
         Pattern id = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");

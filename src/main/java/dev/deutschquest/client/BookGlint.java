@@ -92,8 +92,19 @@ public final class BookGlint extends BlockEntityWithoutLevelRenderer {
             first = EnchantmentHelper.getEnchantmentId(l.getCompound(i));
         }
         int rgb = colour(first == null ? "minecraft" : first.getNamespace());
-        VertexConsumer glint = buffer.getBuffer(type(rgb));
+        RenderType glintType = type(rgb);
+        // The glint is only drawn where its depth equals the book's. The game draws a batch's pieces in a fixed order that puts a render type of our own (not one
+        // of its pre-registered ones) BEFORE the book's layer, where nothing has been drawn yet and the test fails, so the glint never showed. The book's layer is
+        // therefore drawn out first, then the glint, and the glint is drawn out at once.
+        MultiBufferSource.BufferSource batch = buffer instanceof MultiBufferSource.BufferSource bs ? bs : null;
+        if (batch != null) {
+            batch.endBatch(Sheets.translucentCullBlockSheet());
+        }
+        VertexConsumer glint = buffer.getBuffer(glintType);
         ir.renderModelLists(model, stack, light, OverlayTexture.NO_OVERLAY, pose, glint);
+        if (batch != null) {
+            batch.endBatch(glintType);
+        }
     }
 
     /** The render type: a copy of the game's item glint whose set-up also sets the colour. Nested in a class that extends RenderType to reach its protected pieces. */

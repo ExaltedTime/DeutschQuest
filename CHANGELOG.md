@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.5.7 – the glint on enchanted books is back; the bestiary shows everything in test worlds
+- **The glint of enchanted books was never drawn.** The tinted glint is drawn on top of the book with an equal-depth test, so it shows only if the book's own layer is drawn first; the game draws a batch's layers in an order that put the glint first, where the test always failed. The book's layer is now drawn out first, then the glint (`BookGlint.renderByItem`). *Verified* in the test client in the inventory: the book's colours change from frame to frame and at 150 % the book is visibly tinted violet; 8.4.0 and 8.5.6 showed no change at all. *Not verified:* hand, item frame and ground, and next to the author's own mod list (Embeddium and others were not in the test set).
+- **Test worlds: the bestiary shows everything.** In a world created in creative mode (test mode) every creature of every installed mod is listed with its model, kind, values, loot facts and spawn biomes, without having to meet or defeat it; the header says so. Normal worlds are unchanged (seen = name, defeated = values). *Verified* in the test client with test mode forced on: all 18 creatures of Mowzie's Mobs listed, the entry for the first one with its description. *Not verified:* the values block below the text (it scrolls) for a modded creature.
+- Developer probe steps `nb:<chapter>` and `glint:<percent>` (test client only).
+
 ## 8.5.6 – the stars on the mission map fill the whole map
 - **The star field behind the constellation map** used to sit in a small patch around the middle, whatever the size of the map box. Now the stars are spread over the **whole box**, their number follows the box's area, and they **wrap around** at the edges when you drag the map, so panning never runs out of stars. A few are slightly larger. *Verified* in the real client (screenshot of the map at camp tier 5); other window sizes not checked.
 

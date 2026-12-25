@@ -140,6 +140,10 @@ public final class DevProbe {
                         dev.deutschquest.Settings.titleStyle = st.substring(6);
                     } else if (st.equals("screen:title")) {
                         mc.setScreen(new DqTitleScreen());
+                    } else if (st.startsWith("glint:")) { // glint:<percent>: the strength of the enchanted books' glint
+                        dev.deutschquest.Settings.bookGlint = Integer.parseInt(st.substring(6));
+                    } else if (st.startsWith("nb:")) { // nb:<chapter id>, e.g. nb:~b:minecraft: asks the server for that notebook chapter, like clicking it
+                        Net.CHANNEL.sendToServer(new Net.NotebookReq(st.substring(3)));
                     } else if (st.startsWith("shot:")) {
                         Screenshot.grab(new File(rogueDir), st.substring(5) + ".png", mc.getMainRenderTarget(), c -> {});
                     } else if (st.startsWith("ans:") && mc.screen instanceof PanelScreen ps) {

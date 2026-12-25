@@ -2,7 +2,7 @@
 
 **This is the living description of the mod.** It says what exists and how a player meets it. It is kept up to date with every release (rules in the last section). If this file and the code disagree, the code is right and this file has a bug: fix it.
 
-*Describes version **8.5.6** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-23.*
+*Describes version **8.5.7** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-25.*
 
 **Status marks** (honest about what was actually checked):
 
@@ -117,8 +117,8 @@ All workshops are built at the research lectern's "Werkstätten" card once a **p
 | **Scouting** (replaced the "Akten" intel) | Costs nothing and has no screen: the more expeditions of the same family you have been on, the more of the briefing is shown (structure after 1, enemies after 3, ground after 4, loot and danger after 5), as "Kundschaft ★★☆☆☆" on the lead. It never changes a fight. The compass and extraction stone are always there. | ◐ (the lead list and detail seen; the counts per family not played through) |
 | **Enchantment research** (lectern) | Every enchantment works from the start, but its name and description are shown as changing glyphs until researched. To research one it must have come home from an expedition; you need a **sample** (not used up), experience levels, time (1 to 10 minutes; one project at a time, runs while you are away) and, for rare ones, lapis, diamonds and pearls from the hall. It gives no power, only readable names and descriptions. | ✔ |
 | **Catalogue** ("Verzauberungskatalog") | Every registered enchantment of every installed mod, by mod, paged: researched ones readable with a German description, the rest as glyphs with rarity, levels and research cost. Setting `enchantBrowserAll` shows all. | ✔ |
-| **Enchanted-book art** | Every enchanted book is recoloured by enchantment (cover colour, ribbon, clasp, glyph for what it fits), plus a tooltip line "Für: ... · Mod: ..." for researched ones. The glint is tinted by the mod the enchantment comes from; its strength is `[rogue] bookGlint` (percent, default 55; 8.4.0 used 28 and was too subtle). | ◐ (seen in the inventory; the new strength, hand, frame, ground and the glint's movement not checked) |
-| **Bestiary** (key K) | Every living creature of every installed mod, found by reading the registries. Seen = name, kind **and a rotating 3D model of the creature**; defeated = values and loot. A few dozen creatures have hand-written German descriptions. Creatures whose model cannot be made are shown without it (the log says which). Fills while you play; gives no bonus. | ◐ (the model seen for a Magma Cube; a modded creature not checked) |
+| **Enchanted-book art** | Every enchanted book is recoloured by enchantment (cover colour, ribbon, clasp, glyph for what it fits), plus a tooltip line "Für: ... · Mod: ..." for researched ones. The glint is tinted by the mod the enchantment comes from; its strength is `[rogue] bookGlint` (percent, default 55; 8.4.0 used 28 and was too subtle). Before 8.5.7 it was never drawn (draw order); the base layer is now drawn first. | ◐ (seen in the inventory in the test client: the glint moves and tints at 150 %; hand, frame and ground not checked; not tried with Embeddium) |
+| **Bestiary** (key K) | Every living creature of every installed mod, found by reading the registries. Seen = name, kind **and a rotating 3D model of the creature**; defeated = values and loot. A few dozen creatures have hand-written German descriptions. Creatures whose model cannot be made are shown without it (the log says which). Fills while you play; gives no bonus. **In a test world (created in creative) every creature is shown with values, loot facts and biomes from the start.** | ◐ (the model seen for a Magma Cube; the test-world mode seen for all of Mowzie's Mobs' creatures, the values block of a modded creature not checked) |
 
 ### 2.8 Expeditions
 

@@ -310,6 +310,7 @@ public final class Bestiary {
 
     public static Net.NotebookData page(ServerPlayer p, String selected) {
         PlayerData d = DeutschQuest.data(p);
+        boolean reveal = reveals();
         Map<String, List<Beast>> mods = byMod();
         List<Net.NbSection> sections = new ArrayList<>();
         List<Map.Entry<String, List<Beast>>> order = new ArrayList<>(mods.entrySet());
@@ -318,7 +319,7 @@ public final class Bestiary {
         for (Map.Entry<String, List<Beast>> e : order) {
             int seen = 0;
             for (Beast b : e.getValue()) {
-                if (d.beastSeen.contains(b.id())) {
+                if (reveal || d.beastSeen.contains(b.id())) {
                     seen++;
                 }
             }
@@ -330,7 +331,8 @@ public final class Bestiary {
                 killed++;
             }
         }
-        String stats = "Gesichtet: " + seenCount(d) + " von " + ALL.size() + "  ·  Besiegt: " + killed;
+        String stats = reveal ? "Testwelt: alle " + ALL.size() + " Wesen sichtbar, mit Werten  ·  Besiegt: " + killed
+                : "Gesichtet: " + seenCount(d) + " von " + ALL.size() + "  ·  Besiegt: " + killed;
         List<Net.NbEntry> entries = new ArrayList<>();
         if (selected.startsWith(ROOT + ":")) {
             String ns = selected.substring(ROOT.length() + 1);
@@ -338,12 +340,12 @@ public final class Bestiary {
             List<Beast> seen = new ArrayList<>();
             List<Beast> unseen = new ArrayList<>();
             for (Beast b : list) {
-                (d.beastSeen.contains(b.id()) ? seen : unseen).add(b);
+                (reveal || d.beastSeen.contains(b.id()) ? seen : unseen).add(b);
             }
             seen.sort(Comparator.comparing(b -> displayName(b.id()).toLowerCase(Locale.ROOT)));
             unseen.sort(Comparator.comparing(Beast::id));
             for (Beast b : seen) {
-                entries.add(entry(d, b));
+                entries.add(entry(d, b, reveal));
             }
             for (Beast b : unseen) {
                 entries.add(new Net.NbEntry("???", "Unbekannt", "Dieses Wesen hast du noch nicht gesehen. Erkunde die Welt, dann trägt das Notizbuch es von selbst ein.", "", "", ""));
@@ -352,8 +354,19 @@ public final class Bestiary {
         return new Net.NotebookData(selected, stats, sections, entries);
     }
 
-    private static Net.NbEntry entry(PlayerData d, Beast b) {
+    /** In a test world (created in creative) the bestiary shows every creature with its values, as a reference of what the installed mods add. */
+    static boolean reveals() {
+        return dev.deutschquest.Settings.testMode;
+    }
+
+    /** Whether the values of a creature are shown: it was defeated, or the bestiary shows everything. */
+    static boolean known(boolean reveal, int kills) {
+        return reveal || kills > 0;
+    }
+
+    private static Net.NbEntry entry(PlayerData d, Beast b, boolean reveal) {
         int kills = d.beastKills.getOrDefault(b.id(), 0);
+        boolean known = known(reveal, kills);
         Text t = TEXTS.get(b.id());
         String modName = Platform.modName(b.ns());
         StringBuilder text = new StringBuilder();
@@ -369,14 +382,14 @@ public final class Bestiary {
             } else if (!t.habitat().isEmpty()) {
                 text.append("\n\nLebensraum: ").append(t.habitat());
             }
-        } else if (kills > 0) {
+        } else if (known) {
             text.append("Dieses Wesen stammt aus ").append(modName).append(" und gehört zu den Wesen der Art „").append(kindName(b)).append("“. ")
                     .append("Es ist ").append(toughness(b.health())).append(".");
         } else {
             text.append("Dieses Wesen stammt aus ").append(modName).append(". Besiege es, dann trägt das Notizbuch seine Werte ein.");
         }
         text.append("\n");
-        if (kills > 0) {
+        if (known) {
             text.append("\nLebenspunkte: ").append(num(b.health())).append("  (").append(num(b.health() / 2)).append(" Herzen)");
             text.append("\nSchaden: ").append(b.damage() >= 0 ? num(b.damage()) : "greift nicht an");
             if (b.armor() > 0) {
@@ -384,14 +397,14 @@ public final class Bestiary {
             }
             text.append("\nTempo: ").append(speedWord(b.speed()));
             text.append("\nGröße: ").append(num(b.width())).append(" × ").append(num(b.height())).append(" Blöcke");
-            text.append("\nBesiegt: ").append(kills).append(" Mal");
+            text.append("\nBesiegt: ").append(kills > 0 ? kills + " Mal" : "noch nie");
         } else {
             text.append("\nWerte: noch unbekannt – besiege dieses Wesen einmal.");
         }
-        if (t != null && !t.tip().isEmpty() && kills > 0) {
+        if (t != null && !t.tip().isEmpty() && known) {
             text.append("\n\nTipp: ").append(t.tip());
         }
-        if (f != null && !f.loot().isEmpty() && kills > 0) {
+        if (f != null && !f.loot().isEmpty() && known) {
             List<String> names = new ArrayList<>();
             for (String item : f.loot()) {
                 if (!item.equals("minecraft:air") && BuiltInRegistries.ITEM.containsKey(new ResourceLocation(item))) {
