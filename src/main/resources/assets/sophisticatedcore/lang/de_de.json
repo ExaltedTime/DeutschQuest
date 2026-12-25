@@ -119,5 +119,14 @@
  "key.sophisticatedcore.transfer_to_storage": "Übertragung auf Lagerung",
  "upgrade_group.sophisticatedcore.cooking_upgrades": "Upgrades des Ofens",
  "upgrade_group.sophisticatedcore.jukebox_upgrades": "Jukebox-Upgrades",
- "upgrade_group.sophisticatedcore.stack_upgrades": "Stack-Upgrades"
+ "upgrade_group.sophisticatedcore.stack_upgrades": "Stack-Upgrades",
+ "item.sophisticatedcore.stack_upgrade_conversion.tooltip": "Rechtsklick auf ein eingebautes Stapel-Upgrade, um es umzuwandeln",
+ "gui.sophisticatedcore.upgrades.advanced_jukebox": "Jukebox",
+ "gui.sophisticatedcore.upgrades.chipped_loom_table": "Webstuhl",
+ "gui.sophisticatedcore.upgrades.chipped_tinkering_table": "Basteln",
+ "gui.sophisticatedcore.upgrades.buttons.interact_with_tanks_and_pipes": "Mit Tanks und Rohren interagieren",
+ "item.sophisticatedcore.ender_linker": "Enderverbinder",
+ "item.sophisticatedcore.ender_linker.tooltip.linker_pending": "Wird beim Herstellen verbunden",
+ "tooltip.sophisticatedcore.linked_storage.primary": "Hauptverbindung",
+ "tooltip.sophisticatedcore.linked_storage.secondary": "Verbunden"
 }

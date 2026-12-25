@@ -2,7 +2,7 @@
 
 **This is the living description of the mod.** It says what exists and how a player meets it. It is kept up to date with every release (rules in the last section). If this file and the code disagree, the code is right and this file has a bug: fix it.
 
-*Describes version **8.5.7** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-25.*
+*Describes version **8.5.8** (the optional Folder Images mod 1.0.0). Last checked against the code: 2026-12-25.*
 
 **Status marks** (honest about what was actually checked):
 
@@ -44,7 +44,7 @@ You live in a **camp**, a dimension of your own that grows in tiers. From the ca
 | **No experimental warning** | The game's "Experimental settings" confirmation for a world is answered with yes without being shown (`[rogue] skipExperimentalWarning`). | ◐ (a test screen was auto-answered; the real create-world screen was not opened) |
 | **World switch** | The create-world screen has a checkbox (game rule `deutschquestEnabled`). Off: no camp, expeditions or loadout in that world; the catalogue, bestiary, book art and Jade articles stay. | ◐ (the rule gates the camp, login and tick code and the self-test runs with it on; the checkbox could not be opened in the test client, so its position and clicks are unchecked) |
 | **Jade article** | Hovering a block or creature (vanilla or modded) shows der/die/das (blue/red/green), the German name and the English one: *das Gras · Grass*. About 4,800 nouns; the rest show the name only. | ✔ (seen: "das Gras · grass") |
-| **German for the mod list** | `lang/de_de.json` for 53 mods (Cataclysm, Alex's Caves, Iron's Spells, Scorched Guns, Relics, Artifacts, Mowzie's, ...), about 8,000 strings, only where a mod has no German. Machine-translated and cleaned; names of invented things stay English. | ◐ (Relics and Artifacts names seen in game; descriptions and most names not reviewed by a person) |
+| **German for the mod list** | `lang/de_de.json` for 54 mods (Cataclysm, Alex's Caves, Iron's Spells, Scorched Guns, Relics, Artifacts, Mowzie's, ...), about 9,200 strings, only where a mod has no German. Since 8.5.8 the gaps in the mods' own German are filled too (about 1,100 strings: Iron's Spells spells, guides, effects, entities and advancements; Relics and RAR-Compat abilities; Mowzie's; Tom's Storage; ClientSort; Sophisticated mods; Jade; Neruina; ModernFix; and others). Machine-translated and cleaned; names of invented things stay English. | ◐ (Relics and Artifacts names seen in game; the 8.5.8 additions are checked by tests for valid files and by a script for matching placeholders, not read in game; not reviewed by a person) |
 
 ### 2.2 The camp
 

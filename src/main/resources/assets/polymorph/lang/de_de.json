@@ -1,3 +1,4 @@
 {
- "commands.polymorph.conflicts.starting": "Suche nach Rezeptkonflikten..."
+ "commands.polymorph.conflicts.starting": "Suche nach Rezeptkonflikten...",
+ "commands.polymorph.conflicts.success": "%d mögliche Konflikte gefunden. Weitere Details stehen in logs/conflicts.log."
 }

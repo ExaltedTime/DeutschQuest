@@ -126,5 +126,22 @@
  "narration.jade.health": "Gesundheit: %s",
  "narration.jade.negative": "negatives %s",
  "toast.jade.toggle_hint.1": "Jade ist jetzt geschlossen",
- "toast.jade.tts_hint.1": "Jades Erzähler ist jetzt offen"
+ "toast.jade.tts_hint.1": "Jades Erzähler ist jetzt offen",
+ "modmenu.descriptionTranslation.jade": "Zeigt Informationen darüber an, was du ansiehst.",
+ "config.jade.display_mode_lite_desc": "Halte die Taste „Details anzeigen“, um weitere Informationen anzuzeigen.",
+ "config.jade.display_mode_lite_desc.fabric": "Halte Umschalt, um weitere Informationen anzuzeigen.",
+ "config.jade.hide_from_tab_list_desc": "Blendet den Hinweis aus, solange die Spielerliste angezeigt wird.",
+ "config.jade.boss_bar_overlap": "Überlappung mit Bossleiste",
+ "config.jade.reach_distance_desc": "Erhöht die Entfernungsgrenze zum Ziel.",
+ "config.jade.animation": "Overlay-Animation",
+ "config.jade.animation_desc": "Animiert das Overlay beim Ein- und Ausblenden. Passt die Box bei Größenänderung fließend an.",
+ "config.jade.reset_settings.confirm": "Möchtest du die Einstellungen wirklich zurücksetzen?",
+ "config.jade.plugin_jade": "Jade-Kern",
+ "config.jade.plugin_jade.registry_name_advanced_tooltips_desc": "Folgt der Option für erweiterte Tooltips.",
+ "config.jade.plugin_minecraft.tnt_stability_desc": "Warnt den Spieler vor speziellem TNT, das beim Treffen zündet.",
+ "jade.instrument.zombie": "Zombie",
+ "config.jade.plugin_minecraft.fluid_storage.detailed_desc": "Zeigt Flüssigkeitsinformationen nur an, wenn die Taste „Details anzeigen“ gedrückt wird.",
+ "jade.error": "<Ein Fehler ist aufgetreten, bitte melde ihn an %s>",
+ "toast.jade.toggle_hint.2": "Drücke %s erneut zum Wiedereinblenden",
+ "toast.jade.tts_hint.2": "Drücke %s erneut zum Deaktivieren"
 }

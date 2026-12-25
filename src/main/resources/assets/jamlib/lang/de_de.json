@@ -12,5 +12,7 @@
  "text.jamlib.renamed_2.2": "Schaden modders",
  "text.jamlib.renamed_2.3": "Verbreitung von Malware",
  "text.jamlib.renamed_2.4": "Fluchschmiede",
- "text.jamlib.renamed_3": "Diese Nachricht erscheint nur einmal. %s."
+ "text.jamlib.renamed_3": "Diese Nachricht erscheint nur einmal. %s.",
+ "config.jamlib.selection_screen_title": "Konfiguration für %s auswählen",
+ "text.jamlib.renamed_3.1": "Wenn du glaubst, dass es sich um einen Fehlalarm handelt, kontaktiere bitte den Mod-Autor"
 }

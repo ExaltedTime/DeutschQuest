@@ -73,5 +73,19 @@
  "sophisticatedbackpacks.configuration.entityBlockList": "Gesperrte Entitätstypen",
  "sophisticatedbackpacks.configuration.hostileMultiplier": "Hostile Slot Kosten Multiplikator",
  "sophisticatedbackpacks.configuration.hostileOverrides": "Feindliche Entitätsüberschreitung",
- "sophisticatedbackpacks.configuration.passiveOverrides": "Passive Körperschaftsüberschreitungen"
+ "sophisticatedbackpacks.configuration.passiveOverrides": "Passive Körperschaftsüberschreitungen",
+ "item.sophisticatedbackpacks.copper_backpack": "Kupferrucksack",
+ "block.sophisticatedbackpacks.copper_backpack": "Kupferrucksack",
+ "item.sophisticatedbackpacks.stack_upgrade_starter_tier": "Stapel-Upgrade Starterstufe",
+ "item.sophisticatedbackpacks.stack_upgrade_omega_tier": "Stapel-Upgrade Omega-Stufe",
+ "item.sophisticatedbackpacks.stack_downgrade_tier_1": "Stapel-Downgrade Stufe 1",
+ "item.sophisticatedbackpacks.stack_downgrade_tier_2": "Stapel-Downgrade Stufe 2",
+ "item.sophisticatedbackpacks.stack_downgrade_tier_3": "Stapel-Downgrade Stufe 3",
+ "item.sophisticatedbackpacks.alchemy_upgrade": "Alchemie-Upgrade",
+ "item.sophisticatedbackpacks.advanced_alchemy_upgrade": "Fortgeschrittenes Alchemie-Upgrade",
+ "item.sophisticatedbackpacks.mob_catcher_upgrade": "Mobfänger-Upgrade",
+ "item.sophisticatedbackpacks.advanced_mob_catcher_upgrade": "Fortgeschrittenes Mobfänger-Upgrade",
+ "gui.sophisticatedbackpacks.upgrades.smithing": "Schmieden",
+ "gui.sophisticatedbackpacks.upgrades.smithing.tooltip": "Schmieden",
+ "commands.sophisticatedbackpacks.template.list.export.tooltip": "Klicken, um die Vorlage „%s“ in ein Datenpaket zu exportieren"
 }

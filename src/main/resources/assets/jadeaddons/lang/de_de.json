@@ -27,5 +27,9 @@
  "jadeaddons.mcjtylib.infused": "Infundiert: %s%%",
  "jadeaddons.mcjtylib.ownedBy": "Im Besitz von: %s",
  "jadeaddons.mcjtylib.ownedBy.warning": "Achtung! Eigentümerschaft nicht korrekt eingestellt! Bitte Block erneut platzieren!",
- "jadeaddons.mcjtylib.ownedBy.withChannel": "Im Besitz von: %s (Kanal %s)"
+ "jadeaddons.mcjtylib.ownedBy.withChannel": "Im Besitz von: %s (Kanal %s)",
+ "config.jade.plugin_jadeaddons.create.placard": "Schild",
+ "entity.tconstruct.glow_ball": "Leuchtball",
+ "entity.tconstruct.flint_shuriken": "Feuerstein-Shuriken",
+ "entity.tconstruct.quartz_shuriken": "Quarz-Shuriken"
 }

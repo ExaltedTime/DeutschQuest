@@ -29,5 +29,9 @@
  "tag.item.balm.white_dyes": "Weiße Farbstoffe",
  "tag.item.balm.wooden_chests": "Holzkühen",
  "tag.item.balm.wooden_rods": "Holzstäbchen",
- "tag.item.balm.yellow_dyes": "Gelbe Farbstoffe"
+ "tag.item.balm.yellow_dyes": "Gelbe Farbstoffe",
+ "tag.item.balm.nuggets": "Nuggets",
+ "disconnect.balm.mod_missing_on_server": "Auf dem Server ist %s nicht installiert. Bitte entferne die Mod aus deinem Spiel oder installiere sie auch auf dem Server.",
+ "disconnect.balm.mod_missing_on_client": "Du hast %s nicht installiert. Bitte installiere %s in Version %s, um auf diesem Server zu spielen.",
+ "disconnect.balm.mod_version_mismatch": "Versionskonflikt bei %s. Der Server erwartet Version %s, du hast jedoch %s installiert. Bitte installiere die richtige Version."
 }

@@ -16,5 +16,11 @@
  "trashslot.config.instantDeletion": "Sofortige Löschung",
  "trashslot.hint.deletedWhileHidden": "Ein Stück verwüstet!",
  "trashslot.hint.deletionDenied": "Artikel kann nicht zerstört werden!",
- "trashslot.serverNotInstalled": "Der Server hat keinen TrashSlot installiert. Dieser Mod wird deaktiviert."
+ "trashslot.serverNotInstalled": "Der Server hat keinen TrashSlot installiert. Dieser Mod wird deaktiviert.",
+ "config.trashslot.enableDeleteKeysInCreative.tooltip": "Setze dies auf „true“, wenn die Löschtasten auch im Kreativmodus funktionieren sollen. Hinweis: Gegenstände werden im Kreativmodus dauerhaft gelöscht, unabhängig von der Einstellung instantDeletion!",
+ "config.trashslot.allowDeletionWhileTrashSlotIsInvisible.tooltip": "Nicht empfohlen, aber so kannst du die Tasten zum Löschen von Gegenständen auch benutzen, wenn der Mülleimer-Slot selbst ausgeblendet ist.",
+ "trashslot.hint.toggleOn": "Drücke %s, um den Mülleimer-Slot für diesen Bildschirm zu aktivieren!",
+ "trashslot.hint.toggledOff": "Du hast den Mülleimer-Slot ausgeschaltet! Drücke %s, um ihn wieder zu aktivieren.",
+ "trashslot.hint.locked": "Mülleimer-Slot gesperrt. Drücke %s, um ihn zu entsperren.",
+ "trashslot.hint.unlocked": "Mülleimer-Slot entsperrt. Drücke %s, um ihn zu sperren."
 }

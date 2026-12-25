@@ -42,5 +42,9 @@
  "command.showActualNumbers.set": "Eingeschaltete tatsächliche Zahlen anzeigen",
  "command.showActualNumbers.unset": "Ausgeschaltet Aktuelle Zahlen anzeigen",
  "command.update.available": "Eine neuere Version von Limitless Enchantments ist verfügbar: v%s",
- "limitless.thank.you": "Vielen Dank für die Verwendung von grenzenlosen Zaubern!"
+ "limitless.thank.you": "Vielen Dank für die Verwendung von grenzenlosen Zaubern!",
+ "command.fixedAnvilCost.description": "Ein optionaler Wert, um die Erfahrungskosten von Ambossen festzulegen. Setze ihn auf -1, wenn du keine festen Amboss-Kosten möchtest.",
+ "command.noIncompatibilities.description": "Erlaubt dir, sich gegenseitig ausschließende Verzauberungen wie Unendlichkeit und Reparatur zu kombinieren. Glück und Behutsamkeit werden nicht unterstützt",
+ "command.update.please": "Es wird empfohlen, auf diese Version zu aktualisieren",
+ "limitless.warning.setting.change": "Du hast eine Einstellung geändert. Es wird empfohlen, die Welt zu verlassen und erneut zu betreten!"
 }

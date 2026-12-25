@@ -13,5 +13,8 @@
  "mezz_config.config.logging.logUntranslatedKeys.description": "Log Kategorie und Wert Lokalisierungsschlüssel, die in der aktiven Sprache fehlen. Standardmäßig in Entwicklungsumgebungen aktiviert.",
  "mezz_config.config.requiresGameRestart": "Erfordert einen Neustart des Spiels, um wirksam zu werden.",
  "mezz_config.config.requiresWorldRestart": "Erfordert einen Neustart der Welt, um wirksam zu werden.",
- "mezz_config.config.valueValues": "Gültige Werte: %s"
+ "mezz_config.config.valueValues": "Gültige Werte: %s",
+ "mezz_config.config.name": "Name: %s",
+ "mezz_config.config.fileWatcher.enabled.description": "Überwacht Konfigurationsdateien automatisch und lädt sie neu, wenn sie außerhalb des Spiels geändert werden.",
+ "mezz_config.config.fileWatcher.changeSettlingDelayMilliseconds.description": "Millisekunden, die nach dem letzten Dateisystemereignis gewartet wird, bevor geänderte Konfigurationsdateien neu geladen werden."
 }

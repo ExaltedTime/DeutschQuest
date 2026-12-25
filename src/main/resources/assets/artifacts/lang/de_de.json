@@ -183,5 +183,17 @@
  "text.autoconfig.artifacts.option.common.modifyHurtSounds": "Ändern Spieler verletzt Geräusche",
  "text.autoconfig.artifacts.option.common.modifyHurtSounds.@Tooltip[0]": "Ob die Kitty Hausschuhe und Bunny Hoppers",
  "text.autoconfig.artifacts.option.common.modifyHurtSounds.@Tooltip[1]": "ändern die verletzten Geräusche des Spielers",
- "text.autoconfig.artifacts.title": "Artefakte"
+ "text.autoconfig.artifacts.title": "Artefakte",
+ "artifacts.tooltip.item.chorus_totem.constant": "Ein tödlicher Treffer teleportiert dich stattdessen woandershin",
+ "artifacts.tooltip.item.chorus_totem.chance": "Ein tödlicher Treffer teleportiert dich mit einer gewissen Chance stattdessen woandershin",
+ "artifacts.tooltip.item.helium_flamingo.keymapping": "Drücke %s in der Luft, um zu schwimmen",
+ "artifacts.tooltip.item.umbrella.glider": "Verlangsamt deinen Fall, wenn du ihn hältst",
+ "item.artifacts.anglers_hat": "Anglerhut",
+ "item.artifacts.onion_ring": "Zwiebelring",
+ "item.artifacts.snowshoes": "Schneeschuhe",
+ "item.artifacts.vampiric_glove": "Vampirhandschuh",
+ "text.autoconfig.artifacts.option.client.useModdedMimicTextures": "Gemoddete Truhentexturen für Mimics verwenden",
+ "text.autoconfig.artifacts.option.common.artifactRarity.@PrefixText": "Um die Effekte bestimmter Gegenstände zu deaktivieren oder zu ändern, kann der Befehl /gamerule benutzt werden. Eine Liste der verfügbaren Spielregeln und ihrer Wirkung findest du im Wiki auf GitHub.",
+ "text.autoconfig.artifacts.option.common.artifactRarity.@Tooltip[3]": "Setze dies auf 10000, um alle Artefakte aus Truhenbeute zu entfernen",
+ "text.autoconfig.artifacts.option.common.campsite.count.@Tooltip[1]": "Setze dies auf 0, um das Generieren von Lagerplätzen zu verhindern"
 }

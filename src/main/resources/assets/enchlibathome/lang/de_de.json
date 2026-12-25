@@ -8,5 +8,7 @@
  "tooltip.enchlib.item": "%d-Verzauberung speichern.",
  "tooltip.enchlib.max_lvl": "Max Level verfügbar: %s",
  "tooltip.enchlib.points": "Punkte gespeichert: %s/%s",
- "tooltip.enchlib.unavailable": "Nächste Ebene nicht verfügbar"
+ "tooltip.enchlib.unavailable": "Nächste Ebene nicht verfügbar",
+ "block.enchlibathome.library": "Verzauberungsbibliothek",
+ "block.enchlibathome.ender_library": "Bibliothek von Alexandria"
 }

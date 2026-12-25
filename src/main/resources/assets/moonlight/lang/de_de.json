@@ -6,5 +6,7 @@
  "leaves_type.twilightforest.dark": "Dunkelholz",
  "leaves_type.ulterlands.souldrained": "Versteinert",
  "message.moonlight.anti_repost_link": "Hierher",
- "wood_type.twilightforest.dark": "Dunkelholz"
+ "wood_type.twilightforest.dark": "Dunkelholz",
+ "tooltip.moonlight.media.partner_server": "Du brauchst einen Server? Hol dir einen bei %s",
+ "message.moonlight.anti_repost": "Du scheinst %1$s von einer schädlichen Seite heruntergeladen zu haben :( Hol dir die echte Version %2$s."
 }
