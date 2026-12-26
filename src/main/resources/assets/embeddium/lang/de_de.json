@@ -1,0 +1,7 @@
+{
+ "embeddium.search_bar_empty": "Optionen durchsuchen ...",
+ "embeddium.options.added_by_mod_string": "Hinzugefügt von Mod: %s",
+ "embeddium.options.fullscreen.resolution.tooltip": "Legt die Auflösung des Spiels im Vollbildmodus fest.",
+ "embeddium.options.use_quad_normals_for_lighting.name": "Genaue Flächenschattierung verwenden",
+ "embeddium.options.use_quad_normals_for_lighting.tooltip": "Wenn aktiviert, wendet Embeddium bei Nicht-Vanilla-Blockflächen die Schattierung anhand ihrer tatsächlichen Ausrichtung statt ihrer achsenparallelen Richtung an. Das kann die Beleuchtungsqualität verbessern, wenn die experimentelle Forge-Lichtpipeline deaktiviert ist (für beste Leistung empfohlen).\n\nHat keine Wirkung, wenn die experimentelle Lichtpipeline aktiviert ist."
+}

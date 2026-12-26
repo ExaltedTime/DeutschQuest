@@ -1,0 +1,4 @@
+{
+ "text.entityculling.solidLeaves": "Feste Blätter",
+ "text.entityculling.solidLeaves.tooltip": "Wenn aktiviert, werden Blätter beim Culling als fest behandelt. Das kann die Leistung in Wäldern verbessern, aber auch visuelle Probleme verursachen. Nützlich, wenn „Durchsichtige Blätter“ auf „Aus“ steht oder ein Ressourcenpaket mit buschigen Blättern verwendet wird."
+}
