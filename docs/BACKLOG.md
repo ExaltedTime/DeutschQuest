@@ -25,7 +25,7 @@ Reading of the request (to confirm): a setting `[rogue] hideUnresearched`, defau
 Two changes to the bestiary list in `client/NotebookScreen`:
 * **Ten entries per page.** Today the number of rows follows the window: `rows() = max(3, (bookH - 74) / 15)`, which is 9 at the largest book size (220 px high) and fewer in a small window. Wanted: 10. A fixed 10 would need the book taller (10 rows x 15 px + 74 = 224 px, 4 px more than the 220 px cap) or slightly tighter rows; a window too small for 10 rows would need a fallback (fewer rows, or scrolling).
 * **Going back stays on the page you were on.** Today opening a chapter resets the list to page 1 (`update()` sets `listPage = 0` when the chapter changes), and "Inhalt" (back to the contents) shows the contents from page 1 again. Wanted: leave a chapter by "Inhalt" and the contents list is on the page where the chapter was; most likely also: open a chapter, go back, open it again, and it is on the page you left it.
-* **Open:** is the case you mean the contents list (many mods, several pages), the creature list inside a chapter, or both? And should it be remembered only while the book is open, or also after closing and reopening (kept in the client settings)?
+* **Answered (2026-12-28):** it is the contents list: from the bestiary you open a specific mod, press back, and you always land on the first page of the contents. Wanted: you land on the page the mod was on. (Whether the position is kept after closing and reopening the book is not asked; default: only while the book is open.)
 
 ## Compatibility with Reccomplex (found 2026-12-27; the author disabled Reccomplex on 2026-12-28, "don't worry about it")
 
